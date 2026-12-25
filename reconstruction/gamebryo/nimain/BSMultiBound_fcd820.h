@@ -4,7 +4,7 @@
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Instance: SYMBOLS(fo4-pdb)
 // BSMultiBound: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functionfcd820, unk00, unk08, unk10, unk18: GUESS(low)
+// Functionfcd820, Functionfcd9c0, unk00, unk08, unk10, unk18: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,7 @@ public:
     }
 
     static BSMultiBound* Functionfcd820();
+    static BSMultiBound* Functionfcd9c0();
 
     std::uint64_t unk00;
     std::uint64_t unk08;

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x334930",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Six weapon-state predicate variants were compared using the pinned recipe.",
+        "Reading the weapon state through Character::GetWeaponState instead of copying the actor-state word compiles to the same code."
+      ],
+      "still_differs": "The target keeps the masked-state tests separate, while the tried variants share the masked value.",
+      "suspected_cause": "The original may have expressed each masked-state test independently.",
+      "best_similarity": 85.51,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/334930.cpp"
+      }
+    }
+  ]
+}

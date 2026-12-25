@@ -16,6 +16,8 @@ import java.util.*;
 
 import ghidra.app.decompiler.*;
 import ghidra.app.script.GhidraScript;
+import ghidra.app.util.PseudoDisassembler;
+import ghidra.app.util.PseudoInstruction;
 import ghidra.program.model.address.*;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.mem.*;
@@ -35,6 +37,61 @@ public class ExportPack extends GhidraScript {
         List<String> out = new ArrayList<>();
         for (Symbol s : currentProgram.getSymbolTable().getSymbols(a)) out.add(clean(s.getName(true)));
         return out.isEmpty() ? "-" : String.join(" | ", out);
+    }
+
+    // The run of function-less instructions that an earlier analysis decoded a few bytes after `a`,
+    // inside the instruction that really starts at `a` (as in CreateFunctions.java): [start, end] of
+    // the contiguous instructions from the first one after `a`, up to the first gap, function or
+    // 4096 bytes. Null unless a trial decode at `a` (nothing committed) overlaps that first one.
+    private AddressRange strayRun(Address a, FunctionManager fm, Listing listing) {
+        Instruction ins = listing.getInstructionAfter(a);
+        if (ins == null || ins.getMinAddress().subtract(a) > 15) return null;
+        PseudoInstruction trial;
+        try {
+            trial = new PseudoDisassembler(currentProgram).disassemble(a);
+        } catch (Exception e) {
+            return null;
+        }
+        if (trial == null || a.add(trial.getLength()).compareTo(ins.getMinAddress()) <= 0) return null;
+        Address start = ins.getMinAddress(), end = null;
+        while (ins != null && fm.getFunctionContaining(ins.getMinAddress()) == null
+                && ins.getMaxAddress().subtract(start) < 4096) {
+            end = ins.getMaxAddress();
+            Instruction next = listing.getInstructionAfter(end);
+            if (next == null || !next.getMinAddress().equals(end.next())) break;
+            ins = next;
+        }
+        return end == null ? null : new AddressRangeImpl(start, end);
+    }
+
+    // Disassemble and create an explicit requested function in memory when the local Ghidra project
+    // lacks it (e.g. a fresh ./sr setup project missing #2165's created functions). Under -readOnly
+    // nothing is saved back to disk. The guards are those of CreateFunctions.java: skip inside a
+    // function, outside executable memory, mid-instruction or on defined data; when disassembly
+    // conflicts with a stray run (`strayRun`), clear only that run's code units and retry, and
+    // disassemble the run again if the retry fails too.
+    private Function createMissing(Address a, FunctionManager fm, Listing listing) {
+        if (fm.getFunctionContaining(a) != null) return null;
+        MemoryBlock block = currentProgram.getMemory().getBlock(a);
+        if (block == null || !block.isExecute()) return null;
+        if (listing.getInstructionAt(a) == null) {
+            if (listing.getInstructionContaining(a) != null) return null;
+            if (listing.getDefinedDataContaining(a) != null) return null;
+            disassemble(a);
+            if (listing.getInstructionAt(a) == null) {
+                AddressRange run = strayRun(a, fm, listing);
+                if (run == null) return null;
+                listing.clearCodeUnits(run.getMinAddress(), run.getMaxAddress(), false);
+                listing.clearCodeUnits(a, a, false);
+                disassemble(a);
+                if (listing.getInstructionAt(a) == null) {
+                    disassemble(run.getMinAddress());
+                    return null;
+                }
+            }
+        }
+        Function f = createFunction(a, null);
+        return (f != null && fm.getFunctionAt(a) != null) ? f : null;
     }
 
     private List<Long> selectRvas(String spec, FunctionManager fm) throws IOException {
@@ -80,12 +137,23 @@ public class ExportPack extends GhidraScript {
         outDir.mkdirs();
         PrintWriter meta = new PrintWriter(new FileWriter(new File(outDir, "meta.tsv")));
         PrintWriter refs = new PrintWriter(new FileWriter(new File(outDir, "refs.tsv")));
+        Listing listing = currentProgram.getListing();
+        Set<Long> createdHere = new HashSet<>();
+        if (contributor) {
+            for (long rva : rvas) {
+                if (monitor.isCancelled()) break;
+                Address entry = toAddr(base + rva);
+                if (fm.getFunctionAt(entry) == null && createMissing(entry, fm, listing) != null) {
+                    createdHere.add(rva);
+                }
+            }
+            if (!createdHere.isEmpty()) analyzeChanges(currentProgram);
+        }
         DecompInterface di = null;
         if (full) {
             di = new DecompInterface();
             di.openProgram(currentProgram);
         }
-        Listing listing = currentProgram.getListing();
         for (long rva : rvas) {
             if (monitor.isCancelled()) break;
             Address entry = toAddr(base + rva);
@@ -145,6 +213,10 @@ public class ExportPack extends GhidraScript {
                     if (contributor) {
                         w.println("// PRIVATE DECOMPILER HINT: never paste publicly; untrusted, not evidence");
                         w.println("// Use for control flow/types only; byte matching requires listing and compare.");
+                        if (createdHere.contains(rva)) {
+                            w.println("// This project lacked the function; it was created in memory for this hint, so its");
+                            w.println("// body is this project's analysis and may differ from the function table's extent.");
+                        }
                         w.println("// Direct callees' signatures (Ghidra guesses):");
                         List<Function> callees = new ArrayList<>(f.getCalledFunctions(monitor));
                         callees.sort(Comparator.comparing(g -> g.getEntryPoint()));

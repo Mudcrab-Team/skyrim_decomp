@@ -13,10 +13,19 @@ MAX_DEPTH = 32
 MAX_MACROS = 128
 MAX_EXPANSION = 100000
 # These are pinned compiler headers, never searched on the maintainer's ordinary include path.
-STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloat', 'cmath', 'cstdarg', 'cstdio',
-                              'type_traits', 'utility', 'new', 'limits', 'stddef.h', 'stdint.h', 'intrin.h', 'math.h',
+STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloat', 'cmath', 'cstdarg', 'cstdio', 'cstdlib',
+                              'type_traits', 'typeinfo', 'atomic', 'utility', 'new', 'limits', 'stddef.h', 'stdint.h', 'intrin.h',
+                              'math.h',
                               'algorithm', 'memory', 'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
-                              'array', 'queue', 'functional', 'bitset', 'string', 'string.h'))
+                              'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
+                              'random', 'istream', 'ostream', 'sstream', 'fstream',
+                              # Windows SDK, pinned with the compiler: inline vector maths a unit may instantiate.
+                              'DirectXMath.h', 'DirectXPackedVector.h',
+                              # Its inline __local_stdio_printf_options, without the declarations of <cstdio>.
+                              'corecrt_stdio_config.h'))
+# Line-style findings: a header the change only includes may carry older lines that are not the
+# contributor's to fix, so they are reported for changed files only.
+STYLE_CODES = frozenset(('include-outside-roots', 'path-or-encoded-escape'))
 PRAGMAS = re.compile(r'(?:once|pack\s*\([^\n]*\)|warning\s*\([^\n]*\))\s*\Z')
 TOKEN = re.compile(r'[A-Za-z_]\w*|[^\s]')
 MAX_MESSAGE_BYTES = 4096
@@ -39,23 +48,25 @@ def stays_in_tree(name, target):
     return joined.startswith('reconstruction/') and '..' not in joined.split('/')
 
 
-def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tree):
+def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tree, changed=True):
     """Return fixed reason codes only; never echo attacker-controlled text into public comments.
 
     Over-refusal is deliberate: scan both raw and spliced text, including inactive branches,
     comments and literals. Existing intake/lint/closure checks remain mandatory afterwards.
+    A file the change does not touch (`changed=False`) has no size or line-style finding.
     """
     from decompiler_privacy import private_decompiler_path, private_decompiler_text
+    from lint_reconstruction import PASTE_MACRO, STRAY_CONTROL, mask_allocator_members, reserved_define
     problems = set()
     if private_decompiler_path(name):
         problems.add('private-decompiler-output')
-    if len(blob) > MAX_BYTES:
+    if changed and len(blob) > MAX_BYTES:
         return ['file-size-cap']
     try:
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
         return ['non-utf8']
-    if any(unicodedata.category(c).startswith('C') and c not in '\t\r\n' for c in text):
+    if STRAY_CONTROL.search(text) or any(unicodedata.category(c).startswith('C') and c not in '\t\r\n' for c in text):
         problems.add('control-character')
     if private_decompiler_text(text):
         problems.add('private-decompiler-output')
@@ -74,13 +85,14 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     hops = {target for kind, target in includes if kind == '"' and '..' in target.split('/')
             and relative_include(name, target)}
     for text_variant in (text, spliced, normalized):
-        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma)\b', text_variant):
+        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma|__identifier)\b', text_variant):
             problems.add('assembly-or-pragma-operator')
-        if re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', text_variant):
+        if (reserved_define(text_variant) is not None
+                or re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', mask_allocator_members(text_variant))):
             problems.add('unsafe-declspec')
         if re.search(r'#[ \t]*(?:import|include_next|line)\b', text_variant):
             problems.add('unsafe-directive')
-        if '##' in text_variant:
+        if '##' in text_variant or PASTE_MACRO.search(text_variant):
             problems.add('token-pasting')
         for match in re.finditer(r'#[ \t]*pragma\b([^\n]*)', text_variant):
             if not PRAGMAS.fullmatch(match.group(1).strip()):
@@ -155,7 +167,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         return total
     for key in definitions:
         weight(key, ())
-    return sorted(problems)
+    return sorted(problems if changed else problems - STYLE_CODES)
 
 
 def screen_text(text, *, limit=MAX_MESSAGE_BYTES):
@@ -188,18 +200,21 @@ def screen_text(text, *, limit=MAX_MESSAGE_BYTES):
     return sorted(problems)
 
 
-def screen_tree(root, compiled, *, headers=STANDARD_HEADERS):
-    """Screen the whole compiler input closure, not just files changed by the PR."""
-    from source_digest import include_closure
+def screen_tree(root, compiled, *, headers=STANDARD_HEADERS, changed=None):
+    """Screen the whole compiler input closure, not just files changed by the PR.
+
+    `changed` names the files the change touches; without it every file counts as changed."""
+    from check_source_digest import fresh_closure as include_closure
     closure = include_closure(root, compiled)
     problems = []
     for name in closure:
         if not name.startswith('reconstruction/') or not name.endswith(('.h', '.cpp')):
             problems.append('include-outside-roots')
             continue
-        problems.extend(screen((root / name).read_bytes(), name, headers=headers))
+        problems.extend(screen((root / name).read_bytes(), name, headers=headers,
+                               changed=changed is None or name in changed))
     # Unknown angle headers must resolve to a member of this exact repository closure.
-    for name in closure:
+    for name in closure if changed is None else changed.intersection(closure):
         for kind, target in quoted_includes((root / name).read_bytes(), name):
             if kind == '<' and target not in headers and 'reconstruction/' + target not in closure:
                 problems.append('include-outside-roots')

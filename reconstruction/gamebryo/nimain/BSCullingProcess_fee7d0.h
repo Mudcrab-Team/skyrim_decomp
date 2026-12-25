@@ -3,7 +3,7 @@
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install)
 // BSCullingProcess, NiAVObject, AutoMemContext, roomSharedMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// PointerHash, RoomSharedEntry, RoomSharedTable, TryInsertRoomShared, Contains, InsertNew, Insert, g_memoryContext, previous, key, value, next, unk00, size, freeCount, lastFree, sentinel, unk18, entries, unrecovered00000: GUESS(low) STANDIN
+// PointerHash, RoomSharedEntry, RoomSharedTable, TryInsertRoomShared, Contains, InsertNew, Insert, g_memoryContext_tls_0x768, previous, key, value, next, unk00, size, freeCount, lastFree, sentinel, unk18, entries, unrecovered00000: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@
 
 struct NiAVObject;
 
-extern __declspec(thread) std::uint32_t g_memoryContext;
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 struct PointerHash {
     explicit PointerHash(NiAVObject* key);

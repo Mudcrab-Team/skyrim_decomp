@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x334590",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separated the control-mask test from diagnostic output.",
+        "Used two loops for the named controls and the player-control entries, and verified the format bindings."
+      ],
+      "still_differs": "The shape and ordering of the diagnostic paths still differ.",
+      "suspected_cause": "The original may use a different loop structure or an accessor for the control states.",
+      "best_similarity": 59.07,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/334590.cpp"
+      }
+    }
+  ]
+}

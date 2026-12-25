@@ -13,7 +13,7 @@
 // NiPointer, NiColorA, DeleteThis, DecRefCount, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator=, NiRefObject::DecRefCount, NiPointer::~NiPointer, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiRefObject::DecRefCount, NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// g_memoryContext, g_memoryManager, g_memoryManagerGuard, g_zeroPoint, unrecovered178: GUESS(low)
+// g_memoryContext_tls_0x768, g_memoryManager, g_memoryManagerGuard, g_zeroPoint, unrecovered178: GUESS(low)
 // 0x151dea0 BSShaderAccumulator::BSShaderAccumulator
 // CI hash: 0x151dea0 ??0BSShaderAccumulator@@QEAA@I@Z
 #include "BSShaderAccumulator_151dea0.h"
@@ -21,14 +21,14 @@
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext)
+    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext_tls_0x768)
     {
-        g_memoryContext = context;
+        g_memoryContext_tls_0x768 = context;
     }
 
     ~AutoMemContext()
     {
-        g_memoryContext = previous;
+        g_memoryContext_tls_0x768 = previous;
     }
 
 private:
@@ -37,7 +37,7 @@ private:
 
 // Constructs a shader accumulator, initializing occlusion tests, fade map, and batch renderer.
 // CrashLogger PDB lists a 0-parameter constructor prototype (`NiBoneMatrixSetterI_cb2536df*(...)`),
-// omitting the `maxBatchCount` parameter passed in `edx` and forwarded to `new BSBatchRenderer(maxBatchCount)`.
+// omitting the `maxBatchCount` parameter forwarded to `new BSBatchRenderer(maxBatchCount)`.
 BSShaderAccumulator::BSShaderAccumulator(unsigned int maxBatchCount)
     : NiAlphaAccumulator()
     , unrecovered178(false)

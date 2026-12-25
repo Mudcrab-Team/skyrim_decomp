@@ -19,6 +19,7 @@ CHECKS = ('String literals', 'Attributes justified only by bytes', 'Provenance l
 CHECK_RESULT = re.compile(r'(?i:none found)|[0-9]+(?: \S.*)?')
 VERDICTS = {'ready', 'not-ready'}
 BRIEF = Path(__file__).resolve().parents[1] / 'docs/self-review.md'
+RUNBOOK = BRIEF.with_name('reviewer-runbook.md')
 MAX_LENGTH = 60000
 # A ready verdict vouches for each function only when its result names it, so the Coverage section lists every
 # function the changed units claim. `unchanged` is allowed only for one the unit already claimed on the base.
@@ -39,10 +40,18 @@ class FormatError(ValueError):
     """A result that cannot be posted as a v2 self-review."""
 
 
+def plausible_source():
+    """The reviewer runbook's "Plausible source" rule, which the project's own review rejects by."""
+    found = re.search(r'^1\. (\*\*Plausible source\.\*\*.*?)\n(?=2\. )', RUNBOOK.read_text(encoding='utf-8'), re.M | re.S)
+    if not found:
+        raise ValueError(f'{RUNBOOK.name} has no "1. **Plausible source.**" item to quote in the self-review brief')
+    return found[1].rstrip()
+
+
 def brief(repo, number, head, expected=None):
     """The pinned brief, with one Coverage line per changed unit listing each function it claims."""
     return BRIEF.read_text(encoding='utf-8').split('~~~text\n', 1)[1].split('\n~~~', 1)[0].format(
-        repo=repo, pr=number, head=head, coverage=coverage_template(expected or {}))
+        repo=repo, pr=number, head=head, plausible=plausible_source(), coverage=coverage_template(expected or {}))
 
 
 def changed_units(files):
@@ -77,7 +86,12 @@ def coverage_template(expected):
 
 
 def coverage(lines):
-    """{rva: (unit, status)} from Coverage lines, {} for `- None.`, None when malformed or repeated."""
+    """{(unit, rva): status} from Coverage lines, {} for `- None.`, None when malformed or repeated.
+
+    Keyed by unit and RVA: a PR can claim one RVA in two units (a function moved while a stale claim line stayed
+    behind), and the brief then lists it under both. Keying by RVA alone turned the filled-in brief into a
+    "repeat" and the result into "no Coverage section" (#3156).
+    """
     if lines == ['- None.']:
         return {}
     out = {}
@@ -87,9 +101,10 @@ def coverage(lines):
             return None
         for item in match[2].split(', '):
             rva, state = item.split(' ')
-            if state not in STATUSES or int(rva, 16) in out:
+            key = (match[1], int(rva, 16))
+            if state not in STATUSES or key in out:
                 return None
-            out[int(rva, 16)] = (match[1], state)
+            out[key] = state
     return out or None
 
 
@@ -104,15 +119,19 @@ def coverage_problems(found, expected, limit=None):
         return []
     if found is None:
         return ['no Coverage section']
-    wanted = {rva: (unit, old) for unit, rvas in expected.items() for rva, old in rvas.items()}
+    wanted = {(unit, rva): old for unit, rvas in expected.items() for rva, old in rvas.items()}
+    absent = {rva for _, rva in set(wanted) - set(found)}
+    surplus = {rva for _, rva in set(found) - set(wanted)}
+    moved = absent & surplus
     problems = []
-    if missing := sorted(set(wanted) - set(found)):
+    if missing := sorted(absent - moved):
         problems.append('missing ' + rva_list(missing, limit))
-    if extra := sorted(set(found) - set(wanted)):
+    if extra := sorted(surplus - moved):
         problems.append('not in the PR ' + rva_list(extra, limit))
-    if moved := sorted(r for r in set(found) & set(wanted) if found[r][0] != wanted[r][0]):
-        problems.append('listed under another unit ' + rva_list(moved, limit))
-    if new := sorted(r for r, (_, state) in found.items() if state == 'unchanged' and not wanted.get(r, ('', True))[1]):
+    if moved:
+        problems.append('listed under another unit ' + rva_list(sorted(moved), limit))
+    if new := sorted({rva for (unit, rva), state in found.items()
+                      if state == 'unchanged' and wanted.get((unit, rva)) is False}):
         problems.append('marked unchanged but new in the PR ' + rva_list(new, limit))
     return problems
 
@@ -136,7 +155,7 @@ def report(lines):
     lines, covered = split_coverage(lines)
     if covered is not None:
         found = coverage(covered)
-        if found is None or (any(state == 'blocking' for _, state in found.values())
+        if found is None or (any(state == 'blocking' for state in found.values())
                              and lines[1:2] == ['Verdict: ready']):
             return None
     if len(lines) < end + 2 or lines[2] != 'Checked' or lines[end] != 'Findings':
@@ -164,6 +183,13 @@ def report(lines):
     return Review(metadata[2], verdict, metadata[1])
 
 
+def check_coverage(body, expected):
+    """Raise FormatError when a built comment's Coverage does not account for every expected function."""
+    if expected is not None and (problems := coverage_problems(body_coverage(body), expected)):
+        raise FormatError('self-review coverage does not account for every function in the PR: '
+                          + '; '.join(problems) + '. Rerun with the current brief, which lists them.')
+
+
 def build_comment(result, expected_model=None, expected=None):
     """Add the tool-owned header and disclosure to a fresh subagent's result.
 
@@ -180,10 +206,6 @@ def build_comment(result, expected_model=None, expected=None):
     if expected_model is not None and expected_model != review.model:
         raise FormatError('--model differs from the subagent’s self-reported model ID')
     lines, covered = split_coverage(lines)
-    if expected is not None and (problems := coverage_problems(
-            None if covered is None else coverage(covered), expected)):
-        raise FormatError('self-review coverage does not account for every function in the PR: '
-                          + '; '.join(problems) + '. Rerun with the current brief, which lists them.')
     end = 3 + len(CHECKS)
     sections = [f'<!-- self-review v2 head={review.head} model={review.model} -->', DISCLOSURE,
                 f'Model: {review.model} · {CONTEXT} · Head: {review.head[:8]}', lines[1], lines[2],
@@ -191,6 +213,7 @@ def build_comment(result, expected_model=None, expected=None):
     if covered is not None:
         sections += [COVERAGE, '\n'.join(covered)]
     body = '\n\n'.join(sections) + '\n'
+    check_coverage(body, expected)
     if len(body) > MAX_LENGTH:
         raise FormatError('self-review comment exceeds 60000 characters')
     return body, review
@@ -231,7 +254,7 @@ def leak_hits(body, head, private_list):
 
 
 def body_coverage(body):
-    """{rva: (unit, status)} from a posted comment, None when it has no Coverage section."""
+    """{(unit, rva): status} from a posted comment, None when it has no Coverage section."""
     _, covered = split_coverage([line for line in body.strip().splitlines() if line.strip()])
     return None if covered is None else coverage(covered)
 
@@ -255,7 +278,11 @@ def assess(comments, head, authors, carries, *, allow_v1=True, expected=None):
             continue
         if review.head == head or carries(review.head):
             if review.verdict == 'ready' and expected is not None:
-                if problems := coverage_problems(body_coverage(body), expected(), limit=GAP_LIMIT):
+                found, wanted = body_coverage(body), expected()
+                if found and review.head != head:
+                    # A review carried over a removal still lists the units that left the PR.
+                    found = {key: state for key, state in found.items() if key[0] in wanted}
+                if problems := coverage_problems(found, wanted, limit=GAP_LIMIT):
                     return 'incomplete', review, problems
             return review.verdict, review, []
         stale = True

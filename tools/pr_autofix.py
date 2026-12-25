@@ -79,8 +79,7 @@ def add_spdx(text):
     if '\r' in text:
         return None
     header = lint.leading_comment(text)
-    if ('CharmedBaryon/CommonLibSSE-NG@' not in header or 'SPDX-License-Identifier: MIT' in header
-            or lint.FULL_LICENCE.search(header)):
+    if not lint.lacks_ng_notice(header):
         return None
     lines = text.split('\n')
     if not lines or not lines[0].startswith('//'):
@@ -90,7 +89,9 @@ def add_spdx(text):
     while at < len(lines) and lines[at].startswith('//') and compact_headers.wraps_into(lines[at - 1], lines[at]):
         at += 1
     lines.insert(at, '// ' + lint.SPDX_MIT)
-    return '\n'.join(lines)
+    new = '\n'.join(lines)
+    # A comment line ending in a backslash hides the next line; a notice between them would make it code.
+    return new if digest_v2.same_code(text.encode(), new.encode(), 'unit.cpp') else None
 
 
 def _mask(text):
@@ -249,8 +250,7 @@ def drop_duplicate_functions(text, rvas):
         tail = _mask(text[end:]).lstrip()
         if tail.startswith(('{', ',', 'catch')) or re.search(r'^\s*#', _mask(text[start:end]), re.M):
             return None
-        if text[end:end + 1] == '\n':
-            end += 1
+        end += next((len(ending) for ending in ('\r\n', '\n') if text.startswith(ending, end)), 0)
         text = text[:start] + text[end:]
     text = drop_claim_comments(text, rvas)
     if all_claims(text) != remaining:
@@ -282,19 +282,25 @@ def drop_bodyless_markers(text, rvas):
     return ''.join(kept)
 
 
-def fix_unit(name, text, main_text=None, accepted=None):
+def fix_unit(name, text, main_text=None, accepted=None, only_with_new=False):
     """(new text, [kinds]) for one unit file; the text is unchanged and kinds empty when nothing applies.
 
     `accepted` is {rva: qualified name} of the functions already accepted on main and `main_text` is
     main's copy of this file (None for a new file). Kinds are 'accepted', 'header' and 'spdx'.
+    When `only_with_new` is True, accepted functions are restored only if the file also claims at least
+    one non-accepted RVA. A file that edits only accepted functions (e.g. a #1663 literal fix) keeps its
+    edits, which the bot's stale gate re-checks on both hosts and re-reviews; an edit to an accepted
+    function in a file that also adds a new one is still restored.
     """
     kinds, current = [], text
     if main_text is not None and accepted:
-        named = rva_headers.claimed_rvas([current]) & rva_headers.claimed_rvas([main_text]) & set(accepted)
-        repaired, restored = restore_functions(current, main_text, [accepted[r] for r in sorted(named)])
-        if restored and restoration_keeps_context(name, current, main_text, restored):
-            current = repaired
-            kinds.append('accepted')
+        claimed = rva_headers.claimed_rvas([current])
+        named = claimed & rva_headers.claimed_rvas([main_text]) & set(accepted)
+        if not only_with_new or (all_claims(current) - set(accepted)):
+            repaired, restored = restore_functions(current, main_text, [accepted[r] for r in sorted(named)])
+            if restored and restoration_keeps_context(name, current, main_text, restored):
+                current = repaired
+                kinds.append('accepted')
     header_fixed = current
     for kind, fix in (('header', lambda t: trim_header(t, name)), ('spdx', add_spdx)):
         changed = fix(header_fixed)

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e9510",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "plain struct assignment (vector moves), unrolled member copy, pair copy operator"
+      ],
+      "still_differs": "the target copies the 44-byte payload with a small counted loop of two-word steps and a trailing word",
+      "suspected_cause": "the payload type has a user-declared copy assignment over an array member in the original",
+      "best_similarity": 9.68,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a plain word loop, which the compiler fully unrolls (the earlier give-up's cause)",
+        "a pair-step loop, which reproduces the target's five-step counted loop",
+        "direct indexing against a record reference",
+        "a local values pointer",
+        "two parameter type spellings"
+      ],
+      "still_differs": "The destination, key, object and index sit in other registers, and the record address is split rather than folded.",
+      "suspected_cause": "register allocation",
+      "best_similarity": 57.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "GLM-5.4",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x464ba0 BGSProcedureEatExecState::SaveGame
+// CI hash: 0x464ba0 ?SaveGame@BGSProcedureEatExecState@@UEAAXPEAVBGSSaveGameBuffer@@@Z
 // Adapted bodies: none
 #include "BGSProcedureEatExecState_464ba0.h"
 

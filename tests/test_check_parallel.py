@@ -1,7 +1,11 @@
+import json
 import multiprocessing
 import os
+import signal
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -20,6 +24,16 @@ def refuse(message):
 
 def die():
     os._exit(3)
+
+
+def needs_scope():
+    if check._STALE_MEMO.get() is None:
+        raise ValueError('no staleness scope')
+
+
+def leave_pid(path):
+    Path(path + '.tmp').write_text(str(os.getpid()))
+    os.replace(path + '.tmp', path)
 
 
 class BackgroundChecks(unittest.TestCase):
@@ -41,6 +55,108 @@ class BackgroundChecks(unittest.TestCase):
 
     def test_passing_children_pass(self):
         self.run_with('2', [(ok, ()), (ok, ())])
+
+    def test_without_fork_spawned_children_run_beside_the_body_and_report(self):
+        with mock.patch.object(check, '_start_method', return_value='spawn'), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3', 'SR_LOCAL_MAX_HEAVY': 'off'}), \
+                tempfile.TemporaryDirectory() as tmp:
+            seen = Path(tmp) / 'pid'
+            with check.background([(leave_pid, (str(seen),)), (ok, ())], spawn=True):
+                # The body sees the child's file, so the child ran beside it and not after it.
+                deadline = time.monotonic() + 60
+                while not seen.exists() and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                self.assertTrue(seen.exists())
+            self.assertNotEqual(seen.read_text(), str(os.getpid()))
+            with self.assertRaisesRegex(ValueError, 'first'):
+                with check.background([(ok, ()), (refuse, ('first',)), (refuse, ('second',))], spawn=True):
+                    pass
+            with self.assertRaisesRegex(ValueError, 'without a result'):
+                with check.background([(die, ())], spawn=True):
+                    pass
+
+    def test_a_spawned_child_that_dies_while_starting_fails_the_load_instead_of_hanging_it(self):
+        # A separate process with a time limit, so that a hang fails this test and does not stop the suite.
+        # Its children import the script as __mp_main__ and die there, before they take over their pipe.
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'dies.py'
+            script.write_text(
+                'import os, sys\n'
+                "if __name__ == '__mp_main__':\n"
+                '    os._exit(7)\n'
+                f'sys.path.insert(0, {str(Path(check.__file__).parent)!r})\n'
+                'import check\n'
+                'def ok():\n'
+                '    return None\n'
+                "if __name__ == '__main__':\n"
+                "    check._start_method = lambda: 'spawn'\n"
+                '    with check.background([(ok, ())], spawn=True):\n'
+                '        pass\n', encoding='utf-8')
+            env = dict(os.environ, SR_CHECK_JOBS='3', SR_LOCAL_MAX_HEAVY='off')
+            run = subprocess.run([sys.executable, str(script)], env=env, capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('ended without a result', run.stderr)
+
+    def test_a_failing_body_leaves_no_lint_worker_behind(self):
+        # A worker that outlives the stopped lint keeps the captured output open, so reading it would never end.
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'orphans.py'
+            script.write_text(
+                'import os, sys, time\n'
+                'from pathlib import Path\n'
+                f'sys.path.insert(0, {str(Path(check.__file__).parent)!r})\n'
+                'import check, lint_reconstruction as lint\n'
+                f'ROOT, SEEN = Path({str(Path(check.__file__).parents[1])!r}), Path({tmp!r})\n'
+                'def slow(*args):\n'
+                "    (SEEN / f'{os.getpid()}.pid').touch()\n"
+                '    time.sleep(150)\n'
+                '    return [], set()\n'
+                'lint._lint_names, lint.LINT_CHUNK = slow, 1\n'
+                "if __name__ == '__main__':\n"
+                "    check._start_method = lambda: 'spawn'\n"
+                "    with check.background([(lint.lint_tree, (ROOT, ['a', 'b'], (), (), 2))], spawn=True):\n"
+                '        deadline = time.monotonic() + 60\n'
+                "        while len(list(SEEN.glob('*.pid'))) < 2 and time.monotonic() < deadline:\n"
+                '            time.sleep(0.05)\n'
+                "        raise ValueError('body failed' if len(list(SEEN.glob('*.pid'))) == 2 else 'no worker started')\n", encoding='utf-8')
+            env = dict(os.environ, SR_CHECK_JOBS='3', SR_LOCAL_MAX_HEAVY='off')
+            run = subprocess.Popen([sys.executable, str(script)], env=env, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True)
+            try:
+                output = run.communicate(timeout=100)[0]
+            except subprocess.TimeoutExpired:
+                # subprocess.run would wait for the same pipe again, so the workers are ended here first.
+                run.kill()
+                for left in Path(tmp).glob('*.pid'):
+                    try:
+                        os.kill(int(left.stem), signal.SIGTERM)
+                    except OSError:
+                        pass
+                run.communicate()
+                self.fail('the lint workers outlived the failed check')
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('body failed', output)
+
+    def test_a_spawned_child_opens_the_scopes_a_forked_one_inherits(self):
+        with mock.patch.object(check, '_start_method', return_value='spawn'), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3', 'SR_LOCAL_MAX_HEAVY': 'off'}):
+            with check.background([(needs_scope, ())], spawn=True):
+                pass
+
+    def test_without_fork_the_calls_stay_in_this_process_unless_spawning_is_allowed(self):
+        # Neither by default, nor on a capped machine, where they would take the validation pool's slots.
+        with tempfile.TemporaryDirectory() as tmp:
+            for spawn, cap in ((False, 'off'), (True, '8')):
+                seen = []
+                env = {'SR_CHECK_JOBS': '24', 'SR_LOCAL_MAX_HEAVY': cap, 'SR_VERIFIER_STATE': tmp}
+                with self.subTest(spawn=spawn, cap=cap), mock.patch.dict(os.environ, env), \
+                        mock.patch.object(check, '_start_method', return_value='spawn'), \
+                        mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
+                    with check.background([(seen.append, ('call',))], spawn=spawn):
+                        with check.local_load.heavy('check', want=24, foreground=False) as granted:
+                            self.assertEqual(granted, 24 if cap == 'off' else 8)
+                        seen.append('body')
+                    self.assertEqual(seen, ['body', 'call'])
 
 
 class InventoryPool(unittest.TestCase):
@@ -80,6 +196,11 @@ _REFERENCE = None
 def reference_check_functions(entries, target, root, jobs):
     global _REFERENCE
     _REFERENCE = (target, root)
+    if 'fork' not in multiprocessing.get_all_start_methods():
+        # Windows: the replaced dispatch ran the entries here, one after another in inventory order.
+        for entry in entries:
+            yield _reference_work(entry)[0]
+        return
     with multiprocessing.get_context('fork').Pool(jobs) as pool:
         memo = check._STALE_MEMO.get()
         for outcome, learned in pool.imap(_reference_work, entries, chunksize=check._CHUNK):
@@ -183,10 +304,128 @@ class ShardOrder(unittest.TestCase):
         self.assertTrue(all(len(pids) == 1 for pids in visits.values()), visits)
 
     def test_shard_key_follows_the_record_the_entry_names(self):
-        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}), 'reports/b/packs/match-01f.xz')
+        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}),
+                         str(Path('reports/b/packs/match-01f.xz')))
         self.assertEqual(check._shard_key({'report': None}), '')
         self.assertEqual(check._shard_key({}), '')
         self.assertEqual(check._shard_key({'report': 'elsewhere/0x10.json'}), '')
+
+
+class Unpicklable(Exception):
+    def __reduce__(self):
+        raise TypeError('not picklable')
+
+
+class InProcessRun(unittest.TestCase):
+    """Without a pool (one job, a small inventory, or no fork) entries still run shard by shard."""
+
+    def test_each_shard_is_unpacked_once_and_outcomes_keep_inventory_order(self):
+        import record_store
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build = root / 'reports' / 'b'
+            build.mkdir(parents=True)
+            rvas = [((i * 7) % 5) * 0x10000 + i * 0x10 for i in range(60)]
+            for rva in rvas:
+                (build / f'0x{rva:x}.json').write_text(f'{{"rva": {rva}}}\n', newline='\n')
+            record_store.pack_build(build)
+            entries = [{'id': f'f{i}', 'status': 'mapped', 'report': f'reports/b/0x{rva:x}.json'}
+                       for i, rva in enumerate(rvas)]
+
+            def reads(fn, target, root):
+                return fn['id'], json.loads(record_store.read_bytes(root / fn['report']))['rva']
+
+            unpacked = []
+            real = record_store.lzma.decompress
+            record_store._cache.clear()
+            for method in ('fork', 'spawn'):
+                with self.subTest(method=method):
+                    unpacked.clear()
+                    record_store._cache.clear()
+                    with mock.patch.object(check, '_check_function', reads), \
+                            mock.patch.object(check, '_start_method', lambda: method), \
+                            mock.patch.object(record_store, 'CACHE_SHARDS', 1), \
+                            mock.patch.object(record_store.lzma, 'decompress',
+                                              lambda blob: unpacked.append(1) or real(blob)), \
+                            mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '1'}):
+                        outcomes = list(check._check_functions(entries, {}, root))
+                    self.assertEqual(outcomes, [(f'f{i}', rva) for i, rva in enumerate(rvas)])
+                    self.assertEqual(len(unpacked), 5)  # in inventory order it would be 60
+            record_store._cache.clear()
+
+    def test_an_exception_is_raised_as_it_was_not_as_a_pool_would_carry_it(self):
+        def fake(fn, target, root):
+            if fn['id'] == 'f5':
+                raise Unpicklable('kept')
+            return None
+        with mock.patch.object(check, '_check_function', fake), mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '1'}):
+            seen = []
+            with self.assertRaises(Unpicklable):
+                for outcome in check._check_functions(mixed_entries(30), {}, None):
+                    seen.append(outcome)
+        self.assertEqual(seen, [None] * 5)
+
+    def test_without_fork_a_small_inventory_does_not_start_a_pool(self):
+        with mock.patch.object(check, '_start_method', lambda: 'spawn'), \
+                mock.patch.object(check, '_check_function', lambda fn, target, root: fn['id']), \
+                mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('pool')), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '4'}):
+            entries = mixed_entries(check._SPAWN_MIN - 1)
+            self.assertEqual(list(check._check_functions(entries, {}, None)), [e['id'] for e in entries])
+
+
+class SpawnPool(unittest.TestCase):
+    """A spawned pool runs the real record checks, so the entries are ones they settle without files."""
+
+    def entries(self):
+        # `mapped` entries without a record pass; `named` on one that is not matched fails.
+        entries = mixed_entries(90)
+        for fn in entries:
+            fn['status'], fn['report'] = 'mapped', None
+        for index in (61, 23, 80):
+            entries[index]['named'] = True
+        return entries
+
+    def run_with(self, method, jobs):
+        seen, raised = [], None
+        with mock.patch.object(check.multiprocessing, 'get_context', wraps=multiprocessing.get_context) as contexts, \
+                mock.patch.object(check, '_start_method', lambda: method), \
+                mock.patch.object(check, '_SPAWN_MIN', 1), mock.patch.object(check, '_PARALLEL_MIN', 1), \
+                mock.patch.object(check.local_load, 'limit', lambda: None), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': jobs}):
+            with check.staleness_scope():
+                try:
+                    for outcome in check._check_functions(self.entries(), {}, None):
+                        seen.append(outcome)
+                except ValueError as exc:
+                    raised = str(exc)
+        return seen, raised, [c.args for c in contexts.call_args_list]
+
+    def test_a_spawned_pool_reports_what_an_in_process_run_reports(self):
+        serial = self.run_with('spawn', '1')
+        self.assertEqual(serial, ([None] * 23, 'Function f23: named is set on an entry that is not matched', []))
+        self.assertEqual(self.run_with('spawn', '2'), serial[:2] + ([('spawn',)],))
+
+    def test_spawned_workers_are_given_the_tree_this_process_resolved(self):
+        # A spawned worker imports its own check module, so a ROOT set here would not reach it.
+        real = multiprocessing.get_context('spawn')
+        given = []
+
+        class Context:
+            def Pool(self, processes, initializer, initargs):
+                given.append(initargs)
+                return real.Pool(processes, initializer, initargs)
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(check, 'ROOT', Path(tmp)), \
+                mock.patch.object(check.multiprocessing, 'get_context', lambda method: Context()), \
+                mock.patch.object(check, '_start_method', lambda: 'spawn'), \
+                mock.patch.object(check, '_SPAWN_MIN', 1), \
+                mock.patch.object(check.local_load, 'limit', lambda: None), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '2'}):
+            entries = [fn for fn in self.entries() if 'named' not in fn]
+            self.assertEqual(list(check._check_functions(entries, {}, None)), [None] * len(entries))
+        self.assertEqual(given, [({}, Path(tmp))])
 
 
 class EvidenceLookups(unittest.TestCase):

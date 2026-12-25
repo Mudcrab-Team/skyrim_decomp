@@ -14,6 +14,7 @@ import time
 
 import claimable
 import contrib
+from contrib_publication import MAX_FUNCTIONS
 from pecoff import PeImage
 import target_hashes as hashes
 
@@ -26,11 +27,14 @@ VERDICT_RANK = {'supported': 0, 'caution': 1}
 SIZE_TIERS = (64, 256, 1024)  # small, small-medium, medium; above is large
 UNNAMED_HOW = {'placeholder'}
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')  # private plans of internal workers, relative to the bot root
-ON_DEMAND_MAX = 256  # PR-claimed functions published per run; at least one PR's cap of new functions
+ON_DEMAND_MAX = MAX_FUNCTIONS  # PR-claimed functions published per run: all of the largest PR, since the bot asks once per head
 # Static initializers and teardowns can be claimed on demand outside the ordinary-only window.
 ON_DEMAND_KINDS = claimable.ON_DEMAND_KINDS
 PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as abandoned and stops reserving
+# Rows a function table lists that start inside another function. Never offered, so no refill or PR header brings them back.
+NOT_A_START = frozenset({0x3e71c0, 0x15a6f2b, 0x15a6f51, 0x15a6f71, 0x15a6f93})
 MIN_RVA = 0x1000  # nothing below the first section holds a function; keeps sizes in plan files from reading as RVAs
+REVIEWED = 'data/reviewed-boundaries.json'  # boundaries measured again where the function table is wrong; they win over it
 PDB_DIR = 'reconstruction/generated/crashlogger_pdb'  # generated layout headers, label CRASHLOGGER_PDB(59818@version)
 
 
@@ -162,8 +166,9 @@ def select_window(root, metadata, known, limit=None, reserved=(), siblings=None,
     layout still gets its entry when it is recorded, and the contributor gives `--class`. The class is kept on
     the row only when it has a layout to extend, a real unit or a generated CrashLogger PDB header
     (tools/unit_paths.py places a unit of it); that is the layout reason the row exists and ranks it first.
-    Locally unsupported functions and `reserved` ones (an internal worker's plan) never qualify, nor do those
-    already offered (`keep`).
+    Locally unsupported functions, rows outside `.text` (`outside_text`), unreferenced heuristic
+    leaves (`unreferenced`) and `reserved` ones (an internal worker's plan) never qualify, nor do
+    those already offered (`keep`).
 
     A chunk is an address range: `rva_range` is `(low, high)` and takes every qualifying function in
     `low <= rva < high`; `limit` takes the lowest-addressed `limit` qualifying ones. Neither depends on the
@@ -179,8 +184,9 @@ def select_window(root, metadata, known, limit=None, reserved=(), siblings=None,
         owner = fn.get('owner') or {}
         cls = owner.get('class') if isinstance(owner, dict) else None
         verdict = (fn.get('v2') or {}).get('verdict')
-        if (rva in skip or fn.get('kind') != 'ordinary' or not fn.get('size') or rva < low
-                or (high is not None and rva >= high) or verdict not in VERDICT_RANK):
+        if (rva in skip or fn.get('kind') != 'ordinary' or not fn.get('size')
+                or fn.get('outside_text') or fn.get('unreferenced')
+                or rva < low or (high is not None and rva >= high) or verdict not in VERDICT_RANK):
             continue
         if cls is not None and not contrib.PLAIN_NAME.fullmatch(f'{cls}::Function'):
             cls = None
@@ -203,13 +209,15 @@ def plan_window(root, metadata, progress, known, wanted, reserved, low_water, sl
     """(offered {rva: class or None}, newly added {rva: class or None}, claimable left before the refill).
 
     Offered rows stay offered until recorded, so a claimed function never leaves the list; only an unclaimed
-    one an internal worker has since reserved is withdrawn. A chunk is added when fewer than `low_water`
-    functions are left to claim (the next `slice_size` by address) or, whatever is left, when `rva_range`
-    names one.
+    one an internal worker has since reserved is withdrawn. A row stays even when this host's private table
+    does not have its RVA: the bot runs on several operators' machines, each with its own table, and one
+    built before a missed-function pass would otherwise drop rows another host published (collect then takes
+    the size from the published row). A chunk is added when fewer than `low_water` functions are left to
+    claim (the next `slice_size` by address) or, whatever is left, when `rva_range` names one.
     """
     withdrawn = set(reserved) - set(wanted)
     classes = {rva: cls for rva, cls in claimable.offered_window(root).items()
-               if rva in metadata and rva not in known and rva not in withdrawn}
+               if rva not in known and rva not in withdrawn}
     left = sum(1 for c in contrib.candidates(root, progress, published=True) if c['startable'])
     added = {}
     if rva_range or left < low_water:
@@ -224,16 +232,19 @@ def select_on_demand(metadata, known, extra, retained=()):
 
     The window's rules, minus its class filter (the PR brings its own unit): the RVA must be a function
     start of an on-demand kind with a size that the private table's local analysis supports, and must not be
-    recorded yet. `retained` are earlier on-demand rows still wanted; one that has since been recorded or no
-    longer qualifies is dropped without a refusal. Only these RVAs, sizes and hashes are ever published.
+    recorded yet. `retained` are earlier on-demand rows still wanted; one that has since been recorded, or that
+    this table has and no longer supports, is dropped without a refusal. One this table does not have is kept:
+    another host's table published it. Only these RVAs, sizes and hashes are ever published.
     """
     accepted, refused = set(), {}
     for rva in sorted(set(extra)):
         fn = metadata.get(rva)
         if rva in known:
             refused[rva] = 'already-recorded'
-        elif not fn or rva < MIN_RVA:
+        elif not fn or rva < MIN_RVA or rva in NOT_A_START:
             refused[rva] = 'not-a-function-start'
+        elif fn.get('outside_text'):
+            refused[rva] = 'outside-text'
         elif fn.get('kind') not in ON_DEMAND_KINDS or not fn.get('size'):
             refused[rva] = 'not-an-ordinary-function'
         elif (fn.get('v2') or {}).get('verdict') not in VERDICT_RANK:
@@ -248,10 +259,52 @@ def select_on_demand(metadata, known, extra, retained=()):
     kept = set()
     for rva in retained:
         fn = metadata.get(rva)
-        if rva not in known and fn and fn.get('kind') in ON_DEMAND_KINDS and fn.get('size') \
-                and (fn.get('v2') or {}).get('verdict') in VERDICT_RANK:
+        if rva in known:
+            continue
+        # A row this host's table does not have at all was published from another operator's table (one built
+        # after a missed-function pass, say); dropping it would take the hash away from the PR that claims it.
+        # A row the table has and no longer supports is dropped, as before.
+        if fn is None or (not fn.get('outside_text') and fn.get('kind') in ON_DEMAND_KINDS and fn.get('size')
+                          and (fn.get('v2') or {}).get('verdict') in VERDICT_RANK):
             kept.add(rva)
     return sorted(set(fresh) | kept), refused
+
+
+def published_sizes(root):
+    """{rva: size} of the rows in the published offered list; {} when it cannot be read."""
+    try:
+        rows = claimable.sharded_json(root, hashes.OFFERED, 'functions')['functions']
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {row['rva']: row.get('size') or 0 for row in rows}
+
+
+def reviewed_boundaries(root):
+    """{rva: size} of the functions whose boundary REVIEWED records."""
+    try:
+        data = json.loads((Path(root) / REVIEWED).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    if data['build_id'] != contrib.target_manifest(root)['build_id']:
+        raise ValueError(f'{REVIEWED} is for another build')
+    return {int(row['rva'], 16): row['size'] for row in data['functions']}
+
+
+def row_extent(rva, fn, published, pdata, resize=()):
+    """(size, source) of an offered row; (0, None) when nothing knows the function's extent.
+
+    A published size stays, whatever this host's table says: hosts build their tables at different times, and an older
+    one would put back a size another host has corrected. `resize` names the RVAs whose size the table does replace.
+    """
+    table = (fn or {}).get('size') or 0
+    kept = 0 if rva in resize else published.get(rva) or 0
+    if table > 0 and kept in (0, table):
+        return table, 'local-function-table'
+    if kept > 0:
+        return kept, 'published-row'
+    if rva in resize and published.get(rva):
+        return published[rva], 'published-row'
+    return (pdata[rva], 'single-pdata-entry') if rva in pdata else (0, None)
 
 
 def retained_on_demand(root):
@@ -264,13 +317,15 @@ def retained_on_demand(root):
 
 
 def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slice_size=SLICE, reserved=(), extra=(),
-            rva_range=None):
+            rva_range=None, resize=()):
     target=contrib.target_manifest(root)
     if hashes.digest(image_bytes)!=target['image_sha256']:
         raise ValueError('image differs from pinned build')
     progress=contrib.inventory(root)
     known={f['rva']:f for f in progress['functions']}
-    metadata={f['rva']:f for f in map(json.loads,function_table.read_text().splitlines())}
+    metadata={f['rva']:f for f in map(json.loads,function_table.read_text().splitlines()) if f['rva'] not in NOT_A_START}
+    reviewed=reviewed_boundaries(root)
+    metadata.update((r,dict(rva=r,size=n,kind='ordinary',v2=dict(verdict='caution'))) for r,n in reviewed.items())
     image=PeImage(image_bytes);pdata={a:b-a for a,b,_ in image.runtime_functions()}
     selected=[c for c in claims if not c.get('pull_request') and c.get('build_id')==target['build_id']]
     wanted=set()
@@ -282,14 +337,18 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
     next_|=set(classes)
     claimed=len(wanted)
     on_demand,refused=select_on_demand(metadata,known,extra,retained_on_demand(root))
-    on_demand=set(on_demand)-wanted-set(classes)
+    # a claimed row keeps the mark: without it the row, and its hash, would go when the claim lapses
+    on_demand=(set(on_demand)|reviewed.keys()-known.keys())-set(classes)  # a reviewed function is always offered
     wanted|=on_demand
     rows=[];unresolved=[]
-    for rva in sorted((wanted|next_)-known.keys()):
+    published=published_sizes(root)
+    offered=(wanted|next_)-known.keys()-NOT_A_START  # a claim or the published list may still name one
+    if set(resize)-offered:
+        raise ValueError('--resize names no offered function: '+', '.join(hex(r) for r in sorted(set(resize)-offered)))
+    for rva in sorted(offered):
         fn=metadata.get(rva)
-        if fn and fn.get('size',0)>0:size,source=fn['size'],'local-function-table'
-        elif rva in pdata:size,source=pdata[rva],'single-pdata-entry'
-        else:unresolved.append(rva);continue
+        size,source=(reviewed[rva],'reviewed-boundary') if rva in reviewed else row_extent(rva,fn,published,pdata,resize)
+        if not size:unresolved.append(rva);continue
         image.read(rva,size,'offered target boundary')
         rows.append(dict(rva=rva,size=size,extent_source=source,**({'class':classes[rva]} if classes.get(rva) else {}),
                          **({'window':True} if rva in classes else {}),
@@ -317,13 +376,15 @@ def main(argv=None):
                    help='a --reserved-dir with no file written for this many hours stops reserving; 0 keeps every plan')
     p.add_argument('--range',dest='rva_range',type=lambda v:tuple(int(x,0) for x in v.split('-')),
                    help='LOW-HIGH: offer every qualifying function with LOW <= RVA < HIGH, ignoring the low-water mark')
-    p.add_argument('--extra-rva',action='append',default=[],type=lambda v:int(v,0),
-                   help='RVA an open PR claims that has no row yet; published when it is a real function start (repeatable)')
+    p.add_argument('--extra-rva',action='extend',default=[],type=lambda v:[int(x,0) for x in v.split(',')],
+                   help='RVA, or comma-separated RVAs, an open PR claims that have no row yet; published when they are real function starts (repeatable)')
+    p.add_argument('--resize',action='append',default=[],type=lambda v:int(v,0),
+                   help='published RVA whose size the function table replaces; otherwise a published size stays (repeatable)')
     a=p.parse_args(argv)
     ctx=contrib.Ctx(repo=ROOT,interactive=False)
     index=ctx.github().open_items(refresh=True)
     reserved=reserved_rvas(a.reserved_dir,a.plan_idle_hours or None)
-    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range)
+    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range,a.resize)
     claimable.write_sharded(ROOT,hashes.OFFERED,output,'functions',claimable.OFFERED_ROWS)
     import target_facts  # the sidecar must follow the list it describes
     target_facts.write(ROOT,target_facts.build(ROOT))

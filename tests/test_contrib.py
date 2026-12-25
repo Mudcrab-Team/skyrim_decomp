@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import contrib  # noqa: E402
+import progress_io  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import synthetic_pecoff as sp  # noqa: E402
 
@@ -31,7 +32,7 @@ SHARD_TEST_CLASSES = True
 STUB = json.dumps([sys.executable, str(ROOT / 'tests' / 'stub_cl.py')])
 TARGET = json.loads((ROOT / 'builds/target.json').read_text())
 # A function still open for claims; the inventory changes as functions are accepted.
-MAPPED = next(f['rva'] for f in json.loads((ROOT / 'data/progress.json').read_text())['functions']
+MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['functions']
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or ''))
 
 
@@ -59,6 +60,8 @@ class FakeGitHub:
         return 'gh' if self.can_create else None
 
     def api(self, path):
+        if path.startswith(f'repos/{self.repo}/pulls?'):
+            return []
         assert path == f'repos/{self.repo}'
         return {'permissions': {'push': False}}
 
@@ -97,6 +100,7 @@ class Base(unittest.TestCase):
         kw.setdefault('interactive', False)
         kw.setdefault('as_json', True)
         kw.setdefault('private', self.private)
+        kw.setdefault('github', FakeGitHub())
         return contrib.Ctx(**kw)
 
 
@@ -139,7 +143,9 @@ class LocalDirectoryTests(Base):
                           subprocess.CompletedProcess(cmd, 0, '', ''))
         contrib.fetch_sources(ctx, {'Example/Headers': ('.local/sources/headers', 'abc1234', 'MIT')})
         self.assertTrue(calls)
-        self.assertTrue(all(kw['cwd'] == ctx.local / 'sources/headers' for _, kw in calls))
+        # A first clone is made beside its place in the shared store, then moved there.
+        self.assertEqual({kw['cwd'].parent for _, kw in calls}, {ctx.local / 'sources'})
+        self.assertEqual([p.name for p in (ctx.local / 'sources').iterdir()], ['headers'])
         self.assertTrue(all(kw['env']['SR_LOCAL_DIR'] == str(self.tmp) for _, kw in calls))
 
     def test_sibling_pointers_are_generic_when_requested(self):
@@ -607,21 +613,43 @@ class SkeletonTests(Base):
 
 
 class IntakeTests(Base):
+    _template_root = None
+    _template_repo = None
+    _skeleton = None
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        temp_root = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls._template_root = temp_root
+        cls._template_repo = Path(temp_root.name) / 'repo'
+
+        def cleanup():
+            temp_root.cleanup()
+            cls._template_root = None
+            cls._template_repo = None
+        cls.addClassCleanup(cleanup)
+
+        for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md', 'licenses/CommonLibSSE-NG.txt'):
+            (cls._template_repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, cls._template_repo / rel)
+        for args in (('init', '-q'),
+                     ('config', 'core.fsmonitor', 'false'),
+                     ('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'empty'),
+                     ('add', '.'),
+                     ('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base')):
+            subprocess.run(['git', *args], cwd=cls._template_repo, check=True, capture_output=True)
+        fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == 0x1de5e0)
+        cls._skeleton = filled_skeleton(fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
+
     def git(self, *args):
         subprocess.run(['git', *args], cwd=self.repo, check=True, capture_output=True)
 
     def setUp(self):
         super().setUp()
         self.repo = self.tmp / 'repo'
-        for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md', 'licenses/CommonLibSSE-NG.txt'):
-            (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(ROOT / rel, self.repo / rel)
-        self.git('init', '-q')
-        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'empty')
-        self.git('add', '.')
-        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base')
-        fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == 0x1de5e0)
-        h, cpp = filled_skeleton(fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
+        shutil.copytree(self._template_repo, self.repo)
+        h, cpp = self._skeleton
         (self.repo / 'reconstruction/forms').mkdir(parents=True)
         (self.repo / 'reconstruction/forms/TESActorBaseData.h').write_text(h)
         (self.repo / 'reconstruction/forms/TESActorBaseData.cpp').write_text(cpp)
@@ -643,6 +671,42 @@ class IntakeTests(Base):
         text = '\n'.join(problems)
         self.assertIn('tools/x.py:1: outside contributor scope', text)
         self.assertIn('file-size-cap', text)
+
+    def test_a_refused_comment_already_at_the_base_does_not_block(self):
+        cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
+        cpp.write_text(cpp.read_text() + '// Drafted by claude-x.\n')
+        self.commit()
+        cpp.write_text(cpp.read_text() + '// Reads the flag.\n')
+        self.commit()
+        ctx = self.ctx(repo=self.repo)
+        self.assertEqual(contrib.intake_problems(ctx, 'HEAD~1', 'HEAD'), [])
+        self.assertTrue(any('R40' in p for p in contrib.intake_problems(ctx, 'HEAD~2', 'HEAD')))
+        # Main drops the comment after the branch left it: the branch still did not add it.
+        self.git('branch', '-q', 'work')
+        self.git('switch', '-q', '-c', 'upstream', 'HEAD~1')
+        cpp.write_text(cpp.read_text().replace('// Drafted by claude-x.\n', ''))
+        self.commit()
+        self.git('switch', '-q', 'work')
+        self.assertEqual(contrib.intake_problems(ctx, 'upstream', 'HEAD'), [])
+        rows = [('M', 'reconstruction/forms/TESActorBaseData.cpp')]
+        tree = subprocess.run(['git', 'rev-parse', 'HEAD^{tree}'], cwd=self.repo, check=True, capture_output=True,
+                              text=True).stdout.strip()
+        for head in (None, tree):
+            problems = contrib.intake_problems(ctx, 'upstream', head, files=rows)
+            self.assertFalse([p for p in problems if 'R40' in p], head)
+
+    def test_deleting_a_unit_names_the_route_that_allows_it(self):
+        self.commit()
+        self.git('rm', '-q', 'reconstruction/forms/TESActorBaseData.h', 'reconstruction/forms/TESActorBaseData.cpp')
+        self.commit()
+        problems = contrib.intake_problems(self.ctx(repo=self.repo), 'HEAD~1', 'HEAD')
+        self.assertEqual(len(problems), 2)
+        for problem in problems:
+            self.assertRegex(problem, r'^reconstruction/forms/TESActorBaseData\.(h|cpp):1: delete a unit file in a pull '
+                                      r'request of its own')
+            self.assertIn('"Deletion-only PRs"', problem)
+            self.assertTrue(problem.endswith('; fix: restore the file here and follow that section'), problem)
+        self.assertIn('\n## Deletion-only PRs\n', (ROOT / 'docs/contributing-agent.md').read_text(encoding='utf-8'))
 
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
         cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
@@ -704,6 +768,38 @@ class CompareTests(Base):
         text = json.dumps({k: v for k, v in data.items() if k != 'private_dir'})
         self.assertNotIn(sp.CODE.hex()[:16], text)
 
+    def test_a_helper_named_for_another_function_is_advised_without_changing_the_verdict(self):
+        # The same object each time but for the helper's name, hinted to the callee the target really calls.
+        other = f'Helper_{sp.LAYOUT[sp.OTHER_CALLEE]:x}'
+        right = f'Helper_{sp.LAYOUT[sp.CALLEE]:x}'
+        known = {'functions': [{'rva': rva, 'status': 'matched'} for rva in (sp.LAYOUT[sp.CALLEE],
+                                                                             sp.LAYOUT[sp.OTHER_CALLEE])]}
+        tdir = self.private / 'tasks/contrib-synthetic'
+        stub_object = self.tmp / 'renamed.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(stub_object)
+
+        for name, want in ((right, []), ('Helper_abcdef', []), (other, [other])):
+            relocs = tuple((off, name if sym == sp.CALLEE else sym, kind) for off, sym, kind in sp.RELOCS)
+            with unittest.mock.patch.object(sp, 'CALLEE', name):  # the object's symbol table takes the name too
+                stub_object.write_bytes(sp.coff_object(relocs=relocs))
+            (tdir / 'bind-hints.json').write_text(json.dumps({name: hex(sp.LAYOUT[sp.CALLEE])}))
+            with unittest.mock.patch.object(contrib, 'inventory', return_value=known):
+                code, data, nxt = contrib.run_compare(self.ctx_, 'contrib-synthetic', retry=False)
+                self.assertEqual((code, data['functions'][0]['result']), (contrib.OK, 'pass'), data)
+                self.assertIn('submit', nxt)
+                self.assertEqual([line.split()[5] for line in data['name_advisories']], want)
+                self.assertEqual([line for line in self.ctx_.log if line.startswith('name advisory')][-1:],
+                                 data['name_advisories'])
+                # preflight's source: the same task, its kept candidate and map, and no image.
+                task = json.loads((tdir / 'task.json').read_text())
+                candidate = sorted((tdir / 'runs').glob('*/candidate.obj'))[-1]
+                ctx = self.ctx(repo=self.repo, env={})
+                self.assertEqual(contrib.helper_name_advisories(ctx, self.repo, tdir, task, candidate),
+                                 data['name_advisories'])
+        (line,) = data['name_advisories']
+        self.assertIn(f'ends in {sp.LAYOUT[sp.OTHER_CALLEE]:#x}', line)
+        self.assertIn(f'bound to {sp.LAYOUT[sp.CALLEE]:#x}', line)
+
     def test_compare_records_phase_timings_in_a_private_log(self):
         code, data, _ = contrib.run_compare(self.ctx_, 'contrib-synthetic')
         self.assertEqual(code, contrib.OK, data)
@@ -736,6 +832,47 @@ class CompareTests(Base):
             self.assertEqual(contrib.main(['bind'], ctx=self.ctx_), contrib.OK)
         self.assertEqual(json.loads(output.getvalue())['task'], data['task'])
 
+    def test_a_claimed_function_outside_the_task_is_named(self):
+        path = self.private / 'tasks/contrib-synthetic/task.json'
+        task = json.loads(path.read_text())
+        unit = self.repo / task['compiled']
+        contrib.run_compare(self.ctx_)
+        self.assertFalse(any('not compared' in line for line in self.ctx_.log))
+        unit.write_text('// 0x7f0010 Synthetic::Other\n' + unit.read_text())
+        self.assertEqual(contrib.uncompared_claims(self.repo, task), [])  # no inventory here
+        row = {'rva': 0x7f0010, 'status': 'mapped'}
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [row]}):
+            contrib.run_compare(self.ctx_)
+        self.assertTrue(any('not compared: 0x7f0010 ' in line for line in self.ctx_.log))
+        for status, want in (('matched', []), ('mapped', [0x7f0010])):
+            with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [dict(row, status=status)]}):
+                self.assertEqual(contrib.uncompared_claims(self.repo, task), want)
+
+    def test_exception_table_numbers_are_shown_on_the_screen_only(self):
+        real = contrib.compare_function
+
+        def differs(*args):
+            return dict(real(*args), result='fail', reason='eh-data-mismatch', eh_note='FuncInfo.n_ip_map is 6 here')
+        for as_json, redact, shown in ((False, False, True), (True, False, False), (False, True, False)):
+            self.ctx_.as_json, self.ctx_.redact = as_json, redact
+            output = io.StringIO()
+            with unittest.mock.patch.object(contrib, 'compare_function', differs), contextlib.redirect_stdout(output):
+                _code, data, _next = contrib.run_compare(self.ctx_, retry=False)
+            self.assertEqual('n_ip_map is 6' in output.getvalue(), shown)
+            self.assertNotIn('n_ip_map is 6', json.dumps(data) + ' '.join(self.ctx_.log))
+            for path in self.private.rglob('*summary.json'):
+                self.assertNotIn('n_ip_map is 6', path.read_text())
+
+    def test_eh_field_note_reads_two_numbers_or_nothing(self):
+        diag = self.tmp / 'diag.json'
+        for raw, want in (({'field': 'FuncInfo.n_ip_map', 'candidate': 6, 'target': 8},
+                           'FuncInfo.n_ip_map is 6 in the candidate and 8 in the target'),
+                          ({'field': 'x', 'candidate': 0xffffffff, 'target': 0}, 'x is -1 in the candidate and 0 in the target'),
+                          ({'field': 'x'}, None), ({'candidate': 'aa', 'target': 'bb'}, None), (None, None)):
+            diag.write_text(json.dumps({'raw': raw}))
+            self.assertEqual(contrib.eh_field_note(diag), want)
+        self.assertIsNone(contrib.eh_field_note(self.tmp / 'absent.json'))
+
     def test_recompiling_the_same_source_does_not_charge_an_attempt(self):
         for _ in range(2):
             code, data, _ = contrib.run_compare(self.ctx_)
@@ -743,6 +880,14 @@ class CompareTests(Base):
             self.assertEqual(data['functions'][0]['attempts'], 1)
         self.assertEqual(data['run'], 2)
 
+
+    def test_a_model_without_a_give_up_record_is_refused(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        for command, needle in ((['release', rva], '--category'), (['note', '--rva', rva], '--draft-from')):
+            args = contrib.parser().parse_args([*command, '--model', 'other-model-1'])
+            with self.assertRaises(contrib.Stop) as stop:
+                contrib.COMMANDS[command[0]](self.ctx_, args)
+            self.assertIn(needle, stop.exception.message)
 
     def test_note_bundles_declarations_and_compare_scores_the_public_draft(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])
@@ -762,8 +907,11 @@ class CompareTests(Base):
             self.assertEqual(contrib.main(['note', '--rva', rva, '--draft-from', str(source),
                                           '--category', 'other', '--tried', 'changed a return value',
                                           '--still-differs', 'return value differs',
-                                          '--suspected-cause', 'a constant differs',
+                                          '--suspected-cause', 'a constant differs', '--model', 'other-model-1',
                                           '--best-distance', '1'], ctx=self.ctx_), contrib.OK)
+        self.assertTrue(any('recorded model: other-model-1 (from --model)' in line for line in self.ctx_.log))
+        record = next((self.repo / 'data/giveups').glob(f'*/{rva[2:]}.json')).read_text()
+        self.assertIn('other-model-1', record)
         shutil.rmtree(snapshot)
         shutil.rmtree(self.repo / 'reconstruction/forms')
         shutil.rmtree(self.private / 'tasks')
@@ -952,6 +1100,29 @@ class TaskRoutingTests(Base):
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
 
+    def test_start_refuses_a_fresh_claim_by_someone_else(self):
+        fn = {'id': 'toy-fn', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        when = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+        claim = {'number': 7, 'title': 'claim 0x22', 'url': 'https://github.com/x/y/issues/7',
+                 'author': 'someone', 'updated_at': when, 'pull_request': False}
+        before = (self.repo / self.large).read_text()
+        ctx = self.ctx(repo=self.repo, github=FakeGitHub({0x22: [claim]}))
+        args = contrib.parser().parse_args(['start', '0x22', '--no-branch'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])):
+            with self.assertRaises(contrib.Stop) as stopped:
+                contrib.start(ctx, args)
+        self.assertEqual(stopped.exception.code, contrib.CLAIMED)
+        self.assertIn('#7', stopped.exception.message)
+        self.assertFalse((self.private / 'tasks').exists())
+        self.assertEqual((self.repo / self.large).read_text(), before)
+
     def test_start_never_waits_for_input_on_a_terminal(self):
         # An agent harness on a pseudo-terminal looks interactive; a prompt there waited 14 hours.
         fn = {'id': 'toy-free', 'build_id': 'toy', 'rva': 0x1234, 'size': 1, 'name': 'RunExample',
@@ -1071,7 +1242,7 @@ class TaskRoutingTests(Base):
 
         def run(argv, **_kw):
             calls.append(argv[1:3])
-            return subprocess.CompletedProcess(argv, 0, stdout='octocat\n' if argv[1] == 'api' else '', stderr='')
+            return subprocess.CompletedProcess(argv, 0, stdout='{"login": "octocat"}' if argv[1] == 'api' else '', stderr='')
 
         with unittest.mock.patch.object(self.ctx_, 'run', side_effect=run), \
                 unittest.mock.patch.object(self.ctx_, 'which', return_value='/bin/gh'):
@@ -1130,25 +1301,61 @@ class SubmitTests(Base):
 
     RVA = 0x1de5e0
     SECRETS = ('SECRET-DETAIL-TEXT', '+0x9', 'SECRET-BIND-LINE', '/private/abs/dir')
+    _template_root = None
+    _template_repo = None
+    _fn = None
+    _skeleton = None
+    _digest = None
+    _recipe_sha256 = None
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        temp_root = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls._template_root = temp_root
+        cls._template_repo = Path(temp_root.name) / 'repo'
+
+        def cleanup():
+            temp_root.cleanup()
+            cls._template_root = None
+            cls._template_repo = None
+        cls.addClassCleanup(cleanup)
+
+        for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md',
+                    '.github/PULL_REQUEST_TEMPLATE/function.md'):
+            (cls._template_repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, cls._template_repo / rel)
+        for args in (('init', '-q', '-b', 'contrib/synthetic'),
+                     ('config', 'core.fsmonitor', 'false'),
+                     ('config', 'user.name', 'Synthetic Contributor'),
+                     ('config', 'user.email', 'contributor@example.invalid'),
+                     ('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git'),
+                     ('add', '.'),
+                     ('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base')):
+            subprocess.run(['git', *args], cwd=cls._template_repo, check=True, capture_output=True)
+        cls._fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == cls.RVA)
+        cls._skeleton = filled_skeleton(cls._fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
+        unit_cpp = 'reconstruction/forms/TESActorBaseData.cpp'
+        stage = Path(temp_root.name) / 'digest'
+        (stage / 'reconstruction/forms').mkdir(parents=True)
+        (stage / 'reconstruction/forms/TESActorBaseData.h').write_text(cls._skeleton[0])
+        (stage / unit_cpp).write_text(cls._skeleton[1])
+        from source_digest import include_closure
+        from digest_v2 import tu_digest
+        cls._digest = tu_digest(stage, include_closure(stage, unit_cpp))
+        cls._recipe_sha256 = hashlib.sha256((cls._template_repo / contrib.DEFAULT_RECIPE).read_bytes()).hexdigest()
 
     def git(self, *args):
         return subprocess.run(['git', *args], cwd=self.repo, check=True, capture_output=True, text=True).stdout
 
     def setUp(self):
         super().setUp()
+        # The temporary repository has no tools/ to compare with upstream main; test_submit_guard covers stale_tools.
+        self.enterContext(unittest.mock.patch('contrib.stale_tools', return_value=''))
         self.repo = self.tmp / 'repo'
-        for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md',
-                    '.github/PULL_REQUEST_TEMPLATE/function.md'):
-            (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(ROOT / rel, self.repo / rel)
-        self.git('init', '-q')
-        self.git('config', 'user.name', 'Synthetic Contributor')
-        self.git('config', 'user.email', 'contributor@example.invalid')
-        self.git('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git')
-        self.git('add', '.')
-        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base')
-        fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == self.RVA)
-        h, cpp = filled_skeleton(fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
+        shutil.copytree(self._template_repo, self.repo)
+        fn = dict(self._fn)
+        h, cpp = self._skeleton
         self.unit = ['reconstruction/forms/TESActorBaseData.h', 'reconstruction/forms/TESActorBaseData.cpp']
         (self.repo / 'reconstruction/forms').mkdir(parents=True)
         (self.repo / self.unit[0]).write_text(h)
@@ -1160,13 +1367,10 @@ class SubmitTests(Base):
                      'functions': [{'rva': f'0x{self.RVA:x}', 'size': fn['size'], 'symbol': 'x',
                                     'community_name': fn['name']}],
                      'contrib': {'practice': False, 'unit': self.unit}}
-        from source_digest import include_closure
-        from digest_v2 import tu_digest
-        digest = tu_digest(self.repo, include_closure(self.repo, self.unit[1]))
         self.summary = {
-            'task': self.tdir.name, 'run': 1, 'unit': self.unit[1], 'source_revision': digest,
+            'task': self.tdir.name, 'run': 1, 'unit': self.unit[1], 'source_revision': self._digest,
             'recipe': contrib.DEFAULT_RECIPE, 'compiler': 'pinned',
-            'recipe_sha256': hashlib.sha256((self.repo / contrib.DEFAULT_RECIPE).read_bytes()).hexdigest(),
+            'recipe_sha256': self._recipe_sha256,
             'image_sha256_pinned': True, 'comparator': {'version': 'x'}, 'contract_version': 2, 'practice': False,
             'functions': [{'rva': f'0x{self.RVA:x}', 'name': fn['name'], 'result': 'pass', 'reason': 'all-checks-passed',
                            'detail': self.SECRETS[0], 'hint': 'h', 'first_mismatch': self.SECRETS[1],
@@ -1185,8 +1389,18 @@ class SubmitTests(Base):
             return subprocess.CompletedProcess(cmd, 0, '', '')
         return subprocess.run(cmd, **kw)
 
+    def fake(self, gh=None, **kw):
+        """A FakeGitHub where the author holds an old claim issue on every function of the task (claim first)."""
+        gh = gh or FakeGitHub(**kw)
+        old = (datetime.now(timezone.utc) - timedelta(hours=5)).isoformat().replace('+00:00', 'Z')
+        for fn in self.task['functions']:
+            gh.items.setdefault(int(fn['rva'], 16), []).append({
+                'number': 7, 'title': 'claim: x', 'url': 'https://github.com/x/y/issues/7', 'author': 'me',
+                'assignees': ['me'], 'created_at': old, 'updated_at': old, 'pull_request': False})
+        return gh
+
     def submit(self, gh=None, *extra, env=None):
-        ctx = self.ctx(repo=self.repo, github=gh or FakeGitHub(), runner=self.runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(gh), runner=self.runner,
                        env=dict({'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)}, **(env or {})))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -1196,6 +1410,13 @@ class SubmitTests(Base):
     def state(self):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
+
+    def test_a_hand_written_virtual_table_blocks(self):
+        with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:
+            code, out = self.submit()
+        self.assertNotEqual(code, 0)
+        self.assertIn('x.cpp: a table', out['blockers'])
+        self.assertEqual([task['compiled'] for _tdir, task in check.call_args.args[1]], [self.unit[1]])
 
     def test_dry_run_is_clean_and_writes_no_git_state(self):
         before = self.state()
@@ -1227,6 +1448,17 @@ class SubmitTests(Base):
         code, out = self.submit(gh)
         self.assertEqual(code, contrib.FAILED)
         return '\n'.join(out['blockers'])
+
+    def test_more_functions_than_the_pr_cap_block_unless_one_unit_already_has_them(self):
+        with unittest.mock.patch('contrib_publication.PR_FUNCTIONS', 0):
+            self.assertIn('1 functions, over the limit of 0 per PR', self.blockers())
+            self.git('add', *self.unit)
+            self.git('commit', '-q', '-m', 'the unit is on the base')
+            (self.repo / self.unit[1]).write_text((self.repo / self.unit[1]).read_text() + '// again\n')
+            self.assertNotIn('over the limit', '\n'.join(self.submit()[1]['blockers']))
+            self.task['functions'].append(dict(self.task['functions'][0], rva='0x1de700'))  # new to the unit
+            self.write()
+            self.assertIn('1 functions, over the limit of 0 per PR', '\n'.join(self.submit()[1]['blockers']))
 
     def test_a_recipe_that_changed_since_the_compare_blocks(self):
         self.summary['recipe_sha256'] = 'ab' * 32
@@ -1286,7 +1518,7 @@ class SubmitTests(Base):
     def test_other_staged_files_stop_a_real_submit(self):
         (self.repo / 'notes.txt').write_text('x\n')
         self.git('add', 'notes.txt')
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(), runner=self.runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(), runner=self.runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -1373,6 +1605,7 @@ class FollowUpTests(Base):
 
     def test_area_must_be_a_plain_directory_name(self):
         ctx = self.ctx(env={'PATH': ''})
+        self.assertIsInstance(ctx.github(), FakeGitHub)
         for bad in ('../tools', 'Forms', 'a/b', ''):
             args = contrib.parser().parse_args(['start', f'0x{MAPPED:x}', '--area', bad])
             with self.assertRaises(contrib.Stop) as cm:
@@ -1416,6 +1649,17 @@ class FollowUpTests(Base):
         stop, seen = self._bare_entry_start('--class', 'TESObjectCELL', name='TESObjectCell::GetValue')
         self.assertTrue(seen.get('named'), stop.message)
         self.assertEqual(seen['class'], 'TESObjectCELL')
+
+    def test_start_names_the_namespace_prefix_and_the_class_option_that_resolves_it(self):
+        stop, seen = self._bare_entry_start(name='P2061::Example::GetValue')
+        self.assertIn('P2061::Example::GetValue has a namespace', stop.message)
+        self.assertIn('start 0x2c5ce0 --class Example', stop.next_action)
+        self.assertNotIn('named', seen)
+        stop, seen = self._bare_entry_start(name='Example::handler::GetValue')  # --class would refuse `handler`
+        self.assertIn('--class <ClassName>', stop.next_action)
+        stop, seen = self._bare_entry_start('--class', 'Example', name='P2061::Example::GetValue')
+        self.assertTrue(seen.get('named'), stop.message)
+        self.assertEqual(seen['class'], 'Example')
 
     def test_start_explains_why_class_does_not_apply_to_a_named_free_function(self):
         stop, seen = self._bare_entry_start('--class', 'TESObjectCELL', name='RunExample')
@@ -1545,7 +1789,311 @@ class FollowUpTests(Base):
                 unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
             code, data, nxt = contrib.cmd_go(self.ctx(), args)
         self.assertTrue(data['resumed'])
+        self.assertFalse(data['passed'])
+        self.assertIn('compare contrib-a', nxt)
         claim.assert_not_called()
+
+    def test_go_resumes_a_batch_as_one_submit(self):
+        # A batch in progress must not get a per-task `submit <task>` hint: that opens a single-function PR.
+        for first_submitted in (True, False):
+            with self.subTest(first_submitted=first_submitted):
+                shutil.rmtree(self.private / 'tasks', ignore_errors=True)
+                names = (['contrib-0'] if first_submitted else []) + ['contrib-a', 'contrib-b']
+                for name in names:
+                    d = self.private / 'tasks' / name
+                    d.mkdir(parents=True)
+                    contrib_fields = {'practice': False, 'unit': ['x']}
+                    if name == 'contrib-0':
+                        contrib_fields['submitted'] = 'contrib/first'
+                    (d / 'task.json').write_text(json.dumps({'task_id': name, 'compiled': f'reconstruction/{name}.cpp',
+                                                             'contrib': contrib_fields}))
+                    (d / 'last-compare.json').write_text(json.dumps({'functions': [{'result': 'pass'}]}))
+                with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                        unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+                    code, data, nxt = contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go']))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual((data['resumed'], data['batch'], data['tasks']), (True, True, ['contrib-a', 'contrib-b']))
+                self.assertIn('submit --all-dirty --dry-run', nxt)
+                self.assertNotIn('submit contrib-', nxt)
+                claim.assert_not_called()
+
+        # One open task after a submitted first function is part of a batch too.
+        shutil.rmtree(self.private / 'tasks')
+        d = self.private / 'tasks' / 'contrib-0'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-0', 'compiled': 'reconstruction/0.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x'], 'submitted': 'b'}}))
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/a.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x']}}))
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)):
+            _code, data, nxt = contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go']))
+        self.assertTrue(data['batch'])
+        self.assertIn('submit --all-dirty --dry-run', nxt)
+
+    def test_go_sends_a_passed_first_function_to_submit(self):
+        # docs/go.md step 4: a first function that passes ships as its own PR, so `go` must not say "edit".
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/forms/A.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x']}}))
+        args = contrib.parser().parse_args(['go'])
+        for results, passed in ((['pass'], True), (['pass', 'fail'], False), ([], False)):
+            with self.subTest(results=results):
+                (d / 'last-compare.json').write_text(json.dumps({'functions': [{'result': r} for r in results]}))
+                with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                        unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+                    code, data, nxt = contrib.cmd_go(self.ctx(), args)
+                self.assertEqual((code, data['resumed'], data['passed']), (contrib.OK, True, passed))
+                self.assertIn('submit contrib-a --dry-run' if passed else 'compare contrib-a', nxt)
+                claim.assert_not_called()
+
+    def test_go_sends_a_returning_contributor_to_a_batch(self):
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/forms/A.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x'],
+                                                             'submitted': 'contrib/a'}}))
+        args = contrib.parser().parse_args(['go'])
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                unittest.mock.patch.object(contrib, 'cmd_next') as nxt, \
+                unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+            code, data, hint = contrib.cmd_go(self.ctx(), args)
+        self.assertEqual(code, contrib.OK)
+        self.assertTrue(data['batch'])
+        self.assertIn('claim --list', hint)
+        nxt.assert_not_called()
+        claim.assert_not_called()
+        # Naming a function still starts that one function.
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                unittest.mock.patch.object(contrib, 'cmd_claim', return_value=(contrib.OK, {'claim': 'u'}, '')), \
+                unittest.mock.patch.object(contrib, 'start', return_value=(contrib.OK, {}, '')) as start:
+            contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go', f'0x{MAPPED:x}']))
+        start.assert_called_once()
+
+    def trim(self, raw, *argv, close='ok', edit='ok', timeline=(), items=None):
+        """Run `claim --trim` against a fake issue. `close`/`edit`: ok, refused (exit 1, nothing changes),
+        lost (the change lands but the response is lost) or, for edit, clobbered (someone else's text lands).
+        `timeline` is the issue's timeline events; `items` the open claims index (FakeGitHub.open_items)."""
+        class TrimGitHub(FakeGitHub):
+            def __init__(self, issue):
+                super().__init__(items)
+                self.issue, self.edited = dict(issue), []
+
+            def api(self, path):
+                if path.startswith(f'repos/{self.repo}/issues/{self.issue["number"]}/timeline?'):
+                    return list(timeline) if path.endswith('page=1') else []
+                assert path == f'repos/{self.repo}/issues/{self.issue["number"]}', path
+                return dict(self.issue)
+
+            def close(self, number, body):
+                self.closed.append(number)
+                if close != 'refused':
+                    self.issue['state'] = 'closed'
+                if close == 'lost':
+                    raise subprocess.TimeoutExpired('gh', 30)
+                return close == 'ok'
+
+            def edit_issue(self, number, title, body):
+                self.edited.append((number, title, body))
+                if edit == 'refused':
+                    raise contrib.Stop(contrib.NETWORK, f'gh issue edit #{number} failed')
+                self.issue['body'] = body if edit != 'clobbered' else self.issue['body']
+                if edit == 'lost':
+                    raise contrib.Stop(contrib.NETWORK, f'gh issue edit #{number} failed')
+                return True
+
+        gh = TrimGitHub(raw)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = contrib.main(['--json', 'claim', '--trim', str(raw['number']), *argv], ctx=self.ctx(github=gh))
+        return code, json.loads(out.getvalue()), gh
+
+    def trim_fixture(self):
+        import claims
+        data = contrib.inventory(ROOT)
+        build = data['target_build_id']
+        other = next(f['rva'] for f in data['functions'] if f['status'] == 'mapped' and f['rva'] != MAPPED)
+        body = claims.body(build, sorted([(MAPPED, MAPPED + 1), (other, other + 1)]), {'functions': []}, 'me')
+        raw = {'number': 5, 'title': f'claim: {build} x (2 functions)', 'body': body, 'state': 'open',
+               'assignees': [{'login': 'me'}], 'user': {'login': 'me'}, 'html_url': 'https://github.com/x/y/issues/5',
+               'updated_at': datetime.now(timezone.utc).isoformat()}
+        return raw, other
+
+    def ledger(self, rows):
+        self.private.mkdir(parents=True, exist_ok=True)
+        (self.private / 'claims.json').write_text(json.dumps(
+            {f'0x{a:x}': {'status': 'published', 'url': f'https://github.com/x/y/issues/{n}'} for a, n in rows.items()}))
+
+    def test_trim_shrinks_an_own_batch_claim_to_what_ships(self):
+        import claims
+        raw, other = self.trim_fixture()
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'# shipped\n0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 5})
+        code, out, gh = self.trim(raw, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertEqual((out['action'], out['kept'], out['released']), ('trimmed', 1, [f'0x{other:x}']))
+        (number, title, text), = gh.edited
+        self.assertEqual(number, 5)
+        self.assertIn('(1 functions)', title)
+        self.assertIn(f'0x{MAPPED:x}', text)
+        self.assertNotIn(f'0x{other:x}', text)
+        self.assertEqual(claims.parse_issue(dict(raw, body=text))['entries'], [(MAPPED, MAPPED + 1)])
+        self.assertEqual(set(contrib.local_claims(self.ctx())), {f'0x{MAPPED:x}'})
+        saved = (self.private / 'claims.json').read_text()
+        self.assertEqual(saved, json.dumps(json.loads(saved), indent=2, sort_keys=True) + '\n')
+
+        # A part of a split claim keeps its "(part i of n)" suffix.
+        part = dict(raw, title=raw['title'] + ' (part 2 of 3)')
+        code, out, gh = self.trim(part, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertTrue(gh.edited[0][1].endswith(' (part 2 of 3)'), gh.edited[0][1])
+
+        # --trim keeps listed RVAs only; a class or range selector is refused before any GitHub call.
+        for selector in (['--class', 'NiAVObject'], ['--range', f'0x{MAPPED:x}-0x{MAPPED + 16:x}']):
+            with self.subTest(selector=selector[0]):
+                code, out, gh = self.trim(raw, '--list', str(keep), *selector)
+                self.assertEqual(code, contrib.USAGE)
+                self.assertIn('--class or --range', out['error'])
+                self.assertEqual((gh.edited, gh.closed), ([], []))
+
+        code, out, gh = self.trim(raw, f'0x{MAPPED + 2:x}')
+        self.assertEqual(code, contrib.USAGE)
+        self.assertIn('does not hold', out['error'])
+        self.assertEqual(gh.edited, [])
+
+        code, out, gh = self.trim(raw)
+        self.assertEqual(code, contrib.USAGE)
+        self.assertEqual((gh.edited, gh.closed), ([], []))
+
+        foreign = dict(raw, assignees=[{'login': 'someone'}], user={'login': 'someone'})
+        code, out, gh = self.trim(foreign, '--list', str(keep))
+        self.assertEqual(code, contrib.USAGE)
+        self.assertIn('not your claim', out['error'])
+        self.assertEqual(gh.edited, [])
+
+    def test_trim_changes_the_ledger_only_after_github_confirms(self):
+        raw, other = self.trim_fixture()
+        keep, empty = self.tmp / 'keep.txt', self.tmp / 'empty.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        empty.write_text('')
+        both = {f'0x{MAPPED:x}', f'0x{other:x}'}
+        for args, kw, code, action in (
+                ((empty,), dict(close='ok'), contrib.OK, 'closed'),
+                ((empty,), dict(close='refused'), contrib.FAILED, None),   # review finding 1
+                ((empty,), dict(close='lost'), contrib.OK, 'closed'),      # landed; no blind repeat
+                ((keep,), dict(edit='refused'), contrib.NETWORK, None),
+                ((keep,), dict(edit='lost'), contrib.OK, 'trimmed'),
+                ((keep,), dict(edit='clobbered'), contrib.FAILED, None)):
+            with self.subTest(**kw, list=args[0].name):
+                self.ledger({MAPPED: 5, other: 5})
+                got, out, gh = self.trim(raw, '--list', str(args[0]), **kw)
+                self.assertEqual(got, code, out)
+                self.assertLessEqual(len(gh.closed) + len(gh.edited), 1)
+                if action is None:
+                    self.assertEqual(set(contrib.local_claims(self.ctx())), both)
+                else:
+                    self.assertEqual(out['action'], action)
+                    self.assertNotIn(f'0x{other:x}', contrib.local_claims(self.ctx()))
+
+    def test_trim_keeps_local_rows_of_another_issue(self):
+        # Review finding 4: a released address whose local row points to another claim stays for reconciliation.
+        raw, other = self.trim_fixture()
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 9})
+        code, out, _gh = self.trim(raw, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertEqual(out['local_rows_kept'], [f'0x{other:x}'])
+        self.assertIn('issues/9', contrib.local_claims(self.ctx())[f'0x{other:x}']['url'])
+
+    def test_trim_keeps_nothing_someone_else_now_holds(self):
+        # The rewritten body renews the issue, even a lapsed one, so it may not re-list what another
+        # contributor took over on its timeline or holds in a fresh claim or open pull request.
+        raw, other = self.trim_fixture()
+        raw = dict(raw, updated_at=(datetime.now(timezone.utc) - timedelta(days=3)).isoformat())
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 5})
+        takeover = {'event': 'commented', 'created_at': datetime.now(timezone.utc).isoformat(),
+                    'body': f'<!-- skyrim-claim-takeover-v1 0x{MAPPED:x}-0x{MAPPED + 1:x} -->'}
+        code, out, gh = self.trim(raw, '--list', str(keep), timeline=[takeover])
+        self.assertEqual(code, contrib.CLAIMED, out)
+        self.assertIn('took it over', out['error'])
+        self.assertEqual((gh.edited, gh.closed), ([], []))
+
+        for rival, blocked in ((item('someone', 0, 9), True), (dict(item('someone', 0, 9), pull_request=True), True),
+                               (item('someone', 3, 9), False), (item('me', 0, 9), False), (item('someone', 0, 5), False)):
+            with self.subTest(rival=rival):
+                code, out, gh = self.trim(raw, '--list', str(keep), items={MAPPED: [rival]})
+                if blocked:
+                    self.assertEqual(code, contrib.CLAIMED, out)
+                    self.assertIn('claimed elsewhere', out['error'])
+                    self.assertEqual(gh.edited, [])
+                    self.assertEqual(set(contrib.local_claims(self.ctx())), {f'0x{MAPPED:x}', f'0x{other:x}'})
+                else:
+                    self.assertEqual(code, contrib.OK, out)
+                    self.assertEqual(len(gh.edited), 1)
+                    self.ledger({MAPPED: 5, other: 5})
+
+        # Releasing everything checks nothing: closing gives functions back and claims none.
+        empty = self.tmp / 'empty.txt'
+        empty.write_text('')
+        code, out, gh = self.trim(raw, '--list', str(empty), timeline=[takeover], items={MAPPED: [item('someone', 0, 9)]})
+        self.assertEqual((code, out['action']), (contrib.OK, 'closed'))
+
+    def test_submission_title_is_short(self):
+        rows = [{'name': f'NiAVObject::F{i}', 'rva': f'0x{0x1000 + i:x}'} for i in range(45)]
+        self.assertEqual(contrib.submission_title(rows), 'Reconstruct 45 NiAVObject functions')
+        mixed = rows[:2] + [{'name': 'Function1234', 'rva': '0x1234'}]
+        self.assertEqual(contrib.submission_title(mixed), 'Reconstruct 3 functions')
+        self.assertEqual(contrib.submission_title(rows[:1]), 'Reconstruct NiAVObject::F0 (0x1000)')
+        self.assertEqual(contrib.submission_title(rows, ' Reconstruct  45 getters '), 'Reconstruct 45 getters')
+        for bad in ('', 'two\nlines', 'x' * 101):
+            with self.assertRaises(contrib.Stop):
+                contrib.submission_title(rows, bad)
+
+    def test_submit_opens_a_contributor_pr_as_a_draft(self):
+        for internal in (False, True):
+            with self.subTest(internal=internal):
+                calls = []
+
+                def runner(cmd, **kw):
+                    calls.append(cmd)
+                    out = 'https://github.com/x/y/pull/42\n' if cmd[1:3] == ['pr', 'create'] else ''
+                    return subprocess.CompletedProcess(cmd, 0, out, '')
+
+                ctx = self.ctx(github=FakeGitHub(), runner=runner)
+                data = dict(title='Reconstruct 2 synthetic functions', body_file='body.md', files=[], base='main',
+                            blockers=[], dry_run=False, commit_message='synthetic',
+                            preflight={'internal': internal, 'fork_owner': 'me', 'authenticated': False,
+                                       'head_repo': 'me/y'})
+
+                def fake_git(_ctx, *a, **_kw):
+                    if a[0] == 'diff':
+                        return ''
+                    return 'refs/heads/contrib/synthetic' if a[0] == 'symbolic-ref' else 'contrib/synthetic'
+                args = contrib.parser().parse_args(['submit'])
+                with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git), \
+                        unittest.mock.patch.object(contrib, 'intake_problems', return_value=[]):
+                    code, out, hint = contrib.publish_submission(ctx, data, 'fork', [], [], 'contrib/synthetic', args)
+                self.assertEqual(code, contrib.OK)
+                create = next(c for c in calls if c[1:3] == ['pr', 'create'])
+                self.assertEqual('--draft' in create, not internal)
+                if internal:
+                    self.assertNotIn('draft', out)
+                else:
+                    self.assertTrue(out['draft'])
+                    self.assertIn('self-review 42', hint)
+                    self.assertIn('marks the PR ready', hint)
+                # The dry-run plan shows the same draft flag.
+                with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git):
+                    _code, preview, _hint = contrib.publish_submission(ctx, dict(data, dry_run=True), 'fork', [], [],
+                                                                       'contrib/synthetic', args)
+                create = next(p for p in preview['plan'] if p.startswith('gh pr create'))
+                self.assertEqual(create.endswith('--draft'), not internal)
 
     def test_release_closes_only_own_claim_issues(self):
         gh = FakeGitHub({MAPPED: [item('me', 1, 3), item('someone', 1, 4),
@@ -1558,7 +2106,10 @@ class FollowUpTests(Base):
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
         import export_pack
-        gh = FakeGitHub({MAPPED: [item('someone', 0)], 0x2000: [item('someone', 4)]})
+        import claims
+        gh = FakeGitHub(claims.ClaimIndex([
+            dict(item(who, days, number), entries=[(rva, rva + 1)])
+            for number, (who, days, rva) in enumerate([('someone', 0, MAPPED), ('someone', 4, 0x2000), ('me', 0, 0x3000)])]))
         with unittest.mock.patch.object(contrib.Ctx, 'github', return_value=gh):
             self.assertEqual(export_pack.open_claim_rvas(), {MAPPED})
         err = io.StringIO()
@@ -1764,12 +2315,15 @@ class SubmitPreflightTests(SubmitTests):
             return self.runner(cmd, **kw)
 
         ctx = self.ctx(repo=self.repo, github=gh, runner=runner)
-        with unittest.mock.patch.object(gh, 'api', return_value={'permissions': {'push': True}}), \
-                contextlib.redirect_stdout(io.StringIO()):
+        def api(path):
+            return {'permissions': {'push': True}} if path == f'repos/{gh.repo}' else FakeGitHub.api(gh, path)
+
+        with unittest.mock.patch.object(gh, 'api', side_effect=api), contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
         self.assertEqual(code, contrib.OK)
         ref = 'HEAD:refs/heads/contrib/toy'
-        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', ref]])
+        pushed = self.git('rev-parse', 'HEAD').strip() + ':refs/heads/contrib/toy'
+        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', pushed]])
         self.assertEqual(commands[2][commands[2].index('--head') + 1], 'contrib/toy')
 
     def test_upstream_permission_cannot_select_a_fork_via_origin_pushurl(self):
@@ -1844,7 +2398,7 @@ class SubmitPreflightTests(SubmitTests):
             if cmd[:3] == ['git', 'push', '--dry-run']:
                 return subprocess.CompletedProcess(cmd, 128, '', 'synthetic auth refusal')
             return self.runner(cmd, **kw)
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(can_create=False), runner=runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         with contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
@@ -1870,10 +2424,10 @@ class SubmitPreflightTests(SubmitTests):
     def test_manual_browser_link_names_fork_owner_and_encoded_branch(self):
         self.git('switch', '-q', '-c', 'contrib/test')
         def runner(cmd, **kw):
-            if cmd[:2] == ['git', 'push'] or cmd[:2] == ['git', 'commit']:
+            if cmd[:2] == ['git', 'push']:
                 return subprocess.CompletedProcess(cmd, 0, '', '')
             return self.runner(cmd, **kw)
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(can_create=False), runner=runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

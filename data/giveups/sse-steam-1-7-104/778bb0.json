@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x778bb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "as drafted",
+        "a local reference to this for every member call",
+        "an explicit process local",
+        "the slot results in named locals",
+        "name and count preset, no else branch (longer)",
+        "ternaries after a smaller if",
+        "inline attach helpers for both and for the held item",
+        "an inline ammo getter",
+        "an inline held count helper",
+        "both declaration orders",
+        "community smart pointer reference types",
+        "a static function with an explicit player parameter"
+      ],
+      "still_differs": "same size, calls and branches; only the two callee saved registers for this and the ammo entry are swapped",
+      "suspected_cause": "register colouring; no source change moved the allocator",
+      "best_similarity": 70.37,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/778bb0.cpp"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12134a0 MovementControllerAI::Unk_01
+// CI hash: 0x12134a0 ?Unk_01@MovementControllerAI@@UEAA_NAEBVBSFixedString@@PEAVMovementRegistrant@@@Z
 // Adapted bodies: none in this file; the header names the shared lock guard it uses.
 #include "MovementControllerAI_12134a0.h"
 

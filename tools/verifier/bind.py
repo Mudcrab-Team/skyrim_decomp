@@ -55,7 +55,10 @@ the game encodes; in order:
 2. an entry already in `symbols.json`;
 3. by position: the target's own relocated field at the same offset, decoded from the local
    image, when that RVA is one of the pack's listed references of this function (so a
-   misaligned candidate cannot bind a wrong address: the decoded value must be a known target);
+   misaligned candidate cannot bind a wrong address: the decoded value must be a known target).
+   A table read through the image base (`[base + index + table]`) is not in the pack's list; there the
+   target's own code must have such an operand at that offset (`image_base_fields`; a range that cannot be
+   decoded to its end is read up to the function's first switch table);
 4. the one pack reference whose community name equals the symbol's qualified name, or failing
    that its member name.
 
@@ -66,7 +69,9 @@ state's funclet RVA when the decoded value is one of them, by community name, or
 lists exactly one call and the funclet leaves exactly one name unbound, that call. A destructor the
 compiler generates for a local is often not in the pack at all; a call from an unwind funclet whose
 decoded target is a function start of the private function table (`SR_FUNCTION_TABLE`, else
-`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too.
+`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too. A reference
+from a catch handler binds by position only to a target the pack lists: the handler's place in the try-block
+map gives its address in the target. A callee the pack does not list stays unbound there.
 
 5. a compiler-made literal whose name spells its value (`__real@<hex>`, `__xmm@<hex>`, or a narrow
    string `??_C@_0...`): the address the target's own field holds when the image holds exactly those
@@ -116,13 +121,14 @@ the Drafter wrote them (`BSTimer::QGlobalTimeMultiplier`, `GetArmorKind`), value
 
 Keys may start with `_` (the CRT's `_Init_thread_epoch`); only a `_` key whose value is neither an
 RVA nor a `tls:` value is skipped, as a note. `data/crt-bind-defaults.json` ({build id: {name: value}})
-supplies the CRT thread-safe-static symbols of a build as hints of lowest priority, used only when the
+supplies the CRT thread-safe-static symbols and the throw helper of a build as hints of lowest priority, used only when the
 object references them; a unit's `// CI hash:` line and a private hint override it.
 
 A hint whose RVA is a compared function's RVA names that function's decorated or qualified name.
 Use hints for targets without a community name, template members and renamed stand-ins; give
 only RVAs listed in the function's pack (never guessed ones).
 """
+import bisect
 import json
 import os
 from pathlib import Path
@@ -131,17 +137,19 @@ import shutil
 import struct
 import subprocess
 import sys
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'tools'))
-from pecoff import (CoffObject, PeImage, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL, SYM_UNDEFINED,  # noqa: E402
-                    UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, unwind_header)
+from pecoff import (CoffObject, FUNCINFO_MAGIC, PeImage, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL,  # noqa: E402
+                    SYM_UNDEFINED, UNW_FLAG_CHAININFO, UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, unwind_header)
 import literal_content  # noqa: E402
 import local_load  # noqa: E402
 import symbol_map as symbol_maps  # noqa: E402
 
 UNBOUND = 'unbound:'
+MAX_EH_ROWS = 4096  # a larger count in exception data is a misread, not a real table
 HINTS = 'bind-hints.json'
 CRT_DEFAULTS = 'data/crt-bind-defaults.json'
 # Comparator reasons that mean "nothing was compared because a name is not bound", not a code difference.
@@ -226,7 +234,9 @@ class Names:
     def load(self, names):
         todo = [n for n in names if n not in self.cache and n.startswith('?')]
         if todo and self.tool:
-            out = subprocess.run([self.tool] + todo, capture_output=True, text=True, timeout=60).stdout
+            # On standard input: a unit with many long names exceeds the Windows command-line limit.
+            out = subprocess.run([self.tool], input='\n'.join(todo) + '\n', capture_output=True, text=True,
+                                 encoding='utf-8', errors='replace', timeout=60).stdout
             blocks = [b.split('\n') for b in out.strip().split('\n\n')]
             for block in blocks:
                 if len(block) >= 2 and not block[1].startswith('error'):
@@ -273,6 +283,22 @@ def defined_functions(obj):
     return out
 
 
+def admitted_static_helper(obj, name):
+    """True when `name` is an admitted static initialiser or teardown of `obj` (verification.md, tier 1).
+
+    Such a helper is not an external definition, so this binder cannot bind it by name; it is compared on its
+    own through the internal boundary (tools/static_helper_task.py), and is neither unbound nor an ignored hint.
+    """
+    from static_helper_name import STATIC_HELPER
+    if not STATIC_HELPER.fullmatch(name):
+        return False
+    from ci_target_hash_check import static_helper  # lazy: that module imports this one's callers
+    try:
+        return static_helper(obj, name) is not None
+    except Reject:
+        return False
+
+
 def outgoing(obj, section):
     """[(relocation, target symbol)] in `section` whose target lies outside it."""
     sec = obj.section(section)
@@ -304,7 +330,8 @@ def funclets(obj, section, defined_sections):
     is not the function itself and does not define another function. This is the set the
     comparator compares as funclet code, so a reference made only from a funclet is bound too.
     The state is the unwind-map index of an unwind (destructor) funclet when the FH3 map is
-    readable, which ties it to the pack's object-lifetime state of the same index.
+    readable, which ties it to the pack's object-lifetime state of the same index. A catch handler
+    has the key `('catch', try block, handler)` instead, its place in the FH3 try-block map.
     """
     group, found = [section], {}
     seen_data = set()
@@ -333,6 +360,10 @@ def funclets(obj, section, defined_sections):
     for state, target in unwind_actions(obj, section):
         if target.section in found:
             found[target.section] = (state, target.value)
+    for state, target in catch_handlers(obj, section):
+        # An unwind funclet in the same section already places it, and its state also names lifetime calls.
+        if target.section in found and found[target.section] is None:
+            found[target.section] = (state, target.value)
     return found
 
 
@@ -351,7 +382,7 @@ def unwind_actions(obj, section):
         except struct.error:
             continue
         umap = rels.get(sym.value + 8)
-        if umap is None or umap.section <= 0 or max_state > 4096:
+        if umap is None or umap.section <= 0 or max_state > MAX_EH_ROWS:
             continue
         msec = obj.section(umap.section)
         mrels = {r.offset: obj.symbols[r.symbol] for r in msec.relocs}
@@ -359,6 +390,38 @@ def unwind_actions(obj, section):
             action = mrels.get(umap.value + 8 * i + 4)
             if action is not None and action.section > 0:
                 out.append((i, action))
+    return out
+
+
+def catch_handlers(obj, section):
+    """[(('catch', try block, handler), funclet symbol)] from the FH3 try-block map of the function in `section`."""
+    out = []
+    for sym in obj.symbols.values():
+        if not sym.name.startswith('$cppxdata$') or sym.section <= 0:
+            continue
+        info = obj.section(sym.section)
+        if info.data is None or not _reaches(obj, sym, section):
+            continue
+        rels = {r.offset: obj.symbols[r.symbol] for r in info.relocs}
+        tries = rels.get(sym.value + 16)
+        try:
+            n_try = struct.unpack_from('<I', info.data, sym.value + 12)[0]
+            if tries is None or tries.section <= 0 or n_try > MAX_EH_ROWS:
+                continue
+            tsec = obj.section(tries.section)
+            trels = {r.offset: obj.symbols[r.symbol] for r in tsec.relocs}
+            for t in range(n_try):
+                n_catch = struct.unpack_from('<I', tsec.data, tries.value + 20 * t + 12)[0]
+                array = trels.get(tries.value + 20 * t + 16)
+                if array is None or array.section <= 0 or n_catch > MAX_EH_ROWS:
+                    continue
+                hrels = {r.offset: obj.symbols[r.symbol] for r in obj.section(array.section).relocs}
+                for c in range(n_catch):
+                    handler = hrels.get(array.value + 20 * c + 12)
+                    if handler is not None and handler.section > 0:
+                        out.append((('catch', t, c), handler))
+        except (struct.error, TypeError):
+            continue
     return out
 
 
@@ -401,6 +464,64 @@ def _handler_data_names(obj, section, target):
                 if rel.offset == field and (symbol.section, symbol.value + addend) == (target.section, target.value):
                     return True
     return False
+
+
+def image_unwind_places(image, fn_rva, fn_size=None, entries=None):
+    """{state: funclet_rva} from the target image's own .pdata/UNWIND_INFO/FH3 FuncInfo for `fn_rva`.
+
+    A catch handler's key is `('catch', try block, handler)`, as in `funclets`.
+
+    Used when a pack's `object_lifetimes` omits a state's funclet address (for example, a member destructor
+    called only from an unwind funclet), so position-based binding can still inspect the target funclet.
+    `entries` is the image's `.pdata` sorted by start RVA, so a caller binding many functions reads it once.
+    Only FuncInfo version 0x19930522 is read, as `pecoff.funcinfo_entries` does for evidence.
+    """
+    places = {}
+    end_limit = fn_rva + fn_size if fn_size is not None else fn_rva + 1
+    seen = set()
+    if entries is None:
+        try:
+            entries = sorted(image.runtime_functions())
+        except Reject:
+            return places
+    at = bisect.bisect_left(entries, (fn_rva,))
+    queue = []
+    while at < len(entries) and entries[at][0] < end_limit:
+        queue.append(entries[at][2])
+        at += 1
+    while queue:
+        unwind_rva = queue.pop()
+        if not unwind_rva or unwind_rva in seen:
+            continue
+        seen.add(unwind_rva)
+        try:
+            flags, length = unwind_header(image.read(unwind_rva, 4, 'bind')[1], 'unwind info')
+            if flags & UNW_FLAG_CHAININFO:
+                parent = struct.unpack_from('<I', image.read(unwind_rva + length + 8, 4, 'bind')[1])[0]
+                queue.append(parent)
+                continue
+            if not flags & (UNW_FLAG_EHANDLER | UNW_FLAG_UHANDLER):
+                continue
+            funcinfo_rva = struct.unpack_from('<I', image.read(unwind_rva + length + 4, 4, 'bind')[1])[0]
+            if not funcinfo_rva:
+                continue
+            magic, max_state, umap_rva, n_try, try_rva = struct.unpack_from(
+                '<5I', image.read(funcinfo_rva, 20, 'bind')[1])
+            if magic != FUNCINFO_MAGIC or not umap_rva or max_state > MAX_EH_ROWS:
+                continue
+            for state in range(max_state):
+                _to_state, action_rva = struct.unpack_from('<iI', image.read(umap_rva + 8 * state, 8, 'bind')[1])
+                if action_rva:
+                    places.setdefault(state, action_rva)
+            for t in range(n_try if try_rva and n_try <= MAX_EH_ROWS else 0):
+                n_catch, array_rva = struct.unpack_from('<II', image.read(try_rva + 20 * t + 12, 8, 'bind')[1])
+                for c in range(n_catch if array_rva and n_catch <= MAX_EH_ROWS else 0):
+                    handler_rva = struct.unpack_from('<I', image.read(array_rva + 20 * c + 12, 4, 'bind')[1])[0]
+                    if handler_rva:
+                        places.setdefault(('catch', t, c), handler_rva)
+        except (Reject, struct.error):
+            continue
+    return places
 
 
 def lifetime_calls(repo, fn):
@@ -481,6 +602,73 @@ def by_position(image, fn_rva, rel):
     return None
 
 
+def image_base_fields(image, rva, size):
+    """{field offset: target RVA} of the function's image-base-relative operands (`[base + index + table]`).
+
+    The analysis lists no reference for such an operand, so a pack does not name a table read this way. The
+    image's own code does: the operand's base register holds the image base. A range that cannot be decoded to
+    its end is read up to the function's first switch table. Empty when there is none, when decoding does not end
+    exactly there, or when an operand names a place in what was read as code.
+    """
+    if image is None or not size:
+        return {}
+    imagemodel, x64 = decoder()
+    end = rva + size
+    try:
+        code = image.read(rva, size, 'bind')[1]
+        rows = imagemodel.field_records(code, rva, size, image.image_base, end)[0]
+    except Reject:
+        return {}
+    except x64.DecodeError:
+        table = switch_table_offset(code, rva, image.image_base)
+        if table is None:
+            return {}
+        rows, _insns, _flags, stop = imagemodel.field_records(code, rva, size, image.image_base, end, table_start=table)
+        if stop != table or any(kind == 'ADDR32NB' and rva <= target < rva + table
+                                for _offset, _width, kind, _tail, target in rows):
+            return {}
+    return {offset: target for offset, _width, kind, _tail, target in rows if kind == 'ADDR32NB'}
+
+
+def decoder():
+    """The instruction decoder of tools/analysis (imagemodel, x64), imported only when code must be read."""
+    analysis = str(REPO / 'tools/analysis')
+    if analysis not in sys.path:
+        sys.path.append(analysis)
+    import imagemodel
+    import x64
+    return imagemodel, x64
+
+
+def switch_table_offset(code, rva, image_base):
+    """Offset of the first switch table in the function's own range, or None.
+
+    MSVC puts the tables after the code, and the recorded range can hold them. A table is what an
+    image-base-relative operand of an instruction before it names, inside the range and no later than the
+    first bytes that are no instruction, when it starts with a run of addresses in the range
+    (`export_pack.tables_in_range`).
+    """
+    imagemodel, x64 = decoder()
+    import export_pack
+    stopped = 0
+    try:
+        while stopped < len(code):
+            stopped += x64.decode(code, stopped, stopped, len(code)).length
+    except x64.DecodeError:
+        pass
+    end = rva + len(code)
+    own = SimpleNamespace(read=lambda at, count: code[at - rva:at - rva + count])
+    fields = imagemodel.field_records(code, rva, len(code), image_base, end, table_start=stopped)[0]
+    first = None
+    for offset, _width, kind, _tail, target in fields:
+        if first is not None and offset >= first:
+            break  # table data that happened to decode
+        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
+                and export_pack.tables_in_range(own, rva, end, {target})):
+            first = min(target - rva, first if first is not None else target - rva)
+    return first
+
+
 pool_constant_bytes = literal_content.pool_constant
 
 
@@ -555,13 +743,13 @@ def constant_at(image, rva, want):
 
 
 def field_addend(obj, section, rel):
-    """The addend the candidate object stores in a relocation's field (a member offset into a global), or 0."""
+    """The signed addend the candidate object stores in a relocation's field (a member offset into a global, or a
+    negative index bias), or 0."""
     if rel.kind not in REL32_TAIL and rel.kind != ADDR32NB:
         return 0
     data = obj.section(section).data
-    fmt = '<I' if rel.kind == ADDR32NB else '<i'
     try:
-        return struct.unpack_from(fmt, data, rel.offset)[0]
+        return struct.unpack_from('<i', data, rel.offset)[0]
     except struct.error:
         return 0
 
@@ -1058,7 +1246,7 @@ def load_tls_hints(task_dir):
 
 
 def crt_defaults(repo, build_id):
-    """Hints for the CRT's thread-safe-static support symbols in this build, from data/crt-bind-defaults.json.
+    """Hints for the CRT's thread-safe-static support symbols and its throw helper in this build, from data/crt-bind-defaults.json.
 
     Their addresses are properties of the image (the CRT is linked in), not of any unit, and none has
     a community name, so without defaults every unit with a function-local static would need the
@@ -1072,12 +1260,29 @@ def crt_defaults(repo, build_id):
 
 
 CI_HASH_LINE = re.compile(r'^// CI hash: (0x[0-9a-fA-F]+)[ \t]+(\S+)[ \t]*$', re.M)
+HINT_WINDOW = 8192
+
+
+def hint_window(text):
+    """The part of a unit that `// CI hash:` lines are read from: its first 8192 characters after dropping a
+    leading byte-order mark and turning CRLF and CR into LF, whole lines only.
+
+    A line cut by the limit is dropped, not read as a shorter one: its cut symbol named nothing in the object,
+    so it was ignored and blocked the binding of every function in the unit (PR 2120).
+    """
+    # Path.read_text turns CRLF into LF and a git blob does not; count the same characters either way.
+    # A leading byte-order mark is not part of the text: utf-8-sig drops it and a plain read keeps it.
+    text = text.removeprefix('\ufeff').replace('\r\n', '\n').replace('\r', '\n')
+    if len(text) <= HINT_WINDOW:
+        return text
+    head = text[:HINT_WINDOW]
+    return head if head.endswith('\n') else head[:head.rfind('\n') + 1]
 
 
 def unit_hints(repo, task):
     """{decorated symbol: rva} from the unit's `// CI hash:` lines for its compared RVAs.
 
-    The same lines the CI hash job and the PR bot read (first 8192 bytes), so one statement in the
+    The same lines the CI hash job reads (`hint_window`: first 8192 characters, whole lines), so one statement in the
     source names a definition on every host; a private bind-hints.json entry overrides it.
     """
     unit = task.get('compiled')
@@ -1085,7 +1290,7 @@ def unit_hints(repo, task):
     if not path or not path.is_file():
         return {}
     rvas = {parse_rva(f['rva']) for f in task['functions']}
-    text = path.read_text(encoding='utf-8-sig', errors='replace')[:8192]
+    text = hint_window(path.read_text(encoding='utf-8-sig', errors='replace'))
     return {sym: int(rva, 16) for rva, sym in CI_HASH_LINE.findall(text) if int(rva, 16) in rvas}
 
 
@@ -1447,6 +1652,10 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         report['warnings'] += res['warnings']
         if res['choice']:
             report['destructor_choices'].append(res['choice'])
+        if new is None and any(r == rva and admitted_static_helper(obj, h) for h, r in hints.items()):
+            report.setdefault('static_helpers', []).append({'rva': hex(rva), 'symbol': next(
+                h for h, r in hints.items() if r == rva and admitted_static_helper(obj, h))})
+            continue
         if new is None:
             report['unbound_functions'].append({'rva': hex(rva), 'community_name': fn.get('community_name'),
                                                 'symbol': old, 'defined_in_object': remaining[:12],
@@ -1495,6 +1704,8 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         got = bound_at.get(r)
         if got is not None and (got == h or names(got) == h):
             continue
+        if got is None and admitted_static_helper(obj, h):
+            continue
         hits = [d for d in defined if d == h or names(d) == h]
         reason = ('not defined in the compiled object' if not hits else
                   f'matches {len(hits)} definitions' if len(hits) > 1 else f'{hex(r)} was bound to {got} instead')
@@ -1506,14 +1717,26 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
     starts = function_starts(repo)
     own = set(compared)
     defined_sections = set(defined.values())
+    pdata = None  # the image's sorted .pdata, read once when a funclet's address must come from the image
     for name, fn in compared.items():
         fn_rva = parse_rva(fn['rva'])
         refs = pack_references(repo, fn)
         known = {r for r, _ in refs}
+        table_fields = None  # read once, and only for an image-base-relative reference
         calls, places = lifetime_calls(repo, fn)
         life_known = {r for entries in calls.values() for r, _ in entries}
         life_refs = [(r, [n]) for entries in calls.values() for r, n in entries if n]
         extra = funclets(obj, defined[name], defined_sections)
+        if image is not None and any(where and where[0] not in places for where in extra.values()):
+            # The pack names no address for a funclet's state: take it from the target's own unwind map.
+            if pdata is None:
+                try:
+                    pdata = sorted(image.runtime_functions())
+                except Reject:
+                    pdata = []
+            fn_size = parse_rva(fn['size']) if fn.get('size') is not None else None
+            for st, action_rva in image_unwind_places(image, fn_rva, fn_size, pdata).items():
+                places.setdefault(st, action_rva)
         # (section, target RVA of its start or None, lifetime state or None, is a funclet)
         parts = [(defined[name], fn_rva, None, False)]
         for index, where in sorted(extra.items()):
@@ -1593,6 +1816,12 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                 pos, addend = None, 0
                 if value is None and base is not None:
                     pos = by_position(image, base, rel)
+                    if rel.kind == ADDR32NB and pos is not None and not is_funclet:
+                        if table_fields is None:
+                            size = parse_rva(fn['size']) if fn.get('size') is not None else None
+                            table_fields = image_base_fields(image, fn_rva, size)
+                        if table_fields.get(rel.offset) == pos:
+                            accept = accept | {pos}
                     # The field encodes the symbol plus the member offset the candidate stores in it, and
                     # the comparator adds that offset back, so the symbol's own RVA is what is bound. The
                     # pack lists the address actually used, so either form is evidence.
@@ -1602,10 +1831,12 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                         label = 'object lifetime position' if shown in life_known and shown not in known else 'position'
                         if not contradicts(target, pos - addend, label):
                             how, value = label, pos - addend
-                    elif (pos is not None and is_funclet and state is not None and rel.kind in REL32_TAIL
+                    elif (pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL
                           and starts is not None and pos in starts):
                         # The compiler's own destructor of a local is a function of the image the pack
                         # need not list; the relocated target being a known function start is the evidence.
+                        # Not for a catch handler (a tuple state): the Drafter writes its calls, so only a
+                        # target the pack lists is evidence for those.
                         how, value = 'unwind funclet position', pos
                     contradicted = value is None and pos is not None and pos not in accept and pos - addend not in accept
                 want = pool_constant_bytes(ref) or (string_literal_bytes(ref) or (None,))[0]
@@ -1738,6 +1969,8 @@ def describe(report, task_dir):
         lines.append(f'  {literal_content.REASON}: {m["kind"]} ({size}) at {m["rva"]} ({m["how"]}): the target holds '
                      'other data there; ' + ('the map entry cannot pass' if m['in_map'] else 'not bound')
                      + '. Fix the value in the source.')
+    for h in report.get('static_helpers', []):
+        lines.append(f'  {h["rva"]} is the static helper {h["symbol"][:60]}: compared on its own through the internal boundary')
     for h in report.get('ignored_hints', []):
         lines.append(f'  WARNING bind hint {h["hint"]} -> {h["rva"]} ignored: {h["reason"]}')
     for f in report['unbound_functions']:

@@ -14,6 +14,8 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
 import permute  # noqa: E402
+import pipeline  # noqa: E402
+import toolsets  # noqa: E402
 
 # An original toy unit: a counter with a lookup, written for these tests.
 UNIT = '''// toy unit
@@ -331,6 +333,31 @@ Toy::Toy(int n)
             block, tail = permute.parse_body(out)
             self.assertEqual(permute.emit(block, tail), out)
             permute.Unit(u.with_body(out), 'Toy::Probe')
+
+
+class LinkDirTests(unittest.TestCase):
+    def test_falls_back_to_a_copy_when_linking_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'target'
+            target.mkdir()
+            (target / 'x').write_text('x')
+            link = Path(tmp) / 'link'
+            failed = mock.Mock(returncode=1)
+            with mock.patch.object(Path, 'symlink_to', side_effect=OSError('no privilege')), \
+                    mock.patch.object(permute.subprocess, 'run', return_value=failed):
+                permute.link_dir(link, target)
+            self.assertEqual((link / 'x').read_text(), 'x')
+
+    @unittest.skipUnless(sys.platform == 'win32', 'junction fallback is Windows-only')
+    def test_uses_a_junction_when_symlinks_are_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'target'
+            target.mkdir()
+            (target / 'x').write_text('x')
+            link = Path(tmp) / 'link'
+            with mock.patch.object(Path, 'symlink_to', side_effect=OSError('no privilege')):
+                permute.link_dir(link, target)
+            self.assertEqual((link / 'x').read_text(), 'x')
 
 
 class Batches(unittest.TestCase):
@@ -771,6 +798,33 @@ bool Toy::Load(int a_slot)
     return a_slot > 0;
 }
 '''
+
+
+class HostFiles(unittest.TestCase):
+    def stage(self, root, recipe):
+        """The spec of a unit built with `recipe`, and a host copy of the pin and recipe files the permuter sends."""
+        toolset = toolsets.toolset_of_recipe(ROOT, recipe)
+        task = {'task_id': 'toy', 'build_id': 'toy', 'compiled': 'reconstruction/toy/Toy.cpp', 'recipe': recipe,
+                'toolset': toolset, 'symbols_repo': None, 'symbols_local': ROOT / 'builds/target.json', 'functions': []}
+        files = permute.host_files(task, ROOT, ())
+        for name in (n for n in files if n.endswith(('.sha256', '.json'))):
+            staged = Path(root) / name
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(Path(files[name]).read_bytes())
+        return pipeline.unit_spec(task, files, 'toy')
+
+    def test_the_host_finds_the_pins_of_another_compiler(self):
+        with tempfile.TemporaryDirectory() as root:
+            spec = self.stage(root, 'reconstruction/recipes/msvc-19.00.23918-o2-fpfast.json')
+            self.assertEqual(spec['toolset'], '19.00.23918')
+            found, pins, _ = toolsets.pins_for_recipe(root, spec['recipe'])
+            self.assertEqual((found, pins), (spec['toolset'], spec['pins']))
+
+    def test_the_default_compiler_sends_no_extra_pin_file(self):
+        with tempfile.TemporaryDirectory() as root:
+            spec = self.stage(root, 'reconstruction/recipes/msvc-19.16.27054-o2.json')
+            self.assertNotIn('pins', spec)
+            self.assertFalse([name for name in spec['files'] if name.startswith(toolsets.PIN_DIR + '/')])
 
 
 class DefinitionName(unittest.TestCase):

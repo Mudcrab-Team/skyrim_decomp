@@ -60,6 +60,13 @@ compared by the ordinary comparator. A generated unit is a candidate, never a pa
 [generator-leaves-selection](../findings/generator-leaves-selection.md) and
 [static-context-resource-lineage](../findings/static-context-resource-lineage.md).
 
+A generator that adds inventory rows reads `data/progress.json` itself and writes it with
+`json.dumps(indent=2)`, which `tools/check.py` refuses. Run `python3 tools/progress_io.py` once afterwards: it
+rewrites the file in the canonical form without changing the data. If the file starts with `"row_format": 3`
+([progress-format.md](progress-format.md)), also run `python3 tools/progress_io.py --form 2` before the generator.
+The generators keep their own reader and writer because accepted family specs pin their SHA-256 (#3116). A new
+generator should call `progress_io.load()` and `progress_io.write()`.
+
 | Generator | Family it emits | Verification | Command | Credit | Findings |
 | --- | --- | --- | --- | --- | --- |
 | `tools/adjustor_thunk_generate_v3.py` | member-local tail-call adjustor thunks with image-relative RTTI binding | decode plus RTTI bind, then the comparator | `python3 tools/adjustor_thunk_generate_v3.py --selection <selection.json>` | @awarebayes | - |
@@ -88,7 +95,7 @@ compared by the ordinary comparator. A generated unit is a candidate, never a pa
 | `tools/string_static_generate_v2.py` | static string acquisition candidates | private full-instruction contract; every unit is compiled by the two-host confirmation | `python3 tools/string_static_generate_v2.py --selection <selection.json>` | @awarebayes | - |
 | `tools/table_store_generate.py` | complete table stores with an independently bound RTTI locator | no template address is transferred between members; comparator decides | `python3 tools/table_store_generate.py --selection <selection.json>` | @awarebayes | - |
 | `tools/virtual_tail_generate.py` | nullable first-slot virtual call shapes | extractor checks argument source, slot offset, flag and local branch per member | `python3 tools/virtual_tail_generate.py --selection <selection.json> --out <dir>` | @awarebayes | - |
-| `tools/twins/twins.py` | twins of matched functions, including loose twins with uniform constants or movable members and strict twins with distinct direct callees | comparator pass per member on the configured runner host; strict and loose counted separately | `python3 tools/twins/twins.py index && python3 tools/twins/twins.py plan --skip-open-prs --community-names && python3 tools/twins/twins.py stamp --retarget-callees` | @awarebayes | [twin-stamping](../findings/twin-stamping.md) |
+| `tools/twins/twins.py` | twins of matched functions, including loose twins with uniform constants or movable members and strict twins with distinct direct callees | comparator pass per member on the configured runner host; strict and loose counted separately | `python3 tools/twins/twins.py index && python3 tools/twins/twins.py plan --community-names && python3 tools/twins/twins.py stamp --retarget-callees` | @awarebayes | [twin-stamping](../findings/twin-stamping.md) |
 
 ## Shared helpers and harvesters
 

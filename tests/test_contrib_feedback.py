@@ -146,6 +146,25 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNone(feedback.parse_sticky('Please fix this.'))
         self.assertIsNone(feedback.parse_sticky('<!-- contrib-autopilot:1:' + HEAD + ':feedback -->'))
 
+    def test_a_cancelled_run_with_a_newer_run_of_the_same_check_is_not_a_failure(self):
+        earlier = '2026-01-02T12:00:00Z'
+
+        def run(conclusion, started, app=1, name='hash'):
+            return dict(name=name, app=dict(id=app), conclusion=conclusion, started_at=started, html_url=URL)
+
+        def states(*checks):
+            return [c['state'] for c in summary(checks=checks)['failing_checks']]
+
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW)), [])
+        self.assertEqual(states(run('success', NEW), run('cancelled', earlier)), [])
+        self.assertEqual(states(run('cancelled', earlier), run(None, NEW)), [])
+        self.assertEqual(states(run('cancelled', earlier), run('failure', NEW)), ['failure'])
+        # Still reported: the newest run itself was cancelled, only another app has a newer one, or an older run really failed.
+        self.assertEqual(states(run('success', earlier), run('cancelled', NEW)), ['cancelled'])
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW, app=2)), ['cancelled'])
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW, name='scope')), ['cancelled'])
+        self.assertEqual(states(run('failure', earlier), run('success', NEW)), ['failure'])
+
     def test_checks_and_legacy_status_failures_are_both_reported(self):
         checks = [dict(name=c, conclusion=c, completed_at=NEW, html_url=URL)
                   for c in ('failure', 'timed_out', 'cancelled', 'action_required', 'success', 'neutral', 'skipped', None)]
@@ -177,8 +196,13 @@ class GhTests(unittest.TestCase):
         self.reviews, self.comments, self.checks = [review()], [comment()], []
         self.failure = None
         self.pr_files, self.blobs = [], {}  # blobs: {(ref, path): text} the self-review coverage query reads
+        self.git_handler = None
 
     def run_gh(self, argv, **kw):
+        if argv[0] == 'git':
+            if self.git_handler is not None:
+                return self.git_handler(argv, **kw)
+            return subprocess.CompletedProcess(argv, 1, b'', b'not a git repository')
         self.calls.append(argv)
         if self.failure:
             if isinstance(self.failure, Exception):
@@ -405,13 +429,38 @@ class GhTests(unittest.TestCase):
         self.assertIn('The posting tool adds the v2 header', data['brief'])
         self.assertIn('Do not edit code', data['brief'])
 
+    def test_self_review_is_posted_with_gh_pr_comment_only_when_the_rest_quota_is_used_up(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: provider/example-model-2026 · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        for error, code, posted in (('gh: API rate limit exceeded for user ID 1. (HTTP 403)', contrib.OK, 1),
+                                    ('gh: You have exceeded a secondary rate limit. (HTTP 403)', contrib.NETWORK, 0)):
+            comments = []
+
+            def posting(argv, **kw):
+                if argv[1:4] == ['api', '-X', 'POST']:
+                    return subprocess.CompletedProcess(argv, 1, '', error)
+                if argv[1:3] == ['pr', 'comment']:
+                    comments.append((argv[3:], kw['input']))
+                    return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                return self.run_gh(argv, **kw)
+
+            self.ctx.runner = posting
+            with self.subTest(error=error):
+                self.assertEqual(self.invoke(('self-review', '1', '--post', str(path), '--json'))[0], code)
+                self.assertEqual(len(comments), posted)
+                for argv, body in comments:
+                    self.assertEqual(argv, ['1', '--repo', 'example/project', '--body-file', '-'])
+                    self.assertTrue(body.startswith('<!-- self-review v2 '))
+
     def test_self_review_post_validates_and_scans_without_disclosing_rejected_content(self):
         path = Path(self.tmp.name) / 'self-review.txt'
         posts = []
 
         def posting(argv, **kw):
-            if argv[1:3] == ['pr', 'comment']:
-                posts.append(kw['input'])
+            if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
+                posts.append(json.loads(kw['input'])['body'])
                 return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
             return self.run_gh(argv, **kw)
 
@@ -451,6 +500,77 @@ class GhTests(unittest.TestCase):
                 self.assertEqual(data['model'], model)
         self.assertEqual(len(posts), 2)
 
+    def test_a_ready_self_review_hands_a_draft_pr_to_the_bot(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        model = 'provider/example-model-2026'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        ready = (f'Model: {model} · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                 f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        not_ready = ready.replace('Verdict: ready', 'Verdict: not-ready').replace(
+            '- None.', '- Blocking: a synthetic finding.')
+        for draft, body, readied in ((True, ready, True), (False, ready, False), (True, not_ready, False)):
+            with self.subTest(draft=draft, verdict=body.split('Verdict: ')[1].split('\n')[0]):
+                marked = []
+
+                def posting(argv, **kw):
+                    if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
+                        return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                    if argv[1:3] == ['pr', 'ready']:
+                        marked.append(argv[3])
+                        return subprocess.CompletedProcess(argv, 0, '', '')
+                    result = self.run_gh(argv, **kw)
+                    if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
+                        return subprocess.CompletedProcess(argv, 0, json.dumps(
+                            dict(json.loads(result.stdout), draft=draft)), '')
+                    return result
+
+                self.ctx.runner = posting
+                path.write_text(body)
+                code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual(marked, ['1'] if readied else [])
+                self.assertEqual(data.get('ready_for_review'), True if readied else None)
+                if 'not-ready' in body:
+                    self.assertIn('fix the blocking findings', data['next'])
+
+    def test_a_failed_ready_step_recovers_only_the_transition(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        model = 'provider/example-model-2026'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: {model} · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        # After the posted comment, `gh pr ready` fails; a fresh read then shows the PR as it is.
+        for later, ready, words in (({'draft': False}, True, None),
+                                    ({'draft': True}, False, 'gh pr ready 1'),
+                                    ({'draft': True, 'head': OLD}, False, 'head moved')):
+            with self.subTest(later=later):
+                reads, comments = [], []
+
+                def posting(argv, **kw):
+                    if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
+                        comments.append(argv)
+                        return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                    if argv[1:3] == ['pr', 'ready']:
+                        return subprocess.CompletedProcess(argv, 1, '', 'synthetic failure')
+                    result = self.run_gh(argv, **kw)
+                    if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
+                        reads.append(1)
+                        value = dict(json.loads(result.stdout), draft=True)
+                        if comments:
+                            value['draft'] = later['draft']
+                            if 'head' in later:
+                                value['head'] = dict(value['head'], sha=later['head'])
+                        return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
+                    return result
+
+                self.ctx.runner = posting
+                code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual(len(comments), 1)
+                self.assertEqual(data['ready_for_review'], ready)
+                if words:
+                    self.assertIn(words, data['next'])
+
     def coverage_fixture(self):
         """One unit that keeps 0x10 from the merge base and adds 0x20 (header) and 0x30 (source)."""
         unit = 'reconstruction/synthetic/Unit'
@@ -473,14 +593,27 @@ class GhTests(unittest.TestCase):
         self.assertIn('Coverage\n\n- None.', data['brief'])
         self.assertEqual(data['functions'], 0)
 
+    def test_self_review_brief_judges_by_the_reviewers_own_rule(self):
+        self.coverage_fixture()
+        runbook = Path(self.tmp.name) / 'runbook.md'
+        runbook.write_text('## Order\n\n1. **Plausible source.** A rule\n   - with a {brace} part.\n2. **Provenance.** Other.\n')
+        with patch.object(self_review, 'RUNBOOK', runbook):
+            _code, data = self.invoke(('self-review', '1', '--json'))
+        self.assertIn('**Plausible source.** A rule\n   - with a {brace} part.\n\nUse ready', data['brief'])
+        self.assertNotIn('**Provenance.**', data['brief'])
+        runbook.write_text('## Order\n')
+        with patch.object(self_review, 'RUNBOOK', runbook), self.assertRaisesRegex(ValueError, 'runbook.md has no'):
+            self_review.plausible_source()
+        self.assertIn('hidden in opaque storage', self_review.plausible_source())
+
     def test_self_review_post_refuses_incomplete_coverage(self):
         unit = self.coverage_fixture()
         path = Path(self.tmp.name) / 'self-review.txt'
         posts = []
 
         def posting(argv, **kw):
-            if argv[1:3] == ['pr', 'comment']:
-                posts.append(kw['input'])
+            if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
+                posts.append(json.loads(kw['input'])['body'])
                 return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
             return self.run_gh(argv, **kw)
 
@@ -512,7 +645,84 @@ class GhTests(unittest.TestCase):
         self.assertTrue(posts[-1].endswith(f'\n\nCoverage\n\n{complete}\n'))
         self.assertEqual(self_review.parse(posts[-1]), (HEAD, 'ready', model))
         self.assertEqual(self_review.body_coverage(posts[-1]),
-                         {0x10: (unit, 'unchanged'), 0x20: (unit, 'advisory'), 0x30: (unit, 'ok')})
+                         {(unit, 0x10): 'unchanged', (unit, 0x20): 'advisory', (unit, 0x30): 'ok'})
+
+    def test_self_review_post_fails_locally_without_github_calls(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        path.write_text('not a valid report\n', encoding='utf-8')
+        code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+        self.assertEqual(code, contrib.USAGE)
+        self.assertIn('invalid self-review format', data['error'])
+        self.assertEqual(self.calls, [])
+
+    def test_self_review_post_head_mismatch_stops_before_files_or_blobs(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        model = 'test-model'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: {model} · {self_review.CONTEXT} · Head: {OLD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n', encoding='utf-8')
+        code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+        self.assertEqual(code, contrib.FAILED)
+        self.assertIn('head differs', data['error'])
+        self.assertFalse(any('/files?' in ' '.join(c) or '/compare/' in ' '.join(c) or 'graphql' in c for c in self.calls))
+
+    def test_self_review_local_cat_file_batch_skips_graphql(self):
+        unit = 'reconstruction/core/Example.cpp'
+        hdr = 'reconstruction/core/Example.h'
+        self.pr_files = [dict(filename=unit, status='modified')]
+        blobs = {
+            f'{HEAD}:{hdr}': b'',
+            f'{HEAD}:{unit}': b'// 0x10 One\n// 0x20 Two\n',
+            f'{OLD}:{hdr}': b'',
+            f'{OLD}:{unit}': b'// 0x10 One\n',
+        }
+
+        def fake_git(argv, **kw):
+            if argv[1:] == ['cat-file', '--batch-check']:
+                out = f'{HEAD} commit 123\n{OLD} commit 123\n'.encode('ascii')
+                return subprocess.CompletedProcess(argv, 0, out, b'')
+            if argv[1:] == ['cat-file', '--batch']:
+                chunks = []
+                for spec in kw['input'].decode('utf-8').splitlines():
+                    if spec in blobs:
+                        raw = blobs[spec]
+                        chunks.append(f'{"a" * 40} blob {len(raw)}\n'.encode('ascii') + raw + b'\n')
+                    else:
+                        chunks.append(f'{spec} missing\n'.encode('ascii'))
+                return subprocess.CompletedProcess(argv, 0, b''.join(chunks), b'')
+            return subprocess.CompletedProcess(argv, 1, b'', b'')
+
+        self.git_handler = fake_git
+        code, data = self.invoke(('self-review', '1', '--json'))
+        self.assertEqual(code, contrib.OK, data)
+        self.assertIn(f'- {unit}: 0x10 <status or unchanged>, 0x20 <status>', data['brief'])
+        self.assertFalse(any('graphql' in c for c in self.calls))
+
+    def test_self_review_local_cat_file_falls_back_on_errors_and_truncation(self):
+        unit = 'reconstruction/core/Example.cpp'
+        wanted = [(unit, HEAD, unit), (unit, OLD, unit)]
+        bad_outputs = [
+            subprocess.CompletedProcess(['git'], 0, f'{"a" * 40} blob 10\nshort\n'.encode('ascii'), b''),
+            subprocess.CompletedProcess(['git'], 0, f'{"a" * 40} blob 2\nabX'.encode('ascii'), b''),
+            subprocess.CompletedProcess(['git'], 0, f'{"a" * 40} blob notanint\n'.encode('ascii'), b''),
+            subprocess.CompletedProcess(['git'], 0, f'{"a" * 40} blob 1\na\nextra'.encode('ascii'), b''),
+        ]
+        for bad in bad_outputs:
+            def run_bad(argv, **kw):
+                if argv[1:] == ['cat-file', '--batch-check']:
+                    return subprocess.CompletedProcess(argv, 0, f'{HEAD} commit 1\n{OLD} commit 1\n'.encode('ascii'), b'')
+                return bad
+            self.assertIsNone(contrib._local_unit_texts(self.ctx.repo, HEAD, OLD, [unit], wanted, run=run_bad))
+        for exc in (FileNotFoundError('git'), subprocess.TimeoutExpired('git', 10)):
+            def run_exc(argv, **kw):
+                raise exc
+            self.assertIsNone(contrib._local_unit_texts(self.ctx.repo, HEAD, OLD, [unit], wanted, run=run_exc))
+        def run_non_blob(argv, **kw):
+            if argv[1:] == ['cat-file', '--batch-check']:
+                return subprocess.CompletedProcess(argv, 0, f'{HEAD} commit 1\n{OLD} commit 1\n'.encode('ascii'), b'')
+            return subprocess.CompletedProcess(argv, 0, f'{"a" * 40} tree 1\na\n'.encode('ascii'), b'')
+        with self.assertRaises(ValueError):
+            contrib._local_unit_texts(self.ctx.repo, HEAD, OLD, [unit], wanted, run=run_non_blob)
 
     def test_go_and_submit_print_advisory_without_changing_their_result(self):
         for command in ('go', 'submit'):

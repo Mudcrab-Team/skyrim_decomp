@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6fc0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "class allocation and cleanup variants"
+      ],
+      "still_differs": "a new-expression result is kept in a stack slot differently",
+      "suspected_cause": "allocation helper shape in the original",
+      "best_similarity": 77.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a temporary against a named functor",
+        "a constructor returning a pointer against one returning nothing"
+      ],
+      "still_differs": "The target spills the allocation result to the stack before its null test and homes the saved registers differently.",
+      "suspected_cause": "a dead store my builds never emit",
+      "best_similarity": 77.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "GLM-5.4",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested ifs with the per sex slot repeated",
+        "an early return on a null value",
+        "a reference to the slot",
+        "a temporary for the new result",
+        "a ternary create",
+        "operator new as throw() and as noexcept",
+        "the shared memory manager header instead of own declarations",
+        "a class operator delete",
+        "placement new on an explicit allocation, with and without a null test",
+        "constructor throw() or noexcept under 19.00 and 19.16",
+        "recipe sweep (no recipe lines up)"
+      ],
+      "still_differs": "the target has no exception data, a shrink wrapped prologue that saves one register late in its own unwind part, and still spills the allocation result to a stack slot before its null test",
+      "suspected_cause": "prologue shape and a spill of the new result without exception data; source of the spill not found",
+      "best_similarity": 45.93,
+      "similarity_basis": "similar bytes from align.py for the best draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e6fc0.cpp"
+      }
+    }
+  ]
+}

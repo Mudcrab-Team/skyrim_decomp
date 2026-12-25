@@ -5,6 +5,7 @@
 // ActivateParentID, IDs, numIDs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraMissingRefIDs::ExtraMissingRefIDs: GUESS(low); stand-in constructor to emit the virtual table
 // 0x17d220 ExtraMissingRefIDs::~ExtraMissingRefIDs
+// CI hash: 0x17d220 ??_GExtraMissingRefIDs@@UEAAPEAXI@Z
 #include "ExtraMissingRefIDs_17d220.h"
 
 ExtraMissingRefIDs::ExtraMissingRefIDs() {}

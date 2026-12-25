@@ -1,11 +1,13 @@
-// Source exposure: mixed (pinned image listings and community declarations).
+// Source exposure: mixed (pinned image listings, community declarations and CrashLogger PDB 59818@2026.10.24).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess: EXE_RTTI
 // GetEquippedLeftHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ActorProcess::GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24) OBSERVED; the callers use the inventory entry returned by 0x720660.
 // Code origin: project ActorProcess declaration with a partial layout adapted from CommonLibSSE-NG.
 // ProcessData, padding, member: STANDIN GUESS(low)
 // AIProcess::middleHigh, MagicSystem, MagicSystem::WardState, BSFaceGenAnimationData, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, NiNode, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_leftHand: GUESS(low)
 // Function7265a0, Function726fa0, Function726fc0, Function727020, Function727060: GUESS(low)
 // Function727080, Function7270d0, Function7270f0, Function727110, Function7271e0: GUESS(low)
 // Function727200, Function727220, Function727240, Function727260, Function727280: GUESS(low)
@@ -15,7 +17,7 @@
 // Function727e10, Function727e30, Function727e50, Function727e70, Function727e90: GUESS(low)
 // Function727ee0, Function727f00, Function727f20, Function727f40, Function727f60: GUESS(low)
 // Function7284e0, Function728500, Function728520, Function728540, Function728560: GUESS(low)
-// Function728580: GUESS(low)
+// Function728580, Function7272c0, BGSBodyPartData: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -43,8 +45,10 @@ extern float defaultDetectionModifierTimer;
 
 class BSFaceGenAnimationData;
 class BSFaceGenNiNode;
+class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+class BGSBodyPartData;
 namespace MagicSystem
 {
     enum class WardState;
@@ -89,6 +93,7 @@ class ActorProcess
 {
 public:
     virtual void* GetEquippedLeftHand() const;
+    InventoryEntryData* GetCurrentlyEquippedWeapon(bool a_leftHand);
     void Function7265a0();
     void Function726fa0(std::uint64_t a_value);
     std::uint64_t Function726fc0() const;
@@ -171,4 +176,5 @@ public:
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData);
 };

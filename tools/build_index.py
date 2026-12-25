@@ -10,7 +10,7 @@ tools/accept_function.py rewrites it. The output holds no time stamp, so it chan
 data does.
 """
 import argparse
-import json
+import re
 from pathlib import Path
 import sys
 
@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import ROOT, _json_or_none, acceptance_staleness, review_record_path  # noqa: E402
 
 from check_source_digest import source_digest_cache  # noqa: E402
+import progress_io  # noqa: E402
 
 INDEX = 'reconstruction/INDEX.md'
 HEADER = """# Reconstruction index
@@ -34,6 +35,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | unit | function (name origin) | build / RVA / size | recipe | record | status | review | names |
 |---|---|---|---|---|---|---|---|
 """
+
+ROW_KEY = re.compile(r'\| `([^`|]+)` / `0x([0-9a-f]+)` / \d+ \|')  # the "build / RVA / size" cell
 
 
 def cell(value):
@@ -73,12 +76,33 @@ def write_index(data, root=ROOT):
     return INDEX
 
 
+@source_digest_cache()
+def update_index(data, changed, root=ROOT):
+    """Write the index after `changed` functions were added or recorded, rendering only their rows.
+
+    A row costs a check of the function's record and sources, so a full render takes minutes. The other rows are
+    kept as they are: tools/check.py holds main's index equal to a full render. An index that does not list exactly
+    the inventory's functions is rendered in full.
+    """
+    path = Path(root) / INDEX
+    text = path.read_text() if path.is_file() else ''
+    lines = text.removeprefix(HEADER).splitlines(keepends=True) if text.startswith(HEADER) else []
+    rows = {(m[1], int(m[2], 16)): line for line in lines if (m := ROW_KEY.search(line))}
+    whole = len(rows) == len(lines)
+    rows.update({(fn['build_id'], fn['rva']): row(fn, Path(root)) for fn in changed})
+    keys = sorted((fn['build_id'], fn['rva']) for fn in data['functions'])
+    if not whole or keys != sorted(rows):
+        return write_index(data, root)
+    path.write_text(HEADER + ''.join(rows[key] for key in keys))
+    return INDEX
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--check', action='store_true', help='Exit 1 if the index is out of date; write nothing')
     p.add_argument('--root', type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = p.parse_args(argv)
-    data = json.loads((args.root / 'data/progress.json').read_text())
+    data = progress_io.load(args.root / 'data/progress.json')
     path = args.root / INDEX
     if args.check:
         current = path.read_text() if path.is_file() else None

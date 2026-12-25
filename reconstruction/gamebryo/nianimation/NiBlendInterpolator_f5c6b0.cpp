@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: CollapseAllInterps.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/niblendinterpolator.cpp:548
 // 0xf5c6b0 CollapseAllInterps
+// CI hash: 0xf5c6b0 ?CollapseAllInterps@@YAXPEAUBlendInterpS@@H@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendinterpolator.cpp:577
 #include "NiBlendInterpolator_f5c6b0.h"
 

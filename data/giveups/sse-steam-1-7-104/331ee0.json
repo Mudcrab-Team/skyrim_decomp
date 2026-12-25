@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x331ee0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "same lookup as IsCurrentFurnitureRef, then a test of the base form type",
+        "control-flow shape of the cited sibling body"
+      ],
+      "still_differs": "the release of the looked-up reference and the branches on the form type are laid out differently",
+      "suspected_cause": "as for IsCurrentFurnitureRef, the owner of the looked-up reference differs, and the form-type test is probably written in a different form",
+      "best_similarity": 61.3,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/331ee0.cpp"
+      }
+    }
+  ]
+}

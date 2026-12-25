@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: ComputeBarycentric.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niobbleaf.cpp:373
 // 0xf41930 ComputeBarycentric
+// CI hash: 0xf41930 ?ComputeBarycentric@@YAXPEBUVec3f@@000PEAU1@@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niobbleaf.cpp:683
 // Adapted helpers: Dot
 #include "Globals_f41930.h"

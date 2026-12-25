@@ -9,9 +9,12 @@ import sys
 import record_store
 import ci_hash_check as public
 import compare
+import compare_lambda
 import compare_runtime
+import compare_signed
 import contrib
 from pecoff import CoffObject, PeImage, Reject
+import progress_io
 import target_hashes as hashes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +30,7 @@ def audit(root, image_path, msvc, work):
     tool = contrib.check_toolchain(ctx)
     if tool['status'] != 'ok':
         raise ValueError('toolchain pin differs')
-    inventory = {f['rva']: f for f in json.loads((root / 'data/progress.json').read_text())['functions']}
+    inventory = {f['rva']: f for f in progress_io.load(root / 'data/progress.json')['functions']}
     targets = {f['rva']: f for f in manifest['functions']}
     rvas = json.loads((root / 'data/target-hashes/determinism-sample.json').read_text())['rvas']
     if len(rvas) != 50 or len(set(rvas)) != 50:
@@ -38,7 +41,9 @@ def audit(root, image_path, msvc, work):
         record = json.loads(record_store.read_text(root / inventory[rva]['report']))
         version = record['runs'][0]['report']['comparator']['version']
         engine = {compare.COMPARATOR_VERSION: compare,
-                  compare_runtime.COMPARATOR_VERSION: compare_runtime}[version]
+                  compare_runtime.COMPARATOR_VERSION: compare_runtime,
+                  compare_signed.COMPARATOR_VERSION: compare_signed,
+                  compare_lambda.COMPARATOR_VERSION: compare_lambda}[version]
         target_data = image.read(rva, ref['size'], 'target sample')[1]
         inferred = hashes.layout(hashes.target_section(target_data, rva))
         values, passes, layout_equal = [], [], []

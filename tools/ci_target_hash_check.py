@@ -26,11 +26,13 @@ import giveup
 import pdb_types
 import lint_reconstruction as lint
 import compare
-from pecoff import CoffObject, Reject
+from pecoff import SCN_CNT_CODE, SCN_MEM_EXECUTE, STORAGE_STATIC, CoffObject, Reject
 from rva_headers import claimed_rvas, compact_claims
 from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
+import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -47,9 +49,12 @@ MAX_CLAIMS_PER_UNIT = 2000
 # Same pattern as cookbook_notes.NOTE_FILE (a test keeps them equal); that module pulls in POSIX-only imports
 # that this job's Windows runner cannot load.
 NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,60}\.md\Z')
+# A row's reason when the symbol bound but its relocation layout differs from the published target's;
+# pr_bot.LAYOUT_DIFFERS repeats it (a test keeps them equal; the bot does not import this module).
+LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
              'tools/verifier/vs2015', 'tools/verifier/pinned/',
-             'tools/target_hashes.py', 'tools/contrib.py', 'tools/contributor_standing.py',
+             'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')
 
@@ -57,6 +62,8 @@ CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/veri
 # Files an owner PR carries beside its units (match records, inventory, generated images and index). The hash job
 # reads none of them as source: it neither compiles nor trusts them, and the scope job judges their presence.
 CARRIED_RECORD = re.compile(r'reports/[^/]+/0x(?P<rva>[0-9a-f]+)\.json')
+# The unit a match record names, as text: enough to skip parsing a record of a unit nobody asked for.
+COMPILED = re.compile(r'"compiled":\s*"([^"\\]*)"')
 CARRIED = re.compile(r'reports/[^/]+/0x[0-9a-f]+(?:\.review)?\.json|data/progress\.json|docs/progress(?:-map)?\.svg'
                      r'|reconstruction/INDEX\.md')
 
@@ -85,7 +92,7 @@ def comment_only_change(root, base, name, blob):
     before = old.stdout.decode('utf-8-sig', 'replace')
     after = blob.decode('utf-8-sig')
     # Request and recipe comments control the compile even when the source code is unchanged.
-    if REQUEST.findall(before[:8192]) != REQUEST.findall(after[:8192]):
+    if REQUEST.findall(bind.hint_window(before)) != REQUEST.findall(bind.hint_window(after)):
         return False
     if name.endswith('.cpp') and unit_recipe(before) != unit_recipe(after):
         return False
@@ -106,6 +113,10 @@ class LintFailure(ValueError):
     def __init__(self, findings):
         super().__init__('contributor source lint failed')
         self.findings = findings
+
+
+class DeletionRefused(ValueError):
+    """A deleted unit file would leave a record behind; the text names the functions and is public."""
 
 
 class PrepareRevisionError(ValueError):
@@ -222,10 +233,17 @@ def prepare(root, base, head, work):
                 return None
             shown = subprocess.run(['git', '-C', str(root), 'show', f'{head}:{path}'], capture_output=True)
             return shown.stdout.decode('utf-8-sig', 'replace') if shown.returncode == 0 else None
-        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n),
-                                       lambda n: bool(git(root, 'ls-tree', head, '--', n).strip()), head_file)
+        gone = set(deleted)
+
+        def exists(name):
+            # The records are the base's, so a unit that main gained after the branch was cut is there too.
+            return name not in gone and any(git(root, 'ls-tree', rev, '--', name).strip() for rev in (head, base))
+        # A PR that carries its own records brings the new record too, so there nothing is taken as moved.
+        moved = () if carried else set(claimed_rvas([blob.decode('utf-8-sig') for _name, blob in rows]))
+        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n), exists,
+                                       head_file, moved)
         if found:
-            raise ValueError('unit deletion would orphan an accepted function: ' + '; '.join(found))
+            raise DeletionRefused('unit deletion would orphan an accepted function: ' + '; '.join(found))
     if not rows:
         return trusted, []
     comment_only -= units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
@@ -266,7 +284,7 @@ def units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
     if not comment_only:
         return set()
     try:
-        inventory = json.loads((Path(trusted) / 'data/progress.json').read_text())
+        inventory = progress_io.load(Path(trusted) / 'data/progress.json')
     except (OSError, ValueError):
         return set()
     matched = {fn['rva'] for fn in inventory.get('functions', []) if fn.get('status') == 'matched'}
@@ -315,15 +333,26 @@ def without_rebound(known, rebound):
     return {unit: [e for e in entries if rebound.get(e['rva'], unit) == unit] for unit, entries in known.items()}
 
 
-def bindings(root):
-    """Only public main records provide existing symbol/recipe bindings."""
-    inventory = json.loads((root / 'data/progress.json').read_text())
+def bindings(root, units=None):
+    """{unit: entries}: only public main records provide existing symbol/recipe bindings. `units` limits it to those.
+
+    A record names its unit only inside, so every record is still looked at. They are read in bulk: one at a time in
+    inventory order unpacked the same packs over and over, minutes per run.
+    """
+    functions = [fn for fn in progress_io.load(root / 'data/progress.json')['functions'] if fn.get('report')]
+    texts = {}
+    for path, text in record_store.read_many(root, {fn['report']: None for fn in functions}):
+        compiled = COMPILED.findall(text) if units is not None else ()
+        if not compiled or not units.isdisjoint(compiled):
+            texts[path] = text
     result = {}
-    for fn in inventory['functions']:
-        if not fn.get('report') or not record_store.is_file(root / fn['report']):
+    for fn in functions:
+        if fn['report'] not in texts:
             continue
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(texts[fn['report']])
         if not record.get('source', {}).get('compiled') or not record.get('runs'):
+            continue
+        if units is not None and record['source']['compiled'] not in units:
             continue
         report = record['runs'][0]['report']
         # Contract v3 internal selectors require more than a bare symbol; report no-target.
@@ -404,6 +433,7 @@ def include_candidates(tree, changed, graph=None):
 
 
 def requests(tree, changed, known, work=None):
+    """The functions to compile for the changed files. `known` is {unit: bindings}, or a function giving it for a set of units."""
     from check_source_digest import include_closure as cached_closure, source_digest_cache
     import revision_cache
     tree = Path(tree)
@@ -425,12 +455,14 @@ def requests(tree, changed, known, work=None):
             units = sorted(unit for unit in candidates if changed.intersection(cached_closure(tree, unit)))
         if key and revision_cache.snapshot(tree, roots=None) == snapshot:
             revision_cache.save(tree, 'affected-units', key, units)
+    if callable(known):
+        known = known(set(units))
     result = []
     for unit in sorted(units):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
         recipe = unit_recipe(unit_text)
         entries = {r['rva']: dict(r, recipe=recipe) for r in known.get(unit, [])}
-        for rva, symbol in REQUEST.findall(unit_text[:8192]):
+        for rva, symbol in REQUEST.findall(bind.hint_window(unit_text)):
             value = int(rva, 16)
             entries.setdefault(value, dict(rva=value, symbol=symbol, recipe=recipe, claim=symbol))
         header = (tree / unit).with_suffix('.h')
@@ -452,6 +484,44 @@ def requests(tree, changed, known, work=None):
     return result
 
 
+def static_helper(obj, symbol):
+    """(symbol, section) of an admitted static helper, or None when `symbol` is not one.
+
+    A helper is a static COFF function at offset zero of its own initialized executable code section that no
+    other function, external or static alias shares: the boundary compare_internal requires. Kept here, not in
+    target_hashes.py, whose source hash the published target-hash manifest pins.
+    """
+    matches = [s for s in obj.symbols.values() if s.name == symbol and s.section > 0]
+    if len(matches) != 1 or matches[0].storage != STORAGE_STATIC or not STATIC_HELPER.fullmatch(symbol):
+        return None
+    sym = matches[0]
+    sec = obj.section(sym.section)
+    if not (sym.kind == 0x20 and sym.value == 0 and sec.flags & SCN_CNT_CODE and sec.flags & SCN_MEM_EXECUTE
+            and sec.data is not None):
+        raise Reject('candidate-boundary-unsupported', 'static helper does not start its own code section')
+    if any(s.section == sym.section and s is not sym
+           and (s.is_function or s.storage == compare.STORAGE_EXTERNAL
+                or s.storage == STORAGE_STATIC and s.name != sec.name)
+           for s in obj.symbols.values()):
+        raise Reject('candidate-boundary-unsupported', 'static helper section holds another function or alias')
+    return sym, sec
+
+
+def candidate(blob, symbol, target):
+    """hashes.candidate, extended to the admitted static helpers with the same size, layout and hash checks."""
+    obj = CoffObject(blob)
+    found = static_helper(obj, symbol)
+    if found is None or target.get('extraction') == 'unmasked-unsupported':
+        return hashes.candidate(blob, symbol, target)
+    sym, section = found
+    if len(section.data) != target['size']:
+        return 'mismatch'
+    got = hashes.section_hash(hashes.resolve_self_references(obj, sym, section, target.get('rva', 0)))
+    if got['layout_sha256'] != target['layout_sha256']:
+        return 'no-target'
+    return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'
+
+
 def matching_symbols(blob, target, claim=None):
     """Names of the object's functions whose normalized hash and layout equal the published target.
 
@@ -461,7 +531,8 @@ def matching_symbols(blob, target, claim=None):
     obj = CoffObject(blob)
     names = set()
     for sym in obj.symbols.values():
-        if sym.section > 0 and sym.storage == compare.STORAGE_EXTERNAL:
+        # externals, and the admitted static initialisers and teardowns (candidate() checks their boundary)
+        if sym.section > 0 and (sym.storage == compare.STORAGE_EXTERNAL or STATIC_HELPER.fullmatch(sym.name)):
             sec = obj.section(sym.section)
             if sec.data is not None and len(sec.data) == target['size']:
                 names.add(sym.name)
@@ -473,7 +544,7 @@ def matching_symbols(blob, target, claim=None):
     found = []
     for name in sorted(names):
         try:
-            if hashes.candidate(blob, name, target) == 'hash-match':
+            if candidate(blob, name, target) == 'hash-match':
                 found.append(name)
         except (ValueError, Reject):
             continue
@@ -579,7 +650,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
         toolset = toolsets.toolset_of_recipe(root, ref['recipe'])
         if toolset not in bindirs:
             # A missing compiler is an infrastructure fault, not a verdict on the source.
-            raise ValueError('compiler toolchain unavailable')
+            raise toolsets.ToolsetMissing(toolset)
         tool = dict(status='ok', flavour='native', bin=str(bindirs[toolset]), root=str(bindirs[toolset].parents[6]))
         if key not in built:
             out_dir = work / str(len(built))
@@ -594,6 +665,8 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 built[key] = None
                 tail = (diagnostic_tail(out_dir / 'compile.log', tree)
                         if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
+                if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
+                    tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
                 failed[key] = '\n'.join(['compile-failed', *tail])
         if built[key] is None:
             row['result'], row['reason'] = 'mismatch', failed[key]
@@ -608,7 +681,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 symbol = ref['symbol']
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
-                        row['result'] = hashes.candidate(built[key], claim, target)
+                        row['result'] = candidate(built[key], claim, target)
                         symbols = [claim]
                     else:
                         row['result'], row['reason'] = 'mismatch', 'no-matching-function'
@@ -620,10 +693,13 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                     elif claim and len(symbols) > 1:
                         row['reason'] = 'ambiguous-function-claim'
                 else:
-                    row['result'] = hashes.candidate(built[key], symbol, target)
+                    row['result'] = candidate(built[key], symbol, target)
                     symbols = [symbol]
                 if row['result'] == 'hash-match':
                     row['symbols'] = symbols
+                elif row['result'] == 'no-target':
+                    # Bound, but the relocation layout differs from the published target's (#2778).
+                    row['reason'] = LAYOUT_DIFFERS
                 row['source_sha256'] = tu_digest(tree, include_closure(tree, ref['unit']))
                 row['recipe_sha256'] = hashes.digest((root / ref['recipe']).read_bytes())
                 if toolset != toolsets.DEFAULT:
@@ -718,8 +794,8 @@ def main(argv=None):
         trusted = base_view(ROOT, a.base, a.work)
         report.update(trusted_inputs(trusted))
         if a.command == 'prepare':
-            refs = requests(tree, changed, without_rebound(bindings(trusted), rebound_units(ROOT, a.base, a.head)),
-                            work=a.work)
+            refs = requests(tree, changed, lambda units: without_rebound(
+                bindings(trusted, units), rebound_units(ROOT, a.base, a.head)), work=a.work)
             request_file.write_text(json.dumps(dict(base=a.base, head=a.head, refs=refs)))
             report['intake'] = 'pass'
             report['requested_functions'] = len(refs)
@@ -760,7 +836,7 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         report['error'] = type(exc).__name__
-        if isinstance(exc, PrepareRevisionError):
+        if isinstance(exc, (PrepareRevisionError, DeletionRefused, toolsets.ToolsetMissing)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
             report['findings'] = exc.findings

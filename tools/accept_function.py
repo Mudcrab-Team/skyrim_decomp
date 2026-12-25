@@ -75,6 +75,7 @@ from digest_v2 import review_binds  # noqa: E402
 import review_packet  # noqa: E402
 import family_review as fr  # noqa: E402
 from flow_state import state_lock, require_complete  # noqa: E402
+import progress_io  # noqa: E402
 
 PROGRESS = 'data/progress.json'
 TARGET = 'builds/target.json'
@@ -476,7 +477,7 @@ def load(root):
     state = _batch(root)
     if state is not None and state['loaded'] is not None:
         return state['loaded']
-    result = json.loads((root / PROGRESS).read_text()), json.loads((root / TARGET).read_text())
+    result = progress_io.load(root / PROGRESS), json.loads((root / TARGET).read_text())
     if state is not None:
         state['loaded'] = result
     return result
@@ -547,7 +548,7 @@ def now_utc():
 
 
 def write_progress(root, data):
-    (root / PROGRESS).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    progress_io.write(root / PROGRESS, data)
 
 
 def unchanged_elsewhere(before, after, indices):
@@ -716,7 +717,8 @@ def apply(root, data, new, target, prepared, tolerated, when, *, rebuild_index=T
     try:
         for _, fn, _, review in prepared:
             if review is not None:
-                (root / review_record_path(fn)).write_text(json.dumps(review, indent=2, sort_keys=True) + '\n')
+                (root / review_record_path(fn)).write_text(json.dumps(review, indent=2, sort_keys=True) + '\n',
+                                                              encoding='utf-8', newline='\n')
         try:
             for index, _, record, _ in prepared:
                 validate_review(new['functions'][index], record, root)
@@ -748,17 +750,25 @@ def apply(root, data, new, target, prepared, tolerated, when, *, rebuild_index=T
 
 
 # Explicit model IDs and the Opus harness alias; unknown versions are not admitted.
-OPUS_MODELS = frozenset(('opus', 'claude-opus-5-5'))
+OPUS_MODELS = frozenset(('opus', 'claude-opus-5-5', 'claude-opus-5-6'))
 ADMITTING_PHRASES = {'gpt-6.1-terra': 'Terra class as the Reviewer'}
 SOL_MODEL = 'gpt-6.1-sol'
-SONNET_MODEL = 'claude-sonnet-5-5'
+SONNET_MODELS = frozenset(('claude-sonnet-5-5', 'claude-sonnet-5-6'))
+GEMINI_STRONG_MODELS = frozenset(('gemini-4-neon-xhigh', 'gemini-4-neon-high', 'gemini-4-neon-medium'))
+GEMINI_REVIEW_MODELS = {  # model: the words docs/verification.md must still say
+    **dict.fromkeys(('gemini-helium-xhigh', 'gemini-helium-high', 'gemini-helium-medium'), 'Gemini Helium class'),
+    **dict.fromkeys(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium'),
+                    'Gemini 4 Hydrogen class')}
 
 
 def reviewer_admitted(root, model, profile):
     if model in OPUS_MODELS:
         return True
-    if model in (SOL_MODEL, SONNET_MODEL):
+    if model == SOL_MODEL or model in SONNET_MODELS or model in GEMINI_STRONG_MODELS:
         return strong_reviewer_admitted(root, model, profile)
+    if model in GEMINI_REVIEW_MODELS:
+        path = Path(root) / 'docs/verification.md'
+        return bool(path.is_file() and GEMINI_REVIEW_MODELS[model] in path.read_text())
     phrase = ADMITTING_PHRASES.get(model)
     path = Path(root) / 'docs/verification.md'
     return bool(model == 'gpt-6.1-terra' and profile == 'claude-low' and phrase
@@ -776,9 +786,11 @@ def strong_reviewer_admitted(root, model, profile):
     if not path.is_file():
         return False
     text = path.read_text()
-    if model == SONNET_MODEL:
+    if model in SONNET_MODELS:
         # Admitted under every profile; the rule text must still say so.
         return 'Sonnet class as a Reviewer' in text
+    if model in GEMINI_STRONG_MODELS:
+        return 'Gemini 4 Neon class as a strong Reviewer' in text
     return bool(model == SOL_MODEL and profile == 'claude-low'
                 and 'Sol class as the strong Reviewer' in text)
 

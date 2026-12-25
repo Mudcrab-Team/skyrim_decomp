@@ -139,6 +139,19 @@ class Fixture(unittest.TestCase):
         return us.skeleton_files(self.unit, repo=self.root)
 
 
+class NoticeLines(unittest.TestCase):
+    def test_a_library_label_gets_that_librarys_line_and_no_cc0(self):
+        for repo, (line, _path, _copyright) in lint.LIBRARY_NOTICES.items():
+            label = f'COMMUNITY({repo}@0123abc, {lint.COMMUNITY_LICENCES[repo]})'
+            self.assertEqual(us.notice_lines([label]), ['// ' + line], repo)
+            self.assertEqual(us.notice_lines([label], ['// ' + line]), ['// ' + line], repo)
+
+    def test_other_sources_keep_their_lines(self):
+        self.assertEqual(us.notice_lines(['GUESS(low)']), ['// ' + lint.SPDX_CC0])
+        self.assertEqual(us.notice_lines([], inline_base=True), ['// ' + lint.SPDX_MIT])
+        self.assertEqual(us.notice_lines([f'COMMUNITY({PO3})']), ['// ' + lint.SPDX_MIT, '// ' + lint.SPDX_GPL_PO3])
+
+
 class SkeletonText(Fixture):
     def test_cross_area_header_uses_explicit_root_recipe_without_changing_old_recipe(self):
         from contrib_screen import screen_tree
@@ -170,7 +183,9 @@ class SkeletonText(Fixture):
                 self.assertNotIn(dropped, text)
             self.assertIn('Source exposure: mixed', text)
             self.assertIn('SPDX-License-Identifier: MIT (CommonLibSSE-NG', text)
-            self.assertIn('GPL-3.0', text)  # a po3 label makes both files state the licence
+            self.assertIn('// ' + lint.SPDX_GPL_PO3, text)  # a po3 label makes both files state the licence
+            self.assertNotIn('This file is free software', text)
+            self.assertEqual(lint.edited_header_problems('FancyWidget.h', text, lint.leading_comment(text)), [])
             self.assertLessEqual(len(lint.leading_comment(text).splitlines()), 40)
         self.assertIn(f'// FancyWidget: COMMUNITY({NG}) EXE_RTTI', h)
         self.assertIn(f'// FancyWidget::GetFlag, FancyWidget::Mystery: COMMUNITY({NG})', h)

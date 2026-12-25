@@ -6,6 +6,7 @@
 // GASObjectInterface::~GASObjectInterface, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::Set__proto__, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GRefCountBaseGC::refCount, GASStringContext::globalContext, GASStringContext::version, GASEnvironment::sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GNewOverrideBase, GRefCountBaseGC, GASRefCountBase, GFxSprite, GASGlobalContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObject::Walk1Children, a_collector: GUESS(low)
 // GASObjectInterface::GetObjectType, GASObjectInterface::ToASCharacter, GASObjectInterface::ObjectType, GASObjectInterface::kObject_ASCharacter,GASEnvironment::stringContext, GASValue, a_env, a_name, a_value: GUESS(low)
 #pragma once
 
@@ -18,6 +19,7 @@ class GASValue;
 class GFxASCharacter;
 class GFxSprite;
 struct GASString;
+struct GASRefCountCollector;
 
 class GASStringContext
 {
@@ -31,6 +33,7 @@ public:
 };
 static_assert(sizeof(GASStringContext) == 0x30, "GASStringContext size");
 
+// A partial view of GASEnvironment (CrashLogger sizes it 0x1A0): only the sprite and the string context are modelled.
 class GASEnvironment
 {
 public:
@@ -114,6 +117,11 @@ public:
     void GASObjectInterface_04(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value) override;  // 04
     void GASObjectInterface_0B(GASStringContext* a_stringContext, const GASString& a_name, GASValue* a_value) override;  // 0B
     void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object) override;  // 0D
+
+    // The object's own parts of the collector walks over its children (callees at 0xd0fee0, 0xd10210 and 0xd0fbb0, declared only).
+    void ReleaseChildren(GASRefCountCollector* a_collector);
+    void RestoreChildren(GASRefCountCollector* a_collector);
+    void Walk1Children(GASRefCountCollector* a_collector);
 
     // add
     virtual void Unk_03(void);  // 03

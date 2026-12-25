@@ -15,12 +15,13 @@ import giveup
 import leakgrep
 import lint_reconstruction
 import prereview
+import progress_io
 import unit_paths
-from source_digest import include_closure, _repo_file
+from check_source_digest import fresh_closure as include_closure, source_digest_cache, _repo_file
 from digest_v2 import tu_digest
 from local_paths import local_path, no_sibling_names
 
-UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
+UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
 
 
 def publication_problems(ctx, base, rows, head=None, merge_method='squash', *, scope=False):
@@ -92,6 +93,8 @@ def diagnostic(problem):
         fix = ('add a truthful Code origin: declaration to the leading comment of the .cpp, one line of the form '
                '"// Code origin: <original reconstruction from the pinned listing, or the sibling/community body adapted>"; '
                'disclose any adaptation')
+    elif '"Deletion-only PRs"' in problem:
+        fix = 'restore the file here and follow that section'
     elif 'include' in problem.lower():
         fix = 'use the own-header name or a reconstruction-root header path; never a host/private path'
     elif 'decompiler identifier' in problem:
@@ -99,15 +102,8 @@ def diagnostic(problem):
     return problem + '; fix: ' + fix
 
 
-# Line-style findings: a header the change only includes may carry older lines that are not the
-# contributor's to fix, so they are reported for changed files only.
-STYLE_CODES = frozenset(('include-outside-roots', 'path-or-encoded-escape'))
-
-
 def screen_diagnostics(blob, name, *, headers=contrib_screen.STANDARD_HEADERS, changed=True):
-    codes = contrib_screen.screen(blob, name, headers=headers)
-    if not changed:
-        codes = [c for c in codes if c not in STYLE_CODES]
+    codes = contrib_screen.screen(blob, name, headers=headers, changed=changed)
     # Locate single-line offences; whole-file resource findings point to the file's first line.
     locations = {}
     if codes:
@@ -126,18 +122,21 @@ def leakgrep_diagnostics(blob, name):
     """The rules the bot's leakgrep applies to added lines (decompiler-style names such as `param_1`,
     asm lines, byte runs), run here so a contributor finds them before the push. Include and path
     findings are the deterministic screen's and are not repeated."""
-    out = []
+    out, lambdas = [], set()
     for number, line in enumerate(blob.decode('utf-8', 'replace').splitlines(), 1):
-        for code in leakgrep.scan_line(line, path=name):
+        for code in leakgrep.scan_line(line, path=name, lambdas_ok=leakgrep.lambda_line(name, line, lambdas)):
             if code != 'include-outside-roots':
                 out.append(diagnostic(f'{name}:{number}: leakgrep: {code}; fix: remove or rename it; '
                                       'the intake bot refuses this line'))
     return out
 
 
+@source_digest_cache()  # one tree for all files: each source folder is listed once
 def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEADERS, guard=None,
-                    companions=()):
-    """Screen exactly the changed files and their complete compiler input closures."""
+                    companions=(), base_text=None):
+    """Screen exactly the changed files and their complete compiler input closures.
+
+    `base_text(name)` returns the file at the change's base, or None when it is new."""
     root = Path(root)
     problems, all_names = [], set(names)
     all_names_changed = set(names)
@@ -152,17 +151,13 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         try:
             closure = include_closure(root, cpp)
             all_names.update(closure)
-            # Retain the intake screen's closure/angle-header predicates unchanged.
-            codes = contrib_screen.screen_tree(root, cpp, headers=headers)
+            codes = contrib_screen.screen_tree(root, cpp, headers=headers, changed=all_names_changed)
             if codes and not any(
-                    [c for c in contrib_screen.screen((root / n).read_bytes(), n, headers=headers)
-                     if n in all_names_changed or c not in STYLE_CODES] for n in closure):
+                    contrib_screen.screen((root / n).read_bytes(), n, headers=headers, changed=n in all_names_changed)
+                    for n in closure):
                 problems += [diagnostic(f'{cpp}: deterministic screen: {code}') for code in codes]
         except (OSError, ValueError) as exc:
             problems.append(diagnostic(str(exc)))
-    own_headers = {PurePosixPath(c).with_suffix('.h').as_posix() for c in compiled}
-    # Shared declarations are only included, never compiled as a unit; a unit's own header is not.
-    included_only = {n for n in all_names if n.endswith('.h') and n not in own_headers}
     for name in sorted(all_names):
         path = root / name
         if _repo_file(root, name) != name:
@@ -178,18 +173,22 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         problems += screen_diagnostics(blob, name, headers=headers, changed=name in all_names_changed)
         if name in all_names_changed:
             problems += leakgrep_diagnostics(blob, name)
-        try:
-            problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
-            problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'),
-                                                                            included_only)]
-        except (UnicodeError, ValueError) as exc:
-            problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
-    # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
-    # headers a unit merely includes may carry older debt that is not this contributor's to fix.
+            try:
+                problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
+                problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'))]
+            except (UnicodeError, ValueError) as exc:
+                problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
+    # R38-R41 of docs/code-rules.md apply to the files this change touches, not to the include closure:
+    # headers a unit merely includes may carry older debt that is not this contributor's to fix. The same
+    # holds for a comment a changed file already had at the base.
     for name in sorted(set(names)):
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():
-            problems += check_code_rules.refusals(name, path.read_text(encoding='utf-8', errors='replace'))
+            text = path.read_text(encoding='utf-8', errors='replace')
+            refused = check_code_rules.refusals(name, text, root=root)
+            if refused and base_text:  # the base is read only when there is something to compare
+                refused = check_code_rules.refusals(name, text, base_text(name), root=root)
+            problems += refused
     return sorted(set(problems))
 
 
@@ -246,7 +245,7 @@ def note_problems(ctx, name, head):
             for _ in [0] if codes]
 
 
-def intake_problems(ctx, rows, head=None, details=None):
+def intake_problems(ctx, rows, head=None, details=None, base_text=None):
     """Same intake scope, publication, source lint, readiness and screen for Git or local input."""
     problems = []
     names = []
@@ -262,7 +261,8 @@ def intake_problems(ctx, rows, head=None, details=None):
         elif not UNIT.fullmatch(name):
             problems.append(diagnostic(f'{name}: outside contributor scope'))
         elif status == 'D':
-            problems.append(diagnostic(f'{name}: deleting a unit file is for maintainers'))
+            problems.append(diagnostic(f'{name}: delete a unit file in a pull request of its own, opened with '
+                                       '`gh pr create` (docs/contributing-agent.md, "Deletion-only PRs")'))
         elif status == 'A' and not unit_paths.area_accepted(UNIT.fullmatch(name).group(1)):
             problems.append(diagnostic(f'{name}: area is not one of the unit areas in tools/unit_paths.py'))
         else:
@@ -282,7 +282,8 @@ def intake_problems(ctx, rows, head=None, details=None):
         check.inspect_payload(name, blob)
 
     def validate(root):
-        problems.extend(source_problems(root, names, target, guard=guard, companions=companions))
+        problems.extend(source_problems(root, names, target, guard=guard, companions=companions,
+                                        base_text=base_text))
         # Do not let optional clone diagnostics quote material refused by publication guards.
         if not problems:
             labels, origin, origin_problems, warnings = provenance_findings(ctx, names, root)
@@ -304,7 +305,7 @@ def intake_problems(ctx, rows, head=None, details=None):
         wanted.update(n for n in entries if n.startswith('reconstruction/') and
                       (n.endswith('.h') or n.startswith('reconstruction/recipes/')))
         sources = blobs(ctx.repo, entries, wanted)
-        sources.update(blobs(ctx.repo, entries, lint_dependencies(sources)))
+        sources.update(blobs(ctx.repo, entries, lint_dependencies({n: sources[n] for n in names if n in sources})))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name, blob in sources.items():
@@ -326,7 +327,7 @@ def _accepted_records(root):
     path = root / 'data/progress.json'
     if not path.is_file():
         return
-    functions = sorted((fn for fn in json.loads(path.read_text())['functions']
+    functions = sorted((fn for fn in progress_io.load(path)['functions']
                         if fn.get('status') == 'matched' and fn.get('report')), key=lambda fn: fn['rva'])
     from sparse_checkouts import reports
     for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):

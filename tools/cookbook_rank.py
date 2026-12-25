@@ -22,7 +22,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+
+import progress_io
 
 ROOT = Path(__file__).resolve().parents[1]
 COOKBOOK = Path('docs/matching-cookbook.md')
@@ -117,7 +120,7 @@ def rendered(text, hits):
 
 
 def matched_rvas(root):
-    data = json.loads((Path(root) / PROGRESS).read_text())
+    data = progress_io.load(Path(root) / PROGRESS)
     return {f'0x{fn["rva"]:x}' for fn in data['functions'] if fn.get('status') == 'matched'}
 
 
@@ -148,11 +151,21 @@ def attempt_hits(path):
     return found
 
 
+def files_with_hits(root):
+    """The source files that may hold a `Cookbook:` line; without Git's answer, every source file."""
+    folder = Path(root) / 'reconstruction'
+    done = subprocess.run(['git', 'grep', '-l', '-z', '--untracked', '--no-exclude-standard', '-F', 'Cookbook:', '--',
+                           'reconstruction'], cwd=root, capture_output=True)
+    if done.returncode not in (0, 1):  # 1: no file has one
+        return sorted(folder.rglob('*'))
+    return sorted(Path(root) / name for name in done.stdout.decode(errors='surrogateescape').split('\0') if name)
+
+
 def header_hits(root):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from lint_reconstruction import leading_comment
     found = {}
-    for path in sorted((Path(root) / 'reconstruction').rglob('*')):
+    for path in files_with_hits(root):
         if path.suffix not in ('.h', '.cpp') or not path.is_file():
             continue
         for line in leading_comment(path.read_text(encoding='utf-8', errors='replace')).split('\n'):

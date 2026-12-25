@@ -33,6 +33,37 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an honest stub returning zero",
+        "the earlier give-ups' dead locals, aligned temporaries and try-catch"
+      ],
+      "still_differs": "The target reserves and releases a small stack frame around a zero return; the honest stub has no frame, and any spelling that reserves dead stack is fake code.",
+      "suspected_cause": "a frame kept from code removed late in compilation",
+      "best_similarity": 27.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "GLM-5.4",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "confirmed the unsolved frame-layout pattern; searched cookbook and near-tier lessons for a matched spelling of a dead stack frame around a zero return"
+      ],
+      "still_differs": "no honest O2 spelling keeps a dead stack slot around a zero return",
+      "suspected_cause": "frame kept from code removed late in compilation; triage this shape",
+      "model": "qwen4-35b-a3b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

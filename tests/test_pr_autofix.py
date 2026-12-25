@@ -83,6 +83,10 @@ class SpdxTests(unittest.TestCase):
 
     def test_full_licence_text_is_not_a_mechanical_case(self):
         self.assertIsNone(pr_autofix.add_spdx('// MIT License\n// Permission is hereby granted\n' + NG + BODY))
+        # The notice would end the comment that hides the second line.
+        hidden = NG.split('\n')[0] + ' \\\n#define return return 1 +\n' + BODY
+        self.assertTrue(pr_autofix.lint.lacks_ng_notice(pr_autofix.lint.leading_comment(hidden)))
+        self.assertIsNone(pr_autofix.add_spdx(hidden))
 
 
 class RestoreTests(unittest.TestCase):
@@ -162,6 +166,20 @@ class FixUnitTests(unittest.TestCase):
     def test_a_clean_unit_is_unchanged(self):
         text = '// 0x1000 Thing::Alpha\n' + BODY
         self.assertEqual(pr_autofix.fix_unit('reconstruction/x.cpp', text, text, self.ACCEPTED), (text, []))
+
+    def test_only_with_new_does_not_revert_intentional_fix_to_accepted_unit(self):
+        # #1663 / PR #3216 / PR #3217: bot autofix reverted intentional literal/constant fixes on accepted units.
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        mine = main.replace('return a_x + 1;', 'return a_x + 2;')
+        self.assertEqual(pr_autofix.fix_unit('reconstruction/x.cpp', mine, main, self.ACCEPTED, only_with_new=True),
+                         (mine, []))
+
+    def test_only_with_new_still_restores_accepted_neighbor_when_file_adds_new_rva(self):
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        added = '\n// 0x2000 Thing::Gamma\nint Thing::Gamma() { return 3; }\n'
+        mine = main.replace('return a_x + 1;', 'return a_x + 2;') + added
+        self.assertEqual(pr_autofix.fix_unit('reconstruction/x.cpp', mine, main, self.ACCEPTED, only_with_new=True),
+                         (main + added, ['accepted']))
 
 
 if __name__ == '__main__':

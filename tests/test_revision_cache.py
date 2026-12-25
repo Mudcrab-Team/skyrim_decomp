@@ -15,6 +15,7 @@ import revision_cache as cache
 import git_context
 import ci_target_hash_check as ci
 import check
+import progress_io
 import validation_reads
 
 
@@ -161,6 +162,16 @@ class RevisionTests(unittest.TestCase):
         sources = {'reconstruction/a/A.cpp': b'// Evidence: /tmp/private\n// Recipe: ../private\n#include </etc/passwd>\n'}
         names = git_context.lint_dependencies(sources)
         self.assertFalse(any(n.startswith('/') or '..' in Path(n).parts for n in names))
+
+    def test_quoted_dependencies_stay_inside_the_reconstruction_tree(self):
+        name = 'reconstruction/a/A.h'
+        inside = git_context.lint_dependencies({name: b'#include "../b/B.h"\n#include "c/C.h"\n'})
+        self.assertEqual(inside, {name, 'reconstruction/b/B.h', 'reconstruction/a/c/C.h',
+                                  'reconstruction/c/C.h'})
+        for target in ('/etc/passwd', '../../tools/check.py', '../../../private.h', 'C:/private.h',
+                       '..\\..\\private.h'):
+            with self.subTest(target=target):
+                self.assertEqual(git_context.lint_dependencies({name: f'#include "{target}"\n'.encode()}), {name})
 
     def test_blob_hits_scan_only_new_content_and_bind_path_mode_tools_and_policy(self):
         with patch.object(check, 'inspect_payload', wraps=check.inspect_payload) as scan:
@@ -321,7 +332,8 @@ class RevisionTests(unittest.TestCase):
             check.file_sha256(self.root, 'builds/target.json')
             self.assertIn(path.absolute(), validation_reads._READS.get())
             raise ValueError('synthetic validation refusal')
-        self.write('data/progress.json', '{}')
+        # The canonical spelling of {}: check.load refuses any other before validate runs.
+        self.write('data/progress.json', progress_io.dumps({}))
         self.write('builds/target.json', '{}')
         for _ in range(2):
             # This fixture checks the read scope, so it need not compete for the host's

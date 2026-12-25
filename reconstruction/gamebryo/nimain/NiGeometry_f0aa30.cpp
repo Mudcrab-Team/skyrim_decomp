@@ -1,15 +1,20 @@
-// Source exposure: mixed (community headers, symbol facts, pinned-image analysis).
+// Source exposure: mixed (community headers, symbol facts, pinned-image analysis; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image analysis
 // Adapted bodies: none
 // numEntries, entryValue, trailingValue, trailingFlag: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf0aa30 NiGeometry::LoadBinary
+// CI hash: 0xf0aa30 ?LoadBinary@NiGeometry@@UEAAXAEAVNiStream@@@Z
 // 0xf0aec0 NiGeometry::IsEqual
+// CI hash: 0xf0aec0 ?IsEqual@NiGeometry@@UEAA_NPEAVNiObject@@@Z
 // 0xf0af40 NiGeometry::~NiGeometry
 // 0xf0b850 NiGeometry::ProcessClone
+// CI hash: 0xf0b850 ?ProcessClone@NiGeometry@@UEAAXAEAVNiCloningProcess@@@Z
 // 0xf0c250 NiGeometry::Functionf0c250
+// CI hash: 0xf0c250 ?Functionf0c250@NiGeometry@@QEAAPEAVNiPoint3@@XZ
 // 0xf0c340 NiGeometry::Functionf0c340
+// CI hash: 0xf0c340 ?Functionf0c340@NiGeometry@@QEAAPEAVNiPoint3@@XZ
 // 0xf0c430 NiGeometry::NiGeometry
 // 0xf0c510 NiGeometry::NiGeometry
 // 0xf0cab0 NiGeometry::dtor_deleting

@@ -234,6 +234,35 @@ class MergeMainTests(unittest.TestCase):
         self.assertIsNone(bot.merge_main_into_branch(dict(shared.PR, headRefOid=head)))
         self.assertEqual(self.fork_head(), late)
 
+    def test_for_the_conflict_path_a_refused_push_is_the_bots_failure(self):
+        head = self.pr_commit(header=['// Evidence: pr\n'])
+        self.main_commit(header=['// Sibling: main\n'])
+        bot = self.bot()
+        write(self.root, 'docs/late.md', ['late\n'])
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '--quiet', '-m', 'late')
+        git(self.root, 'push', '--quiet', str(self.fork), 'contrib')
+        pr = dict(shared.PR, headRefOid=head, mergeable='CONFLICTING')
+        with self.assertRaises(pr_bot.Stop):
+            bot.merge_main_into_branch(pr, push_error=True)
+        state = pr_bot.State(self.work / 'state', pr['number'], head)
+        with mock.patch('sys.stderr'):
+            bot.conflicting(pr, state)
+        self.assertIs(state.get('conflict_merge_error'), True)
+        self.assertNotIn(pr_bot.FIX_DEADLINE_NOTICE, bot.said[-1][0])
+
+    def test_a_head_replaced_meanwhile_gets_no_conflict_notice(self):
+        head = self.pr_commit(header=['// Evidence: pr\n'])
+        bot = self.bot()
+        bot.merge_main_into_branch = mock.Mock(return_value=None)
+        bot.check_head = mock.Mock(side_effect=pr_bot.HeadMoved('moved'))
+        pr = dict(shared.PR, headRefOid=head, mergeable='CONFLICTING')
+        state = pr_bot.State(self.work / 'state', pr['number'], head)
+        with self.assertRaises(pr_bot.HeadMoved):
+            bot.conflicting(pr, state)
+        self.assertEqual(bot.said, [])
+        self.assertFalse(state.get('done'))
+
     def test_a_failure_of_the_merge_step_falls_back_to_the_sticky_comment(self):
         head = self.pr_commit(header=['// Evidence: pr\n'])
         bot = self.bot()
@@ -369,13 +398,16 @@ class AfterTheBotsMergeTests(unittest.TestCase):
     def test_the_new_head_is_reviewed_and_its_stale_companion_is_recorded_again(self):
         bot = shared.FakeBot(self.work, review=shared.WITH_COMPANION,
                              h1={0x10: 'pass', 0x20: 'pass', 0x30: 'pass'}, h2={0x10: 'pass', 0x20: 'pass', 0x30: 'pass'})
-        bot.merge_main_into_branch = lambda pr: 'd' * 40
+        bot.merge_main_into_branch = lambda pr, **_: 'd' * 40
         out = bot.process(dict(shared.PR, mergeable='CONFLICTING'))
         self.assertEqual((out['blocked'], out['main_merged']), (None, 'd' * 40))
         self.assertEqual((bot.seen('review'), bot.seen('record'), bot.seen('gh', 'pr', 'comment')), ([], [], []))
 
         bot.extra = {'reconstruction/a/B.cpp': [0x30]}
-        out = bot.process(dict(shared.PR, headRefOid='d' * 40, mergeable='UNKNOWN'))
+        # A merge commit takes the GitHub squash after a successful record rehearsal.
+        with mock.patch.object(bot, 'land_with_records', return_value=False) as land:
+            out = bot.process(dict(shared.PR, headRefOid='d' * 40, mergeable='UNKNOWN'))
+        self.assertEqual(land.call_args.args[2], [0x10, 0x20, 0x30])
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'matched'})
         self.assertEqual(bot.seen('record'), [['record', [0x10, 0x20, 0x30]]])
 

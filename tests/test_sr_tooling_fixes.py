@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import contrib  # noqa: E402
 import check_labels  # noqa: E402
+import progress_io  # noqa: E402
 from local_paths import local_path  # noqa: E402
 from test_contrib import FakeGitHub  # noqa: E402
 
-MAPPED_TWO = [f['rva'] for f in json.loads((ROOT / 'data/progress.json').read_text())['functions']
+MAPPED_TWO = [f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['functions']
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or '')][:2]
 
 
@@ -238,6 +239,18 @@ class NextClassFilterTests(unittest.TestCase):
         self.assertEqual(cm.exception.code, contrib.USAGE)
 
 
+class NextSourceClaimTests(unittest.TestCase):
+    def test_rows_whose_source_claims_the_rva_are_not_offered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = root / 'reconstruction/forms/Owner.cpp'
+            unit.parent.mkdir(parents=True)
+            unit.write_text('// 0x11 Owner::Small\nint Owner::Small() { return 1; }\n')
+            rows = [{'rva': '0x11', 'name': 'Owner::Small'}, {'rva': '0x22', 'name': 'Owner::Other'}]
+            kept = contrib.exclude_source_claims(root, rows)
+        self.assertEqual([row['rva'] for row in kept], ['0x22'])
+
+
 class MultiTaskSubmitTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()).resolve()
@@ -290,6 +303,8 @@ class MultiTaskSubmitTests(unittest.TestCase):
         (self.repo / '.github/PULL_REQUEST_TEMPLATE').mkdir(parents=True)
         (self.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').write_text(
             '{{functions_table}}\n{{report_json}}\n{{drafted_by}}\n{{label_findings}}\n{{origin_findings}}\n{{tool_revision}}\n')
+        (self.repo / 'builds').mkdir(exist_ok=True)
+        (self.repo / 'builds/target.json').write_text(json.dumps({'build_id': 'sse-test'}))
 
         def summary(unit, rva):
             return {'unit': unit, 'source_revision': 's', 'recipe': 'r', 'recipe_sha256': 'h', 'compiler': 'pinned',
@@ -301,6 +316,12 @@ class MultiTaskSubmitTests(unittest.TestCase):
         self.assertIn('`0x1`', body)
         self.assertIn('`0x2`', body)
         self.assertEqual(len(json.loads(body[body.index('['):body.rindex(']') + 1])), 2)
+        # The short title names no address, so the open PR holds its functions through this block.
+        import claims
+        held = claims.parse_issue({'number': 7, 'title': 'Reconstruct 2 X functions', 'body': body,
+                                   'pull_request': {}, 'user': {'login': 'me'}})
+        self.assertEqual((held['build_id'], held['entries']), ('sse-test', [(0x1, 0x2), (0x2, 0x3)]))
+        self.assertTrue(held['pull_request'])
 
 
 if __name__ == '__main__':

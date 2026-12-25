@@ -186,6 +186,21 @@ def is_gpl(label):
     return bool(label) and 'GPL' in label
 
 
+def notice_lines(labels, notices=(), inline_base=False):
+    """`notices` plus the licence line every source in `labels` needs; CC0 only when none applies."""
+    from lint_reconstruction import LIBRARY_NOTICES, SPDX_CC0, SPDX_GPL_PO3, SPDX_MIT
+    notices, gpl = list(notices), any(is_gpl(label) for label in labels)
+    needs = [(SPDX_MIT, inline_base or any('CommonLibSSE' in label for label in labels)), (SPDX_GPL_PO3, gpl)]
+    needs += [(line, any(f'COMMUNITY({repo}@'.casefold() in label.casefold() for label in labels))
+              for repo, (line, _path, _copyright) in LIBRARY_NOTICES.items()]
+    for line, needed in needs:
+        if needed and not any(line in n for n in notices):
+            notices.append('// ' + line)
+    if not gpl and not any('SPDX-License-Identifier' in n for n in notices):
+        notices.insert(0, '// ' + SPDX_CC0)
+    return notices
+
+
 # ------------------------------------------------------------------ the contributor-flow writer
 
 def unit_stem(cls, rva):
@@ -303,7 +318,7 @@ def load_unit(task_dir, repo=None):
         raise SkeletonError(f'{task_dir}: no readable task.json ({exc}); give a unit task directory, '
                             'not a group directory') from None
     compiled = task.get('compiled') or ''
-    m = re.fullmatch(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.cpp', compiled)
+    m = re.fullmatch(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.cpp', compiled)
     if not m:
         raise SkeletonError(f'{task_dir}/task.json: compiled must be reconstruction/<area>/<Class>.cpp')
     brief_path = task_dir / 'BRIEF.md'
@@ -834,16 +849,7 @@ def render_unit(unit, drafted_by=None, repo=None):
 
     gpl = any(is_gpl(label) for label in labels)
     label_lines = [f'// {", ".join(names)}: {label}' for label, names in labels.items() if names]
-    from declaration_kit import GPL_NOTICE
-    from lint_reconstruction import SPDX_CC0, SPDX_MIT
-    notices = list(unit.get('notices', []))
-    for text, needed in ((SPDX_MIT, p['inline_base'] or any('CommonLibSSE' in label for label in labels)),
-                         (GPL_NOTICE, gpl)):
-        notice_text = '\n'.join('// ' + line if line else '//' for line in text.splitlines())
-        if needed and not any(notice_text in n for n in notices):
-            notices.append(notice_text)
-    if not gpl and not any('SPDX-License-Identifier' in n for n in notices):
-        notices.insert(0, '// ' + SPDX_CC0)
+    notices = notice_lines(labels, unit.get('notices', []), p['inline_base'])
     header = [
         ('// Source exposure: mixed (community headers; compared functions from the pinned image).'
          if not p['facts'] else '// Source exposure: mixed (community declarations and the contributor-owned pack).'),

@@ -26,13 +26,16 @@ import lint_reconstruction
 import pipeline
 import runners
 import toolsets
-from source_digest import include_closure
+from check_source_digest import include_closure
 from digest_v2 import DIGEST_METHOD, tu_digest
+import progress_io
 import target_hashes
 
 import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
+# The compilers .github/workflows/ci-confirm.yml installs. A unit that names another is refused before the dispatch.
+WORKFLOW_TOOLSETS = (toolsets.DEFAULT, toolsets.HAVOK, toolsets.VS2015_U1)
 
 
 def command(argv, root, data=None, env=None):
@@ -174,6 +177,10 @@ def run(root, task_dirs, replace=False, out=None, log=print):
     base.REPO = root
     tasks = [pipeline.load_task(d, repo=root) for d in task_dirs]
     evidence.require(len({t['task_id'] for t in tasks}) == len(tasks) and tasks, 'duplicate/empty task list')
+    for task in tasks:
+        toolset = task.get('toolset', toolsets.DEFAULT)
+        evidence.require(toolset in WORKFLOW_TOOLSETS,
+                         f'{task["task_id"]}: {toolsets.ToolsetMissing(toolset)} by the ci-confirm workflow')
     trusted = command(['git', 'rev-parse', 'origin/main'], TOOLS_ROOT)
     evidence.require(command(['git', 'diff', trusted, '--', *evidence.TOOLS], TOOLS_ROOT) == '',
                      'publish trusted tooling before CI confirmation')
@@ -181,7 +188,7 @@ def run(root, task_dirs, replace=False, out=None, log=print):
     targets = {r['rva']: r for r in manifest['functions']}
     request = dict(schema=1, base_sha=trusted, build_id=manifest['build_id'], files={}, units=[])
     saved = {}
-    inventory = {f['rva']: f for f in json.loads((root / 'data/progress.json').read_text())['functions']}
+    inventory = {f['rva']: f for f in progress_io.load(root / 'data/progress.json')['functions']}
     for task in tasks:
         evidence.require(task['symbols_repo'] is not None, 'confirm requires a public unit symbol map')
         unit, reports, build = local_inputs(root, task, base)

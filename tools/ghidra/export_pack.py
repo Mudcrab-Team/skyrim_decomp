@@ -17,6 +17,8 @@ under .local/ only; the tool itself contains no game data.
 import argparse
 import bisect
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+import functools
 import hashlib
 import json
 import os
@@ -27,10 +29,13 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+# The checkout whose committed CrashLogger names map names statically linked EH handlers.
+CRASHLOGGER_ROOT = REPO
 
 
 def class_dirname(cls):
@@ -42,9 +47,11 @@ def class_dirname(cls):
 
 sys.path.insert(0, str(REPO / 'tools'))
 sys.path.insert(0, str(HERE))
+import crashlogger_pdb  # noqa: E402
 from pecoff import (EH_HANDLERS, EH_LAYOUTS, FUNCINFO_MAGIC, TYPE_DESCRIPTOR_NAME, UNW_FLAG_CHAININFO,  # noqa: E402
                     UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, CoffObject, PeImage, Reject, eh_size, unwind_header)
 import community_ids  # noqa: E402
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 import unit_paths  # noqa: E402
 from analysis import x64  # noqa: E402
@@ -247,6 +254,16 @@ def is_padding(blob):
     return all(b == 0xCC for b in blob)
 
 
+# The fill MSVC puts between a switch's code and its 4-byte aligned table: int3, or one nop of the
+# gap's width. Measured with 19.16: `66 90` before a table in a leaf function. `90` and `0f 1f 00` are
+# the one-instruction nops of the other two widths, assumed by analogy, not measured.
+TABLE_ALIGN_NOPS = {b'\x90', b'\x66\x90', b'\x0f\x1f\x00'}
+
+
+def is_table_alignment(blob):
+    return is_padding(blob) or blob in TABLE_ALIGN_NOPS
+
+
 def function_extent(img, rva, end):
     """(end, chained entries, split): the range grows over chained entries that follow it with
     only int3 padding between; a chained entry elsewhere means a split function (unsupported)."""
@@ -271,13 +288,13 @@ def switch_tables(img, rva, code_end, referenced):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
-    the next 4-byte boundary after int3 padding. A byte index table follows it when the function
+    the next 4-byte boundary after int3 or nop alignment. A byte index table follows it when the function
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
     length is not encoded anywhere, so it runs to int3 padding or the next .pdata entry.
     """
     limit = next_boundary(img, code_end)
     start = (code_end + 3) & ~3
-    if start + 8 > limit or not is_padding(img.read(code_end, start - code_end)):
+    if start + 8 > limit or not is_table_alignment(img.read(code_end, start - code_end)):
         return code_end, 0
     pos, entries = start, 0
     while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
@@ -289,6 +306,31 @@ def switch_tables(img, rva, code_end, referenced):
         while pos < limit and img.read(pos, 1)[0] < entries:
             pos += 1
     return pos, entries
+
+
+def tables_in_range(img, rva, end, referenced):
+    """Entries of switch tables that already lie inside the compared range [rva, end).
+
+    MSVC places a switch's tables after the code in the function's section; when the last .pdata
+    entry (often a chained one) also covers them, the range from .pdata already holds them and
+    `switch_tables` finds nothing after it. A table here is a run of two or more image-relative
+    entries into [rva, end) at a 4-byte aligned address the function references (`referenced`: the
+    DATA and READ targets the analysis saw). A byte index table after it needs nothing more: it is inside the
+    range and compared as bytes. Returns the number of dword entries found; a reference into a table
+    already counted (its base and base+4, say) does not count that table again.
+    """
+    total, counted_to = 0, rva
+    for t in sorted(x for x in referenced if rva <= x < end and not x & 3):
+        if t < counted_to:
+            continue
+        pos, entries = t, 0
+        while pos + 4 <= end and rva <= struct.unpack('<I', img.read(pos, 4))[0] < end:
+            pos += 4
+            entries += 1
+        if entries >= 2:
+            total += entries
+            counted_to = pos
+    return total
 
 
 def handler_name(img, handler_rva, addrlib, communities):
@@ -304,6 +346,12 @@ def handler_name(img, handler_rva, addrlib, communities):
             return img.imports[slot][1]
     named = getattr(img, 'handler_names', {}).get(handler_rva)
     if named:
+        return named
+    # Statically linked CRT handlers (__GSHandlerCheck, __GSHandlerCheck_EH) have no import; the
+    # committed CrashLogger PDB names map (docs/authorizations.md) names them. A wrong name costs
+    # nothing: the comparator binds the handler by RVA and checks its data layout.
+    named = crashlogger_pdb.committed_name(CRASHLOGGER_ROOT, handler_rva)
+    if named in EH_HANDLERS:
         return named
     for c in communities:
         for n in c.names(addrlib['by_rva'].get(handler_rva, [])):
@@ -555,13 +603,42 @@ def short_name(name):
 # ---------------------------------------------------------------------------------------------
 # Ghidra run.
 
+@contextmanager
+def project_locator(project_dir):
+    """A project directory Ghidra will open. Ghidra 12.2 rejects any path element starting with '.'
+    in a project locator ('Path element starting with '.' is not permitted'), which every project
+    under .local/ has (issue #2140); such a directory is opened through a temporary junction
+    (Windows) or symlink elsewhere. The project itself stays where it is."""
+    resolved = Path(project_dir).resolve()
+    if not any(part.startswith('.') for part in resolved.parts[1:]):
+        yield str(resolved)  # the path checked, so a relative or linked path cannot reintroduce a dot
+        return
+    with tempfile.TemporaryDirectory(prefix='sr-ghidra-') as temp:
+        alias = Path(temp) / 'project'
+        if any(part.startswith('.') for part in alias.parts[1:]):
+            raise SystemExit(f'project_dir {project_dir} has a dot-prefixed folder, which Ghidra rejects, and '
+                             f'the temporary folder {temp} has one too; set TMP/TEMP to a folder without one')
+        if sys.platform == 'win32':
+            import _winapi
+            _winapi.CreateJunction(str(resolved), str(alias))
+        else:
+            alias.symlink_to(resolved, target_is_directory=True)
+        try:
+            yield str(alias)
+        finally:
+            if sys.platform == 'win32':
+                os.rmdir(alias)  # removes the junction only, never the project behind it
+            else:
+                alias.unlink()
+
+
 def run_ghidra(cfg, selector, out_dir, mode, log):
     env = dict(os.environ, JAVA_HOME=cfg['java_home'], GHIDRA_HEADLESS_MAXMEM=cfg.get('maxmem', '8G'))
-    cmd = [cfg['analyze_headless'], cfg['project_dir'], cfg['project_name'], '-process', cfg['program'],
-           '-noanalysis', '-readOnly', '-scriptPath', str(HERE), '-postScript', 'ExportPack.java',
-           selector, str(out_dir), mode]
     t0 = time.monotonic()
-    with open(log, 'w') as fh:
+    with open(log, 'w') as fh, project_locator(cfg['project_dir']) as project_dir:
+        cmd = [cfg['analyze_headless'], project_dir, cfg['project_name'], '-process', cfg['program'],
+               '-noanalysis', '-readOnly', '-scriptPath', str(HERE), '-postScript', 'ExportPack.java',
+               selector, str(out_dir), mode]
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if rc != 0 or not (Path(out_dir) / 'meta.tsv').is_file():
         raise SystemExit(f'Ghidra failed (exit {rc}); see {log}')
@@ -640,18 +717,46 @@ FUNCLET_SCAN_LIMIT = 0x100
 
 
 def starts_function(img, target):
-    """True for a .pdata function start, or an aligned code address after int3 padding or a .pdata range's end
-    (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
+    """True for a .pdata function start, or an aligned code address after int3 padding, a .pdata range's end or
+    another leaf (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
     if target in img.pdata_at:
         return True
     try:
         sec = img.section(target)
         if not (sec and sec.flags & 0x20000000 and target % 16 == 0):
             return False
-        # Aligned and either padded with int3 before it or starting right where a .pdata range ends.
-        return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+        return _after_padding(img, target) or _after_leaf(img, target)
     except Exception:
         return False
+
+
+def _after_padding(img, target):
+    """Whether aligned `target` has int3 before it or starts right where a .pdata range ends."""
+    return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+
+
+def _after_leaf(img, target):
+    """Whether aligned `target` directly follows leaf code that fills its last 16 bytes, so no int3 separates the two.
+
+    The code from the nearest padded start before it must decode up to `target`, end there in a return or a jump,
+    and hold no branch that could continue at or past `target`: an aligned label inside one leaf is not a start.
+    """
+    start = next((a for a in range(target - 16, target - FUNCLET_SCAN_LIMIT - 1, -16) if _after_padding(img, a)), None)
+    if start is None or img.pdata_intersecting(start, target + 1):
+        return False
+    blob = img.read(start, target - start)
+    i, flow = 0, None
+    while i < len(blob):
+        ins = x64.decode(blob, i, start + i)
+        flow = ins.flow
+        if flow == x64.IJMP:
+            return False  # a switch: its cases are reached through a table
+        if flow in (x64.JCC, x64.JMP) and not start <= ins.target < target:
+            # Only a long jump to somewhere else leaves the function: a tail jump.
+            if flow == x64.JCC or ins.rel[1] != 4 or target <= ins.target < target + FUNCLET_SCAN_LIMIT:
+                return False
+        i += ins.length
+    return i == len(blob) and flow in (x64.RET, x64.JMP)
 
 
 def funclet_branch_refs(img, rva, funclets):
@@ -697,6 +802,42 @@ def funclet_branch_refs(img, rva, funclets):
     return rows
 
 
+def leaf_body(img, rva, gmeta, grefs):
+    """(analysis facts, references) of a leaf without the other functions that the analysis put into its body.
+
+    Where no function is defined at the target of a leaf's conditional tail jump, the analysis follows the jump
+    and counts the target's code as the leaf's own. The size then ran to that code and the jump target was not
+    listed, so the compare could neither size the leaf nor bind the jump. A separate piece that starts a function
+    and is jumped to marks this; the leaf is then the piece that starts it, and its references and computed
+    jumps are that piece's.
+    """
+    ranges = gmeta['ranges']
+    own = next(((a, b) for a, b in ranges if a <= rva < b), None)
+    jumped = {r['target'] for r in grefs if r['mnemonic'].startswith('J')}
+    if own is None or not any(a != own[0] and a in jumped and starts_function(img, a) for a, _b in ranges):
+        return gmeta, grefs
+    rows = []
+    for r in grefs:
+        if not own[0] <= rva + r['offset'] < own[1]:
+            continue
+        if r['target_entry'] == rva and not own[0] <= r['target'] < own[1]:
+            # The analysis names the leaf as the target's function; 0 keeps a target inside another one refused.
+            r = dict(r, target_entry=r['target'] if starts_function(img, r['target']) else 0)
+        rows.append(r)
+    gmeta = dict(gmeta, ranges=[own])
+    code, at, jumps = img.read(own[0], own[1] - own[0]), 0, 0
+    try:
+        while at < len(code):
+            ins = x64.decode(code, at, own[0] + at)
+            jumps += ins.flow == x64.IJMP
+            at += ins.length
+    except x64.DecodeError:
+        return gmeta, rows  # keep the analysis' own counts: too many jumps only makes the verdict stricter
+    targets = {r['target'] for r in rows if r['mnemonic'] == 'JMP' and r['ref_type'] in ('INDIRECTION', 'COMPUTED_JUMP')}
+    gmeta.update(computed_jumps=jumps, computed_targets=len(targets))
+    return gmeta, rows
+
+
 def classify(img, addrlib, communities, rva, gmeta, grefs):
     """Return the pack facts for one function: range, unwind, exception data, references and a
     verdict against comparator contract v2."""
@@ -704,6 +845,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
     if not gmeta or not gmeta['found']:
         return {'rva': rva, 'verdict': 'unsupported', 'reasons': ['not-a-function'], 'cautions': []}
     entry = img.pdata_at.get(rva)
+    if not entry and len(gmeta['ranges']) > 1:
+        gmeta, grefs = leaf_body(img, rva, gmeta, grefs)
     ranges = gmeta['ranges']
     body_lo = min(r[0] for r in ranges)
     body_hi = max(r[1] for r in ranges)
@@ -736,7 +879,10 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                 cautions.append('code, not int3 padding, follows the analysis body: an unaligned compiler '
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
+    data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
     table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    if not tables:
+        tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva
     if own:
         try:
@@ -765,10 +911,25 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
             reasons.append('unwind-version')
     if img.dir64_in(rva, rva + size):
         reasons.append('addr64')
-    if gmeta['computed_targets'] >= 2 and not tables:
-        # Recovered switch targets but no table after the code: a layout contract v2 does not compare.
+    # A tail jump through an import slot (`jmp [rip+__imp_X]`) is an ordinary import reference to the
+    # comparator, not a switch. To the analysis it is a computed jump whose INDIRECTION reference is a flow
+    # reference, so the slot is one of the computed targets: ExportPack.java counts `computed_jumps` per
+    # instruction and `computed_targets` per distinct target, and two jumps through one slot add one target.
+    # So take the distinct slots out of the targets and the instructions out of the jumps. When the analysis
+    # did not count them (more import jumps or slots than it reports, or targets left with no computed jump
+    # to own them), take nothing out: a switch must not lose its reason to counts that do not add up.
+    import_rows = [r for r in grefs if r['mnemonic'] == 'JMP' and r['ref_type'] == 'INDIRECTION'
+                   and r['target'] in img.imports]
+    import_jumps = len({r['offset'] for r in import_rows})
+    import_slots = len({r['target'] for r in import_rows})
+    if (import_jumps > gmeta['computed_jumps'] or import_slots > gmeta['computed_targets']
+            or (gmeta['computed_targets'] > import_slots and gmeta['computed_jumps'] == import_jumps)):
+        import_jumps = import_slots = 0
+    if gmeta['computed_targets'] - import_slots >= 2 and not tables:
+        # Recovered switch targets but no table after the code or inside the range: a layout contract
+        # v2 does not compare.
         reasons.append('jump-table')
-    elif gmeta['computed_jumps'] and not tables:
+    elif gmeta['computed_jumps'] > import_jumps and not tables:
         cautions.append('indirect jump without recovered targets (tail call through a register or memory, '
                         'or an unrecovered switch)')
     if funclets:
@@ -1611,19 +1772,19 @@ def shared_unit_functions(root=None):
     """Index accepted functions by translation unit so edits re-open their matches."""
     root = Path(root or REPO)
     out = defaultdict(list)
-    progress = json.loads((root / 'data/progress.json').read_text())
-    for fn in progress['functions']:
-        path = fn.get('report')
-        if not path:
-            continue
-        try:
-            record = json.loads(record_store.read_text(root / path))
-        except FileNotFoundError:
-            continue
+    progress = progress_io.load(root / 'data/progress.json')
+    found = {}
+    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+        record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
         if unit:
-            symbol = run.get('function', {}).get('symbol')
+            found[path] = unit, run.get('function', {}).get('symbol')
+    for fn in progress['functions']:
+        path = fn.get('report')
+        if path in found:
+            unit, symbol = found[path]
             out[unit].append({'function_id': fn['id'], 'status': fn['status'], 'record': path,
                               'rva': hex(fn['rva']), 'size': fn['size'], 'symbol': symbol, 'community_name': fn['name']})
     return out
@@ -1663,6 +1824,10 @@ def regression_symbols(shared, build_id, root=None):
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
+# hk, hkp, hkb, hkai, hknp and so on. These are current folders, as in unit_paths.RULES: tools/stamp.py writes a
+# unit straight into the folder `area_for` names.
+LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,2}[A-Z]'), 'bshavok'),
+                    (re.compile(r'(?:GFx|GAS)[A-Z]'), 'thirdparty/scaleform'))
 ACTOR_CLASSES = {'Actor', 'Character', 'PlayerCharacter'}
 
 
@@ -1672,6 +1837,9 @@ def area_for(cls, classes=None):
         return 'actors'
     for prefix, area in AREA_PREFIXES:
         if cls.startswith(prefix) and cls[len(prefix):len(prefix) + 1].isupper():
+            return area
+    for pattern, area in LIBRARY_PREFIXES:
+        if pattern.match(cls):
             return area
     if cls.endswith('Process'):
         return 'actors'
@@ -2043,8 +2211,14 @@ UNIT_TABLE_HEADING = '## Units and tasks'
 
 def progress_rows(root=None):
     """{function id: inventory row} of data/progress.json."""
-    data = json.loads((Path(root or REPO) / 'data/progress.json').read_text())
+    data = progress_io.load(Path(root or REPO) / 'data/progress.json')
     return {f['id']: f for f in data['functions']}
+
+
+@functools.lru_cache(maxsize=4)
+def brief_rows(root):
+    """`progress_rows`, read once per run for the briefs."""
+    return progress_rows(root)
 
 
 def function_id(task, f):
@@ -2065,7 +2239,7 @@ def task_evidence(task, rows):
 
 def evidence_brief_lines(task, rows=None):
     try:
-        rows = progress_rows() if rows is None else rows
+        rows = brief_rows(REPO) if rows is None else rows
     except (OSError, ValueError, KeyError):
         return []
     files = task_evidence(task, rows)
@@ -2199,9 +2373,12 @@ def listing_traits(listing, function):
     return traits
 
 
-def repository_headers(root=None):
-    """{class: 'area/Class.h'} for every header under reconstruction/."""
-    root = Path(root or REPO)
+@functools.lru_cache(maxsize=4)
+def repository_headers(root):
+    """{class: 'area/Class.h'} for every header under reconstruction/.
+
+    Read once per run: every brief asks for it, and listing the whole tree takes seconds.
+    """
     return {p.stem: p.relative_to(root / 'reconstruction').as_posix() for p in (root / 'reconstruction').rglob('*.h')}
 
 
@@ -2337,7 +2514,8 @@ def render_group_brief(group, gdir):
 # ---------------------------------------------------------------------------------------------
 # plan: propose class-grouped units from the community-named survey.
 
-MIDDLEWARE = re.compile(r'^(GFx\w*|GAS\w*|Scaleform|hk[A-Z]\w*|Bink\w*|SKSE|REL|stl|std|WinAPI)$')
+# Names of a separate DLL or of the community headers' own helpers: no function of the executable.
+NOT_IN_IMAGE = re.compile(r'^(Bink\w*|SKSE|REL|stl|WinAPI)$')
 KIND_ORDER = ('form', 'extra-data', 'netimmerse', 'bs-utility', 'menu-ui', 'magic-effect', 'actor',
               'manager-singleton')
 BENIGN_CAUTION = 'no-pdata: leaf'
@@ -2403,8 +2581,8 @@ def plan_candidates(rows, accepted, existing_units, area_overrides, extend, opts
         if not cls:
             reject('free function (no owning class)')
             continue
-        if any(MIDDLEWARE.match(p) for p in parts[:-1]):
-            reject('middleware or non-engine namespace')
+        if any(NOT_IN_IMAGE.match(p) for p in parts[:-1]):
+            reject('namespace that is not in the executable')
             continue
         if r['verdict'] == 'unsupported':
             reject('unsupported by comparator v2')
@@ -2497,9 +2675,9 @@ def open_claim_rvas():
               file=sys.stderr)
         return set()
     import claims
-    me = ctx.github().user()
+    held = claims.held_by_others(items, ctx.github().user())
     addresses = set(items) | {fn['rva'] for fn in contrib.inventory(ctx.repo)['functions']}
-    return {rva for rva in addresses if claims.claimed(items, rva, me)}
+    return {rva for rva in addresses if rva in held}
 
 
 def cmd_plan(args):
@@ -2507,7 +2685,7 @@ def cmd_plan(args):
     target, img, addrlib, comms = setup(cfg)
     survey = Path(args.survey or REPO / '.local/packs/_survey' / f'{target["build_id"]}-named')
     gmeta, grefs = load_ghidra(survey / 'ghidra')
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     # Entries citing --reuse-evidence came from this plan earlier; counting them as claimed would make
     # a re-run propose a different batch instead of reproducing the recorded one.
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']
@@ -2627,7 +2805,6 @@ def cmd_plan(args):
 # ---------------------------------------------------------------------------------------------
 # plan --order fanin: whole-image ordering from build_function_table.py.
 
-OUT_OF_SCOPE_AREAS = {'havok', 'scaleform', 'std', 'bnet'}
 SIZE_BUCKETS = ((32, '<=32'), (64, '33-64'), (128, '65-128'), (256, '129-256'), (512, '257-512'), (None, '>512'))
 NAME_ORDER = {'ng-slot': 0, 'ng-id': 1, 'po3-slot': 2, 'po3-id': 3, 'meh321': 4}
 
@@ -2677,8 +2854,6 @@ def table_eligibility(row, classes, claimed, max_bytes=None):
         return 'class has no primary vftable to check'
     if not c.get('passes'):
         return 'class fails the per-class checks'
-    if c['area'] in OUT_OF_SCOPE_AREAS:
-        return 'middleware or std area'
     if '<' in cls or '::' in cls:
         return 'template or nested class (no unit name rule)'
     area = area_for(cls, classes)
@@ -2814,7 +2989,7 @@ def cmd_plan_table(args):
     if not t:
         raise SystemExit(f'no function table under {args.table or ANALYSIS}; run tools/ghidra/build_function_table.py')
     fns, _, classes, meta = t
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']}
     claimed |= open_claim_rvas()
     opts = {'classes': args.classes, 'total': args.total or 150, 'eh': args.eh, 'max_eh_states': args.max_eh_states,
@@ -2883,7 +3058,7 @@ def cmd_plan_cheap(args):
     if not t:
         raise SystemExit(f'no function table under {args.table or ANALYSIS}; run tools/ghidra/build_function_table.py')
     fns, _, classes, meta = t
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']}
     claimed |= open_claim_rvas()
     blob = Path(cfg['image']).read_bytes()

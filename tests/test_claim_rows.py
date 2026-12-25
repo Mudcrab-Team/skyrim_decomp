@@ -3,6 +3,7 @@
 Synthetic tables and trees only: no image, no game bytes.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -53,13 +54,41 @@ class OnDemandSelectionTests(unittest.TestCase):
         self.assertEqual(set(second), set(table))
 
     def test_earlier_rows_stay_until_recorded_or_no_longer_valid(self):
+        # 0x2400 is recorded and 0x2300 is no longer supported here, so both go. 0x9999 is not in this host's
+        # table at all: another operator's table published it, so it stays.
         got, refused = offers.select_on_demand(self.TABLE, {0x2400}, [], retained=[0x2000, 0x2400, 0x2300, 0x9999])
-        self.assertEqual((got, refused), ([0x2000], {}))
+        self.assertEqual((got, refused), ([0x2000, 0x9999], {}))
+
+    def test_on_demand_refuses_outside_text_but_allows_unreferenced_claims(self):
+        table = {0x2000: dict(row(), outside_text=True), 0x2100: dict(row(), unreferenced=True)}
+        got, refused = offers.select_on_demand(table, set(), [0x2000, 0x2100])
+        self.assertEqual(got, [0x2100])
+        self.assertEqual(refused, {0x2000: 'outside-text'})
+        self.assertEqual(offers.select_on_demand(table, set(), [], retained=[0x2000, 0x2100]), ([0x2100], {}))
 
     def test_a_run_publishes_a_bounded_number(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
         got, _ = offers.select_on_demand(table, set(), list(table))
         self.assertEqual(len(got), offers.ON_DEMAND_MAX)
+
+    def test_one_run_covers_the_largest_pr(self):
+        # The bot asks once per head, so a smaller cap would leave the rest of a full-size PR without rows.
+        self.assertGreaterEqual(offers.ON_DEMAND_MAX, pr_bot.MAX_FUNCTIONS)
+
+    def test_extra_rvas_are_read_from_lists_and_repeated_flags(self):
+        seen = []
+
+        def collect(*args):
+            seen.append(args[7])
+            raise ValueError('stop here')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(offers.contrib, 'Ctx'), \
+                mock.patch.object(offers, 'collect', collect):
+            image = Path(tmp) / 'image'
+            image.write_bytes(b'x')
+            for extra in ([], ['--extra-rva', '0x2000,0x2100', '--extra-rva', '0x2200']):
+                with self.assertRaisesRegex(ValueError, 'stop here'):
+                    offers.main(['--image', str(image), '--function-table', str(image), *extra])
+        self.assertEqual(seen, [[], [0x2000, 0x2100, 0x2200]])
 
     def test_the_cap_never_cuts_rows_already_published(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
@@ -67,6 +96,49 @@ class OnDemandSelectionTests(unittest.TestCase):
         got, _ = offers.select_on_demand(table, set(), sorted(table)[:10], retained=retained)
         self.assertTrue(set(retained) <= set(got))
         self.assertEqual(len(got), 50)
+
+    def test_a_pr_header_cannot_bring_back_a_false_start(self):
+        rva = max(offers.NOT_A_START)
+        table = {rva: dict(rva=rva, kind='ordinary', size=6, v2={'verdict': 'supported'})}
+        self.assertEqual(offers.select_on_demand(table, {}, [rva]), ([], {rva: 'not-a-function-start'}))
+
+    def test_a_published_size_stays_unless_the_run_names_the_function(self):
+        published, pdata = {0x2000: 81, 0x2100: 40, 0x2200: 50}, {0x2300: 60, 0x2100: 99}
+        extent = lambda rva, size=0, resize=(): offers.row_extent(rva, {'size': size} if size else None, published, pdata, resize)
+        self.assertEqual(extent(0x2000, 81), (81, 'local-function-table'))
+        self.assertEqual(extent(0x2000, 15), (81, 'published-row'))  # an older table does not undo a correction
+        self.assertEqual(extent(0x2000, 15, {0x2000}), (15, 'local-function-table'))
+        self.assertEqual(extent(0x2100), (40, 'published-row'))
+        self.assertEqual(extent(0x2100, resize={0x2100}), (40, 'published-row'))
+        self.assertEqual(extent(0x2400, 24), (24, 'local-function-table'))
+        self.assertEqual(extent(0x2300), (60, 'single-pdata-entry'))
+        self.assertEqual(extent(0x2500), (0, None))
+
+    def test_a_claimed_row_keeps_its_mark_and_a_false_start_is_never_offered(self):
+        false_start = min(offers.NOT_A_START)
+        table = [dict(rva=r, size=20) for r in (0x2000, 0x2100, false_start)]
+        claim = dict(number=1, url='u', build_id='b', entries=[[r, r + 1] for r in (0x2000, 0x2100, false_start)])
+        select = lambda metadata, known, extra, kept: (set(kept) & set(metadata), {})
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(offers.contrib, candidates=mock.Mock(return_value=[]),
+                                    inventory=mock.Mock(return_value={'functions': [{'rva': 0x2300}]}),
+                                    target_manifest=mock.Mock(return_value=dict(build_id='b', image_sha256=offers.hashes.digest(b'x')))), \
+                mock.patch.multiple(offers, PeImage=mock.Mock(return_value=mock.Mock(runtime_functions=lambda: [])),
+                                    plan_window=mock.Mock(return_value=({}, [], 0)), select_on_demand=select,
+                                    published_sizes=mock.Mock(return_value={0x2000: 20, false_start: 20}),
+                                    retained_on_demand=mock.Mock(return_value={0x2000, false_start})):
+            path = Path(tmp) / 'table.jsonl'
+            path.write_text('\n'.join(map(json.dumps, table)), encoding='utf-8')
+            (Path(tmp) / 'data').mkdir()
+            (Path(tmp) / offers.REVIEWED).write_text(json.dumps(
+                {'build_id': 'b', 'functions': [{'rva': '0x2200', 'size': 9}, {'rva': '0x2100', 'size': 12}, {'rva': '0x2300', 'size': 7}]}), encoding='utf-8')
+            rows = offers.collect(tmp, b'x', path, [claim])[0]['functions']
+            # A reviewed boundary is offered although the table does not have the function, and its size wins over the
+            # table's. One that has been recorded (0x2300) is not offered again.
+            self.assertEqual(rows.pop(), dict(rva=0x2200, size=9, extent_source='reviewed-boundary', on_demand=True))
+            self.assertEqual([(r['rva'], r['size'], r.get('on_demand')) for r in rows], [(0x2000, 20, True), (0x2100, 12, True)])
+            with self.assertRaisesRegex(ValueError, 'no offered function: 0x9000'):
+                offers.collect(tmp, b'x', path, [claim], resize=[0x9000])
 
     def test_retained_rows_come_from_the_published_list(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -123,6 +195,14 @@ class BotRowsTests(unittest.TestCase):
         self.assertIsNotNone(self.state.get('rows_at'))
         self.assertEqual(self.bot.dropped_claims(self.files), [])
         self.assertEqual(self.bot.units(self.files), {f'{self.UNIT}.cpp': [0x1000, 0x1100]})
+
+    def test_a_full_size_pr_gets_every_row_in_one_publication(self):
+        rvas = [0x6000 + 0x10 * i for i in range(pr_bot.MAX_FUNCTIONS)]
+        (self.bot.tree / f'{self.UNIT}.h').write_text(''.join(f'// {r:#x} U::f{r:x}\n' for r in rvas) + '#pragma once\n')
+        self.table = {r: row() for r in rvas}
+        self.ensure()
+        self.assertEqual([c for c in self.calls if c[0] == 'regenerate'], [('regenerate', rvas)])
+        self.assertEqual(self.bot.dropped_claims(self.files), [])
 
     def test_publication_happens_once_per_head(self):
         self.ensure()
@@ -271,7 +351,7 @@ class Host1LateRowTests(unittest.TestCase):
 
     def test_a_retry_merges_main_into_the_branch_so_the_base_moves(self):
         merged = []
-        self.bot.merge_main_into_branch = lambda pr: merged.append(pr) or 'f' * 40
+        self.bot.merge_main_into_branch = lambda pr, **_: merged.append(pr) or 'f' * 40
         with self.assertRaises(pr_bot.Waiting):
             self.bot.host1(7, HEAD, [0x10, 0x20], self.state, {})
         self.assertEqual(merged, [{'number': 7, 'headRefOid': HEAD}])
@@ -363,13 +443,24 @@ class BlockCommentFindingsTests(unittest.TestCase):
 
 
 class OutsideFirstTests(unittest.TestCase):
-    def test_outside_prs_are_submitted_before_maintainers_and_maintainers_oldest_first(self):
+    def test_all_prs_are_submitted_oldest_first_regardless_of_author(self):
         def pr(number, login):
             return {'number': number, 'author': {'login': login}}
         maintainers = frozenset({'first-maintainer', 'second-maintainer'})
         listed = [pr(582, 'first-maintainer'), pr(579, 'SECOND-MAINTAINER'), pr(574, 'aivv73'), pr(570, 'first-maintainer'),
                   pr(550, 'eclepso')]
-        self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [574, 550, 570, 579, 582])
+        self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 579, 582])
+
+
+    def test_sr_pr_order_env_var_does_not_change_oldest_first_order(self):
+        def pr(number, login):
+            return {'number': number, 'author': {'login': login}}
+        maintainers = frozenset({'first-maintainer'})
+        listed = [pr(582, 'first-maintainer'), pr(574, 'aivv73'), pr(570, 'first-maintainer'), pr(550, 'eclepso')]
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': 'oldest'}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': ''}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
 
 
 class RepublishRowsTests(unittest.TestCase):

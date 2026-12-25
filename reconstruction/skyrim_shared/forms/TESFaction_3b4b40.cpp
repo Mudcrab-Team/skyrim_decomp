@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3b4b40 TESFaction::SetPlayerEnemy
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header discloses TESFaction::GetPCExpelled, adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 #include "TESFaction_3b4b40.h"
 
 void TESFaction::SetPlayerEnemy(bool enemy)

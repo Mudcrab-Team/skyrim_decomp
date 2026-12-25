@@ -5,6 +5,7 @@ Git is real here (local bare repositories); GitHub, the hosts and the reviewer a
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
+import header_check  # noqa: E402
 import lint_reconstruction as lint  # noqa: E402
+import pr_autofix  # noqa: E402
 import pr_bot  # noqa: E402
 from test_pr_bot import FakeBot, HEAD, PR  # noqa: E402
 
@@ -143,11 +146,43 @@ class AutofixTests(WorkDir):
         self.assertIn('trimmed', bot.comments[0]['body'])
         self.assertEqual((bot.tree / self.NAME).read_text(), text)  # the scratch tree is left as it was
 
-    def test_a_function_accepted_on_main_goes_back_to_mains_copy(self):
+    def test_a_function_accepted_on_main_goes_back_to_mains_copy_when_the_file_adds_a_new_one(self):
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        added = '\n// 0x2000 Thing::Gamma\nint Thing::Gamma() { return 3; }\n'
+        bot = self.tree_bot(main.replace('a_x + 1', 'a_x + 2') + added, main, ['Thing::Alpha'])
+        self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
+        self.assertEqual(bot.pushed[0][0][self.NAME], main + added)
+
+    def test_the_comment_says_whether_the_self_review_still_counts(self):
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        added = '\n// 0x2000 Thing::Gamma\nint Thing::Gamma() { return 3; }\n'
+        cases = {'trim': ((self.header() + BODY,), pr_bot.AUTOFIX_KEEPS_REVIEW, pr_bot.AUTOFIX_NEEDS_REVIEW),
+                 'restore': ((main.replace('a_x + 1', 'a_x + 2') + added, main, ['Thing::Alpha']),
+                             pr_bot.AUTOFIX_NEEDS_REVIEW, pr_bot.AUTOFIX_KEEPS_REVIEW)}
+        for label, (args, said, unsaid) in cases.items():
+            with self.subTest(label):
+                shutil.rmtree(self.dir / 'tree', ignore_errors=True)
+                bot = self.tree_bot(*args)
+                self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / label, 5, HEAD), bot.files))
+                self.assertIn(said, bot.comments[0]['body'])
+                self.assertNotIn(unsaid, bot.comments[0]['body'])
+
+    def test_a_repair_that_adds_a_header_problem_is_not_pushed(self):
+        # Main's own header breaks the GPL line rule, which applies to a header only once somebody edits it.
+        text = self.header() + '// GPL. COMMUNITY(alandtse/CommonLibVR@abcdef1, GPL-3.0)\n' + BODY
+        self.assertEqual(header_check.file_problems(self.NAME, text, text), [])
+        fixed, kinds = pr_autofix.fix_unit(self.NAME, text)
+        self.assertEqual(kinds, ['header'])
+        self.assertNotEqual(header_check.file_problems(self.NAME, fixed, text), [])
+        bot = self.tree_bot(text, text)
+        self.assertFalse(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
+        self.assertEqual((bot.pushed, bot.comments), ([], []))
+
+    def test_an_edit_to_only_accepted_functions_is_left_for_the_stale_gate(self):
         main = '// 0x1000 Thing::Alpha\n' + BODY
         bot = self.tree_bot(main.replace('a_x + 1', 'a_x + 2'), main, ['Thing::Alpha'])
-        self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
-        self.assertEqual(bot.pushed[0][0][self.NAME], main)
+        self.assertFalse(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
+        self.assertEqual((bot.pushed, bot.comments), ([], []))
 
     def test_nothing_to_repair_pushes_nothing(self):
         text = '// 0x1000 Thing::Alpha\n' + BODY
@@ -235,6 +270,10 @@ if root.joinpath('refuse').exists():
 (root / 'reports').mkdir(exist_ok=True)
 if '--drafter' in args:
     (root / 'drafter').write_text(args[args.index('--drafter') + 1])
+if '--untouched' in args:
+    (root / 'untouched').write_text(Path(args[args.index('--untouched') + 1]).read_text())
+if '--credits' in args:
+    (root / 'credits').write_text(Path(args[args.index('--credits') + 1]).read_text())
 for r in rvas:
     (root / 'reports' / (r + '.json')).write_text('{}')
 print(json.dumps({'recorded': rvas, 'refused': {}, 'files': ['reports/' + r + '.json' for r in rvas]}))
@@ -308,6 +347,141 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def racing(self, name, times=1):
+        """Someone else pushes `name` to main right before each of the first `times` pushes; returns the record runs."""
+        ran, plain, left = [], self.bot.run, [times]
+
+        def run(argv, **kw):
+            if 'tools/record.py' in [str(a) for a in argv]:
+                ran.append(1)
+            if 'HEAD:main' in argv and left[0]:
+                left[0] -= 1
+                (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / name).write_text(f'{left[0]}\n')
+                git(self.root, 'add', '-A')
+                git(self.root, 'commit', '-q', '-m', 'race')
+                git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+            return plain(argv, **kw)
+        self.bot.run = run
+        return ran
+
+    def test_a_landing_that_lost_to_new_charts_keeps_its_records(self):
+        ran = self.racing('docs/summary.svg', times=3)
+        self.assertTrue(self.land())
+        self.assertEqual(len(ran), 1)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main~2'), git(self.root, 'rev-parse', 'main'))
+        self.assertEqual(git(self.origin, 'rev-parse', 'main^2'), self.head)
+        names = git(self.origin, 'show', '--name-only', '--format=', 'main^1').split()
+        self.assertEqual(sorted(names), ['reconstruction/U.cpp', 'reports/0x1000.json'])
+        self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', 'main^1'))
+
+    def test_a_landing_that_lost_to_docs_or_tests_keeps_its_records(self):
+        for i, name in enumerate(('docs/code-rules.md', 'tests/test_x.py')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 1)
+                self.assertIn(name, git(self.origin, 'ls-tree', '-r', '--name-only', 'main').split())
+
+    def test_only_files_the_record_step_cannot_read_keep_the_records(self):
+        root = Path(__file__).resolve().parents[1]
+        for names in ([], ['docs/summary.svg', 'docs/go.md', 'tests/test_x.py'], ['tools/pr_bot.py'], ['tools/callers.py'],
+                      ['tools/check_code_rules.py']):
+            self.assertTrue(pr_bot.keeps_records(names, root), names)
+        for name in ('tools/record.py', 'tools/record_store.py', 'tools/check.py', 'tools/symbol_map.py', 'tools/ci_confirmation.py',
+                     'tools/build_progress_svg.py', 'tools/cookbook_rank.py', 'tools/verifier/bind.py',
+                     'tools/ghidra/export_pack.py', 'tools/literal_content.py', 'tools/contrib.py', 'tools/placeholder_names.py', 'tools/toolsets.json', 'docs/progress.svg',
+                     'docs/progress-map.svg', 'docs/cookbook-hits.json', 'docs/matching-cookbook.md', 'docs/verification.md',
+                     'data/progress.json', 'reports/b/packs/match-000.xz', 'reconstruction/INDEX.md', 'builds/target.json',
+                     'licenses/x.txt', '.github/workflows/pr-check.yml'):
+            self.assertFalse(pr_bot.keeps_records(['docs/go.md', name], root), name)
+        self.assertFalse(pr_bot.keeps_records(['tools/callers.py'], root / 'docs'))  # no record.py to judge by
+
+    def test_a_landing_that_lost_to_anything_else_builds_its_records_again(self):
+        for i, name in enumerate(('reconstruction/W.cpp', 'data/other.json')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 2)
+
+    def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
+        """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
+        unit = self.root / 'reconstruction/V.cpp'
+        def commit(text, message):
+            unit.write_text(text, newline='\n')
+            git(self.root, 'add', '-A')
+            git(self.root, 'commit', '-q', '-m', message)
+            return git(self.root, 'rev-parse', 'HEAD')
+        commit('// old\n' + BODY, 'V')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        git(self.root, 'checkout', '-q', '-b', 'other')
+        other = commit('// better\n' + BODY, 'other PR')
+        git(self.root, 'checkout', '-q', '-b', 'mine')
+        commit('// old\n' + BODY, 'revert')
+        (self.root / 'reconstruction/U.cpp').write_text('// changed\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'my work')
+        self.head = git(self.root, 'rev-parse', 'HEAD')
+        judged = [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}]
+        self.state.set('delta', judged)
+        self.bot.refuse_unreviewed(7, self.head, judged)  # the revert cancels out: only U.cpp changes
+        git(self.root, 'checkout', '-q', 'main')
+        git(self.root, 'merge', '-q', '--no-ff', '-m', 'land the other PR', other)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        tip = git(self.origin, 'rev-parse', 'main')
+        self.pr = dict(PR, headRefOid=self.head)
+        (self.dir / 'work/reviews' / f'pr{PR["number"]}-{self.head[:12]}.txt').write_text('{}')
+        with self.assertRaises(pr_bot.Rejected):  # the landing looks again when main moved
+            self.land()
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), tip)
+        with self.assertRaises(pr_bot.Rejected) as caught:
+            self.bot.refuse_unreviewed(7, self.head, judged)
+        self.assertIn('reconstruction/V.cpp', caught.exception.text)
+        self.assertNotIn('reconstruction/U.cpp', caught.exception.text)
+
+    def test_a_file_main_changed_that_the_pr_does_not_touch_is_no_reason_to_refuse(self):
+        judged = [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}]
+        (self.root / 'reconstruction/W.cpp').write_text('// new on main\n' + BODY, newline='\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'W')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.refuse_unreviewed(7, self.head, judged)
+
+    def test_a_conflict_is_left_to_the_merge_itself_and_a_failed_try_is_retried(self):
+        (self.root / 'reconstruction/U.cpp').write_text('// main\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'main edits U')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        judged = [{'filename': 'reconstruction/Other.cpp', 'status': 'modified'}]
+        self.bot.refuse_unreviewed(7, self.head, judged)  # U.cpp conflicts
+        with self.assertRaisesRegex(pr_bot.Stop, 'could not be tried'):
+            self.bot.refuse_unreviewed(7, 'f' * 40, judged)
+
+    def test_a_landed_file_of_a_lower_pr_that_main_changed_again_is_no_reason_to_refuse(self):
+        """A stacked PR holds the lower PR's header; the merge keeps main's newer version of it."""
+        shared = self.root / 'reconstruction/S.h'
+        lines = [f'// line {i}' for i in range(30)]
+        def write(message):
+            shared.write_text('\n'.join(lines) + '\n', newline='\n')
+            git(self.root, 'add', '-A')
+            git(self.root, 'commit', '-q', '-m', message)
+        write('S')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        git(self.root, 'checkout', '-q', '-b', 'stack')
+        lines[2] = '// lower PR'
+        write('lower PR')
+        (self.root / 'reconstruction/U.cpp').write_text('// upper\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'upper PR')
+        head = git(self.root, 'rev-parse', 'HEAD')
+        git(self.root, 'checkout', '-q', 'main')
+        write('lower PR, squashed')
+        lines[25] = '// third PR'
+        write('third PR')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.refuse_unreviewed(7, head, [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}])
+
     def stub_cookbook(self, body):
         (self.root / 'docs').mkdir(exist_ok=True)
         (self.root / 'docs/cookbook-hits.json').write_text('{}\n')
@@ -357,6 +531,43 @@ class LandWithRecordsTests(WorkDir):
     def test_a_pr_that_states_no_drafter_passes_none(self):
         self.assertTrue(self.land())
         self.assertFalse((self.tree / 'drafter').exists())
+
+    def accept_on_main(self):
+        """A squash on main that accepted 0x1000 from someone else."""
+        subject, body = pr_bot.squash_message(5, 'writer', 12, [0x1000])
+        git(self.root, 'commit', '-q', '--allow-empty', '-m', subject, '-m', body)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+
+    def test_a_comment_only_pr_credits_who_wrote_the_function(self):
+        self.accept_on_main()
+        self.state.set('comment_only_pr', True)
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'credits').read_text()), {'0x1000': ['writer']})
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
+
+    def test_functions_whose_code_the_pr_left_alone_are_listed_for_the_record(self):
+        for key in ('unchanged', 'unchanged-c', 'credit-unchanged', 'credit-unchanged-c'):
+            with self.subTest(key):
+                self.state.set(key, [0x1000, 0x2000])
+                args = self.bot.credit_args(self.pr, self.state, [0x1000, 0x3000])
+                self.assertEqual(args[0], '--untouched')
+                self.assertEqual(json.loads(Path(args[1]).read_text()), ['0x1000'])
+                self.state.drop(key)
+        self.state.set('unchanged-c', [0x1000])
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
+
+    def test_a_pr_that_changes_code_lists_nothing_as_untouched(self):
+        self.accept_on_main()
+        self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
+        self.assertFalse((self.tree / 'untouched').exists())
+
+    def test_a_failed_look_at_the_authors_does_not_hold_up_the_record(self):
+        self.state.set('comment_only_pr', True)
+        with mock.patch.object(pr_bot.original_authors, 'find', side_effect=pr_bot.Stop('git failed')):
+            self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
 
     def test_a_refused_record_leaves_main_alone_and_asks_for_the_plain_merge(self):
         (self.tree / 'refuse').write_text('')

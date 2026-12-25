@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x335fe0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "function-local and header inline forms of the extra-data type test",
+        "member versus free form of the type test, and the order of the null checks",
+        "local lifetime and declaration order of the extra-data pointer"
+      ],
+      "still_differs": "two registers swap roles in the body, which also changes the unwind data; call set, branch shape and length agree",
+      "suspected_cause": "a register allocation choice the tested source shapes did not move; a permuter run could not start in the sandbox and was not repeated",
+      "best_similarity": 83.41,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/335fe0.cpp"
+      }
+    }
+  ]
+}

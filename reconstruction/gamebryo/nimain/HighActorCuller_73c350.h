@@ -10,14 +10,14 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (ref-counted pointer release)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (ref-counted pointer release)
-// Initialize, g_memoryContext, g_memoryManager, g_memoryManagerGuard, refCount, ptr, unk10Shape, unk10C, childrenData, childrenCapacity, childrenFirstFree, childrenSize, childrenGrowth, childrenCount, unrecovered000, unrecovered00, unrecovered20, baseHeader, previous: GUESS(low) STANDIN
+// Initialize, g_memoryContext_tls_0x768, g_memoryManager, g_memoryManagerGuard, refCount, ptr, unk10Shape, unk10C, childrenData, childrenCapacity, childrenFirstFree, childrenSize, childrenGrowth, childrenCount, unrecovered000, unrecovered00, unrecovered20, baseHeader, previous: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-extern __declspec(thread) std::uint32_t g_memoryContext;
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 class MemoryManager {
 public:

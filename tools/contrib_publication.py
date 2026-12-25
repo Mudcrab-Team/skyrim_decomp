@@ -16,7 +16,7 @@ from rva_headers import claimed_rvas
 from contrib_screen import (EMAIL, MAX_BYTES, MAX_HISTORY_BYTES, MAX_IDENTITY_BYTES, MAX_MESSAGE_BYTES,
                             STANDARD_HEADERS, screen, screen_text)
 
-UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
+UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
 SHA = re.compile(r'[0-9a-f]{40}\Z')
 
 
@@ -98,7 +98,10 @@ def new_claimed_functions(git, base, head, files):
     return len(now - before)
 
 
-# Per-PR cap on new functions; the intake bot's limit and its timeouts are sized for it.
+# Per-PR cap, counted as Bot.check_size does. A PR of 1,896 functions kept one bot busy for hours (#3702).
+PR_FUNCTIONS = 256
+PR_FUNCTIONS_FROM_PR = 4300  # older PRs keep the cap they were opened under, MAX_FUNCTIONS new functions
+# The most functions one PR can bring; the intake bot's timeouts and hash publications are sized for it.
 MAX_FUNCTIONS = 2000
 
 

@@ -18,6 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 
 PLAN_SCHEMA = 1
@@ -42,6 +43,12 @@ def function_spec(rec):
     elif run['comparator']['version'].endswith('-runtime'):
         # Ordinary functions with a verified CRT termination action bind through the runtime engine.
         spec['engine'] = 'runtime'
+    elif run['comparator']['version'].endswith('-signed-addr32nb'):
+        # A negative ADDR32NB addend is read as signed (tools/compare_signed.py).
+        spec['engine'] = 'signed'
+    elif run['comparator']['version'].endswith('-lambda-names'):
+        # That engine compares as one of the two above; the signed one leaves its count in the report.
+        spec['engine'] = 'signed' if run['coverage'].get('signed_addr32nb_fields') else 'runtime'
     hashes = {r['report'].get('candidate', {}).get('code_section_sha256') for r in rec['runs']}
     hashes.discard(None)
     if len(hashes) == 1:
@@ -58,7 +65,7 @@ def make_plan(repo=ROOT, units=None, sample=None, seed=0, shard=None):
     """
     repo = Path(repo)
     target = json.loads((repo / 'builds/target.json').read_text())
-    progress = json.loads((repo / 'data/progress.json').read_text())
+    progress = progress_io.load(repo / 'data/progress.json')
     matched = {f['id'] for f in progress['functions'] if f.get('status') == 'matched'}
     build = repo / 'reports' / target['build_id']
     groups = {}
