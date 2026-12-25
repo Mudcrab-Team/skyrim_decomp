@@ -173,6 +173,7 @@ class _MsvcNameScanner:
         self.pos = 0
         self.tags = set()
         self.returns = None  # (start, end) of the return type
+        self.params = []  # (start, end) of each parameter of the function itself
 
     def _peek(self):
         return self.s[self.pos] if self.pos < self.n else ''
@@ -324,7 +325,7 @@ class _MsvcNameScanner:
             return True
         return False
 
-    def _parse_params(self):
+    def _parse_params(self, spans=None):
         if self._eat('X'):
             return self._eat('Z')
         while self.pos < self.n:
@@ -332,8 +333,11 @@ class _MsvcNameScanner:
                 return self._eat('Z')
             if self._eat('Z'):
                 return True
+            start = self.pos
             if not self._parse_type():
                 return False
+            if spans is not None:
+                spans.append((start, self.pos))
         return False
 
     def parse_function(self):
@@ -349,7 +353,7 @@ class _MsvcNameScanner:
             if not self._parse_type():
                 return None
             self.returns = (start, self.pos)
-        if not self._parse_params():
+        if not self._parse_params(self.params):
             return None
         return self.tags if self.pos == self.n else None
 
@@ -394,9 +398,40 @@ def _is_return_type_only_variant(old_symbol, new_symbol):
     return head == new_head and tail == new_tail and old != new and {old, new} <= _PLAIN_TYPES
 
 
+def _is_added_parameters_variant(old_symbol, new_symbol):
+    """True when the new name only has more trailing parameters than the old one (#4699).
+
+    Added parameters are plain types, pointers or references: none that the callee would have to destroy.
+    """
+    found = []
+    for symbol in (old_symbol, new_symbol):
+        scanner = _MsvcNameScanner(symbol)
+        if scanner.parse_function() is None:
+            return False
+        params = [symbol[start:end] for start, end in scanner.params]
+        start = scanner.params[0][0] if params else len(symbol) - 2  # no parameters: 'XZ'
+        if symbol[start + sum(map(len, params)):] != ('@Z' if params else 'XZ'):
+            return False  # variadic
+        found.append((symbol[:start], params))
+    (head, old), (new_head, new) = found
+    if head != new_head or len(new) <= len(old) or new[:len(old)] != old:
+        return False
+    # A digit repeats an earlier parameter type that is longer than one letter, counted in order.
+    seen = [p for p in new if len(p) > 1 and not p.isdigit()]
+    for param in new[len(old):]:
+        if param.isdigit():
+            if int(param) >= len(seen):
+                return False
+            param = seen[int(param)]
+        if param not in _PLAIN_TYPES - {'X'} and param[0] not in 'PQRSA':
+            return False
+    return True
+
+
 def _is_allowed_symbol_change(old_symbol, new_symbol):
     """A recorded symbol of an accepted function may move this way, if the bytes still match."""
-    return _is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+    return (_is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+            or _is_added_parameters_variant(old_symbol, new_symbol))
 
 
 def _moved_symbol_match(blob, symbol, target, hashes):
@@ -489,7 +524,7 @@ def compare_units(ctx, root, work, units, manifest):
                                else None)
                         if alt is not None:
                             row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
-                                       reason='symbol changed (class/struct keyword or return type); bytes match')
+                                       reason='symbol changed (keyword, return type or added parameters); bytes match')
                         else:
                             row['reason'] = 'accepted symbol or object layout changed'
                     else:

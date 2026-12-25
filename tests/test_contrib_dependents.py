@@ -256,6 +256,26 @@ class DependentChecks(unittest.TestCase):
         ]:
             self.assertFalse(dependents._is_return_type_only_variant(old, new), f'{old} -> {new}')
 
+    def test_added_parameters_variant_detection(self):
+        # Issue #4699: a constructor whose accepted declaration lacks two trailing, unread parameters.
+        four = '??0?$StoryEventArguments@VEmpty@?A0xd7d22f7b@SkyrimScript@@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD222@Z'
+        six = four.replace('222@Z', '22222@Z')
+        for old, new in [(four, six), ('?f@@YAXXZ', '?f@@YAXH@Z'), ('?f@@YAXH@Z', '?f@@YAXHPEBD_N@Z')]:
+            self.assertTrue(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+            self.assertTrue(dependents._is_allowed_symbol_change(old, new), f'{old} -> {new}')
+        for old, new in [
+                (six, four),
+                (four, four),
+                (four, six.replace('PEBD', 'PEAD')),  # an existing parameter changed
+                ('?f@@YAXH@Z', '?f@@YAXMH@Z'),
+                ('?f@@YAXH@Z', '?g@@YAXHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAHHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAXHUS@@@Z'),  # class by value
+                ('?f@@YAXUS@@@Z', '?f@@YAXUS@@0@Z'),  # the same by back-reference
+                ('?f@@YAXH@Z', '?f@@YAXHZZ'),  # variadic
+        ]:
+            self.assertFalse(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+
     def test_moved_symbol_match_edge_cases(self):
         from types import SimpleNamespace
         from pecoff import Reject
