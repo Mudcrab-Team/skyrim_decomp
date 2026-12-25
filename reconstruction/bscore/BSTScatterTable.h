@@ -444,7 +444,8 @@ typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt
 // with three outcomes after each try. Three inserts that replace the value (0x9bfad0, 0x148cb20 and 0xbd5c60) match
 // this form with ReplaceValueFunctor and do not match SetAtImpl. How the original divided the two is not known.
 // arMayReplace is a parameter, like the previous-value argument of SetAtImpl, so that a caller can pass a rule that has
-// data of its own; the two rules used here have none.
+// data of its own; the two rules used here have none. That the original passes it this way is a guess: the compared
+// functions only keep room for an argument that they do not read.
 template <class Traits>
 template <class F>
 bool BSTScatterTable<Traits>::ConditionalSetAt(const KeyType& arKey, const ValueType& arValue, F& arMayReplace)
