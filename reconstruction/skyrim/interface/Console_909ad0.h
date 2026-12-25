@@ -8,7 +8,7 @@
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
-// MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release, MethodName::DataDesc::ExchangeAdd, MethodName::DataDesc::CountWord, CountWord::value, CountWord::raw: GUESS(low)
+// MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
 #pragma once
@@ -29,30 +29,11 @@ public:
 
     struct DataDesc
     {
-        // The count is a 32-bit integer and the intrinsic takes a long: the union hands the bits over in both directions,
-        // as an atomic add written for every 32-bit count type does.
-        union CountWord
-        {
-            std::int32_t value;
-            long         raw;
-        };
-
-        // Adds to the count and gives its old value.
-        // volatile: changed only through the interlocked intrinsics
-        static std::int32_t ExchangeAdd(volatile long* a_count, std::int32_t a_value)
-        {
-            CountWord word;
-            word.value = a_value;
-            // Descriptors are shared between threads, so the count changes atomically.
-            word.raw = _InterlockedExchangeAdd(a_count, word.raw);
-            return word.value;
-        }
-
         // The last string to let go frees the descriptor.
         void Release()
         {
             // Descriptors are shared between threads, so the count drops atomically.
-            if (ExchangeAdd(&refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
                 GMemory::pGlobalHeap->Free(this);
             }
         }

@@ -145,10 +145,10 @@ public:
         BSEventFlag   workDone;  // 60
         std::uint32_t unk68;  // 68; the constructor does not set it
         std::uint32_t unk6C;  // 6C
-        // volatile: bShutDown and bRunning are shared by the thread and its owner without a lock; each side waits for what
-        // the other one sets.
+        // volatile: the thread and its owner share this flag without a lock
         volatile bool bShutDown;    // 70
         bool          bProcessing;  // 71
+        // volatile: the thread and its owner share this flag without a lock
         volatile bool bRunning;     // 72
     };
 };

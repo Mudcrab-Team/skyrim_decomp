@@ -15,7 +15,7 @@
 #include "../unmapped/support/FreeFunction_6e4b30.h"
 #include "../unmapped/support/FreeFunction_ec1e10.h"
 
-// Starts the thread that serves the job lists, then makes the lists of a frame in the order in which they run.
+// Starts the thread that serves the job lists, then makes the lists of a frame one after the other.
 void SetupJobLists()
 {
     AutoMemContext context(0x59);

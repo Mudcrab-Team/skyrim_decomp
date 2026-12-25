@@ -25,7 +25,7 @@ namespace
 }
 
 // 0x14ea2d0 operator new[]: inlined into BSShaderManager::Initialize
-// The engine's array allocator: the accumulators come from the game heap.
+// The engine's array allocator, as in bsmain/TES_1a7e90.cpp: the accumulators come from the game heap.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -77,6 +77,7 @@ inline void InitModeFunctions()
     BSShaderAccumulator::SetModeFunctions(28, &BSShaderAccumulator::FinishAccumulatingAppendLitPasses, nullptr);
     BSShaderAccumulator::SetModeFunctions(29, &BSShaderAccumulator::FinishAccumulatingAppendLitPasses, nullptr);
 
+    // NOTE: original gives mode 0 its function a second time here.
     BSShaderAccumulator::registerFunctions[0] = &BSShaderAccumulator::FinishAccumulatingAppendLitPasses;
     BSShaderAccumulator::registerFunctions[20] = &BSShaderAccumulator::FinishAccumulatingCollectGeometry;
     BSShaderAccumulator::registerFunctions[21] = &BSShaderAccumulator::Function151e930;
