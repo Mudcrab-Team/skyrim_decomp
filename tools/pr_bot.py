@@ -479,7 +479,8 @@ record.build_match_records(sys.argv[1], json.load(sys.stdin), sys.argv[2])
 def refusal_reason(raw):
     """The record step's own reason for a refusal, safe for a PR comment, or ''. Only a plain sentence of an
     exception is kept: no digits or path characters, so no address, byte or host path can pass."""
-    found = re.fullmatch(r"(?:\w+(?:Error|Exit): )?(?:CI confirmation: )?([A-Za-z ,;'()-]{1,120})", stderr_tail(raw, 200))
+    line = stderr_tail(raw, 1000).split(' [entry ')[0]  # the suffix `check.validate_match` puts on every message
+    found = re.fullmatch(r"(?:\w+(?:Error|Exit): )?(?:CI confirmation: |Match record: )?([A-Za-z ,;'()-]{1,120})", line)
     return found[1] if found else ''
 
 

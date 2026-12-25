@@ -15,6 +15,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import check  # noqa: E402
 import pr_bot  # noqa: E402
 import self_review  # noqa: E402
 
@@ -2198,6 +2199,17 @@ class NewFunctionRecordTests(unittest.TestCase):
         decision = pr_bot.int_keyed_decision({'record_why': {'16': why}})
         self.assertEqual(pr_bot.reason_text(decision, 0x10, 'record'), f'{pr_bot.REASONS["record"]} ({why})')
         self.assertEqual(pr_bot.reason_text({}, 0x10, 'record'), pr_bot.REASONS['record'])
+
+    def test_a_validator_refusal_is_named_without_its_entry_and_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp) / 'reports' / '0x10.json'
+            record.parent.mkdir()
+            record.write_text(json.dumps({'match_record_schema': 3, 'function_id': 'f-0x10'}), encoding='utf-8')
+            with self.assertRaises(ValueError) as caught:
+                check.validate_match({'id': 'f-0x10', 'report': 'reports/0x10.json'}, {}, Path(tmp))
+        said = f'Traceback\nValueError: {caught.exception}\n'
+        self.assertIn(' [entry f-0x10, record reports/0x10.json, ', said)
+        self.assertEqual(pr_bot.refusal_reason(said.encode()), 'unknown source digest method')
 
     def test_only_the_functions_being_recorded_are_bound_so_a_debt_function_cannot_refuse_them(self):
         out, failed = self.build({0x10})
