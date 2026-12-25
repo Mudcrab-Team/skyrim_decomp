@@ -641,7 +641,7 @@ class LoopTests(PoolTests):
         board = LoopBoard(hurry=True, restart=True)
         self.assertFalse(self.drain(board, elapsed=10))
         self.assertIn(True, board.ticks)
-        self.assertEqual(board.ended, 'to restart, as `/update` asked')
+        self.assertEqual(board.ended, 'to restart, as an update command asked')
 
     def test_a_crash_and_ctrl_c_leave_their_reason(self):
         for error, reason in ((RuntimeError('no such lane'), 'it crashed: RuntimeError: no such lane'),

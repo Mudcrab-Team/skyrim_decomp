@@ -11291,7 +11291,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if board is not None and board.restart and not draining:
                 draining = True
                 drain_started = tick_now
-                ending = 'to restart, as `/update` asked'
+                ending = 'to restart, as an update command asked'
                 print(f'{stamp()} poll: /update asked for a restart; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             expired = restart_after and tick_now - started > restart_after
