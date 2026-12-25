@@ -634,6 +634,5 @@ void TESDataHandler::CreateHardcodedForms()
         static_cast<BGSStoryManager*>(g_instance21a3700)->root = root;
     }
 
-    // NOTE: the included header declares only the destructor slot of this object; the view adds the slot called here.
     Owner1c8530::Function1c8530()->Slot04();
 }

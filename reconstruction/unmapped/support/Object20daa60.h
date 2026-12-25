@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// One timer: after a first delay it repeats with a second delay, and marks each time it fires.
+// One timer with two delays; it marks each time it fires.
 struct Pulse_15ba6e0
 {
     std::int32_t state;       // 00

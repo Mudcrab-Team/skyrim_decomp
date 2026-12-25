@@ -182,7 +182,7 @@ public:
     ScatterTable_1c5fb0 table;  // 08
 };
 
-// The array of camera paths; only the registration of its default one is called here.
+// An array of forms; only the registration of a default one is called here.
 class NiFormArray
 {
 public:

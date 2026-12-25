@@ -17,7 +17,6 @@
 
 // The empty string (declared only); the list gives it as the name of one code.
 extern const char g_emptyText1b58020[];  // external: 0x1b58020
-// The object every hash chain of the map ends in.
 
 // Texts of the image, each named by its address.
 extern const char kText_1aed000[];
@@ -496,9 +495,9 @@ public:
     // The table itself, with its entries inside.
     struct Table : public Counts
     {
-        Entry*       sentinel;                        // 10
-        std::uint8_t storage[256 * sizeof(Entry)];    // 18
-        Entry*       entries;                         // after the storage
+        Entry* sentinel;      // 10
+        Entry  storage[256];  // 18
+        Entry* entries;       // 1818
 
         // Puts a name into the map under a code; an earlier name of the code is replaced.
         bool SetAtImpl(const ResultCode_12b6070& a_key, const char* const& a_value, NoOpFunctor_12b6070& a_functor);
@@ -510,6 +509,7 @@ public:
     std::uint64_t unk00;  // 0000
     Table         table;  // 0008
 };
+static_assert(sizeof(CodeNameMap_12b6070) == 0x1828, "CodeNameMap_12b6070 size");
 
 // The names of the service's result codes and of its wide error codes.
 const char* FreeFunction12b6070(ResultCode_12b6070 a_code);
