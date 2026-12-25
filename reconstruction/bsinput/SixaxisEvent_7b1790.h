@@ -4,7 +4,8 @@
 // InputEvent, IDEvent, SixaxisEvent: EXE_RTTI; SixaxisEvent derives from IDEvent, which derives from InputEvent
 // InputEvent::device, InputEvent::eventType, InputEvent::next, IDEvent::userEvent, IDEvent::idCode, SixaxisEvent::orientation, BSFixedString, NiPoint3, NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// SixaxisEvent::unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74, BSFixedString::data, BSFixedString::operator=: GUESS(low)
+// SixaxisEvent::unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74, BSFixedString::operator=: GUESS(low)
+// BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SixaxisEvent::operator=: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:15 resembles BSFixedString::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
