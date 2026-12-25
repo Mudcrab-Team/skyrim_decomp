@@ -20,6 +20,7 @@ void CreateTangentSpace_10196f0(std::uint32_t auiNumTriangles, std::uint16_t* ap
     NiPoint3_10196f0* tangents = static_cast<NiPoint3_10196f0*>(buffer);
     for (std::uint32_t i = 0; i < auiNumTriangles; ++i) {
         const std::uint32_t index = i * 3;
+        // NOTE: original reads the triangle's indices as signed 16-bit values and counts the vertices in 16 bits.
         const std::int16_t a = static_cast<std::int16_t>(apIndices[index]), b = static_cast<std::int16_t>(apIndices[index + 1]),
                            c = static_cast<std::int16_t>(apIndices[index + 2]);
         if (a == b || b == c || a == c) {

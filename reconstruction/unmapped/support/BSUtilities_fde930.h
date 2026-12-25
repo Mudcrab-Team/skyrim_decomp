@@ -10,6 +10,7 @@
 // first, uiPoint, uiNext: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // aAlignment, aLine, aSize, apHull, apMem, apuiSet, auiFreeHull, auiPt0, auiPt1, auiSetCount, distance, farthest, firstHull, firstX, firstY, index, lastHull, lastIndex, lastX, lastY, line, maxDistance, newHull, normalX, normalY, point, setA, setB, sizeof, uisetCountA: GUESS(low) STANDIN; placeholder names
 // klineA, klineB, uisetCountB: GUESS(low)
+// kNoPoint: GUESS(low); own name
 #pragma once
 
 #include <cmath>
