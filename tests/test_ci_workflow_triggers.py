@@ -27,6 +27,15 @@ class PrCheckWorkflow(unittest.TestCase):
         self.assertIn('ci_target_hash_check.py regress', self.text)
         self.assertIn('python tools/scope_check.py --base "$BASE_SHA" --head "$PR_HEAD"', self.text)
 
+    def test_a_job_that_clones_without_old_files_fetches_the_ones_it_reads_in_a_batch(self):
+        for name in ('scope', 'hash'):
+            with self.subTest(name):
+                job = self.text.split(f'\n  {name}:\n', 1)[1].split('\n  # A draft is not compiled', 1)[0]
+                fetch = job.split('--no-filter origin', 1)
+                self.assertIn('filter: blob:none', fetch[0])
+                self.assertEqual(fetch[1].count('git diff --no-renames --shortstat'), 2)
+                self.assertLess(fetch[1].index('--shortstat'), fetch[1].index('python tools/'))
+
     def test_the_mapping_lane_replaces_scope_and_hash_for_a_mapping_only_pr(self):
         self.assertIn('\n  mapping:', self.text)
         self.assertIn('python tools/mapping_check.py --base', self.text)
