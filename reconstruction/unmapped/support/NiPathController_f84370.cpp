@@ -14,7 +14,7 @@ float NiPathController::Functionf84370(std::uint32_t a_from, std::uint32_t a_to,
     float length = 0.0f;
     for (int i = 0; i < 5; ++i) {
         length += g_table_20cf37c[i + 1] *
-                  PathSpeed_f84370(reinterpret_cast<const NiPosData_f84370*>(pathData._ptr), a_from, a_to, a_step * g_table_20cf368[i]);
+                  PathSpeed_f84370(pathData._ptr, a_from, a_to, a_step * g_table_20cf368[i]);
     }
     return a_step * length;
 }

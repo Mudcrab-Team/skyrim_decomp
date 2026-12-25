@@ -4,7 +4,7 @@
 // BSModsManager_129b5b0, BSBethesdaPlatform_129b5b0, CachedCategories, apParent: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // kUnset129b5b0, unk08, unk10: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // BSModsManager::pParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member pParent here, in a class named with its address
-// BSTArray: from bscore/IOManager.h, labelled there
+// BSTArray: from bscore/IOManager.h, labelled there; that header declares it without template arguments
 #pragma once
 
 #include "../../bscore/IOManager.h"

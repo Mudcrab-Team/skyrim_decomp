@@ -11,6 +11,7 @@
 // HeapStats, heapName, memHeapSize, memHeapCommitted, memAllocatedToBlocks, numBlocks, numFreeBlocks, memFreeInBlocks, memUsedInBlocks, smallestFreeBlock, largestFreeBlock, heapOverhead, freeListOverhead, blockOverhead: from bscore/ZeroOverheadHeap.h, labelled there
 // sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)
 // BlockHeader_ce5a50: STANDIN GUESS(low)
+// TryLock, Unlock, taken: GUESS(low); names chosen here
 // kFreeOverhead_ce5a50, kAllocatedOverheadShift_ce5a50, kNoSmallestBlock_ce5a50, kSizeMask_ce5a50: GUESS(low); names chosen here
 #pragma once
 
@@ -23,7 +24,6 @@ extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();  // importe
 
 struct StoreBlock_ce5a50;
 
-// What the code uses of BSNonReentrantSpinLock: uiLock.
 // The bytes of overhead counted for each free block.
 constexpr std::uint64_t kFreeOverhead_ce5a50 = 24;
 // The overhead counted for each allocated block, as a power of two.
@@ -33,8 +33,25 @@ constexpr std::uint64_t kNoSmallestBlock_ce5a50 = 0xfffffff;
 // The bits of a block header that hold the size.
 constexpr std::uint64_t kSizeMask_ce5a50 = 0xfffffffcu;
 
+// What the code uses of BSNonReentrantSpinLock: a word that is 1 while the lock is held.
 struct BSNonReentrantSpinLock_ce5a50
 {
+    // Takes the lock when nobody holds it and tells whether it did.
+    bool TryLock()
+    {
+        const bool taken = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) == 0;  // changes the shared value only when nobody else did
+        if (taken) {
+            _mm_mfence();  // ordering: read the guarded data only after taking the lock
+        }
+        return taken;
+    }
+    // Releases the lock.
+    void Unlock()
+    {
+        uiLock = 0;
+        _mm_mfence();  // ordering: publish the lock release to other threads
+    }
+
     std::uint32_t uiLock;  // 00
 };
 static_assert(sizeof(BSNonReentrantSpinLock_ce5a50) == 0x4, "BSNonReentrantSpinLock_ce5a50 size");

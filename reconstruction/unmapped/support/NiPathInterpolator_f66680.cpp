@@ -48,7 +48,7 @@ void NiPathInterpolator_f66680::Functionf66680(float fraction, std::uint32_t& fi
         if (fabsf(error) <= kTolerance) {
             break;
         }
-        NiPosData_f66680* data = reinterpret_cast<NiPosData_f66680*>(pathData._ptr);
+        NiPosData* data = pathData._ptr;
         std::uint8_t* keys = 0;
         int type;
         std::uint8_t stride;

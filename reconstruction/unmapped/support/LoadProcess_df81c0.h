@@ -36,7 +36,7 @@ class AtomicValueBase_df81c0
     {
         Value = newValue;
     }
-    // volatile: evidence: the sibling momusdigital/f4_decomp source declares it volatile; CommonLibSSE-NG (RE/G/GAtomic.h) declares the value of its atomic base volatile too
+    // volatile: evidence: the sibling momusdigital/f4_decomp source declares it volatile for a release store
     volatile T Value;
 };
 

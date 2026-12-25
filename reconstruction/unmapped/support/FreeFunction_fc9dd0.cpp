@@ -35,7 +35,7 @@ void Functionfc9dd0(ModelHandle_fc9dd0& arHandle, const ModelArgs_fc9dd0& arArgs
             if (pEntry->IsValid()) {
                 _InterlockedCompareExchange(&pEntry->lUserFlags, 2, 1);  // changes the shared value only when nobody else did
             }
-            _mm_mfence();  // full fence: the flag change is ordered before the return
+            _mm_mfence();  // ordering: publish the finished state before returning
             return;
         case 1:
             kSleeper.DoSleep();

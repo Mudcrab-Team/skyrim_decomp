@@ -6,10 +6,9 @@
 // end, start, left, right, top, bottom, endColor, startColor, up, side, leftOffset, rightOffset, lowerHeight, upperStartRightBase, upperStartLeftBase, lowerStartRightBase, lowerStartLeftBase, upperEndRightBase, upperEndLeftBase, lowerEndRightBase, lowerEndLeftBase, i, property: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiPropertyPtr_ff22e0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // normalize, cross, properties, x, y, z, r, g, b, a, u, v, refCount, value, vertices, uv, colors, indices, mesh, length, p, f, px, py, pz, next, old: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// GeometryRenderer_ff22e0: STANDIN GUESS(low); partial view of GeometryRenderer331d7c0 (bsshader/BSDynamicTriShape_efd640.h), which lacks the two slots the code calls
-// CreateShape, CreateEffectProperty, DeleteThis, Attach, triangleCount, vertexCount, flag, g_table_1a6fbb0, unk00, Unk_00, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26: GUESS(low) STANDIN; only what the code uses is declared
+// DeleteThis, Attach, g_table_1a6fbb0, unk00, Unk_00, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26: GUESS(low) STANDIN; only what the code uses is declared
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: from bscore/BSSimpleList_1c7780.h, labelled there
-// g_geometryRenderer331d7c0: from bsshader/BSDynamicTriShape_efd640.h, labelled there
+// GeometryRenderer331d7c0, g_geometryRenderer331d7c0, CreateShape, CreateEffectProperty: from bsshader/BSDynamicTriShape_efd640.h, labelled there
 #pragma once
 
 #include <cmath>
@@ -188,45 +187,6 @@ struct BSTriShape_ff22e0
 {
     std::uint8_t         unk00[0x120];   // 000
     NiPropertyPtr_ff22e0 properties[2];  // 120
-};
-
-// What the code uses of the geometry renderer: the slots that create a shape and an effect property.
-class GeometryRenderer_ff22e0
-{
-public:
-    virtual void Unk_00();  // 00
-    virtual BSTriShape_ff22e0* CreateShape(std::uint32_t triangleCount, std::uint32_t vertexCount, const NiPoint3_ff22e0* vertices, const NiPoint2_ff22e0* uv, const NiColorA_ff22e0* colors, std::uint16_t* indices);  // 01
-    virtual void Unk_02();  // 02
-    virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual void Unk_0C();  // 0C
-    virtual void Unk_0D();  // 0D
-    virtual void Unk_0E();  // 0E
-    virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
-    virtual void Unk_11();  // 11
-    virtual void Unk_12();  // 12
-    virtual void Unk_13();  // 13
-    virtual void Unk_14();  // 14
-    virtual void Unk_15();  // 15
-    virtual void Unk_16();  // 16
-    virtual void Unk_17();  // 17
-    virtual void Unk_18();  // 18
-    virtual void Unk_19();  // 19
-    virtual void Unk_1A();  // 1A
-    virtual void Unk_1B();  // 1B
-    virtual void Unk_1C();  // 1C
-    virtual void Unk_1D();  // 1D
-    virtual void Unk_1E();  // 1E
-    virtual void Unk_1F();  // 1F
-    virtual BSEffectShaderProperty_ff22e0* CreateEffectProperty(bool flag);  // 20
 };
 
 extern const std::uint16_t g_table_1a6fbb0[36];  // vertex indices of the twelve triangles, not yet defined in this repository

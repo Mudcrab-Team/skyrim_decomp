@@ -36,7 +36,7 @@ void Renderer_100f980::CopyTexturesOffline(Texture_100f980* apDst, std::uint32_t
     SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D_100f980;
     SRVDesc.Texture2D.MipLevels = 1;
     // guess: the object that main declares as a sink is the Direct3D device here.
-    reinterpret_cast<ID3D11Device_100f980*>(g_sink_3330190)->CreateShaderResourceView(pnewTex, &SRVDesc, &apDst->view);
+    g_sink_3330190->CreateShaderResourceView(pnewTex, &SRVDesc, &apDst->view);
     pnewTex->Release();
     pdst->Release();
 }

@@ -35,10 +35,8 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
     if (!abFullBlockInfo) {
         return;
     }
-    bool locked = _InterlockedCompareExchange(reinterpret_cast<long*>(&Lock.uiLock), 1, 0) == 0;  // changes the shared value only when nobody else did
-    if (locked) {
-        _mm_mfence();  // full fence: block reads stay after taking the lock
-    } else if (CurrentThread != GetCurrentThreadId()) {
+    const bool locked = Lock.TryLock();
+    if (!locked && CurrentThread != GetCurrentThreadId()) {
         return;
     }
     apStats->memFreeInBlocks = 0;
@@ -62,6 +60,5 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
         }
         block += size;
     }
-    Lock.uiLock = 0;
-    _mm_mfence();  // full fence: publishes the lock release to other threads
+    Lock.Unlock();
 }

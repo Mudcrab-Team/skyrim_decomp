@@ -48,7 +48,7 @@ void NiPathController_f83e00::Functionf83e00(float fraction, std::uint32_t& firs
         if (fabsf(error) <= kTolerance) {
             break;
         }
-        NiPosData_f83e00* data = reinterpret_cast<NiPosData_f83e00*>(pathData._ptr);
+        NiPosData* data = pathData._ptr;
         std::uint8_t* keys;
         int type;
         std::uint8_t stride;

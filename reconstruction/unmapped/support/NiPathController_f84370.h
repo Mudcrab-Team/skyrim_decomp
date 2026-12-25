@@ -1,12 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; gamebryo/nianimation/NiPathController_f83060.h and unmapped/support/PathVector_f66680.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiPathController, Functionf84370, pathData, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
+// NiPathController, NiPosData, Functionf84370, pathData, keys, type, stride, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
 // PathSpeed_f84370: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// At, x, y, z, m_pkKeys, m_eType, m_ucKeySize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// NiPosData_f84370: STANDIN GUESS(low); partial view of NiPosData (gamebryo/nianimation/NiPathController_f83060.h), which lacks the keys, the key type and the key size
+// At, x, y, z: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiPosKey_f84370: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
-// g_table_20cf37c, g_table_20cf368, unk00, a_from, a_to, a_step, index, stride, data, deriv, type, keys, length, i: GUESS(low)
+// g_table_20cf37c, g_table_20cf368, a_from, a_to, a_step, index, stride, data, deriv, type, keys, length, i: GUESS(low)
 // PathVector_f66680, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 #pragma once
 
@@ -29,29 +28,20 @@ struct NiPosKey_f84370
     }
 };
 
-// The part of the position key data that the code reads.
-struct NiPosData_f84370
-{
-    std::uint64_t    unk00[3];     // 00
-    NiPosKey_f84370* m_pkKeys;     // 18
-    int              m_eType;      // 20
-    std::uint8_t     m_ucKeySize;  // 24
-};
-
 extern const float g_table_20cf368[5];  // multiples of the step, not yet defined in this repository
 extern const float g_table_20cf37c[6];  // weights, read from the second on; not yet defined in this repository
 
 // Returns the length of the derivative that the table entry for the key type gives for the two keys.
 // NOTE: original uses type 0 and null keys when there is no data.
-inline float PathSpeed_f84370(const NiPosData_f84370* data, std::uint32_t a_from, std::uint32_t a_to, float a_step)
+inline float PathSpeed_f84370(const NiPosData* data, std::uint32_t a_from, std::uint32_t a_to, float a_step)
 {
     int type;
     std::uint8_t stride;
     const NiPosKey_f84370* keys;
     if (data) {
-        type = data->m_eType;
-        stride = data->m_ucKeySize;
-        keys = data->m_pkKeys;
+        type = data->type;
+        stride = data->stride;
+        keys = reinterpret_cast<const NiPosKey_f84370*>(data->keys);
     } else {
         type = 0;
         keys = 0;
