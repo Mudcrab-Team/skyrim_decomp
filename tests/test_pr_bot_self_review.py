@@ -426,7 +426,7 @@ class SelfReviewGateTests(unittest.TestCase):
         lines = ''.join(f'// Free text line {i}.\n' for i in range(8))
         names = ('long', 'licence', 'both', 'fine')
         long, licence, both, fine = (f'reconstruction/{name}.cpp' for name in names)
-        ng = '// Declarations from CommonLibSSE-NG.\n'
+        ng = '// Declarations: CharmedBaryon/CommonLibSSE-NG@abcdef1\n'
         source = {long: '// 0x1000 A::Get\n' + lines + code, licence: ng + '// 0x2000 A::Get\n' + code,
                   both: ng + '// 0x3000 A::Get\n' + lines + code, fine: '// 0x4000 A::Get\n' + code}
         fixed = {name: pr_autofix.fix_unit(name, text) for name, text in source.items()}

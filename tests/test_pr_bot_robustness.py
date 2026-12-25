@@ -1271,7 +1271,7 @@ class PoolTests(WorkDir):
     def test_a_pr_that_cannot_be_claimed_asks_nobody_for_a_place(self):
         for cap, wanted in ((1, 0), (2, 1)):
             with self.subTest(cap=cap):
-                shutil.rmtree(self.work, ignore_errors=True)
+                shutil.rmtree(self.work / 'state', ignore_errors=True)
                 asked, release = [], threading.Event()
                 prs = self.prs(1, 2)
                 prs[0]['assignees'] = [{'login': 'operator'}]
