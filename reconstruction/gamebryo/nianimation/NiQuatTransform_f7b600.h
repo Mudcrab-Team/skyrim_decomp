@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations from CommonLibSSE-NG).
+// Source exposure: mixed (pinned image listing; community declarations from CommonLibSSE-NG; FO3 and FO4 sibling locations reported by the origin check, not opened).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
