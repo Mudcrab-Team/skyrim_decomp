@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Base form: shared header skyrim/ai/combat/CombatObject.h for CombatObject.
-// CombatPath, CombatPath::~CombatPath, CombatPath::SaveGame, CombatPath::LoadGame, CombatPath::Unk_06, CombatPath::Unk_07, CombatPath::Unk_08, CombatPath::Unk_09, CombatPath::Unk_0A, CombatPath::Unk_0B, CombatPath::Unk_0C: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// CombatPath, CombatPath::~CombatPath, CombatPath::SaveGame, CombatPath::LoadGame, CombatPath::Unk_06, CombatPath::Unk_07, CombatPath::Unk_08, CombatPath::Unk_09, CombatPath::Unk_0A, CombatPath::Unk_0B, CombatPath::Unk_0C, a_buf: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // AITimer, aiTimer, timer, actorHandle, state, lastState, speed, pathRetryTimer, speedController: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatPath_8d9cf0.h
 // BSPathingRequest, BSPathingStart, BSPathingGoal, BSPathingLocation, BSPathingRestrictions, BSPathingActorAttributes, MovementActorAvoidanceParameters: CRASHLOGGER_PDB(59818@2026.10.24)
 // start, goal, restrictions, searchParameters, actorAttributes, movementActorAvoidanceParameters, defaultParameters, location, tangent, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,7 +12,7 @@
 // BSPathingRequest::GetType, BSPathingRequest::~BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24); the first two slots, the result is a checksum here
 // CombatPathingRequest, CombatPathingRequestAdapter: EXE_RTTI; the classes of the merged units CombatPathT_8e8d90.h and CombatPathT_8eba70.h
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetRequest, GetInnerRequest, GetClassType, wrappedRequest, sharedData, refCount, rawLocation, GenerateCRC32_ce2240, g_requestClassName_1969080, a_crc, a_text, a_seed, a_buf, request, classType, crc: GUESS(low)
+// GetRequest, GetInnerRequest, GetClassType, wrappedRequest, sharedData, refCount, rawLocation, GenerateCRC32_ce2240, g_requestClassName_1969080, a_crc, a_text, a_seed, request, classType, crc: GUESS(low)
 // unk0C, unk1C, unk2C, unk34, unk4C, unk14, unk100, unk104, unk108: GUESS(low)
 #pragma once
 
