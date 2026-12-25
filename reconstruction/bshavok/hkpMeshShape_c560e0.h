@@ -8,14 +8,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <new>
 
 #include "hkpMeshShapeSubpart_c55ff0.h"
-
-// Takes the block from the heap of this thread.
-inline void* operator new(std::size_t, void* a_place) throw()
-{
-    return a_place;
-}
 
 extern const std::uint8_t g_defaultMeshMaterial;
 
