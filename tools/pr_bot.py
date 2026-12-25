@@ -11236,8 +11236,8 @@ def _early_check(slot, gh, pr):
         live = current(slot, {**pr, 'listed_at': 0})  # the look took a while, and an answer must fit the head
         if live is None or live['headRefOid'] != head:
             return seen(done=True, found=found)
-        if listed_conflict and live.get('mergeable') == 'MERGEABLE':
-            # Gone since the listing. Not saved as found, or the next conflict would not be looked at.
+        if listed_conflict and live.get('mergeable') != 'CONFLICTING':
+            # Gone since the listing, or GitHub is working it out again. Not saved as found, or the next conflict would not be looked at.
             return seen(done=bool(saved.get('done')))
         acquired = slot.pr_claims.take(number)
         try:
@@ -11245,7 +11245,7 @@ def _early_check(slot, gh, pr):
                 result = slot.early_answer(live)
             if result is False:
                 keep_claim = True  # another process of this bot works on the PR, under the same claim
-            gone = not result and live.get('mergeable') == 'MERGEABLE'
+            gone = not result and live.get('mergeable') != 'CONFLICTING'
             seen(done=True, found=None if gone else found)
         finally:
             if not keep_claim:  # it waits for its author or a normal slot now, also after a failure

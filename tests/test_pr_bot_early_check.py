@@ -139,10 +139,12 @@ class FindingTests(EarlyCheck):
         self.w.make_pr(8, {unit_path(0x1000): unit(0x1000)})
         clean = self.w.github.view(8)
         listed = {**clean, 'mergeable': 'CONFLICTING'}
-        with mock.patch.object(self.w.github, 'view', side_effect=[listed, clean]):
-            self.early(8)
-        self.assertEqual((self.w.sticky(8), self.claims.log), ([], []))
-        self.assertTrue(self.due(8))  # its other checks have not run yet
+        for now in ('UNKNOWN', 'MERGEABLE'):  # GitHub may still be working it out
+            with self.subTest(now=now):
+                with mock.patch.object(self.w.github, 'view', side_effect=[listed, {**clean, 'mergeable': now}]):
+                    self.early(8)
+                self.assertEqual((self.w.sticky(8), self.claims.log), ([], []))
+                self.assertTrue(self.due(8))  # its other checks have not run yet
         self.assertIn('nothing found', self.early(8))
         self.assertFalse(self.due(8))
         self.assertTrue(self.due(8, mergeable='CONFLICTING'))
