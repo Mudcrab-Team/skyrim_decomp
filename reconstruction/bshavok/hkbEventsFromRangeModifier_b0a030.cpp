@@ -14,6 +14,17 @@ void hkbEventsFromRangeModifier::Activate(const hkbContext&)
         const std::int32_t count = eventRanges->eventData._size;
         SetArraySize(wasActiveInPreviousFrame, 0);
         ReserveExactly(wasActiveInPreviousFrame, count);
-        SetArraySizeWithValue(wasActiveInPreviousFrame, count, false);
+        hkArray<WasActive>& flags = wasActiveInPreviousFrame;
+        const std::int32_t capacity = flags._capacityAndFlags & 0x3FFFFFFF;
+        if (capacity < count) {
+            const std::int32_t doubled = capacity * 2;
+            ReserveArray(g_containerHeapAllocator, &flags, count < doubled ? doubled : count, sizeof(WasActive));
+        }
+        WasActive*         added = flags._data + flags._size;
+        const std::int32_t numNew = count - flags._size;
+        for (std::int32_t i = 0; i < numNew; i++) {
+            added[i].value = false;
+        }
+        flags._size = count;
     }
 }

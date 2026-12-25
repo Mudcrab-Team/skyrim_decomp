@@ -2,23 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
-// hkVector4::quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // SetTransform, WorldOwner, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, GetHavokWorld, OwnerWriteLockGuard, world, isWrite, GetWorld, unk008, character: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpRigidBody (hkpEntity); bhkCharRigidBodyController (bhkCharacterController, hkpCharacterRigidBodyListener)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "hkpCharacterRigidBody_109aa20.h"
 #include "bhkWorld_109b0c0.h"
-
-struct hkVector4
-{
-    __m128 quad;  // 00
-};
 
 class hkpRigidBody
 {

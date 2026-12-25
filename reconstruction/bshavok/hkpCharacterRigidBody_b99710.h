@@ -20,7 +20,7 @@ extern const __m128 g_equalTolerance;
 // Whether the first three lanes are at most 0.001 away from zero.
 inline bool IsNearZero3(const __m128& a_vector)
 {
-    const __m128 isNear = _mm_cmple_ps(_mm_and_ps(_mm_load_ps(reinterpret_cast<const float*>(&a_vector)), g_absMask), g_equalTolerance);  // compares all lanes at once
+    const __m128 isNear = _mm_cmple_ps(_mm_and_ps(a_vector, g_absMask), g_equalTolerance);  // compares all lanes at once
     return (_mm_movemask_ps(isNear) & 7) == 7;  // one bit per lane
 }
 

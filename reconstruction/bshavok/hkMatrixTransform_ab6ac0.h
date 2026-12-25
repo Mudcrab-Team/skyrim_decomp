@@ -42,7 +42,7 @@ inline void ClearLast(hkVector4& a_vector)
 // Takes the last lane from the other vector.
 inline void SetLast(hkVector4& a_vector, const __m128& a_source)
 {
-    a_vector.quad = _mm_shuffle_ps(a_vector.quad, _mm_unpackhi_ps(a_vector.quad, a_source), 0xC4);  // the fourth lane stays as it was
+    a_vector.quad = _mm_shuffle_ps(a_vector.quad, _mm_unpackhi_ps(a_vector.quad, a_source), 0xC4);  // the fourth lane comes from the other vector
 }
 
 // A transform whose spare lanes are clean, as a four by four matrix needs them.

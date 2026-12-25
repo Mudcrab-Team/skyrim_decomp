@@ -20,7 +20,16 @@ void hkpConstraintCollisionFilter::ConstraintAddedCallback(hkpConstraintInstance
                     if (world) {
                         world->criticalOperationsLockCount++;
                         Functionb7eff0(agent);
-                        world->UnlockCriticalOperations();
+                        if (--world->criticalOperationsLockCount == 0) {
+                            if (!world->blockExecutingPendingOperations) {
+                                if (world->pendingBodyOperations) {
+                                    world->ExecutePendingBodyOperations();
+                                }
+                                if (world->pendingOperationQueueCount == 1 && world->pendingOperations) {
+                                    world->ExecutePendingOperations();
+                                }
+                            }
+                        }
                     }
                 }
             }

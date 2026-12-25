@@ -10,5 +10,11 @@
 // Lists the listener; it hears of this constraint from now on.
 void hkpConstraintInstance::AddConstraintListener(hkpConstraintListener* a_listener)
 {
-    AddListener(listeners, a_listener);
+    hkSmallArray<hkpConstraintListener*>& places = listeners;
+    const std::int32_t place = places.IndexOf(nullptr);
+    if (place >= 0) {
+        places._data[place] = a_listener;
+    } else {
+        places.PushBack(a_listener);
+    }
 }

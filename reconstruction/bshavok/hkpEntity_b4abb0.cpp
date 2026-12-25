@@ -13,5 +13,11 @@ void hkpEntity::AddEntityListener(hkpEntityListener* a_listener)
     if (!extendedListeners) {
         extendedListeners = new ExtendedListeners;
     }
-    AddListener(extendedListeners->entityListeners, a_listener);
+    hkSmallArray<hkpEntityListener*>& places = extendedListeners->entityListeners;
+    const std::int32_t place = places.IndexOf(nullptr);
+    if (place >= 0) {
+        places._data[place] = a_listener;
+    } else {
+        places.PushBack(a_listener);
+    }
 }

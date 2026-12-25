@@ -24,7 +24,7 @@ inline __m128 Multiply(__m128 a_first, __m128 a_second)
     __m128 product = _mm_mul_ps(a_second, a_first);  // multiplies all lanes at once
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product));  // the sum of the first three lanes
     product = _mm_sub_ps(product, _mm_shuffle_ps(dot, dot, 0));  // subtracts all lanes at once
-    return _mm_shuffle_ps(result, _mm_unpackhi_ps(result, product), 0xC4);  // the fourth lane stays as it was
+    return _mm_shuffle_ps(result, _mm_unpackhi_ps(result, product), 0xC4);  // the fourth lane comes from the other vector
 }
 
 class bhkRigidBodyT : public bhkRigidBody

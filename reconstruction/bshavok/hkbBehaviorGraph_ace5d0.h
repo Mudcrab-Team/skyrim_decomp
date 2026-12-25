@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
 // GetInstance, RemoveClone, unk10, nodeToClone, cloneToNode, nodeToObject: GUESS(low); offsets and sizes are from the listing
-// CloneNode: GUESS(low) STANDIN; only what these functions need is declared
+// CloneNode: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
