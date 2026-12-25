@@ -16,9 +16,11 @@ area and class, with every class name written out above its cells instead of fit
 import argparse
 import bisect
 from collections import Counter
+import hashlib
 from html import escape
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -51,6 +53,7 @@ SEGMENTS = (('game', 'Game code, class known'),
 # data/scope-map.json buckets: which segment an accepted function is drawn in, or none when it is outside the
 # denominator (counted nowhere in the picture).
 SCOPE_MAP = 'data/scope-map.json'
+SOURCES = '.local/cache/record-sources.json'  # what compiled_sources keeps between runs
 OUTSIDE_DENOMINATOR = {'thunk': ('thunk', 'thunks'), 'eh-funclet': ('EH funclet', 'EH funclets'),
                        'outside-text': ('function outside .text', 'functions outside .text')}
 KIND_SEGMENT = {'unattributed': 'unknown', 'static-initializer': 'generated', 'teardown': 'generated',
@@ -110,17 +113,80 @@ def load(root):
     return progress, scope
 
 
-def unit_in(text):
-    """(area, class) of the unit a match record names."""
+def compiled_in(text):
+    """The source file a match record names, or None."""
     try:
-        record = json.loads(text)
-        parts = record['source']['compiled'].split('/')
+        name = json.loads(text)['source']['compiled']
+    except (KeyError, TypeError, ValueError):
+        return None
+    return name if isinstance(name, str) else None
+
+
+def unit_in(compiled):
+    """(area, class) of the unit a match record names as its source file."""
+    try:
+        parts = compiled.split('/')
         if parts[0] == 'reconstruction' and len(parts) > 2:
             # A second unit of a split class is `<Class>_<lowest rva>`; it counts for the class.
             return parts[1], re.sub(r'_[0-9a-f]{3,8}$', '', parts[-1].rsplit('.', 1)[0])
-    except (AttributeError, KeyError, TypeError, ValueError):
+    except AttributeError:
         pass
     return 'unknown', None
+
+
+def compiled_sources(root, paths):
+    """(path, source file) of each match record of `paths` that exists.
+
+    Every merge redraws the pictures, and unpacking all the shards takes seconds, although a merge changes few of
+    them. What each shard said is kept in `.local/`, with the SHA-256 of the shard it was read from: a shard with other
+    content is read again. A loose record comes before a packed one, so it is always read.
+    """
+    root = Path(root)
+    kept, asked, rest, loose = {}, {}, [], {}
+    try:
+        saved = json.loads((root / SOURCES).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        saved = None
+    saved = saved if isinstance(saved, dict) else {}
+    for path in paths:
+        folder, _, record = path.rpartition('/')
+        if folder not in loose:  # one listing: asking for each file takes longer than reading every shard
+            loose[folder] = {e.name for e in os.scandir(root / folder)} if (root / folder).is_dir() else set()
+        shard = record_store.shard_of(record)
+        if folder.count('/') != 1 or not folder.startswith('reports/') or shard is None or record in loose[folder]:
+            rest.append(path)
+        else:
+            asked.setdefault((folder, *shard), []).append((path, record))
+    unread = {}
+    for (folder, *_shard), members in asked.items():
+        pack = record_store.pack_path(root / folder, members[0][1])
+        name = pack.relative_to(root).as_posix()
+        try:
+            digest = hashlib.sha256(pack.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        entry = saved.get(name)
+        if (isinstance(entry, list) and len(entry) == 2 and entry[0] == digest and isinstance(entry[1], dict)
+                and all(record in entry[1] for _, record in members)):
+            kept[name] = entry
+            yield from ((path, entry[1][record]) for path, record in members)
+        else:
+            kept[name] = [digest, {}]
+            unread.update((path, (name, record)) for path, record in members)
+    for path, text in record_store.read_many(root, [*rest, *unread]):
+        compiled = compiled_in(text)
+        if path in unread:
+            name, record = unread[path]
+            kept[name][1][record] = compiled
+        yield path, compiled
+    if unread and (root / '.local').is_dir():
+        part = root / f'{SOURCES}.{os.getpid()}'
+        try:
+            part.parent.mkdir(exist_ok=True)
+            part.write_text(json.dumps(kept, separators=(',', ':')), encoding='utf-8')
+            os.replace(part, root / SOURCES)
+        except OSError:  # only a speed-up; the next picture reads the shards again
+            part.unlink(missing_ok=True)
 
 
 def units_of(fns, root):
@@ -130,7 +196,7 @@ def units_of(fns, root):
     """
     found = memoized(('units_of', str(root)), dict)  # filled here only
     missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
-    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    found.update((path, unit_in(compiled)) for path, compiled in compiled_sources(root, missing))
     return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 

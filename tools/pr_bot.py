@@ -7157,7 +7157,8 @@ class Bot:
                 return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
-        if symbols.startswith('reports/') and record_store.is_file(self.tree / symbols):
+        if symbols.startswith('reports/') and (record_store.is_file(self.tree / symbols) or
+                                               self.put_back_unit_map(task, symbols)):
             return info
         # The record must point at a public symbol map; bind freezes this unit's names into an
         # immutable one without touching the shared map.
@@ -7173,7 +7174,28 @@ class Bot:
             bound = self.rebind_without_stale_hints(task, info, wanted, bind, bound)
         info = json.loads((task / 'task.json').read_text())
         (task / 'task.json').write_text(json.dumps(dict(info, functions=full), indent=2) + '\n')
-        return None if bound.returncode else dict(info, functions=full)
+        if bound.returncode:
+            return None
+        try:
+            shutil.copyfile(self.tree / str(info['symbols']), task / 'unit-map.json')
+        except (OSError, KeyError):  # only a speed-up; without the copy the map is bound again
+            (task / 'unit-map.json').unlink(missing_ok=True)
+        return dict(info, functions=full)
+
+    def put_back_unit_map(self, task, name):
+        """Write the unit map `name` again from the copy kept in its task; False if the copy is not that map.
+
+        A tree is cleaned before a merge, and binding the maps of a large PR again takes a process per unit. The name
+        of a map is the hash of its content, so the copy is checked against it.
+        """
+        try:
+            smap = json.loads((task / 'unit-map.json').read_text(encoding='utf-8'))
+            if hashlib.sha256(symbol_map.serialize(smap)).hexdigest() != Path(name).stem:
+                return False
+            symbol_map.create(self.tree, name, smap)
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+        return True
 
     def bind_unit_maps(self, units):
         """`bind_unit_map` of each (task, info, wanted), several at a time, in the order given."""

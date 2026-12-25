@@ -33,7 +33,8 @@ Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
-`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+`init` writes half the machine's logical cores, from 2 to 16; one written while the most was 8 can be raised by
+hand, and the next compare uses the new number without a restart. A file written before that rule says 2, which the bot
 reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
 `"max_parallel_fixed": true` beside it.
 
