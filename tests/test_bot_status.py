@@ -297,6 +297,23 @@ class PostTests(BoardCase):
         self.assertEqual(body.count('-->'), 1)
         self.assertIsNotNone(bot_status.parse(body))
 
+    def test_an_ending_that_cannot_be_censored_is_still_told_apart_from_a_crash(self):
+        def broken(text):
+            raise ValueError('bad list')
+        board = self.board(watcher=Watcher())
+        board.publish = broken
+        board.end('it crashed: Secret')
+        saved = ''.join(p.read_text() for p in self.work.rglob('*.json'))
+        self.assertIn('for a reason that could not be shown', saved)
+        self.assertNotIn('Secret', saved)
+
+    def test_a_failed_review_can_mention_nobody(self):
+        text = bot_status.render(dict(name='a', login='b', running=OLD, started=T0, state='x', work_at='now',
+                                      work=['Steps finished: none', 'Failed review, 2x: ask @someone, see #12 at <path>']),
+                                 T0)
+        self.assertIn('- Failed review, 2x: `ask @someone, see #12 at <path>`', text)
+        self.assertIn('- Steps finished: none', text)
+
     def test_a_github_failure_is_logged_once_censored_and_never_raised(self):
         self.hub.down = True
         board = self.board(watcher=Watcher())
@@ -533,6 +550,9 @@ class CensorTests(unittest.TestCase):
             self.assertNotIn(body, bot_status.censor(f'429 rate limit for {prefix}{body} reached'), prefix)
         plain = 'the org-wide limit: Bearer authentication failed'
         self.assertEqual(bot_status.censor(plain), plain)
+        for spelled in ('user-', 'acct_', 'req_', 'x-api-key: ', '?key=', 'Bearer: '):
+            self.assertNotIn('A1b2C3d4E5f6G7h8I9', bot_status.censor(f'429 at {spelled}A1b2C3d4E5f6G7h8I9'), spelled)
+        self.assertNotIn('123456789012', bot_status.censor("quota for 'project_number:123456789012'"))
 
 
 class WatcherTests(unittest.TestCase):

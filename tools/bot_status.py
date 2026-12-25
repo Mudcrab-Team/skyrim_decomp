@@ -71,8 +71,9 @@ def censor(text, roots=(), limit=200):
         for spelled in (root, root.replace('\\', '\\\\'), root.replace('\\', '/')):
             text = re.sub(re.escape(spelled) + r'(?=[\\/\s\'",;:)]|$)', '~/_', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:)?[\\/]+(?:Users|home)[\\/]+[^\\/\'",;:<>|]+(?=[\\/])', '~', text)
-    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+|\b(?:AIza|ya29\.|eyJ)[\w.-]{16,}|\b(?:org|proj)[-_][A-Za-z0-9]{16,}'
-                  r'|(?<=\bBearer )\S{20,}', '<token>', text, flags=re.I)
+    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+|\b(?:AIza|ya29\.|eyJ)[\w.-]{16,}|\b(?:org|proj|user|acct|req)[-_][A-Za-z0-9]{16,}'
+                  r'|(?<=\bBearer )\S{20,}|(?<=\bproject_number:)\d+', '<token>', text, flags=re.I)
+    text = re.sub(r'\b((?:key|token|bearer)["\']?\s*[:=]\s*["\']?)[\w.~+/-]{16,}', r'\1<token>', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:|~)?[\\/][^\s\'",;)]+', '<path>', text)
     text = re.sub(r'[^\s@]+@[^\s@]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{1,4}\b',
                   '<address>', text)
@@ -184,6 +185,12 @@ class WorkMeter:
         return [*out, 'Machine: ' + machine()]
 
 
+def work_line(line):
+    """A work line as a bullet. An error's text goes in a code span, where it can mention nobody and link nothing."""
+    head, error = re.fullmatch(r'(Failed review, \d+x: )?(.*)', line, re.S).groups()
+    return f'- {head}`{error}`' if head else f'- {line}'
+
+
 def render(row, now):
     """The bot's comment. `row` is also embedded as JSON, which is what `check` reads."""
     lines = [f'**{row["name"]}** (`{row["login"]}`)', '', '| | |', '|---|---|',
@@ -199,7 +206,7 @@ def render(row, now):
         lines.append(f'| Run before this one | `{row["before"]}` |')
     lines += [f'| Checked in | {utc(now)} |', '']
     if row.get('work'):
-        lines += [f'The hour before {row["work_at"]}:', '', *(f'- {line}' for line in row['work']), '']
+        lines += [f'The hour before {row["work_at"]}:', '', *map(work_line, row['work']), '']
     lines += [f'<!-- bot-status v1 {json.dumps(row, sort_keys=True)} -->']
     return '\n'.join(lines)
 
@@ -305,7 +312,12 @@ class Board:
     def end(self, why):
         """Leave the next process the reason this one ends. Never raises."""
         try:
-            self.save(ended=f'ended {utc(self.clock())}: {self.publish(why)}')
+            try:
+                why = self.publish(why)
+            except Exception as exc:  # noqa: BLE001 - it still ended on purpose, and the next process should say so
+                self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
+                why = 'for a reason that could not be shown'
+            self.save(ended=f'ended {utc(self.clock())}: {why}')
             self.first_save = False  # a check-in still under way must not remove it
         except Exception as exc:  # noqa: BLE001 - the board is an extra; the bot is on its way out
             self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
