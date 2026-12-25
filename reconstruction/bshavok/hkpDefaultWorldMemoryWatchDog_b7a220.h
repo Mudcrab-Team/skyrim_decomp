@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpSimulationIsland: EXE_RTTI
 // hkMemorySystem, hkpDefaultWorldMemoryWatchDog: EXE_RTTI STANDIN; only what these functions need is declared
-// IslandArrays, GetIsland, unk00, active, inactive, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, SolverCanAllocSingleBlock, GetInstance, ReduceConstraints, FreeHeapMemoryTillRuntimeBlockIsAvailable, memoryLimit: GUESS(low); offsets and sizes are from the listing
+// IslandArrays, GetIsland, unk00, active, inactive, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, GetInstance, ReduceConstraints, FreeHeapMemoryTillRuntimeBlockIsAvailable, memoryLimit: GUESS(low); offsets and sizes are from the listing
+// HeapCanAllocTotal: CRASHLOGGER_PDB(59818@2026.10.24); the recorded table has it in this place
 // Bases left out: hkpDefaultWorldMemoryWatchDog (hkWorldMemoryAvailableWatchDog)
 #pragma once
 
@@ -38,7 +39,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual bool SolverCanAllocSingleBlock(std::int32_t a_numBytes);
+    virtual bool HeapCanAllocTotal(std::int32_t a_numBytes);
 
     static hkMemorySystem& GetInstance();  // callee at 0xabfb50
 };
