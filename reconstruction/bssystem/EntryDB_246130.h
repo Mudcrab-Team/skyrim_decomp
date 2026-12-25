@@ -6,7 +6,7 @@
 // LipSynchAnim, CoordData, TriData, BGSDistantObjectBlock, BGSDistantTreeBlock, BGSTerrainChunk, BGSTerrainVisibilityData, DBData, FileData, NiNode, NiTexture, NiPointer, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI; the resource types in the same descriptors
 // OpaqueLoadArgs, OpaqueLoadArgs::unk00, ::unk08, OpaqueLoadArgsPool, ::entries, ::freeList, ::freeIndex, Count, a_args, LoadArgs, LoadArgsPool, kSizeBeforePool, Value, Release, a_pool: GUESS(low); the pools with a header of their own are used through it
 // Entry::FailLoad, oldArgs, expected, unk00, unk08, ctrl, args, next, kRefCountMask, kFailed: GUESS(low)
-// EntryQueueLock, Acquire, state, EntryQueueBucket, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
+// EntryQueueLock, Acquire, state, EntryQueueList, EntryQueueBucket, EntryLink, EntryLink::next, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
 // EntryQueue, Merge, Advance, a_oldCount, a_newCount, left, index, target, buckets, current: GUESS(low)
 // ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, bucket, entry, queue, argsPool, unk38, unk128, unkAfterPool: GUESS(low)
 // a_milliseconds, Slot01, Slot02, Slot03, MergeQueues, Flush, a_all: GUESS(low); CrashLogger puts 0x42d0c0 and 0x42d210 under BarrierProjectile, but both are in vtables of the databases
@@ -295,7 +295,7 @@ namespace BSResource
 
     // A locked list with its end at hand.
     template <class QueuedEntry>
-    class EntryQueueBucket
+    class EntryQueueList
     {
     public:
         // Moves the whole list to the caller; tells whether there was one.
@@ -351,7 +351,14 @@ namespace BSResource
         QueuedEntry*   head;  // 08
         QueuedEntry**  tail;  // 10
     };
-    static_assert(sizeof(EntryQueueBucket<void*>) == 0x18, "the step between two buckets");
+    static_assert(sizeof(EntryQueueList<void*>) == 0x18, "the step between two buckets");
+
+    // An entry of which only the link is known, and a list of such entries; QueueOwner_ecd7c0.h uses them.
+    struct EntryLink
+    {
+        EntryLink* next;  // 00
+    };
+    using EntryQueueBucket = EntryQueueList<EntryLink>;
 
     // Eight lists used in turn.
     template <class QueuedEntry>
@@ -364,7 +371,7 @@ namespace BSResource
             if (a_oldCount > a_newCount) {
                 std::uint32_t                  left = a_oldCount - a_newCount;
                 std::uint32_t                  index = current;
-                EntryQueueBucket<QueuedEntry>& target = buckets[index];
+                EntryQueueList<QueuedEntry>& target = buckets[index];
                 while (left) {
                     --left;
                     index = (index + 1) & 7;
@@ -378,7 +385,7 @@ namespace BSResource
         }
 
         // Makes the next bucket the current one; returns the one that was current.
-        EntryQueueBucket<QueuedEntry>& Advance()
+        EntryQueueList<QueuedEntry>& Advance()
         {
             std::uint32_t index;
             do {
@@ -389,7 +396,7 @@ namespace BSResource
         }
 
     private:
-        EntryQueueBucket<QueuedEntry> buckets[8];  // 00
+        EntryQueueList<QueuedEntry> buckets[8];  // 00
         // volatile: other threads change it with the same locked instruction
         volatile long                 current;  // C0
     };
@@ -428,7 +435,7 @@ namespace BSResource
         void FailQueuedLoads()
         {
             for (std::uint32_t i = 0; i < 8; ++i) {
-                EntryQueueBucket<typename Traits::QueuedEntry>& bucket = queue.Advance();
+                EntryQueueList<typename Traits::QueuedEntry>& bucket = queue.Advance();
                 typename Traits::QueuedEntry*                   entry = nullptr;
                 while (bucket.PopFront(entry)) {
                     entry->template FailLoad<typename Traits::ResourceTraits>(argsPool);
