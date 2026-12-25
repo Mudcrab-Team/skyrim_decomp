@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_1317430.h"
 
-// Returns the two-letter code of a number from 1 to 237, or a fallback text for any other number.
+// Returns the short code of a number from 1 to 237, or a fallback text for any other number.
 const char* FreeFunction_1317430(std::int32_t a_code)
 {
     switch (a_code)

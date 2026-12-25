@@ -247,5 +247,5 @@ extern const char kText_1ae9d1c[];
 extern const char kText_1ae9d20[];
 extern const char kText_18c5708[];
 
-// Returns the two-letter code of a number from 1 to 237, or a fallback text for any other number.
+// Returns the short code of a number from 1 to 237, or a fallback text for any other number.
 const char* FreeFunction_1317430(std::int32_t a_code);

@@ -9,31 +9,30 @@
 // Advances every timer of the object by the given time; one of them only while the global flag is set.
 void Function15ba6e0(Object20daa60* a_object, float a_value)
 {
-    Pulses_15ba6e0& part = *reinterpret_cast<Pulses_15ba6e0*>(a_object);
-    part.pulses[4].Update(part.enabled[5], a_value);
-    part.pulses[13].Update(part.enabled[12], a_value);
+    a_object->pulses[4].Update(a_object->enabled[5], a_value);
+    a_object->pulses[13].Update(a_object->enabled[12], a_value);
     if (g_unk20da570)
     {
-        part.pulses[6].Update(part.enabled[6], a_value);
+        a_object->pulses[6].Update(a_object->enabled[6], a_value);
     }
-    part.pulses[7].Update(part.enabled[7], a_value);
-    part.pulses[8].Update(part.enabled[8], a_value);
-    part.pulses[9].Update(part.enabled[9], a_value);
-    part.pulses[0].Update(part.enabled[0], a_value);
-    part.pulses[1].Update(part.enabled[1], a_value);
-    part.pulses[2].Update(part.enabled[2], a_value);
-    part.pulses[3].Update(part.enabled[3], a_value);
-    part.pulses[5].Update(part.enabled[4], a_value);
-    part.pulses[16].Update(part.enabled[19], a_value);
-    part.pulses[12].Update(part.enabled[11], a_value);
-    part.pulses[10].Update(part.enabled[20], a_value);
-    part.pulses[17].Update(part.enabled[21], a_value);
-    part.pulses[11].Update(part.enabled[10], a_value);
-    part.pulses[14].Update(part.enabled[13], a_value);
-    part.pulses[15].Update(part.enabled[14], a_value);
-    part.pulses[19].Update(part.enabled[15], a_value);
-    part.pulses[20].Update(part.enabled[16], a_value);
-    part.pulses[21].Update(part.enabled[17], a_value);
-    part.pulses[22].Update(part.enabled[18], a_value);
-    part.pulses[18].Update(part.enabled[22], a_value);
+    a_object->pulses[7].Update(a_object->enabled[7], a_value);
+    a_object->pulses[8].Update(a_object->enabled[8], a_value);
+    a_object->pulses[9].Update(a_object->enabled[9], a_value);
+    a_object->pulses[0].Update(a_object->enabled[0], a_value);
+    a_object->pulses[1].Update(a_object->enabled[1], a_value);
+    a_object->pulses[2].Update(a_object->enabled[2], a_value);
+    a_object->pulses[3].Update(a_object->enabled[3], a_value);
+    a_object->pulses[5].Update(a_object->enabled[4], a_value);
+    a_object->pulses[16].Update(a_object->enabled[19], a_value);
+    a_object->pulses[12].Update(a_object->enabled[11], a_value);
+    a_object->pulses[10].Update(a_object->enabled[20], a_value);
+    a_object->pulses[17].Update(a_object->enabled[21], a_value);
+    a_object->pulses[11].Update(a_object->enabled[10], a_value);
+    a_object->pulses[14].Update(a_object->enabled[13], a_value);
+    a_object->pulses[15].Update(a_object->enabled[14], a_value);
+    a_object->pulses[19].Update(a_object->enabled[15], a_value);
+    a_object->pulses[20].Update(a_object->enabled[16], a_value);
+    a_object->pulses[21].Update(a_object->enabled[17], a_value);
+    a_object->pulses[22].Update(a_object->enabled[18], a_value);
+    a_object->pulses[18].Update(a_object->enabled[22], a_value);
 }

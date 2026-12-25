@@ -176,7 +176,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df240 = new TESObjectSTAT();
         g_static31df240->SetFormID(0x15, true);
         g_static31df240->SetFormEditorID(kText_17f6640);
-        g_static31df240->SetModel(kText_1b58020);
+        g_static31df240->SetModel(g_emptyText1b58020);
         g_static31df240->SetAltered(false);
         g_static31df240->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df240);
@@ -187,7 +187,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df248 = new TESObjectSTAT();
         g_static31df248->SetFormID(0x17, true);
         g_static31df248->SetFormEditorID(kText_17f6658);
-        g_static31df248->SetModel(kText_1b58020);
+        g_static31df248->SetModel(g_emptyText1b58020);
         g_static31df248->SetAltered(false);
         g_static31df248->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df248);
@@ -198,7 +198,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df250 = new TESObjectSTAT();
         g_static31df250->SetFormID(0x1F, true);
         g_static31df250->SetFormEditorID(kText_17f6668);
-        g_static31df250->SetModel(kText_1b58020);
+        g_static31df250->SetModel(g_emptyText1b58020);
         g_static31df250->SetAltered(false);
         g_static31df250->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df250);
@@ -209,7 +209,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df258 = new TESObjectSTAT();
         g_static31df258->SetFormID(0x20, true);
         g_static31df258->SetFormEditorID(kText_17f6678);
-        g_static31df258->SetModel(kText_1b58020);
+        g_static31df258->SetModel(g_emptyText1b58020);
         g_static31df258->SetAltered(false);
         g_static31df258->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df258);
@@ -220,7 +220,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df260 = new TESObjectSTAT();
         g_static31df260->SetFormID(0x21, true);
         g_static31df260->SetFormEditorID(kText_17f6688);
-        g_static31df260->SetModel(kText_1b58020);
+        g_static31df260->SetModel(g_emptyText1b58020);
         g_static31df260->SetAltered(false);
         g_static31df260->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df260);
@@ -330,7 +330,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df2e8 = new TESObjectSTAT();
         g_static31df2e8->SetFormID(0x62, true);
         g_static31df2e8->SetFormEditorID(kText_17f67f0);
-        g_static31df2e8->SetModel(kText_1b58020);
+        g_static31df2e8->SetModel(g_emptyText1b58020);
         g_static31df2e8->SetAltered(false);
         g_static31df2e8->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df2e8);
@@ -341,7 +341,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df2f0 = new TESObjectSTAT();
         g_static31df2f0->SetFormID(0x61, true);
         g_static31df2f0->SetFormEditorID(kText_17f6808);
-        g_static31df2f0->SetModel(kText_1b58020);
+        g_static31df2f0->SetModel(g_emptyText1b58020);
         g_static31df2f0->SetAltered(false);
         g_static31df2f0->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df2f0);
@@ -352,7 +352,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_static31df2f8 = new TESObjectSTAT();
         g_static31df2f8->SetFormID(0xC4, true);
         g_static31df2f8->SetFormEditorID(kText_17f6820);
-        g_static31df2f8->SetModel(kText_1b58020);
+        g_static31df2f8->SetModel(g_emptyText1b58020);
         g_static31df2f8->SetAltered(false);
         g_static31df2f8->formFlags |= TESForm::kIsMarker;
         AddFormToDataHandler(g_static31df2f8);
@@ -383,7 +383,7 @@ void TESDataHandler::CreateHardcodedForms()
         g_unarmedWeapon31df2c0 = new TESObjectWEAP();
         g_unarmedWeapon31df2c0->SetFormID(0x1F4, true);
         g_unarmedWeapon31df2c0->SetFormEditorID(kText_17f6860);
-        g_unarmedWeapon31df2c0->animationType = 0;  // hand to hand
+        g_unarmedWeapon31df2c0->animationType = 0;
         g_unarmedWeapon31df2c0->SetAltered(false);
         AddFormToDataHandler(g_unarmedWeapon31df2c0);
     }
@@ -634,7 +634,7 @@ void TESDataHandler::CreateHardcodedForms()
         root->SetFormEditorID(kText_17f6b6c);
         root->SetAltered(false);
         AddFormToDataHandler(root);
-        static_cast<StoryManager_1b72e0*>(g_instance21a3700)->root = root;
+        static_cast<BGSStoryManager*>(g_instance21a3700)->root = root;
     }
 
     // NOTE: the included header declares only the destructor slot of this object; the view adds the slot called here.
