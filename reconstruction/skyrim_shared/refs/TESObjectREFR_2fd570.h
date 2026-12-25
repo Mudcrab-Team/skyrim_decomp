@@ -5,7 +5,7 @@
 // TESObjectREFR::ConstructAnimationGraph: SYMBOLS(fo4-pdb)
 // IAnimationGraphManagerHolder virtual slot order: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::SetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::PopulateGraphNodesToTarget, BSFixedString, BSAnimationGraphManager, BSScrapArray, NiAVObject, BSTSmartPointer, BShkbAnimationGraph, MemoryManager, MemoryManager::GetSingleton, MemoryManager::Allocate, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager::InitSingleton, MemoryManager::singleton, MemoryManager::initState, BShkbAnimationGraph::BShkbAnimationGraph, a_arg2, unk08, unk0C, unk00C, unk010, unk00: GUESS(low)
+// MemoryManager::InitSingleton, MemoryManager::singleton, MemoryManager::initState, BShkbAnimationGraph::BShkbAnimationGraph, a_arg2, unk08, unk0C, unk00C, unk010: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,8 +30,6 @@ public:
 
     static MemoryManager         singleton;
     static std::int32_t           initState;
-
-    std::uint8_t unk00[0x10];
 };
 
 template <class T>

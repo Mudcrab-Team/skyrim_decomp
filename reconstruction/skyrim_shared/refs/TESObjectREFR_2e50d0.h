@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, ExtraDataList, formFlags, formID, formType, extraList, kDeleted, kTemporary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2e50d0, Function2f9fe0, Function3023a0, Function1680a0, Function1682c0, Function168590, Unk_00 to Unk_42, object22, kFormType22, kFormType26, kFormType27, gap*, objectReference: STANDIN GUESS(low)
+// BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -86,6 +87,23 @@ static_assert(offsetof(TESBoundObject, formType) == 0x1A, "formType offset");
 
 class TESObjectREFR;
 
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();
+
+    BSExtraData* _data;      // 08
+    void*        _presence;  // 10
+};
+
+struct BSReadWriteLock
+{
+    std::uint32_t _writerThread;  // 0
+    std::uint32_t _lock;          // 4
+};
+
 class ExtraDataList
 {
 public:
@@ -93,8 +111,10 @@ public:
     void  Function1682c0(TESObjectREFR* a_ref);
     void  Function168590(TESObjectREFR* a_ref);
 
-    std::uint8_t gap00[0x18];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR
 {

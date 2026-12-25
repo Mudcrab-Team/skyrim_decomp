@@ -5,6 +5,7 @@
 // TESObjectREFR::HasKeywordHelper, TESObjectREFR::extraList, BGSDefaultObjectManager::GetSingleton, ::objects, ::objectInit, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name carries an address suffix, left out here
 // TESObjectREFR::Function67f090, TESObjectREFR::Function6abb90, TESObjectREFR::GetExtraList, ExtraDataList::Function1722a0, TESWorldSpace::Function310520, Query67f090, ResolveHandle67f090, g_player3230778, kKeyword155, LookupDefault, SlotNN, unk*, ObjectRefHandlePtr: GUESS(low)
+// BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -37,14 +38,32 @@ inline TESObjectREFR* ResolveHandle67f090(const ObjectRefHandle& a_handle)
     return ref.get();
 }
 
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();
+
+    BSExtraData* _data;      // 08
+    void*        _presence;  // 10
+};
+
+struct BSReadWriteLock
+{
+    std::uint32_t _writerThread;  // 0
+    std::uint32_t _lock;          // 4
+};
+
 class ExtraDataList
 {
 public:
     ObjectRefHandle Function1722a0() const;
 
-    // 00
-    std::uint8_t unk00[0x18];
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class BGSDefaultObjectManager
 {

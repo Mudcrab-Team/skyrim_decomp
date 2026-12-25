@@ -74,8 +74,6 @@ class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);
-
-    std::uint8_t gap00[0x58];  // 00
 };
 
 struct TESFormDeleteEvent

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESForm::AddChange, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, OBJ_REFR, NiPoint3, NiPoint3::operator==, NiPoint3::operator!=, TESObjectCELL, TESObjectCELL::worldSpace, TESWorldSpace, kMoved: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

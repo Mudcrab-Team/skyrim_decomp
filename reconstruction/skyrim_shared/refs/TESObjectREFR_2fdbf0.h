@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formType, TESBoundObject, TESObjectREFR, TESObjectREFR::UpdateRefLight, TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, NiRefObject, NiRefObject::DeleteThis, NiPointer, NiObject, NiObject::AsNiControllerManager, NiObjectNET, NiObjectNET::controllers, NiAVObject, NiTimeController, NiTimeController::flags, NiControllerManager, NiControllerManager::sequenceArray, NiControllerSequence, NiControllerSequence::name, NiTObjectArray, BSFixedString, NiControllerSequence::Deactivate, NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTimeController::kActive: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

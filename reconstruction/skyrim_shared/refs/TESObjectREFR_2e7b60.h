@@ -6,6 +6,7 @@
 // TESObjectREFR::MakeInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::objectReference, TESObjectREFR::AddRefToInventory2e7b60, InventoryChanges::AddRefItem22b990, ExtraDataList::SetContainerHandle161750, CreateRefHandle17e640, g_invalidRefHandle219e55c, TESObjectREFR::handleRefCount, TESObjectREFR::GetHandle2e7b60, TESFlagBit2e7b60, kPersistentChange, kHandleRefCountMask, kContainer, kNPC, SlotNN, unk*: GUESS(low)
 // TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
+// BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -33,14 +34,32 @@ public:
     void AddRefItem22b990(TESObjectREFR* ref, std::int32_t count, bool arg3, bool arg4);
 };
 
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();
+
+    BSExtraData* _data;      // 08
+    void*        _presence;  // 10
+};
+
+struct BSReadWriteLock
+{
+    std::uint32_t _writerThread;  // 0
+    std::uint32_t _lock;          // 4
+};
+
 class ExtraDataList
 {
 public:
     void SetContainerHandle161750(const ObjectRefHandle& handle);
 
-    // 00
-    std::uint8_t unk00[0x18];
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class BaseFormComponent
 {
@@ -222,7 +241,7 @@ public:
     std::uint8_t unk48[0x28];
     // 70
     ExtraDataList extraList;
-    // 88
-    std::uint8_t unk88[0x18];
+    // 90
+    std::uint8_t unk90[0x10];
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");

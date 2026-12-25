@@ -11,6 +11,7 @@ void TESObjectREFR::Function67f090(const Query67f090* a_query, TESObjectREFR** a
 {
     *a_first = nullptr;
     *a_second = nullptr;
+    // the accessor's result is tested before use
     ExtraDataList* list = GetExtraList();
     TESObjectREFR* linked;
     if (list && (linked = ResolveHandle67f090(list->Function1722a0())) != nullptr) {

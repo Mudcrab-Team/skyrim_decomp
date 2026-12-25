@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing; the F3 sibling file named below, not opened).
+// Source exposure: mixed (community declarations and the pinned image listing; the F3 sibling file named below, not opened; CrashLogger PDB names).
 // Code origin: original; written from pinned-image observations, names from the cited sources
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESForm::formID, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::loadedData, TESObjectREFR::extraList, OBJ_REFR, OBJ_REFR::objectReference, LOADED_REF_DATA, LOADED_REF_DATA::data3D, NiRefObject, NiRefObject::DeleteThis, NiPointer, NiPointer::operator=, NiAVObject, ExtraDataList, ScriptEventSourceHolder, ScriptEventSourceHolder::GetSingleton, BSTEventSource, BSTEventSource::SendEvent, TESObjectLoadedEvent, TESObjectLoadedEvent::formID, TESObjectLoadedEvent::loaded, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Function2ebb20, TESObjectREFR::Function2f6480, TESObjectREFR::Function2f65b0, TESObjectREFR::lock, ExtraDataList::Function2410c0, ScriptEventSourceHolder::objectLoadedSource, ScriptEventSourceHolder::SendObjectLoaded, TryLock2ebb20, TestBit2ebb20, kFlag22, kExtraType88, unk00, unk18, unk20, unk60, unk70, unk98, NiRefObject::refCount: STANDIN GUESS(low)
+// BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -121,13 +122,32 @@ public:
     BSTEventSource<TESObjectLoadedEvent> objectLoadedSource;  // 840
 };
 
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();
+
+    BSExtraData* _data;      // 08
+    void*        _presence;  // 10
+};
+
+struct BSReadWriteLock
+{
+    std::uint32_t _writerThread;  // 0
+    std::uint32_t _lock;          // 4
+};
+
 class ExtraDataList
 {
 public:
     bool Function2410c0(std::uint32_t a_type) const;
 
-    std::uint8_t unk00[0x20];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESForm
 {

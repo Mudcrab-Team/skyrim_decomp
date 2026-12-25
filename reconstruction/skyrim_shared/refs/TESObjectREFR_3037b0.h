@@ -5,6 +5,7 @@
 // TESObjectREFR::Get3D2, TESObjectREFR::extraList, NiObject::AsNode, BSSimpleList::Node, ::item, ::next, NiAVObject::GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::Function3037b0, Function3044d0, ExtraDataList::Function165e20, BSSimpleList::first, BSSimpleList::HasNoEntries, g_nodeName207bcf8, SlotNN, unk*: GUESS(low)
+// BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -62,14 +63,32 @@ public:
     Node first;
 };
 
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();
+
+    BSExtraData* _data;      // 08
+    void*        _presence;  // 10
+};
+
+struct BSReadWriteLock
+{
+    std::uint32_t _writerThread;  // 0
+    std::uint32_t _lock;          // 4
+};
+
 class ExtraDataList
 {
 public:
     BSSimpleList<ObjectRefHandle>* Function165e20();
 
-    // 00
-    std::uint8_t unk00[0x18];
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESForm
 {
