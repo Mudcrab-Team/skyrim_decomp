@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through the included ones); bscore/AutoMemContext.h, bscore/MemoryManager.h, unmapped/support/ActiveEffect_5baa30.h labelled there.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through the included ones; locations in the Fallout siblings reported by the origin check, not opened); bscore/AutoMemContext.h, bscore/MemoryManager.h, unmapped/support/ActiveEffect_5baa30.h labelled there.
 // Code origin: adapted from this project's reconstruction of 0xfaa8a0 (gamebryo/niparticle/NiPSysData_faa8a0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151e include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonCreatureEffect: EXE_RTTI
 // SummonCreatureEffect::unkB8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
