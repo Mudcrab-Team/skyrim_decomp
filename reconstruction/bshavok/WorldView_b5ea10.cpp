@@ -7,26 +7,26 @@
 // Adapted bodies: none
 #include "WorldView_b5ea10.h"
 
-// Tells the listeners, then hands the constraint to an island.
+// The island may fall apart without the constraint. Tells the listeners, then takes the constraint out.
 void WorldView::RemoveConstraintNow(hkpConstraintInstance* a_constraint, std::int32_t a_fireCallbacks)
 {
-    ConstraintData* data = a_constraint->data;
-    data->unkBits31 = 1;
+    hkpSimulationIsland* island = a_constraint->owner;
+    island->splitCheckRequested = 1;
     if (criticalOperationsLockCount) {
         if (a_fireCallbacks) {
             if (numConstraintListeners) {
-                FireConstraintAdded(this, a_constraint);
+                FireConstraintRemoved(this, a_constraint);
             }
-            FireConstraintAdded(a_constraint);
+            FireConstraintRemoved(a_constraint);
         }
         RemoveConstraintFromIsland(a_constraint);
     } else {
         criticalOperationsLockCount++;
         if (a_fireCallbacks) {
             if (numConstraintListeners) {
-                FireConstraintAdded(this, a_constraint);
+                FireConstraintRemoved(this, a_constraint);
             }
-            FireConstraintAdded(a_constraint);
+            FireConstraintRemoved(a_constraint);
         }
         RemoveConstraintFromIsland(a_constraint);
         UnlockCriticalOperations();

@@ -14,13 +14,12 @@ void bhkCharRigidBodyController::SetWorld(bhkWorld* a_world)
     if (world != a_world) {
         if (world) {
             body->RemoveFromCurrentWorld();
-            Unk370* unk = &unk370;
-            unk->Reset();
+            unk370.Reset();
         }
         if (a_world) {
             body->MoveToWorld(a_world);
             hkpRigidBody* rigidBody = character ? character->GetRigidBody() : nullptr;
-            SetMotion(rigidBody, GetRotationMotion(1.0f, 1.0f, 0.0f, 0.75f));
+            SetBodyColor(rigidBody, hkColor::RgbFromFloats(1.0f, 1.0f, 0.0f, 0.75f));
         }
     }
 }

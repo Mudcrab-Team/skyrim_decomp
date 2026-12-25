@@ -2,26 +2,21 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpConstraintInstance::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ConstraintData, unk00, 2, RemoveConstraintNow, unk118, numConstraintListeners, FireConstraintAdded, RemoveConstraintFromIsland: GUESS(low); offsets and sizes are from the listing
+// hkpConstraintInstance::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RemoveConstraintNow, unk118, numConstraintListeners, FireConstraintRemoved, RemoveConstraintFromIsland: GUESS(low); offsets and sizes are from the listing
 // WorldView: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkpSimulationIsland_b61da0.h"
 #include "hkpWorld_b55a60.h"
-
-struct ConstraintData
-{
-    std::uint8_t unk00[0x31];    // 00
-    std::uint8_t unkBits31 : 2;  // 31
-};
 
 class hkpConstraintInstance : public hkReferencedObject
 {
 public:
-    ConstraintData* data;  // 10
+    hkpSimulationIsland* owner;  // 10
 };
 
 class WorldView : public hkpWorld
@@ -33,6 +28,6 @@ public:
     std::int32_t numConstraintListeners;  // 1E0
 };
 
-void FireConstraintAdded(hkpWorld* a_world, hkpConstraintInstance* a_constraint);  // callee at 0xb6ab00
-void FireConstraintAdded(hkpConstraintInstance* a_constraint);                     // callee at 0xb822b0
+void FireConstraintRemoved(hkpWorld* a_world, hkpConstraintInstance* a_constraint);  // callee at 0xb6ab00
+void FireConstraintRemoved(hkpConstraintInstance* a_constraint);                     // callee at 0xb822b0
 void RemoveConstraintFromIsland(hkpConstraintInstance* a_constraint);                   // callee at 0xb82cc0

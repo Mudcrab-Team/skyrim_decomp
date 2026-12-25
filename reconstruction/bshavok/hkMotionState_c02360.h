@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMotionState::sweptTransform, hkMotionState::deltaAngle, hkMotionState::objectRadius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkSweptTransform, hkSweptTransform::centerOfMass0, hkSweptTransform::centerOfMass1, hkSweptTransform::rotation0, hkSweptTransform::rotation1, hkSweptTransform::centerOfMassLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMotionState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// SetFromQuaternion, columns, SweptTransform, InitSweptTransform, unk00, InitMotionState, rotation, translation: GUESS(low); offsets and sizes are from the listing
+// SetFromQuaternion, columns, InitSweptTransform, InitMotionState, rotation, translation: GUESS(low); offsets and sizes are from the listing
 // Rotation: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -19,11 +20,15 @@ struct Rotation
     hkVector4 columns[3];  // 00
 };
 
-struct SweptTransform
+struct hkSweptTransform
 {
     void InitSweptTransform(const hkVector4& a_position, const hkVector4& a_rotation);  // callee at 0xc02320
 
-    hkVector4 unk00[5];  // 00
+    hkVector4 centerOfMass0;      // 00
+    hkVector4 centerOfMass1;      // 10
+    hkVector4 rotation0;          // 20
+    hkVector4 rotation1;          // 30
+    hkVector4 centerOfMassLocal;  // 40
 };
 
 // Where a body is and how it moves during a step.
@@ -33,7 +38,7 @@ struct hkMotionState
 
     Rotation       rotation;        // 00
     hkVector4      translation;     // 30
-    SweptTransform sweptTransform;  // 40
+    hkSweptTransform sweptTransform;  // 40
     hkVector4      deltaAngle;      // 90
     float          objectRadius;    // A0
 };

@@ -11,18 +11,18 @@
 hkBool bhkRagdollPenetrationUtil::CastRay(hkpWorld* a_world, const __m128& a_from, const __m128& a_to, hkpWorldRayCastOutput* a_output, void* a_unk5) const
 {
     if (a_world) {
-    hkpWorldRayCastInput input;
-    input.enableShapeCollectionFilter = false;
-    input.filterInfo = (collisionGroup << 16) | 0x20;
-    input.from = a_from;
-    input.to = a_to;
-    bool isHit = CastRayInWorld(a_world, input, a_output, a_unk5);
-    if (!isHit) {
-        input.from = a_to;
-        input.to = a_from;
-        isHit = CastRayInWorld(a_world, input, a_output, a_unk5);
-    }
-    return isHit;
+        hkpWorldRayCastInput input;
+        input.enableShapeCollectionFilter = false;
+        input.filterInfo = (collisionGroup << 16) | 0x20;
+        input.from = a_from;
+        input.to = a_to;
+        bool isHit = CastRayInWorld(a_world, input, a_output, a_unk5);
+        if (!isHit) {
+            input.from = a_to;
+            input.to = a_from;
+            isHit = CastRayInWorld(a_world, input, a_output, a_unk5);
+        }
+        return isHit;
     }
     return false;
 }

@@ -4,7 +4,8 @@
 // bhkWorld, bhkRigidBody, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
 // hkVector4::quad, bhkRigidBody::MoveToWorld, bhkRigidBody::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// GetRotationMotion, SetMotion, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk370, Reset, GetWorld, SetWorld, unk008, character, unk358, body, unk368, unk370: GUESS(low); offsets and sizes are from the listing
+// hkColor: GUESS(low) STANDIN; only what these functions need is declared
+// RgbFromFloats, SetBodyColor, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk370, Reset, GetWorld, SetWorld, unk008, character, unk358, body, unk368, unk370: GUESS(low); offsets and sizes are from the listing
 // Bases left out: bhkRigidBody (bhkEntity); bhkCharRigidBodyController (bhkCharacterController, hkpCharacterRigidBodyListener)
 #pragma once
 
@@ -19,9 +20,14 @@ struct hkVector4
     __m128 quad;  // 00
 };
 
-std::uint32_t GetRotationMotion(float a_unk1, float a_unk2, float a_unk3, float a_unk4);  // callee at 0xaa5420
+class hkColor
+{
+public:
+    static std::uint32_t RgbFromFloats(float a_red, float a_green, float a_blue, float a_alpha);  // callee at 0xaa5420
+};
 
-void SetMotion(hkpRigidBody* a_body, std::uint32_t a_unk2);  // callee at 0x10824a0
+
+void SetBodyColor(hkpRigidBody* a_body, std::uint32_t a_color);  // callee at 0x10824a0
 
 class bhkWorld;
 

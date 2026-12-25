@@ -5,7 +5,7 @@
 // hkpWorldCinfo: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorldCinfo::gravity, hkpWorldCinfo::broadPhaseQuerySize, hkpWorldCinfo::contactRestingVelocity, hkpWorldCinfo::broadPhaseBorderBehaviour, hkpWorldCinfo::collisionTolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorldCinfo::expectedMaxLinearVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk00, unk29, unk2A, unk58, unk74, unk98, unk9C, unkB7, unkB8, unkE9, unkEA, g_unk20d176c, g_unk20d1780: GUESS(low); offsets and sizes are from the listing
+// Unk00, unk08, unk29, unk2A, unk58, unk74, unk98, unk9C, unkB7, unkB8, unkE9, unkEA, g_unk20d176c, g_unk20d1780: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorldCinfo (hkReferencedObject); bhkWorldCinfo (hkSerializableCinfo)
 #pragma once
 
@@ -19,7 +19,8 @@ public:
     hkpWorldCinfo();  // callee at 0xb4dfa0
     virtual void Unk00();
 
-    __m128       gravity;                    // 10
+    std::uint8_t unk08[0x8];                 // 08
+    float        gravity[4];                 // 10
     std::int32_t broadPhaseQuerySize;        // 20
     float        contactRestingVelocity;     // 24
     std::uint8_t broadPhaseBorderBehaviour;  // 28

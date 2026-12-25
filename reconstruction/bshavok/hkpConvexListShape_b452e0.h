@@ -17,7 +17,7 @@
 // The product of the first three coordinates.
 inline float Dot3(const __m128& a_left, const __m128& a_right)
 {
-    const __m128 products = _mm_mul_ps(a_left, a_right);  // blends all lanes at once
+    const __m128 products = _mm_mul_ps(a_left, a_right);  // multiplies all lanes at once
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(products, products, 0xAA), _mm_add_ss(_mm_shuffle_ps(products, products, 0x55), products));  // x*x + y*y + z*z
     float        dot;
     _mm_store_ss(&dot, sum);  // only the first lane

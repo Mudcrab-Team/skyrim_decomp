@@ -14,7 +14,7 @@ void hkbManualSelectorGenerator::Update(const hkbContext& a_context)
     currentGeneratorIndex = GetSelectedIndex();
     AddTimerCommand(g_updateTimerName);
     if (oldIndex != currentGeneratorIndex && generators._data[oldIndex] != generators._data[currentGeneratorIndex]) {
-        a_context.character->behavior->RequestUpdate();
+        a_context.character->behavior->RequestUpdate(true);
     }
     AddTimerCommand(g_timerEnd);
 }

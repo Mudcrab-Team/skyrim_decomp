@@ -13,7 +13,7 @@ void bhkCharacterProxy::AdjustRefCount(bool a_isAdded)
     hkpCharacterProxy* proxy = object;
     if (a_isAdded) {
         if (proxy) {
-            const hkpShape* phantom = proxy->GetPhantom();
+            const hkpPhantom* phantom = proxy->GetPhantom();
             if (phantom && phantom->userData) {
                 phantom->userData->IncRefCount();
             }
@@ -21,7 +21,7 @@ void bhkCharacterProxy::AdjustRefCount(bool a_isAdded)
     } else {
         AutoMemContext context(0x36);
         if (object) {
-            const hkpShape* phantom = object->GetPhantom();
+            const hkpPhantom* phantom = object->GetPhantom();
             if (phantom && phantom->userData) {
                 phantom->userData->DecRefCount();
             }

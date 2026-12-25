@@ -4,7 +4,7 @@
 // bhkShape, hkpShape, hkpShapeContainer, hkpShapeCollection, bhkShapeCollection: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpShape::userData, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpShapeContainer::GetChildShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShapeParameters, unk08, unk18, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, Unk2F, Unk30, Unk31, Unk32, Unk33, Unk34, Unk35, Function1082ee0, Function10c9b90, GetChild, object, referenceCount, unk0C: GUESS(low); offsets and sizes are from the listing
-// ShapeBuffer, alignas: GUESS(low) STANDIN; only what these functions need is declared
+// ShapeBuffer, bytes: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpShape (hkReferencedObject); bhkShape (bhkSerializable)
 #pragma once
 

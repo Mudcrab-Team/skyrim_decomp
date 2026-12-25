@@ -10,9 +10,9 @@
 // The settings that the game uses for its worlds.
 bhkWorldCinfo::bhkWorldCinfo()
 {
-    const __m128 defaultGravity = _mm_setr_ps(0.0f, 0.0f, -9.81f, 0.0f);  // an empty box to grow from
+    const __m128 defaultGravity = _mm_setr_ps(0.0f, 0.0f, -9.81f, 0.0f);  // downwards, in metres per second squared
     unk29 = false;
-    _mm_storeu_ps(reinterpret_cast<float*>(&gravity), defaultGravity);  // the field need not be aligned
+    _mm_storeu_ps(gravity, defaultGravity);  // sets all four numbers at once
     collisionTolerance = 0.1f;
     contactRestingVelocity = 3.40282e+38f;
     unkE9 = g_unk20d176c;

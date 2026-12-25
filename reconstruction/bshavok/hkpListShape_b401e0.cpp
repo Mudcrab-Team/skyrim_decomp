@@ -17,6 +17,6 @@ void hkpListShape::RecalcAabbExtents(hkAabb& a_out)
         a_out.min.quad = _mm_min_ps(a_out.min.quad, box.min.quad);  // the smaller of each lane
         a_out.max.quad = _mm_max_ps(a_out.max.quad, box.max.quad);  // the larger of each lane
     }
-    aabbCenter.quad = _mm_mul_ps(_mm_add_ps(a_out.max.quad, a_out.min.quad), _mm_set1_ps(0.5f));  // blends all lanes at once
-    aabbHalfExtents.quad = _mm_mul_ps(_mm_sub_ps(a_out.max.quad, a_out.min.quad), _mm_set1_ps(0.5f));  // blends all lanes at once
+    aabbCenter.quad = _mm_mul_ps(_mm_add_ps(a_out.max.quad, a_out.min.quad), _mm_set1_ps(0.5f));  // multiplies all lanes at once
+    aabbHalfExtents.quad = _mm_mul_ps(_mm_sub_ps(a_out.max.quad, a_out.min.quad), _mm_set1_ps(0.5f));  // multiplies all lanes at once
 }
