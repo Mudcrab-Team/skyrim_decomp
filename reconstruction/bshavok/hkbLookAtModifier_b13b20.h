@@ -4,7 +4,7 @@
 // hkbLookAtModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbLookAtModifier::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
-// text, IsBoneSet, variableBindingSet, unk18, headIndex, neckIndex: GUESS(low); offsets and sizes are from the listing
+// text, IsBoneSet, variableBindingSet, unk18, headIndex, neckIndex, g_headPath, g_neckPath, g_missingBoneText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbLookAtModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
@@ -12,6 +12,11 @@
 #include <cstdint>
 
 #include "hkbVariableBindingSet_b07a30.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_headPath[];         // data at 0x19dbe48
+extern const char g_neckPath[];         // data at 0x19dbe58
+extern const char g_missingBoneText[];  // data at 0x19e4a20
 
 class hkStringPtr
 {

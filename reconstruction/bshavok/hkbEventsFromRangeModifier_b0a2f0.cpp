@@ -15,11 +15,11 @@ bool hkbEventsFromRangeModifier::IsValid(hkStringPtr& a_error) const
         for (int i = 0; i < numRanges; i++) {
             if (i == 0) {
                 if (lowerBound >= eventRanges->eventData._data[0].upperBound) {
-                    a_error = "The first range's upper bound must be larger than the lower bound.";
+                    a_error = g_firstRangeText;
                     return false;
                 }
             } else if (eventRanges->eventData._data[i].upperBound <= eventRanges->eventData._data[i - 1].upperBound) {
-                a_error = "Each range's upper bound must be larger than the previous range's.";
+                a_error = g_rangeOrderText;
                 return false;
             }
         }

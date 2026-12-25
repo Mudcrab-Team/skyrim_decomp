@@ -4,7 +4,7 @@
 // hkbGetHandleOnBoneModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbGetHandleOnBoneModifier::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
-// text, IsBoneSet, variableBindingSet, unk18, ragdollBoneIndex, animationBoneIndex: GUESS(low); offsets and sizes are from the listing
+// text, IsBoneSet, variableBindingSet, unk18, ragdollBoneIndex, animationBoneIndex, g_ragdollBonePath, g_animationBonePath, g_twoBonesText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbGetHandleOnBoneModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
@@ -12,6 +12,11 @@
 #include <cstdint>
 
 #include "hkbVariableBindingSet_b07a30.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_ragdollBonePath[];    // data at 0x19d9730
+extern const char g_animationBonePath[];  // data at 0x19d9758
+extern const char g_twoBonesText[];       // data at 0x19e47c0
 
 class hkStringPtr
 {

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerStringMapLayoutHandler: EXE_RTTI STANDIN; only what these functions need is declared
-// start, end, TrackedType, unk00, name, TrackedLayout, size, alignment, unk0C, ownsKeys, GetLayout: GUESS(low); offsets and sizes are from the listing
+// start, end, TrackedType, unk00, name, TrackedLayout, size, alignment, unk0C, ownsKeys, GetLayout, g_storageStringMapName: GUESS(low); offsets and sizes are from the listing
 // hkSubString: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkTrackerStringMapLayoutHandler (hkTrackerLayoutHandler)
 #pragma once
@@ -11,6 +11,9 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_storageStringMapName[];  // data at 0x19c06e0
 
 class hkSubString
 {

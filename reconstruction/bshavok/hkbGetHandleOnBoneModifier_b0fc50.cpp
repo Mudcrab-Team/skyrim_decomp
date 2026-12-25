@@ -11,10 +11,10 @@
 bool hkbGetHandleOnBoneModifier::IsValid(hkStringPtr& a_error) const
 {
     const hkbVariableBindingSet* bindings = variableBindingSet;
-    const bool                   hasRagdollBone = IsBoneSet(ragdollBoneIndex, bindings, "ragdollBoneIndex");
-    const bool                   hasAnimationBone = IsBoneSet(animationBoneIndex, bindings, "animationBoneIndex");
+    const bool                   hasRagdollBone = IsBoneSet(ragdollBoneIndex, bindings, g_ragdollBonePath);
+    const bool                   hasAnimationBone = IsBoneSet(animationBoneIndex, bindings, g_animationBonePath);
     if (hasRagdollBone && hasAnimationBone) {
-        a_error = "The animation and the ragdoll bone cannot both be set.";
+        a_error = g_twoBonesText;
         return false;
     }
     return true;

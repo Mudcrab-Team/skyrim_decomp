@@ -14,7 +14,7 @@ void hkArrayStreamWriter::CalcContentStatistics(hkStatisticsCollector* a_collect
     if (target) {
         if (target->_capacityAndFlags >= 0 || a_collector->countBorrowed) {
             const std::int32_t allocated = GetAllocatedSize(target->_data, target->_capacityAndFlags & 0x3FFFFFFF);
-            a_collector->AddChunk(3, "array", target->_data, target->_size, allocated);
+            a_collector->AddChunk(3, g_elementsName, target->_data, target->_size, allocated);
         }
     }
 }

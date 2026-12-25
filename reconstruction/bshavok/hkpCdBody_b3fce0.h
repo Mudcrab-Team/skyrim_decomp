@@ -212,7 +212,7 @@ public:
         referenceCount(1)
     {}
 
-    // A counted object remembers the size of its block.
+    // NOTE: original quirk, the size of the block is stored first and the constructor then overwrites it.
     static void* operator new(std::size_t a_size)
     {
         auto* object = static_cast<hkReferencedObject*>(GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)));

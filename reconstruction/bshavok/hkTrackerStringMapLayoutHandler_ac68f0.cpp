@@ -13,6 +13,6 @@ void* hkTrackerStringMapLayoutHandler::GetLayout(const TrackedType& a_type, void
     a_layoutOut.size = 8;
     a_layoutOut.alignment = 8;
     a_layoutOut.unk0C = true;
-    a_layoutOut.ownsKeys = a_type.name == "hkStorageStringMap";
+    a_layoutOut.ownsKeys = a_type.name == g_storageStringMapName;
     return nullptr;
 }
