@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiRayConvexAgent: EXE_RTTI
 // AgentMultiRayShape: GUESS(low) STANDIN; partial view of the shape
-// unk00, rayCount, a_bodyA, a_input, a_manager, i: GUESS(low)
+// unk00, rayCount, a_bodyA, a_manager, i: GUESS(low)
 #pragma once
 
 #include "hkpSymmetricAgentLinearCast_c7bc10.h"

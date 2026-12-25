@@ -5,6 +5,7 @@
 // hkbBehaviorGraphData::FinishLoadedObject: GUESS(low); named for what the body does
 // attributeDefaults, variableInfos, characterPropertyInfos, eventInfos, variableBounds, variableInitialValues, stringData: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbVariableInfo, hkbEventInfo, hkbVariableBounds: CRASHLOGGER_PDB(59818@2026.10.24)
+// role, type, unknown05: GUESS(low)
 // unk60: GUESS(low); unk60 is an array by the values its constructor stores
 #pragma once
 
@@ -18,7 +19,14 @@
 
 struct hkbEventInfo;
 struct hkbVariableBounds;
-struct hkbVariableInfo;
+
+struct hkbVariableInfo
+{
+    std::uint8_t role[4];    // 00
+    std::int8_t  type;       // 04
+    std::uint8_t unknown05;  // 05
+};
+static_assert(sizeof(hkbVariableInfo) == 6, "hkbVariableInfo size");
 
 class hkbBehaviorGraphData : public hkReferencedObject
 {

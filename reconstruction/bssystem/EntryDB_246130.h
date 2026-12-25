@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the pool headers FreeFunction_*.h and BSTSingletonSDM.h, community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through the pool headers FreeFunction_*.h and BSTSingletonSDM.h, community headers and a sibling body).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryDB, EntryDBBase, EntryDBTraits, CArgs, DBTraits, Entry, Directory, FileID, IEntryDB: EXE_RTTI; the database classes with their bases and scopes as the type descriptors name them
 // LipSynchAnimDB, BSFaceGenDB, FG, TRI, BGSBtoDB, BGSBttDB, BGSBtrDB, BGSTerrainVisibilityDataDB, BShkbHkxDB, BSModelDB, BSTextureDB, ScaleformFile: EXE_RTTI
 // LipSynchAnim, CoordData, TriData, BGSDistantObjectBlock, BGSDistantTreeBlock, BGSTerrainChunk, BGSTerrainVisibilityData, DBData, FileData, NiNode, NiTexture, NiPointer, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI; the resource types in the same descriptors
-// OpaqueLoadArgs, OpaqueLoadArgsPool, a_args, LoadArgs, LoadArgsPool, kSizeBeforePool, Value, Release, a_pool: GUESS(low); the pools with a header of their own are used through it
+// OpaqueLoadArgs, OpaqueLoadArgs::unk00, ::unk08, OpaqueLoadArgsPool, ::entries, ::freeList, ::freeIndex, Count, a_args, LoadArgs, LoadArgsPool, kSizeBeforePool, Value, Release, a_pool: GUESS(low); the pools with a header of their own are used through it
 // Entry::FailLoad, oldArgs, expected, unk00, unk08, ctrl, args, next, kRefCountMask, kFailed: GUESS(low)
 // EntryQueueLock, Acquire, state, EntryQueueBucket, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
 // EntryQueue, Merge, Advance, a_oldCount, a_newCount, left, index, target, buckets, current: GUESS(low)
-// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, bucket, entry, queue, argsPool, unk38, unk128, unkAfterPool, unk0000: GUESS(low)
+// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, bucket, entry, queue, argsPool, unk38, unk128, unkAfterPool: GUESS(low)
 // a_milliseconds, Slot01, Slot02, Slot03, MergeQueues, Flush, a_all: GUESS(low); CrashLogger puts 0x42d0c0 and 0x42d210 under BarrierProjectile, but both are in vtables of the databases
 #pragma once
 
@@ -45,19 +45,28 @@ class BSTSmartPointer;
 
 namespace BSResource
 {
-    // What a queued load needs, for a database where it is not known yet.
+    // What a queued load needs, for a database where it is not known yet. Sixteen bytes is the entry size that gives the pools
+    // of these databases their sizes.
     template <class DBTraits>
-    struct OpaqueLoadArgs;
+    struct OpaqueLoadArgs
+    {
+        std::uint64_t unk00;  // 00
+        std::uint64_t unk08;  // 08
+    };
 
-    // The store of the load requests of such a database.
-    template <class DBTraits, std::size_t Size>
+    // The store of the load requests of such a database, laid out like the pools that have a header of their own.
+    template <class DBTraits, std::size_t Count>
     struct OpaqueLoadArgsPool
     {
         // noexcept: the exception data of the database destructors treats this call as one that cannot throw. The spelling is a
         // guess; the accepted bscore/SynchronizedMap_fc5bb0.h declares a lock the same way and from the same evidence.
         void Release(OpaqueLoadArgs<DBTraits>* a_args) noexcept;  // callee, declared only
 
-        std::uint64_t unk0000[Size / 8];  // 0000
+        OpaqueLoadArgs<DBTraits> entries[Count];
+        // volatile: other threads change it with a locked instruction, as in the pools that have a header of their own
+        void* volatile           freeList[Count];
+        // volatile: other threads change it with a locked instruction, as in the pools that have a header of their own
+        volatile long            freeIndex;
     };
 }
 
@@ -85,7 +94,8 @@ namespace BSFaceGenDB
         {
             using Value = BSTSmartPointer<CoordData, BSTSmartPointerIntrusiveRefCount>;
             using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x3008>;
+            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x200>;
+            static_assert(sizeof(LoadArgsPool) == 0x3008, "LoadArgsPool size");
             static constexpr std::size_t kSizeBeforePool = 0x40;
 
             static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
@@ -100,7 +110,8 @@ namespace BSFaceGenDB
         {
             using Value = BSTSmartPointer<TriData, BSTSmartPointerIntrusiveRefCount>;
             using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x3008>;
+            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x200>;
+            static_assert(sizeof(LoadArgsPool) == 0x3008, "LoadArgsPool size");
             static constexpr std::size_t kSizeBeforePool = 0x40;
 
             static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
@@ -114,7 +125,8 @@ namespace BGSBtoDB
     {
         using Value = BGSDistantObjectBlock*;
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x6008>;
+        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x400>;
+        static_assert(sizeof(LoadArgsPool) == 0x6008, "LoadArgsPool size");
         static constexpr std::size_t kSizeBeforePool = 0x40;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
@@ -140,7 +152,8 @@ namespace BGSBtrDB
     {
         using Value = BGSTerrainChunk*;
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x6008>;
+        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x400>;
+        static_assert(sizeof(LoadArgsPool) == 0x6008, "LoadArgsPool size");
         static constexpr std::size_t kSizeBeforePool = 0x40;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
@@ -209,7 +222,8 @@ namespace ScaleformFile
     {
         using Value = FileData*;
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x608>;
+        using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x40>;
+        static_assert(sizeof(LoadArgsPool) == 0x608, "LoadArgsPool size");
         static constexpr std::size_t kSizeBeforePool = 0x40;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
