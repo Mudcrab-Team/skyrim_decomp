@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollidableMediator: EXE_RTTI
-// hkpEntity, hkpPhantom, hkpSimulation, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpEntity, hkpPhantom, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpPhantom::CalcAabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpWorld::simulation: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorld::collisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WorldCollidable, numUsed, unk34, numOwned, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, SetAabb, unk000, CollideEntities, GetOwner, collidables: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpPhantom (hkpWorldObject); hkpWorld (hkReferencedObject); hkpCollidableMediator (Mediator@hkKdTreeBuildInput)
 #pragma once
@@ -37,16 +37,16 @@ public:
     void SetAabb(const hkAabb& a_aabb);  // callee at 0xb6fdb0
 };
 
-class hkpSimulation;
+struct hkpCollisionInput;
 
 class hkpWorld
 {
 public:
-    std::uint8_t   unk000[0xC8];  // 000
-    hkpSimulation* simulation;    // 0C8
+    std::uint8_t             unk000[0xC8];    // 000
+    const hkpCollisionInput* collisionInput;  // 0C8
 };
 
-void CollideEntities(hkpSimulation* a_simulation, hkpEntity** a_entities, std::int32_t a_numEntities);  // callee at 0xb67210
+void CollideEntities(const hkpCollisionInput* a_input, hkpEntity** a_entities, std::int32_t a_numEntities);  // callee at 0xb67210
 
 // The object that a collidable belongs to.
 template <class T>

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkaAnimationBinding, hkaDefaultAnimationControlMapperData: EXE_RTTI STANDIN; only what these functions need is declared
-// Mapper, BuildTables, mapper, table1, table2, table3: GUESS(low); offsets and sizes are from the listing
+// Mapper, BuildTables, mapper, srcBoneToTrackIndices, dstBoneToTrackIndices, dstTrackToBoneIndices: GUESS(low); offsets and sizes are from the listing
 // EmptyArray: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -38,7 +38,7 @@ public:
     virtual ~hkaDefaultAnimationControlMapperData();
 
     const Mapper*            mapper;  // 10
-    EmptyArray<std::int16_t> table1;  // 18
-    EmptyArray<std::int16_t> table2;  // 28
-    EmptyArray<std::int16_t> table3;  // 38
+    EmptyArray<std::int16_t> srcBoneToTrackIndices;  // 18
+    EmptyArray<std::int16_t> dstBoneToTrackIndices;  // 28
+    EmptyArray<std::int16_t> dstTrackToBoneIndices;  // 38
 };

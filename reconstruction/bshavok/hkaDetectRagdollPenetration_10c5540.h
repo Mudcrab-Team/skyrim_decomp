@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkaDetectRagdollPenetration: EXE_RTTI
 // hkaSkeleton: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, numBones, DetectSetup, skeleton, unk08, unk10, BoneStatus, setup, boneStatus, unk40, FillElements, SetSizeAndFill: GUESS(low); offsets and sizes are from the listing
+// unk00, numBones, DetectSetup, skeleton, unk08, unk10, unk14, BoneStatus, setup, boneStatus, unk40, FillElements, SetSizeAndFill: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkaSkeleton (hkReferencedObject)
 #pragma once
 
@@ -24,7 +24,8 @@ struct DetectSetup
 {
     const hkaSkeleton* skeleton;  // 00
     void*              unk08;     // 08
-    double             unk10;     // 10
+    std::int32_t       unk10;     // 10
+    std::int32_t       unk14;     // 14
 };
 
 class hkaDetectRagdollPenetration : public hkReferencedObject

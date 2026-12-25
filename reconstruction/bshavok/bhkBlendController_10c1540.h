@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBinaryStream, NiStream, NiTimeController, bhkBlendController: EXE_RTTI STANDIN; only what these functions need is declared
 // NiTimeController::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Reader, position, unk0C, reader, unk000, input, ReadFromStream, ReadBytes, OldKey, values: GUESS(low); offsets and sizes are from the listing
+// Reader, position, unk0C, reader, unk000, input, ReadFromStream, ReadBytes, OldKey, unk0, unk4, unk8: GUESS(low); offsets and sizes are from the listing
 // Bases left out: NiTimeController (NiObject)
 #pragma once
 
@@ -62,5 +62,7 @@ public:
 // What older files hold for each key.
 struct OldKey
 {
-    float values[3];  // 0
+    float unk0;  // 0
+    float unk4;  // 4
+    float unk8;  // 8
 };

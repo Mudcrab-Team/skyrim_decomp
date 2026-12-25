@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpCollisionDispatcher_b345a0.h"
 
-// The members and bases give back what they hold.
+// Gives back what it holds.
 hkpCollisionDispatcher::~hkpCollisionDispatcher()
 {
     Functionb34e40();

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiBinaryStream, NiStream, bhkConvexVerticesShape: EXE_RTTI STANDIN; only what these functions need is declared
-// Writer, Unk01, Unk02, GetPosition, position, unk0C, writer, unk000, output, WriteWords, WriteToStream, VectorArray, data, size, capacityAndFlags, SaveArray, material, radius, vertices, planes, Unk00, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, GetCinfo, Function10ae7f0: GUESS(low); offsets and sizes are from the listing
+// Reader, Unk01, Unk02, GetPosition, position, unk0C, reader, unk000, input, ReadWords, ReadFromStream, VectorArray, data, size, capacityAndFlags, LoadArray, material, radius, vertices, planes, Unk00, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, GetCinfo, Function10ae7f0: GUESS(low); offsets and sizes are from the listing
 // ShapeCinfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: bhkConvexVerticesShape (bhkConvexShape)
 #pragma once
@@ -14,7 +14,7 @@
 class NiBinaryStream
 {
 public:
-    using Writer = std::uint32_t(NiBinaryStream* a_stream, const void* a_source, std::uint32_t a_numBytes, std::uint32_t* a_elementSizes, std::uint32_t a_numElements);
+    using Reader = std::uint32_t(NiBinaryStream* a_stream, void* a_target, std::uint32_t a_numBytes, std::uint32_t* a_elementSizes, std::uint32_t a_numElements);
 
     virtual ~NiBinaryStream();
     virtual void Unk01();
@@ -23,29 +23,29 @@ public:
 
     std::uint32_t position;  // 08
     std::uint32_t unk0C;     // 0C
-    Writer*       writer;    // 10
+    Reader*       reader;    // 10
 };
 
 class NiStream
 {
 public:
     std::uint8_t    unk000[0x298];  // 000
-    NiBinaryStream* output;         // 298
+    NiBinaryStream* input;          // 298
 };
 
-// Writes a block that is one element.
-inline void WriteWords(NiBinaryStream* a_output, const void* a_source, std::uint32_t a_numBytes)
+// Reads a block that is one element.
+inline void ReadWords(NiBinaryStream* a_input, void* a_target, std::uint32_t a_numBytes)
 {
     std::uint32_t elementSize = a_numBytes;
-    a_output->position += a_output->writer(a_output, a_source, a_numBytes, &elementSize, 1);
+    a_input->position += a_input->reader(a_input, a_target, a_numBytes, &elementSize, 1);
 }
 
-// Writes one value of a plain type.
+// Reads one value of a plain type.
 template <class T>
-inline void WriteToStream(NiStream& a_stream, const T& a_value)
+inline void ReadFromStream(NiStream& a_stream, T& a_value)
 {
-    NiBinaryStream* const output = a_stream.output;
-    WriteWords(output, &a_value, sizeof(T));
+    NiBinaryStream* const input = a_stream.input;
+    ReadWords(input, &a_value, sizeof(T));
 }
 
 struct VectorArray
@@ -55,7 +55,7 @@ struct VectorArray
     std::int32_t capacityAndFlags;  // 0C
 };
 
-void SaveArray(NiStream& a_stream, const VectorArray& a_array);  // callee at 0x10af390
+void LoadArray(NiStream& a_stream, VectorArray& a_array);  // callee at 0x10af390
 
 struct ShapeCinfo
 {

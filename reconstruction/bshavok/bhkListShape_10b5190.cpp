@@ -10,11 +10,7 @@
 // The shapes that cannot be shared with the copy get copies of their own.
 void bhkListShape::CopyMembers(NiObject* a_clone, NiCloningProcess& a_cloning)
 {
-    ShapeCinfo* cinfo;
-    {
-        bool isNew;
-        cinfo = GetCinfo(isNew);
-    }
+    ShapeCinfo* cinfo = GetOwnCinfo();
     for (std::int32_t i = 0; i < cinfo->numShapes; i++) {
         hkpShape* object = cinfo->shapes[i];
         if (object) {

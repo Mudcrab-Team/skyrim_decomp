@@ -12,7 +12,7 @@ float hkbFootIkDriver::GetBlendedValue(float a_weight) const
 {
     float highest = legs._data[0].unk28;
     float lowest = highest;
-    for (std::int64_t i = 1; i < legs._size; i++) {
+    for (std::int32_t i = 1; i < legs._size; i++) {
         const float value = legs._data[i].unk28;
         lowest = value < lowest ? value : lowest;
         highest = value > highest ? value : highest;

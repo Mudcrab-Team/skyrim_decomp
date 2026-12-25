@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkbRagdollDriver_ac6a00.h"
 
-// The members and bases give back what they hold.
+// Gives back what it holds.
 hkbRagdollDriver::~hkbRagdollDriver()
 {
     SetWorld(nullptr);

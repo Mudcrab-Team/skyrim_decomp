@@ -12,5 +12,5 @@ hkaDefaultAnimationControlMapperData::hkaDefaultAnimationControlMapperData(const
 {
     mapper = a_mapper;
     mapper->AddReference();
-    BuildTables(a_mapper, a_binding, table1, table2, table3);
+    BuildTables(a_mapper, a_binding, srcBoneToTrackIndices, dstBoneToTrackIndices, dstTrackToBoneIndices);
 }
