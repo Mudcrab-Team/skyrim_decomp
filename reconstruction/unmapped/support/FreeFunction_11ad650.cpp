@@ -5,7 +5,7 @@
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngwutil.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted
 // 0x11ad650 png_write_find_filter
 // CI hash: 0x11ad650 ?png_write_find_filter@@YAXPEAUpng_struct_def@@PEAUpng_row_info_struct@@@Z
-// png_write_find_filter: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// png_write_find_filter, prev_row, row_buf, bpp, pp, lp, cp, a, b, c, p, pa, pb, pc: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // Resemblance: the origin check reports png_write_find_filter (src/vs2010/f4c_142482210.c:658) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 #include "FreeFunction_11ad650.h"
 

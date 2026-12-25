@@ -5,7 +5,7 @@
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrutil.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted
 // 0x11ab040 png_read_filter_row
 // CI hash: 0x11ab040 ?png_read_filter_row@@YAXPEAUpng_struct_def@@PEAUpng_row_info_struct@@PEAE2H@Z
-// png_read_filter_row, istop, bpp, rp, pp, cp, a, b, pa, pb, pc, p: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// png_read_filter_row, istop, bpp, rp, pp, cp, a, b, c, pa, pb, pc, p: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 #include "FreeFunction_11ab040.h"
 #include "FreeFunction_11a8600.h"
 
