@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; through ActiveEffect_5bada0.h, the executable's run-time type information, sibling bodies found by the origin check and an anonymous Fallout 4 sibling).
 // Code origin: from the pinned image listing; the body follows the second half of the merged ActiveEffect_5bada0.cpp, whose header declares the types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -13,7 +13,7 @@
 // Scales the duration and the magnitude of an active effect by the given factor, as the flags of its base effect allow.
 void FreeFunction_5bd840(ActiveEffect* a_activeEffect, float a_effectiveness)
 {
-    const std::uint32_t baseFlags = a_activeEffect->effect->baseEffect->effectFlags;
+    const std::uint32_t baseFlags = a_activeEffect->effect->baseEffect->flags;
     if ((baseFlags & 0x600) == 0x600)
     {
         return;
@@ -27,7 +27,7 @@ void FreeFunction_5bd840(ActiveEffect* a_activeEffect, float a_effectiveness)
     if (TestBit(baseFlags, 10) || (TestBit(a_activeEffect->flags, 12) && TestBit(baseFlags, 22)))
     {
         a_activeEffect->duration *= a_effectiveness;
-        if (!TestBit(a_activeEffect->flags, 12) || !TestBit(a_activeEffect->effect->baseEffect->effectFlags, 21))
+        if (!TestBit(a_activeEffect->flags, 12) || !TestBit(a_activeEffect->effect->baseEffect->flags, 21))
         {
             return;
         }
