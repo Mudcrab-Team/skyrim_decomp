@@ -242,7 +242,8 @@ answers are kept. It refuses to start while the service or another session uses 
 that failed on a fault it also refuses any other PR until that one gets past it, closes or gets a new head. `session` is not a
 backend for the polling bot.
 
-When the review or the precheck rejects functions, the run stops before the merge and prints `FIX OR LAND` with each reason,
+When the precheck rejects functions, the run stops before the review, so that one review also covers what is fixed; when the
+review rejects functions, it stops before the merge. Both print `FIX OR LAND` with each reason,
 the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
 
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It

@@ -1792,6 +1792,43 @@ class SmallFixTests(Replay):
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
 
+    def refuse_until_fixed(self):
+        # The precheck refuses 0x2000 until its file says that it was fixed.
+        self.reject = set()
+
+        def precheck(tag, files, units, everything, *rest, **more):
+            fixed = 'Fixed fixture code' in (self.bot.tree / unit_path(0x2000)).read_text()
+            return {} if fixed else {0x2000: ['the header names no source']}
+        self.bot.precheck = precheck
+
+    def test_what_the_precheck_refused_is_fixed_before_the_one_review(self):
+        self.refuse_until_fixed()
+        result, said = self.run_pr()
+        self.assertIsInstance(result, pr_bot.SmallFixOffered, said)
+        self.assertIn('the header names no source', said)
+        self.assertEqual(self.asked, [])
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}')
+        self.push()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_land_after_a_precheck_refusal_reviews_and_lands_the_rest(self):
+        self.refuse_until_fixed()
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        pr_bot.State(self.bot.work / 'state', 7, self.old).set('fix_declined', True)
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'fail:precheck'})
+
+    def test_carried_approvals_are_used_before_a_precheck_fix_is_offered(self):
+        self.refuse_until_fixed()
+        pr_bot.State(self.bot.work / 'state', 7, self.old).set('carried_review', {'review': None})
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+
     def test_a_fix_on_a_branch_with_older_ci_rules_brings_main_along(self):
         self.fix(self.offered())
         fixed = self.push()

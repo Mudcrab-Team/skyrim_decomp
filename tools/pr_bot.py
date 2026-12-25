@@ -4256,7 +4256,7 @@ class Bot:
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
 
     def offer_small_fix(self, pr, state, decision, units, reasons, approved):
-        """Stop a session run before the merge when the review or the precheck rejected functions.
+        """Stop a session run when the precheck (before the review) or the review (before the merge) rejected functions.
 
         The session then fixes them in the folder named here (`--fix`), or lands the PR without them (`--land`).
         `approved` are the functions the review approved; the digests their units had then are kept, so that a fix
@@ -7464,6 +7464,11 @@ class Bot:
         behind = old_base_only(refused)
         # Before the review: the new head is compared and reviewed as a whole.
         author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None
+        # A session fixes what the precheck refused before the review, so one review covers those functions too.
+        # Not when approvals of an earlier head carry over: that review comes first, or the fix would drop them.
+        if not state.get('review_text' + sfx) and not state.get('carried_review'):
+            self.offer_small_fix(pr, state, {}, check_units,
+                                 {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
