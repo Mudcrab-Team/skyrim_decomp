@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations; parts of three momusdigital/f4_decomp@ac7151ed files whose first lines mark their text as taken from an SDK (include/hkMultiMap.h, src/f4global/f4g_1417de980.cpp, src/f4global/f4g_1417db840.cpp) were seen while drafting; that text is excluded and nothing was taken from it).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
@@ -10,7 +10,7 @@
 #include "PackfileObjectBuilder_c677f0.h"
 #include "hkContainerHeapAllocator.h"
 
-// Called at 0xaa6a60, not compared here.
+// noinline: the image calls it at 0xaa6a60; not compared here.
 template <> int hkMapBase<std::uint64_t, std::uint64_t, PointerKeyOperations>::insert(hkMemoryAllocator&, std::uint64_t, std::uint64_t);
 
 // Tells the file's data the class name of each object. The map keeps addresses only, of the object and of the text.

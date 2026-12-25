@@ -46,8 +46,7 @@ struct ContainerArray : hkArray<T>
     }
 
     // Adds an element that is built as a copy of a value.
-    // forced inline: the image holds this body expanded at each of its uses, also in functions with several of them.
-    __forceinline void Append(const T& a_value)
+    void Append(const T& a_value)
     {
         ReserveOne();
         new (this->_data + this->_size) T(a_value);

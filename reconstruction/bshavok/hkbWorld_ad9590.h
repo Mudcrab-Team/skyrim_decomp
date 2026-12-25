@@ -27,7 +27,7 @@ public:
 };
 static_assert(offsetof(hkbCharacter, world) == 0x78, "hkbCharacter::world offset");
 
-// Is told about the characters of a world.
+// Is told about the characters of a world. The list of calls is not complete: only the two that are used here.
 class hkbWorldListener
 {
 public:

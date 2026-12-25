@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information and reflection data; the pinned image listing; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e, CrashLogger PDB names, names in the 2013 symbol map and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the image's run-time type information and reflection data; the pinned image listing; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e, CrashLogger PDB names, names in the 2013 symbol map and CommonLibSSE-NG declarations; parts of three momusdigital/f4_decomp@ac7151ed files whose first lines mark their text as taken from an SDK (include/hkMultiMap.h, src/f4global/f4g_1417de980.cpp, src/f4global/f4g_1417db840.cpp) were seen while drafting; that text is excluded and nothing was taken from it).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
@@ -8,8 +8,8 @@
 #include "hkpPairCollisionFilter_b70af0.h"
 #include "hkContainerHeapAllocator.h"
 
-// The functions of the map that are called: the first two are compared in hkMapBase_b71400.cpp, the last one is merged in
-// unmapped/support/Objb714f0.cpp.
+// noinline: the image calls these functions of the map at 0xb712c0, 0xb71400 and 0xb714f0. The first two are compared in
+// hkMapBase_b71400.cpp, the last one is merged in unmapped/support/Objb714f0.cpp.
 template <> std::uint64_t hkpPairCollisionFilter_b70af0::PairMap::getWithDefault(PairFilterKey, std::uint64_t) const;
 template <> int hkpPairCollisionFilter_b70af0::PairMap::insert(hkMemoryAllocator&, PairFilterKey, std::uint64_t);
 template <> hkResult hkpPairCollisionFilter_b70af0::PairMap::removeKey(PairFilterKey);

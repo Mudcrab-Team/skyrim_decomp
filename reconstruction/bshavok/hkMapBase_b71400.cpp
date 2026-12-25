@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling bodies from momusdigital/fnv_decomp@2b07cb3e; the pinned image listing and its reflection data; CrashLogger PDB names; a name also in the 2013 symbol map; CommonLibSSE-NG declarations through the included header; similar bodies in momusdigital/f4_decomp@ac7151ed found by a scan after drafting, not opened while drafting).
+// Source exposure: mixed (sibling bodies from momusdigital/fnv_decomp@2b07cb3e; the pinned image listing and its reflection data; CrashLogger PDB names; a name also in the 2013 symbol map; CommonLibSSE-NG declarations through the included header; similar bodies in momusdigital/f4_decomp@ac7151ed found by a scan after drafting, not opened while drafting; parts of three momusdigital/f4_decomp@ac7151ed files whose first lines mark their text as taken from an SDK (include/hkMultiMap.h, src/f4global/f4g_1417de980.cpp, src/f4global/f4g_1417db840.cpp) were seen while drafting; that text is excluded and nothing was taken from it).
 // Code origin: the map template adapted from the sibling decompilation; the key types, findKey and the walk over used places are original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
@@ -42,9 +42,9 @@ using TempTraceTotalsMap = hkMapBase<std::uint32_t, TempTraceTotals, IntegerKeyO
 // The blocks that are in use, by their addresses.
 using TempAllocationMap = hkMapBase<std::uint64_t, TempAllocation, PointerKeyOperations>;
 
-// Compared in hkMapBase_b716a0.cpp.
+// noinline: the image calls it at 0xb716a0 from these functions; compared in hkMapBase_b716a0.cpp.
 template <> void PairFilterMap::resizeTable(hkMemoryAllocator&, int);
-// These two are not reconstructed here.
+// noinline: the image calls these two at 0xc78e10 and 0xc78d10; they are not reconstructed here.
 template <> void AddressNumberMap::resizeTable(hkMemoryAllocator&, int);
 template <> void TempTraceTotalsMap::resizeTable(hkMemoryAllocator&, int);
 

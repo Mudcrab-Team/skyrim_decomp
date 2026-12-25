@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a sibling body of the same algorithm from momusdigital/fnv_decomp@2b07cb3e; through the included header, CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; a sibling body of the same algorithm from momusdigital/fnv_decomp@2b07cb3e; through the included header, CrashLogger PDB names; parts of three momusdigital/f4_decomp@ac7151ed files whose first lines mark their text as taken from an SDK (include/hkMultiMap.h, src/f4global/f4g_1417de980.cpp, src/f4global/f4g_1417db840.cpp) were seen while drafting; that text is excluded and nothing was taken from it).
 // Code origin: remove follows hkMapBase in reconstruction/bshavok/hkMapBase_b71400.h; the rest is original.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations; parts of three momusdigital/f4_decomp@ac7151ed files whose first lines mark their text as taken from an SDK (include/hkMultiMap.h, src/f4global/f4g_1417de980.cpp, src/f4global/f4g_1417db840.cpp) were seen while drafting; that text is excluded and nothing was taken from it).
 // Code origin: insert follows the merged twin unmapped/support/hkSerializeMultiMap_c61680.cpp (0xc61680); the rest is original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
@@ -10,7 +10,7 @@
 #include "hkSerializeMultiMap_c674f0.h"
 #include "hkContainerHeapAllocator.h"
 
-// The functions of the index map are other instantiations of the template; they are called, not compared here.
+// noinline: the image calls these functions of the index map at 0xc670b0, 0xc669b0, 0xc67280 and 0xc67960; not compared here.
 template <> std::int32_t hkSerializeMultiMap_c674f0::IndexMap::getWithDefault(HandleKey, std::int32_t) const;
 template <> std::int64_t hkSerializeMultiMap_c674f0::IndexMap::findKey(HandleKey) const;
 template <> int hkSerializeMultiMap_c674f0::IndexMap::insert(hkMemoryAllocator&, HandleKey, std::int32_t);

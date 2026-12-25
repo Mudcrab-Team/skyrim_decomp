@@ -4,7 +4,7 @@
 // hkStringBuf, hkStringBuf::m_string, hkStringBuf::m_storage, hkStringBuf::getLength, setEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkStringBuf.h:9, :10, :43, :46
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14175bc90.cpp:13 resembles indexOfCase (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:58829 resembles getLength (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:58829 resembles getLength (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; the file marks parts of its text as taken from an SDK, so no licence is claimed for it)
 // hkString, Functionaa5a90, TextArray, indexOfCase, endsWithCase, append, setText, kInlineCapacity, a_text, a_end, a_length, a_other: GUESS(low)
 #pragma once
 
