@@ -71,7 +71,8 @@ def censor(text, roots=(), limit=200):
         for spelled in (root, root.replace('\\', '\\\\'), root.replace('\\', '/')):
             text = re.sub(re.escape(spelled) + r'(?=[\\/\s\'",;:)]|$)', '~/_', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:)?[\\/]+(?:Users|home)[\\/]+[^\\/\'",;:<>|]+(?=[\\/])', '~', text)
-    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+', '<token>', text)
+    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+|\b(?:AIza|ya29\.|eyJ)[\w.-]{16,}|\b(?:org|proj)[-_][A-Za-z0-9]{16,}'
+                  r'|(?<=\bBearer )\S{20,}', '<token>', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:|~)?[\\/][^\s\'",;)]+', '<path>', text)
     text = re.sub(r'[^\s@]+@[^\s@]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{1,4}\b',
                   '<address>', text)
@@ -195,7 +196,7 @@ def render(row, now):
     if row.get('answer'):
         lines.append(f'| Last `/update` | {row["answer"]} |')
     if row.get('before'):
-        lines.append(f'| Run before this one | {row["before"]} |')
+        lines.append(f'| Run before this one | `{row["before"]}` |')
     lines += [f'| Checked in | {utc(now)} |', '']
     if row.get('work'):
         lines += [f'The hour before {row["work_at"]}:', '', *(f'- {line}' for line in row['work']), '']
@@ -233,16 +234,17 @@ class Board:
     `api(method, path, payload)` returns parsed JSON. `watcher` is the MainWatcher, or None when nothing updates this
     bot while it runs; `mode` then says why ('held', 'manual' or 'restart': a restart alone fetches new tools). Only
     'restart' may exit to update, so it is for a bot whose supervisor starts it again. `summary()` returns the lines
-    on what the bot spent the last hour on; it is asked every WORK_EVERY seconds.
+    on what the bot spent the last hour on; it is asked every WORK_EVERY seconds. `roots` are the bot's own folders
+    beside `work`, and `publish(text)` censors the reason a process ends the way the bot's other public errors are.
     """
 
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
-                 log=print, summary=None):
+                 log=print, summary=None, roots=(), publish=str):
         self.summary, self.work, self.summed = summary, None, clock()
         self.saving = threading.Lock()
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
-        self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
+        self.roots, self.publish = [work, getattr(watcher, 'source', work), *roots], publish
         self.path = Path(work) / 'bot-status.json'
         try:
             saved = json.loads(self.path.read_text(encoding='utf-8'))
@@ -288,7 +290,9 @@ class Board:
             return None
         boot = booted()
         why = (f'the computer was restarted {utc(boot)}' if boot is not None and boot > alive else
-               'it was stopped from outside or crashed; the computer was not restarted since' if boot is not None else
+               'it was stopped from outside or crashed; the computer was not restarted since' +
+               (' (Windows does not count a shutdown and power-on as a restart)' if sys.platform == 'win32' else '')
+               if boot is not None else
                'it was stopped from outside, it crashed, or the computer went off')
         return f'ended without a word after {utc(alive)}: {why}'
 
@@ -301,7 +305,7 @@ class Board:
     def end(self, why):
         """Leave the next process the reason this one ends. Never raises."""
         try:
-            self.save(ended=f'ended {utc(self.clock())}: {why}')
+            self.save(ended=f'ended {utc(self.clock())}: {self.publish(why)}')
             self.first_save = False  # a check-in still under way must not remove it
         except Exception as exc:  # noqa: BLE001 - the board is an extra; the bot is on its way out
             self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)

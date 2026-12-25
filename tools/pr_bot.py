@@ -3431,9 +3431,11 @@ def stop_on_sigterm(signum=None, frame=None):
     # On a thread and for two seconds only: this may have interrupted the very code that holds the board's lock.
     note = threading.Thread(target=END_NOTE[0], args=('it was told to stop (by its operator, the service or a shutdown)',),
                             daemon=True)
-    note.start()
-    note.join(2)
-    os._exit(128 + signal.SIGTERM)
+    try:
+        note.start()
+        note.join(2)
+    finally:  # also when no thread can be started: the bot must end either way
+        os._exit(128 + signal.SIGTERM)
 
 
 def run_git_in_group(argv, cwd, timeout, env=None, **_):
@@ -11951,7 +11953,8 @@ def main(argv=None):
                 board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
-                                         summary=lambda: work_summary(bot))
+                                         summary=lambda: work_summary(bot), roots=[bot.root],
+                                         publish=bot.publishable_error)
                 END_NOTE[0] = board.end
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)

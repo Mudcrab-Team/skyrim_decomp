@@ -156,6 +156,26 @@ class WorkTests(BoardCase):
         self.assertIn('the computer was restarted', self.ended(boot=self.hub.now + 60))
         self.assertIn('or the computer went off', self.ended())
 
+    def test_a_crash_cannot_mention_an_account_and_goes_through_the_bots_own_censor(self):
+        board = self.board(watcher=Watcher())
+        board.publish = lambda why: why.replace('Secret', '<name>')
+        board.end('it crashed: ValueError: @someone Secret')
+        said = self.ended()
+        self.assertRegex(said, r'\| `ended [^`]*@someone [^`]*` \|$')
+        self.assertNotIn('Secret', said)
+
+    def test_the_bots_root_is_hidden_whole_with_a_real_watcher(self):
+        root = r'D:\Ann Lee\skyrim'
+        watcher = pr_bot_deploy.MainWatcher(self.work / 'src', sys.executable, self.work / 'pin')
+        for given in (watcher, None):
+            board = bot_status.Board(self.hub.as_login('boss'), 9, 'boss', self.work, OLD, given, name='alpha',
+                                     clock=lambda: self.hub.now, roots=[root])
+            board.end(rf"it crashed: OSError: No such file: '{root}\tools\x.py'")
+            said = board.last_run()
+            self.assertIn('No such file', said)
+            for hidden in ('Ann', 'Lee'):
+                self.assertNotIn(hidden, said)
+
     def test_a_reason_that_cannot_be_saved_does_no_harm(self):
         board = self.board(watcher=Watcher())
         board.save = lambda **_: 1 / 0
@@ -507,6 +527,13 @@ class CensorTests(unittest.TestCase):
         self.assertIn('12:30:05', text)
         self.assertIn('ValueError: <path>', text)
 
+    def test_provider_accounts_and_keys_do_not_leak(self):
+        body = 'a1B2c3D4e5F6g7H8i9J0k1L2'
+        for prefix in ('org-', 'proj_', 'AI' + 'za', 'Bearer ', 'Bearer ey' + 'J', 's' + 'k-'):
+            self.assertNotIn(body, bot_status.censor(f'429 rate limit for {prefix}{body} reached'), prefix)
+        plain = 'the org-wide limit: Bearer authentication failed'
+        self.assertEqual(bot_status.censor(plain), plain)
+
 
 class WatcherTests(unittest.TestCase):
     def test_a_retry_asked_for_during_a_check_that_then_fails_is_not_held_back(self):
@@ -668,6 +695,13 @@ class LoopTests(PoolTests):
                 left.assert_called_once()
         self.assertEqual(len(said), 1)
         self.assertIn('told to stop', said[0])
+
+    def test_a_stop_signal_ends_the_bot_also_when_no_thread_can_start(self):
+        with unittest.mock.patch.object(pr_bot, 'kill_live_groups'), \
+                unittest.mock.patch.object(pr_bot.threading.Thread, 'start', side_effect=RuntimeError('no thread')), \
+                unittest.mock.patch.object(pr_bot.os, '_exit', side_effect=SystemExit) as left:
+            self.assertRaises(SystemExit, pr_bot.stop_on_sigterm)
+        left.assert_called_once()
 
 
 for name in dir(PoolTests):
