@@ -2,7 +2,7 @@
 // Code origin: original code over the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header.
-// Object: EXE_RTTI; declared in the included ObjectTypeInfo_1492e00.h
+// Object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included ObjectTypeInfo_1492e00.h
 // Object::SetPropertiesToInit: GUESS(low)
 #pragma once
 

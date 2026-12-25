@@ -2,7 +2,7 @@
 // Code origin: original code over the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header.
-// BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator: EXE_RTTI; declared in the included BSTHashMap_14b0e40.h
+// BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included BSTHashMap_14b0e40.h
 // BSTArray::CopyTo: GUESS(low)
 #pragma once
 

@@ -55,7 +55,7 @@ namespace BSScript
         std::uint32_t GetThreadErrorCount() const;    // compared: 0x149a2d0
         std::uint32_t GetThreadWarningCount() const;  // compared: 0x149a3c0
 
-        // Copies out what the calling thread has posted; a thread without an entry leaves the counts as they are.
+        // Copies out what the given thread has posted; a thread without an entry leaves the counts as they are.
         void GetThreadCounts(std::uint32_t a_threadID, PerThreadErrorCounts& a_counts) const
         {
             if (auto entry = threadErrors.do_find(a_threadID)) {

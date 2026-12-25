@@ -148,7 +148,8 @@ private:
 };
 
 // The same guard for the units that call its constructor.
-// NOTE: bscore/BSSpinLockGuard_199fa0.h declares the constructor without noexcept.
+// NOTE: the merged bscore/BSSpinLockGuard_199fa0.h declares the same constructor, also noexcept. It cannot be included here: its class has the
+// name of the guard above, and its BSSpinLock is the one whose Lock is not noexcept.
 class BSSpinLockGuard_199fa0
 {
 public:
@@ -273,7 +274,7 @@ public:
     struct Entry
     {
         Key    key;    // 00
-        T      value;  // 08
+        T      value;  // 08, 04 when key and value have 32-bit members only
         Entry* next;   // 10, 18 when the value takes two words
     };
 

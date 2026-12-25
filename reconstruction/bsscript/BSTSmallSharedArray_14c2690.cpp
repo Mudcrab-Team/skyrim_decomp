@@ -57,6 +57,7 @@ void BSTSmallSharedArray<T>::erase(std::uint32_t a_index)
         elements[a_index].~T();
         memcpy_s(&_local, sizeof(T), elements + 1 - a_index, sizeof(T));
         DeallocateElements(elements);
+        // NOTE: original quirk, the capacity stays 2, so the next push_back takes the element in place for a heap block.
         _size = 1;
     } else {
         T* const elements = _heap;

@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources; sibling sources cited for a resemblance only).
 // Code origin: declarations after CommonLibSSE-NG, reduced to what the including units use; other names as labelled; inline bodies are original unless credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: AttachedScript copy constructor, operator=, destructor and get (include/RE/B/BSTPointerAndFlags.h:15, :25, :32 and :58; they keep the flag) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
+// Adapted bodies: AttachedScript copy constructor, operator=, destructor and get (include/RE/B/BSTPointerAndFlags.h:15, :25, :32 and :58, with a union as at :75; they keep the flag) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142740fe0.cpp:123 resembles AttachedScript::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_7_f4.cpp:351 resembles AttachedScript::get (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// emptyStateName33d3aa8, IVMSaveLoadInterface::GetHandleForArray, AttachedScript::flag, AttachedScript::_data, VirtualMachine::IsBoundHandle, VirtualMachine::FindOrLoadType, VirtualMachine::FindFunction, VirtualMachine::FindMemberFunction, VirtualMachine::FindAttachedObject, VirtualMachine::ResumeStack, VirtualMachine::RetryStack, VirtualMachine::QueueTasklet, VirtualMachine::PopResumedStack: GUESS(low)
+// emptyStateName33d3aa8, IVMSaveLoadInterface::GetHandleForArray, AttachedScript::flag, AttachedScript::kFlagMask, AttachedScript::_data, AttachedScript::_object, VirtualMachine::IsBoundHandle, VirtualMachine::FindOrLoadType, VirtualMachine::FindFunction, VirtualMachine::FindMemberFunction, VirtualMachine::FindAttachedObject, VirtualMachine::ResumeStack, VirtualMachine::RetryStack, VirtualMachine::QueueTasklet, VirtualMachine::PopResumedStack: GUESS(low)
 // VirtualMachine::CreateObjectInternal, VirtualMachine::CreateArrayInternal, VirtualMachine::AddFrozenStack, VirtualMachine::AreAllStacksFrozen: GUESS(low)
 // IVirtualMachine, IVirtualMachine::Severity, IVirtualMachine::~IVirtualMachine, IVirtualMachine::SetLinkedCallback, IVirtualMachine::TraceStack, IVirtualMachine::FormatAndPostMessage, IVirtualMachine::Update, IVirtualMachine::UpdateTasklets, IVirtualMachine::SetOverstressed, IVirtualMachine::IsCompletelyFrozen, IVirtualMachine::RegisterObjectType, IVirtualMachine::GetScriptObjectType1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine::GetScriptObjectType2, IVirtualMachine::GetScriptObjectTypeNoLoad1, IVirtualMachine::GetScriptObjectTypeNoLoad2, IVirtualMachine::GetTypeIDForScriptObject, IVirtualMachine::GetScriptObjectsWithATypeID, IVirtualMachine::GetParentNativeType, IVirtualMachine::TypeIsValid, IVirtualMachine::ReloadType, IVirtualMachine::TasksToJobs, IVirtualMachine::CalculateFullReloadList, IVirtualMachine::CreateObject1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -183,9 +183,9 @@ namespace BSScript
             }
 
             // Shares the object, then takes over the mark as well.
-            AttachedScript(const AttachedScript& a_rhs)
+            AttachedScript(const AttachedScript& a_rhs) :
+                _object(a_rhs.get())
             {
-                new (&_data) BSTSmartPointer<Object>(a_rhs.get());
                 _data = a_rhs._data;
             }
 
@@ -193,23 +193,29 @@ namespace BSScript
             AttachedScript& operator=(const AttachedScript& a_rhs)
             {
                 const std::uintptr_t data = a_rhs._data;
-                _data &= ~static_cast<std::uintptr_t>(1);
-                reinterpret_cast<BSTSmartPointer<Object>*>(&_data)->reset(reinterpret_cast<Object*>(data & ~static_cast<std::uintptr_t>(1)));
+                _data &= ~kFlagMask;
+                _object.reset(reinterpret_cast<Object*>(data & ~kFlagMask));
                 _data = data;
                 return *this;
             }
 
             ~AttachedScript()
             {
-                _data &= ~static_cast<std::uintptr_t>(1);
-                reinterpret_cast<BSTSmartPointer<Object>*>(&_data)->~BSTSmartPointer();
+                _data &= ~kFlagMask;
+                _object.~BSTSmartPointer();
             }
 
-            Object* get() const { return reinterpret_cast<Object*>(_data & ~static_cast<std::uintptr_t>(1)); }
-            bool flag() const { return (_data & 1) != 0; }
+            Object* get() const { return reinterpret_cast<Object*>(_data & ~kFlagMask); }
+            bool flag() const { return (_data & kFlagMask) != 0; }
 
         private:
-            std::uintptr_t _data;  // 00
+            static constexpr std::uintptr_t kFlagMask = 1;  // the mark is the lowest bit of the address
+
+            union
+            {
+                BSTSmartPointer<Object> _object;  // 00, valid while the mark is clear
+                std::uintptr_t          _data;    // 00
+            };
         };
 
         class VirtualMachine :
