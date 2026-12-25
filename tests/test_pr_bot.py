@@ -507,11 +507,8 @@ class FakeBot(pr_bot.Bot):
         self.lint_base = base
         return list(self.lint)
 
-    def companions(self, units, files, functions):
-        return self.extra
-
-    def stale_accepted(self, units, files):
-        return self.stale
+    def affected_accepted(self, units, files, functions):
+        return self.extra, self.stale
 
     def companion_symbol_changes(self, records_dir, companions):
         return [], {}
@@ -1134,8 +1131,10 @@ class CompanionProcessTests(unittest.TestCase):
 
     def test_companions_are_confirmed_on_both_hosts_reviewed_recorded_and_credited_apart(self):
         bot = self.bot()
-        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land, \
+                mock.patch.object(bot, 'affected_accepted', wraps=bot.affected_accepted) as scan:
             out = bot.process(PR)
+        scan.assert_called_once()
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'matched'})
         self.assertEqual(bot.seen('mac')[0][1], {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]})
         self.assertEqual(bot.seen('host1')[0][1], [0x10, 0x20, 0x30])
@@ -1234,7 +1233,7 @@ class CompanionProcessTests(unittest.TestCase):
 
 
 class CompanionDiscoveryTests(unittest.TestCase):
-    """Bot.companions reads the inventory and records to find accepted functions a PR makes stale."""
+    """Bot.affected_accepted reads the inventory and records to find accepted functions a PR makes stale."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -1266,7 +1265,7 @@ class CompanionDiscoveryTests(unittest.TestCase):
 
     def find(self, changed, units, named=(0x10,)):
         files = [{'filename': n, 'status': 'modified'} for n in changed]
-        return self.bot.companions(units, files, named)
+        return self.bot.affected_accepted(units, files, named)[0]
 
     def test_an_accepted_function_of_a_changed_unit_with_a_stale_digest_is_a_companion(self):
         self.accept(0x10, 'reconstruction/a/B.cpp')
@@ -1318,8 +1317,9 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.write(header, 'int changed();\n')
         record_store._cache.clear()  # a new process can reuse the index too
         with mock.patch.object(record_store.lzma, 'decompress', side_effect=AssertionError('cache miss')):
-            self.assertEqual(self.find([header], units), {'reconstruction/c/D.cpp': [0x20]})
-            self.assertEqual(self.bot.stale_accepted(units, [{'filename': header}]), [0x10, 0x20])
+            extra, stale = self.bot.affected_accepted(units, [{'filename': header}], [0x10])
+            self.assertEqual(extra, {'reconstruction/c/D.cpp': [0x20]})
+            self.assertEqual(stale, [0x10, 0x20])
 
     def test_packed_and_unreadable_records_and_the_inventory_order(self):
         import record_store

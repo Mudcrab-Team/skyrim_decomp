@@ -6157,8 +6157,8 @@ class Bot:
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
     @check_source_digest.source_digest_cache()
-    def companions(self, units, files, functions):
-        """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
+    def affected_accepted(self, units, files, functions):
+        """Return unnamed stale companions by unit and all stale RVAs, including those the PR names.
 
         A matched function's record binds the digest of its unit's include closure, so any change to
         that closure leaves the record stale, whether or not the PR lists the function. The unit is
@@ -6170,17 +6170,19 @@ class Bot:
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
         inventory = self.progress_inventory(tree)
-        named, current, out = set(functions), {}, {}
+        named, current, out, stale = set(functions), {}, {}, set()
         for fn, source in self.accepted_sources(
-                tree, inventory, target, named,
+                tree, inventory, target, set(),
                 lambda source: source['compiled'] in units or changed & set(source.get('translation_unit') or ())):
             unit = source['compiled']
             key = (unit, source.get('digest_method'))
             if key not in current:
                 current[key] = tu_digest(tree, include_closure(tree, unit), key[1]) if (tree / unit).is_file() else None
             if current[key] is not None and current[key] != source.get('digest'):
-                out.setdefault(unit, []).append(fn['rva'])
-        return {u: sorted(rs) for u, rs in out.items()}
+                stale.add(fn['rva'])
+                if fn['rva'] not in named:
+                    out.setdefault(unit, []).append(fn['rva'])
+        return {u: sorted(rs) for u, rs in out.items()}, sorted(stale)
 
     def removed_accepted(self, units, files, named):
         """RVAs of accepted functions whose unit the PR changes but whose RVA no unit of the PR names any more.
@@ -6285,10 +6287,6 @@ class Bot:
                 if before is not None and before == after:
                     out.add(rva)
         return out
-
-    def stale_accepted(self, units, files):
-        """RVAs of every accepted function of a changed unit whose record the change outdates, named or not."""
-        return sorted({r for rs in self.companions(units, files, []).values() for r in rs})
 
     def targets_at(self, ref=None):
         """RVAs with a usable published target hash at `ref` (a revision of the bot's clone), or in the tree when None."""
@@ -7913,10 +7911,12 @@ class Bot:
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
         progress.begin('accepted', 1)
-        extra_units = state.once('companions', lambda: self.companions(units, files, functions))
+        # Keep both checkpoints for retries, but read the records only once when both answers are missing.
+        affected = functools.cache(lambda: self.affected_accepted(units, files, functions))
+        extra_units = state.once('companions', lambda: affected()[0])
         extra = sorted({r for rs in extra_units.values() for r in rs})
         # Named functions go stale too; the companion list leaves them out because they are reviewed as the PR's own.
-        stale = state.once('stale', lambda: self.stale_accepted(units, files))
+        stale = state.once('stale', lambda: affected()[1])
         check_units = {u: sorted(set(units.get(u, [])) | set(extra_units.get(u, []))) for u in {*units, *extra_units}}
         everything = functions + extra
         sfx = '-c' if extra else ''
