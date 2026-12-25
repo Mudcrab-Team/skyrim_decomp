@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through hkArray.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkStackTracer_CallTree, hkStackTracer_CallTree::getCallStackSize: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is hkStackTracer::CallTree, a nested class, which the headers of hkStackTracer here do not declare
+// hkStackTracer_CallTree, hkStackTracer_CallTree::getCallStackSize: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is hkStackTracer::CallTree, a nested class, which the headers of hkStackTracer here do not declare
 // Node, unk00, parent, unk0C, unk10, nodes, a_node, count: GUESS(low)
 #pragma once
 

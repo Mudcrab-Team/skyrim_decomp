@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkStackTracer_CallTree_ab2a20.h"
 
-// Counts the nodes from a_node up to the root, whose index is not positive.
+// Counts the nodes from a_node up to the root; the root, whose index is not positive, is not counted.
 std::int32_t hkStackTracer_CallTree::getCallStackSize(std::int32_t a_node) const
 {
     std::int32_t count = 0;

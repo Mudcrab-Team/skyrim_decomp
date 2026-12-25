@@ -5,7 +5,7 @@
 // hkBool, hkBool::hkBool: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hkBool, hkBool::hkBool: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // hkBool: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk48, groups, i: GUESS(low)
+// ungroupedCollide, groupMasks, i: GUESS(low); the names of the members in hkpGroupCollisionFilter_b9c1c0.h
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@ public:
     hkpGroupCollisionFilter();
     ~hkpGroupCollisionFilter() override;
 
-    hkBool        unk48;       // 48
-    std::uint32_t groups[32];  // 4C
+    hkBool        ungroupedCollide;  // 48
+    std::uint32_t groupMasks[32];    // 4C
 };
-static_assert(offsetof(hkpGroupCollisionFilter, groups) == 0x4C, "groups offset");
+static_assert(offsetof(hkpGroupCollisionFilter, groupMasks) == 0x4C, "groupMasks offset");

@@ -5,7 +5,7 @@
 // addChildObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetData, GetSize, GetCapacity: GUESS(low) STANDIN; after hkArray::begin, hkArray::getSize and hkArray::getCapacity
 // hkArray::begin, hkArray::getSize, hkArray::getCapacity: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AddMemory, AddArray, MemoryKind, kObjectMemory, kArrayMemory, Unk_04, Unk_06, Unk_07, allocated, a_name, a_object, a_class, a_type, a_data, a_used, a_allocated, a_array: GUESS(low)
+// AddMemory, AddArray, MemoryKind, kObjectMemory, kArrayMemory, kDontDeallocate, Unk_04, Unk_06, Unk_07, allocated, a_name, a_object, a_class, a_type, a_data, a_used, a_allocated, a_array: GUESS(low)
 // Functionab0710: GUESS(low); declared by FreeFunction_ab0710.h
 #pragma once
 
@@ -40,6 +40,9 @@ std::int32_t GetCapacity(const hkArray<T>& a_array)
 class hkStatisticsCollector : public hkReferencedObject
 {
 public:
+    // The flag of an array that does not own its storage.
+    static constexpr std::uint32_t kDontDeallocate = 0x80000000;
+
     // The two kinds of memory that are reported so far.
     enum MemoryKind : std::int32_t
     {
@@ -58,7 +61,7 @@ public:
     template <class T>
     void AddArray(const char* a_name, const hkArray<T>& a_array)
     {
-        if ((a_array._capacityAndFlags & 0x80000000) == 0 || m_includeUnmanagedArrayMemory) {
+        if ((a_array._capacityAndFlags & kDontDeallocate) == 0 || m_includeUnmanagedArrayMemory) {
             std::int32_t allocated = Functionab0710(reinterpret_cast<std::uint64_t>(GetData(a_array)), GetCapacity(a_array) * sizeof(T));
             AddMemory(kArrayMemory, a_name, GetData(a_array), GetSize(a_array) * sizeof(T), allocated);
         }

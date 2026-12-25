@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through hkbAnimationBindingWithTriggers_af9940.h; the sibling decompilations (a resemblance only) and sibling-build symbol names through hkArray_b7afa0.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through hkbAnimationBindingWithTriggers_af9940.h; the sibling decompilations (a resemblance only) and sibling-build symbol names through hkArray_b7afa0.h; the Fallout 3 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -9,7 +9,9 @@
 
 #include "bshavok/hkArray_b7afa0.h"
 
-// Shortens the array by one event; unless the last one was meant, it moves into the freed place, eight bytes at a time.
+// Shortens the array by one event; unless the last one was meant, it moves into the freed place.
+// The event goes over as plain 64-bit words, the way a removal written once for every element type would do it (a guess);
+// assigning the element would copy it member by member.
 static inline void RemoveEvent(hkArray<hkpToiEvent>& a_events, std::int32_t a_index)
 {
     --a_events._size;

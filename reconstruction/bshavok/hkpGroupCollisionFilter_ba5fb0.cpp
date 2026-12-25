@@ -7,11 +7,11 @@
 // Adapted bodies: none
 #include "hkpGroupCollisionFilter_ba5fb0.h"
 
-// Starts with every group word zero.
+// Starts with every group mask zero.
 hkpGroupCollisionFilter::hkpGroupCollisionFilter() :
-    unk48(true)
+    ungroupedCollide(true)
 {
     for (std::int32_t i = 0; i < 32; ++i) {
-        groups[i] = 0;
+        groupMasks[i] = 0;
     }
 }
