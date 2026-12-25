@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DisplayObject, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, OnUnload, NeedsUnload, IsSprite, ToSprite, unk10, flags, GFxDisplayList, Unload, unk000, objects: GUESS(low); offsets and sizes are from the listing
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_142260000_c_o2.cpp:34 resembles DisplayObject::IsSprite (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_c_o2.cpp:34 resembles DisplayObject::IsSprite (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
