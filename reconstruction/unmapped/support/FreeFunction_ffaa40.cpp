@@ -21,7 +21,9 @@ bool Functionffaa40(const char* path)
     if (Functionec0d80(buf) == 0) {
         return true;
     }
+    // literal: OBSERVED; empty string
     char dir[260] = "";
+    // literal: OBSERVED; empty string
     char drive[260] = "";
     _splitpath_s(buf, drive, sizeof(drive), dir, sizeof(dir), nullptr, 0, nullptr, 0);
     std::size_t dirLen = std::strlen(dir);
