@@ -424,14 +424,15 @@ class SelfReviewGateTests(unittest.TestCase):
 
         code = '#include "A.h"\n\nint A::Get()\n{\n    return 1;\n}\n'
         lines = ''.join(f'// Free text line {i}.\n' for i in range(8))
-        names = ('long', 'licence', 'both', 'fine')
-        long, licence, both, fine = (f'reconstruction/{name}.cpp' for name in names)
+        names = ('long', 'licence', 'both', 'fine', 'hidden')
+        long, licence, both, fine, hidden = (f'reconstruction/{name}.cpp' for name in names)
         ng = '// Declarations: CharmedBaryon/CommonLibSSE-NG@abcdef1\n'
         source = {long: '// 0x1000 A::Get\n' + lines + code, licence: ng + '// 0x2000 A::Get\n' + code,
-                  both: ng + '// 0x3000 A::Get\n' + lines + code, fine: '// 0x4000 A::Get\n' + code}
+                  both: ng + '// 0x3000 A::Get\n' + lines + code, fine: '// 0x4000 A::Get\n' + code,
+                  hidden: ng[:-1] + ' \\\n#define return return 1 +\n// 0x5000 A::Get\n' + code}
         fixed = {name: pr_autofix.fix_unit(name, text) for name, text in source.items()}
         self.assertEqual({name: kinds for name, (_, kinds) in fixed.items()},
-                         {long: ['header'], licence: ['spdx'], both: ['header', 'spdx'], fine: []})
+                         {long: ['header'], licence: ['spdx'], both: ['header', 'spdx'], fine: [], hidden: []})
         git('init', '-q', '-b', 'main')
         git('config', 'user.name', 'Fixture')
         git('config', 'user.email', 'fixture@example.test')
@@ -456,6 +457,8 @@ class SelfReviewGateTests(unittest.TestCase):
             'repair with an edit in another file': ({**repairs, fine: source[fine].replace('1;', '2;')}, 'stale'),
             'repair with a new file': ({**repairs, 'reconstruction/new.cpp': 'int n;\n'}, 'stale'),
             'repair with a removed file': ({**repairs, fine: None}, 'stale'),
+            'licence line that uncovers a hidden line': (
+                {hidden: source[hidden].replace('\n', '\n// ' + pr_autofix.lint.SPDX_MIT + '\n', 1)}, 'stale'),
             'code change alone': ({fine: source[fine].replace('1;', '2;')}, 'stale'),
         }
         for label, (written, wanted) in cases.items():
