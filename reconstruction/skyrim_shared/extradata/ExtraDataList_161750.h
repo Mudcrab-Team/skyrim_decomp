@@ -7,10 +7,13 @@
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // ExtraOriginalReference::GetType, ExtraOriginalReference::reference, ExtraAshPileRef::GetType, ExtraAshPileRef::ashPileRef, ExtraOpenCloseActivateRef::GetType, ExtraOpenCloseActivateRef::activateRef, ExtraFriendHits::GetType, ExtraEnableStateParent::GetType, ExtraEnableStateParent::flags, ExtraEnableStateParent::parent, ExtraAttachRef::GetType, ExtraAttachRef::attachRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraFriendHits::AddHit, ExtraFriendHits::GetHitCount, ExtraDataList::SetReferenceHandle, ExtraDataList::AddFriendHit, ExtraDataList::SetOriginalReferenceExtra, ExtraDataList::GetEnableStateParent, ExtraDataList::GetAttachRef, ExtraDataList::SetAshPileRef, ExtraDataList::SetOpenCloseActivateRef: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
-// ExtraOriginalReference::kType, ExtraAshPileRef::kType, ExtraOpenCloseActivateRef::kType, ExtraFriendHits::kType, ExtraFriendHits::unk10, ExtraEnableStateParent::kType, ExtraAttachRef::kType: GUESS(low)
+// ExtraFriendHits::hits: CRASHLOGGER_PDB(59818@2026.10.24)
+// AITimeStamp, AITimeStamp::timeStamp: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); ExtraFriendHits_1852d0.h declares its own
+// ExtraOriginalReference::kType, ExtraAshPileRef::kType, ExtraOpenCloseActivateRef::kType, ExtraFriendHits::kType, ExtraEnableStateParent::kType, ExtraAttachRef::kType: GUESS(low)
 // a_ref, a_out, context, guard, ref, record, form: GUESS(low)
 #pragma once
 #include "ExtraDataListRefs.h"
+#include "../../bscore/BSTArray.h"
 
 // Extra data that keeps one handle to another reference. The original grouping is not known.
 
@@ -46,6 +49,12 @@ public:
     ObjectRefHandle activateRef;  // 10
 };
 
+// The moment something happened.
+struct AITimeStamp
+{
+    float timeStamp;  // 00
+};
+
 // The hits a friend has landed.
 class ExtraFriendHits : public BSExtraData
 {
@@ -57,8 +66,9 @@ public:
     std::uint32_t GetHitCount();  // callee at 0x185260
     ExtraDataType GetType() const override;
 
-    std::uint8_t unk10[0x18];  // 10
+    BSTArray<AITimeStamp> hits;  // 10
 };
+static_assert(sizeof(ExtraFriendHits) == 0x28, "ExtraFriendHits size");
 
 // The reference this one takes its enabled state from.
 class ExtraEnableStateParent : public BSExtraData

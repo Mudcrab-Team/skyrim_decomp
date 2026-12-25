@@ -6,7 +6,7 @@
 // TESForm, TESObjectREFR, Hazard, Projectile, Explosion: EXE_RTTI STANDIN; partial views, other headers declare their own
 // TESForm::~TESForm: EXE_RTTI
 // RefHandle: GUESS(low) STANDIN; partial views, other headers declare their own
-// kAgeStep, kHasHandleShift, kHandleIndexShift, g_invalidHandle219e55c, TESForm::unk08, HandleSlotPointer, HandleSlotPointer::operator=, RefHandle::RefHandle, RefHandle::operator=, RefHandle::Set, RefHandle::handle, RefHandleCreator, RefHandleCreator::Create, RefHandleCreator::GetHandle, RefHandleCreator::HasHandle, RefHandleCreator::CurrentHandle, RefHandleCreator::SetHandleIndex: GUESS(low)
+// kAgeStep, kHasHandleShift, kHandleIndexShift, g_invalidHandle219e55c, TESForm::unk08, RefHandle::RefHandle, RefHandle::operator=, RefHandle::Set, RefHandle::handle, RefHandleCreator, RefHandleCreator::Create, RefHandleCreator::GetHandle, RefHandleCreator::HasHandle, RefHandleCreator::CurrentHandle, RefHandleCreator::SetHandleIndex: GUESS(low)
 // a_object, a_handle, a_rhs, a_index, a_age, index, result, lock, entry, next: GUESS(low)
 #pragma once
 
@@ -50,12 +50,6 @@ class Projectile : public TESObjectREFR
 
 class Explosion : public TESObjectREFR
 {
-};
-
-// The smart pointer of a table slot, with its assignment.
-struct HandleSlotPointer : public HandleSmartPointer
-{
-    HandleSlotPointer& operator=(HandleTargetObject* a_object);  // callee at 0x17bdc0
 };
 
 // A handle for objects of one type.

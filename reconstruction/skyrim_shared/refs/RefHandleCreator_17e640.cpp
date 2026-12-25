@@ -31,8 +31,7 @@ RefHandle<T> RefHandleCreator<T>::Create(T* a_object)
                     HandleTableEntry& entry = g_handleTable[g_freeListHead];
                     entry.flags = ((entry.flags + kAgeStep) & kAgeMask) | (entry.flags & ~kAgeMask) | kInUseMask;
                     result.Set(g_freeListHead, entry.flags & kAgeMask);
-                    // The shared entry declares its pointer without the assignment, so the cast adds it.
-                    static_cast<HandleSlotPointer&>(entry.ptr) = a_object;
+                    entry.ptr = a_object;
                     SetHandleIndex(a_object, g_freeListHead);
                     const std::uint32_t next = g_handleTable[g_freeListHead].flags & kIndexMask;
                     if (next == g_freeListHead) {

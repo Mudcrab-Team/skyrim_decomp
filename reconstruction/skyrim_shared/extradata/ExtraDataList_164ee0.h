@@ -9,6 +9,7 @@
 // hkRefPtr, BSCurrent::ActionArray, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // ExtraTeleportName::message, TESTexture::textureName, ExtraCellWaterEnvMap::waterEnvMap, hkRefPtr::hkRefPtr, hkRefPtr::~hkRefPtr, hkRefPtr::get, hkRefPtr::_ptr, ExtraWaterData::currentArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::AddReference, hkReferencedObject::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActionArray::buffer, ActionArray::bufferSize, ActionArray::effectiveSize, ActionArray::count: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetTeleportName, ExtraDataList::SetWaterEnvMap, ExtraDataList::GetWaterCurrentActionArray: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
 // BGSMessage::unk00, BGSMessage::fullName, ExtraTeleportName::kType, kWaterEnvMapMemoryContext, ExtraCellWaterEnvMap::kType, ExtraWaterData::kType, ExtraWaterData::unk10, ExtraWaterData::unk18, ExtraDataList::GetWaterDataUnk18: GUESS(low)
 // a_object, a_rhs, a_size, a_path, a_create, record, empty, guard, context, g_emptyText1b58020: GUESS(low)
@@ -106,7 +107,7 @@ private:
 
 namespace BSCurrent
 {
-// The actions of a water current; only its size is known here.
+// The actions of a water current, kept in one buffer.
 class ActionArray
 {
 public:
@@ -117,8 +118,12 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    std::uint8_t unk00[0x18];  // 00
+    void*         buffer;         // 00
+    std::uint32_t bufferSize;     // 08
+    std::uint32_t effectiveSize;  // 0C
+    std::uint32_t count;          // 10
 };
+static_assert(sizeof(ActionArray) == 0x18, "ActionArray size");
 }
 
 // What a cell keeps for its water.

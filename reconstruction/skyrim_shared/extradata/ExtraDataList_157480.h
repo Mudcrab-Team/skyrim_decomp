@@ -5,7 +5,7 @@
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // ExtraDataList::IsCopyableExtra, ExtraDataList::IsExtraDefaultforContainer, ExtraDataList::HasOnlyOwnershipNonDefault, ExtraDataList::CopyListForContainer: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
 // ExtraDataList::First, ExtraDataList::CopyRecord: GUESS(low)
-// a_list, a_record, a_allowWorn, a_source, kept, guard, result, record, false, sourceGuard, context: GUESS(low)
+// a_list, a_record, a_allowWorn, a_source, kept, guard, result, record, sourceGuard, context: GUESS(low)
 #pragma once
 
 #include "ExtraDataListBase.h"

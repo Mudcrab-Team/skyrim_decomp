@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // ExtraMultiBound, ExtraOcclusionShape, ExtraPortal, ExtraRoom, ExtraCell3D: EXE_RTTI STANDIN; partial views, other headers declare their own
 // ExtraMultiBound::ExtraMultiBound, ExtraMultiBound::~ExtraMultiBound, ExtraOcclusionShape::ExtraOcclusionShape, ExtraOcclusionShape::~ExtraOcclusionShape, ExtraPortal::ExtraPortal, ExtraPortal::~ExtraPortal, ExtraRoom::ExtraRoom, ExtraRoom::~ExtraRoom, ExtraCell3D::ExtraCell3D, ExtraCell3D::~ExtraCell3D: EXE_RTTI
+// BSMultiBound, BSOcclusionShape, BSPortal, BSMultiBoundRoom, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views that leave out the classes between them and NiRefObject
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // ExtraMultiBound::bound, ExtraOcclusionShape::shape, ExtraPortal::portal, ExtraRoom::room, ExtraCell3D::cellNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::SetMultiBound, ExtraDataList::SetOcclusionShape, ExtraDataList::SetPortal, ExtraDataList::SetRoom, ExtraDataList::SetCell3D: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
