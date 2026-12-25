@@ -22,5 +22,5 @@ bool MagicSystem::CheckBoundItemEffects(const Effect* a_first, const Effect* a_s
     if (!a_first || !a_second) {
         return false;
     }
-    return TestBit(a_first->baseEffect->flags, kBoundItemFlagBit) && TestBit(a_second->baseEffect->flags, kBoundItemFlagBit);
+    return TestBit(a_first->baseEffect->effectFlags, kBoundItemFlagBit) && TestBit(a_second->baseEffect->effectFlags, kBoundItemFlagBit);
 }

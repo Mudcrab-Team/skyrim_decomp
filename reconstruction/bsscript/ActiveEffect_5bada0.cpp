@@ -41,7 +41,7 @@ void ActiveEffect::SetEffectiveness(float a_effectiveness, bool a_checkEffect)
     if (a_checkEffect && !effect->Function1489c0()) {
         return;
     }
-    const std::uint32_t baseFlags = effect->baseEffect->flags;
+    const std::uint32_t baseFlags = effect->baseEffect->effectFlags;
     if ((baseFlags & kNoDurationNoMagnitude) == kNoDurationNoMagnitude) {
         return;
     }
@@ -51,7 +51,7 @@ void ActiveEffect::SetEffectiveness(float a_effectiveness, bool a_checkEffect)
     // Some effects change how long they last; only a few of those change their strength as well.
     if (TestBit(baseFlags, kNoMagnitudeBit) || (TestBit(flags, kDualBit) && TestBit(baseFlags, kPowerAffectsDurationBit))) {
         duration *= a_effectiveness;
-        if (!TestBit(flags, kDualBit) || !TestBit(effect->baseEffect->flags, kPowerAffectsMagnitudeBit)) {
+        if (!TestBit(flags, kDualBit) || !TestBit(effect->baseEffect->effectFlags, kPowerAffectsMagnitudeBit)) {
             return;
         }
     }

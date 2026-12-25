@@ -86,8 +86,8 @@ public:
 
 void ReportMissingEventName();
 
-// A script event name. What the test for a missing name does is a guess taken over from the merged script event units; that the
-// constructor has one is not: the test folds away when the text is an array, yet the event functions compare equal only with it.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The guard and what it calls are guesses taken over from the merged script event units (SkyrimVM_9dbf40.h).
 class ScriptEventName : public BSFixedString
 {
 public:
