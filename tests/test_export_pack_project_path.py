@@ -53,6 +53,16 @@ class ProjectLocatorTests(unittest.TestCase):
             ep.run_ghidra(cfg, '@all', out, 'refs', self.root / 'ghidra.log')
         self.assertNotIn('.local', seen[0])
 
+    def test_failed_run_names_ghidras_own_error(self):
+        def call(cmd, stdout, **kw):
+            stdout.write('INFO  starting\nERROR synthetic LockException: Unable to lock project!\nINFO  done\n')
+            return 1
+        cfg = {'java_home': 'synthetic', 'analyze_headless': 'synthetic', 'project_dir': str(self.root),
+               'project_name': 'skyrim', 'program': 'SkyrimSE.exe'}
+        with patch.object(ep.subprocess, 'call', side_effect=call), self.assertRaises(SystemExit) as raised:
+            ep.run_ghidra(cfg, '@all', self.root / 'out', 'refs', self.root / 'ghidra.log')
+        self.assertIn('(exit 1): ERROR synthetic LockException: Unable to lock project!; see ', str(raised.exception))
+
 
 if __name__ == '__main__':
     unittest.main()

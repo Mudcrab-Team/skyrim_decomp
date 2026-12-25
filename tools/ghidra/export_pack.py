@@ -642,6 +642,13 @@ def project_locator(project_dir):
                 alias.unlink()
 
 
+def ghidra_log_cause(log):
+    """Ghidra's own first error line (else its last line). A PR status can show the message, never the log."""
+    lines = [line.strip() for line in Path(log).read_text(errors='replace').splitlines() if line.strip()]
+    errors = [line for line in lines if line.startswith('ERROR') or 'Exception:' in line]
+    return (errors[0] if errors else lines[-1] if lines else 'the log is empty')[:300]
+
+
 def run_ghidra(cfg, selector, out_dir, mode, log):
     env = dict(os.environ, JAVA_HOME=cfg['java_home'], GHIDRA_HEADLESS_MAXMEM=cfg.get('maxmem', '8G'))
     t0 = time.monotonic()
@@ -651,7 +658,7 @@ def run_ghidra(cfg, selector, out_dir, mode, log):
                selector, str(out_dir), mode]
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if rc != 0 or not (Path(out_dir) / 'meta.tsv').is_file():
-        raise SystemExit(f'Ghidra failed (exit {rc}); see {log}')
+        raise SystemExit(f'Ghidra failed (exit {rc}): {ghidra_log_cause(log)}; see {log}')
     return time.monotonic() - t0
 
 
