@@ -7,8 +7,9 @@
 // GASObjectInterface_0C, Set__proto__, GASObjectInterface_0E, GASObjectInterface_0F, GASObjectInterface_10, GASObjectInterface_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_12, GASObjectInterface_13, GASObjectInterface_14, __proto__, GASObject, GASEnvironment, IsVerboseActionErrors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ValueType, kUndefined, kString, kObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names only, the numbers are those of the pinned image listing
 // GASValue, DropRefs, ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
-// kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, ValueType, kUndefined, kString, kObject, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
+// kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
 #pragma once
