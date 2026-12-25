@@ -16,7 +16,7 @@
 // The product of the first three coordinates.
 inline float Dot3(const __m128& a_left, const __m128& a_right)
 {
-    const __m128 products = _mm_mul_ps(a_left, a_right);  // blends all lanes at once
+    const __m128 products = _mm_mul_ps(a_left, a_right);  // multiplies all lanes at once
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(products, products, 0xAA), _mm_add_ss(_mm_shuffle_ps(products, products, 0x55), products));  // x*x + y*y + z*z
     float        dot;
     _mm_store_ss(&dot, sum);  // only the first lane
@@ -40,9 +40,9 @@ inline __m128 RotateInverse(const hkVector4* a_axes, const hkVector4& a_directio
     __m128 y = a_axes[1].quad;
     __m128 z = a_axes[2].quad;
     Transpose(x, y, z);
-    y = _mm_mul_ps(y, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0x55));  // blends all lanes at once
-    x = _mm_mul_ps(x, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0x00));  // blends all lanes at once
-    z = _mm_mul_ps(z, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0xAA));  // blends all lanes at once
+    y = _mm_mul_ps(y, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0x55));  // multiplies all lanes at once
+    x = _mm_mul_ps(x, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0x00));  // multiplies all lanes at once
+    z = _mm_mul_ps(z, _mm_shuffle_ps(a_direction.quad, a_direction.quad, 0xAA));  // multiplies all lanes at once
     return _mm_add_ps(_mm_add_ps(y, x), z);  // the sum of the three weighted rows
 }
 

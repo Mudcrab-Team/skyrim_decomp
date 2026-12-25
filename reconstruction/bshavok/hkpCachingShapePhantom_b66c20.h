@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, hkpCachingShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpWorld::collisionInput, hkpCachingShapePhantom::UpdateShapeCollectionFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkpCollisionInput::dispatcher, hkpCollisionInput::weldClosestPoints, hkpCollisionInput::forceAcceptContactPoints, hkpCollisionInput::tolerance, hkpCollisionInput::filter, hkpCollisionInput::convexListFilter, hkpCollisionInput::createPredictiveAgents, hkpCollisionInput::aabb32Info, hkpCollisionInput::Aabb32Info, Aabb32Info::bitOffsetLow, Aabb32Info::bitOffsetHigh, Aabb32Info::bitScale, hkpWorld::collisionInput, hkpCachingShapePhantom::UpdateShapeCollectionFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCollidable::shape, hkpCollidable::shapeKey, hkpCollidable::motion, hkpCollidable::parent, hkpCollidable::ownerOffset, hkpCollidable::type, hkpCollidable::collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCollisionInput, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCachingShapePhantom::world, hkpCachingShapePhantom::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00, ProcessInput, unk10, unk18, unk28, details: GUESS(low); offsets and sizes are from the listing
+// unk10, unk18, unk21, unk50, details: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCachingShapePhantom (hkpShapePhantom, hkpPhantom, hkpWorldObject)
 #pragma once
 
@@ -18,13 +19,36 @@
 // What agents need to know about the world.
 struct hkpCollisionInput
 {
-public:
-    __m128 unk00[6];  // 00
+    // How bounds become 32-bit numbers.
+    struct Aabb32Info
+    {
+        __m128 bitOffsetLow;   // 00
+        __m128 bitOffsetHigh;  // 10
+        __m128 bitScale;       // 20
+    };
+
+    void*        dispatcher;                // 00
+    std::int32_t weldClosestPoints;         // 08
+    std::int32_t forceAcceptContactPoints;  // 0C
+    float        tolerance;                 // 10
+    const void*  filter;                    // 18
+    const void*  convexListFilter;          // 20
+    std::int32_t createPredictiveAgents;    // 28
+    Aabb32Info   aabb32Info;                // 30
 };
 
-struct ProcessInput : public hkpCollisionInput
+// What the phantom collides with.
+class hkpCollidable
 {
-    explicit ProcessInput(const hkpCollisionInput& a_input) : hkpCollisionInput(a_input) {}
+public:
+    const void*   shape;                // 00
+    std::uint32_t shapeKey;             // 08
+    const void*   motion;               // 10
+    const void*   parent;               // 18
+    std::int8_t   ownerOffset;          // 20
+    std::uint8_t  unk21[0x7];           // 21
+    std::int8_t   type;                 // 28
+    std::uint32_t collisionFilterInfo;  // 2C
 };
 
 class hkpWorld : public hkReferencedObject
@@ -41,7 +65,7 @@ public:
 
     hkpWorld*                world;         // 010
     std::uint8_t             unk18[0x8];    // 018
-    void*                    collidable;    // 020
-    std::uint8_t             unk28[0x178];  // 028
+    hkpCollidable            collidable;    // 020
+    std::uint8_t             unk50[0x150];  // 050
     hkArray<CollisionDetail> details;       // 1A0
 };

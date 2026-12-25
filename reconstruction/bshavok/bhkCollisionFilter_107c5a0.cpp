@@ -13,7 +13,7 @@ hkBool bhkCollisionFilter::IsChildCollisionEnabled(const hkpCollisionInput& a_in
     FilterInfo infoA(a_body.GetRoot()->collisionFilterInfo);
     FilterInfo infoB(a_collectionBody.GetRoot()->collisionFilterInfo);
     hkBool     isEnabled;
-    if (a_key != 0xFFFFFFFF && ((infoB.bits & 0x7F) & 0xFF) == 30 && a_collectionBody.shape->type == 9) {
+    if (a_key != 0xFFFFFFFF && infoB.GetLayer() == 30 && a_collectionBody.shape->type == 9) {
         ShapeBuffer     buffer;
         const hkpShape* child = a_container.GetChildShape(a_key, buffer);
         if (child && child->userData && child->userData->id == g_unk33376c8) {

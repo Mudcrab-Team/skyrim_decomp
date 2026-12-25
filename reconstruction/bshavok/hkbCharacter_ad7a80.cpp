@@ -11,7 +11,7 @@
 void hkbCharacter::ActivateGraph(const void* a_unk1)
 {
     if (behaviorGraph && !behaviorGraph->isActive) {
-        Functionad8060();
+        AllocatePose();
         hkbContext context(this, GetUnk138(), GetUnk130(), nullptr);
         behaviorGraph->Functionacedd0(context, a_unk1);
     }

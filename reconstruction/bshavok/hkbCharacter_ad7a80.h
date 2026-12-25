@@ -4,7 +4,7 @@
 // hkbCharacter, hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbBehaviorGraph::isActive, hkbCharacter::behaviorGraph, hkbCharacter::projectData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// unk00, Functionacedd0, unk10, unk130, unk138, ActivateGraph, Functionad8060, GetUnk130, GetUnk138, unk60: GUESS(low); offsets and sizes are from the listing
+// unk00, Functionacedd0, unk10, unk130, unk138, ActivateGraph, AllocatePose, GetUnk130, GetUnk138, unk60: GUESS(low); offsets and sizes are from the listing
 // ProjectData: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable)
 // hkbContext::character, hkbContext::behavior, hkbContext::nodeToIndexMap, hkbContext::eventQueue, hkbContext::sharedEventQueue, hkbContext::generatorOutputListener, hkbContext::eventTriggeredTransition, hkbContext::world, hkbContext::attachmentManager, hkbContext::animationCache: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -55,7 +55,7 @@ class hkbCharacter : public hkReferencedObject
 {
 public:
     void ActivateGraph(const void* a_unk1);
-    void Functionad8060();  // callee at 0xad8060
+    void AllocatePose();  // callee at 0xad8060
 
     void* GetUnk130() const { return !projectData ? nullptr : projectData->unk130; }
     void* GetUnk138() const { return !projectData ? nullptr : projectData->unk138; }

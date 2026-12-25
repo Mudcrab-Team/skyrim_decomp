@@ -20,8 +20,8 @@ extern const char g_timerEnd[];         // data at 0x19c09c0
 class hkbBehaviorGraph : public hkReferencedObject
 {
 public:
-    // The nodes that run are found anew before the next frame.
-    void RequestUpdate() { needsUpdateOfActiveNodes = needsUpdateOfActiveNodes | true; }
+    // Whether the nodes that run are found anew before the next frame; an earlier request stays.
+    void RequestUpdate(bool a_isNeeded) { needsUpdateOfActiveNodes = needsUpdateOfActiveNodes | a_isNeeded; }
 
     std::uint8_t unk010[0x11E];             // 010
     hkBool       needsUpdateOfActiveNodes;  // 12E

@@ -4,8 +4,8 @@
 // hkpShape, hkpShapeContainer, hkpCollisionFilter, hkpShapeCollectionFilter, bhkCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpShape::userData, hkpShape::type, hkpCdBody::shape, hkpCdBody::shapeKey, hkpCdBody::motion, hkpCdBody::parent, hkpShapeContainer::GetChildShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCdBody, hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// Material, unk00, id, GetRoot, unk20, collisionFilterInfo, Unk00, Unk01, Unk02, Unk03, Unk04, FilterInfo, bits, g_unk33376c8, unk08, IsChildCollisionEnabled, AreGroupsColliding: GUESS(low); offsets and sizes are from the listing
-// ShapeBuffer, alignas: GUESS(low) STANDIN; only what these functions need is declared
+// Material, unk00, id, GetRoot, unk20, collisionFilterInfo, Unk00, Unk01, Unk02, Unk03, Unk04, FilterInfo, GetLayer, bits, g_unk33376c8, unk08, IsChildCollisionEnabled, AreGroupsColliding: GUESS(low); offsets and sizes are from the listing
+// ShapeBuffer, bytes: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpShape (hkReferencedObject); hkpCollisionFilter (hkReferencedObject, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter); bhkCollisionFilter (BSTSingletonSDM<...>)
 #pragma once
 
@@ -71,6 +71,9 @@ public:
 struct FilterInfo
 {
     explicit FilterInfo(std::uint32_t a_bits) : bits(a_bits) {}
+
+    // The layer is in the lowest seven bits.
+    std::uint32_t GetLayer() const { return bits & 0x7F; }
 
     std::uint32_t bits;  // 0
 };

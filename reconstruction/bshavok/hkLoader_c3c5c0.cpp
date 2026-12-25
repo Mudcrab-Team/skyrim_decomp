@@ -10,13 +10,12 @@
 // Keeps the file as long as the loader exists, but only when it holds an object of this class.
 void* hkLoader::Load(hkStreamReader* a_reader, const hkClass& a_expectedClass, const hkTypeInfoRegistry* a_registry)
 {
-    void*        contents = nullptr;
     ErrorDetails details;
     hkResource*  resource = LoadResource(a_reader, &details, g_builtinTypeRegistry->GetClassNameRegistry(), LoadFlags());
     if (!resource) {
         return nullptr;
     }
-    contents = resource->GetContents(GetClassName(a_expectedClass), a_registry);
+    void* contents = resource->GetContents(GetClassName(a_expectedClass), a_registry);
     if (contents) {
         PushBack(resources, resource);
     }

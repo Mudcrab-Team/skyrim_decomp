@@ -39,7 +39,7 @@ void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transf
 // The length of the first three coordinates.
 inline float Length3(const __m128& a_vector)
 {
-    const __m128 squares = _mm_mul_ps(a_vector, a_vector);  // blends all lanes at once
+    const __m128 squares = _mm_mul_ps(a_vector, a_vector);  // multiplies all lanes at once
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(squares, squares, 0xAA), _mm_add_ss(_mm_shuffle_ps(squares, squares, 0x55), squares));  // x*x + y*y + z*z
     const __m128 root = _mm_sqrt_ss(_mm_shuffle_ps(sum, sum, 0x00));  // the root of the sum
     float        length;

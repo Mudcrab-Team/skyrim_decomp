@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpTriangleShape: EXE_RTTI STANDIN; only what these functions need is declared
 // unk00, numTriangles, unk28, unk20, vertices, g_degenerateTolerance, IsDegenerate, MeshContainer, GetNextKey, GetChildShape, unk08, numBitsForSubpart, subparts: GUESS(low); offsets and sizes are from the listing
-// Subpart, ShapeBuffer, alignas: GUESS(low) STANDIN; only what these functions need is declared
+// Subpart, ShapeBuffer, bytes: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpTriangleShape (hkpConvexShape, hkpSphereRepShape)
 #pragma once
 

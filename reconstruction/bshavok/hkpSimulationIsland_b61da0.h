@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimulationIsland: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpSimulationIsland::numConstraints, hkpSimulationIsland::dirtyListIndex, hkpSimulationIsland::storageIndex, hkpSimulationIsland::entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk2C, 2, 4, unk33, numEntities: GUESS(low); offsets and sizes are from the listing
+// unk00, unk2C, unkBits, unk33, numEntities: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 // Bases left out: hkpSimulationIsland (hkpConstraintOwner)
 #pragma once
