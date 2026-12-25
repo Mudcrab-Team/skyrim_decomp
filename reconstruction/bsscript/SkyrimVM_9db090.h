@@ -1,19 +1,27 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing; community headers; CrashLogger PDB names; Fallout 4 sibling, named by the origin check only).
 // Code origin: original declaration view.
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141308a90.cpp:181 resembles TESObjectREFR::IncRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d99110.cpp:436 resembles TESObjectREFR::DecRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fb870.cpp:158 resembles ReferencePtr::~ReferencePtr (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTEventSink_TESActivateEvent_::Handle, ScriptMemoryScope, scriptMemoryContext, allocationContext_tls_0x768, ArgumentList, SingleReferenceArguments, SendRegisteredEvent, padding, SkyrimVM::Handle, ScriptEventName, ReportMissingEventName, entry: GUESS(low)
-// SkyrimVM::impl and SkyrimVM::handlePolicy offsets: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTEventSink_TESActivateEvent_::Handle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// kScriptMemoryContext, ArgumentList, SingleReferenceArguments, SendRegisteredEvent, SkyrimVM::Handle, ScriptEventName, ReportMissingEventName, entry: GUESS(low)
+// SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, BSFixedString, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESActivateEvent and its fields: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IObjectHandlePolicy, GetHandleForObject and handle policy slots: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActivateEvent, TESActivateEvent::objectActivated, TESActivateEvent::actionRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetObjectHandlePolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, IncRefCount, DecRefCount, DeleteThis, TESObjectREFR ref-count base: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::formType and TESObjectREFR::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+
+#include "bscore/AutoMemContext.h"
 
 using VMHandle = std::uint64_t;
 
@@ -193,7 +201,8 @@ namespace BSScript
     };
 }
 
-extern __declspec(thread) std::uint32_t allocationContext_tls_0x768;
+// The allocation context the script system works in.
+enum : std::uint32_t { kScriptMemoryContext = 20 };
 
 class IFreezeQuery
 {

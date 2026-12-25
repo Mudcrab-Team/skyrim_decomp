@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; a Fallout 4 sibling body (f4_decomp) named by the origin check only, not opened for this revision).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -15,6 +15,7 @@
 // SpellItem: GUESS(low); the type of the parsed spell, only declared
 // g_actor31df300: GUESS(low); declared as most merged units declare it (for example bsscript/Actor_a00d20.h); presumably the player
 // TESForm::unk00, TESForm::unk1B, TESObjectREFR::unk20, a_slotIndex, a_parsedSpell, a_refund, actor, spell, unusedValue, castTarget: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; not opened while this unit was revised, and nothing was adapted from it then; CC0-1.0)
 #pragma once
 
 #include <cstddef>

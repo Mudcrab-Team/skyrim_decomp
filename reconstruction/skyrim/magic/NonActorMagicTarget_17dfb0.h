@@ -1,7 +1,7 @@
-// Source exposure: mixed
+// Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original declaration view from the pinned image and labelled community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NonActorMagicTarget, NonActorMagicTarget::~NonActorMagicTarget, NonActorMagicTarget::targetObject, NonActorMagicTarget::activeEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NonActorMagicTarget, NonActorMagicTarget::targetObject, NonActorMagicTarget::activeEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, MagicTarget, TESObjectREFR, ActiveEffect, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData::~BSExtraData, BSExtraData::next, MagicTarget::~MagicTarget, MagicTarget::postUpdateDispelList, BSSimpleList::~BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unkMagicTarget10, unkListStorage: GUESS(low)
@@ -38,11 +38,13 @@ private:
     T unkListStorage[2];
 };
 
+// The destructor is implicit: the compared deleting destructor does not store the tables of this class,
+// which it would with a destructor written by hand.
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {
 public:
-    NonActorMagicTarget();
-    ~NonActorMagicTarget() override;
+    NonActorMagicTarget();  // emission helper, not compared
+    // compared: 0x17dfb0 (scalar deleting destructor)
 
     TESObjectREFR* targetObject;
     BSSimpleList<ActiveEffect*> activeEffects;

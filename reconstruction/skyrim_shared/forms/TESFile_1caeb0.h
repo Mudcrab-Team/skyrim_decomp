@@ -1,26 +1,39 @@
-// Source exposure: binary-analysis
-// Code origin: original; pinned-image observations, inferred ownership
+// Source exposure: mixed (community headers, CrashLogger PDB names, 2013 symbol map, the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// TESFile: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// Function1caeb0: GUESS(low); provisional member name
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this unit uses
+// TESFile::CloseTES: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESFile::fileName, TESFile::path, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSystemFile, BSSystemFile::ErrorCode, BSSystemFile::DeleteFileA: SYMBOLS(tesv-2013-map); identification at 0xec0250 is inferred from its one call of the system's file deletion
+// TESFile::DeleteFromDisk, BSSystemFile::kNone, unknown000, kMaxPath, kFileMemoryContext, a_path: GUESS(low)
 #pragma once
-#include <cstdint>
-#include <cstddef>
 
-// Scope1caeb0, allocationTag1caeb0, Copy1caeb0, Append1caeb0, Check1caeb0: GUESS(low); tagged file-path check
-extern __declspec(thread) unsigned allocationTag1caeb0;
-struct Scope1caeb0 { unsigned saved; Scope1caeb0(unsigned value):saved(allocationTag1caeb0) { allocationTag1caeb0=value; } ~Scope1caeb0() { allocationTag1caeb0=saved; } };
-extern "C" __declspec(dllimport) int Copy1caeb0(char*, std::size_t, const char*);
-extern "C" __declspec(dllimport) int Append1caeb0(char*, std::size_t, const char*);
-int Check1caeb0(const char*);
+#include <cstddef>
+#include <cstdint>
+
+class BSSystemFile
+{
+public:
+    enum ErrorCode
+    {
+        kNone = 0
+    };
+
+    static ErrorCode DeleteFileA(const char* a_path);  // 0xec0250
+};
 
 class TESFile
 {
 public:
-    std::uint8_t unknown00[0x58];
-    char filename[260];
-    char directory[260];
-    void Prepare(unsigned);
+    static constexpr std::size_t kMaxPath = 260;
 
-    bool Function1caeb0();
+    bool CloseTES(bool a_force);  // 0x1cac40
+    bool DeleteFromDisk();        // compared: 0x1caeb0
+
+    std::uint8_t unknown000[0x58];  // 000
+    char fileName[kMaxPath];        // 058
+    char path[kMaxPath];            // 15C
 };
+static_assert(offsetof(TESFile, fileName) == 0x58, "TESFile::fileName offset");
+static_assert(offsetof(TESFile, path) == 0x15C, "TESFile::path offset");

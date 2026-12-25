@@ -1,9 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations; the merged AlchemyItem_145af0, whose ClearData comes from fo4-private).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: AlchemyItem::ClearData, from the merged AlchemyItem_145af0.cpp of this project, which adapts fo4-private@1b765c70 src/Shared/Magic/AlchemyItem.cpp:31.
+// Sibling source: fo4-private@1b765c70 src/Shared/Magic/AlchemyItem.cpp:31 (through AlchemyItem_145af0; that file was not opened while drafting)
 // TESTexture, TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, BGSMessageIcon, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, AlchemyItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // TESTexture::unk08, AlchemyItem::unk138, AlchemyItem::unk158, TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, TESModelTextureSwap::unk28, BGSMessageIcon::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
-// TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESForm::InitializeData, TESForm::ClearData, AlchemyItem::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::sub_1401019B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -21,11 +23,24 @@ public:
     std::uint8_t unk08[0x8];  // 08
 };
 
-class TESForm
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // callee at 0x1e3350
-    void ClearData();  // callee at 0x1e36b0
+    virtual ~BaseFormComponent() {}  // 00
+    virtual void InitializeDataComponent() = 0;  // 01
+    virtual void ClearDataComponent() = 0;  // 02
+    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00, callee at 0x1e3350
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    virtual void InitializeData();  // 04
+    virtual void ClearData();  // 05, callee at 0x1e36b0
 
     std::uint8_t unk08[0x18];  // 08
 };
@@ -36,12 +51,6 @@ public:
     virtual ~TESBoundObject();  // callee at 0x276980
 
     std::uint8_t unk20[0x10];  // 20
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
 };
 
 class TESFullName : public BaseFormComponent
@@ -129,6 +138,13 @@ class AlchemyItem : public MagicItem, public TESModelTextureSwap, public TESText
 {
 public:
     virtual ~AlchemyItem();
+
+    // Frees the magic effects, then clears the form's own data; a body of its own at 0x145b30, compared in AlchemyItem_145af0.
+    void ClearData() override
+    {
+        sub_1401019B0();
+        TESForm::ClearData();
+    }
 
     std::uint8_t unk138[0x20];  // 138
     TESTexture unk158;  // 158
