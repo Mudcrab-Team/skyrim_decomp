@@ -80,6 +80,16 @@ def sha256_bytes(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
+def publish_text(path, text):
+    """A killed export or a full volume must not leave a partial file for the next reader."""
+    tmp = path.with_name(f'{path.name}.{os.getpid()}.tmp')
+    try:
+        tmp.write_text(text)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 # ---------------------------------------------------------------------------------------------
 # Image facts the comparator also sees: .pdata, unwind info, DIR64 base relocations, imports.
 
@@ -488,7 +498,7 @@ class Community:
         else:
             rows = community_ids.scan(str(self.root))
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps(rows))
+            publish_text(cache, json.dumps(rows))
         self.by_ae = {}
         for ae, se, kind, name, how, src in rows:
             self.by_ae.setdefault(ae, []).append({'name': name, 'kind': kind, 'how': how, 'source': src,
@@ -1599,8 +1609,8 @@ def write_pack(pack_dir, fact, target, addrlib, comms, gdir, timing, img):
                                        target['build_id'])
     files.update(aid_files)
     aid_lines += table_aids(pack, img)
-    (pack_dir / 'pack.json').write_text(json.dumps(pack, indent=2, default=hex) + '\n')
     (pack_dir / 'README.md').write_text(render_pack_readme(pack) + '\n'.join(aid_lines))
+    publish_text(pack_dir / 'pack.json', json.dumps(pack, indent=2, default=hex) + '\n')
     return pack
 
 
@@ -1911,7 +1921,6 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
                        'unit_already_records': shared,
                        'class_material': [f'.local/packs/{target["build_id"]}/class/{c}' for c in classes],
                        'brief': f'.local/tasks/{task_id}/BRIEF.md'}}
-    (tdir / 'task.json').write_text(json.dumps(task, indent=2) + '\n')
     smap_path = tdir / 'symbols.json'
     if smap_path.is_file():
         smap = json.loads(smap_path.read_text())
@@ -1924,9 +1933,10 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
         smap = {'schema': 1, 'build_id': target['build_id'], 'symbols': symbols, 'folds': folds,
                 '_provenance': {'generator': 'tools/ghidra/export_pack.py', 'entries': provenance,
                                 'note': 'bind adds task and reference symbols from the compiled object'}}
-    smap_path.write_text(json.dumps(smap, indent=2) + '\n')
     (tdir / 'README.md').write_text(render_task_readme(task, packs))
     (tdir / 'BRIEF.md').write_text(render_brief(task, packs, inventory))
+    publish_text(smap_path, json.dumps(smap, indent=2) + '\n')
+    publish_text(tdir / 'task.json', json.dumps(task, indent=2) + '\n')
     return tdir
 
 

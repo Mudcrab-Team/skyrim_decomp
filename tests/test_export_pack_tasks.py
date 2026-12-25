@@ -12,6 +12,23 @@ import record_store
 
 
 class ComparePackExport(unittest.TestCase):
+    def test_short_write_never_replaces_a_complete_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / 'pack.json'
+            path.write_text('{"complete": true}')
+
+            def interrupted(dest, text):
+                dest.write_bytes(text[:3].encode())
+                raise OSError('volume full')
+
+            with patch.object(Path, 'write_text', interrupted), self.assertRaisesRegex(OSError, 'volume full'):
+                ep.publish_text(path, '{"new": true}')
+            self.assertEqual(list(root.iterdir()), [path])
+            self.assertEqual(json.loads(path.read_text()), {'complete': True})
+            ep.publish_text(path, '{"new": true}')
+            self.assertEqual(json.loads(path.read_text()), {'new': True})
+
     def test_compare_export_ignores_an_unrelated_empty_confirmation_task(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
