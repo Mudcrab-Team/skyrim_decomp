@@ -75,6 +75,42 @@ class CiCheckTests(unittest.TestCase):
             self.assertEqual(ci_check.main(['--pr-base', self.base]), 0)
             full.assert_called_once_with()
 
+    def function_pr(self, extra=()):
+        self.git('switch', '-qc', 'topic')
+        for name in ('reconstruction/main/a.cpp', 'reconstruction/main/a.h', 'docs/cookbook-notes/1a2b30-note.md', *extra):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('// text\n')
+            self.git('add', '--', name)
+        self.git('commit', '-qm', 'topic')
+        self.git('switch', '-q', 'main')
+        self.git('merge', '--no-ff', '-qm', 'merge', 'topic')
+
+    def test_a_function_pr_with_a_note_is_scanned_without_the_full_check(self):
+        self.function_pr()
+        with patch.object(ci_check, 'full_check', side_effect=AssertionError('unnecessary full check')), \
+                patch.object(ci_check.check, 'check_git', return_value=3) as scan:
+            self.assertEqual(ci_check.main(['--pr-base', self.base]), 0)
+        self.assertEqual(sorted(scan.call_args.kwargs['only']),
+                         ['docs/cookbook-notes/1a2b30-note.md', 'reconstruction/main/a.cpp', 'reconstruction/main/a.h'])
+
+    def test_a_function_pr_still_has_its_drafts_and_give_ups_paired(self):
+        self.function_pr(['data/giveups/some-build/1a2b30.json'])
+        with patch.object(ci_check, 'full_check', side_effect=AssertionError('unnecessary full check')), \
+                patch.object(ci_check.check, 'check_git', return_value=4), \
+                patch.object(ci_check.giveup, 'git_pair_problems', return_value=[('x', ['draft-missing'])]) as pairs:
+            self.assertEqual(ci_check.main(['--pr-base', self.base]), 1)
+        self.assertIn('data/giveups/some-build/1a2b30.json', pairs.call_args.args[1])
+
+    def test_anything_beside_the_function_files_keeps_the_full_check(self):
+        for name in ('data/progress.json', 'docs/cookbook-notes/README.md', 'drafts/notes.txt',
+                     'data/giveups/index.json', 'docs/verification.md', 'reports/some-build/1a2b30.json'):
+            with self.subTest(name=name):
+                self.function_pr([name])
+                self.assertIsNone(ci_check.scoped_pr_paths(self.base))
+                self.git('reset', '-q', '--hard', self.base)
+                self.git('branch', '-q', '-D', 'topic')
+
     def test_a_new_import_edge_keeps_the_full_check(self):
         self.seed_tools({'tools/check.py': '', 'tools/contrib.py': ''})
         self.merge('tools/check.py', b'import contrib\n')

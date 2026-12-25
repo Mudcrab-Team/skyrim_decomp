@@ -9,6 +9,7 @@ validation runs.
 import argparse
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,7 @@ from check import ROOT
 
 # Kept between CI runs by check.yml, which only main writes.
 TREND_CHECKPOINT = '.local/revision-cache/trend-history.json'
+NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]*\.md')
 
 
 def git_out(*args):
@@ -87,6 +89,17 @@ def check_closure():
                          '); extend the closure so edits to them take the full check')
 
 
+def function_file(path):
+    """Whether `path` belongs to a function PR, whose whole gate is pr-check's `scope` and `hash` jobs.
+
+    `scope` runs the leak, note, header, duplicate and lint checks and the give-up pairing on it. A PR
+    with nothing but reconstruction/ files never starts this check at all, so a lesson note, a give-up
+    or a draft beside them must not bring the whole-tree validation back.
+    """
+    return bool(path.startswith('reconstruction/') or NOTE_FILE.fullmatch(path)
+                or giveup.RECORD_FILE.fullmatch(path) or draft_bundle.owner(path))
+
+
 def scoped_pr_paths(base):
     """Return changed files only if no validator, source, metadata or site input changed."""
     # These entry points are exercised by the test suite. Everything else under tools/
@@ -100,13 +113,14 @@ def scoped_pr_paths(base):
         raise ValueError('PR base is not the first parent of the checked-out merge commit')
     changed = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'],
                                       cwd=ROOT).decode().split('\0')[:-1]
-    if len(changed) > 500:
+    if sum(not function_file(path) for path in changed) > 500:
         return None
     outside = None
 
     def independent(path):
         nonlocal outside
-        if path in independent_tools or path.startswith(('tests/', '.github/workflows/')):
+        if (path in independent_tools or path.startswith(('tests/', '.github/workflows/'))
+                or function_file(path)):
             return True
         if not (path.startswith('tools/') and path.endswith('.py') and (ROOT / path).is_file()):
             return False
@@ -127,12 +141,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.pr_base:
         try:
-            paths = scoped_pr_paths(resolve_pr_base(args.pr_base, args.pr_head))
+            base = resolve_pr_base(args.pr_base, args.pr_head)
+            paths = scoped_pr_paths(base)
             if paths is not None:
+                refuse_pair_problems(giveup.git_pair_problems(ROOT, paths, 'HEAD', base))
                 # Scan the published Git blobs, including the actual indexed mode. Deletions
                 # have no blob to publish and do not remove any metadata or site input here.
                 count = check.check_git(ROOT, staged=True, only=paths) if paths else 0
-                print(f'PASS: {count} changed infrastructure files. No Skyrim byte comparison performed.')
+                print(f'PASS: {count} changed files. No Skyrim byte comparison performed.')
                 return 0
         except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             print(f'FAIL: {exc}', file=sys.stderr)
@@ -156,6 +172,13 @@ def incomplete_clone():
                          'full checkout')
 
 
+def refuse_pair_problems(problems):
+    if problems:
+        for name, codes in problems:
+            print(f'{name}: {", ".join(codes)}', file=sys.stderr)
+        raise ValueError(f'{len(problems)} draft or give-up file(s) refused')
+
+
 def full_check():
     started = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
@@ -172,10 +195,7 @@ def full_check():
             problems = giveup.git_pair_problems(ROOT, names, 'HEAD', 'HEAD')
             print(f'TIMING draft and give-up pairs ({len(names)} files) {time.monotonic() - listed:.0f}s '
                   f'after {listed - started:.0f}s', file=sys.stderr)
-            if problems:
-                for name, codes in problems:
-                    print(f'{name}: {", ".join(codes)}', file=sys.stderr)
-                raise ValueError(f'{len(problems)} draft or give-up file(s) refused')
+            refuse_pair_problems(problems)
             count, _ = check.run(then=lambda data: build_after(data, trend, rows))
             check_closure()
         except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
