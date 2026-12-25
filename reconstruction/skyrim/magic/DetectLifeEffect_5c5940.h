@@ -9,6 +9,7 @@
 #include "ValueModifierEffect_5e6dd0.h"
 
 // The overrides are the entries of its virtual table that differ from the one of ActiveEffect; their names are labelled at its declaration.
+// Community headers also list overrides at 10 and 11; in this build those two entries are the ones of ActiveEffect, so they are left out.
 class DetectLifeEffect : public ActiveEffect
 {
 public:

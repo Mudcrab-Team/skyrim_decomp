@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced.
 // hkbBehaviorGraphData: EXE_RTTI STANDIN; the class of the table that its constructor stores
 // hkbBehaviorGraphData::FinishLoadedObject: GUESS(low); named for what the body does
 // attributeDefaults, variableInfos, characterPropertyInfos, eventInfos, variableBounds, variableInitialValues, stringData: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbVariableInfo, hkbEventInfo, hkbVariableBounds: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbBehaviorGraphData, attributeDefaults, variableInfos, stringData, hkbVariableInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // role, type, unknown05: GUESS(low)
 // unk60: GUESS(low); unk60 is an array by the values its constructor stores
 #pragma once
