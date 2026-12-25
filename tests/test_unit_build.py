@@ -150,6 +150,63 @@ class Pure(unittest.TestCase):
         self.assertEqual(ub.mismatch_offset('candidate function is 3 bytes'), '-')
 
 
+class StableSource(unittest.TestCase):
+    """The compiler names an unnamed namespace after the source's full path, so that path must not vary by run."""
+
+    CPP, HEADER = 'reconstruction/a/B.cpp', 'reconstruction/a/B.h'
+
+    def setUp(self):
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        self.tmp = Path(held.name).resolve()
+        self.base = self.tmp / 'prep'
+
+    def run_copy(self, name, cpp='#include "B.h"\nnamespace {\nint x;\n}\n'):
+        repo = self.tmp / name / 'repo'
+        (repo / 'reconstruction/a').mkdir(parents=True)
+        (repo / self.CPP).write_text(cpp)
+        (repo / self.HEADER).write_text('#pragma once\n')
+        (repo / 'unrelated.txt').write_text(name)
+        return repo
+
+    def source(self, repo, digest='ab' * 32):
+        return ub.stable_source(repo, [self.CPP, self.HEADER], digest, self.base)
+
+    def test_two_runs_of_one_source_compile_at_one_path(self):
+        first, second = self.source(self.run_copy('run-1')), self.source(self.run_copy('run-2'))
+        self.assertEqual(first, second)
+        self.assertEqual(sorted(p.relative_to(first).as_posix() for p in first.rglob('*') if p.is_file()),
+                         [self.CPP, self.HEADER])
+        self.assertNotEqual(first, self.source(self.run_copy('run-3'), 'cd' * 32))
+
+    def test_a_unit_without_an_unnamed_namespace_compiles_in_its_own_copy(self):
+        repo = self.run_copy('run-1', '#include "B.h"\nnamespace named {\nint x;\n}\n')
+        self.assertEqual(self.source(repo), repo)
+        self.assertFalse(self.base.exists())
+
+    def test_without_a_host_directory_the_run_copy_is_used(self):
+        repo = self.run_copy('run-1')
+        self.assertEqual(ub.stable_source(repo, [self.CPP, self.HEADER], 'ab' * 32, None), repo)
+
+    def test_a_changed_or_added_file_is_never_compiled(self):
+        repo = self.run_copy('run-1')
+        stable = self.source(repo)
+        (stable / self.HEADER).write_text('int changed;\n')
+        self.assertEqual((self.source(repo) / self.HEADER).read_text(), '#pragma once\n')
+        (stable / 'reconstruction/a/Extra.h').write_text('int extra;\n')
+        self.assertFalse((self.source(repo) / 'reconstruction/a/Extra.h').exists())
+        (stable / self.HEADER).write_text('int changed;\n')
+        with mock.patch.object(ub, 'discard'), self.assertRaises(ub.UnitError):
+            self.source(repo)
+
+    def test_only_old_copies_of_other_sources_are_removed(self):
+        repo = self.run_copy('run-1')
+        old, recent = self.source(repo, 'ab' * 32), self.source(repo, 'cd' * 32)
+        os.utime(old, (1, 1))
+        kept = self.source(repo, 'ef' * 32)
+        self.assertEqual(sorted(p.name for p in kept.parent.iterdir()), sorted([recent.name, kept.name]))
+
+
 @unittest.skipIf(sys.platform == 'win32', 'the fake msvc-wine compiler is a bash script, which the native Windows host path cannot run')
 class HostRun(unittest.TestCase):
     def setUp(self):
