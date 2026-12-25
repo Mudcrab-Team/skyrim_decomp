@@ -32,8 +32,7 @@ public:
     virtual std::uint32_t      GetResourceTypeCode() const;  // 02
     virtual GFxResourceReport* GetResourceReport();          // 03
 
-    // Counts one more owner. The image also has a copy of this at 0xd077d0.
-    void AddRef() { _InterlockedExchangeAdd(&_refCount, 1); }
+    void AddRef();   // callee at 0xd077d0
     void Release();  // callee at 0xd07fb0
 
     // volatile: the count is changed by locked instructions, whose intrinsics take a volatile long

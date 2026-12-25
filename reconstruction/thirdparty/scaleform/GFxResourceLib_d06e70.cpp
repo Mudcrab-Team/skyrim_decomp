@@ -9,6 +9,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxResourceLib_d06e70.h"
 
+// Counts one more owner. guess: the original defines this in the same file as the slot, next to it in the image, so SetResource
+// can use the body. The compared copy is 0xd077d0 in GFxResource.cpp.
+inline void GFxResource::AddRef()
+{
+    _InterlockedExchangeAdd(&_refCount, 1);  // atomic: several threads may share a resource
+}
+
 // A slot that never got its resource leaves the table; otherwise the slot gives its reference back.
 GFxResourceLib::ResourceSlot::~ResourceSlot()
 {
