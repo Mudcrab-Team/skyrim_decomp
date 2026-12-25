@@ -16,6 +16,6 @@ void NiMeshParticleSystem::UpdateParticles(void* a_data)
     ParticleData* data = particles;
     data->master->local.rotate = world.rotate;
     data->master->local.translate = world.translate;
-    data->master->local.scale = static_cast<float>(std::fabs(world.scale));
+    data->master->local.scale = std::fabs(world.scale);
     data->master->UpdateWorldData(a_data);
 }

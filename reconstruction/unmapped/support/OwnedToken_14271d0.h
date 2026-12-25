@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TokenData, unk00, unk08, DestroyToken, TokenHolder, data, OwnedToken, Copy, CopyAll: GUESS(low); offsets and sizes are from the listing
+// TokenData, unk00, unk08, DestroyToken, TokenHolder, data, destroy, OwnedToken, Copy, CopyAll: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -38,7 +38,7 @@ struct OwnedToken
     OwnedToken(TokenHolder&& a_holder) noexcept;  // callee at 0x14289c0
 
     OwnedToken(const OwnedToken& a_other) : OwnedToken(TokenHolder(Copy(a_other.data), &DestroyToken)) {}
-    // A copy of the data, or none.
+    // A copy of the data.
     static TokenData* Copy(const TokenData* a_data)
     {
         return new (g_allocate(sizeof(TokenData))) TokenData(*a_data);

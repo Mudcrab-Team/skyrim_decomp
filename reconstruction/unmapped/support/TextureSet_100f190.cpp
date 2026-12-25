@@ -21,7 +21,7 @@ void TextureSet::DecRef(void* a_unused, TextureSet* a_set)
         if (a_set->objects[1]) {
             a_set->objects[1]->Release();
         }
-        // NOTE: original releases the objects here and again in the destructor.
+        // NOTE: original releases the objects here and again in the destructor; whether each is held twice is not known.
         delete a_set;
     }
 }

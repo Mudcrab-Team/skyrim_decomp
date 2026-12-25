@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray_ab2a50.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through CriticalSection_e6ec80.h, hkArray_ab2a50.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

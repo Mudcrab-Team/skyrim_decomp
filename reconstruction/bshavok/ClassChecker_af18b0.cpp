@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "ClassChecker_af18b0.h"
 
-// Lists the entries whose class goes with the given one.
+// Lists the names of the entries whose class is the given one or a parent of it.
 void ClassChecker::CollectParents(const hkClass& a_class, const hkArray<RegistryEntry>& a_entries, hkArray<const char*>& a_out)
 {
     const std::int32_t count = a_entries._size;

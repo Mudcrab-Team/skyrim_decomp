@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GLock_e6ec80.h, the sources named there; community sources that the origin check names, not opened while drafting).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GListNode::Remove, GListNode::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GListNode, previous, GTextureData, GetSize, GCacheOwner, unk00, unk20, unk28, GCacheBatch, owner, numUsers, GCacheEntry, previousSibling, nextSibling, data, batch, GTextureCache, numEntries, totalSize, unk38, freeEntries, unk58, freeBatches, unkA0, lock, unkE0, current: GUESS(low); offsets and sizes are from the listing
+// GListNode, GListNode::Remove, GListNode::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// previous, GTextureData, GetSize, GCacheOwner, unk00, unk20, unk28, GCacheBatch, owner, numUsers, GCacheEntry, previousSibling, nextSibling, data, batch, GTextureCache, numEntries, totalSize, unk38, freeEntries, unk58, freeBatches, unkA0, lock, unkE0, current: GUESS(low); offsets and sizes are from the listing
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GList.h:15 resembles GListNode::Remove (not opened while drafting; nothing was adapted from it; MIT)
 #pragma once
 

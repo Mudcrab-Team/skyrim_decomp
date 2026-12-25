@@ -13,6 +13,7 @@ extern void (*g_free)(void* a_block);
 // Gives a block back.
 inline void FreeBlock(void* a_block)
 {
+    // NOTE: original also tests the hook that allocates.
     if (g_allocate) {
         if (g_free) {
             g_free(a_block);

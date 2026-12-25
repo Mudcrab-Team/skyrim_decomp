@@ -10,8 +10,11 @@
 // Stops listening to the three quest event sources.
 QuestCallbackMgr::~QuestCallbackMgr()
 {
-    ScriptEventSourceHolder::GetSingleton()->stageDone.RemoveEventSink(this);
-    ScriptEventSourceHolder::GetSingleton()->startStop.RemoveEventSink(this);
-    BSTEventSource<BGSEventProcessedEvent>& source = ScriptEventSourceHolder::GetSingleton()->processed;
-    source.RemoveEventSink(this);
+    BSTEventSource<TESQuestStageItemDoneEvent>& stageDone = ScriptEventSourceHolder::GetSingleton()->stageDone;
+    stageDone.RemoveEventSink(this);
+    BSTEventSource<TESQuestStartStopEvent>& questStartStop = ScriptEventSourceHolder::GetSingleton()->startStop;
+    questStartStop.RemoveEventSink(this);
+    BSTEventSource<BGSEventProcessedEvent>& eventProcessed = ScriptEventSourceHolder::GetSingleton()->processed;
+    eventProcessed.RemoveEventSink(this);
+
 }

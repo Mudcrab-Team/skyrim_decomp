@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore, GRefCountImpl: EXE_RTTI
-// GRefCountImpl::AddRef, GRefCountImpl::Release, GRefCountNTSImpl::AddRef, GRefCountNTSImpl::Release, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, GRefCountNTSImpl, object: GUESS(low); offsets and sizes are from the listing
+// GRefCountNTSImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GRefCountNTSImpl::AddRef, GRefCountNTSImpl::Release, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// refCount, object: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -35,7 +35,7 @@ public:
     void AddRef() { refCount++; }
     void Release();  // callee at 0xcf3270
 
-    // volatile: the counter is read and written back on its own
+    // volatile: assumed to be declared like the count of GRefCountImplCore, which CommonLibSSE-NG declares volatile
     volatile std::int32_t refCount;  // 08
 };
 // Counts an owner of an object.

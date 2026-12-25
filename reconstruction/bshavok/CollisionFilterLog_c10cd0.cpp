@@ -16,6 +16,7 @@ void CollisionFilterLog::OnAdded(const KeyHolder& a_source, std::int32_t a_index
         pair.first = a_source.key;
         pair.second = a_target.key;
     } else {
+        // the offset counts from this object; its lowest bit only marks it as an offset
         IndexGroup& group = *reinterpret_cast<IndexGroup*>(reinterpret_cast<std::uint8_t*>(this) + (offset & ~static_cast<std::int64_t>(1)));
         group.indices.PushValue(static_cast<std::uint16_t>(a_index));
     }
