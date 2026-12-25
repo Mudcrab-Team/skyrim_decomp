@@ -14,7 +14,7 @@ CreditWalletExternalRequest13a2730::CreditWalletExternalRequest13a2730(std::shar
 {
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     result.BeginObject();
     result.AddValue(g_name1b010f0, a_currencyExternalId);

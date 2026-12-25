@@ -11,8 +11,8 @@ TelemetryEventRequest1380f00::TelemetryEventRequest1380f00(const char* a_eventTy
         const char* a_tag, std::uint64_t a_time, std::uint32_t a_platform, RequestCallback<Reply1381ab0>&& a_callback) :
     WebRequest<Reply1381ab0>(kServiceTelemetry, g_ptr20d6008, kMethodPost, std::move(a_callback), false, true)
 {
-    HideRequestValue(g_name1aed5e8);
-    HideRequestValue(g_name1aed6d4);
+    HideRequestFieldValue(g_name1aed5e8);
+    HideRequestFieldValue(g_name1aed6d4);
     SetDefaultHeaders();
     SetContentType(g_jsonContentType);
     if (!a_eventType) {

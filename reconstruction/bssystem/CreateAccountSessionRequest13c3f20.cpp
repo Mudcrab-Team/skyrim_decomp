@@ -12,11 +12,11 @@ CreateAccountSessionRequest13c3f20::CreateAccountSessionRequest13c3f20(std::shar
         const AccountParams13c3f20& a_params, RequestCallback<Reply13c44d0>&& a_callback) :
     WebRequest<Reply13c44d0>(kServiceSessions, g_ptr20d6140, kMethodPost, std::move(a_callback), false, true)
 {
-    HideRequestValue(g_name1b06fb0);
-    HideRequestValue(g_name1b04048);
+    HideRequestFieldValue(g_name1b06fb0);
+    HideRequestFieldValue(g_name1b04048);
     SetUnk13d70e0(a_session->GetUnk1305380());
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     result.BeginObject();
     result.Add(g_name1b06fb0, a_session->GetToken());

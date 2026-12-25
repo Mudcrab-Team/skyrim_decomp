@@ -17,5 +17,5 @@ CombinedEntitlementsRequest13cf240::CombinedEntitlementsRequest13cf240(std::shar
     HideResponseValue(g_name1b09fd8);
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
 }

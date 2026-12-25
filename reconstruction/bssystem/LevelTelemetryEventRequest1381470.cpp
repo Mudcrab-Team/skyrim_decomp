@@ -11,8 +11,8 @@ LevelTelemetryEventRequest1381470::LevelTelemetryEventRequest1381470(const char*
         RequestCallback<Reply1381ab0>&& a_callback) :
     WebRequest<Reply1381ab0>(kServiceTelemetry, g_ptr20d6008, kMethodPost, std::move(a_callback), false, true)
 {
-    HideRequestValue(g_name1aed5e8);
-    HideRequestValue(g_name1aed6d4);
+    HideRequestFieldValue(g_name1aed5e8);
+    HideRequestFieldValue(g_name1aed6d4);
     SetDefaultHeaders13d3de0();
     SetContentType(g_jsonContentType);
     if (!a_eventType) {

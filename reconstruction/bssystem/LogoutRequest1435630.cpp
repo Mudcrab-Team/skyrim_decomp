@@ -10,10 +10,10 @@
 LogoutRequest1435630::LogoutRequest1435630(SessionHolder1435630 a_session, RequestCallback<Reply1362720>&& a_callback) :
     WebRequest<Reply1362720>(kServiceSessions, g_path1b16320, kMethodPost, std::move(a_callback), false, true)
 {
-    HideRequestValue(g_name1b06fb0);
+    HideRequestFieldValue(g_name1b06fb0);
     SetUnk13d70e0(a_session.GetSession13056d0()->GetUnk1305380());
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     result.BeginObject();
     result.Add(g_name1b06fb0, a_session.GetToken1305a30()->GetText1308c10());

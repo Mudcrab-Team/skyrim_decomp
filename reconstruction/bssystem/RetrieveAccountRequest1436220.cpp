@@ -16,9 +16,9 @@ RetrieveAccountRequest1436220::RetrieveAccountRequest1436220(const ServiceToken1
     } else {
         SetDefaultHeaders();
     }
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
-    HideRequestValue(g_name1afaa60);
+    HideRequestFieldValue(g_name1afaa60);
     result.BeginObject();
     result.Add(g_name1b16250, GetServiceName(a_token.service));
     result.BeginNamedObject(g_name1b03b68);

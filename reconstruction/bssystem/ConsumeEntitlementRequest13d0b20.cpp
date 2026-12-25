@@ -17,7 +17,7 @@ ConsumeEntitlementRequest13d0b20::ConsumeEntitlementRequest13d0b20(std::shared_p
     HideResponseValue(g_name1b09fd8);
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     if (HasText(a_source)) {
         result.BeginObject();

@@ -13,7 +13,7 @@ StoreRequest14404c0::StoreRequest14404c0(std::shared_ptr<Session> a_session, con
     WebRequest<Reply14408e0>(kServiceStore, MakeUrl1440bf0(a_params).Get(), kMethodGet, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetLanguageHeader(a_session);
     SetSession(a_session, false);
 }

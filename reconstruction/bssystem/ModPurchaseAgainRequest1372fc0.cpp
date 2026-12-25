@@ -13,7 +13,7 @@ ModPurchaseAgainRequest1372fc0::ModPurchaseAgainRequest1372fc0(std::shared_ptr<S
 {
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
     SetPlatformHeader();
     SetClientSessionHeader();
     SetSessionHeader13d3f00(a_session);

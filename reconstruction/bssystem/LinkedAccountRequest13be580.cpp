@@ -15,6 +15,6 @@ LinkedAccountRequest13be580::LinkedAccountRequest13be580(std::shared_ptr<Session
     HideResponseValue(g_name1b04048);
     HideResponseValue(g_name1b04058);
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetSession(a_session, false);
 }

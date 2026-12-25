@@ -13,6 +13,6 @@ LinkableAccountRequest13bab90::LinkableAccountRequest13bab90(std::shared_ptr<Ses
     WebRequest<Reply13b8930>(kServiceAccounts, MakeUrl1430af0(g_path1b06738, a_params).Get(), kMethodGet, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetSession(a_session, false);
 }

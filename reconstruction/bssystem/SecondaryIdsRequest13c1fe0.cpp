@@ -17,7 +17,7 @@ SecondaryIdsRequest13c1fe0::SecondaryIdsRequest13c1fe0(const char* a_sessionId, 
         Reject(g_msg1b08070);
     }
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetSessionId(a_sessionId);
     SetContentType(g_jsonContentType);
     result.BeginObject();

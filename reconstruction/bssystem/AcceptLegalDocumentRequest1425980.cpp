@@ -13,7 +13,7 @@ AcceptLegalDocumentRequest1425980::AcceptLegalDocumentRequest1425980(const char*
     WebRequest<Reply13b8930>(kServiceAccounts, MakeUrl(g_path1b13c38, a_documentId).Get(), kMethodPost, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     SetSession13d4750(a_sessionId, false);
 }

@@ -14,7 +14,7 @@ DebitWalletRequest13a38e0::DebitWalletRequest13a38e0(std::shared_ptr<Session> a_
 {
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     result.BeginObject();
     result.AddId(g_name1b010e0, a_currencyId);

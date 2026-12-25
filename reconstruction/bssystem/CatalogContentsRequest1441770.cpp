@@ -15,7 +15,7 @@ CatalogContentsRequest1441770::CatalogContentsRequest1441770(std::shared_ptr<Ses
     rows(a_params.rows)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetLanguageHeader(a_session);
     if (a_isSignedIn) {
         SetSession(a_session, false);

@@ -13,7 +13,7 @@ LinkAccountRequest13acdd0::LinkAccountRequest13acdd0(std::shared_ptr<Session> a_
     WebRequest<Reply13ad190>(kServiceAccounts, MakeUrl1430a90(g_ptr20d6080, a_params).Get(), kMethodPut, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
     SetSession(a_session, false);
 

@@ -11,7 +11,7 @@ LoginTokenRequest1414380::LoginTokenRequest1414380(std::shared_ptr<Session> a_se
     WebRequest<Reply1414630>(kServiceSessions, g_path1b112a0, kMethodGet, std::move(a_callback), false, true)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetSession13d49e0(a_session, false);
     HideResponseValue(g_name1b0f5e0);
 }

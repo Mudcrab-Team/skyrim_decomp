@@ -17,6 +17,6 @@ CatalogItemsRequest1442f70::CatalogItemsRequest1442f70(std::shared_ptr<Session> 
         SetSession(a_session, false);
     }
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetLanguageHeader(a_session);
 }

@@ -11,9 +11,9 @@ DeviceTokenRequest13b9480::DeviceTokenRequest13b9480(const DeviceToken13b9480& a
     WebRequest<Reply13b9750>(kServiceDevices, g_path1b061b8, kMethodPost, std::move(a_callback), false, true)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
-    HideRequestValue(g_name1afaa60);
+    HideRequestFieldValue(g_name1afaa60);
     result.BeginObject();
     result.Add(g_name1afaa60, a_device.token.Get());
     result.EndObject();

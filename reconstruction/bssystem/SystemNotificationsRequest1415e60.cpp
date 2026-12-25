@@ -13,6 +13,6 @@ SystemNotificationsRequest1415e60::SystemNotificationsRequest1415e60(const char*
     WebRequest<Reply14164d0>(kServiceNotifications, MakeUrl(g_path1b11758, a_systems).Get(), kMethodGet, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetSessionId(a_sessionId);
 }

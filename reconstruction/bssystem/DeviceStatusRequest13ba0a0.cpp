@@ -12,6 +12,6 @@ DeviceStatusRequest13ba0a0::DeviceStatusRequest13ba0a0(const char* a_token, Requ
     WebRequest<Reply13b9750>(kServiceDevices, bnet::MakeUrl(g_path1b06538, a_token).Get(), kMethodGet, std::move(a_callback), false, true)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
     SetContentType(g_jsonContentType);
 }

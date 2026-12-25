@@ -14,7 +14,7 @@ CatalogModPurchaseRequest1372c80::CatalogModPurchaseRequest1372c80(std::shared_p
 {
     SetDefaultHeaders();
     SetSession(a_session, false);
-    Function13d4070();
+    DoNothing13d4070();
     SetPlatformHeader();
     SetClientSessionHeader();
     SetSessionHeader13d3f00(a_session);

@@ -12,5 +12,5 @@ CheckAccountRequest13be090::CheckAccountRequest13be090(const char* a_accountName
     WebRequest<Reply13b8930>(kServiceAccounts, bnet::MakeUrl(g_path1b073e8, a_accountName).Get(), kMethodGet, std::move(a_callback), false, false)
 {
     SetDefaultHeaders();
-    Function13d4070();
+    DoNothing13d4070();
 }
