@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESQuestStartStopEvent, ScriptEventSourceHolder, ScriptEventSourceHolder::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuestStageItemDoneEvent, BGSEventProcessedEvent, BSTEventSink, SinkArray, items, capacity, unk0C, size, unk14, BSTEventSource, RemoveEventSink, sinks, pendingRegisters, pendingUnregisters, lockOwner, lockCount, notifying, processed, unk058, stageDone, startStop, DiscardStage, DiscardStartStop, DiscardProcessed, CallbackEntry, key, callbacks, next, CallbackTable, unk00, free, lastFree, sentinel, unk18, entries, unk28, unk30, ProcessedMap, Clear, StartStopMap, StageMap, QuestCallbackMgr, g_questCallbackMgr, CallbackSingleton: GUESS(low); offsets and sizes are from the listing
+// TESQuestStartStopEvent, BSTEventSource::RemoveEventSink, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::notifying, ScriptEventSourceHolder, ScriptEventSourceHolder::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuestStageItemDoneEvent, BGSEventProcessedEvent, BSTEventSink, SinkArray, items, capacity, unk0C, size, unk14, BSTEventSource, lockOwner, lockCount, processed, unk058, stageDone, startStop, DiscardStage, DiscardStartStop, DiscardProcessed, CallbackEntry, key, callbacks, next, CallbackTable, unk00, free, lastFree, sentinel, unk18, entries, unk28, unk30, ProcessedMap, Clear, StartStopMap, StageMap, QuestCallbackMgr, g_questCallbackMgr, CallbackSingleton: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
