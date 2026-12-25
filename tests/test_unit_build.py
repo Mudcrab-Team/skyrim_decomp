@@ -138,6 +138,30 @@ class Pure(unittest.TestCase):
         self.assertEqual(ub.fold_case_includes(paths, '/w/repo', ['reconstruction/a/B.h'], []),
                          (['reconstruction/a/B.h'], paths[1:]))
 
+    @unittest.skipIf(sys.platform == 'win32', 'fold_case_toolchain is the POSIX loader path logic')
+    def test_lower_case_toolchain_paths_count_only_when_they_open_that_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp).resolve()
+            headers = tmp / 'MSVC/Windows Kits/10/Include/um'
+            headers.mkdir(parents=True)
+            (headers / 'DirectXMathConvert.inl').write_text('')
+            (tmp / 'MSVC-other').mkdir()
+            (tmp / 'MSVC-other/x.h').write_text('')
+            exact = str(headers / 'DirectXMathConvert.inl')
+            # What Wine prints for a header included by its neighbour: the folder in lower case.
+            printed = 'z:' + (str(headers).lower() + '/DirectXMathConvert.inl').replace('/', '\\')
+            strangers = [str(tmp / 'msvc-other/x.h'), str(headers).lower() + '/../../../../../secret.h', 'c:\\x.h']
+
+            def volume(a, b):  # a case-insensitive volume, as macOS has by default
+                return a.lower() == b.lower() and b == exact
+            with mock.patch.object(ub.os.path, 'samefile', volume):
+                self.assertEqual(ub.fold_case_toolchain([printed, *strangers], tmp, tmp / 'MSVC'), (1, strangers))
+            # The path has to open the toolchain's file: a name that only folds to one is still outside.
+            with mock.patch.object(ub.os.path, 'samefile', return_value=False):
+                self.assertEqual(ub.fold_case_toolchain([printed], tmp, tmp / 'MSVC'), (0, [printed]))
+            missing = str(headers / 'Missing.h')
+            self.assertEqual(ub.fold_case_toolchain([missing], tmp, tmp / 'MSVC'), (0, [missing]))
+
     def test_closure_difference_both_directions(self):
         closure = ['reconstruction/a/B.cpp', 'reconstruction/a/B.h']
         self.assertIsNone(ub.closure_difference(['reconstruction/a/B.h'], 'reconstruction/a/B.cpp', closure))
