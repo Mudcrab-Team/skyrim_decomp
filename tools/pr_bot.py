@@ -11390,6 +11390,9 @@ def force_restart_exit():
 
 DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
+# A restart leaves slots empty until the last running PR is done, so a busy bot groups the updates of this many seconds
+# after its start into one. An idle bot, and one that was sent /update, restarts at once.
+UPDATE_EVERY = 3 * 3600
 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
@@ -11402,7 +11405,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     loop for tests. With `refill_every`, an idle bot checks the offered window at most that often. That check
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
-    `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
+    `restart_on` names a deploy marker file: once its text differs from what it held at start, and no PR is running, the
+    bot has run for UPDATE_EVERY or `board` was sent an /update, the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
@@ -11508,6 +11512,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
           f'{(marker_at_start or "none")[:10]}', flush=True)
     draining = False
     timer_draining = False
+    pin_noted = False  # whether the log says that a new pin waits
     drain_started = None
     watch_job, watched = None, None
     board_job = None
@@ -11576,7 +11581,13 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
-            if restart_on and not draining and marker_text(restart_on) != marker_at_start:
+            pinned = restart_on and not draining and marker_text(restart_on) != marker_at_start
+            if pinned and inflight and tick_now - started < UPDATE_EVERY and not (board is not None and board.hurry):
+                if not pin_noted:
+                    pin_noted = True
+                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running, in '
+                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min at the latest', flush=True)
+            elif pinned:
                 draining = True
                 drain_started = tick_now
                 ending = 'to start on a new revision'
