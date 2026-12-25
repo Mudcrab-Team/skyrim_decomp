@@ -142,16 +142,26 @@ class AgyBackendTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 2)
 
     def test_the_pause_follows_the_named_reset_within_bounds(self):
-        for text, seconds in (('Resets in 47m11s.', 2891), ('Resets in 1h2m3s.', 3783), ('resets in 0s', 60),
+        for text, seconds in (('Resets in 47m11s.', 2891), ('Resets in 1h2m3s.', 3783), ('Resets in 1h 2m 3s', 3783), ('resets in 0s', 60),
                               ('Resets in 5d3h.', pr_bot.AGY_PAUSE_CAP), ('quota reached', pr_bot.AGY_PAUSE)):
             self.assertEqual(pr_bot.agy_pause(text), seconds, text)
 
     def test_another_error_is_no_pause(self):
-        bot = self.failing('internal error')
-        with self.assertRaises(pr_bot.Stop) as caught:
-            bot.run_model('prompt', self.out)
-        self.assertNotIsInstance(caught.exception, pr_bot.Waiting)
-        self.assertEqual(bot.agy_paused_until[0], 0)
+        for error in ('internal error', 'failed to read reconstruction/ui/LoginMenu.cpp: no such file',
+                      'failed to read C:\\t\\CreditsMenu.cpp', 'cannot open quota reached/x.cpp', 'LoginMenu.cpp:429: bad token',
+                      'prompt exceeds the model input capacity', 'tool error: cataloging failed'):
+            with self.subTest(error=error):
+                bot = self.failing(error)
+                with self.assertRaises(pr_bot.Stop) as caught:
+                    bot.run_model('prompt', self.out)
+                self.assertNotIsInstance(caught.exception, pr_bot.Waiting)
+                self.assertEqual(bot.agy_paused_until[0], 0)
+
+    def test_an_account_failure_is_read_from_the_whole_error(self):
+        for error in ('API error\nquota reached. Resets in 1h.', 'RESOURCE_EXHAUSTED', 'HTTP 429', 'You are not logged in',
+                      'quota exceeded at /srv/example/x', 'rate limit hit', 'Token expired'):
+            with self.subTest(error=error), self.assertRaises(pr_bot.ReviewerPaused):
+                self.failing(error).run_model('prompt', self.out)
 
     def test_agy_missing_result_or_non_success_stops(self):
         bot = self.make_bot(review_backend='agy')

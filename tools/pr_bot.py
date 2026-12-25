@@ -174,7 +174,12 @@ FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 AGY_PAUSE = 1800  # the same for agy, when its error names no reset
 AGY_PAUSE_CAP = 7200  # asked again by then whatever the reset says: a refused call spends nothing
-AGY_RESET = re.compile(r'\bresets? in ((?:\d+[dhms])+)', re.I)
+AGY_RESET = re.compile(r'\bresets? in ((?:\d+[dhms]\s*)+)', re.I)
+# Whole phrases only: an error may name a file or a tool of the PR (LoginMenu.cpp), which must not pause every review.
+AGY_ACCOUNT_FAILURE = re.compile(r'\bquota (?:\w+ )?(?:reached|exceeded|exhausted)\b|\bresource[_ ]exhausted\b|'
+                                 r'\brate limit(?:ed)?\b|\btoo many requests\b|\bout of credits\b|\busage limit\b|'
+                                 r'\b(?:http|status|code|error)[ :=]*(?:429|401)\b|\bunauthenticated\b|'
+                                 r'\bnot (?:logged|signed) in\b|\b(?:login|sign[ -]?in|token) (?:required|expired)\b', re.I)
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
@@ -4126,10 +4131,10 @@ class Bot:
             else:
                 why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
             # Only the program's own error: its output may quote contributor text.
-            own = raw_why or stderr_tail(result.stderr)
-            if ACCOUNT_FAILURE.search(own):
+            own = error or result.stderr.decode(errors='replace')
+            if AGY_ACCOUNT_FAILURE.search(re.sub(r'\S*[\\/]\S*', '', own)):
                 # No fault of this PR or of the bot, so it must neither hold up other PRs nor trip a breaker.
-                pause = agy_pause(error or own)
+                pause = agy_pause(own)
                 until = self.agy_paused_until[0] = self.clock() + pause
                 print(f'{stamp()} agy unavailable ({why}); agy skipped for {pause // 60} min', file=sys.stderr, flush=True)
                 raise WORK.review_failed(ReviewerPaused(f'agy failed ({why})', until))
@@ -7381,7 +7386,8 @@ class Bot:
                     if checked is not None:
                         checked.add(dest)
                     return
-                print(f'{stamp()} {Path(dest).name}: first-host confirmation failed: {stderr_tail(done.stderr or b"")}',
+                print(f'{stamp()} {Path(dest).name}: first-host confirmation failed '
+                      f'(exit {done.returncode}): {stderr_tail(done.stderr or b"") or "no message"}',
                       file=sys.stderr, flush=True)
             raise Stop('record build did not complete')
 
