@@ -1,4 +1,6 @@
 """The string literal rule of tools/literal_policy.py. Every text here is invented."""
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -7,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 import literal_policy as lp  # noqa: E402
+import scope_check  # noqa: E402
 
 NOTE = '// literal: OBSERVED; compared inline'
 LIB = '// literal: LIBRARY'
@@ -66,7 +69,12 @@ class Limits(unittest.TestCase):
     def test_library(self):
         body = function(LIB, f'g("{"made up words " * 4}");')
         self.assertIn('no COMMUNITY label', check(body)[0])
-        self.assertEqual(check('// x: COMMUNITY(made/up@1, Zlib)\n' + body), [])
+        label = '// x: COMMUNITY(madler/zlib@1234567, Zlib)\n'
+        self.assertEqual(check(label + body), [])
+        self.assertEqual(lp.check_text('u.cpp', body, partner=label), [])
+        for other in ('made/up', 'CharmedBaryon/CommonLibSSE-NG', 'powerof3/CommonLibSSE', 'meh321/AddressLibraryDatabase'):
+            found = check(f'// x: COMMUNITY({other}@1234567, MIT)\n' + body)
+            self.assertIn('no COMMUNITY label', found[0], other)
 
 
 class Disguise(unittest.TestCase):
@@ -117,8 +125,38 @@ class Range(unittest.TestCase):
             found = lp.check_range(temp, base, git('rev-parse', 'HEAD'))
             self.assertEqual([p.split(':')[:2] for p in found], [['reconstruction/u.cpp', '3']])
             self.assertEqual(lp.check_worktree(temp, ['reconstruction/u.cpp'], base), found)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(lp.main(['--repo', temp, '--base', base, '--head', git('rev-parse', 'HEAD')]), 1)
+                self.assertEqual(lp.main(['--repo', temp, '--base', base, '--head', base]), 0)
+            self.assertIn('literal_policy: 1 finding(s)', out.getvalue())
+            self.assertNotIn('new', out.getvalue())
             (unit.parent / 'v.cpp').write_text(function('g("new");'), newline='\n')
             self.assertEqual(len(lp.check_worktree(temp, ['reconstruction/v.cpp'], base)), 1)
+
+    def test_library_label_in_the_other_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args):
+                return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=temp,
+                                      check=True, capture_output=True, text=True).stdout.strip()
+            folder = Path(temp) / 'reconstruction'
+            folder.mkdir()
+            git('init', '-q')
+            git('commit', '-qm', 'a', '--allow-empty')
+            base = git('rev-parse', 'HEAD')
+            (folder / 'u.h').write_text('// x: COMMUNITY(madler/zlib@1234567, Zlib)\n', newline='\n')
+            (folder / 'u.cpp').write_text(function(LIB, f'g("{"made up words " * 4}");'), newline='\n')
+            git('add', '-A')
+            git('commit', '-qm', 'b')
+            self.assertEqual(lp.check_range(temp, base, git('rev-parse', 'HEAD')), [])
+            self.assertEqual(lp.check_worktree(temp, ['reconstruction/u.cpp'], base), [])
+
+
+class Wiring(unittest.TestCase):
+    def test_both_gates_run_it(self):
+        self.assertIn('literal_policy', scope_check.CHECKS)
+        gate = Path(__file__).resolve().parent.parent / 'tools' / 'contrib_gate' / 'unitgate.py'
+        self.assertIn('literal_policy.check_worktree(REPO, files)', gate.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

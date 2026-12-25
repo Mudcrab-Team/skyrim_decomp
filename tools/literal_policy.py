@@ -16,6 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lint_reconstruction import COMMUNITY_LABEL, LIBRARY_NOTICES  # noqa: E402
+
 MAX_LENGTH, MAX_DISTINCT, MAX_TOTAL = 32, 8, 128
 REASONS = ('length folded', 'compared inline', 'copied inline', 'empty string')
 FORMS = tuple(f'// literal: OBSERVED; {r}' for r in REASONS) + ('// literal: LIBRARY',)
@@ -128,12 +131,24 @@ def scan(text):
     return strings, problems, comments
 
 
-def check_text(path, text, added=None):
-    """['file:line: message'] for `text`, looking only at the line numbers in `added` (None: every line)."""
+def cites_library(text):
+    """A COMMUNITY label of a library whose text the unit carries under a notice; a names-only source is none."""
+    cited = {m[1].casefold() for m in COMMUNITY_LABEL.finditer(text)}
+    return any(repo.casefold() in cited for repo in LIBRARY_NOTICES)
+
+
+def partner_of(path):
+    """The other file of a unit's .h/.cpp pair."""
+    return path[:-4] + '.h' if path.endswith('.cpp') else path[:-2] + '.cpp'
+
+
+def check_text(path, text, added=None, partner=''):
+    """['file:line: message'] for `text`, looking only at the line numbers in `added` (None: every line).
+    `partner` is the text of the unit's other file, where the library label may stand."""
     strings, problems, comments = scan(text)
     new = (lambda n: True) if added is None else added.__contains__
     out = [(n, message) for n, message in problems if new(n)]
-    library_file = 'COMMUNITY(' in text
+    library_file = cites_library(text + '\n' + partner)
     counted = {}
     for line, spelling, function in strings:
         if not new(line):
@@ -148,7 +163,8 @@ def check_text(path, text, added=None):
             continue
         if form[1]:  # a recorded library's own text: no limits, the notice and the label carry it
             if not library_file:
-                out.append((line, f'`// literal: LIBRARY` ({size} characters) in a file with no COMMUNITY label'))
+                out.append((line, f'`// literal: LIBRARY` ({size} characters) in a unit with no COMMUNITY '
+                                  'label of a library in LIBRARY_NOTICES (tools/lint_reconstruction.py)'))
             continue
         if form.group().endswith('empty string') and size:
             out.append((line, f'`empty string` comment on a literal of {size} characters'))
@@ -208,7 +224,11 @@ def check_range(repo, base, head):
     out = []
     for path, lines in sorted(diff(repo, f'{base}...{head}', '--', 'reconstruction', 'drafts').items()):
         if path.endswith(SUFFIXES):
-            out += check_text(path, git(repo, 'show', f'{head}:{path}'), lines)
+            try:
+                partner = git(repo, 'show', f'{head}:{partner_of(path)}')
+            except subprocess.CalledProcessError:  # a unit of one file
+                partner = ''
+            out += check_text(path, git(repo, 'show', f'{head}:{path}'), lines, partner)
     return out
 
 
@@ -225,7 +245,9 @@ def check_worktree(repo, paths, base='origin/main'):
     for path in paths:
         lines = changed.get(path, set()) if path in known else None
         if lines is None or lines:
-            out += check_text(path, (repo / path).read_text(encoding='utf-8', errors='replace'), lines)
+            other = repo / partner_of(path)
+            partner = other.read_text(encoding='utf-8', errors='replace') if other.is_file() else ''
+            out += check_text(path, (repo / path).read_text(encoding='utf-8', errors='replace'), lines, partner)
     return out
 
 

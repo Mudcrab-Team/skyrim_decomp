@@ -255,12 +255,16 @@ explaining it away in a comment.
     the compiled code itself uses, when the `extern` form was tried and did not match. Say so in the PR text.
   - Refused: dialogue, book, quest, UI or other prose; script or shader source; string tables and bulk lists;
     text used only by address; placeholders; disguised spellings (character or integer constants, `\x` escapes,
-    split strings).
+    split strings). Building a string character by character is refused even for allowed text: a unit that needs
+    it needs a maintainer.
+  - The submit screen still refuses path text with a backslash pair, a leading `/` or a drive letter: declare
+    such text `extern`.
   - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
     maintainer. Library text has no limit.
   - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
-    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (a file with a
-    `COMMUNITY` label).
+    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
+    `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in
+    `tools/lint_reconstruction.py`; a names-only source such as CommonLibSSE does not count).
   - Literals merged before the rule are not precedent; turn an address-only one into an `extern` when you next
     touch the unit.
 
