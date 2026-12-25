@@ -24,7 +24,7 @@ public:
     void FunctionECD7C0(std::uint32_t a_oldCount, std::uint32_t a_newCount);  // compared: 0xecd7c0
 
 private:
-    // Eight lists used in turn. The same queue as in EntryDB, where it is private.
+    // Eight lists used in turn. The same queue as in EntryDB.
     class EntryQueue
     {
     public:

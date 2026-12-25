@@ -9,7 +9,7 @@
 // TlsGetValue, hkpContactMgr, contactManager, memSizeAndFlags, referenceCount, Slot00, unk10, unk18, unk20, unk30, unk40, unk50: GUESS(low)
 // hkpShape: EXE_RTTI
 // AgentTriangleShape: GUESS(low) STANDIN; partial view of the shape
-// TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, i: GUESS(low)
+// TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, kInlineCapacity, i: GUESS(low)
 // staticLinearCast has no vtable slot: the agent of each one is inferred from the function it calls and from the code that registers it.
 #pragma once
 
@@ -415,8 +415,11 @@ public:
     void processCollision(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input,
         hkpProcessCollisionOutput& a_output) override;
 
-    hkArray<std::uint16_t> contactPointIds;         // 18
-    std::uint16_t          contactPointStorage[4];  // 28
+    // The ids stand in the agent itself up to this many rays.
+    static constexpr std::int32_t kInlineCapacity = 4;
+
+    hkArray<std::uint16_t> contactPointIds;                       // 18
+    std::uint16_t          contactPointStorage[kInlineCapacity];  // 28
 };
 static_assert(sizeof(hkpMultiRayConvexAgent) == 0x30, "the size its creator allocates");
 

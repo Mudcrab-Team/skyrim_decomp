@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <emmintrin.h>
 #include <intrin.h>
 
 namespace BSResource

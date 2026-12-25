@@ -27,4 +27,4 @@ struct ScopedCtx_147420 {
 };
 ```
 
-The factory functions now use `AutoMemContext` (`bscore/AutoMemContext.h`), the shared class of the same guard.
+The `Create` functions declared under their real effect classes use `AutoMemContext` (`bscore/AutoMemContext.h`), the shared class of the same guard.
