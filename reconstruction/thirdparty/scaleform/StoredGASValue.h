@@ -2,12 +2,13 @@
 // Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // StoredGASValue, unk00, unk01, unk08, a_src: STANDIN GUESS(low); stands for the script value that the tables store
-// GASValue: CRASHLOGGER_PDB(59818@2026.10.24); the class that owns the three declared functions there, and the source of the name StoredGASValue
+// GASValue: CRASHLOGGER_PDB(59818@2026.10.24); the source of the name StoredGASValue. It names 0xd0b700 AssignFrom and 0xd0be30 a destructor of this class, and has no name for 0xd0be80
 #pragma once
 
 #include <cstdint>
 
-// A script value as the tables store it. The byte after the type is copied on its own by one table, so it is named here.
+// A script value as the tables store it. The function at 0xd0b700 is declared as the copy constructor here, as in
+// GASPrototypeBase.h: the tables call it on storage that holds no value yet. The byte after the type is copied on its own by one table, so it is named here.
 struct StoredGASValue
 {
     StoredGASValue(const StoredGASValue& a_src);  // callee at 0xd0b700, declared only

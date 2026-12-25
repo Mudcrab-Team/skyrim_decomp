@@ -10,5 +10,6 @@
 #include "HashTypes_debbe0.h"
 
 // Emission helper, not compared: it makes the compiler write the compared functions of this table.
+// The image's insert is 0xde66e0, matched in GHashSetBase_de66e0.cpp.
 template void HashTypes_debbe0::Table::Container::BaseType::Add(
     void*, const HashTypes_debbe0::Table::Container::ValueType::NodeRef&);

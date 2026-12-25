@@ -10,6 +10,7 @@
 #include "HashTypes_d2f870.h"
 
 // Emission helper, not compared: it makes the compiler write the compared functions of this table.
+// In the image 0xd1bc20, which is not matched, calls the grow function.
 template void HashTypes_d2f870::Table::Container::BaseType::Add(
     void*, const HashTypes_d2f870::Table::Container::ValueType::NodeRef&, UPInt);
 
