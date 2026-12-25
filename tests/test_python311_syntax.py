@@ -1,4 +1,4 @@
-"""./sr accepts Python 3.11 and CI runs a newer one, so every tracked Python file must parse on 3.11 (issue 4763)."""
+"""./sr accepts Python 3.11 and CI runs a newer one, so every tracked Python file, scripts without .py too, must parse on 3.11 (issue 4763)."""
 import ast
 import io
 import subprocess
@@ -31,12 +31,26 @@ def fstring_problems(source):
     return sorted(set(lines))
 
 
+def python_files():
+    """Tracked *.py files and tracked extensionless scripts with a Python shebang (tools/verifier/attempt)."""
+    names = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True,
+                           check=True).stdout.decode('utf-8').split('\0')
+    for name in filter(None, names):
+        if name.endswith('.py'):
+            yield name
+        elif not Path(name).suffix and (ROOT / name).is_file():
+            with (ROOT / name).open('rb') as handle:
+                first = handle.readline(100)
+            if first.startswith(b'#!') and b'python' in first:
+                yield name
+
+
 class Python311Syntax(unittest.TestCase):
     def test_tracked_files_parse_on_311(self):
-        names = subprocess.run(['git', 'ls-files', '-z', '--', '*.py'], cwd=ROOT, capture_output=True,
-                               check=True).stdout.decode('utf-8').split('\0')
         bad = []
-        for name in filter(None, names):
+        names = list(python_files())
+        self.assertIn('tools/verifier/attempt', names)
+        for name in names:
             source = (ROOT / name).read_text(encoding='utf-8-sig')
             try:
                 ast.parse(source, name, feature_version=(3, 11))
