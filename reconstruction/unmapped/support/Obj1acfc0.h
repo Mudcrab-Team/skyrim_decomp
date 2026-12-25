@@ -3,8 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; the source layout is that of the community event source
 // 0x1acfc0 Obj1acfc0::Obj1acfc0
 // BSTArray_ce0cb0, BSTArrayHeapAllocator_ce0cb0, BSTArrayBase_ce0970: from the included header, labelled there
-// sinks, pendingRegisters, pendingUnregisters, notifying: GUESS(low); as the community event source names them
-// Obj1acfc0, EventSource1acfc0, EventSink1acfc0, Offset, lock: GUESS(low) STANDIN; the owner and the event types are unknown
+// BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of the view EventSource1acfc0
+// Obj1acfc0, EventSource1acfc0, EventSink1acfc0, Offset: GUESS(low) STANDIN; the owner and the event types are unknown
 // Adapted bodies: none.
 #pragma once
 
