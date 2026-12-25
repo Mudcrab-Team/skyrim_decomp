@@ -192,6 +192,28 @@ class RecordTests(GateFixture, unittest.TestCase):
                 build_index.update_index(self.data, [fn], self.root)
                 self.assertEqual(path.read_text(), full)
 
+    def test_record_batch_reads_the_inventory_once_and_the_next_batch_reads_it_again(self):
+        with mock.patch.object(sys, 'path', [str(ROOT / 'tools/verifier'), *sys.path]):
+            import ci_confirm
+            import pipeline
+        task = dict(build_id=self.fn['build_id'], symbols_repo='reports/map.json', functions=[self.fn])
+        inputs = ({'closure': [], 'first_host': {}}, {self.fn['rva']: self.root / RECORD}, {})
+        ci = dict(run={}, report={}, row={}, map_status='pass')
+        with mock.patch.object(pipeline, 'load_task', return_value=task), \
+                mock.patch.object(ci_confirm, 'base_module'), \
+                mock.patch.object(ci_confirm, 'local_inputs', return_value=inputs), \
+                mock.patch.object(ci_confirm.evidence, 'pr_check_evidence'), \
+                mock.patch.object(record, 'assemble_record', return_value={}), \
+                mock.patch.object(record, 'validate_match') as validate_match, \
+                mock.patch.object(record, '_load', wraps=record._load) as load:
+            for name in ('first', 'second'):
+                self.fn['name'] = name
+                self.save()
+                record.build_match_records(self.root, [('a', ci), ('b', ci)], self.root / 'out')
+        self.assertEqual([c.args[0]['name'] for c in validate_match.call_args_list],
+                         ['first', 'first', 'second', 'second'])
+        self.assertEqual(sum(c.args[1] == record.PROGRESS for c in load.call_args_list), 2)
+
     def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
         built = []
 
