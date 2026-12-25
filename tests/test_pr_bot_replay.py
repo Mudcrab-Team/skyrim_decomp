@@ -1726,7 +1726,7 @@ class OldBaseTests(Replay):
 
 
 class SmallFixTests(Replay):
-    """A desktop session fixes what the review rejected, once, and only the changed units are reviewed again."""
+    """A desktop session fixes what the precheck or the review rejected, once, and only the changed units are reviewed again."""
 
     def setUp(self):
         super().setUp()
@@ -1829,12 +1829,32 @@ class SmallFixTests(Replay):
     def test_land_after_a_precheck_refusal_reviews_and_lands_the_rest(self):
         self.refuse_until_fixed()
         self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
-        pr_bot.State(self.bot.work / 'state', 7, self.old).set('fix_declined', True)
+        self.assertEqual(self.asked, [])
+        self.bot.decline_small_fix(7, self.old)
         result, said = self.run_pr()
         self.assertTrue(self.merged(7), (result, said))
         self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
         verdicts = self.w.state(self.bot, 7).get('decision')['verdicts']
         self.assertEqual({int(r): v for r, v in verdicts.items()}, {0x1000: 'matched', 0x2000: 'fail:precheck'})
+
+    def test_a_review_rejection_is_offered_after_land_for_a_precheck_refusal(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertFalse(self.merged(7))
+        state = self.w.state(self.bot, 7)
+        self.assertEqual(state.get('fix_offer')['rejected'], [0x1000, 0x2000])
+        self.bot.decline_small_fix(7, self.old)
+        self.assertEqual(state.get('fix_declined'), [0x1000, 0x2000])
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual(len(self.asked), 1)
+
+    def test_land_before_any_offer_declines_every_rejection(self):
+        self.bot.decline_small_fix(7, self.old)
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertTrue(self.merged(7))
 
     def test_carried_approvals_are_used_before_a_precheck_fix_is_offered(self):
         self.refuse_until_fixed()
@@ -1928,7 +1948,7 @@ class SmallFixTests(Replay):
 
     def test_land_leaves_the_rejected_function_out_without_another_review(self):
         self.offered()
-        self.w.state(self.bot, 7).set('fix_declined', True)
+        self.bot.decline_small_fix(7, self.old)
         self.run_pr()
         self.assertTrue(self.merged(7))
         self.assertEqual(len(self.asked), 1)

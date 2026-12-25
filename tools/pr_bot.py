@@ -1022,10 +1022,10 @@ AUTOFIX_WHAT = {'header': 'a unit header over the line budget was trimmed (free-
 AUTOFIX_MESSAGE = ('Fix mechanical unit problems\n\n{lines}\n\n'
                    'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
-SMALL_FIX_COMMENT = ('The review found small problems in {count} function(s), so a maintainer fixed them and pushed one '
-                     'commit to your branch. You stay the author. Both hosts compare the new head, and a fresh reviewer '
-                     'judges the changed units. Nothing is needed from you.')
-SMALL_FIX_MESSAGE = ('Fix small review findings\n\n{lines}\n\n'
+SMALL_FIX_COMMENT = ('Small problems would have kept {count} function(s) out of the merge, so a maintainer fixed them and '
+                     'pushed one commit to your branch. You stay the author. Both hosts compare the new head, and a fresh '
+                     'reviewer judges every function that has no approval yet. Nothing is needed from you.')
+SMALL_FIX_MESSAGE = ('Fix small problems before the merge\n\n{lines}\n\n'
                      'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
 MAIN_MERGED_COMMENT = ('Main conflicted with your branch only in unit header comment blocks or near-miss record '
@@ -4260,12 +4260,14 @@ class Bot:
 
         The session then fixes them in the folder named here (`--fix`), or lands the PR without them (`--land`).
         `approved` are the functions the review approved; the digests their units had then are kept, so that a fix
-        elsewhere need not have them reviewed again. One fix per PR.
+        elsewhere need not have them reviewed again. One fix per PR. `fix_declined` holds the functions `--land` was
+        given for, so what the review rejects afterwards is still offered; True declines everything.
         """
         number, head = pr['number'], pr['headRefOid']
+        declined = state.get('fix_declined') or ()
         if (self.dry_run or self.config.get('review_backend') != 'session' or not reasons
                 or decision.get('blocked') not in (None, 'companion', 'stale')
-                or state.get('fix_declined') or self.small_fixes(number, head)):
+                or declined is True or set(reasons) <= set(declined) or self.small_fixes(number, head)):
             return
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'maintainerCanModify')
         if not info.get('maintainerCanModify'):
@@ -4305,6 +4307,11 @@ class Bot:
         print(f'  edit only these files: {", ".join(files)}\n  in: {folder.resolve().as_posix()}\n'
               '  then run the same command with --fix, or with --land to leave these functions out', flush=True)
         raise SmallFixOffered(f'{len(reasons)} rejected function(s): run again with --fix or --land')
+
+    def decline_small_fix(self, number, head):
+        """`--land`: leave out the functions the last offer named, or every rejected one when nothing was offered yet."""
+        state = State(self.work / 'state', number, head)
+        state.set('fix_declined', (state.get('fix_offer') or {}).get('rejected') or True)
 
     def push_small_fix(self, pr):
         """Push the session's edits as one commit to the contributor's branch; returns the new head."""
@@ -11703,7 +11710,7 @@ def main(argv=None):
                 bot.session_fault_first(a.number)
             with bot.claim_pr(pr), bot.noting_session_fault(pr) if session and not a.dry_run else contextlib.nullcontext():
                 if a.land:
-                    State(bot.work / 'state', a.number, pr['headRefOid']).set('fix_declined', True)
+                    bot.decline_small_fix(a.number, pr['headRefOid'])
                 if a.fix:
                     pr['headRefOid'] = bot.push_small_fix(pr)  # in place: a fault is noted for the new head
                     pr['headRefOid'] = bot.merge_main_after_fix(pr)
