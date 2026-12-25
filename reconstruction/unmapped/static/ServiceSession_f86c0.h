@@ -5,5 +5,5 @@
 #pragma once
 
 // One source file's copies of the two constants: noSession at 0x3358f98, noAccount at 0x3358f88.
-// 27 functions compare a lookup with this copy of noSession, the first at 0x13203c0; nothing reads this copy of noAccount.
+// 31 functions compare a lookup with this copy of noSession, the first at 0x13203c0; nothing reads this copy of noAccount.
 #include "ServiceSession.h"
