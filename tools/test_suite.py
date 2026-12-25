@@ -139,18 +139,11 @@ NO_SYMLINKS = 'this Windows account may not create symbolic links (Developer Mod
 
 
 def lacks_symlinks(exc):
-    """Whether a test stopped because Windows refused it a symbolic link (WinError 1314), directly or through the
-    tool it called. Only that refusal counts, so on such a machine every other failure is still a failure. In CI
-    nothing is excused: there every test has to run."""
-    seen = set()
-    if sys.platform != 'win32' or os.environ.get('GITHUB_ACTIONS') == 'true':
-        return False
-    while exc is not None and id(exc) not in seen:
-        if getattr(exc, 'winerror', None) == 1314 or '[WinError 1314]' in str(exc):
-            return True
-        seen.add(id(exc))
-        exc = exc.__cause__ or exc.__context__
-    return False
+    """Whether the exception that stopped a test is itself Windows refusing a symbolic link (WinError 1314).
+    A message that quotes the refusal, or another exception raised while handling it, is an ordinary failure: a test
+    whose tool hides the refusal skips itself with repo_fixture.CAN_SYMLINK. In CI nothing is excused."""
+    return (sys.platform == 'win32' and os.environ.get('GITHUB_ACTIONS') != 'true'
+            and getattr(exc, 'winerror', None) == 1314)
 
 
 class NamingResult(unittest.TextTestResult):
@@ -385,10 +378,12 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
             print(f'- {item["id"]} ({item["kind"]}): {item["line"]}')
     print(f'\nRan {total} tests in {time.monotonic()-started:.3f}s; discovered {discovered}; '
           f'selected {expected}; shard {shard_index}/{shard_count}; module processes {jobs}')
-    print('slowest: ' + ', '.join(f'{name} {times[name]:.0f}s' for name in sorted(times, key=lambda n: -times[n])[:8]))
+    if times:
+        slowest = sorted(times, key=lambda n: -times[n])[:8]
+        print('slowest: ' + ', '.join(f'{name} {times[name]:.0f}s' for name in slowest))
     if no_symlinks:
         print(f'{no_symlinks} not run: {NO_SYMLINKS}; CI runs them')
-    print('FAILED' if failed else f'OK (skipped={skipped}; existing unittest decorators only)')
+    print('FAILED' if failed else f'OK (skipped={skipped})')
     return int(failed)
 
 

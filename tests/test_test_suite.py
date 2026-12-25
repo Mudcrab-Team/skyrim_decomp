@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 RUNNER = Path(__file__).resolve().parents[1] / 'tools/test_suite.py'
 
@@ -231,21 +232,47 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.fixture(root, 'test_link', 'import unittest\nclass T(unittest.TestCase):\n'
-                                            f' def test_direct(self): raise {refused}\n'
-                                            ' def test_behind_a_tool(self):\n'
-                                            f'  try: raise {refused}\n'
-                                            '  except OSError as exc: raise RuntimeError("the tool stopped") from exc\n'
-                                            ' def test_reported(self): self.assertEqual(1, 0, "error: [WinError 1314] x")\n')
+                                            f' def test_direct(self): raise {refused}\n')
             local = self.run_suite(root)
             self.assertEqual(local.returncode, 0, local.stdout + local.stderr)
-            self.assertIn('3 not run: this Windows account may not create symbolic links', local.stdout)
+            self.assertIn('1 not run: this Windows account may not create symbolic links', local.stdout)
             self.assertNotEqual(self.run_suite(root, env={'GITHUB_ACTIONS': 'true'}).returncode, 0)
             self.fixture(root, 'test_other', 'import unittest\nclass T(unittest.TestCase):\n'
-                                             ' def test_denied(self): raise OSError(13, "Access is denied", None, 5)\n')
+                                             ' def test_denied(self): raise OSError(13, "Access is denied", None, 5)\n'
+                                             ' def test_quoted(self): self.assertEqual(1, 0, "[WinError 1314] x")\n'
+                                             ' def test_handler(self):\n'
+                                             f'  try: raise {refused}\n'
+                                             '  except OSError: raise KeyError("a bug in the fallback")\n'
+                                             ' def test_cause(self):\n'
+                                             f'  try: raise {refused}\n'
+                                             '  except OSError as exc: raise RuntimeError("the tool stopped") from exc\n')
             other = self.run_suite(root)
             self.assertNotEqual(other.returncode, 0)
-            self.assertIn('test_other.T.test_denied', other.stdout)
-            self.assertNotIn('test_link.T.test_direct (', other.stdout.split('Ran 4 tests')[0].split('FAILURES')[-1])
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(sorted(item['id'].rsplit('_', 1)[-1] for item in report['failures']),
+                             ['cause', 'denied', 'handler', 'quoted'])
+
+    def test_only_the_refusal_itself_is_excused(self):
+        """The rule alone, on every platform; the test above runs it through the runner on Windows."""
+        sys.path.insert(0, str(RUNNER.parent))
+        self.addCleanup(sys.path.remove, str(RUNNER.parent))
+        import test_suite
+
+        class Refused(OSError):
+            winerror = 1314
+
+        class Denied(OSError):
+            winerror = 5
+
+        wrapped = RuntimeError('the tool stopped')
+        wrapped.__cause__ = wrapped.__context__ = Refused()
+        cases = [(Refused(), True), (Denied(), False), (wrapped, False), (AssertionError('[WinError 1314] x'), False)]
+        for platform, actions, excused in (('win32', '', True), ('win32', 'true', False), ('linux', '', False)):
+            with mock.patch.object(test_suite.sys, 'platform', platform), \
+                    mock.patch.dict(os.environ, GITHUB_ACTIONS=actions):
+                for exc, refusal in cases:
+                    # A plain comparison: the message must not quote the refusal, whatever the rule does.
+                    self.assertEqual(test_suite.lacks_symlinks(exc), refusal and excused, (platform, actions))
 
     def test_the_slowest_modules_are_named(self):
         with tempfile.TemporaryDirectory() as tmp:
