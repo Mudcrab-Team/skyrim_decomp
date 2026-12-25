@@ -250,6 +250,29 @@ class PrClaimTests(unittest.TestCase):
                 bot.merge_pr(1, 'a' * 40, 'title', 'body', judged=None)
             runner.assert_not_called()
 
+    def test_merge_retry_runs_all_checks_and_stops_on_lost_claim(self):
+        bot = pr_bot.Bot()
+        bot.pr_claims = self.first
+        head = 'a' * 40
+        bot.gh_json = Mock(return_value=dict(headRefOid=head, state='OPEN', mergeable='UNKNOWN'))
+        bot.check_head = Mock()
+        bot.refuse_repeats_from_main = Mock()
+        bot.refuse_unreviewed = Mock()
+        bot.main_watch.red_sha = Mock(return_value=None)
+
+        def handover(_delay):
+            self.first.release(1)
+            self.second.take(1)
+
+        with bot.claim_pr({'number': 1}), patch.object(pr_bot.time, 'sleep', handover), \
+                patch.object(pr_bot.bounded_run, 'run', return_value=subprocess.CompletedProcess(
+                    [], 1, b'', b'merge refused')) as merge:
+            with self.assertRaisesRegex(pr_claims.ClaimError, 'lost or expired'):
+                bot.merge_pr(1, head, 'title', 'body', judged=[])
+        for check in (bot.check_head, bot.refuse_repeats_from_main, bot.refuse_unreviewed, bot.main_watch.red_sha):
+            self.assertEqual(check.call_count, 2)
+        merge.assert_called_once()
+
     def test_claim_recheck_also_guards_ci_worker_writes(self):
         bot = pr_bot.Bot()
         bot.pr_claims = self.first

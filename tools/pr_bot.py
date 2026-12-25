@@ -5276,21 +5276,37 @@ class Bot:
         """Squash-merge, unless main's newest finished check failed: then wait (not an error) until it is green.
 
         `judged` is the changed files the PR was checked with (`refuse_unreviewed`)."""
-        self.check_head(number, head, 'merge')
-        self.refuse_repeats_from_main(number, head)
-        self.refuse_unreviewed(number, head, judged)
-        red = self.main_watch.red_sha()
-        if red:
-            raise Waiting(f'main red at {red}; holding merges')
         argv = merge_command(number, head, subject, body)
-        try:
-            result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
-        except GhFailure:
-            if not self.merged_at(number, head):
-                raise
-        else:
-            if not result.returncode or not self.merged_at(number, head):
+        # Main can move between our checks and the squash. Give GitHub a moment to
+        # recompute mergeability, keeping the pin and repeating every pre-merge check.
+        for delay in (0, 1, 2):
+            if delay:
+                time.sleep(delay)
+            self.check_head(number, head, 'merge')
+            self.refuse_repeats_from_main(number, head)
+            self.refuse_unreviewed(number, head, judged)
+            red = self.main_watch.red_sha()
+            if red:
+                raise Waiting(f'main red at {red}; holding merges')
+            try:
+                result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
+            except GhFailure:
+                if not self.merged_at(number, head):
+                    raise
+                break
+            if not result.returncode:
                 return result
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,mergeable,state')
+            if live.get('headRefOid') != head:
+                return result
+            if live.get('state') == 'MERGED':
+                break
+            if live.get('state') != 'OPEN' or live.get('mergeable') != 'UNKNOWN':
+                return result
+            if classify_gh_failure(result.stderr.decode(errors='replace')) != 'other':
+                raise self.gh_failure(result, getattr(self, 'github_env', None))
+        else:
+            raise Waiting('GitHub is still computing mergeability')
         # GitHub finished the merge although the call did not: report success so the caller records it.
         print(f'{stamp()} pr {number}: the merge call failed but GitHub merged {head[:8]}; recording it',
               file=sys.stderr, flush=True)
@@ -10248,6 +10264,8 @@ class Bot:
             raise Stop('merge refused (the head moved); starting over on the next tick')
         if now.get('mergeable') == 'CONFLICTING':
             return self.conflicting(pr, state)
+        if now.get('mergeable') == 'UNKNOWN':
+            raise Waiting('GitHub is still computing mergeability')
         raise Stop(f'merge refused with the head unchanged (mergeable={now.get("mergeable")}, '
                    f'state={now.get("state")}); results kept, retrying next tick')
 

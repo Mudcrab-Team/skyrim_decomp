@@ -1124,6 +1124,20 @@ class ExportGroupTests(unittest.TestCase):
 
 
 class ReviewerTests(Replay):
+    def test_unknown_mergeability_retries_the_pinned_merge_without_another_review(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
+        github = self.w.github
+        github.merge_failures = 1
+        github.prs[7]['mergeable'] = 'UNKNOWN'
+        with mock.patch.object(pr_bot.time, 'sleep'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        merges = [args for args in github.calls if args[:2] == ['pr', 'merge']]
+        self.assertEqual(len(merges), 2)
+        self.assertEqual(merges[0], merges[1])
+        self.assertEqual(self.w.reviewers.calls, ['codex'])
+        self.assertTrue(self.w.state(self.bot, 7).get('recorded'))
+
     def test_codex_out_of_credits_is_skipped_by_every_slot_and_the_prs_wait(self):
         self.w.reviewers.codex = 'credits'
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
