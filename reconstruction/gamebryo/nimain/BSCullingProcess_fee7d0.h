@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSTScatterTableKernel_12b7770.h, an anonymous Fallout 4 sibling; through ScatterTable_feeb30.h, an anonymous Fallout 4 sibling and symbol-file names)
 // Code origin: original; written from the pinned image listing, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCullingProcess, roomSharedMap: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCullingProcess, roomSharedMap: CRASHLOGGER_PDB(59818@2026.10.24); there the map starts eight bytes earlier, with a word that ScatterTable_feeb30 does not have
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the argument is one is a guess
 // Functionfee7d0, HasObject, MarkObject, kCullingContext, unk00, a_table, a_key, a_object, seen, previous, entry, entries, context: GUESS(low); the class is a guess from roomSharedMap, which lies where this function finds its table
 // Partial declaration for this unit: other units of this class still keep their own (open R1 work).

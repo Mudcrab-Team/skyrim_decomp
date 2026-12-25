@@ -9,10 +9,12 @@
 // TESActorLocationChangeEvent::actor, ::oldLoc, ::newLoc, TESCellAttachDetachEvent::reference, ::attached, TESCombatEvent::actor, ::targetActor, ::newState, BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::impl, ::handlePolicy, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandlePolicy::GetHandleForInventoryID: SYMBOLS(tesv-2013-map); as in HandlePolicy_9ba460.h
+// HandlePolicy::unk08, ::unk10, ::unk40: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); both tables are BSTHashMap there, with unknown key and value types
+// HandleTable::pad00, ::pad08, ::capacity, ::free, ::good, ::sentinel, ::allocatorPad, ::entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSTScatterTable there, with its heap allocator
 // SkyrimVM::SendAndRelayEvent, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::ISendEventFilter: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine::Slot01, ::Slot02, ::Slot03, ::Slot04, ::Slot05, ::Slot06, ::Slot07, ::Slot08, ::Slot09, ::Slot0A, ::Slot0B, ::Slot0C, ::Slot0D, ::Slot0E, ::Slot0F, ::Slot10, ::Slot11, ::Slot12, ::Slot13, ::Slot14, ::Slot15, ::Slot16, ::Slot17, ::Slot18, ::Slot19, ::Slot1A, ::Slot1B, ::Slot1C, ::Slot1D, ::Slot1E, ::Slot1F, ::Slot20, ::Slot21, ::Slot22, ::Slot23, ::Slot25, ::Slot26, ::Slot27, ::Slot28, ::Slot29, ::Slot2A, ::Slot2B, ::Slot2C: GUESS(low); placeholders for slots not used here
-// ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, HandlePolicy::unk08, SkyrimVM::unk0218, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
+// ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandleTable, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, SkyrimVM::unk0218, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
 // g_eventName1991f40: GUESS(low); text of the image, not copied here
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -84,8 +86,8 @@ public:
 
 void ReportMissingEventName();
 
-// A script event name. The test for a missing name is a guess taken over from the merged script event units: it folds away when
-// the text is an array.
+// A script event name. What the test for a missing name does is a guess taken over from the merged script event units; that the
+// constructor has one is not: the test folds away when the text is an array, yet the event functions compare equal only with it.
 class ScriptEventName : public BSFixedString
 {
 public:
@@ -224,6 +226,20 @@ namespace SkyrimScript
 {
     struct StatsEvent;
 
+    // The layout of an engine hash table; what the handle policy keeps in its two tables is not known.
+    struct HandleTable
+    {
+        std::uint64_t pad00;         // 00
+        std::uint32_t pad08;         // 08
+        std::uint32_t capacity;      // 0C
+        std::uint32_t free;          // 10
+        std::uint32_t good;          // 14
+        const void*   sentinel;      // 18
+        std::uint64_t allocatorPad;  // 20
+        void*         entries;       // 28
+    };
+    static_assert(sizeof(HandleTable) == 0x30, "HandleTable size");
+
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
     public:
@@ -235,8 +251,11 @@ namespace SkyrimScript
         BSScript::VMHandle GetHandleForObject(BSScript::VMTypeID a_typeID, const void* a_srcData) const override;
         void               Function9ba4a0();
 
-        std::uint8_t unk08[0x68];  // 08
+        std::uint64_t unk08;  // 08
+        HandleTable   unk10;  // 10
+        HandleTable   unk40;  // 40
     };
+    static_assert(sizeof(HandlePolicy) == 0x70, "HandlePolicy size");
 }
 
 // The allocation context the script machine works under.

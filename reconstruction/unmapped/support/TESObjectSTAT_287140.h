@@ -5,19 +5,27 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_6_o2.cpp:159 (similar body: TESObjectSTAT::TESObjectSTAT, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // ConcreteFormFactory<TESObjectSTAT, 34>, TESObject, TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB (59818@2026.10.24) calls this address TESObjectSTAT::Create, and the image has it in the second slot of the factory
-// TESObjectSTAT::operator new, a_size, a_rhs, TESBoundObject::unk20, TESModelTextureSwap::unk08, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
-// TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide, here one byte and three unknown ones
+// TESObjectSTAT::operator new, a_size, a_rhs, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
+// NiNPShortPoint3, ::x, ::y, ::z, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, ::boundMax, TESBoundObject::boundData, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource, BSResource::ID, TESModelTextureSwap::AlternateTexture, ::model, ::textures, ::addons, ::numTextures, ::numAddons, ::pad24, ::alternateTextures, ::numAlternateTextures, ::pad34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first six members belong to its base TESModel there
+// TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide; here it is one byte and three unknown ones, because the constructor clears them apart and compares equal only that way
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/ConcreteFormFactory.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSMaterialObject;
+
+namespace BSResource
+{
+    struct ID;
+}
 
 constexpr FormType kStaticFormType = static_cast<FormType>(34);
 
@@ -25,21 +33,48 @@ class TESObject : public TESForm
 {
 };
 
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+
 class TESBoundObject : public TESObject
 {
 public:
+    // The corners of the object's bounding box.
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+    static_assert(sizeof(BOUND_DATA) == 0xC, "BOUND_DATA size");
+
     TESBoundObject();
 
-    std::uint8_t unk20[0x10];  // 20
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t pad2C;      // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
+// The members of the model base are declared here with those of the texture swap.
 class TESModelTextureSwap : public BaseFormComponent
 {
 public:
+    struct AlternateTexture;
+
     TESModelTextureSwap();
 
-    std::uint8_t unk08[0x30];  // 08
+    BSFixedString     model;                 // 08
+    BSResource::ID*   textures;              // 10
+    std::uint32_t*    addons;                // 18
+    std::uint16_t     numTextures;           // 20
+    std::uint16_t     numAddons;             // 22
+    std::uint32_t     pad24;                 // 24
+    AlternateTexture* alternateTextures;     // 28
+    std::uint32_t     numAlternateTextures;  // 30
+    std::uint32_t     pad34;                 // 34
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
