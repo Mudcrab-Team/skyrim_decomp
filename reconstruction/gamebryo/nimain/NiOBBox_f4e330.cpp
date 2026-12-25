@@ -9,10 +9,11 @@
 // 0xf4e4d0 NiOBBox::TestIntersection
 // CI hash: 0xf4e4d0 ?TestIntersection@NiOBBox@@QEAAHAEBVNiPoint3@@0@Z
 // Adapted bodies: both follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: NiAbs is treated as adapted; the sibling sources cited in this header have a body of the same shape.
+// Adapted bodies: NiAbs follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_b_f2.cpp:103 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_8_f2.cpp:203 resembles NiAbs (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
+// The sources cited next have a body of the same shape as NiAbs.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:3681
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:3500
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_8_f2.cpp:203
 #include "NiOBBox_f4e330.h"
 
 #include <cfloat>

@@ -5,42 +5,24 @@
 // TESFile, AddMaster, AddMasters, fileName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSSimpleList_197260.h
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in bscore/AutoMemContext.h
-// MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/MemoryManager.h
-// masters, recordFlags, kMaster, fileOffset, CloseTES, Duplicate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddToDataHandler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); cited in FreeFunction_1c7420.h
-// OpenMode, kOpenRead, kMasterListContext, unk000, unk15C, unk2AC, unk43C, unk450: GUESS(low) STANDIN
-// Adapted bodies: operatornew (operator new) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_f4.cpp:208
+// masters, recordFlags, kMaster, fileOffset, Duplicate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kMasterListContext, unk000, unk15C, unk2AC, unk43C, unk450: GUESS(low) STANDIN
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSimpleList_197260.h"
-#include "../../bscore/MemoryManager.h"
 
 class TESFile
 {
 public:
-    // How the file is opened; only the first mode is used here.
-    enum OpenMode : std::uint32_t
-    {
-        kOpenRead = 0
-    };
-
     enum RecordFlag : std::uint32_t
     {
         kMaster = 1 << 0
     };
 
-    TESFile(const char* a_path, const char* a_fileName, std::uint32_t a_bufferSize, OpenMode a_mode,
-            TESFile* a_parent);  // callee at 0x1c9b20
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    bool CloseTES(bool a_force);                      // callee at 0x1cac40
-    void AddToDataHandler();                          // callee at 0x1cc730
-    TESFile* Duplicate(std::uint32_t a_cacheSize);    // callee at 0x1ce7e0, the copy for the calling thread
+    TESFile* Duplicate(std::uint32_t a_cacheSize);  // callee at 0x1ce7e0, the copy for the calling thread
 
     void AddMaster(const char* a_fileName);  // callee at 0x1cbd60
     bool AddMasters(BSSimpleList<TESFile*>* a_files);

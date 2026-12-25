@@ -11,8 +11,8 @@
 // Instance: SYMBOLS(fo4-pdb); declared in bscore/MemoryManager.h
 // m_pkSingleInterpolator: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk38, a_bytes, a_destination, a_cloning: GUESS(low) STANDIN
-// Adapted bodies: GetManagerControlled is treated as adapted; the sibling sources cited in this header have a body of the same shape.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_f2.cpp:133
+// Adapted bodies: GetManagerControlled follows momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c298c0.cpp:1 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_f2.cpp:133 resembles GetManagerControlled (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
 #pragma once
 
 #include <cstddef>
