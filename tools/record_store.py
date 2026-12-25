@@ -17,7 +17,7 @@ record adds only itself. Every reader goes through `read_bytes`, `read_text`,
     python3 tools/record_store.py pack [--root DIR]      fold loose records into shards
                                   [--at-least N]        only in a build with N or more of them
     python3 tools/record_store.py unpack [--root DIR]    write every record out as a loose file
-    python3 tools/record_store.py verify [--root DIR]    shards are canonical, no loose duplicates
+    python3 tools/record_store.py verify [--root DIR]    shards are readable, entries in the right shard, LF text
     python3 tools/record_store.py dump NAME [--root DIR] print one record
 """
 import argparse
@@ -321,17 +321,18 @@ def _fold_pack(build, pack, group):
         loose.unlink()
 
 
-def _tracked(root):
-    """Repo-relative paths under reports/ that git has in its index; none outside a git checkout."""
+def tracked_reports(root):
+    """Repo-relative paths under reports/ that git has in its index, or None outside a git checkout."""
     done = subprocess.run(['git', '-C', str(root), 'ls-files', '-z', '--', 'reports'], capture_output=True)
-    return set() if done.returncode else set(done.stdout.decode().split('\0'))
+    return None if done.returncode else set(done.stdout.decode().split('\0'))
 
 
 def fold(root, rel_names):
     """Settle the record files among repo-relative `rel_names` for a commit.
 
     While a build holds fewer than FOLD_AT loose records they are committed as they are. At FOLD_AT every
-    loose record of that build goes into its shard. Returns the paths to commit: names that are not
+    loose record of that build goes into its shard. In a git checkout only the named and the tracked
+    records count and are folded: an untracked stray that nothing recorded stays where it is. Returns the paths to commit: names that are not
     records, loose files that stay, shards, and tracked loose files that were removed. A loose file that
     equals its packed copy is dropped without touching the shard, so re-recording identical evidence
     leaves the tree unchanged.
@@ -344,11 +345,15 @@ def fold(root, rel_names):
             out.append(rel)
         else:
             groups.setdefault(found[0], {})[found[1]] = rel
-    tracked = _tracked(root) if groups else set()
+    index = tracked_reports(root) if groups else None
+    tracked = index or set()
     for build, named in groups.items():
         loose = loose_records(build)
-        flush = len(loose) >= FOLD_AT
-        folded = {**named, **({n: p.relative_to(root).as_posix() for n, p in loose.items()} if flush else {})}
+        ours = {n: p.relative_to(root).as_posix() for n, p in loose.items()}
+        if index is not None:
+            ours = {n: rel for n, rel in ours.items() if n in named or rel in index}
+        flush = len(ours) >= FOLD_AT
+        folded = {**named, **(ours if flush else {})}
         by_pack = {}
         for name in folded:
             by_pack.setdefault(pack_path(build, name), []).append(name)

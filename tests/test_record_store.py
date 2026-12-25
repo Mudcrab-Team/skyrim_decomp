@@ -180,6 +180,20 @@ class RecordStoreTests(unittest.TestCase):
         self.assertEqual(rs.loose_records(self.build), {})
         subprocess.run(['git', '-C', str(self.root), 'add', '--', *out], check=True, capture_output=True)
 
+    def test_a_full_fold_leaves_an_untracked_record_that_was_not_named(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rs.pack_build(self.build)
+        subprocess.run(['git', '-C', str(self.root), 'add', 'reports'], check=True, capture_output=True)
+        (self.build / '0x1000.json').write_text('{"a": "stray"}\n', newline='\n')
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        names = ['reports/b1/0x1001.json']
+        with mock.patch.object(rs, 'FOLD_AT', 2):
+            self.assertEqual(rs.fold(self.root, names), names)  # the stray does not count towards FOLD_AT
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            self.assertEqual(rs.fold(self.root, names), ['reports/b1/packs/match-000.xz'])
+        self.assertEqual(list(rs.loose_records(self.build)), ['0x1000.json'])
+        self.assertEqual(rs.load_shard(self.build / 'packs/match-000.xz')['0x1000.json'], self.files['0x1000.json'])
+
     def test_fold_of_identical_text_leaves_the_shard_untouched(self):
         rs.pack_build(self.build)
         pack = self.build / 'packs/match-000.xz'
