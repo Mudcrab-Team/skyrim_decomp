@@ -550,9 +550,20 @@ class CensorTests(unittest.TestCase):
             self.assertNotIn(body, bot_status.censor(f'429 rate limit for {prefix}{body} reached'), prefix)
         plain = 'the org-wide limit: Bearer authentication failed'
         self.assertEqual(bot_status.censor(plain), plain)
-        for spelled in ('user-', 'acct_', 'req_', 'x-api-key: ', '?key=', 'Bearer: '):
+        for spelled in ('user-', 'acct_', 'req_', 'x-api-key: ', '?key=', 'Bearer: ', 'api_key=', 'access_token=',
+                        'OPENAI_API_KEY=', 'apiKey: ', '{"api_key": "', '{\\"key\\":\\"', 'password=', 'client_secret='):
             self.assertNotIn('A1b2C3d4E5f6G7h8I9', bot_status.censor(f'429 at {spelled}A1b2C3d4E5f6G7h8I9'), spelled)
-        self.assertNotIn('123456789012', bot_status.censor("quota for 'project_number:123456789012'"))
+        for gap in ('', ' '):
+            self.assertNotIn('123456789012', bot_status.censor(f"quota for 'project_number:{gap}123456789012'"))
+        for plain in ('invalid token: unexpected_end_of_input', 'API key: authentication_failed_error'):
+            self.assertEqual(bot_status.censor(plain), plain)
+
+    def test_no_error_text_can_close_the_hidden_row(self):
+        for closing in ('-->', '---->>', '--!>'):
+            row = dict(name='mini', login='boss', running='a' * 40, started=0, state='ok', error=f'{closing} ask @someone')
+            hidden = bot_status.render(row, 0).splitlines()[-1]
+            self.assertEqual(hidden.count('>'), 1, closing)
+            self.assertEqual(json.loads(bot_status.MARK.fullmatch(hidden)[1]), row)
 
 
 class WatcherTests(unittest.TestCase):

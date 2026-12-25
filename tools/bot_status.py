@@ -72,14 +72,18 @@ def censor(text, roots=(), limit=200):
             text = re.sub(re.escape(spelled) + r'(?=[\\/\s\'",;:)]|$)', '~/_', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:)?[\\/]+(?:Users|home)[\\/]+[^\\/\'",;:<>|]+(?=[\\/])', '~', text)
     text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+|\b(?:AIza|ya29\.|eyJ)[\w.-]{16,}|\b(?:org|proj|user|acct|req)[-_][A-Za-z0-9]{16,}'
-                  r'|(?<=\bBearer )\S{20,}|(?<=\bproject_number:)\d+', '<token>', text, flags=re.I)
-    text = re.sub(r'\b((?:key|token|bearer)["\']?\s*[:=]\s*["\']?)[\w.~+/-]{16,}', r'\1<token>', text, flags=re.I)
+                  r'|(?<=\bBearer )\S{20,}', '<token>', text, flags=re.I)
+    # The name may be part of a longer one (`api_key`, `OPENAI_API_KEY`); lower-case words are an error code, not a key.
+    named = r'(?<![A-Za-z0-9])((?:%s)\\?["\']?\s*[:=]\s*\\?["\']?)'
+    text = re.sub(named % '(?:api|access|auth|refresh)?(?:key|token)|bearer|secret'
+                  + r'(?!(?-i:[a-z]+(?:[_-][a-z]+)+)(?![\w.~+/-]))[\w.~+/-]{16,}', r'\1<token>', text, flags=re.I)
+    text = re.sub(named % 'password|passwd|project_number' + r'[^\s"\'\\,;)}]+', r'\1<token>', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:|~)?[\\/][^\s\'",;)]+', '<path>', text)
     text = re.sub(r'[^\s@]+@[^\s@]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{1,4}\b',
                   '<address>', text)
     text = re.sub(r'\b[0-9a-fA-F]{16,}\b', lambda m: m[0][:10], text)
     text = re.sub(r'[`<>|]', lambda m: {'`': "'", '|': '/'}.get(m[0], m[0]), text)
-    return text[:limit].replace('-->', '')
+    return re.sub(r'--+!?>+', '', text[:limit])
 
 
 def link(sha):
@@ -207,7 +211,9 @@ def render(row, now):
     lines += [f'| Checked in | {utc(now)} |', '']
     if row.get('work'):
         lines += [f'The hour before {row["work_at"]}:', '', *map(work_line, row['work']), '']
-    lines += [f'<!-- bot-status v1 {json.dumps(row, sort_keys=True)} -->']
+    # Without a `>` no text in the row can close the comment early; `json.loads` gives it back.
+    hidden = json.dumps(row, sort_keys=True).replace('>', '\\u003e')
+    lines += [f'<!-- bot-status v1 {hidden} -->']
     return '\n'.join(lines)
 
 
