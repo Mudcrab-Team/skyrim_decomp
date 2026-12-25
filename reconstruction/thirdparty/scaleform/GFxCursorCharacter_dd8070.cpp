@@ -1,0 +1,26 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// 0xdd8070 GFxCursorCharacter::GetCursorType
+// CI hash: 0xdd8070 ?GetCursorType@GFxCursorCharacter@@QEAAIXZ
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+#include "GFxCursorCharacter_dd8070.h"
+
+// Which mouse cursor the clip wants.
+std::uint32_t GFxCursorCharacter::GetCursorType()
+{
+    GASEnvironment* env = FindEnvironment();
+    GASValue        useHandCursor;
+    if (env && HasButtonEvents()) {
+        if (asObject) {
+            FindMember(&env->stringContext, env->stringContext.globalContext->GetBuiltin(kUseHandCursor), &useHandCursor);
+        } else if (__proto__) {
+            __proto__->FindMember(&env->stringContext, env->stringContext.globalContext->GetBuiltin(kUseHandCursor), &useHandCursor);
+        }
+        if (useHandCursor.ToBool(env)) {
+            return kHand;
+        }
+    }
+    return kArrow;
+}
