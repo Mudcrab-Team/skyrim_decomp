@@ -2,12 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x6a6cb0 (skyrim_shared/actors/Character_6a6cb0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner6ae5c0, Function6ae5c0, Function6ae3e0, Value6ae5c0, Function3937d0, unk00, holder38, data, a_arg, a_value: GUESS(low)
-// DataA549320, Function549320, Obj549320: from unmapped/support/Obj549320.h, labelled there
-// Objeb1100: from unmapped/support/Objeb1100.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// event_source_send, BSAutoLock: from leaves/BSTEventSource.h, labelled there
-// GetEntries, Holder6a6cb0, Unk_02, NiPointer, Object6a6cb0, _ptr, count, index, lock: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
+// DataA549320, Function549320, Obj549320: from unmapped/support/Obj549320.h; Objeb1100: from unmapped/support/Objeb1100.h; AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock: from bscore/BSSpinLock.h; event_source_send, BSAutoLock: from leaves/BSTEventSource.h; GetEntries, Holder6a6cb0, Unk_02, NiPointer, Object6a6cb0, _ptr, count, index, lock: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
 // context, found, held, object, query, result, target, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
