@@ -16,29 +16,19 @@
 BSScript::ByteCode::Argument::Argument(const Argument& a_rhs)
 {
     type = a_rhs.type;
-    std::memset(value, 0, sizeof(value));
+    std::memset(&value, 0, sizeof(value));
     switch (type) {
     case Identifier:
     case String:
-        ::new (value) BSFixedString(*reinterpret_cast<const BSFixedString*>(a_rhs.value));
+        ::new (&value.pooled) BSFixedString(a_rhs.value.pooled);
         break;
     case None:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
-        break;
     case Integer:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
-        break;
     case Float:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
-        break;
     case Boolean:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
-        break;
     case Local:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
-        break;
     case Member:
-        *reinterpret_cast<int*>(value) = *reinterpret_cast<const int*>(a_rhs.value);
+        value.integer = a_rhs.value.integer;
         break;
     }
 }

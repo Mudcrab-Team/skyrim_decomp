@@ -5,6 +5,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x246c20 (reconstruction/unmapped/support/LipSynchAnimDB_246c20.cpp) and of 0x51eea0 (reconstruction/unmapped/support/FreeFunction_51eea0.cpp).
 // 0x51fc10 Owner51fc10::Function51fc10
 // CI hash: 0x51fc10 ?Function51fc10@Owner51fc10@@QEAAXPEAUResourceEntry246c20@@@Z
+// CASCtrl: SYMBOLS(tesv-2013-map)
 #include "Owner51fc10.h"
 
 // Puts a load request back into the pool. It does the same as Function51eea0 and serves an entry whose load is cancelled.

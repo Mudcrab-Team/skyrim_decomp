@@ -4,11 +4,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function13ebb50, Records13ebb50, Convert13ebb50, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebb50: GUESS(low) STANDIN; only the size and the start values are known
-// Fields13ebb50, fields, unk00, Reallocate_1403a80, Grow_13f6210, LengthError_1404300: GUESS(low)
+// fields, Reallocate_1403a80, Grow_13f6210, LengthError_1404300: GUESS(low)
 // JsonFieldExtractors1 types: GUESS(low) STANDIN; declared in unmapped/support/FreeFunction_13e9ed0.h
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
 // Items13e9ed0, JsonReadArray_13f1f30: from unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// Fields13ebb50, unk00: GUESS(low) STANDIN; only the size is known, its constructor is not reconstructed here
 #pragma once
 
 #include <cstddef>

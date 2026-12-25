@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function13ea9e0, Records13ea9e0, Convert13ea9e0, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ea9e0: GUESS(low) STANDIN; only the size and the start values are known
-// Block13ea9e0, begin, end, capacityEnd, Clear, Text13ea9e0, Room, inlineText, length, text, list, Reallocate_14034f0, Grow_13f5750, LengthError_1404240: GUESS(low)
+// Block13ea9e0, begin, end, capacityEnd, Text13ea9e0, Room, inlineText, length, text, list, Reallocate_14034f0, Grow_13f5750, LengthError_1404240: GUESS(low)
 // JsonFieldExtractors1 types: GUESS(low) STANDIN; declared in unmapped/support/FreeFunction_13e9ed0.h
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, last, result: GUESS(low) STANDIN; placeholder names
 // HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
@@ -25,11 +25,8 @@ struct Block13ea9e0
         begin(nullptr),
         end(nullptr),
         capacityEnd(nullptr)
-    {}
-
-    // Empties the block without giving it back.
-    inline void Clear()
     {
+        // An empty block ends where it begins.
         char*& last = end;
         last = begin;
     }
@@ -48,7 +45,6 @@ struct Text13ea9e0
         length(0)
     {
         inlineText[0] = 0;
-        heap.Clear();
     }
 
     Block13ea9e0    heap;              // 00

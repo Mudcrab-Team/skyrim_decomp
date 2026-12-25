@@ -5,8 +5,9 @@
 // LoadEntry_5148a0, ReleaseArgs: GUESS(low); LoadEntry_5148a0 has the role of BSResource::EntryDBBase's load member
 // a_args, a_db, a_entry, a_name, a_pool, a_state, args, ctrl, current, error, expected, locked, old, refs, slot, spinCount, state, unlocked: GUESS(low) STANDIN; placeholder names
 // Entry_513730, Function513730, Pool_513730, Sleep, clearName_513730, entries, first, name, next, release_513730, second, slots: from unmapped/support/FreeFunction_513730.h, labelled there
-// CASCtrl, ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
+// ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
 // Node514ca0, Obj514ca0, Queue514ca0: from unmapped/support/Obj514ca0.h, labelled there
+// CASCtrl, BSResource::EntryDBBase: SYMBOLS(tesv-2013-map)
 #pragma once
 #include <cstddef>
 #include "FreeFunction_513730.h"

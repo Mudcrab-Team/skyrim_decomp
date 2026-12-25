@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-// The inventory menu row that publishes one magic entry to the movie.
+// The data of one magic item, published to the movie.
 // Declared here because main's partial MagicItemData declarations lack the row base and the movie object filled here.
 class MagicItemData : public StandardItemDataBase
 {

@@ -7,7 +7,7 @@
 #pragma once
 #include "MainMenu_57e180.h"
 
-// The menu that binds the login screen callbacks.
+// A menu that binds callbacks for its movie.
 class Owner95c820
 {
 public:

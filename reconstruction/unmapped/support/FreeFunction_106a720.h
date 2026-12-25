@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; unmapped/support/FreeFunction_14fd90.h labelled there; fo4-pdb symbol names).
 // Code origin: adapted from this project's reconstruction of 0x14fd90 (reconstruction/unmapped/support/FreeFunction_14fd90.h); sizes from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Key, pNext: SYMBOLS(fo4-pdb) STANDIN
 // Function106a720, ScatterTable106a720, BSTScatterTableEntry106a720, unk08, unk00, uiSize, uiFree, uiLastFree, pSentinel, unk18, pTable, GetNewEntry: GUESS(low)
 // a_table, i, pCandidate, pDest, pEntry, pHome, pInit, pNew, pNewTable, pOldTable, pPrev, uiDestHash, uiFreeCount, uiHash, uiMask, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names

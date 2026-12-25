@@ -3,11 +3,12 @@
 // Code origin: adapted from this project's reconstruction of 0x246c20 (reconstruction/unmapped/support/LipSynchAnimDB_246c20.h); layout from the pinned image listing.
 // Functionfd4e50, Ownerfd4e50, ReleaseQueuefd4e50, lists, flushIndex, unk304, unk000, unk430, releaseQueue, argsPool: GUESS(low)
 // LoadEntry_fd4ce0, ReleaseArgs: GUESS(low)
-// LoadEntry_fd4ce0 has the role of LipSynchAnimDB::DecompressTask in the CrashLogger PDB
+// LipSynchAnimDB, LipSynchAnimDB::DecompressTask: CRASHLOGGER_PDB(59818@2026.10.24); LoadEntry_fd4ce0 has the same role
 // a_args, a_entry, a_name, a_pool, a_state, args, ctrl, current, error, expected, locked, old, refs, slot, spinCount, state, unlocked: GUESS(low) STANDIN; placeholder names
 // Entryfd47d0, Functioneb1100, Functionfd47d0, Poolfd47d0, Sleep, entries, freeIndex, freeList: from unmapped/support/FreeFunction_fd47d0.h, labelled there
-// CASCtrl, Push, ResourceEntry246c20, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/LipSynchAnimDB_246c20.h, labelled there
+// Push, ResourceEntry246c20, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/LipSynchAnimDB_246c20.h, labelled there
 // Node664e40, QueueSet51fe80: from unmapped/support/QueueSet51fe80.h, labelled there
+// CASCtrl: SYMBOLS(tesv-2013-map)
 #pragma once
 #include <cstddef>
 #include "FreeFunction_fd47d0.h"

@@ -5,6 +5,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp) and of 0x507c50 (reconstruction/unmapped/support/FreeFunction_507c50.cpp).
 // 0x5095b0 Function5095b0
 // CI hash: 0x5095b0 ?Function5095b0@@YAXPEAUEntryDB5095b0@@PEAUResourceEntry50ee90@@@Z
+// CASCtrl, BSResource::EntryDBBase: SYMBOLS(tesv-2013-map)
 #include "FreeFunction_5095b0.h"
 
 // Puts a load request back into the pool. It does the same as Function507c50 and serves an entry whose load is cancelled.

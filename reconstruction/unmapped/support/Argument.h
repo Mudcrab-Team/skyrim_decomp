@@ -3,14 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::ByteCode::Argument: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadBitStream, SkipBitStream, WriteBitStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// type, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Type, None, Identifier, String, Integer, Float, Boolean, Local, Member, IsString: GUESS(low); as in the momusdigital/f4_decomp code that the units of this class name
+// integer, number, bits, pooled, text, Stored: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// Type, type, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// None, Identifier, String, Integer, Float, Boolean, Local, Member, IsString: GUESS(low); as in the momusdigital/f4_decomp code that the units of this class name
 // BitWriter14a3b10, Function14a3b10, ReadBits, SkipBits, a_source, a_bits: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSFixedString.h"
 #include "FreeFunction_14a3ab0.h"
 
 // Stands for the packed bit stream that arguments are written to.
@@ -46,6 +49,8 @@ namespace BSScript
 {
 namespace ByteCode
 {
+// The value sits four bytes into the operand, so the class is packed to four.
+#pragma pack(push, 4)
 // One operand of a compiled script: a kind and its stored value.
 class Argument
 {
@@ -75,9 +80,23 @@ public:
     static void SkipBitStream(BitReader14a3ab0& a_source, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);
     static void WriteBitStream(BitWriter14a3b10& a_dest, const Argument& a_argument, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);
 
-    Type type;      // 00
-    char value[8];  // 04
+    // What an operand stores; the kind says which member is in use.
+    union Stored
+    {
+        Stored() {}
+        ~Stored() {}
+
+        std::int32_t  integer;  // Integer, Boolean, Local, Member
+        float         number;   // Float
+        std::uint32_t bits;     // Float as it is read from the stream
+        BSFixedString pooled;   // Identifier, String
+        const char*   text;     // the pooled pointer in pooled, as it is read from the stream
+    };
+
+    Type  type;   // 00
+    Stored value;  // 04
 };
+#pragma pack(pop)
 }
 }
 

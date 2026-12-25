@@ -5,6 +5,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x14fd90 (reconstruction/unmapped/support/FreeFunction_14fd90.cpp).
 // 0x106a720 Function106a720
 // CI hash: 0x106a720 ?Function106a720@@YAXPEAUScatterTable106a720@@@Z
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in bscore/MemoryManager.h
 #include "FreeFunction_106a720.h"
 
 // Doubles the hash table and reinserts every used entry.

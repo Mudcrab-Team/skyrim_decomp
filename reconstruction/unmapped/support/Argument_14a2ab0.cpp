@@ -18,21 +18,21 @@ bool BSScript::ByteCode::Argument::operator==(const Argument& a_rhs) const
         switch (type) {
         case Identifier:
         case String:
-            result = *reinterpret_cast<const std::int64_t*>(value) == *reinterpret_cast<const std::int64_t*>(a_rhs.value);
+            result = value.pooled.value == a_rhs.value.pooled.value;
             break;
         case Boolean:
-            result = (*reinterpret_cast<const int*>(value) != 0) == (*reinterpret_cast<const int*>(a_rhs.value) != 0);
+            result = (value.integer != 0) == (a_rhs.value.integer != 0);
             break;
         case Integer:
         case Local:
         case Member:
-            result = *reinterpret_cast<const int*>(value) == *reinterpret_cast<const int*>(a_rhs.value);
+            result = value.integer == a_rhs.value.integer;
             break;
         case None:
             result = true;
             break;
         case Float:
-            result = *reinterpret_cast<const float*>(value) == *reinterpret_cast<const float*>(a_rhs.value);
+            result = value.number == a_rhs.value.number;
             break;
         }
     }

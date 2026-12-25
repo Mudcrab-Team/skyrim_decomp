@@ -21,9 +21,8 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument& a_out, BitReader14a3a
     a_out.type = type;
     if (!IsString(type)) {
         if (IsString(previous)) {
-            reinterpret_cast<BSFixedString*>(a_out.value)->~BSFixedString();
+            a_out.value.pooled.~BSFixedString();
         }
-        std::uint32_t& value = *reinterpret_cast<std::uint32_t*>(a_out.value);
         switch (type) {
         case None:
             break;
@@ -45,31 +44,31 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument& a_out, BitReader14a3a
             } else {
                 result = magnitude >> 1;
             }
-            value = result;
+            a_out.value.integer = result;
             break;
         }
         case Float:
-            value = static_cast<std::uint32_t>(ReadBits<32>(a_source));
+            a_out.value.bits = static_cast<std::uint32_t>(ReadBits<32>(a_source));
             break;
         case Boolean:
-            value = static_cast<std::uint32_t>(Function14a3ab0(&a_source, 1));
+            a_out.value.integer = static_cast<std::int32_t>(Function14a3ab0(&a_source, 1));
             break;
         case Local:
-            value = static_cast<std::uint32_t>(Function14a3ab0(&a_source, a_localVarBits));
+            a_out.value.integer = static_cast<std::int32_t>(Function14a3ab0(&a_source, a_localVarBits));
             break;
         case Member:
-            value = static_cast<std::uint32_t>(Function14a3ab0(&a_source, a_memberVarBits));
+            a_out.value.integer = static_cast<std::int32_t>(Function14a3ab0(&a_source, a_memberVarBits));
             break;
         default:
             success = false;
         }
     } else {
-        std::uint64_t storage = ReadBits<62>(a_source) << 2;
-        const BSFixedString& string = reinterpret_cast<const BSFixedString&>(storage);
+        Argument::Stored read;
+        read.text = reinterpret_cast<const char*>(ReadBits<62>(a_source) << 2);
         if (IsString(previous)) {
-            reinterpret_cast<BSFixedString*>(a_out.value)->Copy(string);
+            a_out.value.pooled.Copy(read.pooled);
         } else {
-            ::new (a_out.value) BSFixedString(string);
+            ::new (&a_out.value.pooled) BSFixedString(read.pooled);
         }
     }
     return success;
