@@ -6,7 +6,7 @@
 // Chunk, Reserve, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, count: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiFixedAllocator_eb07d0: STANDIN GUESS(low); partial view of NiFixedAllocator (gamebryo/nimain/NiFixedAllocator_eb0530.h): what the code uses
 // The places of m_kCriticalSection and the chunk alignment of 4 were read from the pinned image
-// Functioneacb50, unk00, unk09, unk0A, unk0C, unk40: GUESS(low); names chosen here
+// Functioneacb50, unk09, unk0A, unk0C, unk40: GUESS(low); names chosen here
 // CalleeEACAF0: from bscore/NiStandardAllocator_eaf760.h, labelled there
 // AddChunk, chunk: GUESS(low)
 // CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there

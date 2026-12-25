@@ -35,7 +35,7 @@ void Functionfc9dd0(ModelHandle_fc9dd0& arHandle, const ModelArgs_fc9dd0& arArgs
             if (pEntry->IsValid()) {
                 _InterlockedCompareExchange(&pEntry->lUserFlags, 2, 1);  // changes the shared value only when nobody else did
             }
-            _mm_mfence();  // full memory fence instruction
+            _mm_mfence();  // full memory fence
             return;
         case 1:
             kSleeper.DoSleep();

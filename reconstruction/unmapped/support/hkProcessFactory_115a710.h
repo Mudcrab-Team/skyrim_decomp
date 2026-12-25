@@ -17,11 +17,11 @@ struct ProcessIdPair_115a710
     // Returns the name without the flag bit.
     char const* Name() const
     {
-        return reinterpret_cast<char const*>(reinterpret_cast<std::uintptr_t>(name) & ~std::uintptr_t(1));
+        return reinterpret_cast<char const*>(name & ~std::uintptr_t(1));
     }
 
-    char const*   name;      // 00
-    std::uint64_t unk08[2];  // 08
+    std::uintptr_t name;      // 00
+    std::uint64_t  unk08[2];  // 08
 };
 
 // What the code uses of hkProcessFactory: m_name2creationFunctionData, m_name2creationFunctionCount and m_criticalSection; the unknown members only keep the places.

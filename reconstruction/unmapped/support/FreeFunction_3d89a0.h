@@ -7,7 +7,7 @@
 // Obj4a67c0, Function4a67c0: from unmapped/support/Obj4a67c0.h, labelled there
 // Reset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // unkA2: GUESS(low)
-// Obj3de840_174c540, g_unk31e07a0, g_unk31e0850: GUESS(low) STANDIN; names as main has them (unmapped/support/Obj3de840_174c540.h), a second partial view of the class, because main keeps its first 0x68 bytes as one block
+// Obj3de840_174c540, g_unk31e07a0, g_unk31e0850: GUESS(low) STANDIN; names as main has them (unmapped/support/Obj3de840_174c540.h), a second partial view of the class, because main keeps its leading members as one block
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, Free, data, size: from bscore/BSTArray.h, labelled there
 #pragma once
 

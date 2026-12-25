@@ -26,7 +26,7 @@ public:
     virtual ~Object_7d9aa0();  // 00
 };
 
-// Partial view of the class main declares in TESObjectCELL_2be420.h: only the destructor called here.
+// Partial view of the class that main declares (TESObjectCELL_2be420.h): only the destructor called here.
 class Unk21A05D8
 {
 public:

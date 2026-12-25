@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkFloatParseUtil_cc1ba0.h; unmapped/support/FreeFunction_202480.h; bshavok/hkStringBuf_aad430.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkFloatParseUtil_cc1ba0.h; unmapped/support/FreeFunction_202480.h, labelled there; main's hkStringBuf declaration).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionb329d0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
@@ -7,8 +7,8 @@
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // hkStringBuf: from bshavok/hkFloatParseUtil_cc1ba0.h, labelled there
 // g_memory20bce00, vtbl, freeBuffer: from unmapped/support/FreeFunction_202480.h, labelled there
-// hkStringBuf_b329d0: GUESS(low) STANDIN; partial view of hkStringBuf (bshavok/hkStringBuf_aad430.h), which lacks the default constructor and the destructor
-// data, size, capacityAndFlags, inlineChars: GUESS(low); as bshavok/hkStringBuf_aad430.h names them
+// hkStringBuf_b329d0: GUESS(low) STANDIN; partial view of hkStringBuf (main's declaration), which lacks the default constructor and the destructor
+// data, size, capacityAndFlags, inlineChars: GUESS(low); as main's hkStringBuf declaration names them
 // kOwnStorage, kCapacityMask, buffer, text, g_text19bb100: GUESS(low); names chosen here
 #pragma once
 
@@ -17,7 +17,7 @@
 #include "../../bshavok/hkFloatParseUtil_cc1ba0.h"
 #include "FreeFunction_202480.h"
 
-// Partial view of hkStringBuf (bshavok/hkStringBuf_aad430.h): a text that starts in its own characters and may move to the heap.
+// Partial view of hkStringBuf: a text that starts in its own characters and may move to the heap.
 class hkStringBuf_b329d0
 {
 public:
