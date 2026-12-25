@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpHeightFieldAgent: EXE_RTTI
-// shape, sphereCount, ids, a_bodyA, a_manager: GUESS(low)
+// shape, sphereCount, a_bodyA, a_manager: GUESS(low)
 #pragma once
 
 #include "hkpSphereShape.h"

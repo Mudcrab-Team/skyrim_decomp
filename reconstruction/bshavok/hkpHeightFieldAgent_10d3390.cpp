@@ -18,9 +18,7 @@ hkpHeightFieldAgent::hkpHeightFieldAgent(const hkpCdBody& a_bodyA, const hkpCdBo
         // the shared declaration of the call is not const
         hkpShape* const    shape = const_cast<hkpShape*>(a_bodyA.shape);
         const std::int32_t sphereCount = static_cast<hkpSphereRepShape*>(shape)->GetNumCollisionSpheresImpl();
-        hkArray<std::uint16_t>& ids = contactPointIds;
-        hkArrayResize::Reserve(ids, sphereCount);
-        hkArrayResize::Fill(ids._data + ids._size, sphereCount - ids._size, kInvalidContactPoint);
-        ids._size = sphereCount;
+        hkArrayResize::Reserve(contactPointIds, sphereCount);
+        hkArrayResize::FillTo(contactPointIds, sphereCount, kInvalidContactPoint);
     }
 }

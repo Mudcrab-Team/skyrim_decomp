@@ -17,10 +17,8 @@ void hkbBlenderGenerator::SetGenerator(std::int32_t a_child, hkbGenerator* a_gen
     }
     if (children._size <= a_child) {
         const std::int32_t size = a_child + 1;
-        hkArray<hkbBlenderGeneratorChild*>& list = children;
-        hkArrayResize::Reserve(list, size);
-        hkArrayResize::Fill<hkbBlenderGeneratorChild*>(list._data + list._size, size - list._size, nullptr);
-        list._size = size;
+        hkArrayResize::Reserve(children, size);
+        hkArrayResize::FillTo<hkbBlenderGeneratorChild*>(children, size, nullptr);
         children._data[a_child] = new hkbBlenderGeneratorChild;
     } else if (children._data[a_child]->generator._ptr) {
         children._data[a_child]->generator._ptr->RemoveReference();

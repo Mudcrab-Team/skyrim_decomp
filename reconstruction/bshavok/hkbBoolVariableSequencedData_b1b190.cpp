@@ -15,13 +15,5 @@ hkbBoolVariableSequencedData::hkbBoolVariableSequencedData(const hkbBoolVariable
     samples(nullptr),
     variableIndex(a_other.variableIndex)
 {
-    // the elements a list already has are overwritten, the rest are added
-    hkArray<Sample>&       target = samples;
-    const hkArray<Sample>& source = a_other.samples;
-    const std::int32_t     size = source._size;
-    const std::int32_t     copied = size > target._size ? target._size : size;
-    hkArrayResize::Reserve(target, size);
-    hkArrayResize::CopyElements(target._data, source._data, copied);
-    hkArrayResize::ConstructElements(target._data + copied, size - copied, source._data + copied);
-    target._size = size;
+    hkArrayResize::Assign(samples, a_other.samples);
 }

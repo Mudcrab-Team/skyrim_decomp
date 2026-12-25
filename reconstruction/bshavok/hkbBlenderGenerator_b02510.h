@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGenerator: EXE_RTTI
-// list, size: GUESS(low)
+// size: GUESS(low)
 #pragma once
 
 #include "hkbBlenderGenerator.h"

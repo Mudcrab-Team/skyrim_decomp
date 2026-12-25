@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbIntVariableSequencedData: EXE_RTTI; declared in hkbIntVariableSequencedData_adf840.h
-// target, source, size, copied: GUESS(low)
 #pragma once
 
 #include "hkbIntVariableSequencedData_adf840.h"

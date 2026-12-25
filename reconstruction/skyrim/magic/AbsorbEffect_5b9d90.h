@@ -7,7 +7,7 @@
 
 #include "ValueModifierEffect_5e6dd0.h"
 
-// The overrides are the entries of its virtual table that differ from the one of ValueModifierEffect.
+// The overrides are the entries of its virtual table that differ from the one of ValueModifierEffect; their names are labelled at its declaration.
 class AbsorbEffect : public ValueModifierEffect
 {
 public:

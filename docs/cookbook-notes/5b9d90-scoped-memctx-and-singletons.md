@@ -26,3 +26,5 @@ struct ScopedCtx_147420 {
     ~ScopedCtx_147420() { g_tlsMemCtx = prev; }
 };
 ```
+
+The factory functions now use `AutoMemContext` (`bscore/AutoMemContext.h`), the shared class of the same guard.

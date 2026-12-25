@@ -20,8 +20,7 @@ void hkbBlenderGenerator::SetBoneWeight(std::int32_t a_child, std::int32_t a_bon
     if (weights._size <= a_bone) {
         const std::int32_t size = a_bone + 1;
         hkArrayResize::Reserve(weights, size);
-        hkArrayResize::Fill(weights._data + weights._size, size - weights._size, 1.0f);
-        weights._size = size;
+        hkArrayResize::FillTo(weights, size, 1.0f);
     }
     weights._data[a_bone] = ClampWeight(a_weight, 0.0f, 1.0f);
 
@@ -29,6 +28,5 @@ void hkbBlenderGenerator::SetBoneWeight(std::int32_t a_child, std::int32_t a_bon
     while (last >= 0 && weights._data[last] == 1.0f) {
         --last;
     }
-    hkArrayResize::Reserve(weights, last + 1);
-    weights._size = last + 1;
+    hkArrayResize::SetSize(weights, last + 1);
 }
