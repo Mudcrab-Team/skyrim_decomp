@@ -113,16 +113,23 @@ class WorkMeter:
     def __init__(self, names, clock=time.time):
         self.names, self.clock, self.lock = names, clock, threading.Lock()
         self.steps = collections.deque(maxlen=5000)  # (time it ended, step, seconds)
+        self.sleeps = collections.deque(maxlen=500)  # (time it ended, seconds)
 
     def add(self, step, seconds):
         with self.lock:
             self.steps.append((self.clock(), step, seconds))
+
+    def slept(self, seconds):
+        """The machine slept, or the whole bot was frozen, for `seconds` until now."""
+        with self.lock:
+            self.sleeps.append((self.clock(), seconds))
 
     def lines(self, running=(), calls=(), period=WORK_EVERY):
         """The summary. `running` are Progress entries, `calls` the review calls as (ended, seconds, ok, model)."""
         now = self.clock()
         with self.lock:
             recent = [step for step in self.steps if step[0] >= now - period]
+            sleeps = [seconds for ended, seconds in self.sleeps if ended >= now - period]
         out, taken = [], {}
         for _, step, seconds in recent:
             taken.setdefault(self.names.get(step, step), []).append(seconds)
@@ -139,7 +146,11 @@ class WorkMeter:
             failed = sum(not call[2] for call in calls)
             out.append(f'AI review calls ({", ".join(sorted({str(call[3]) for call in calls}))}): {len(calls)}, typically '
                        f'{minutes(times[len(times) // 2])}, longest {minutes(times[-1])}, {failed} failed')
-        return [*(out or [IDLE]), 'Machine: ' + machine()]
+        out = out or [IDLE]
+        if sleeps:  # the times above can include it
+            out.append(f'Computer asleep or bot frozen: {len(sleeps)}x, {minutes(sum(sleeps))} in all, longest '
+                       f'{minutes(max(sleeps))}')
+        return [*out, 'Machine: ' + machine()]
 
 
 def render(row, now):

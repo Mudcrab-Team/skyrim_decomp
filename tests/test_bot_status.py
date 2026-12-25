@@ -176,6 +176,17 @@ class WorkTests(BoardCase):
         self.assertTrue(lines[3].startswith('Machine: '))
         self.assertEqual(bot_status.WorkMeter({}).lines()[0], 'No PR work')
 
+    def test_the_summary_says_how_long_the_computer_slept(self):
+        meter = bot_status.WorkMeter({}, clock=lambda: self.hub.now)
+        meter.slept(9000)  # ended over an hour ago by the time it is asked
+        self.hub.now += 4000
+        self.assertEqual(len(meter.lines()), 2)
+        meter.slept(900)
+        meter.slept(1500)
+        lines = meter.lines()
+        self.assertEqual(lines[0], bot_status.IDLE)  # `keep_work` looks for it there
+        self.assertEqual(lines[1], 'Computer asleep or bot frozen: 2x, 40 min in all, longest 25 min')
+
 
 class PostTests(BoardCase):
     def test_one_comment_is_edited_and_only_when_something_changed_or_it_is_old(self):
@@ -424,6 +435,7 @@ class WiringTests(unittest.TestCase):
     def board(self, *argv, **env):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
                 patch.object(pr_bot, 'poll', return_value=0) as poll, patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot.bot_awake, 'keep_awake', return_value='x'), \
                 patch.object(pr_bot.bot_sources, 'refresh'), patch.object(pr_bot_deploy, 'MainWatcher'):
             for name in ('SR_BOT_SRC', 'SR_BOT_WATCH_MAIN', 'SR_BOT_BOARD', 'SR_BOT_NAME'):
                 if name not in env:

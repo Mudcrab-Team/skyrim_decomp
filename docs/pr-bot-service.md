@@ -289,8 +289,8 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
-and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
-result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
+and their step, the number and length of the AI review calls, how long the computer slept, and the machine's load and
+free memory. "Writing the result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
 pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
 merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
 history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
@@ -315,8 +315,11 @@ and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/
 When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
-The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
-watchdog only logs how long it slept, and only on macOS and Linux hosts.
+The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
+as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
+Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
+asleep or the bot frozen; the times of the steps can include it.
 
 ### Merged functions without a record
 

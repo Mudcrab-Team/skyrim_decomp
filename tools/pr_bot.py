@@ -81,6 +81,7 @@ import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import bot_awake  # noqa: E402
 import bot_sources  # noqa: E402
 import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
@@ -11252,7 +11253,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
-    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
     sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
     dog.start()
     try:
@@ -11934,6 +11935,7 @@ def main(argv=None):
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:
             bot_sources.refresh(bot.root, runner=run_git_in_group)
+            print(f'{stamp()} poll: computer {bot_awake.keep_awake(os.environ)}', flush=True)
         at_once = prs_at_once(os.environ)
         return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
                     board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
