@@ -7,6 +7,7 @@
 // StoreBlock_ce5e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Store_ce5e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk08, unk00, unk28: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// newBlocks: GUESS(low)
 #pragma once
 
 #include <cstddef>

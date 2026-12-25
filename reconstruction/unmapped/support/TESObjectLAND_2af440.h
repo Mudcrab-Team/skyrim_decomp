@@ -8,6 +8,7 @@
 // NiPoint3_2af440: GUESS(low) STANDIN; partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h)
 // unk1C, unk20, unk28, unk00, unk38: GUESS(low)
 // TESObjectCELL, GetCoordinates: from bsmain/TES_1a3aa0.h, labelled there
+// SetVertex, a_quadrant, a_vertex, a_location: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -38,6 +39,15 @@ static_assert(sizeof(NiPoint3_2af440) == 0xC, "NiPoint3_2af440 size");
 // What the code uses of COORD_DATA: cellX, cellY, quadrantX and others; the unknown members only keep the places.
 struct COORD_DATA_2af440
 {
+    // Records the vertex asked for: its quadrant, its number and its place in the world.
+    void SetVertex(int a_quadrant, int a_vertex, const NiPoint3_2af440& a_location)
+    {
+        quadrant = a_quadrant;
+        vertexIndex = a_vertex;
+        vertexQuadrant = a_quadrant;
+        vertexLocation = a_location;
+    }
+
     float           cellX;           // 00
     float           cellY;           // 04
     float           quadrantX;       // 08

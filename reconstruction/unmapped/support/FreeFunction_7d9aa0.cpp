@@ -40,7 +40,7 @@ void KillSDM_7d9aa0()
     }
     g_pointer3267370 = 0;
     if (g_unk21A05D8) {
-        reinterpret_cast<Object_7d9aa0*>(g_unk21A05D8)->~Object_7d9aa0();
+        g_unk21A05D8->~Unk21A05D8();
         g_unk21A05D8 = 0;
     }
     if (Function7d9be0()) {

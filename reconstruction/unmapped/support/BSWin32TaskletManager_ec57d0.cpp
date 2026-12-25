@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager_ec57d0::sub_EC57D0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -9,7 +9,7 @@
 #include "BSWin32TaskletManager_ec57d0.h"
 
 namespace {
-const unsigned long kWaitForever = 0xFFFFFFFF;
+const std::uint32_t kWaitForever = 0xFFFFFFFF;
 }
 
 // Returns when bTerminated is set. Each pass waits on StartSemaphore and, unless terminating, takes the first
@@ -23,8 +23,7 @@ void BSWin32TaskletManager_ec57d0::sub_EC57D0()
     do {
         BSTaskletGroupData_ec57d0* group = nullptr;
         WaitForSingleObject(StartSemaphore, kWaitForever);
-        const bool proceed = (bTerminated == 0);
-        if (proceed) {
+        if (!bTerminated) {
             EnterCriticalSection(&QueueLock);
             BSWin32TaskletData_ec57d0* node;
             std::uint32_t index = 0;
@@ -38,7 +37,7 @@ void BSWin32TaskletManager_ec57d0::sub_EC57D0()
                 }
             }
             LeaveCriticalSection(&QueueLock);
-            if (node && group && proceed) {
+            if (node && group) {
                 if (!group->unk42) {
                     if (!node->value18 || node->Unk_01()) {
                         node->value18 = 0;
@@ -49,7 +48,7 @@ void BSWin32TaskletManager_ec57d0::sub_EC57D0()
                     node->Unk_03();
                     node->pointer10 = nullptr;
                     node->value1C = 0;
-                    _mm_mfence();  // full fence around the shared data
+                    _mm_mfence();  // full fence: the task is written before the group counts it
                     EnterCriticalSection(&group->lock);
                     const std::uint32_t count = ++group->count4c;
                     const bool signal = (!group->unk41 && count == group->limit48);

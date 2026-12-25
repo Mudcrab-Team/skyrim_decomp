@@ -5,7 +5,6 @@
 // key, previous, next, previousInterval, nextInterval, before, after, plusBias, minusBias, plusContinuity, minusContinuity, invTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // TCBPositionKey_f958a0, CurveVector_f958a0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // position, tension, continuity, bias, incoming, outgoing, x, y, z, other, result, scale, a, b, c: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Read from the pinned image, not taken from the file named in the .cpp: the doubling of the inverse time.
 // unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

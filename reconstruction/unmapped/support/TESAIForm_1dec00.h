@@ -7,6 +7,7 @@
 // TESForm_1dec00: GUESS(low) STANDIN; partial view of TESForm: what the code uses
 // AIData_1dec00, ActorForm_1dec00, assistance, unk00, unk07, unk08, kMaxRadius, a_data, self, Unk_00 to Unk_09: GUESS(low); names chosen here
 // TESAIForm, LoadAIData, AIDataBuffer: from skyrim_shared/forms/TESAIForm_1defb0.h, labelled there
+// RecordAIChange_1dec00, kAIDataChanged_1dec00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -68,3 +69,14 @@ public:
 class ActorForm_1dec00 : public TESForm_1dec00, public TESAIFormMembers_1dec00
 {
 };
+
+// The change flag of a form's AI values.
+constexpr std::uint32_t kAIDataChanged_1dec00 = 8;
+
+// Records on a form, when there is one, that its AI values changed.
+inline void RecordAIChange_1dec00(TESForm_1dec00* form)
+{
+    if (form) {
+        form->SetChanged(kAIDataChanged_1dec00);
+    }
+}

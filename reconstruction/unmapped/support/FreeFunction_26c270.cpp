@@ -44,8 +44,7 @@ void Function26c270(const ShaderForm_26c270& form, ShaderMaterial_26c270& materi
     material.sourceBlend = g_table_207ac08[form.sourceBlend];
     material.destinationBlend = g_table_207ac08[form.destinationBlend];
     material.depthCompare = g_table_207ac38[form.depthCompare];
-    const std::uint32_t threshold = static_cast<std::uint32_t>(form.alphaTest);
-    material.alphaTest = static_cast<std::uint8_t>(threshold);
+    material.SetAlphaTest(static_cast<std::uint32_t>(form.alphaTest));
     material.option1 = form.flag(1);
     material.option2 = form.flag(2);
     material.option6 = form.flag(6);

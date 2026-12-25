@@ -1,29 +1,25 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h; bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiFixedAllocator_eb07d0::Allocate: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// EnterCriticalSection, LeaveCriticalSection, Init, data, firstAvailable, blocksAvailable, pvMem, stSizeInBytes, blockSize, blocks, i, p, newChunk, index, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Init, data, firstAvailable, blocksAvailable, pvMem, stSizeInBytes, blockSize, blocks, i, p, newChunk, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Chunk, Reserve, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, count: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiFixedAllocator_eb07d0: STANDIN GUESS(low); partial view of NiFixedAllocator (gamebryo/nimain/NiFixedAllocator_eb0530.h): what the code uses
-// CRITICAL_SECTION_eb07d0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // The places of m_kCriticalSection and the chunk alignment of 4 were read from the pinned image
 // Functioneacb50, unk00, unk09, unk0A, unk0C, unk40: GUESS(low); names chosen here
 // CalleeEACAF0: from bscore/NiStandardAllocator_eaf760.h, labelled there
+// AddChunk, chunk: GUESS(low)
+// CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
+// index: GUESS(low); name chosen here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSThread_ce3fe0.h"
 #include "../../bscore/NiStandardAllocator_eaf760.h"
 
 void* Functioneacb50(void* pvMem, std::size_t stSizeInBytes);  // callee at 0xeacb50
-
-// The Windows critical section, held here only as storage.
-struct CRITICAL_SECTION_eb07d0
-{
-    std::uint64_t unk00[5];  // 00
-};
-static_assert(sizeof(CRITICAL_SECTION_eb07d0) == 0x28, "CRITICAL_SECTION_eb07d0 size");
 
 // Partial view of NiFixedAllocator: m_stBlockSize, m_ucNumBlocks, m_pkChunks and others.
 struct NiFixedAllocator_eb07d0
@@ -66,6 +62,15 @@ struct NiFixedAllocator_eb07d0
             m_stMaxNumChunks = count;
         }
     }
+    // Appends a copy of the chunk, growing the array first when it is full.
+    void AddChunk(const Chunk& chunk)
+    {
+        std::size_t index = m_stNumChunks;
+        Reserve(index + 1);
+        m_pkChunks[index] = chunk;
+        ++m_stNumChunks;
+    }
+
     // Under the lock, picks the empty chunk or a chunk with a free block, makes a new chunk when there is none, and returns one block of it.
     void* Allocate();
 
@@ -81,8 +86,5 @@ struct NiFixedAllocator_eb07d0
     Chunk*                  m_pkDeallocChunk;    // 30
     Chunk*                  m_pkEmptyChunk;      // 38
     std::uint64_t           unk40[8];            // 40
-    CRITICAL_SECTION_eb07d0 m_kCriticalSection;  // 80
+    CriticalSection         m_kCriticalSection;  // 80
 };
-
-extern "C" __declspec(dllimport) void EnterCriticalSection(CRITICAL_SECTION_eb07d0*);  // imported from Windows
-extern "C" __declspec(dllimport) void LeaveCriticalSection(CRITICAL_SECTION_eb07d0*);  // imported from Windows

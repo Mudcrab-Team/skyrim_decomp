@@ -1,11 +1,10 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/NiPathInterpolator_f656c0.h with community declarations and unmapped/support/PathVector_f66680.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/NiPathInterpolator_f656c0.h and unmapped/support/PathVector_f66680.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // distance, localDistance, t, start, end, i, error, derivative, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiPathInterpolator_f66680, NiPosData_f66680: STANDIN GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // count, keys, type, stride, fraction, first, second, position: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
-// NiPathInterpolator, NiPosData, Functionf66bf0, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
+// NiObject, NiPathInterpolator, NiPosData, Functionf66bf0, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>
 // Functionf66680, kMaxSteps, kTolerance, unk14: GUESS(low)

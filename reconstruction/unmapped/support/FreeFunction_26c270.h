@@ -14,6 +14,7 @@
 // g_pointer3336440, g_table_207ac08, g_table_207ac38: GUESS(low)
 // g_defaultTexture3336448, NiSourceTexture: GUESS(low); as repository unit 0x1524d90 names it
 // unk00, unk28, unk3C, unk4C, unk64, unk80, unk12C, m_uiRefCount, a_x, a_y, T0, low, threshold: GUESS(low)
+// SetAlphaTest: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -176,6 +177,11 @@ struct EffectContext_26c270
 // What the code writes of the material.
 struct ShaderMaterial_26c270
 {
+    // Sets the threshold of the alpha test, which is kept in one byte.
+    void SetAlphaTest(std::uint32_t threshold)
+    {
+        alphaTest = static_cast<std::uint8_t>(threshold);
+    }
     std::uint32_t                      unk00[4];          // 00
     NiPointer_26c270<NiTexture_26c270> fillTexture;       // 10
     NiPointer_26c270<NiTexture_26c270> paletteTexture;    // 18

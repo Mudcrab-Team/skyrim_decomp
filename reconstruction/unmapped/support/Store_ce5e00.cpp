@@ -20,7 +20,8 @@ StoreBlock_ce5e00* Store_ce5e00::NewStoreBlock()
     } else {
         char* pCommit = reinterpret_cast<char*>((reinterpret_cast<std::uintptr_t>(pStoreBlockMin) - 0x10000) & ~static_cast<std::uintptr_t>(0xFFFF));
         if (pCommit >= pAllocEnd && VirtualAlloc(pCommit, 0x10000, MEM_COMMIT_ce5e00, PAGE_READWRITE_ce5e00)) {
-            pStoreBlockMin -= pStoreBlockMin - reinterpret_cast<StoreBlock_ce5e00*>(pCommit);
+            const std::ptrdiff_t newBlocks = pStoreBlockMin - reinterpret_cast<StoreBlock_ce5e00*>(pCommit);
+            pStoreBlockMin -= newBlocks;
             pBlock = pNextStoreBlock;
             pNextStoreBlock = pBlock - 1;
         }

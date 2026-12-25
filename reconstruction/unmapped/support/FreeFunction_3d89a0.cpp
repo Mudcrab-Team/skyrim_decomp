@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; unmapped/support/Obj4a67c0.h and skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; unmapped/support/Obj4a67c0.h and bscore/BSTArray.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -11,6 +11,6 @@
 // Resets the two global objects.
 void Function3d89a0()
 {
-    Reset(g_state31e07a0);
-    Reset(g_state31e0850);
+    Reset(g_unk31e07a0);
+    Reset(g_unk31e0850);
 }

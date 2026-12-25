@@ -1,13 +1,12 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/NiPathController_f83060.h with community declarations and unmapped/support/PathVector_f66680.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/NiPathController_f83060.h and unmapped/support/PathVector_f66680.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // distance, localDistance, t, start, end, i, error, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiPathController_f83e00, NiPosData_f83e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // count, keys, type, stride, first: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // fraction, second, position: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // derivative: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathController_f83060.h, labelled there
-// NiPathController, NiPosData, Functionf84370, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
+// NiObject, NiPathController, NiPosData, Functionf84370, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>
 // Functionf83e00, kMaxSteps, kTolerance, unk14: GUESS(low)

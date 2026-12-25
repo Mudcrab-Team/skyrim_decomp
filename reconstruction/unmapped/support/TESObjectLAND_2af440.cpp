@@ -19,11 +19,7 @@ bool TESObjectLAND_2af440::GetCoordData(COORD_DATA_2af440* coords, int quadrant,
     GetCellCoordinates(x, y);
     const float originX = static_cast<float>(cellX ? *cellX : x) * cellSize;
     const float originY = static_cast<float>(cellY ? *cellY : y) * cellSize;
-    // NOTE: original stores this quadrant and overwrites it before returning.
-    coords->quadrant = quadrant;
-    coords->vertexIndex = vertex;
-    coords->vertexQuadrant = quadrant;
-    coords->vertexLocation = location;
+    coords->SetVertex(quadrant, vertex, location);
     const float landX = location.x - originX;
     const float landY = location.y - originY;
     coords->cellX = landX;
@@ -42,6 +38,7 @@ bool TESObjectLAND_2af440::GetCoordData(COORD_DATA_2af440* coords, int quadrant,
     const int column = coords->quadrantColumn;
     const float quadrantOriginX = static_cast<float>(column * quadrantSize) + originX;
     const float quadrantOriginY = static_cast<float>(row * quadrantSize) + originY;
+    // A vertex on a border may belong to another quadrant than the one asked for.
     coords->quadrant = column + 2 * row;
     coords->quadrantX = location.x - quadrantOriginX;
     coords->quadrantY = location.y - quadrantOriginY;

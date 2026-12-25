@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h; bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -28,13 +28,11 @@ void* NiFixedAllocator_eb07d0::Allocate()
         }
         // NOTE: original tests the pointer again, also when the loop has just set it from the chunk array.
         if (!m_pkAllocChunk) {
+            // Make room first, so that nothing can fail once the new chunk holds storage.
             Reserve(m_stNumChunks + 1);
             Chunk newChunk;
             newChunk.Init(m_stBlockSize, m_ucNumBlocks);
-            std::size_t index = m_stNumChunks;
-            Reserve(index + 1);
-            m_pkChunks[index] = newChunk;
-            ++m_stNumChunks;
+            AddChunk(newChunk);
             m_pkAllocChunk = &m_pkChunks[m_stNumChunks - 1];
             m_pkDeallocChunk = m_pkChunks;
         }

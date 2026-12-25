@@ -20,45 +20,28 @@ void TESAIForm::LoadAIData(const AIDataBuffer* a_data)
     }
     TESAIFormMembers_1dec00& self = static_cast<TESAIFormMembers_1dec00&>(*this);
     self.aggro = data->aggro;
-    // NOTE: original tests this pointer before each change record, although it is never null here.
     TESForm_1dec00* form = &static_cast<ActorForm_1dec00&>(self);
-    if (form) {
-        form->SetChanged(8);
-    }
+    RecordAIChange_1dec00(form);
     self.assistance = data->assistance;
-    if (form) {
-        form->SetChanged(8);
-    }
+    RecordAIChange_1dec00(form);
     self.confidence = data->confidence;
-    if (form) {
-        form->SetChanged(8);
-    }
+    RecordAIChange_1dec00(form);
     self.energy = data->energy;
-    if (form) {
-        form->SetChanged(8);
-    }
+    RecordAIChange_1dec00(form);
     if (data->responsibility < 4) {
         self.responsibility = data->responsibility;
-        if (form) {
-            form->SetChanged(8);
-        }
+        RecordAIChange_1dec00(form);
     }
     if (data->mood < 8) {
         self.mood = data->mood;
-        if (form) {
-            form->SetChanged(8);
-        }
+        RecordAIChange_1dec00(form);
     }
     self.aggroRadiusBehavior = data->aggroRadiusBehavior;
-    if (form) {
-        form->SetChanged(8);
-    }
+    RecordAIChange_1dec00(form);
     for (int i = 0; i < 3; ++i) {
         std::uint32_t r = data->radii[i];
         self.radii[i] = (std::uint16_t)(r < kMaxRadius ? r : kMaxRadius);
-        if (form) {
-            form->SetChanged(8);
-        }
+        RecordAIChange_1dec00(form);
     }
     if (self.confidence >= 5) {
         self.confidence = 0;

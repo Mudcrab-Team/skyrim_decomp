@@ -4,7 +4,7 @@
 // KillSDM_7d9aa0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Object_7d9aa0, Holder_7d9aa0: GUESS(low) STANDIN; partial views, only what the code uses is declared
 // Function7dbdc0, Function7d9be0, g_pointer3243eb8, g_pointer3252080, g_pointer3243330, g_pointer3267360, g_pointer3252690, g_pointer3267368, g_pointer3252688, g_pointer3243338, g_pointer3267370, g_pointer31e0b30, kReleaseContext_7d9aa0, context: GUESS(low); names chosen here: the address or the use
-// Unk21A05D8, g_unk21A05D8, Owner325bb90, g_owner325bb90: STANDIN GUESS(low); names as main has them for these addresses, declared only
+// Unk21A05D8, g_unk21A05D8, Owner325bb90, g_owner325bb90: STANDIN GUESS(low); names as main has them for these addresses, with only what the code uses
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // ClearLeaf7d7aa0, Clear: from unmapped/leaves/ClearLeaf7d7aa0.h, labelled there
 #pragma once
@@ -17,7 +17,6 @@
 // The allocation context set while the globals are released.
 constexpr std::uint32_t kReleaseContext_7d9aa0 = 58;
 
-class Unk21A05D8;
 class Owner325bb90;
 
 // An object with a destructor in its first table slot.
@@ -27,6 +26,12 @@ public:
     virtual ~Object_7d9aa0();  // 00
 };
 
+// Partial view of the class main declares in TESObjectCELL_2be420.h: only the destructor called here.
+class Unk21A05D8
+{
+public:
+    virtual ~Unk21A05D8();  // 00
+};
 // An object with one function of its own that is called here.
 class Holder_7d9aa0
 {

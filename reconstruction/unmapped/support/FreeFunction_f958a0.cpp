@@ -21,7 +21,7 @@ void Functionf958a0(TCBPositionKey_f958a0* key, const CurveVector_f958a0& previo
     key->incoming = before * (minusContinuity * plusBias) + after * (plusContinuity * minusBias);
     key->outgoing = before * (plusContinuity * plusBias) + after * (minusContinuity * minusBias);
     float invTime = 1.0f / (previousInterval + nextInterval);
-    invTime += invTime;
+    invTime *= 2.0f;
     key->incoming *= previousInterval * invTime;
     key->outgoing *= nextInterval * invTime;
 }

@@ -21,10 +21,5 @@ float Function1518a0(EntryList_1518a0* list)
     if (total < 0.0f) {
         return 0.0f;
     }
-    float whole = (float)(std::int32_t)total;
-    float frac = total - whole;
-    if (frac >= 0.0f) {
-        return whole;
-    }
-    return whole - 1.0f;
+    return Floor_1518a0(total);
 }
