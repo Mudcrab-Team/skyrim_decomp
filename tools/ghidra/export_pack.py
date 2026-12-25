@@ -1768,20 +1768,23 @@ def render_pack_readme(p):
     return '\n'.join(lines)
 
 
-def shared_unit_functions(root=None):
-    """Index accepted functions by translation unit so edits re-open their matches."""
+def shared_unit_functions(root=None, *, functions=None, units=None, symbol_maps=None):
+    """Index accepted functions by unit. Keep their map paths separately from the task's public fields."""
     root = Path(root or REPO)
     out = defaultdict(list)
-    progress = progress_io.load(root / 'data/progress.json')
+    if functions is None:
+        functions = progress_io.load(root / 'data/progress.json')['functions']
     found = {}
-    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
-    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+    # Only the record names its unit. Read every report, but retain just the units being exported.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')}):
         record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
-        if unit:
+        if unit and (units is None or unit in units):
             found[path] = unit, run.get('function', {}).get('symbol')
-    for fn in progress['functions']:
+            if symbol_maps is not None:
+                symbol_maps[path] = record.get('symbol_map', {}).get('path')
+    for fn in functions:
         path = fn.get('report')
         if path in found:
             unit, symbol = found[path]
@@ -1790,13 +1793,17 @@ def shared_unit_functions(root=None):
     return out
 
 
-def regression_symbols(shared, build_id, root=None):
+def regression_symbols(shared, build_id, root=None, *, symbol_maps=None):
     """Keep each regression's reference namespace and explicit alias declarations."""
     root = Path(root or REPO)
     paths = []
     for fn in shared:
-        record = json.loads(record_store.read_text(root / fn['record']))
-        path = record.get('symbol_map', {}).get('path') or f'reports/{build_id}/symbol-map.json'
+        if symbol_maps is None:
+            record = json.loads(record_store.read_text(root / fn['record']))
+            path = record.get('symbol_map', {}).get('path')
+        else:
+            path = symbol_maps[fn['record']]
+        path = path or f'reports/{build_id}/symbol-map.json'
         if path not in paths:
             paths.append(path)
     symbols, folds, provenance, ambiguous_vftables = {}, [], [], set()
@@ -1849,7 +1856,8 @@ def area_for(cls, classes=None):
     return None
 
 
-def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts, attempts_per_function=None, *, shared=()):
+def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts, attempts_per_function=None, *,
+               shared=(), symbol_maps=None, inventory=None):
     if not (REPO / unit_cpp).exists() and (REPO / f'reconstruction/recipes/{recipe}-reconstruction.json').is_file():
         from reconstruction_includes import root_recipe
         recipe = Path(root_recipe(REPO, f'reconstruction/recipes/{recipe}.json')).stem
@@ -1872,7 +1880,7 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
             if r['symbol'] and r['symbol'] not in symbols:
                 symbols[r['symbol']] = {'rva': r['target_rva'], 'size': None}
                 provenance.append({'name': r['symbol'], 'rva': hex(r['target_rva']), 'from': r['resolution']})
-    regression, folds, origins = regression_symbols(shared, target['build_id'])
+    regression, folds, origins = regression_symbols(shared, target['build_id'], symbol_maps=symbol_maps)
     # A unit's accepted records can use private reference names frozen in immutable unit maps.
     # A global map alone loses those names and their explicitly declared aliases.
     symbols.update(regression)
@@ -1918,7 +1926,7 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
                                 'note': 'bind adds task and reference symbols from the compiled object'}}
     smap_path.write_text(json.dumps(smap, indent=2) + '\n')
     (tdir / 'README.md').write_text(render_task_readme(task, packs))
-    (tdir / 'BRIEF.md').write_text(render_brief(task, packs))
+    (tdir / 'BRIEF.md').write_text(render_brief(task, packs, inventory))
     return tdir
 
 
@@ -2140,7 +2148,7 @@ def write_class_material(task_dirs, target, img, addrlib, comms, shared_name='_s
     return shared
 
 
-def render_brief(task, packs):
+def render_brief(task, packs, inventory=None):
     """At most 25 lines a Drafter brief can point to: functions smallest first, packs, risks."""
     by_rva = {p['rva_hex']: p for p in packs}
     compared = sorted((f for f in task['functions'] if f.get('role') != 'regression'),
@@ -2196,7 +2204,7 @@ def render_brief(task, packs):
     risks.append('- Class and member names are COMMUNITY (unverified); enclosing-definition names may be wrong.')
     risks.append('- Declare other classes as minimal stand-ins in your header; do not edit other units.')
     lines += risks
-    extra = evidence_brief_lines(task) + brief_sections(cls, packs, compared)
+    extra = evidence_brief_lines(task, inventory) + brief_sections(cls, packs, compared)
     return '\n'.join(lines[:25] + extra) + '\n'
 
 
@@ -3202,7 +3210,12 @@ def cmd_packs(args):
                 moved += [(p['rva_hex'], task_id, 'dropped') for p in flagged]
                 print(f'task {task_id}: dropped ' + ', '.join(p['rva_hex'] for p in flagged))
     task_dirs = []
-    shared_by_unit = shared_unit_functions()
+    functions = progress_io.load(REPO / 'data/progress.json')['functions']
+    inventory = {fn['id']: fn for fn in functions}
+    named = {unit for items in by_task.values() for _, unit in items}
+    symbol_maps = {}
+    shared_by_unit = shared_unit_functions(functions=functions, units=None if None in named else named,
+                                           symbol_maps=symbol_maps)
     for task_id, items in by_task.items():
         units = {u for _, u in items if u}
         if len(units) > 1:
@@ -3220,7 +3233,7 @@ def cmd_packs(args):
         task_dirs.append(write_task(task_id, unit, recipes[task_id], [p for p, _ in items], target, root,
                                     budgets.get(task_id, args.max_attempts),
                                     None if task_id in budgets else args.attempts_per_function,
-                                    shared=shared_by_unit.get(unit, ())))
+                                    shared=shared_by_unit.get(unit, ()), symbol_maps=symbol_maps, inventory=inventory))
     if args.class_material:
         shared = write_class_material(task_dirs, target, img, addrlib, comms, args.shared_classes_name)
         for rva in packs:
@@ -3231,13 +3244,12 @@ def cmd_packs(args):
             # header list reads, so briefs are written again once it exists.
             task = json.loads((d / 'task.json').read_text())
             mine = [packs[int(f['rva'], 16)] for f in task['functions'] if int(f['rva'], 16) in packs]
-            (d / 'BRIEF.md').write_text(render_brief(task, mine))
+            (d / 'BRIEF.md').write_text(render_brief(task, mine, inventory))
     for group, ids in groups.items():
         write_group(REPO / '.local/tasks' / group, [REPO / '.local/tasks' / group / i for i in ids])
     # The findings file these tasks cite gets a table naming each unit, so tools/check_labels.py can
     # match a unit's Evidence line without a hand edit.
     if not args.no_evidence_tables:
-        inventory = progress_rows()
         cited = list(dict.fromkeys(ev for d in task_dirs
                                   for ev in task_evidence(json.loads((d / 'task.json').read_text()), inventory)))
         for ev in write_unit_tables(cited):

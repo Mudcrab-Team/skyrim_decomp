@@ -85,6 +85,34 @@ class RegressionSymbols(unittest.TestCase):
             shared = ep.shared_unit_functions(root)[cpp]
             self.assertEqual(shared[0]['symbol'], 'Example')
             self.assertEqual(ep.regression_symbols(shared, 'synthetic', root)[0], symbols)
+            maps = {}
+            indexed = ep.shared_unit_functions(root, units={cpp}, symbol_maps=maps)
+            self.assertEqual(indexed, {cpp: shared})
+            with patch.object(record_store, 'read_text', wraps=record_store.read_text) as read:
+                self.assertEqual(ep.regression_symbols(shared, 'synthetic', root, symbol_maps=maps)[0], symbols)
+                read.assert_called_once_with(mapping)
+
+    def test_each_export_indexes_the_current_records_in_inventory_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cpp = 'reconstruction/example/Example.cpp'
+            rows = [dict(id=f'synthetic-{i}', name='Example', status='matched', rva=i, size=8,
+                         report=f'{i}.json') for i in (3, 1, 2)]
+            for row in rows:
+                unit = 'other.cpp' if row['rva'] == 1 else cpp
+                (root / row['report']).write_text(json.dumps({
+                    'runs': [{'report': {'source': {'path': unit}, 'function': {'symbol': row['id']}}}]}))
+            maps = {}
+            shared = ep.shared_unit_functions(root, functions=rows, units={cpp}, symbol_maps=maps)
+            self.assertEqual(list(shared), [cpp])
+            self.assertEqual([r['record'] for r in shared[cpp]], ['3.json', '2.json'])
+            self.assertEqual(maps, {'2.json': None, '3.json': None})
+            with patch.object(record_store, 'read_text', return_value='{"symbols": {}}') as read:
+                ep.regression_symbols(shared[cpp], 'synthetic', root, symbol_maps=maps)
+                read.assert_called_once_with(root / 'reports/synthetic/symbol-map.json')
+            (root / '3.json').write_text(json.dumps({'source': {'compiled': 'moved.cpp'}}))
+            current = ep.shared_unit_functions(root, functions=rows, units={cpp})
+            self.assertEqual([r['record'] for r in current[cpp]], ['2.json'])
 
     def test_unit_maps_keep_references_and_declared_aliases(self):
         with tempfile.TemporaryDirectory() as directory:
