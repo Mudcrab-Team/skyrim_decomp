@@ -19,11 +19,9 @@ public:
     std::uint8_t unk10[0x190];  // 010
 };
 
-class __declspec(novtable) hkpShapePhantom;
 class hkpShapePhantom : public hkpPhantom
 {
 public:
-    virtual ~hkpShapePhantom() {}
 };
 
 class hkpCachingShapePhantom : public hkpShapePhantom

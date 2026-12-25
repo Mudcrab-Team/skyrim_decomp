@@ -10,14 +10,12 @@
 
 #include "hkReferencedObject_aac9a0.h"
 
-class __declspec(novtable) hkbHandIkControlData;
 class hkbHandIkControlData : public hkReferencedObject
 {
 public:
     std::uint8_t unk10[0x20];  // 10
 };
 
-class __declspec(novtable) hkaTwoJointsData;
 class hkaTwoJointsData : public hkReferencedObject
 {
 public:
@@ -31,11 +29,10 @@ struct HandInfo
     hkaTwoJointsData     unk30;  // 30
 };
 
-class __declspec(novtable) hkbHandIkDriver;
 class hkbHandIkDriver : public hkReferencedObject
 {
 public:
-    ~hkbHandIkDriver() override;
+    hkbHandIkDriver();
 
     hkArray<HandInfo> hands;  // 10
 };

@@ -7,5 +7,6 @@
 // Adapted bodies: none
 #include "hkbFootIkControlsModifier_ae0d50.h"
 
-// The members and bases give back what they hold.
-hkbFootIkControlsModifier::~hkbFootIkControlsModifier() {}
+// emission helper, not compared: this constructor has no address claim. It is defined so the
+// compiler also writes the implicit destructor, where the members and bases give back what they hold.
+hkbFootIkControlsModifier::hkbFootIkControlsModifier() {}

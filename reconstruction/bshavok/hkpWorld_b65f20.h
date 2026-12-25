@@ -17,7 +17,8 @@ class hkpWorld : public hkReferencedObject
 {
 public:
     // Leaves the critical part; the last one out carries out what was put off.
-    // Forced, so that every caller gets its own copy.
+    // Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+    // makes a separate call instead (tested).
     __forceinline void UnlockCriticalOperations()
     {
         if (--criticalOperationsLockCount == 0) {

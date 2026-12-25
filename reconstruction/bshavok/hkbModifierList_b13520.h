@@ -12,7 +12,6 @@
 
 #include "hkReferencedObject_aac9a0.h"
 
-class __declspec(novtable) hkbBindable;
 class hkbBindable : public hkReferencedObject
 {
 public:
@@ -27,7 +26,6 @@ public:
     std::uint8_t                 unk28[0x8];          // 28
 };
 
-class __declspec(novtable) hkbModifier;
 class hkbModifier : public hkbBindable
 {
 public:

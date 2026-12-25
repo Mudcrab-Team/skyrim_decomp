@@ -15,11 +15,10 @@ struct KeyframeInfo
     std::uint8_t unk00[0x30];  // 00
 };
 
-class __declspec(novtable) hkbKeyframeBonesModifier;
 class hkbKeyframeBonesModifier : public hkbModifier
 {
 public:
-    ~hkbKeyframeBonesModifier() override;
+    hkbKeyframeBonesModifier();
 
     std::uint8_t                 unk48[0x8];          // 48
     hkArray<KeyframeInfo>        keyframeInfo;        // 50

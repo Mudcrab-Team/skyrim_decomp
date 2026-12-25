@@ -17,11 +17,10 @@ struct FootIkLeg
     std::uint8_t                 unk20[0x10];  // 20
 };
 
-class __declspec(novtable) hkbFootIkControlsModifier;
 class hkbFootIkControlsModifier : public hkbModifier
 {
 public:
-    ~hkbFootIkControlsModifier() override;
+    hkbFootIkControlsModifier();
 
     std::uint8_t       unk48[0x38];  // 48
     hkArray<FootIkLeg> legs;         // 80

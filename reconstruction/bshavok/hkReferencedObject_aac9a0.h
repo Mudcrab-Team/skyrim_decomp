@@ -63,8 +63,7 @@ void ReserveOneMore(hkMemoryAllocator& a_allocator, void* a_array, std::int32_t 
 
 // Runs the destructors from the last element to the first.
 template <class T>
-// Forced, so that every caller gets its own copy.
-__forceinline void DestroyElements(T* a_elements, std::int32_t a_count)
+inline void DestroyElements(T* a_elements, std::int32_t a_count)
 {
     for (std::int32_t i = a_count - 1; i >= 0; i--) {
         a_elements[i].~T();
@@ -83,7 +82,8 @@ struct hkArray
         _size(0),
         _capacityAndFlags(kDontDeallocate)
     {}
-    // Forced, so that every caller gets its own copy.
+    // Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+    // makes a separate call instead (tested).
     __forceinline ~hkArray()
     {
         DestroyElements(_data, _size);

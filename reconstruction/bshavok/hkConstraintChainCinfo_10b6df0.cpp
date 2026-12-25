@@ -7,7 +7,8 @@
 // Adapted bodies: none
 #include "hkConstraintChainCinfo_10b6df0.h"
 
-// Gives back the list of bodies.
-hkConstraintChainCinfo::~hkConstraintChainCinfo()
+// emission helper, not compared: this constructor has no address claim. It is defined so the
+// compiler also writes the implicit destructor, which gives back the list of bodies.
+hkConstraintChainCinfo::hkConstraintChainCinfo()
 {
 }

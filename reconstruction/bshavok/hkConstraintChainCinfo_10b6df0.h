@@ -28,7 +28,8 @@ template <class T>
 struct HeapList
 {
     // Gives the block back.
-    ~HeapList()
+    // Forced, like the destructor of hkArray.
+    __forceinline ~HeapList()
     {
         numElements = 0;
         if (capacityAndFlags >= 0) {
@@ -44,11 +45,10 @@ struct HeapList
     std::int32_t capacityAndFlags;  // 0C
 };
 
-class __declspec(novtable) hkConstraintChainCinfo;
 class hkConstraintChainCinfo : public hkConstraintCinfo
 {
 public:
-    ~hkConstraintChainCinfo();
+    hkConstraintChainCinfo();
 
     HeapList<void*> entities;  // 28
 };

@@ -8,14 +8,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <new>
 
 #include "hkpMeshShapeSubpart_c55ff0.h"
-
-// Takes the block from the heap of this thread.
-inline void* operator new(std::size_t, void* a_place) throw()
-{
-    return a_place;
-}
 
 extern const std::uint8_t g_defaultMeshMaterial;
 
@@ -30,7 +25,8 @@ public:
 
 // Adds an element with its default values.
 template <class T>
-// Forced, so that every caller gets its own copy.
+// Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+// makes a separate call instead (tested).
 __forceinline T& AddDefault(hkArray<T>& a_array)
 {
     if (a_array._size == (a_array._capacityAndFlags & 0x3FFFFFFF)) {
