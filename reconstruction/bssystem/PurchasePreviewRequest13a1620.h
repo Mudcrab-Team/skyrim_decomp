@@ -7,7 +7,7 @@
 // g_name1afa860, g_name1afa870, g_name1afa898, g_name1b010f0, g_path1b01938, g_name1b01c68: GUESS(low); texts of the image, named by address
 // a_callback, a_params, a_session: GUESS(low)
 // PreviewParams13a1620, catalogId, externalId, currencyId, viewerTime, itemId: GUESS(low) STANDIN
-// HasId: declared and labelled in CatalogPurchaseRequest13a0860.h
+// HasId, TEXT_OR_EMPTY: declared and labelled in CatalogPurchaseRequest13a0860.h
 // WebRequest, Session, RequestCallback and the functions they declare: labelled in WebRequest_1353b50.h
 #pragma once
 

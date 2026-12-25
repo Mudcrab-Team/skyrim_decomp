@@ -24,8 +24,8 @@ CatalogPurchaseRequest13a0860::CatalogPurchaseRequest13a0860(std::shared_ptr<Ses
     } else if (a_params.externalId) {
         result.Add(g_name1afa870, a_params.externalId);
     }
-    result.Add(g_name1afa888, a_params.previewToken ? a_params.previewToken : "");
-    result.Add(g_name1afa898, a_params.itemId ? a_params.itemId : "");
+    result.Add(g_name1afa888, TEXT_OR_EMPTY(a_params.previewToken));
+    result.Add(g_name1afa898, TEXT_OR_EMPTY(a_params.itemId));
     if (a_params.annotation) {
         result.Add(g_name1afa850, a_params.annotation);
     }

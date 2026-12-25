@@ -5,8 +5,8 @@
 // CatalogPurchaseRequest13a0860: GUESS(low) STANDIN; named after the path or the values that it sends
 // Reply1373540: GUESS(low) STANDIN; what the request asks for
 // g_name1afa850, g_name1afa860, g_name1afa870, g_name1afa888, g_name1afa898, g_path1b017b0: GUESS(low); texts of the image, named by address
-// a_callback, a_id, a_params, a_session: GUESS(low)
-// CatalogPurchase13a0860, catalogId, externalId, itemId, previewToken, annotation, HasId: GUESS(low) STANDIN
+// a_callback, a_id, a_params, a_session, a_text: GUESS(low)
+// CatalogPurchase13a0860, catalogId, externalId, itemId, previewToken, annotation, HasId, TEXT_OR_EMPTY: GUESS(low) STANDIN
 // WebRequest, Session, RequestCallback and the functions they declare: labelled in WebRequest_1353b50.h
 #pragma once
 
@@ -35,7 +35,14 @@ struct CatalogPurchase13a0860
     const char*   annotation;    // 20, may be null
 };
 
-// Tells whether an id is set. Only its lower half is looked at.
+// The text, or the empty text when there is none.
+// guess: a macro in the original. PurchasePreviewRequest13a1620 works the text out once for the test and once more for
+// the value, as a macro argument does; a function would do it once.
+// literal: OBSERVED; empty string
+#define TEXT_OR_EMPTY(a_text) ((a_text) ? (a_text) : "")
+
+// Tells whether an id is set.
+// NOTE: only its lower half is looked at, so an id whose lower half is zero counts as missing. The original does the same.
 inline bool HasId(std::uint64_t a_id)
 {
     return static_cast<std::uint32_t>(a_id) != 0;

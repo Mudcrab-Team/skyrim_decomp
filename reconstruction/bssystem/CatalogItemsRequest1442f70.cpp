@@ -8,6 +8,7 @@
 #include "CatalogItemsRequest1442f70.h"
 
 // Puts what the caller gives into the path. There is no text to send.
+// The member function that makes the path runs before the bases are set up; it gets this but cannot use it yet.
 CatalogItemsRequest1442f70::CatalogItemsRequest1442f70(std::shared_ptr<Session> a_session, const ItemParams1442f70& a_params,
         bool a_isSignedIn, RequestCallback<Reply1443930>&& a_callback) :
     WebRequest<Reply1443930>(kServiceStore, MakeUrl1443cb0(a_params).Get(), kMethodGet, std::move(a_callback), false, false),

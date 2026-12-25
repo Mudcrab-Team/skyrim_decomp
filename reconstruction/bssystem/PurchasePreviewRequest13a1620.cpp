@@ -22,8 +22,8 @@ PurchasePreviewRequest13a1620::PurchasePreviewRequest13a1620(std::shared_ptr<Ses
     } else if (HasText(a_params.externalId.Get())) {
         result.Add(g_name1afa870, a_params.externalId.Get());
     }
-    result.Add(g_name1afa898, a_params.itemId.Get() ? a_params.itemId.Get() : "");
-    result.Add(g_name1b010f0, a_params.currencyId.Get() ? a_params.currencyId.Get() : "");
+    result.Add(g_name1afa898, TEXT_OR_EMPTY(a_params.itemId.Get()));
+    result.Add(g_name1b010f0, TEXT_OR_EMPTY(a_params.currencyId.Get()));
     if (a_params.viewerTime) {
         result.AddValue(g_name1b01c68, a_params.viewerTime);
     }

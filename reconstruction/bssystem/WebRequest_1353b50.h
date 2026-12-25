@@ -6,6 +6,7 @@
 // Session, GetLanguage, GetSecondLanguage1305850, GetCountry, GetToken, GetUnk1305380: GUESS(low) STANDIN; the merged units for these functions declare one class for each
 // GameState12fc810, GetGameState12fc810, GetPlatform12fc9a0, GetUnk1C5: GUESS(low) STANDIN; the merged units for these functions declare them under other names and with other classes
 // ReplyError, OptionalValue, OptionalFlag, FormattedText1355310, GetPlatformName, GetServiceName, GetLanguageName, GetCountryName, error, length, text, value, hasValue, kInvalidRequest, Reject, HasText, g_jsonContentType, g_true, g_false: GUESS(low) STANDIN
+// WebRequestRows, count, inlineRows, unk1020: GUESS(low) STANDIN; the list after the text, as in the merged RequestResult_12ffec0.h, which leaves its size open; the merged RequestBody in ServiceRequest.h has the same room there
 // RequestLabel, label, Set, kMaxLength, g_tooLongMessage, unk217F8: GUESS(low) STANDIN; by the short kind name that one request writes there
 // IsEmpty128eed0: GUESS(low) STANDIN; the merged Obj128eed0.h declares the same function as a member of a class it does not identify
 // ValueText: GUESS(low) STANDIN; the merged ToValue in TextBuffer1407990.h declares the same constructors, but keeps its heap part as three pointers of its own
@@ -269,6 +270,14 @@ public:
 };
 static_assert(sizeof(WebRequestBase) == 0x21FB8, "the result follows the base");
 
+// A list of up to 0x30 bytes in place. What it holds is not known; the merged RequestResult_12ffec0.h has its first two members.
+struct WebRequestRows
+{
+    std::vector<std::uint8_t, HookAllocator1281c90<std::uint8_t>> heap;              // 00
+    std::size_t                                                   count;             // 18
+    std::uint8_t                                                  inlineRows[0x30];  // 20
+};
+
 // The text of the request, written as JSON. The name is older than that finding.
 struct WebRequestResult
 {
@@ -314,9 +323,11 @@ struct WebRequestResult
         Append(IdText(a_id).text.Get());
     }
 
-    std::uint64_t unk00;                // 00
-    std::uint64_t unk08[0x1068 / 8];  // 08
+    FixedString<0x1000> text;     // 0000
+    WebRequestRows      unk1020;  // 1020
 };
+static_assert(offsetof(WebRequestResult, unk1020) == 0x1020, "WebRequestResult::unk1020 offset");
+static_assert(sizeof(WebRequestResult) == 0x1070, "WebRequestResult size");
 
 // Who hears about a reply; it can only be handed on.
 template <class Reply>
