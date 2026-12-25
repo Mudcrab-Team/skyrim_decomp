@@ -11180,8 +11180,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             bot.demand[0] = 0
             at_claim_limit = None  # the refusal, once a claim hits the operator's cap this tick
             waiting_for_claim = []
-            claims = getattr(bot, 'pr_claims', None)
-            no_claim_left = claims is not None and sum(holds_claim(bot, pr) for pr in prs) >= claims.cap
+            cap = getattr(getattr(bot, 'pr_claims', None), 'cap', None)
+            no_claim_left = cap is not None and sum(holds_claim(bot, pr) for pr in prs) >= cap
             rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
             try:
                 release_idle_claims(bot, pollable(prs, bot.maintainers), directory, inflight, leak_policy, gh)
