@@ -3641,7 +3641,6 @@ class Bot:
         self.user_id_cache = {}
         self.changed_files_cache = collections.OrderedDict()
         self.self_review_cache = collections.OrderedDict()
-        self.claim_issue_cache = collections.OrderedDict()
 
     def tree_lock(self):
         with self.tree_locks_guard:
@@ -4307,48 +4306,18 @@ class Bot:
     def user_id(self, login):
         """Numeric GitHub user ID for `login`, cached permanently in memory across slots."""
         key = str(login).casefold()
-        lock = getattr(self, 'gh_cache_lock', None)
-        cache = getattr(self, 'user_id_cache', None)
-        if lock is not None and cache is not None:
-            with lock:
-                if key in cache:
-                    return cache[key]
+        with self.gh_cache_lock:
+            if key in self.user_id_cache:
+                return self.user_id_cache[key]
         uid = self.gh_json('api', f'users/{login}')['id']
-        if lock is not None and cache is not None:
-            with lock:
-                cache[key] = uid
+        with self.gh_cache_lock:
+            self.user_id_cache[key] = uid
         return uid
-
-    def _cached_api_get(self, path, ttl=300):
-        """GET `path` via `gh api` with a bounded TTL cache shared across slots."""
-        lock = getattr(self, 'gh_cache_lock', None)
-        cache = getattr(self, 'claim_issue_cache', None)
-        now = self.clock()
-        if lock is not None and cache is not None:
-            with lock:
-                hit = cache.get(path)
-                if hit is not None and now - hit[0] < ttl:
-                    cache.move_to_end(path)
-                    return copy.deepcopy(hit[1])
-        data = self.gh_json('api', path)
-        if lock is not None and cache is not None:
-            with lock:
-                cache[path] = (now, copy.deepcopy(data))
-                cache.move_to_end(path)
-                while len(cache) > 512:
-                    cache.popitem(last=False)
-        return data
-
-    def _files_for(self, number, head=None):
-        """Call changed_files with head-keyed caching on Bot while staying compatible with FakeBot overrides."""
-        if type(self).changed_files is Bot.changed_files and 'changed_files' not in self.__dict__:
-            return self.changed_files(number, head=head)
-        return self.changed_files(number)
 
     def changed_unit_texts(self, pr):
         """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
-        units = self_review.changed_units(self._files_for(number, head))
+        units = self_review.changed_units(self.changed_files(number, head))
         if not units:
             return {}
         with self.root_lock:
@@ -4471,11 +4440,9 @@ class Bot:
 
     def self_review_rows(self, pr):
         number, updated = pr['number'], pr.get('updatedAt')
-        lock = getattr(self, 'gh_cache_lock', None)
-        cache = getattr(self, 'self_review_cache', None)
-        now = self.clock()
-        if updated and lock is not None and cache is not None:
-            with lock:
+        cache, now = self.self_review_cache, self.clock()
+        if updated:
+            with self.gh_cache_lock:
                 hit = cache.get(number)
                 if hit is not None and hit[0] == updated and now - hit[1] < 300:
                     cache.move_to_end(number)
@@ -4483,8 +4450,8 @@ class Bot:
         pages = self.gh_json('api', '--paginate', '--slurp',
                              f'repos/{REPOSITORY}/issues/{number}/comments?per_page=100', timeout=30)
         rows = [row for page in pages for row in page]
-        if updated and lock is not None and cache is not None:
-            with lock:
+        if updated:
+            with self.gh_cache_lock:
                 cache[number] = (updated, now, list(rows))
                 cache.move_to_end(number)
                 while len(cache) > 512:
@@ -4854,9 +4821,10 @@ class Bot:
         if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
             for linked in linked_numbers:
                 try:
-                    issue = self._cached_api_get(f'repos/{REPOSITORY}/issues/{linked}')
+                    # Read fresh: an author who completes the claim after a hold leaves the PR itself unchanged.
+                    issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
                     # The timeline carries takeovers: a range someone else took over is no longer the author's.
-                    batch_claims.activity(self._cached_api_get, REPOSITORY, issue)
+                    batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
                 except (Stop, RuntimeError):
                     continue  # reported as unreadable by prior_claim_problems
                 issues[linked] = issue
@@ -5422,11 +5390,8 @@ class Bot:
         else:
             return False
         if edited and not self.dry_run and self.github_env is not None:
-            lock = getattr(self, 'gh_cache_lock', None)
-            cache = getattr(self, 'self_review_cache', None)
-            if lock is not None and cache is not None:
-                with lock:
-                    cache.pop(number, None)
+            with self.gh_cache_lock:
+                self.self_review_cache.pop(number, None)
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
             except OSError:
@@ -5456,24 +5421,18 @@ class Bot:
 
     # scope: the API, never the PR's own checks, because a fork can edit its workflows
     def changed_files(self, number, head=None):
-        lock = getattr(self, 'gh_cache_lock', None)
-        cache = getattr(self, 'changed_files_cache', None)
-        now = self.clock()
-        if lock is not None and cache is not None:
-            with lock:
-                hit = cache.get(number)
-                if hit is not None:
-                    cached_head, cached_at, cached_files = hit
-                    if (head is not None and cached_head == head) or (
-                            head is None and now - cached_at < 120):
-                        cache.move_to_end(number)
-                        return list(cached_files)
+        """The PR's changed files as GitHub lists them now; with `head`, reused while that is still the head."""
+        cache = self.changed_files_cache
+        with self.gh_cache_lock:
+            if head and number in cache and cache[number][0] == head:
+                cache.move_to_end(number)
+                return list(cache[number][1])
         pages = json.loads(self.run(['gh', 'api', '--paginate', '--slurp',
                                      f'repos/{REPOSITORY}/pulls/{number}/files?per_page=100']).stdout)
         files = [item for page in pages for item in page]
-        if lock is not None and cache is not None:
-            with lock:
-                cache[number] = (head, now, list(files))
+        if head:
+            with self.gh_cache_lock:
+                cache[number] = (head, list(files))
                 cache.move_to_end(number)
                 while len(cache) > 512:
                     cache.popitem(last=False)
@@ -7057,7 +7016,7 @@ class Bot:
             return
         if self.latest_hash_run(head):
             return
-        if scope_problem(self._files_for(number, head)):
+        if scope_problem(self.changed_files(number, head)):
             return
         self.probe_hash_run(number, head)
 
@@ -7696,7 +7655,7 @@ class Bot:
         if pr.get('mergeable') == 'CONFLICTING' and not state.get('merged'):
             return self.conflicting(pr, state)
         started = time.time()
-        files = state.once('scope', lambda: self._files_for(number, head))
+        files = state.once('scope', lambda: self.changed_files(number, head))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
             self.check_self_review(pr, state, files=files)
@@ -10723,9 +10682,7 @@ def mark_owner_reconstruction(bot, prs, known):
             continue
         key = (pr['number'], pr['headRefOid'])
         if key not in known:
-            files = (bot._files_for(pr['number'], pr['headRefOid'])
-                     if hasattr(bot, '_files_for') else bot.changed_files(pr['number']))
-            known[key] = owner_pr_in_scope(files)
+            known[key] = owner_pr_in_scope(bot.changed_files(*key))
         if known[key]:
             pr['reconstruction_head'] = pr['headRefOid']
 
@@ -10861,7 +10818,7 @@ def current(slot, pr):
         # The tick's own listing carries the same fields and is seconds old: a second read would say the same.
         return pr if pollable([pr], slot.maintainers) else None
     live = slot.gh_json('pr', 'view', str(pr['number']), '-R', REPOSITORY, '--json',
-                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state,updatedAt')
     if live.pop('state', None) != 'OPEN':
         return None
     fresh = {**pr, **live}

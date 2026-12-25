@@ -34,12 +34,6 @@ class TestPrBotGhCache(unittest.TestCase):
                     stdout=json.dumps([[{'id': 1, 'body': 'ok'}]]).encode(),
                     stderr=b'',
                 )
-            if '/issues/' in url:
-                return SimpleNamespace(
-                    returncode=0,
-                    stdout=json.dumps({'number': 7, 'body': 'claim'}).encode(),
-                    stderr=b'',
-                )
             raise AssertionError(f'unexpected cmd: {cmd}')
 
         bot.run = fake_run
@@ -55,7 +49,7 @@ class TestPrBotGhCache(unittest.TestCase):
 
     def test_changed_files_uses_per_page_100_and_caches_by_head(self):
         tmp = ROOT / '.local/test-gh-cache-files'
-        bot, calls, clock = self.make_bot(tmp)
+        bot, calls, _ = self.make_bot(tmp)
         slot = bot.for_slot(1)
         self.assertEqual(len(bot.changed_files(10, head='aaa')), 1)
         self.assertIn('per_page=100', ' '.join(calls[0]))
@@ -64,10 +58,7 @@ class TestPrBotGhCache(unittest.TestCase):
         # Moving head invalidates immediately even within TTL.
         self.assertEqual(len(bot.changed_files(10, head='bbb')), 1)
         self.assertEqual(len(calls), 2)
-        # Without head, TTL governs reuse.
-        self.assertEqual(len(bot.changed_files(10)), 1)
-        self.assertEqual(len(calls), 2)
-        clock[0] += 121
+        # Without a head nothing says the list is still right.
         self.assertEqual(len(bot.changed_files(10)), 1)
         self.assertEqual(len(calls), 3)
 
@@ -90,17 +81,44 @@ class TestPrBotGhCache(unittest.TestCase):
         self.assertEqual(len(bot.self_review_rows(pr2)), 1)
         self.assertEqual(len(calls), 4)
 
-    def test_cached_api_get_returns_deep_copy_and_respects_ttl(self):
-        tmp = ROOT / '.local/test-gh-cache-api'
-        bot, calls, clock = self.make_bot(tmp)
-        first = bot._cached_api_get('repos/o/r/issues/7')
-        first['mutated'] = True
-        second = bot._cached_api_get('repos/o/r/issues/7')
-        self.assertNotIn('mutated', second)
-        self.assertEqual(len(calls), 1)
-        clock[0] += 301
-        bot._cached_api_get('repos/o/r/issues/7')
-        self.assertEqual(len(calls), 2)
+    def test_a_refreshed_pr_shows_a_comment_posted_since_the_listing(self):
+        bot, _, _ = self.make_bot(ROOT / '.local/test-gh-cache-current')
+        rows, live = [], dict(number=5, headRefOid='a' * 40, author={'login': 'alice'}, baseRefName='main',
+                              isDraft=False, mergeable='MERGEABLE', labels=[], state='OPEN', updatedAt='T1')
+
+        def run(cmd, **_kwargs):
+            if cmd[1:3] == ['pr', 'view']:
+                asked = cmd[-1].split(',')
+                data = {key: value for key, value in live.items() if key in asked}
+            else:
+                data = [list(rows)]
+            return SimpleNamespace(returncode=0, stdout=json.dumps(data).encode(), stderr=b'')
+        bot.run, bot.maintainers = run, frozenset()
+        pr = {**live, 'listed_at': 0}
+        self.assertEqual(bot.self_review_rows(pr), [])
+        rows.append({'id': 1, 'body': 'self-review'})
+        live['updatedAt'] = 'T2'
+        self.assertEqual(len(bot.self_review_rows(pr_bot.current(bot, pr))), 1)
+
+    def test_a_claim_completed_after_a_hold_is_seen_at_the_next_look(self):
+        bot, _, _ = self.make_bot(ROOT / '.local/test-gh-cache-claim')
+        build = json.loads((ROOT / 'builds/target.json').read_text())['build_id']
+        claimed = ['0x1000']
+
+        def gh_json(_api, path):
+            if '/timeline?' in path:
+                return []
+            if path.endswith('/pulls/999999'):
+                return dict(body='Claim: #50', user={'login': 'alice'}, created_at='2026-12-25T00:00:00Z')
+            block = '\n'.join([f'```text\n{pr_bot.batch_claims.MARKER} {build}', *claimed, '```'])
+            return dict(number=50, title=f'claim: {build} x', state='open', body=block, user={'login': 'alice'},
+                        created_at='2026-12-24T00:00:00Z', updated_at='2026-12-24T00:00:00Z')
+        bot.gh_json, bot.maintainers = gh_json, frozenset()
+        bot.inherited_functions, bot.progress_inventory = lambda _pr: set(), lambda _root: {'functions': []}
+        pr = dict(number=999999, headRefOid='a' * 40, author={'login': 'alice'})
+        self.assertIn('0x2000', bot.claim_first_problems(pr, functions=[0x1000, 0x2000])[0])
+        claimed.append('0x2000')
+        self.assertEqual(bot.claim_first_problems(pr, functions=[0x1000, 0x2000]), [])
 
 
 if __name__ == '__main__':
