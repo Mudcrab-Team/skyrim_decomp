@@ -12,7 +12,7 @@ std::int32_t hkpShapePhantom::SetShape(const hkpShape* a_shape)
 {
     if (world && world->criticalOperationsLockCount) {
         SetShapeOperation operation;
-        operation.type = 5;
+        operation.type = WorldOperation::kSetShape;
         operation.phantom = this;
         operation.shape = a_shape;
         world->QueueOperation(operation);

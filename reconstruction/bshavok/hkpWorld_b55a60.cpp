@@ -13,7 +13,7 @@ hkBool hkpWorld::RemoveConstraint(hkpConstraintInstance* a_constraint)
 {
     if (criticalOperationsLockCount) {
         RemoveConstraintOperation operation;
-        operation.type = 10;
+        operation.type = WorldOperation::kRemoveConstraint;
         operation.constraint = a_constraint;
         QueueOperation(operation);
         return false;

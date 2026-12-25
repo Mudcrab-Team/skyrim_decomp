@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkStatisticsCollector_b12620.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
@@ -10,14 +10,10 @@
 // Reports the storage of the list and the factories.
 void hkpCollisionDispatcher::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    if (!(shapeInheritance._capacityAndFlags & 0x80000000) || a_collector->countExternal) {
-        const std::uint32_t capacity = shapeInheritance._capacityAndFlags & 0x3FFFFFFFu;
-        const std::int32_t  allocated = GetAllocatedSize(shapeInheritance._data, static_cast<std::int32_t>(capacity * sizeof(ShapeInheritance)));
-        a_collector->AddChunk(hkStatisticsCollector::kUnk3, g_shapeInheritanceName, shapeInheritance._data, shapeInheritance._size * static_cast<std::int32_t>(sizeof(ShapeInheritance)), allocated);
-    }
+    AddArray(a_collector, g_shapeInheritanceName, shapeInheritance);
     for (std::int32_t i = 0; i < 8; i++) {
         for (std::int32_t j = 0; j < 8; j++) {
-            a_collector->AddChildObject(g_contactFactoryName, contactMgrFactory[i][j], nullptr);
+            a_collector->AddReferencedObject(g_contactFactoryName, contactMgrFactory[i][j], 0);
         }
     }
 }
