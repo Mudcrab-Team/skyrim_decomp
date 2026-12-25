@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "hkDefaultMemoryTracker_abef20.h"
 
-// The members and bases give back what they hold.
-// emission helper, not compared
+// emission helper, not compared: this constructor has no address claim. It is defined so the
+// compiler also writes the implicit destructor, where the members and bases give back what they hold.
 hkDefaultMemoryTracker::hkDefaultMemoryTracker()
 {
 }
