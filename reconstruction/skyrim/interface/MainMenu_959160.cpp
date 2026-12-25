@@ -14,7 +14,7 @@ void MainMenu_959160::BeginNewGame()
     g_unk_3230521 = true;
     Prepare_65c000();
     std::uint32_t formID = 0;
-    Obj2d6b20::Format(g_formIDText_20bb2a0, g_formIDFormat_197bae8, &formID);
+    ScanText_2d6b20(g_formIDText_20bb2a0, g_formIDFormat_197bae8, &formID);
     Form_959160* form = LookupByID_1e5860(formID);
     if (form && form->formType == kQuestFormType) {
         bool started = false;

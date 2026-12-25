@@ -7,6 +7,8 @@
 // RefHandle_8edcc0, value, TargetRef_8edcc0, TargetRef_8edcc0::GetHandle_2f60c0, MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low)
 // a_owner, a_target, a_speed, a_handle, a_other, a_size, self, state, align, alignReq: GUESS(low)
 // CombatObject_8edcc0, AITimer_8edcc0, aiTimer, actorhandle, state, last_state, speed, PathRetryTimer, timer, speedcontroller: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the layout of CombatPath there, which PathBase_8edcc0 follows
+// CrashLogger calls 0xcde810 MemoryManager::EnsureInit and 0xcde250 MemoryManager::Allocate.
+// CrashLogger calls 0x8d8ba0 CombatPath::ctor and names 0x8db720 as the constructor of CombatPathRequestFlyingAttack.
 #pragma once
 
 #include <cstddef>

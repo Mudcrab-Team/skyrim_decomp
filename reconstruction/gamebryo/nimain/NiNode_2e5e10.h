@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // NiRTTI_2e5e10, NiAVObject_2e5e10, NiNode_2e5e10, IndexedNode_2e5e10, Entry_2e5e10, Registry_2e5e10, ApplyEntries, GetEntry_1ba9d0, Apply_25bc00, Register_fef9d0, GetRTTI, AsNode, Unk01, baseRTTI, name, flags, children, childCapacity, childEnd, entryIndex, key, entryFlags, unk08, unkF8, unk110, unk128, unk00, unk6C, g_rtti_3327880, g_dataHandler219ded8, g_registry_332e308: GUESS(low) STANDIN
 // TESDataHandler: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view
+// CrashLogger calls 0x1ba9d0 TESDataHandler::GetAddonNode.
 #pragma once
 
 #include <cstdint>

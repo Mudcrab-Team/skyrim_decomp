@@ -6,6 +6,7 @@
 // ScrapArray_be81b0, ScrapAllocator_be81b0, ScrapArrayHeader_be81b0, Free_ce11f0, heap, data, capacity, size, unk04, unk14: GUESS(low) STANDIN; a scratch array with its own constructors, a partial view
 // id, first, second, source, entries, flag, result, out, extra, scope: GUESS(low)
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
+// CrashLogger calls 0xce11f0 BSScrapArrayAllocator::Deallocate.
 #pragma once
 
 #include <cstdint>

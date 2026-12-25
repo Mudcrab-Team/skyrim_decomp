@@ -5,6 +5,7 @@
 // MorphJobPtr_43a3b0, MorphJobPtr_43a3b0::get, ptr, MorphJobArray_43a3b0, MorphJobArray_43a3b0::Clear, element, count, i, data, capacity, size, JobFunction_43a3b0: GUESS(low) STANDIN
 // JobList_43a3b0, JobList_43a3b0::QueueJob_ebb070: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // g_pendingMorphJobs_31e76b8, RunMorphJob_43a900, a_list, a_function, a_job, a_flags, a_other: GUESS(low)
+// CrashLogger calls 0x43a900 UpdateMorphingJob.
 #pragma once
 
 #include <cstdint>

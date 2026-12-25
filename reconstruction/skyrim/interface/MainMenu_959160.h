@@ -7,13 +7,12 @@
 // Quest_959160, EnsureStarted_3d0cb0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); shortened from TESQuest::EnsureQuestStarted
 // unkBit0, unkBit1, unkBit2, flag, GetFlag_1bfa00, SaveLoadManager_959160, Notify_624840, System_959160, GetSystem_1598ef0, IsReady_15993d0: GUESS(low) STANDIN
 // Device_959160, GetDevice_cfac80, Slot00, Slot01, SetSetting, Enable, mode, value, Target_959160, Run_608070, unk00: GUESS(low) STANDIN
-// g_formIDFormat_197bae8, g_unk_3230521, g_unk_3258202, g_formIDText_20bb2a0, g_player3230778, g_dataHandler219ded8, g_saveLoadManager_3223e60, g_unk_20b0208, g_unk_3210eb0, formID, form, started, player, force, fallback: GUESS(low)
-// Obj2d6b20, Obj2d6b20::Format: from unmapped/support/Obj2d6b20.h, labelled there
+// g_formIDFormat_197bae8, g_unk_3230521, g_unk_3258202, g_formIDText_20bb2a0, g_player3230778, g_dataHandler219ded8, g_saveLoadManager_3223e60, g_unk_20b0208, g_unk_3210eb0, formID, form, started, player, force, checkState: GUESS(low)
+// ScanText_2d6b20, text, format: GUESS(low); reads values from a text as sscanf does; the merged unit unmapped/support/Obj2d6b20.h takes it for a printing function
+// CrashLogger calls 0x63bf40 AppResourceCaching::Pause and 0x65c000 Main::PostReloadInit.
 #pragma once
 
 #include <cstdint>
-
-#include "unmapped/support/Obj2d6b20.h"
 
 struct Form_959160
 {
@@ -29,7 +28,7 @@ struct Quest_959160 : Form_959160
 class TESDataHandler
 {
 public:
-    bool GetFlag_1bfa00(bool fallback);
+    bool GetFlag_1bfa00(bool checkState);
 };
 
 class PlayerCharacter
@@ -70,13 +69,14 @@ constexpr std::uint8_t kQuestFormType = 0x4D;
 extern const char              g_formIDFormat_197bae8[];
 extern bool                    g_unk_3230521;
 extern bool                    g_unk_3258202;
-extern char*                   g_formIDText_20bb2a0;
+extern const char*             g_formIDText_20bb2a0;
 extern PlayerCharacter*        g_player3230778;
 extern TESDataHandler*         g_dataHandler219ded8;
 extern SaveLoadManager_959160* g_saveLoadManager_3223e60;
 extern std::uint64_t           g_unk_20b0208;
 extern Target_959160*          g_unk_3210eb0;
 
+int            ScanText_2d6b20(const char* text, const char* format, ...);
 void           Prepare_63bf40();
 void           Prepare_65c000();
 Form_959160*   LookupByID_1e5860(std::uint32_t formID);
