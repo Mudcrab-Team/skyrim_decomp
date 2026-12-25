@@ -352,7 +352,7 @@ class CommandTests(BoardCase):
         self.hub.say('boss', '/update')
         board.tick()
         self.watcher.looks += 2
-        self.watcher.last_result, self.watcher.last_error = 'failed', 'ValueError: dry run failed'
+        self.watcher.last_result, self.watcher.last_error = 'failed', 'ValueError: it does not start'
         board.tick()
         self.assertIn('working on it', self.status())
         self.assertIn('it does not start', self.status())
