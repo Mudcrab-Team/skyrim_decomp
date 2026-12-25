@@ -2,7 +2,7 @@
 // Code origin: adapted from pngerror.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as 0, parameter lists reformatted
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as 0, the two bracket characters written as named constants, parameter lists reformatted
 // 0x11a15b0 png_format_buffer
 // CI hash: 0x11a15b0 ?png_format_buffer@@YAXPEAUpng_struct_def@@PEADPEBD@Z
 // png_format_buffer: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
@@ -19,10 +19,10 @@ void png_format_buffer(png_structp png_ptr, png_charp buffer, png_const_charp er
       int c = png_ptr->chunk_name[iin++];
       if (isnonalpha(c))
       {
-         buffer[iout++] = '[';
+         buffer[iout++] = PNG_LITERAL_LEFT_SQUARE_BRACKET;
          buffer[iout++] = png_digit[(c & 0xf0) >> 4];
          buffer[iout++] = png_digit[c & 0x0f];
-         buffer[iout++] = ']';
+         buffer[iout++] = PNG_LITERAL_RIGHT_SQUARE_BRACKET;
       }
       else
       {

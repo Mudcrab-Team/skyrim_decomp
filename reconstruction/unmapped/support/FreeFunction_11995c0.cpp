@@ -24,6 +24,7 @@ void png_set_filter_heuristics(png_structp png_ptr, int heuristic_method, int nu
       return;
    if (heuristic_method >= PNG_FILTER_HEURISTIC_LAST)
    {
+      // literal: LIBRARY
       png_warning(png_ptr, "Unknown filter heuristic method");
       return;
    }

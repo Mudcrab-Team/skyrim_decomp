@@ -118,6 +118,7 @@ void png_read_filter_row(png_structp png_ptr, png_row_infop row_info, png_bytep 
          break;
       }
       default:
+         // literal: LIBRARY
          png_warning(png_ptr, "Ignoring bad adaptive filter type");
          *row=0;
          break;
