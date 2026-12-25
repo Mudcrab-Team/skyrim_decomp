@@ -1,37 +1,30 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the CrashLogger PDB for GetOrCreateCell; the pinned image listing; bsmain/TES_1a2520.h and skyrim_shared/world/GridCellArray_226c40.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the CrashLogger PDB for GetOrCreateCell; the pinned image listing; bsmain/TES_1a2520.h, skyrim/controls/TESDataHandler_1bb4e0.h and skyrim_shared/world/GridCellArray_226c40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // sGridSize, sStartX, sStartY, sX, sY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // TES_1a6400::InitModelsToLoad, MODEL_COUNT_TYPE_1a6400, MODEL_COUNT_ATTACHED_1a6400, MODEL_COUNT_GRID_1a6400, aeType: GUESS(low); the body is adapted from the file named in the .cpp
 // TES_1a6400: GUESS(low) STANDIN; partial view of TES (bsmain/TES_1a2520.h), which lacks this method
 // GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24); as other repository units declare it
-// TESWorldSpace_1a6400, TESDataHandler_1a6400: GUESS(low) STANDIN; partial views of TESWorldSpace and TESDataHandler, only the one call that is used of each
+// TESWorldSpace_1a6400: GUESS(low) STANDIN; partial view of TESWorldSpace, only the one call that is used
 // cellX, cellY: GUESS(low)
-// CreateCellAt, a_worldSpace, a_create: GUESS(low); as other repository units declare them
+// TESDataHandler, TESWorldSpace, CreateCellAt: from skyrim/controls/TESDataHandler_1bb4e0.h, labelled there
 // gridCells, currentGridX, currentGridY, worldSpace, unk00, unk80, unkB8: GUESS(low)
 // g_gridsToLoad2079eb0, g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there
 // GridCellArray, GetCellSlot, IsCellAttached, TESObjectCELL: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 #pragma once
 
 #include "../../bsmain/TES_1a2520.h"
+#include "../../skyrim/controls/TESDataHandler_1bb4e0.h"
 #include "../../skyrim_shared/world/GridCellArray_226c40.h"
 #include <cstddef>
 #include <cstdint>
 
 // A world space: the call that loads the cell at given coordinates.
-class TESWorldSpace_1a6400
+class TESWorldSpace_1a6400 : public TESWorldSpace
 {
 public:
     // Not reconstructed here; guess: returns the cell at the coordinates, loading it when it can.
     TESObjectCELL* GetOrCreateCell(std::int32_t cellX, std::int32_t cellY);
-};
-
-// The data handler: the call that creates a cell.
-class TESDataHandler_1a6400
-{
-public:
-    // Not reconstructed here; guess: creates the cell at the coordinates.
-    TESObjectCELL* CreateCellAt(std::int32_t cellX, std::int32_t cellY, TESWorldSpace_1a6400* a_worldSpace, bool a_create);
 };
 
 enum MODEL_COUNT_TYPE_1a6400

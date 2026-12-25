@@ -15,8 +15,8 @@
 // indices, or the state has no nested machine.
 const StateMachineInfo_af8bc0* hkbStateMachine_af8bc0::getNestedStateMachineInfo(const Ownerace8d0& graph, int stateIndex)
 {
-    // NOTE: original reaches the graph's data and the node number through code that main names on other classes,
-    // hence the views below.
+    // The graph's data and the node number are read through functions that main names on other classes, hence the
+    // views below.
     if (graph.Ownerace8d0::Slot2()) {
         GlobalTransitionData_af8bc0* data = static_cast<GlobalTransitionData_af8bc0*>(graph.Ownerace8d0::Slot2());
         Objace660* templates = reinterpret_cast<Objace660*>(const_cast<Ownerace8d0*>(&graph));

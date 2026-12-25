@@ -30,13 +30,6 @@ struct NiPoint2_11e5120
     // Sets both coordinates.
     NiPoint2_11e5120(float fX, float fY) : x(fX), y(fY)
     {}
-    // Copies both coordinates.
-    NiPoint2_11e5120& operator=(const NiPoint2_11e5120& p)
-    {
-        x = p.x;
-        y = p.y;
-        return *this;
-    }
     // Subtracts another point in place.
     NiPoint2_11e5120& operator-=(const NiPoint2_11e5120& other)
     {

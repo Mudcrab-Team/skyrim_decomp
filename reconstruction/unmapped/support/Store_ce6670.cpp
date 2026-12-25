@@ -58,7 +58,7 @@ std::uint64_t Store_ce6670::PushFree(FreeBlock_ce6670*& arpFreeBlock, bool abAll
                             pNewBlock = pBlock;
                             uiSize = uiRemaining;
                         }
-                        _mm_mfence();  // full fence around the shared data
+                        _mm_mfence();  // full memory fence instruction
                         ExecuteMove_ce6670(pNewData, static_cast<AllocatedBlock_ce6670*>(pNext) + 1, uiHeader);
                         std::uint64_t uiBlockSize = uiHeader & ~3u;
                         pNewHeader->uiUnknown00 = uiHeader;
@@ -67,7 +67,7 @@ std::uint64_t Store_ce6670::PushFree(FreeBlock_ce6670*& arpFreeBlock, bool abAll
                         pBlock = (FreeBlock_ce6670*)((char*)pNewHeader + uiBlockSize);
                         pBlock->uiUnknown00 = uiSize;
                         InsertFreeBlock(pBlock, uiSize);
-                        _mm_mfence();  // full fence around the shared data
+                        _mm_mfence();  // full memory fence instruction
                         pStoreBlock->uiUnknown08 = uiFlags;
                         if (pNext == pLastBlock) {
                             pLastBlock = pBlock;

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // fX, fY, bAltered: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// TESDataHandler_1bcdd0::AssignToCell, GetCellFromWorldCoord, GetCellFromCellCoord, GetWorldSpace, AddReference, SetAltered, sCellFlags, pWorldSpace, iFormFlags, Location, pObjectReference, apCell, apRef, afX, afY, apWorldSpace, abCreate, fFloorX, iCellX, fFloorY, iCellY, aiX, aiY, pCell, pFound, abFlag, abAltered: GUESS(low); the body is adapted from the file named in the .cpp
+// TESDataHandler_1bcdd0::AssignToCell, GetCellFromWorldCoord, GetCellFromCellCoord, GetWorldSpace, AddReference, SetAltered, sCellFlags, pWorldSpace, iFormFlags, Location, pObjectReference, apCell, apRef, afX, afY, apWorldSpace, abCreate, Floor_1bcdd0, afValue, fWhole, iCellX, iCellY, aiX, aiY, pCell, pFound, abFlag, abAltered: GUESS(low); the body is adapted from the file named in the .cpp
 // TESDataHandler_1bcdd0: GUESS(low) STANDIN; partial view of TESDataHandler (skyrim/controls/TESDataHandler_1bb4e0.h), which lacks this method
 // TESObjectCELL_1bcdd0: GUESS(low) STANDIN; partial view of TESObjectCELL: what the code uses
 // TESObjectREFR_1bcdd0: GUESS(low) STANDIN; partial view of TESObjectREFR: what the code uses
@@ -98,6 +98,13 @@ public:
 static_assert(offsetof(TESObjectREFR_1bcdd0, pObjectReference) == 0x40, "TESObjectREFR_1bcdd0::pObjectReference offset");
 static_assert(offsetof(TESObjectREFR_1bcdd0, Location) == 0x54, "TESObjectREFR_1bcdd0::Location offset");
 
+// Rounds down to a whole number.
+inline float Floor_1bcdd0(float afValue)
+{
+    float fWhole = static_cast<float>(static_cast<int>(afValue));
+    return afValue - fWhole >= 0.0f ? fWhole : fWhole - 1.0f;
+}
+
 // The data handler with the cell lookup by position.
 class TESDataHandler_1bcdd0 : public TESDataHandler
 {
@@ -120,10 +127,8 @@ public:
     // Turns a position into cell coordinates, 4096 units to a cell, and looks that cell up.
     TESObjectCELL* GetCellFromWorldCoord(float afX, float afY, TESWorldSpace* apWorldSpace, bool abCreate)
     {
-        float fFloorX = (float)(int)afX;
-        int iCellX = (int)(afX - fFloorX >= 0.0f ? fFloorX : fFloorX - 1.0f) >> 12;
-        float fFloorY = (float)(int)afY;
-        int iCellY = (int)(afY - fFloorY >= 0.0f ? fFloorY : fFloorY - 1.0f) >> 12;
+        int iCellX = static_cast<int>(Floor_1bcdd0(afX)) >> 12;
+        int iCellY = static_cast<int>(Floor_1bcdd0(afY)) >> 12;
         return GetCellFromCellCoord(iCellX, iCellY, apWorldSpace, abCreate);
     }
     bool AssignToCell(TESObjectCELL_1bcdd0* apCell, TESObjectREFR_1bcdd0* apRef);

@@ -48,7 +48,7 @@ void BSWin32TaskletManager_ec57d0::sub_EC57D0()
                     node->Unk_03();
                     node->pointer10 = nullptr;
                     node->value1C = 0;
-                    _mm_mfence();  // full fence: the task is written before the group counts it
+                    _mm_mfence();  // full memory fence instruction
                     EnterCriticalSection(&group->lock);
                     const std::uint32_t count = ++group->count4c;
                     const bool signal = (!group->unk41 && count == group->limit48);

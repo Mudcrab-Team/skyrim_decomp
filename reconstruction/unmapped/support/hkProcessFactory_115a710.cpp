@@ -12,26 +12,22 @@
 int hkProcessFactory_115a710::getProcessId(const char* name)
 {
     EnterCriticalSection(m_criticalSection);
-    int index = 0;
-    if (m_name2creationFunctionCount > 0) {
-        do {
-            std::uint64_t storedName = m_name2creationFunctionData[index].name & 0xfffffffffffffffeULL;
-            int result;
-            if (storedName != 0) {
-                if (name == 0) {
-                    result = -1;
-                } else {
-                    result = Functionaa58f0((const char*)storedName, name);
-                }
+    for (int index = 0; index < m_name2creationFunctionCount; ++index) {
+        char const* storedName = m_name2creationFunctionData[index].Name();
+        int result;
+        if (storedName != 0) {
+            if (name == 0) {
+                result = -1;
             } else {
-                result = name == 0 ? 0 : -1;
+                result = Functionaa58f0(storedName, name);
             }
-            if (result == 0) {
-                LeaveCriticalSection(m_criticalSection);
-                return index;
-            }
-            ++index;
-        } while (index < m_name2creationFunctionCount);
+        } else {
+            result = name == 0 ? 0 : -1;
+        }
+        if (result == 0) {
+            LeaveCriticalSection(m_criticalSection);
+            return index;
+        }
     }
     LeaveCriticalSection(m_criticalSection);
     return -1;

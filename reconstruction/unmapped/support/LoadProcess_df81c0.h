@@ -23,7 +23,7 @@ class DataAllocator_df81c0;
 class MovieDataDef_df81c0;
 class LoadProcess_df81c0;
 
-// A stored value; its store is volatile, which MSVC treats as a release store.
+// A stored value; its store is volatile.
 template <class T>
 class AtomicValueBase_df81c0
 {

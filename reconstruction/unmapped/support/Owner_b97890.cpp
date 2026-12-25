@@ -13,7 +13,7 @@
 void Owner_b97890::SetCurrent(std::uint32_t a_index, void* a_first, void* a_second)
 {
     const std::uint32_t previous = current;
-    // NOTE: original fetches an entry with the same code that main names Ownerb98550::GetTexturePath.
+    // The entry is fetched through the function that main names Ownerb98550::GetTexturePath.
     reinterpret_cast<Item_b97890*>(const_cast<char*>(items->Ownerb98550::GetTexturePath(static_cast<Texture>(previous))))
         ->Leave(this, a_index, a_first, a_second);
     current = a_index;

@@ -9,20 +9,20 @@
 #include "FreeFunction_2e6250.h"
 
 // When the node's pending bit is set, passes it to the callee; then visits every child that is a node; returns whether the node itself was passed on, and false for a null node.
-bool ProcessFlaggedNodes_2e6250(NiNode_2e6250* node)
+bool ProcessFlaggedNodes_2e6250(NiNode* node)
 {
     bool processed = false;
     if (!node) {
         return false;
     }
-    if (node->HasPendingFlag()) {
+    if (TestBit(node->flags, 17)) {
         Functioncccaf0(StaticDataReaders::ReadStaticcca610(), node, 0.0f, 0);
         processed = true;
     }
-    for (std::uint32_t i = 0; i < node->size; ++i) {
-        NiAVObject_2e6250* child = node->children[i];
+    for (std::uint32_t i = 0; i < node->childrenSize; ++i) {
+        NiAVObject* child = node->children[i];
         if (child) {
-            NiNode_2e6250* childNode = child->IsNode();
+            NiNode* childNode = child->AsNode();
             if (childNode) {
                 ProcessFlaggedNodes_2e6250(childNode);
             }

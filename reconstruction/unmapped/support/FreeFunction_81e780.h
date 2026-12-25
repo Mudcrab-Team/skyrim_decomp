@@ -5,7 +5,7 @@
 // apArg1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // oldLocation, oldNumber: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // Object_81e780: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// Object_81e780::location, Object_81e780::number118: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
+// Object_81e780::location, Object_81e780::number118: OBSERVED; not taken from the file named in the .cpp
 // Function81dac0, Function81e070, Function81e850, g_number1820e34, g_number17ff7dc, unk00: GUESS(low); names chosen here: the address or place, or the use
 // a_object: GUESS(low)
 // Point, pSpace, x, y, z: from skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there

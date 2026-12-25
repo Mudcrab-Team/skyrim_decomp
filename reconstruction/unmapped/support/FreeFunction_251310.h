@@ -17,8 +17,7 @@
 class TESRegionData_251310
 {
 public:
-    // Empty; declared to give the table its destructor slot.
-    virtual ~TESRegionData_251310() {}       // 00
+    virtual ~TESRegionData_251310();       // 00
     virtual void Unk_01();                   // 01
     virtual void Unk_02();                   // 02
     virtual void Unk_03();                   // 03

@@ -14,8 +14,8 @@
 void TES_1a6400::InitModelsToLoad(MODEL_COUNT_TYPE_1a6400 aeType)
 {
     std::int16_t sGridSize = static_cast<std::int16_t>(g_gridsToLoad2079eb0);
-    std::int16_t sStartX = static_cast<std::int16_t>(currentGridX) - static_cast<std::int16_t>(g_gridsToLoad2079eb0 >> 1);
-    std::int16_t sStartY = static_cast<std::int16_t>(currentGridY) - static_cast<std::int16_t>(g_gridsToLoad2079eb0 >> 1);
+    std::int16_t sStartX = static_cast<std::int16_t>(currentGridX - (g_gridsToLoad2079eb0 >> 1));
+    std::int16_t sStartY = static_cast<std::int16_t>(currentGridY - (g_gridsToLoad2079eb0 >> 1));
     for (std::int16_t sX = 0; sX < sGridSize; ++sX) {
         for (std::int16_t sY = 0; sY < sGridSize; ++sY) {
             switch (aeType) {
@@ -31,7 +31,7 @@ void TES_1a6400::InitModelsToLoad(MODEL_COUNT_TYPE_1a6400 aeType)
                 break;
             }
             if (worldSpace && !worldSpace->GetOrCreateCell(sStartX + sX, sStartY + sY)) {
-                reinterpret_cast<TESDataHandler_1a6400*>(g_dataHandler219ded8)->CreateCellAt(sStartX + sX, sStartY + sY, worldSpace, true);
+                g_dataHandler219ded8->CreateCellAt(sStartX + sX, sStartY + sY, worldSpace, true);
             }
         }
     }
