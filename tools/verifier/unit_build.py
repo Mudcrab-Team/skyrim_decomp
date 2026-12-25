@@ -416,20 +416,30 @@ STABLE_COPIES = 'stable-src'
 STABLE_COPY_AGE = 24 * 3600
 
 
-def stable_source(repo, closure, digest, base):
+def stable_source(repo, closure, base):
     """The directory to compile in: `repo`, or for a unit with an unnamed namespace a copy at a stable path.
 
     The compiler names an unnamed namespace after the full path of the source file (`?A0x<hash>`), and every
     run's copy has its own directory. A symbol map bound on one run's object then names nothing in the next
-    run's. The copy's path depends only on the host's work directory and the unit's source digest, so every
-    run of the same source on a host gets the same names. It holds exactly the closure, checked against `repo`.
+    run's. The copy's path depends only on the host's work directory and the names and bytes of the closure, so
+    every run of the same files on a host gets the same names. The source digest cannot name it: it leaves out
+    comments and paths, so two different sources can share one, and each would replace the copy the other is
+    being compiled in. The copy holds exactly the closure, checked against `repo`.
     """
     sources = {name: (repo / name).read_bytes() for name in closure}
     if not base or not any(UNNAMED_NAMESPACE.search(blob) for blob in sources.values()):
         return repo
-    root = Path(base).resolve() / STABLE_COPIES
+    try:
+        return stable_copy(sources, Path(base).resolve() / STABLE_COPIES)
+    except OSError as exc:
+        raise UnitError(EXIT_SYNC, 'sync-mismatch', f'the stable source copy failed: {type(exc).__name__}')
+
+
+def stable_copy(sources, root):
+    """The directory under `root` that holds exactly `sources` ({path: bytes}), made if it is not there."""
+    listing = [[name, hashlib.sha256(blob).hexdigest()] for name, blob in sorted(sources.items())]
+    final = root / hashlib.sha256(json.dumps(listing).encode()).hexdigest()[:16]
     root.mkdir(parents=True, exist_ok=True)
-    final = root / digest[:16]
     for old in root.iterdir():
         try:
             if old != final and time.time() - old.stat().st_mtime > STABLE_COPY_AGE:
@@ -445,7 +455,7 @@ def stable_source(repo, closure, digest, base):
             try:
                 os.rename(fresh, final)
             except OSError:
-                # Another run of the same source put its copy there first; the check below covers it.
+                # Another run of the same files put its copy there first; the check below covers it.
                 shutil.rmtree(fresh, ignore_errors=True)
         if holds_exactly(final, sources):
             os.utime(final)
@@ -455,10 +465,16 @@ def stable_source(repo, closure, digest, base):
 
 
 def holds_exactly(directory, sources):
-    """Whether `directory` holds the files of `sources` ({path: bytes}) and no other, its own `.local` aside."""
+    """Whether `directory` holds the files of `sources` ({path: bytes}) and no other, its own `.local` aside.
+
+    Parallel compiles of one unit create and remove their directories in `.local`, so it is never entered.
+    """
+    found = set()
+    for folder, folders, files in os.walk(directory):
+        if Path(folder) == Path(directory):
+            folders[:] = [name for name in folders if name != '.local']
+        found.update(Path(folder, name).relative_to(directory).as_posix() for name in files)
     try:
-        found = {path.relative_to(directory).as_posix() for path in directory.rglob('*')
-                 if path.relative_to(directory).parts[0] != '.local' and not path.is_dir()}
         return found == set(sources) and all((directory / name).read_bytes() == blob for name, blob in sources.items())
     except OSError:
         return False
@@ -628,8 +644,10 @@ def run(args):
     obj = work / 'candidate.obj'
     cl = str(Path(wrapper['BINDIR']) / 'cl.exe') if loader == 'native' else str(msvc / 'bin/x64/cl')
     cmd = [cl] + recipe['flags'] + [SHOW_INCLUDES, f'/Fo{obj}', compiled]
-    source_dir = stable_source(repo, closure, digest, os.environ.get('SR_PREP_MARKER_DIR'))
+    source_dir = stable_source(repo, closure, os.environ.get('SR_PREP_MARKER_DIR'))
     proc = compile_bounded(cmd, source_dir, env)
+    if source_dir != repo and not holds_exactly(source_dir, {name: (repo / name).read_bytes() for name in closure}):
+        raise UnitError(EXIT_SYNC, 'sync-mismatch', 'the stable source copy changed during the compile')
     (work / 'compile-command.json').write_text(json.dumps(cmd[1:], indent=1) + '\n')
     opened, rest = parse_show_includes(proc.stdout)
     (work / 'compile.log').write_text('\n'.join(rest) + '\n' + proc.stderr)
