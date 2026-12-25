@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// BSFaceGenNiNode_43a3b0, BSFaceGenNiNode_43a3b0::QueueMorphJobs_43a3b0, MorphJob_43a3b0, MorphJob_43a3b0::IncRefCount, MorphJob_43a3b0::DecRefCount, MorphJob_43a3b0::DeleteThis, remaining, refCount, unk0C: GUESS(low) STANDIN
-// MorphJobPtr_43a3b0, MorphJobPtr_43a3b0::get, ptr, MorphJobArray_43a3b0, MorphJobArray_43a3b0::Clear, element, count, i, data, capacity, size, JobList_43a3b0, JobList_43a3b0::QueueJob_ebb070, JobFunction_43a3b0: GUESS(low) STANDIN
+// BSFaceGenNiNode_43a3b0, BSFaceGenNiNode_43a3b0::QueueMorphJobs_43a3b0, MorphJob_43a3b0, MorphJob_43a3b0::IncRefCount, MorphJob_43a3b0::DecRefCount, MorphJob_43a3b0::DeleteThis, remaining, refCount, unk0C: GUESS(low) STANDIN; CrashLogger calls 0x43a3b0 impl_Job_Face_morphing
+// MorphJobPtr_43a3b0, MorphJobPtr_43a3b0::get, ptr, MorphJobArray_43a3b0, MorphJobArray_43a3b0::Clear, element, count, i, data, capacity, size, JobFunction_43a3b0: GUESS(low) STANDIN
+// JobList_43a3b0, JobList_43a3b0::QueueJob_ebb070: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // g_pendingMorphJobs_31e76b8, RunMorphJob_43a900, a_list, a_function, a_job, a_flags, a_other: GUESS(low)
 #pragma once
 

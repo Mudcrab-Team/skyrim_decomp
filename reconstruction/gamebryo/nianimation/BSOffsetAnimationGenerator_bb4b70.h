@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// BSOffsetAnimationGenerator_bb4b70, BSOffsetAnimationGenerator_bb4b70::Update, BSOffsetAnimationGenerator_bb4b70::Advance_bb4e00, state, child: GUESS(low) STANDIN
+// BSOffsetAnimationGenerator_bb4b70, BSOffsetAnimationGenerator_bb4b70::Update: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSOffsetAnimationGenerator_bb4b70::Advance_bb4e00, state, child: GUESS(low) STANDIN
 // Generator_bb4b70, Generator_bb4b70::Slot00, Generator_bb4b70::GetClassType, ClipGenerator_bb4b70, animationId, GetClipClass_add7d0: GUESS(low) STANDIN
 // AnimationLoader_bb4b70, AnimationLoader_bb4b70::Slot00, Slot01, Slot02, Slot03, AnimationLoader_bb4b70::IsReady, g_animationLoader_325bb90: GUESS(low) STANDIN
 // TimerCommand_bb4b70, name, time, MonitorStream_bb4b70, start, current, capacity, end, AddTimerCommand_bb4b70, g_monitorStreamTlsIndex_325a8e0, g_timerBegin_1a03aa8, g_timerEnd_19c09c0: GUESS(low)

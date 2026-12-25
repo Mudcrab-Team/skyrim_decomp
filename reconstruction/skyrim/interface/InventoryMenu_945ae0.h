@@ -1,7 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// InventoryMenu_945ae0, ItemList_945ae0, EntryData_945ae0, BoundObject_945ae0, ExtraList_945ae0, ExtraListNode_945ae0, Changes_945ae0, Process_945ae0, Player_945ae0, ToggleFavorite, GetSelectedEntry_905370, Update_905930, GetFavoriteList_228c60, RemoveFavorite_237a20, SetFavorite_2374c0, GetInventoryChanges_22b2c0, Refresh_724600, CanFavorite_940f50, PlaySound_9920a0, ShowNotification_991a30, Notify_987240, object, extraLists, head, formType, itemList, process, unk00, g_player_3230778, g_favoriteSound_1971bc8, g_cannotFavorite_20aecc0, g_notificationSound_1b58f80: GUESS(low) STANDIN
+// InventoryMenu_945ae0, EntryData_945ae0, BoundObject_945ae0, ExtraList_945ae0, ExtraListNode_945ae0, Changes_945ae0, Process_945ae0, Player_945ae0, ToggleFavorite, GetSelectedEntry_905370, GetFavoriteList_228c60, Refresh_724600, CanFavorite_940f50, Notify_987240, object, extraLists, head, formType, itemList, process, unk00, g_player_3230778, g_favoriteSound_1971bc8, g_cannotFavorite_20aecc0, g_notificationSound_1b58f80, cancelIfQueued: GUESS(low) STANDIN
+// ItemList_945ae0, Update_905930: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); ItemList::Update_Impl there
+// RemoveFavorite_237a20, SetFavorite_2374c0, PlaySound_9920a0, ShowNotification_991a30: CRASHLOGGER_PDB(59818@2026.10.24); the suffixes are the addresses
+// GetInventoryChanges_22b2c0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESObjectREFR::GetInventoryChanges there, as in the merged unit skyrim_shared/refs/TESObjectREFR_22b2c0.h
 #pragma once
 
 #include <cstdint>

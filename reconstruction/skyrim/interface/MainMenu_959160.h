@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// MainMenu_959160, BeginNewGame, Prepare_63bf40, Prepare_65c000, Finish_935710, FormTable_959160, FindFormID_2d6b20, Form_959160, formType, LookupByID_1e5860, Quest_959160, EnsureStarted_3d0cb0, kQuestFormType: GUESS(low) STANDIN
+// MainMenu_959160, BeginNewGame, Prepare_63bf40, Prepare_65c000, Finish_935710, FormTable_959160, FindFormID_2d6b20, Form_959160, formType, kQuestFormType: GUESS(low) STANDIN
+// LookupByID_1e5860: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm::LookupByID there
+// Quest_959160, EnsureStarted_3d0cb0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); shortened from TESQuest::EnsureQuestStarted
 // Player_959160, unkBit0, unkBit1, unkBit2, flag, Settings_959160, GetFlag_1bfa00, Notifier_959160, Notify_624840, System_959160, GetSystem_1598ef0, IsReady_15993d0: GUESS(low) STANDIN
 // Device_959160, GetDevice_cfac80, Slot00, Slot01, SetSetting, Enable, mode, value, Target_959160, Run_608070, unk00: GUESS(low) STANDIN
 // g_str_197bae8, g_unk_3230521, g_unk_3258202, g_unk_20bb2a0, g_unk_3230778, g_unk_219ded8, g_unk_3223e60, g_unk_20b0208, g_unk_3210eb0, formID, form, started, player, editorID, force, fallback: GUESS(low)

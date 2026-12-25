@@ -9,7 +9,8 @@
 #include <cstring>
 
 // Allocates a buffer holding the block's header followed by its data, copies both in and
-// reports the buffer and its size; returns false when an argument is missing or allocation fails.
+// reports the buffer and its size; returns false when the output buffer pointer or the
+// block is missing, or allocation fails.
 bool TESObjectLAND_2aa120::CopyBlock(void** a_out, std::uint32_t* a_outSize, const LandBlock_2aa120* a_block)
 {
     AutoMemContext context(0x39);

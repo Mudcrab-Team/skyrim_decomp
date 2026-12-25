@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names; the inlined lock release is the BSSpinLock::Unlock body cited in bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL_2bcdf0, TESObjectCELL_2bcdf0::QueueReference_2bcdf0, CellFile_2bcdf0, CellFile_2bcdf0::IsMaster_1ce3e0, SharedForm_2bcdf0, SharedForm_2bcdf0::GetFile_1e5ae0, SharedFormPtr_2bcdf0, CellRefQueue_2bcdf0, CellRefQueue_2bcdf0::Add_2d3f60, CellRefQueue_2bcdf0::Add_4c1e80: GUESS(low) STANDIN
+// TESObjectCELL_2bcdf0, TESObjectCELL_2bcdf0::QueueReference_2bcdf0, CellFile_2bcdf0, CellFile_2bcdf0::IsMaster_1ce3e0, SharedForm_2bcdf0, SharedFormPtr_2bcdf0, CellRefQueue_2bcdf0, CellRefQueue_2bcdf0::Add_2d3f60, CellRefQueue_2bcdf0::Add_4c1e80: GUESS(low) STANDIN; CrashLogger calls 0x1ce3e0 TESFile::IsESM
+// SharedForm_2bcdf0::GetFile_1e5ae0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm::GetFile there
 // flags, refQueue, refLock, refCount, form, unk00, unk41, unk88: GUESS(low) STANDIN
 #pragma once
 
