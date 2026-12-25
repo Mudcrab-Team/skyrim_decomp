@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Owner_5cf880::Owner_5cf880: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// GetCasterAsActor, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // rCaster, pTarget, pEffectItem, pDominantEffect, pSpell, pSource, pActorCaster, fEffectivenessMult, rLocation, fAreaSq, pProjectile, uiTargetCount, bLoadCast, bAdjustOnlyHostileEffectiveness, bTargetLocationEffectAppliedToCaster, bSkipAreaCheck, arCaster, apTarget, abLoadCast, apEffectItem, apDominantEffect, apSpell, apSource, afEffectivenessMult, abAdjustOnlyHostileEffectiveness, abTargetLocationEffectAppliedToCaster, arExplosionLocation, abSkipAreaCheck, apProjectile: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // area, side: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // MagicCaster, MagicCaster::GetCasterAsActor, MagicItem: from skyrim/magic/MagicCaster.h, labelled there

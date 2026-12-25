@@ -78,7 +78,8 @@ class ActorForm_1dec00 : public TESForm_1dec00, public TESAIFormMembers_1dec00
 // The change flag of a form's AI values.
 constexpr std::uint32_t kAIDataChanged_1dec00 = 8;
 
-// Records on a form, when there is one, that its AI values changed.
+// Records on a form that its AI values changed.
+// NOTE: original tests the form, although its one caller always passes its own object.
 inline void RecordAIChange_1dec00(TESForm_1dec00* form)
 {
     if (form) {
