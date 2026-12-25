@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names; the Fallout 4 sibling, for one keyword).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbEventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an opaque class there, the members are from the listing
@@ -12,6 +12,7 @@
 // hkQueue, hkQueue::Enqueue, Grow, data, capacity, head, tail, size: GUESS(low) STANDIN; a ring buffer that doubles when it is full
 // externalToInternal, internalToExternal, ToInternal, ToExternal, GetWithDefault, hkPointerMap: GUESS(low) STANDIN; the merged unmapped/support/hkSerializeMultiMap_c61700.h declares the callee at 0xaa6960 as Calleeaa6960
 // symbolIdMap, internal, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)
 // Functionace660: GUESS(low); the merged unmapped/support/Objace660.h declares the callee at 0xace660 as Objace660::Functionace660
 // a_event, a_sender, a_id, a_key, a_default, a_capacity, a_node, newEvent: GUESS(low)
 #pragma once
@@ -124,7 +125,7 @@ class hkbEventQueue
 {
 public:
     // Queues the event a_event for a_sender, with its number translated for this queue.
-    // __forceinline: every compared modifier has this body inline; the compiler emits a call without the keyword.
+    // force-inline, as the Fallout 4 sibling declares the enqueue functions of this class: Havok marks its small queue and array helpers that way.
     __forceinline void Enqueue(const hkbEventProperty& a_event, const hkbNode* a_sender)
     {
         hkbEvent newEvent(a_event, a_sender);

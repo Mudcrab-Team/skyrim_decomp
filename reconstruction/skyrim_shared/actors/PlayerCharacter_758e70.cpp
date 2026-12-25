@@ -13,6 +13,7 @@
 inline void SetBounty(std::uint32_t& a_current, std::uint32_t& a_infamy, std::uint32_t a_amount)
 {
     a_current = a_amount;
+    // NOTE: original tests the amount although adding zero changes nothing.
     if (a_amount > 0) {
         a_infamy += a_amount;
     }

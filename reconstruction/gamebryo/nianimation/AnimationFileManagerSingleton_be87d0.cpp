@@ -30,7 +30,7 @@ std::int32_t AnimationFileManagerSingleton_be87d0::Queue(const hkbContext& a_con
     } else if (info.IsEmpty()) {
         a_clip->userData = kStatusMissing;
     } else {
-        BSAutoLock<BSSpinLock> guard(lockA);
+        BSAutoLock<BSSpinLock> guard(lockB);
         const std::int32_t     queued = Functionbe8f30(info);
         if (queued == kQueueLoaded) {
             if (BShkbAnimationGraph* const graph = FindGraph(a_context)) {
@@ -49,7 +49,7 @@ std::int32_t AnimationFileManagerSingleton_be87d0::Queue(const hkbContext& a_con
 // Takes the file of a clip into use, if it is there; returns whether it is.
 bool AnimationFileManagerSingleton_be87d0::Load(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner)
 {
-    BSAutoLock<BSSpinLock> guard(lockA);
+    BSAutoLock<BSSpinLock> guard(lockB);
     AutoMemContext         memoryContext(kAnimationMemory);
     Functionbe94d0();
     bool              found = false;

@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_3_f4.cpp:493 BSMultiStreamInstanceTriShape::AddGroup (the group header, the constructor's parameters and the members; CC0-1.0)
 // BSMultiStreamInstanceTriShape_fe2ae0, InstanceGroup_fe2ae0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of BSMultiStreamInstanceTriShape and its InstanceGroup, whose merged headers leave out what is used here
 // instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// AddGroup: CrashLogger names the function at this address AddGroupGIDBuffer; the name here is the one of the same body in the sibling
 // AddGroup, GroupHeader, boundCenter, boundExtent, triangleCount, floatsPerInstance, Find, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GroupPointerArray, kNoIndex, worldBoundRadius, kGroupsChanged, unk000, unk0F8, unk184, unk19C: GUESS(low)

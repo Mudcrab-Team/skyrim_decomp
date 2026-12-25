@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, its RTTI and its reflection data).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, its RTTI and its reflection data; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEventEveryNEventsModifier: EXE_RTTI; the vtable of this class holds the function that calls 0xbb72f0

@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the members follow the CrashLogger layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton_be87d0: EXE_RTTI STANDIN; a view of AnimationFileManagerSingleton, whose merged headers leave out the virtual functions and most members
-// IAnimationClipLoaderSingleton, Queue, Load, Unload, Unk_04, Unk_05, lockA, currentAnimation, fileInfo, counter, crc32Filename, extension, crc32Path: CRASHLOGGER_PDB(59818@2026.10.24)
+// IAnimationClipLoaderSingleton, Queue, Load, Unload, Unk_04, Unk_05, lockA, lockB, currentAnimation, fileInfo, counter, crc32Filename, extension, crc32Path: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationFileInfo, LoadedAnimation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, BSAutoLock: from AnimationFileManagerSingleton_be7920.h, labelled there
 // Functionbe8cc0: GUESS(low); the merged AnimationFileManagerSingleton_be8ae0.h declares it with stand-ins for the last two parameters
 // Functionbe8f30, Functionbe9260, Functionbe94d0, Functionbca110, FindGraph, ClipStatus, kStatusMissing, kStatusQueued, QueueResult, kQueueFailed, kQueueWaiting, kQueueLoaded: GUESS(low)
+// lockB: that layout keeps it as twelve raw bytes; a lock is what the functions here use it as
 // handle, unk08, unk1C, unk38, GetKey, IsEmpty, a_context, a_clip, a_owner, a_slot, a_info, a_status, a_graph, a_handle, a_other: GUESS(low)
 // BShkbAnimationGraph: EXE_RTTI; guess: what a behavior graph's user data points to
 #pragma once
@@ -97,8 +98,9 @@ public:
     void         Unk_04() override;                                                                      // 04
     void         Unk_05() override;                                                                      // 05
 
-    std::uint8_t    unk08[0xC];        // 08
-    BSSpinLock      lockA;             // 14
+    std::uint32_t   unk08;             // 08
+    BSSpinLock      lockA;             // 0C, not used by the functions here
+    BSSpinLock      lockB;             // 14
     std::uint32_t   unk1C;             // 1C
     LoadedAnimation currentAnimation;  // 20
     std::uint8_t    unk38[0x68];       // 38
@@ -110,6 +112,7 @@ private:
     void         Functionbe9260(const AnimationFileInfo& a_info);  // callee at 0xbe9260
     void         Functionbe94d0();                                 // callee at 0xbe94d0; guess: lets go of the current animation
 };
-static_assert(offsetof(AnimationFileManagerSingleton_be87d0, lockA) == 0x14, "lockA offset");
+static_assert(offsetof(AnimationFileManagerSingleton_be87d0, lockA) == 0xC, "lockA offset");
+static_assert(offsetof(AnimationFileManagerSingleton_be87d0, lockB) == 0x14, "lockB offset");
 static_assert(offsetof(AnimationFileManagerSingleton_be87d0, currentAnimation) == 0x20, "currentAnimation offset");
 static_assert(sizeof(AnimationFileManagerSingleton_be87d0) == 0xA0, "AnimationFileManagerSingleton size");

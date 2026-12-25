@@ -10,7 +10,7 @@
 // DoWritePathingRequest, DoWritePathingSolution, DoWritePlayIdleResult, DoReadPathingRequest, DoReadPathingSolution, DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the four that the sibling does not define are named after the ones it does
 // WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, playIdleMap, key, value: GUESS(low)
 // PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot*: GUESS(low)
-// a_stream, a_object, a_key, a_value, a_found, address, stored, loaded, known, narrowKey, typeID, count, found, index, i: GUESS(low)
+// a_stream, a_object, a_key, a_value, a_found, stored, loaded, known, narrowKey, object, GetKey, typeID, count, found, index, i: GUESS(low)
 // PathingObjectPointer, its aliases, BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: from PathingObjectPointer.h, labelled there
 // List6b7650, kNoIndex6b7650: from unmapped/support/List6b7650.h, labelled there
 #pragma once
@@ -114,12 +114,12 @@ public:
     // Writes the object's address, and the object itself when the stream has not met it yet.
     bool Write(BSPathingStreamWrite* a_stream, const Pointer& a_object)
     {
-        const std::uint64_t address = reinterpret_cast<std::uint64_t>(a_object.ptr);
-        const std::uint64_t key = address;  // the map keeps the object under its address
-        a_stream->WriteUInt64(address);
+        auto* const         object = a_object.ptr;
+        const std::uint64_t key = GetKey(object);
+        a_stream->WriteUInt64(key);
         Pointer known;
         bool    stored = true;
-        if (address && !Find(address, known)) {
+        if (object && !Find(object, known)) {
             stored = Factory::Write(a_stream, a_object);
             Set(key, a_object);
         }
@@ -132,7 +132,7 @@ public:
         bool                loaded = true;
         const std::uint64_t key = ReadKey(a_stream);
         Pointer             known;
-        if (key && !Find(key, known)) {
+        if (key && !Find(reinterpret_cast<const void*>(key), known)) {
             loaded = Factory::Read(a_stream, a_object);
             Set(key, a_object);
         } else {
@@ -144,6 +144,9 @@ public:
 private:
     // The first version whose keys are eight bytes wide.
     static constexpr std::uint32_t kWideKeyVersion = 75;
+
+    // The number that stands for an object in the stream and in the map: its address.
+    static std::uint64_t GetKey(const void* a_object) { return reinterpret_cast<std::uint64_t>(a_object); }
 
     // Reads the address of an object as the stream's version has it.
     static std::uint64_t ReadKey(BSPathingStreamRead* a_stream)
@@ -173,10 +176,10 @@ private:
         return found;
     }
 
-    // Gives a_found the object of a_key; false when there is none.
-    bool Find(const std::uint64_t& a_key, Pointer& a_found)
+    // Gives a_found the pointer the map keeps for a_object; false when there is none.
+    bool Find(const void* a_object, Pointer& a_found)
     {
-        const std::uint32_t index = FindKey(a_key);
+        const std::uint32_t index = FindKey(GetKey(a_object));
         if (index != kNoIndex6b7650) {
             a_found = (*this)[index].value;
             return true;
