@@ -15,7 +15,7 @@ std::uint32_t DispelAliasSpellVisitor::Visit(BGSRefAlias* a_alias)
         const std::uint32_t count = a_alias->GetSpells()->size;
         for (std::uint32_t i = 0; i < count; ++i) {
             RefHandle caster;
-            actor->magicTarget.Dispel(g_aliasSpells.Get(a_alias)->elements[i], caster, nullptr);
+            actor->Dispel(g_aliasSpells.Get(a_alias)->elements[i], caster, nullptr);
         }
     }
     return kContinue;

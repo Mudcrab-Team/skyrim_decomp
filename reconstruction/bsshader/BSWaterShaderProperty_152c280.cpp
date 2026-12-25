@@ -11,7 +11,7 @@
 // Gives the property a new water material before the base class reads into it.
 void BSWaterShaderProperty::LoadBinary(NiStream& a_stream)
 {
-    BSWaterShaderMaterial* newMaterial = new (GetThreadScrapHeap(MemoryManager::Instance(), 0)) BSWaterShaderMaterial;
+    BSWaterShaderMaterial* newMaterial = new (GetThreadScrapHeap(&MemoryManager::Instance(), 0)) BSWaterShaderMaterial;
     LinkMaterial(nullptr, false);
     material = newMaterial;
     LoadMaterialBinary(a_stream, newMaterial);

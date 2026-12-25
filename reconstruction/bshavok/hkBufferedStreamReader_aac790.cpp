@@ -15,7 +15,7 @@ namespace
 }
 
 // Fetches at most the asked number of bytes, in whole blocks; a negative number asks for a full buffer.
-// NOTE: original loops although one full read already ends it.
+// NOTE: original loops although one full read already ends it, and tests for a partial block although taking away zero would change nothing.
 hkResult hkBufferedStreamReader::Unk_0C(int a_minimum)
 {
     if (!stream->IsGood()) {

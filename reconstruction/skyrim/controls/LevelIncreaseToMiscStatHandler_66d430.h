@@ -5,11 +5,14 @@
 // actor: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk00, a_stat, a_value, unk0000, trackedStats, g_player, g_levelIncreasesStat: GUESS(low)
 // LevelIncreaseToMiscStatHandler: the image keeps the class in an unnamed namespace; here it is declared outside of one, so that this header can declare it
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SinkArray, elements, capacity, size, unk0C, unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSSpinLock.h"
 #include "bscore/NonNullFixedString_bda0f0.h"
 #include "skyrim/controls/MiscStatIncrementer_1797dc0.h"
 
@@ -22,6 +25,17 @@ enum class BSEventNotifyControl : int
     kStop = 1
 };
 
+// A list of listeners, laid out like every engine array.
+template <class Event>
+struct SinkArray
+{
+    BSTEventSink<Event>** elements;  // 00
+    std::uint32_t         capacity;  // 08
+    std::uint32_t         unk0C;     // 0C
+    std::uint32_t         size;      // 10
+    std::uint32_t         unk14;     // 14
+};
+
 // Passes events on to its listeners.
 template <class Event>
 class BSTEventSource
@@ -29,8 +43,13 @@ class BSTEventSource
 public:
     void SendEvent(const Event* a_event);  // callee at 0x24aa30 for TESTrackedStatsEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    SinkArray<Event> sinks;               // 00
+    SinkArray<Event> pendingRegisters;    // 18
+    SinkArray<Event> pendingUnregisters;  // 30
+    BSSpinLock       lock;                // 48
+    bool             notifying;           // 50
 };
+static_assert(sizeof(BSTEventSource<LevelIncrease::Event>) == 0x58, "BSTEventSource size");
 
 // Tells that a character reached a new level.
 struct LevelIncrease::Event

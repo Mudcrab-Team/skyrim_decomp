@@ -14,11 +14,11 @@ void bhkThreadMemorySource::Free(void* a_block, std::uint64_t a_size)
     CriticalSectionGuard guard(lock);
     const std::uint64_t  size = (a_size + kAlignment - 1) & ~(kAlignment - 1);
     if (IsRowBlock(a_block)) {
-        const std::int32_t units = static_cast<std::int32_t>((size + kAlignment - 1) / kAlignment);
+        const std::int32_t units = SmallSizeUnits(size);
         if (units < kSmallSizeCount) {
             FreeToRow(&rows[smallRowIndexes[units]], a_block);
         } else {
-            FreeToRow(&rows[largeRowIndexes[static_cast<std::int32_t>((size - 1) / 1024)]], a_block);
+            FreeToRow(&rows[largeRowIndexes[LargeSizeUnits(size)]], a_block);
         }
     } else {
         FreeLargeBlock(a_block);

@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMatrix3, TESCamera, IMapCameraCallbacks, MapCamera, worldSpace, TESCameraState, Begin, camera, id, MapCameraStates, World, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiASin, a_value, kHalfPi, asin, CameraNode, worldRotate, GetNode, a_node, callbacks, refCount, unk0C, unk1C, pitch, yaw, unk70, unk10, unk00, Unk_00, unk20, unk58: GUESS(low)
+// SetCameraRoot, a_root, Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk38: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -11,7 +13,8 @@
 
 #include "bssystem/NiStream_ee3980.h"
 
-class NiAVObject;
+class TESCameraState;
+class TESWorldSpace;
 
 // The inverse sine. The argument is held to its range.
 inline float NiASin(float a_value)
@@ -43,10 +46,20 @@ static_assert(offsetof(CameraNode, worldRotate) == 0x7C, "CameraNode worldRotate
 class TESCamera
 {
 public:
+    virtual ~TESCamera();                                      // 00
+    virtual void SetCameraRoot(NiPointer<CameraNode> a_root);  // 01
+    virtual void Update();                                     // 02
+
     bool GetNode(NiPointer<CameraNode>& a_node);  // callee at 0x558e10
 
-    std::uint8_t unk00[0x50];  // 00
+    float                 rotationInput[2];     // 08
+    float                 translationInput[3];  // 10
+    float                 zoomInput;            // 1C
+    NiPointer<CameraNode> cameraRoot;           // 20
+    TESCameraState*       currentState;         // 28
+    bool                  enabled;              // 30
 };
+static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
 
 // Is told what the map camera does.
 struct IMapCameraCallbacks
@@ -57,8 +70,9 @@ struct IMapCameraCallbacks
 class MapCamera : public TESCamera
 {
 public:
-    void*                worldSpace;  // 50
-    IMapCameraCallbacks* callbacks;   // 58
+    std::uint8_t         unk38[0x18];  // 38
+    TESWorldSpace*       worldSpace;   // 50
+    IMapCameraCallbacks* callbacks;    // 58
 };
 static_assert(offsetof(MapCamera, callbacks) == 0x58, "MapCamera callbacks offset");
 

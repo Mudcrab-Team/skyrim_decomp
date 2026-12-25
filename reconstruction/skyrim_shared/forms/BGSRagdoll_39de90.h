@@ -16,7 +16,8 @@
 // A number of records of one kind, each in a block of its own.
 struct RagdollRecords
 {
-    // Gives one block back. noexcept: the image has the unwind mark of a call that cannot throw after it.
+    // Gives one block back.
+    // noexcept: the exception data of 0x39de90 gives this call a state that only ends the program
     static void Free(void* a_block) noexcept { MemoryManager::Instance().Deallocate(a_block, false); }
 
     BSTArray<void*> records;  // 00

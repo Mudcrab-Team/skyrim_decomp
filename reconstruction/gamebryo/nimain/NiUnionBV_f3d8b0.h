@@ -5,6 +5,7 @@
 // NiBoundingVolume, NiUnionBV: EXE_RTTI
 // Clone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // a_stream, Type, WhichObjectIntersect, Slot05, Create, a_other, Differs, a_size, a_array, volumes, whichObject, operator new: GUESS(low)
+// LoadBinary, SaveBinary, Copy, IsEqual: GUESS(low)
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"

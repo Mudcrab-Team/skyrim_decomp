@@ -4,7 +4,7 @@
 // bhkWorld, hkpWorld, ahkpWorld, hkpCharacterProxy, bhkRefObject, SetReferencedObject, a_object, AdjustRefCount, a_increment, referencedObject, bhkSerializable, GetWorld1, GetWorld2, a_world, GetPosition, a_position, velocity, bhkCharacterProxy, position, hkpShapePhantom, bhkShapePhantom, bhkCharacterController, GetPositionImpl, a_applyCenterOffset, SetPositionImpl, a_forceWarp, hkpCharacterProxyListener, bhkCharProxyController, proxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // userData, size: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWorld: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// g_zeroVector, cinfo, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, unk000, WorldLockMode, kRead, kWrite, kMode, WorldLock, mode, world, ProxyManifold, capacityAndFlags, SetPosition, GetManifold, unk00, character, lock, unk20, rotation, GetShapePhantom, unk010, centerOffset, unk0D0, unk08, phantom: GUESS(low)
+// g_zeroVector, cinfo, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, unk000, WorldLockMode, kRead, kWrite, a_mode, WorldLock, mode, world, ProxyManifold, capacityAndFlags, SetPosition, GetManifold, unk00, character, lock, unk20, rotation, GetShapePhantom, unk010, centerOffset, unk0D0, unk08, phantom: GUESS(low)
 #pragma once
 
 #include "bshavok/hkVector4.h"
@@ -64,11 +64,10 @@ enum class WorldLockMode : std::uint32_t
 };
 
 // Holds the lock of a Havok world for the length of a scope; a null world is not locked.
-template <WorldLockMode kMode>
 class WorldLock
 {
 public:
-    explicit WorldLock(bhkWorld* a_world) : mode(kMode)
+    WorldLock(bhkWorld* a_world, WorldLockMode a_mode) : mode(a_mode)
     {
         world = a_world ? a_world->GetWorld2() : nullptr;
         if (world && world->userData) {
@@ -132,7 +131,7 @@ public:
     {
         hkpCharacterProxy* character = static_cast<hkpCharacterProxy*>(referencedObject);
         if (character) {
-            WorldLock<WorldLockMode::kWrite> lock(GetWorld());
+            WorldLock lock(GetWorld(), WorldLockMode::kWrite);
             character->SetPosition(a_position);
             _mm_storeu_ps(character->velocity, _mm_setzero_ps());  // all four floats at once
             character->GetManifold().size = 0;
@@ -145,7 +144,7 @@ public:
         const hkpCharacterProxy* character = static_cast<const hkpCharacterProxy*>(referencedObject);
         const hkVector4*         position = &g_zeroVector;
         if (character) {
-            WorldLock<WorldLockMode::kRead> lock(GetWorld());
+            WorldLock lock(GetWorld(), WorldLockMode::kRead);
             position = &character->GetPosition();
         }
         return *position;

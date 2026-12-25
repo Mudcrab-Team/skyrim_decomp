@@ -4,8 +4,9 @@
 // DispelAliasSpellVisitor: EXE_RTTI
 // SpellItem, RefHandle, BGSRefAlias, ActiveEffect, MagicTarget, Dispel, a_spell, a_caster, a_effect, Actor, Visit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // actor: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// s_none, SpellArray, elements, unk0C, size, GetSpells, g_aliasSpells, magicTarget, IAliasVisitor, a_alias, kContinue: GUESS(low)
+// s_none, SpellArray, elements, unk0C, size, GetSpells, g_aliasSpells, unk08, IAliasVisitor, a_alias, kContinue: GUESS(low)
 // DispelAliasSpellVisitor: the image keeps the class in an unnamed namespace; here it is declared outside of one, so that this header can declare it
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -51,17 +52,25 @@ class ActiveEffect;
 class MagicTarget
 {
 public:
+    virtual ~MagicTarget();  // 00
+
     // callee at 0x5d0ed0
     void Dispel(SpellItem* a_spell, RefHandle& a_caster, ActiveEffect* a_effect);
 };
 
-class Actor
+// An object that is placed in the world.
+class TESObjectREFR
 {
 public:
-    std::uint8_t unk00[0xA0];  // 00
-    MagicTarget  magicTarget;  // A0, a base class in the community headers
+    virtual ~TESObjectREFR();  // 00
+
+    std::uint8_t unk08[0x98];  // 08
 };
-static_assert(offsetof(Actor, magicTarget) == 0xA0, "Actor magicTarget offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+class Actor : public TESObjectREFR, public MagicTarget
+{
+};
 
 // Told of each role that an object fills.
 class IAliasVisitor
