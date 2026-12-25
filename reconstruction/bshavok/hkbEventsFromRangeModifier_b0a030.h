@@ -12,8 +12,9 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-struct hkbEventRangeDataArray : public hkReferencedObject
+class hkbEventRangeDataArray : public hkReferencedObject
 {
+public:
     hkArray<void*> eventData;  // 10
 };
 
