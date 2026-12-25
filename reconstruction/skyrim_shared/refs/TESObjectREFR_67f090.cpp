@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the F3 sibling file named below, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x67f090 TESObjectREFR::Function67f090
 // Adapted bodies: none known; the sibling resemblances the origin check reports are listed below.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00400000_o2.cpp:27642 resembles TESObjectREFR::GetExtraList (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:27642 resembles TESObjectREFR::GetExtraList (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESObjectREFR_67f090.h"
 
 void TESObjectREFR::Function67f090(const Query67f090* a_query, TESObjectREFR** a_first, TESObjectREFR** a_second)

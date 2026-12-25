@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; Fallout 4 PDB names).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::OpenContainer, TESObjectREFR::CreateRefHandle, TESObjectREFR::As, Actor, PlayerCharacter, BSFixedString, InterfaceStrings, InterfaceStrings::containerMenu, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, ContainerMenu, ContainerMenu::ContainerMode, TESObjectREFR::IsAnOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

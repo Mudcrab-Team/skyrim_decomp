@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; Fallout 4 PDB names).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESFullName, TESFullName::fullName, TESObjectCELL, TESObjectCELL::IsInteriorCell, TESObjectCELL::worldSpace, TESWorldSpace, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::parentCell, OBJ_REFR, NiPoint3, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
