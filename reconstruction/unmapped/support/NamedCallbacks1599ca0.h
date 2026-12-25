@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling, the anonymous sibling's array body, the 2013 map's symbol names, community headers and CrashLogger PDB names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NamedCallbacks1599ca0, AddFirst, AddSecond, firstNames, onFirstAdded, secondNames, onSecondAdded, NameSet1599ca0, Contains, First, NamePosition1599ca0, name, gFileFinder33016a0, a_name, item, unk000: GUESS(low) STANDIN; the owner class is unknown
+// NamedCallbacks1599ca0, AddFirst, AddSecond, firstNames, onFirstAdded, secondNames, onSecondAdded, NameSet1599ca0, Contains, First, End, NamePosition1599ca0, name, gFileFinder33016a0, a_name, a_other, item, unk000: GUESS(low) STANDIN; the owner class is unknown
 // FileFinder, _AddPath: declared in FileFinder_eb3b10.h, labelled there
 // BSFixedString, BSTArray, BSTArrayHeapAllocator: declared in the included headers, labelled there
 #pragma once
@@ -20,7 +20,7 @@ class NamePosition1599ca0
 public:
     explicit NamePosition1599ca0(BSFixedString* a_name) : name(a_name) {}
 
-    bool operator!=(const BSFixedString* a_name) const { return name != a_name; }
+    bool operator!=(NamePosition1599ca0 a_other) const { return name != a_other.name; }
 
     NamePosition1599ca0& operator++()
     {
@@ -41,8 +41,7 @@ public:
     // Names are pooled, so equal names have equal pointers.
     bool Contains(const BSFixedString& a_name)
     {
-        // The end is null, like the first position, when the list is empty.
-        for (NamePosition1599ca0 item = First(); item != (iSize == 0 ? nullptr : static_cast<BSFixedString*>(QBuffer()) + iSize); ++item) {
+        for (NamePosition1599ca0 item = First(); item != End(); ++item) {
             if ((*item).value == a_name.value) {
                 return true;
             }
@@ -58,6 +57,15 @@ private:
             return NamePosition1599ca0(nullptr);
         }
         return NamePosition1599ca0(static_cast<BSFixedString*>(QBuffer()));
+    }
+
+    // Behind the last name, or null when the list is empty.
+    NamePosition1599ca0 End()
+    {
+        if (iSize == 0) {
+            return NamePosition1599ca0(nullptr);
+        }
+        return NamePosition1599ca0(static_cast<BSFixedString*>(QBuffer()) + iSize);
     }
 };
 

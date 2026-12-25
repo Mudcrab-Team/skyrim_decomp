@@ -25,10 +25,11 @@ template <class Key, class Value>
 struct BSTMapEntry_3154f0
 {
     Key key;                    // 00
-    Value value;                // 08
-    BSTMapEntry_3154f0* pNext;  // 10
+    Value value;                // 08 for a pointer, 04 for a 32-bit value
+    BSTMapEntry_3154f0* pNext;  // 10 or 08
 };
 static_assert(sizeof(BSTMapEntry_3154f0<std::uint32_t, void*>) == 0x18, "BSTMapEntry_3154f0 size");
+static_assert(sizeof(BSTMapEntry_3154f0<std::uint32_t, std::uint32_t>) == 0x10, "BSTMapEntry_3154f0 size with a 32-bit value");
 
 template <class Key, class Value>
 struct BSTMapTraits_3154f0
@@ -61,7 +62,7 @@ using PointerMapTable_3154f0 = BSTMapTable_3154f0<std::uint32_t, void*>;
 static_assert(offsetof(PointerMapTable_3154f0, pSentinel) == 0x10, "BSTMapTable_3154f0::pSentinel offset");
 static_assert(offsetof(PointerMapTable_3154f0, pTable) == 0x20, "BSTMapTable_3154f0::pTable offset");
 
-// A map from a 32-bit key to a pointer. The value is not destroyed here; the callers do that before.
+// A map from a 32-bit key to a pointer or a number. A pointed-to value is not destroyed here; the callers do that before.
 template <class Key, class Value>
 class BSTMapBase_3154f0
 {

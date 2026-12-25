@@ -6,8 +6,7 @@
 // BSTArrayBase_ce0970, size: from bscore/BSTArray_ce0cb0.h and bscore/BSTArray.h, labelled there
 // ScrapStorage7da400, AnimationFileList7da400: GUESS(low) STANDIN; the storage and the list with the constructor and destructor this code needs
 // AnimationFileSource31e09f8, CollectFiles, g_animationFileSource31e09f8, RequestFiles, RequestFilesWithResult, g_animationFileManager31e0b30: GUESS(low) STANDIN
-// FreeFunction_7da400, FreeFunction_7da500, a_graph, a_name, a_priority, a_flags, a_result, a_queued, a_files, files: GUESS(low) STANDIN; none of them is a parameter of the community class
-// a_context, a_callback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FreeFunction_7da400, FreeFunction_7da500, a_graph, a_name, a_priority, a_flags, a_context, a_callback, a_result, a_queued, a_files, files: GUESS(low) STANDIN; none of them is a parameter of the community class
 #pragma once
 
 #include <cstddef>

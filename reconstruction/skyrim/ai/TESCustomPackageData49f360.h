@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCustomPackageData49f360: GUESS(low) STANDIN; partial view of TESCustomPackageData, which TESPackage::GetCustomPackageData gives the callers
 // PursueWithFourParameters, PursueWithThreeParameters: GUESS(low); one for each of two package types, both make a pursue procedure
-// FixedString49f360, BGSPackageDataList49f360, ProcedureTreeItem49f360, ProcedureBase49f360: GUESS(low) STANDIN; partial views of BSFixedString, BGSPackageDataList, BGSProcedureTreeProcedure and BGSProcedureBase
+// FixedString49f360, BGSPackageDataList49f360, ProcedureTreeItem49f360, ProcedureBase49f360: GUESS(low) STANDIN; partial views of BSFixedString, BGSPackageDataList, BGSProcedureTreeProcedure and BGSProcedureBase. The merged BGSProcedureBase.h declares slot 33 without its parameter and the parameter array without functions
 // ParameterArray49f360, ParameterArray49f360::SetParamByUID: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of BGSProcedureBase::ParameterArray, with the name CrashLogger gives the callee at 0x45c600
 // ParameterArray49f360::StoreUIDs, FixedString49f360::text: GUESS(low)
 // CreateProcedure472700, CreateTreeItem48d100: GUESS(low); the callees make an object by the name of its class. The merged skyrim/ai/BGSProcedureTreeProcedure_48a490.h declares the first one with void*

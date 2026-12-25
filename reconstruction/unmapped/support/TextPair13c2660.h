@@ -16,6 +16,7 @@ public:
         length(0)
     {
         text[0] = 0;
+        // NOTE: original quirk: the vector is new and empty already; other text classes of this library do the same.
         heap.clear();
     }
 

@@ -12,6 +12,13 @@ union Colore4ff10
 {
     Colore4ff10() {}
 
+    // Takes all four parts from one number.
+    Colore4ff10& operator=(std::uint32_t a_color)
+    {
+        raw = a_color;
+        return *this;
+    }
+
     Colore4ff10(std::uint8_t a_red, std::uint8_t a_green, std::uint8_t a_blue, std::uint8_t a_alpha)
     {
         parts.red = a_red;
@@ -41,19 +48,16 @@ public:
     Colore4ff10 FirstColor() const { return (setMask & kHasFirstColor) ? firstColor : Colore4ff10(0, 0, 0, 0); }
     Colore4ff10 SecondColor() const { return (setMask & kHasSecondColor) ? secondColor : Colore4ff10(0, 0, 0, 0); }
 
-    // guess: that the colour is written through a reference.
     void SetFirstColor(std::uint32_t a_color)
     {
         setMask |= kHasFirstColor;
-        Colore4ff10& color = firstColor;
-        color.raw = a_color;
+        firstColor = a_color;
     }
 
     void SetSecondColor(std::uint32_t a_color)
     {
         setMask |= kHasSecondColor;
-        Colore4ff10& color = secondColor;
-        color.raw = a_color;
+        secondColor = a_color;
     }
 
 private:

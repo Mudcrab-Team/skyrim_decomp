@@ -7,7 +7,7 @@
 // RigidMotionb670d0::GetProjectedPointVelocity, KeyframedRigidMotionb670d0::GetProjectedPointVelocity, RigidMotionb670d0::linearVelocity, RigidMotionb670d0::angularVelocity: GUESS(low) STANDIN; named like the members of hkpMotion above
 // a_point, a_normal, a_velOut, a_invVirtMassOut: GUESS(low) STANDIN; named like the parameters CommonLibSSE-NG (MIT) gives that function
 // centerOfMass1: CRASHLOGGER_PDB(59818@2026.10.24); hkSweptTransform
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot19, Slot20, Slot21: GUESS(low) STANDIN; placeholders by slot number, as many as bshavok/hkpMotion.h lists
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot19, Slot20, Slot21: GUESS(low) STANDIN; placeholders by slot number, as many as bshavok/hkpMotion.h lists; the later slots of the community class are left out
 // Vector4b670d0::Yzx, Vector4b670d0::Zxy, Vector4b670d0::SetSub, Vector4b670d0::SetCross, Vector4b670d0::Dot3, RigidMotionb670d0::VelocityAlong, inertiaInv, massInv, unk10, unk80, a_lhs, a_rhs, product, sum, arm, cross, linear, angular, velocity: GUESS(low) STANDIN
 #pragma once
 

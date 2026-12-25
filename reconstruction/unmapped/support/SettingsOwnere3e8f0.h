@@ -5,7 +5,7 @@
 // RefCountRoote3e8f0, RefCountBasee3e8f0: GUESS(low) STANDIN
 // GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared volatile there
-// Settingse3e8f0, SettingsOwnere3e8f0, GetSettings, EnsureSettings, found, EmptyPointere3e8f0, pointer: GUESS(low) STANDIN
+// Settingse3e8f0, SettingsOwnere3e8f0, GetSettings, EnsureSettings, found, EmptyPointere3e8f0, pointer, OwnedPointere3e8f0, object: GUESS(low) STANDIN
 // unk00, unk08, unk0C, unk10, unk18, unk20, unk24, unk28, unk38, unk60, unk68, unk74, unk78, unk7A, unk7C, unk80, heap, settings, firstText, secondText, colour, kOpaqueBlack: GUESS(low)
 // a_size, a_options, a_address, a_heap: GUESS(low)
 #pragma once
@@ -112,6 +112,22 @@ private:
 };
 static_assert(sizeof(Settingse3e8f0) == 0x88, "the size this image allocates");
 
+// A counted pointer to an object. A new object starts with one reference, which the pointer takes over.
+template <class T>
+class OwnedPointere3e8f0
+{
+public:
+    // Gives up the object it holds, if any.
+    void Release()
+    {
+        if (object) {
+            object->Release();
+        }
+    }
+
+    T* object;  // 00
+};
+
 // Makes its settings when they are first asked for.
 class SettingsOwnere3e8f0
 {
@@ -121,20 +137,18 @@ public:
     // The settings, made on the heap this object came from when there are none yet.
     Settingse3e8f0* EnsureSettings()
     {
-        Settingse3e8f0* found = settings;
+        Settingse3e8f0* found = settings.object;
         if (!found) {
             HeapInterfacee3e8f0* heap = g_heape3e8f0->HeapOf(this);
             found = new (heap) Settingse3e8f0(heap);
-            if (settings) {
-                settings->Release();
-            }
-            settings = found;
+            settings.Release();
+            settings.object = found;
         }
         return found;
     }
 
 private:
-    void*           unk00;     // 00
-    void*           unk08;     // 08
-    Settingse3e8f0* settings;  // 10
+    void*                              unk00;     // 00
+    void*                              unk08;     // 08
+    OwnedPointere3e8f0<Settingse3e8f0> settings;  // 10
 };

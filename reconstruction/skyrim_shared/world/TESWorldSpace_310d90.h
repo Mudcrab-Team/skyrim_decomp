@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; the FNV and Fallout 3 siblings; the anonymous Fallout 4 sibling through the form of the iterator in bsshader/ShadowSceneNode_Pool.h).
 // Code origin: original reconstruction written from the pinned image listing, except the adapted bodies named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GetParentWorld and GetParentUseFlag follow momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp (CC0-1.0).
+// Adapted bodies: GetParentWorld and GetParentUseFlag follow momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp (CC0-1.0); the constructors and the destructor of WorldSpaceIterator310d90 follow BSTArrayIterator in bsshader/ShadowSceneNode_Pool.h (fo4-private@1b765c70, author-permission).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:80
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp:28
 // TESWorldSpace, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared

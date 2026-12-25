@@ -8,7 +8,7 @@
 // Handle: GUESS(low) STANDIN
 // GASStringNode, CallText: declared in thirdparty/scaleform/CallText_dd5790.h
 // Primarydc0cf0, Targetdc0cf0, Contextdc0cf0, Ownerdc0cf0, Calleedb8f90: declared in Ownerdc0cf0_dc0cf0.h
-// StackRequestdc0cf0, StackRequestdc0cf0::Unk_00, StackRequestdc0cf0::unk08, StackRequestdc0cf0::unk0c, StackRequestdc0cf0::unk10, StackRequestdc0cf0::unk18, StackRequestdc0cf0::unk1c, StackRequestdc0cf0::unk20: GUESS(low); the same definition as in Ownerdc0cf0_dc0cf0.cpp, whose function 0xdc0cf0 also has the steps of SendRequest, since the merged header only names the type
+// StackRequestdc0cf0, StackRequestdc0cf0::Unk_00, StackRequestdc0cf0::unk08, StackRequestdc0cf0::unk0c, StackRequestdc0cf0::unk10, StackRequestdc0cf0::unk18, StackRequestdc0cf0::unk1c, StackRequestdc0cf0::unk20: GUESS(low); as in Ownerdc0cf0_dc0cf0.cpp, except that unk10 has the type of the name kept there; that unit's function 0xdc0cf0 also has the steps of SendRequest, since the merged header only names the type
 // a_context, a_value, a_eventValue, a_character, a_index, a_name, a_first, a_second, a_flag, a_node: GUESS(low) STANDIN
 #pragma once
 
@@ -24,12 +24,12 @@ struct StackRequestdc0cf0
     // guess: a slot of the request that is not used here.
     virtual void Unk_00();  // 00
 
-    std::uint32_t unk08;  // 08
-    std::int32_t  unk0c;  // 0C
-    std::uint64_t unk10;  // 10
-    std::uint32_t unk18;  // 18
-    std::uint32_t unk1c;  // 1C
-    std::uint8_t  unk20;  // 20
+    std::uint32_t   unk08;  // 08
+    std::int32_t    unk0c;  // 0C
+    const CallText* unk10;  // 10
+    std::uint32_t   unk18;  // 18
+    std::uint32_t   unk1c;  // 1C
+    std::uint8_t    unk20;  // 20
 };
 
 // What a character keeps to be found again; its name is read here.
@@ -99,7 +99,7 @@ private:
         StackRequestdc0cf0 request;
         request.unk08 = a_value;
         request.unk0c = a_index;
-        request.unk10 = reinterpret_cast<std::uint64_t>(a_name);
+        request.unk10 = a_name;
         request.unk18 = a_first;
         request.unk1c = a_second;
         request.unk20 = a_flag;

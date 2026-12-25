@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations, also through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlaceObjectd401a0, PlaceObjectd40290, kHasHandlers, HasHandlers, packedData, kFlagsAndHandlers, GetHandlers: GUESS(low) STANDIN; two kinds of a movie tag whose data stay packed as in the file
+// PlaceObjectd401a0, PlaceObjectd40290, HasHandlers, kFlagsAndHandlers, GetHandlers: GUESS(low) STANDIN; two kinds of a movie tag whose data stay packed as in the file
+// packedData, kHasHandlers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data and PlaceFlags::kHasClipActions of GFxPlaceObject2, which declares the same raw buffer at 08, sized by the length of the tag
 // MovieTagd401a0: GUESS(low) STANDIN; the base with the table at 0x1a28d18
 // EventHandlersd401a0, handlers, count: GUESS(low) STANDIN
 // EventHandlerd401a0, unk00, unk08, action, a_object: GUESS(low) STANDIN
@@ -77,7 +78,8 @@ public:
         return handlers;
     }
 
-    // The first byte holds flags; the data can go on behind the structure.
+    // A raw buffer by design, as in the community GFxPlaceObject2. The first byte holds flags; the data can go on
+    // behind the structure.
     std::uint8_t packedData[kFlagsAndHandlers];  // 08
 };
 static_assert(offsetof(PlaceObjectd401a0, packedData) == 8, "packed data offset");
@@ -99,7 +101,8 @@ public:
         return handlers;
     }
 
-    // The first byte holds flags; the data can go on behind the structure.
+    // A raw buffer by design, as in the community GFxPlaceObject2. The first byte holds flags; the data can go on
+    // behind the structure.
     std::uint8_t packedData[kFlagsAndHandlers];  // 08
 };
 static_assert(offsetof(PlaceObjectd40290, packedData) == 8, "packed data offset");
