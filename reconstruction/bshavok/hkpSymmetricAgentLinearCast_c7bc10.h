@@ -357,7 +357,7 @@ public:
         hkpProcessCollisionOutput& a_output) override;
 
     std::uint16_t contactPointId;    // 18
-    float         triangleCache[5];  // 1C
+    float         triangleCache[4];  // 1C
 };
 static_assert(sizeof(hkpSphereTriangleAgent) == 0x30, "the size its creator allocates");
 
