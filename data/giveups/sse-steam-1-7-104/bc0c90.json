@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbc0c90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "for/while loop forms, local vs inline graph load; all land 111/191 bytes"
+      ],
+      "still_differs": "target keeps this in RDI, i in EBX, unpeeled; candidate swaps RBX/EDI and peels first compare",
+      "suspected_cause": "MSVC register-schedule heuristic; no source form found flips the RDI/RBX choice",
+      "best_similarity": 58.12,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
