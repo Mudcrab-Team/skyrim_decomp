@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; names from the Fallout 4 sibling (f4_decomp) bodies named below; CrashLogger PDB names; through the included headers, community declarations and sibling symbol-file names).
-// Code origin: original, from the pinned image listing; MoveTo follows the travel step of the opened Fallout 4 sibling bodies.
+// Code origin: original, from the pinned image listing; Create and MoveTo follow the factory and the travel step of the opened Fallout 4 sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_c_o2.cpp:134 BGSProcedureUseMagic::ProcessLow (MoveTo; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_1_o2.cpp:571 BGSProcedureUseWeapon::ProcessLow (MoveTo; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14070f300.cpp:913 BGSProcedureTreeExecStateFactory::Create (Create has the same steps; CC0-1.0)
 // BGSProcessContext, BGSProcessParams, BGSProcedureTreeExecStateFactory, Create, SetNodeFailed, SetNodeSucceeded, rParams, rExecState, pActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation, MovementControllerNPC: EXE_RTTI STANDIN; partial views
 // BGSProcedureTravelExecState: from BGSProcedureTravelExecState.h, labelled there

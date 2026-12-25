@@ -1,6 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations and sibling symbol-file names through the included header; names from the Fallout 4 sibling (f4_decomp)).
 // Code origin: original; the allocation path follows reconstruction/skyrim/ai/IProcedure.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_0_f4.cpp:317 BGSProcedureEscortExecState::CleanUp (the names CleanUp, BGSProcedureCleanUpContext and pActor; CC0-1.0)
 // IProcedureTreeExecState: EXE_RTTI STANDIN; a partial view with the slots that compared code overrides
 // CleanUp, InitLoadGame, BGSProcedureCleanUpContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); InitLoadGame has the same place there
 // Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, a_context, a_buffer: GUESS(low)

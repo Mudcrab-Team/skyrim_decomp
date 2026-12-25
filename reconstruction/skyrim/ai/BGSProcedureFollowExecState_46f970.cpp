@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, names from the Fallout 4 sibling (f4_decomp), community declarations, CrashLogger PDB names and sibling symbol-file names).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_0_f4.cpp:317 BGSProcedureEscortExecState::CleanUp (the names CleanUp, BGSProcedureCleanUpContext and pActor; CC0-1.0)
 // 0x46f970 BGSProcedureFollowExecState::CleanUp
 // CI hash: 0x46f970 ?CleanUp@BGSProcedureFollowExecState@@UEAAXAEAUBGSProcedureCleanUpContext@@@Z
 // Adapted bodies: none

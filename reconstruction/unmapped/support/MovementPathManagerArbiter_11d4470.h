@@ -5,6 +5,7 @@
 // BSReadWriteLock, BSReadLockGuard, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included headers
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 MovementPathManagerArbiter::SetGoal (the class's members, BSPathManager and the data tracker; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:401 MovementPathManagerArbiter::ClearGoal (the class's members and ClearPath; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operator new (operatornew in the origin check, which reported it after the draft; CC0-1.0)
 // agents, registerInterface, request, path, messageQueue, id, dataTracker, ClearPath, SetGoal, SetCurrentRequest, ClearGoal, kState_Building, BSActorPathingMessageQueue, IMovementPathManagerDataTracker, ProcessAgentUpdate, SetRequest, BSPathManager, BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member names without the sibling's prefixes
 // LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); from the included header
 // BSIntrusiveRefCounted_11d3ad0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSIntrusiveRefCounted with its constructor
