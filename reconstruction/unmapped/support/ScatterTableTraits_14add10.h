@@ -17,12 +17,12 @@ struct Object_14add10
     volatile long uiRefCount;  // 00
 };
 
-// The table of 0x14add10: from a pooled string to a counted pointer. Its entries lie in a block from the process allocator.
+// The table of 0x14add10: from a pooled string to a counted pointer. Its entries lie in a block from a scrap heap.
 struct ScatterTableTraits_14add10
 {
     typedef BSFixedString KeyType;
     typedef CountedReference<Object_14add10> ValueType;
     typedef ScatterTableEntry<KeyType, ValueType> EntryType;
     typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    typedef ScatterTableScrapStorage<EntryType> StorageType;
 };

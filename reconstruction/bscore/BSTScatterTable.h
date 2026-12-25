@@ -6,7 +6,8 @@
 // SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(fo4-pdb) STANDIN
 // ConditionalRemoveAt, AlwaysMatchExtractValueFunctor: SYMBOLS(tesv-2013-map) STANDIN
 // BSTScatterTable, Rehash, SetValue, BSCRC32, GenerateCRC, ForceCaseMode: SYMBOLS(tesv-2013-map) STANDIN
-// CRC32Calculator, SizeOf32, SizeOf64, SizeOfSize, ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; other units declare other members of these classes
+// SizeOf32, SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CRC32Calculator, SizeOfSize, ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; other units declare other members of these classes
 // ScatterTableEntry, ScatterTableKeyValue, ScatterTableHeapStorage, ScatterTableScrapStorage, ScatterTableFixedStorage, ScatterTableCRCHash, ScatterTableIdentityHash, ScatterTableTextHash, KeysEqual, HashKey, HashOf, Generate, GetKey, Assign, Construct, extracted, ConditionalSetAt, TrySetAt, KeepValueFunctor, ReplaceValueFunctor: GUESS(low)
 // KeyType, ValueType, HashPolicy, StorageType, InsertResult, kKeyPresent, kTableFull, kStored, kForceCase_None, kFirstSize, kStorage, kEntries, pSentinel, pTable, pHeap, unk18: GUESS(low)
 // ScatterTableHeapStorage::Allocate, ScatterTableHeapStorage::Free, ScatterTableScrapStorage::Allocate, ScatterTableScrapStorage::Free, ScatterTableFixedStorage::Allocate, ScatterTableFixedStorage::Free: GUESS(low)
@@ -22,6 +23,7 @@
 #include <cstdint>
 #include <cstring>
 #include <new>
+#include <type_traits>
 
 // Members of the engine's chained hash table, written once for the units that compare single instantiations.
 //
@@ -96,7 +98,8 @@ inline void HashKey(std::uint32_t& arCRC, const std::uint64_t& arKey)
     CRC32Calculator::SizeOf64(arCRC, arKey);
 }
 
-// Hashes the handle, not the text it points to.
+// Hashes the handle, not the text it points to. The whole key object is read as one number, not its member: the tables of
+// this family do so with every key of eight bytes, be it a string, a counted pointer or a pair of numbers.
 inline void HashKey(std::uint32_t& arCRC, const BSFixedString& arKey)
 {
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));
@@ -253,7 +256,7 @@ struct ScatterTableFixedStorage
     {
     }
 
-    std::uint64_t kEntries[sizeof(Entry) / sizeof(std::uint64_t) * kCount];
+    typename std::aligned_storage<sizeof(Entry), alignof(Entry)>::type kEntries[kCount];
     Entry* pTable;
 };
 
@@ -439,9 +442,9 @@ typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt
 // a place. Returns whether the value was stored.
 // It is written in two steps, unlike SetAtImpl, because the compared code that keeps a stored value tests a result
 // with three outcomes after each try. Three inserts that replace the value (0x9bfad0, 0x148cb20 and 0xbd5c60) match
-// this form with ReplaceValueFunctor and do not match SetAtImpl. How the original divided the two is not known. The
-// compared functions never read a fourth argument, but their stack layout fits one, so arMayReplace is a parameter,
-// like the previous-value argument of SetAtImpl.
+// this form with ReplaceValueFunctor and do not match SetAtImpl. How the original divided the two is not known.
+// arMayReplace is a parameter, like the previous-value argument of SetAtImpl, so that a caller can pass a rule that has
+// data of its own; the two rules used here have none.
 template <class Traits>
 template <class F>
 bool BSTScatterTable<Traits>::ConditionalSetAt(const KeyType& arKey, const ValueType& arValue, F& arMayReplace)
@@ -479,6 +482,7 @@ bool BSTScatterTable<Traits>::ConditionalRemoveAt(std::uint32_t auiHash, const K
                             pEntry->pNext = nullptr;
                         } else {
                             // The next entry of the chain moves into the place that became free.
+                            // NOTE: clearing the link here has no lasting effect, the copy overwrites it. The original does it too.
                             pEntry->pNext = nullptr;
                             memcpy_s(pEntry, sizeof(EntryType), pNext, sizeof(EntryType));
                             pNext->pNext = nullptr;

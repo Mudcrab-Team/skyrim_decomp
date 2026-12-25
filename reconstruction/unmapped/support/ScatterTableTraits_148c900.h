@@ -18,12 +18,12 @@ struct Value_148c900
 };
 static_assert(sizeof(Value_148c900) == 0x10, "Value_148c900 size");
 
-// The table of 0x148c900: from a pooled string to two counted pointers. Its entries lie in a block from the process allocator.
+// The table of 0x148c900: from a pooled string to two counted pointers. Its entries lie in a block from a scrap heap.
 struct ScatterTableTraits_148c900
 {
     typedef BSFixedString KeyType;
     typedef Value_148c900 ValueType;
     typedef ScatterTableEntry<KeyType, ValueType> EntryType;
     typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    typedef ScatterTableScrapStorage<EntryType> StorageType;
 };

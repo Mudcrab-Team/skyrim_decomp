@@ -9,12 +9,12 @@
 
 #include <cstdint>
 
-// The table of 0x14a7760: from a pooled string to a flag. Its entries lie in a block from the process allocator.
+// The table of 0x14a7760: from a pooled string to a flag. Its entries lie in a block from a scrap heap.
 struct ScatterTableTraits_14a7760
 {
     typedef BSFixedString KeyType;
     typedef bool ValueType;
     typedef ScatterTableEntry<KeyType, ValueType> EntryType;
     typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    typedef ScatterTableScrapStorage<EntryType> StorageType;
 };

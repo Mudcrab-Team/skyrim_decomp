@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; names of NiRefObject there, used here for an object of unknown type
-// BSScript::Stack, BSScript::Object: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names the destructors and the two count functions, the layouts are reduced to what is seen here
-// BSScript::Object::IncRef, BSScript::Object::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptObjectReference, unk00, unk08, CountedReference, AttachedReference, Attach, SharedReference630200, SharedObject630200, ReleaseSharedObject630200, VirtualCountedObject, DeleteThisObject, uiRefCount, pObject: GUESS(low) STANDIN
+// BSScript::Stack, BSScript::Object: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names the destructors and the two count functions, the layout of the stack is reduced to what is seen here
+// BSScript::Object::IncRef, ::DecRef, ::type, ::currentState, ::lockStructure, ::handle, ::refCountAndHandleLock, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScriptObjectReference, unk00, unk08, unk2C, CountedReference, AttachedReference, Attach, SharedReference630200, SharedObject630200, ReleaseSharedObject630200, VirtualCountedObject, DeleteThisObject, uiRefCount, pObject: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 resembles BSScript::Object::operator delete (operatordelete in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -187,6 +187,8 @@ public:
     SharedObject630200* pObject;  // 00
 };
 
+using VMHandle = std::uint64_t;
+
 namespace BSScript
 {
     // The call stack of a script thread. Only its count, its size and its destructor are seen here.
@@ -201,7 +203,8 @@ namespace BSScript
     };
     static_assert(sizeof(Stack) == 0xA0, "the size the release gives");
 
-    // A script object. The accepted unit bsscript/Object_11754d0.cpp has its layout and the bodies of the count functions.
+    // A script object. The layout is that of the accepted unit bsscript/Object_11754d0.cpp, which has the bodies of the count
+    // functions.
     class Object
     {
     public:
@@ -216,8 +219,17 @@ namespace BSScript
             MemoryManager::Instance().Deallocate(apMemory, false);
         }
 
-        std::uint64_t unk00[6];  // 00
+        std::uint64_t unk00;        // 00
+        void* type;                 // 08
+        void* currentState;         // 10
+        void* lockStructure;        // 18
+        // volatile: read and written under the lock bit that other threads take on refCountAndHandleLock
+        volatile VMHandle handle;   // 20
+        // volatile: reference count and lock bit, changed by other threads
+        volatile std::int32_t refCountAndHandleLock;  // 28
+        std::uint32_t unk2C;                          // 2C
     };
+    static_assert(sizeof(Object) == 0x30, "BSScript::Object size");
 }
 
 // One owner of a script object. The last owner deletes it.

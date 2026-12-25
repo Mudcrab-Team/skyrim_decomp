@@ -23,7 +23,7 @@ struct Key_bd6030
 };
 static_assert(sizeof(Key_bd6030) == 0x8, "Key_bd6030 size");
 
-// Hashes the handle the key holds, not the text it points to.
+// Hashes the handle the key holds, not the text it points to. The key is read as one number, as every key of eight bytes is.
 inline void HashKey(std::uint32_t& arCRC, const Key_bd6030& arKey)
 {
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));
@@ -39,12 +39,12 @@ struct Value_bd6030
 };
 static_assert(sizeof(Value_bd6030) == 0x18, "Value_bd6030 size");
 
-// The table of 0xbd6030: from a class with one pooled string to a string with three numbers. Its entries lie in a block from the process allocator.
+// The table of 0xbd6030: from a class with one pooled string to a string with three numbers. Its entries lie in a block from a scrap heap.
 struct ScatterTableTraits_bd6030
 {
     typedef Key_bd6030 KeyType;
     typedef Value_bd6030 ValueType;
     typedef ScatterTableEntry<KeyType, ValueType> EntryType;
     typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    typedef ScatterTableScrapStorage<EntryType> StorageType;
 };

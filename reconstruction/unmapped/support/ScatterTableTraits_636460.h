@@ -12,7 +12,8 @@
 // The part of the value whose copy starts out empty.
 struct Part_636460
 {
-    // Clears the new object first, then takes the other one's pointer.
+    // NOTE: a quirk of the original. The pointer is cleared and then overwritten at once, as in a class whose copy
+    // constructor starts from an empty object and leaves the rest to the assignment.
     Part_636460(const Part_636460& arOther) : pObject(nullptr)
     {
         *this = arOther;

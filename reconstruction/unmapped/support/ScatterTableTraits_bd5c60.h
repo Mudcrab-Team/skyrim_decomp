@@ -1,7 +1,8 @@
-// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; community headers; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScatterTableTraits_bd5c60, Key_bd5c60, text, Array_bd5c60, Value_bd5c60, CopyTo, unk00, first, second: GUESS(low); stand-ins, the original types are not known
+// ScatterTableTraits_bd5c60, Key_bd5c60, text, Array_bd5c60, Value_bd5c60, CopyTo, unk14, first, second: GUESS(low); stand-ins, the original types are not known
+// allocator, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSScrapArray there
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
@@ -23,7 +24,7 @@ struct Key_bd5c60
 };
 static_assert(sizeof(Key_bd5c60) == 0x8, "Key_bd5c60 size");
 
-// Hashes the handle the key holds, not the text it points to.
+// Hashes the handle the key holds, not the text it points to. The key is read as one number, as every key of eight bytes is.
 inline void HashKey(std::uint32_t& arCRC, const Key_bd5c60& arKey)
 {
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));
@@ -44,7 +45,11 @@ struct Array_bd5c60
 
     bool CopyTo(Array_bd5c60& arTarget) const;  // callee at 0xbd5160, declared only
 
-    std::uint64_t unk00[4];  // 00
+    ScrapHeap* allocator;    // 00
+    void* data;              // 08; elements of 16 bytes
+    std::uint32_t capacity;  // 10
+    std::uint32_t unk14;     // 14
+    std::uint32_t size;      // 18
 };
 static_assert(sizeof(Array_bd5c60) == 0x20, "Array_bd5c60 size");
 

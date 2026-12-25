@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-// Hashes the pointer.
+// Hashes the pointer. The key is read as one number, as every key of eight bytes is.
 inline void HashKey(std::uint32_t& arCRC, const AttachedReference<DeleteThisObject>& arKey)
 {
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));

@@ -9,12 +9,12 @@
 
 #include <cstdint>
 
-// The table of 0x14a73c0: from a pooled string to a 64-bit number. Its entries lie in a block from the process allocator.
+// The table of 0x14a73c0: from a pooled string to a 64-bit number. Its entries lie in a block from a scrap heap.
 struct ScatterTableTraits_14a73c0
 {
     typedef BSFixedString KeyType;
     typedef std::uint64_t ValueType;
     typedef ScatterTableEntry<KeyType, ValueType> EntryType;
     typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    typedef ScatterTableScrapStorage<EntryType> StorageType;
 };
