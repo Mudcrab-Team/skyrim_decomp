@@ -2,10 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_b_f4.cpp:341 (similar body: BSTArray::RemoveAt, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:651 (similar body: BSTArray::Clear, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // CombatBehaviorController, CombatController, Flags, Update, BSTArrayBase, a_data, a_count, capacity, BSTArray, combatController, flags, size, data, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatBehaviorThread, currentNode, controller, defaultThread, activeThreads, queued, nextThreadID, Abort, UpdateThread: CRASHLOGGER_PDB(59818@2026.10.24)
-// Clear: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk140, unk28, kWaiting, kUnk1, unk000, unk151, unk160, g_currentThread_tls_0x6a0, MoveItems, a_to, a_from, a_itemSize, BSTArrayStorage, kNoIndex, Push, a_element, Pop, element, Find, index, current, RemoveAt, a_index, elements, a_thread: GUESS(low)
 // CombatBehaviorThread::~CombatBehaviorThread: CrashLogger has the callee as the constructor; the caller frees the object right after it
 #pragma once
@@ -104,13 +102,6 @@ public:
         } else {
             MoveItems(elements, a_index, a_index + 1, size - a_index - 1, sizeof(T));
             size -= 1;
-        }
-    }
-
-    void Clear()
-    {
-        if (this->data) {
-            size = 0;
         }
     }
 };

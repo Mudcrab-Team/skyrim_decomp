@@ -1,10 +1,12 @@
-// Source exposure: mixed (community headers; sibling decompilation code; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 (similar body: BSTArray::~BSTArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425b5aa0.cpp:26 (similar body: BSTArray::Clear, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:101 (similar body: BSTArray::~BSTArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_c_f4.cpp:469 (similar body: BSTArray::Clear, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // NiProperty, NiPoint3, x, y, z, NiColor, red, green, blue, BSMaterialObject, DIRECTIONAL_DATA, falloffScale, falloffBias, noiseUVScale, materialUVScale, ProjectionDir, normalDampener, singlePassColor, singlePass, EnsureLoaded, directionalData, properties, i, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// entry, unk34, Clear: GUESS(low)
+// unk34, Clear, Destroy, a_first, a_count: GUESS(low)
 // Resemblance: BSTArray::~BSTArray is similar to include/RE/B/BSTArray.h:427 (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); found by the origin check after drafting, not opened, nothing adapted
 #pragma once
 
@@ -22,20 +24,30 @@ template <class T>
 class BSTArray<NiPointer<T>> : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    ~BSTArray() { Clear(); }
-
-    // Releases every element and gives the memory back. __forceinline: the image has this body in place
-    // twice in the destructor below, where the compiler would otherwise keep one copy and call it.
-    __forceinline void Clear()
+    ~BSTArray()
     {
-        NiPointer<T>* entry = static_cast<NiPointer<T>*>(data);
-        if (entry) {
-            const std::uint32_t count = size;
-            for (std::uint32_t i = 0; i < count; ++i, ++entry) {
-                entry->~NiPointer();
-            }
+        if (data) {
+            Destroy(static_cast<NiPointer<T>*>(data), size);
             Free();
             size = 0;
+        }
+    }
+
+    // Releases every element and gives the memory back.
+    void Clear()
+    {
+        if (data) {
+            Destroy(static_cast<NiPointer<T>*>(data), size);
+            Free();
+            size = 0;
+        }
+    }
+
+private:
+    static void Destroy(NiPointer<T>* a_first, std::uint32_t a_count)
+    {
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            a_first[i].~NiPointer();
         }
     }
 };

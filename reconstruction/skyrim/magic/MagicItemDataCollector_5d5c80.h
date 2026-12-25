@@ -53,7 +53,7 @@ public:
     };
 
     // guess: a flag that keeps an effect out of the search for the largest area.
-    bool LacksFlag25() const { return (~(flags >> 25) & 1) != 0; }
+    bool LacksFlag25() const { return (flags & (1u << 25)) == 0; }
 
     std::uint8_t   unk20[0x48];     // 20
     std::uint32_t  flags;           // 68

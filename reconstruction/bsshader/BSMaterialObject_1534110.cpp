@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "BSMaterialObject_1534110.h"
 
+// Lets go of the properties.
 BSMaterialObject::~BSMaterialObject()
 {
     properties.Clear();

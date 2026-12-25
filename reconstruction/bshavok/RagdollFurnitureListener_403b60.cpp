@@ -6,42 +6,34 @@
 // CI hash: 0x403b60 ?EntityRemovedCallback@RagdollFurnitureListener@@UEAAXPEAVhkpEntity@@@Z
 // 0x403c80 RagdollFurnitureListener::EntitySetMotionTypeCallback
 // CI hash: 0x403c80 ?EntitySetMotionTypeCallback@RagdollFurnitureListener@@UEAAXPEAVhkpEntity@@@Z
-// kKeyframedMotion, lock, entity: GUESS(low)
+// lock: GUESS(low)
 // Adapted bodies: none
 #include "RagdollFurnitureListener_403b60.h"
-
-namespace
-{
-    // The motion type of a body that only the game moves.
-    constexpr std::uint8_t kKeyframedMotion = 4;
-}
 
 // An entity that leaves the world needs no listener any more.
 void RagdollFurnitureListener::EntityRemovedCallback(hkpEntity* a_entity)
 {
     if (a_entity) {
         WorldLock lock(reinterpret_cast<ahkpWorld*>(a_entity->m_world), WorldLockMode::kWrite);
-        ListenedEntity& entity = static_cast<ListenedEntity&>(*a_entity);
-        if (entity.GetEntityListeners().IndexOf(this) != -1) {
-            entity.RemoveEntityListener(this);
+        if (a_entity->GetEntityListeners().IndexOf(this) != -1) {
+            a_entity->RemoveEntityListener(this);
         }
-        if (entity.GetContactListeners().IndexOf(this) != -1) {
-            entity.RemoveContactListener(this);
+        if (a_entity->contactListeners.IndexOf(this) != -1) {
+            a_entity->RemoveContactListener(this);
         }
     }
 }
 
-// An entity that no longer moves by itself needs no listener either.
+// An entity whose motion type is now any other than keyframed needs no listener either.
 void RagdollFurnitureListener::EntitySetMotionTypeCallback(hkpEntity* a_entity)
 {
-    if (a_entity && a_entity->motion.type != kKeyframedMotion) {
+    if (a_entity && a_entity->motion.type != kMotionKeyframed) {
         WorldLock lock(reinterpret_cast<ahkpWorld*>(a_entity->m_world), WorldLockMode::kWrite);
-        ListenedEntity& entity = static_cast<ListenedEntity&>(*a_entity);
-        if (entity.GetEntityListeners().IndexOf(this) != -1) {
-            entity.RemoveEntityListener(this);
+        if (a_entity->GetEntityListeners().IndexOf(this) != -1) {
+            a_entity->RemoveEntityListener(this);
         }
-        if (entity.GetContactListeners().IndexOf(this) != -1) {
-            entity.RemoveContactListener(this);
+        if (a_entity->contactListeners.IndexOf(this) != -1) {
+            a_entity->RemoveContactListener(this);
         }
     }
 }

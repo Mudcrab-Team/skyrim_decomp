@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "MagicItemDataCollector_5d5c80.h"
 
+// Notes what the callers ask about one effect: the costliest, a projectile, a large summoned creature, the largest area.
 MagicItemTraversalFunctor::Result MagicItemDataCollector::operator()(Effect* a_effect)
 {
     if (a_effect) {

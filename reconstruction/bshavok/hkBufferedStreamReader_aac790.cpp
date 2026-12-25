@@ -14,7 +14,8 @@ namespace
     constexpr int kReadAlignment = 32;
 }
 
-// Fetches at least the asked number of bytes; a negative number asks for a full buffer.
+// Fetches at most the asked number of bytes, in whole blocks; a negative number asks for a full buffer.
+// NOTE: original loops although one full read already ends it.
 hkResult hkBufferedStreamReader::Unk_0C(int a_minimum)
 {
     if (!stream->IsGood()) {

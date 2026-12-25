@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "DispelAliasSpellVisitor_6da820.h"
 
+// Ends the spells that an alias gave to the actor.
 std::uint32_t DispelAliasSpellVisitor::Visit(BGSRefAlias* a_alias)
 {
     if (a_alias->GetSpells() && actor) {

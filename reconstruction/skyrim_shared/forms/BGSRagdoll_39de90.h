@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSRagdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RagdollRecords, a_block, records, unk18, unk30, unk20, unk98, unkB0, unkD0, unk108, unk140: GUESS(low)
+// RagdollRecords, Free, a_block, records, unk18, unk30, unk20, unk98, unkB0, unkD0, unk108, unk140: GUESS(low)
 // Partial declaration for this unit: BGSRagdoll_39daf0.h keeps its own
 #pragma once
 

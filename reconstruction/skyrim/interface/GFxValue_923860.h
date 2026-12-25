@@ -54,7 +54,7 @@ public:
     }
 
     // The interface counts the users of the value's object.
-    bool IsManagedValue() const { return ((_type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return (_type & kManagedBit) != 0; }
     bool IsDisplayObject() const { return (_type & kTypeMask) == kDisplayObject; }
 
     bool GetMember(const char* a_name, GFxValue* a_value) const

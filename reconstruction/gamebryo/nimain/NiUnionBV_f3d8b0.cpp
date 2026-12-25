@@ -59,6 +59,7 @@ NiBoundingVolume* NiUnionBV::Create() const
     return result;
 }
 
+// Makes a copy of the volume and of those it is made of.
 NiBoundingVolume* NiUnionBV::Clone() const
 {
     return new NiUnionBV(*this);
