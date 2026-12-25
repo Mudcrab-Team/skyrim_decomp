@@ -46,8 +46,14 @@ class ComparePackExport(unittest.TestCase):
                   patch.object(ep, 'write_task', side_effect=write_task)):
                 with patch.object(sys, 'argv', argv), self.assertRaises(json.JSONDecodeError):
                     ep.main()
-                with patch.object(sys, 'argv', argv + ['--no-evidence-tables']):
+                with (patch.object(sys, 'argv', argv + ['--no-evidence-tables']),
+                      patch.object(Path, 'rglob') as search):
                     ep.main()
+                    search.assert_not_called()
+                    listing.write_text('synthetic 0x1000 compare\n')
+                    search.return_value = [root.resolve() / 'reconstruction/fx/Example.cpp']
+                    ep.main()
+                    search.assert_called_once_with('Example.cpp')
             self.assertTrue((tasks / 'compare/task.json').is_file())
             self.assertEqual(evidence.read_text(), '# Original finding\n')
 

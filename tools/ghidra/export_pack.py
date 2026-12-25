@@ -3208,7 +3208,7 @@ def cmd_packs(args):
         if len(units) > 1:
             raise SystemExit(f'task {task_id}: one task is one unit, got {sorted(units)}')
         cls = items[0][0]['identity']['owning_class'] or 'Unknown'
-        existing = sorted((REPO / 'reconstruction').rglob(f'{cls}.cpp'))
+        existing = [] if units else sorted((REPO / 'reconstruction').rglob(f'{cls}.cpp'))
         # A class already reconstructed keeps its unit: one pair per class (reconstruction/README.md).
         if not units and not existing and area_for(cls) is None:
             raise SystemExit(f'task {task_id}: no area rule covers class {cls}; name the unit in the list file '
