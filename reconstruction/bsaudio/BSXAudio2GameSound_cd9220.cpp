@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing; the source's replacement follows the opened Fallout 4 sibling.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:61 BSXAudio2GameSound::StartAsyncOpen (how the source is replaced; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:100 Object::FUN_141afb1f0 (the same function as HandleExternalOpen; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:100 the unnamed function there that is HandleExternalOpen (its body; CC0-1.0)
 // SyncOpen, StartAsyncOpen, HandleExternalOpen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_openFailedText, g_asyncReadFailedText, g_externalAudioOffText, kAudioMemory, memoryContext, opened, load, externalAudio, error: GUESS(low)
+// g_openFailedText, g_externalAudioOffText, kAudioMemory, memoryContext, opened, load, externalAudio, error: GUESS(low)
 // 0xcd9220 BSXAudio2GameSound_cd9220::SyncOpen
 // CI hash: 0xcd9220 ?SyncOpen@BSXAudio2GameSound_cd9220@@UEAA_NXZ
 // 0xcd95f0 BSXAudio2GameSound_cd9220::HandleExternalOpen
