@@ -4,8 +4,8 @@
 // BSHandleRefObject, NiPointer, NiPointer::get, BSPointerHandle, BSPointerHandleSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header skyrim_shared/refs/BSPointerHandleLookup.h
 // HandleManager17ebe0: STANDIN GUESS(low); from the shared header skyrim_shared/refs/BSPointerHandleLookup.h
 // ArrowProjectile_7f4e80, Form_7f4e80, Refr_7f4e80, RefPtr_7f4e80, HitTarget_7f4e80, HitTargetLink_7f4e80, Settings_7f4e80, UpdateImpact, OnActorHit_7f3080, UpdateStuck_7f43a0, Finish_7f4c80, AsActor, TestBit, formType, handle, target, link, hitTarget, state, keepAlive, flags, unk00, unk08, unk1B, unkB0, g_settings_3223e18: GUESS(low) STANDIN
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
