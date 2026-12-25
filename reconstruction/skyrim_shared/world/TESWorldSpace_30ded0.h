@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; an F4 sibling body the origin check flagged as similar, not opened).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Adapted bodies: none known. The origin check reports FloorToInt as similar to momusdigital/f4_decomp@ac7151e src/f4global/f4g_14068cf70.cpp:315 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14068cf70.cpp:315 resembles FloorToInt (not opened while drafting; nothing was adapted from it; CC0-1.0)
