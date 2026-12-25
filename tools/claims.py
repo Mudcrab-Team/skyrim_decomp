@@ -343,7 +343,7 @@ def gh_timeout(args):
 class GitHub:
     def __init__(self, root=ROOT, runner=None, reads=None):
         self.root, self.runner = Path(root), runner or subprocess.run
-        self.reads = reads or gh_reads.Store(self.root / '.local/gh-reads')
+        self.reads = reads or gh_reads.Store(gh_reads.shared_folder(self.root))
 
     def run(self, *args, body=None):
         # Body text goes through stdin, never shell interpolation or a command-line argument.

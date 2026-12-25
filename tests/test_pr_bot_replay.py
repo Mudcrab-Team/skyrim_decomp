@@ -227,7 +227,7 @@ class FakeGitHub:
             return self.ok()
         if 'check-runs' in line:
             head = re.search(r'commits/(\w+)/check-runs', line)[1]
-            return self.ok([{'check_runs': ci.runs.get(head, [])}])
+            return self.ok({'check_runs': ci.runs.get(head, [])})
         m = re.search(r'actions/runs/(\d+)/artifacts', line)
         if m:
             found = ci.artifacts.get(int(m[1]))

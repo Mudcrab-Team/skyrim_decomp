@@ -3918,7 +3918,7 @@ class Bot:
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
         if name == 'gh' and input is None and gh_reads.path_of(argv):
-            result = gh_reads.read(argv, lambda page: self.run(page, cwd, timeout=timeout, check=False), self.gh_reads)
+            result = gh_reads.read(argv, lambda page: self.run(page, cwd=cwd, timeout=timeout, check=False), self.gh_reads)
             if check and result.returncode:
                 raise self.gh_failure(result, getattr(self, 'github_env', None))
             return result

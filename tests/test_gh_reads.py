@@ -143,6 +143,21 @@ class ReadTests(Reads):
                          {'pruned', 'notes.json', self.store.file('used').name, self.store.file('new').name})
 
 
+class FolderTests(Reads):
+    def test_a_linked_worktree_uses_the_main_checkouts_folder(self):
+        main, tree = self.folder.parent / 'main', self.folder.parent / 'tree'
+        (main / '.git/worktrees/tree').mkdir(parents=True)
+        tree.mkdir()
+        self.assertEqual(gh_reads.shared_folder(tree), tree / '.local/gh-reads')  # not a checkout at all
+        for text, home in ((f'gitdir: {(main / ".git/worktrees/tree").as_posix()}\n', main),
+                           (f'gitdir: {(main / ".git/worktrees/gone").as_posix()}\n', tree),
+                           ('gitdir: ../main/.git/worktrees/tree\n', tree), ('', tree)):
+            with self.subTest(text=text):
+                (tree / '.git').write_text(text)
+                self.assertEqual(gh_reads.shared_folder(tree), home / '.local/gh-reads')
+        self.assertEqual(gh_reads.shared_folder(main), main / '.local/gh-reads')
+
+
 class CallerTests(Reads):
     def test_a_second_claims_run_pays_only_for_what_changed(self):
         listing = f'repos/{claims.REPO}/issues?state=open&per_page=100&page=1'

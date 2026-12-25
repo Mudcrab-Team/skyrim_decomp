@@ -57,6 +57,19 @@ def may_grow(path, body):
     return isinstance(rows, list) and len(rows) >= size
 
 
+def shared_folder(root):
+    """Where the answers of a checkout are kept: linked worktrees share the main checkout's folder."""
+    root = Path(root)
+    try:
+        # A linked worktree's .git is a file: "gitdir: <main checkout>/.git/worktrees/<name>".
+        git = Path((root / '.git').read_text(encoding='utf-8').removeprefix('gitdir:').strip())
+        if git.is_absolute() and git.parent.name == 'worktrees' and git.parents[1].name == '.git' and git.is_dir():
+            root = git.parents[2]
+    except (OSError, ValueError):
+        pass
+    return root / '.local/gh-reads'
+
+
 class Store:
     """The last answer for each path, one file each, shared by every process that uses the folder."""
 
