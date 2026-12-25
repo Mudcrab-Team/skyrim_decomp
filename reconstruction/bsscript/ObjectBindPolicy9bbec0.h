@@ -1,12 +1,16 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; FO4 PDB hints and sibling sources through bscore/AutoMemContext.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; the executable's RTTI; FO4 PDB hints and sibling sources through bscore/AutoMemContext.h; the pinned image listing).
+// Code origin: adapted from the cited sibling bodies and checked against the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141310000_b_f4.cpp:70
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141310000_b_f4.cpp:132
+// Adapted bodies: the empty start and the clean-up of ScrapScriptArray9bbec0 and its two bases, from the sibling source above (CC0-1.0); the element with two references is this image's own
 // ObjectBindPolicy9bbec0: GUESS(low) STANDIN; the class SkyrimScript::ObjectBindPolicy has a virtual function that works on the same members
 // BindPolicyBase9bbec0: GUESS(low) STANDIN; the part CommonLibSSE-NG declares as BSScript::ObjectBindPolicy (RE/B/BSScriptObjectBindPolicy.h, MIT)
 // VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScrapStorage9bbec0, ScrapArraySize9bbec0, ScrapScriptArray9bbec0, ScriptRef9bbec0, BoundScript9bbec0: GUESS(low) STANDIN
 // Function9bbec0, Function9bbfc0: GUESS(low); the accepted units that call them give differing guesses: bsscript/SkyrimVM_9db230.h BindActiveEffect for the first, bsscript/SkyrimVM_9e04e0.h UpdateBinding for the second
-// Function148ae90, Function9bd960, Function630200: GUESS(low); no source names them
+// Function148ae90, Function9bd960: GUESS(low); the sibling's second body calls its counterparts GetBoundInfoImpl and InitScriptsImpl, and the comments on both follow that
+// Function630200: GUESS(low); no source names it
 // kBindContext, a_handle, a_target, a_source, a_flag, a_scripts, a_script, scripts, script, total, context, size, unk00, unk04, unk08: GUESS(low)
 // AutoMemContext, BSScrapArrayAllocator: from the headers in bscore/, labelled there
 #pragma once

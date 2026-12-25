@@ -1,10 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_b_o2.cpp:246
 // 0xd79300 StreamReaderd79300::ReadColor
 // CI hash: 0xd79300 ?ReadColor@StreamReaderd79300@@QEAAXPEAUColord79300@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none here; ReadOpaqueColor in the header is treated as adapted from the sibling source above.
 #include "StreamReaderd79300.h"
 
 // The opacity of its own comes last in the file.

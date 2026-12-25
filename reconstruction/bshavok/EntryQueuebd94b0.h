@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through the included header).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community declarations and CrashLogger PDB names through the included header).
+// Code origin: original reconstruction from the pinned image listing, except the adapted body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EntryQueuebd94b0, EntryStoragebd94b0, Entrybd94b0, entries, capacity, router, count, block, unk00, unk0C, unk18, unk20: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_4_f4_mbsfixedstring-bsscraparray-bstarray.cpp:753
+// Adapted bodies: ~EntryStoragebd94b0 is treated as adapted; the destructor of hkbEventQueue in the sibling source above has the same steps (CC0-1.0)
+// EntryQueuebd94b0, EntryStoragebd94b0, Entrybd94b0, entries, capacity, router, count, block, unk00, unk0C, unk18, unk20: GUESS(low) STANDIN; that the entries form a queue is only a hint from that sibling class
 // hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: declared in the included HavokStreambufReader.h, labelled there
 #pragma once
 
