@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryManager.h, labelled there; declarations of skyrim_shared/world/TESRegionDataList_250e60.h and skyrim_shared/world/TESRegionData.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function251310: GUESS(low); the body is adapted from the file named in the .cpp

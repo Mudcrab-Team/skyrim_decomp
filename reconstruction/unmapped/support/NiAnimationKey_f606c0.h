@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiTransformData_f70c60.h).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiTransformData_f70c60.h; declarations of gamebryo/nianimation/NiAnimationKey.h and gamebryo/nimain/NiUVData_f8a060.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here

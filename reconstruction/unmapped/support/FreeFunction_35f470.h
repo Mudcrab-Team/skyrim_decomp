@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/ActorProcess.h, unmapped/leaves/StaticDataReaders.h, bsscript/GameFunctions_355770.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/ActorProcess.h, unmapped/leaves/StaticDataReaders.h, bsscript/GameFunctions_355770.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there; declarations of skyrim_shared/refs/TESObjectREFR.h, bsscript/Actor_6abc00.h and bsscript/ConsoleFunctions_3663b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Cmd_SetActorRefraction_Execute_35f470, enable, alpha, log: GUESS(low); names chosen here
@@ -7,7 +7,7 @@
 // TESObjectREFR_35f470: GUESS(low) STANDIN; partial view of TESObjectREFR (skyrim_shared/refs/TESObjectREFR.h), only what the code uses is declared
 // Actor_35f470, ActorValueOwner_35f470: GUESS(low) STANDIN; partial views of the actor and its actor value owner, only what the code uses is declared; the Skyrim image places the members and slots elsewhere than Fallout does
 // kMaxRefraction, kChameleonValue, unk08, unk18, unk48, unkC0, Unk_00 to Unk_E1: GUESS(low)
-// g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as repository headers name them
+// g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as bsscript/Actor_6abc00.h and bsscript/ConsoleFunctions_3663b0.h name them
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters, TESObjectREFR, Actor: from bsscript/GameFunctions_355770.h, labelled there
 // PlayerCharacter: GUESS(low); only declared here, as the class of the player global
 // GetReferenceName, formFlags, formID, objectReference: GUESS(low); as repository header skyrim_shared/refs/TESObjectREFR.h names them

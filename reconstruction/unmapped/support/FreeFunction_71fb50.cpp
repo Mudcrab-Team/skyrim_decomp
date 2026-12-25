@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of bscore/BSTArray.h, skyrim/ai/combat/CombatCoverSearchDebugData_8162b0.h, gamebryo/nimain/NiPointer.h and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: SetSize.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/AutoMemContext.h and unmapped/leaves/ClearLeaf7d7aa0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/AutoMemContext.h and unmapped/leaves/ClearLeaf7d7aa0.h, labelled there; declarations of skyrim_shared/world/TESObjectCELL_2be420.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: KillSDM_7d9aa0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

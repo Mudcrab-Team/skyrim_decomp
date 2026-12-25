@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and bscore/ZeroOverheadHeap.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and bscore/ZeroOverheadHeap.h, labelled there; the pinned image listing; declarations of bscore/Store_ce7410.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce5a50::GetHeapStats.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

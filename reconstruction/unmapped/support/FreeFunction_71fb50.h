@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of bscore/BSTArray.h, skyrim/ai/combat/CombatCoverSearchDebugData_8162b0.h, gamebryo/nimain/NiPointer.h and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: SetSize.
 // ok, T1, T2, Allocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
@@ -8,7 +8,7 @@
 // BSTArrayHeapAllocator_71fb50, BSTArrayBase_71fb50, BSTArray_71fb50: GUESS(low) STANDIN; partial views of the array classes of bscore/BSTArray.h, only what the code uses is declared
 // CombatCoverSearchDebugData_71fb50: GUESS(low) STANDIN; partial view of CombatCoverSearchDebugData (skyrim/ai/combat/CombatCoverSearchDebugData_8162b0.h): only the count and one slot
 // NiPointer_71fb50: GUESS(low) STANDIN; partial view of NiPointer (gamebryo/nimain/NiPointer.h), only the release
-// ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50: STANDIN GUESS(low); names as main has them, declared here with ordinary linkage because with main's extern "C" declarations the exception tables do not match
+// ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50: STANDIN GUESS(low); names as unmapped/wrappers/BSTArrayResizeConstruct.h has them, declared here with ordinary linkage because with main's extern "C" declarations the exception tables do not match
 // Function71dda0, Unk_00, p, i, v, count, index, a, itemSize, minCount, frontCount, shiftCount, backCount, array: GUESS(low); names chosen here: the address or the use
 #pragma once
 

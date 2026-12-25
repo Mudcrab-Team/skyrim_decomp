@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkFloatParseUtil_cc1ba0.h; unmapped/support/FreeFunction_202480.h, labelled there; main's hkStringBuf declaration).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkFloatParseUtil_cc1ba0.h; unmapped/support/FreeFunction_202480.h, labelled there; main's hkStringBuf declaration; declarations of bshavok/hkStringBuf_aad430.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionb329d0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
@@ -8,7 +8,7 @@
 // hkStringBuf: from bshavok/hkFloatParseUtil_cc1ba0.h, labelled there
 // g_memory20bce00, vtbl, freeBuffer: from unmapped/support/FreeFunction_202480.h, labelled there
 // hkStringBuf_b329d0: GUESS(low) STANDIN; partial view of hkStringBuf (main's declaration), which lacks the default constructor and the destructor
-// data, size, capacityAndFlags, inlineChars: GUESS(low); as main's hkStringBuf declaration names them
+// data, size, capacityAndFlags, inlineChars: GUESS(low); as bshavok/hkStringBuf_aad430.h names them
 // kOwnStorage, kCapacityMask, buffer, text, g_text19bb100: GUESS(low); names chosen here
 #pragma once
 

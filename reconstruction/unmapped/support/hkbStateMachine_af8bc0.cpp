@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, bshavok/hkVtableClassRegistry_b2ebd0.h, gamebryo/niparticle/Ownerace8d0.h and unmapped/support/Objace660.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, bshavok/hkVtableClassRegistry_b2ebd0.h, gamebryo/niparticle/Ownerace8d0.h and unmapped/support/Objace660.h, labelled there; the pinned image listing; declarations of bshavok/hkbStateMachine_adf9e0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: hkbStateMachine_af8bc0::getNestedStateMachineInfo.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

@@ -20,6 +20,7 @@ StoreBlock_ce5e00* Store_ce5e00::NewStoreBlock()
     } else {
         char* pCommit = reinterpret_cast<char*>((reinterpret_cast<std::uintptr_t>(pStoreBlockMin) - 0x10000) & ~static_cast<std::uintptr_t>(0xFFFF));
         if (pCommit >= pAllocEnd && VirtualAlloc(pCommit, 0x10000, MEM_COMMIT_ce5e00, PAGE_READWRITE_ce5e00)) {
+            // NOTE: original counts the records that fit into the new pages and moves the lowest one down by that count; the sibling source named above does the same.
             const std::ptrdiff_t newBlocks = pStoreBlockMin - reinterpret_cast<StoreBlock_ce5e00*>(pCommit);
             pStoreBlockMin -= newBlocks;
             pBlock = pNextStoreBlock;
