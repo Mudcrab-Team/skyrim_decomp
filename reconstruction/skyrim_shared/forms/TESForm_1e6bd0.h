@@ -3,8 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
-// TESForm_1e6bd0, FormMap_1e6bd0, FormTable_1e6bd0, FileTracker_1e6bd0: GUESS(low) STANDIN
-// ChangeID, Remove_1e7fb0, Insert_1e73b0, Forget_1bd9f0, g_unk_21a3808, g_unk_21a3c98, g_unk_219ded8, kMemoryContext, kTemporaryIDBit, IsTemporary, flags, id, table, unk00, unk08, unk18, a_id, a_key, a_out, a_value, a_replaced, a_updateFile: GUESS(low)
+// TESForm_1e6bd0, FormMap_1e6bd0, FormTable_1e6bd0, FormIDSource_1e6bd0: GUESS(low) STANDIN
+// Remove_1e7fb0, Insert_1e73b0, UpdateMinTempFormId_1bd9f0, g_unk_21a3808, g_unk_21a3c98, g_unk_219ded8, kMemoryContext, kTemporaryIDBit, IsTemporary, flags, id, table, unk00, unk08, unk18, a_id, a_key, a_out, a_value, a_replaced: GUESS(low)
+// SetFormID, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -28,15 +29,16 @@ struct FormMap_1e6bd0
     FormTable_1e6bd0 table;  // 08
 };
 
-// guess: keeps track of identifiers handed out to files.
-struct FileTracker_1e6bd0
+// guess: hands out new identifiers.
+struct FormIDSource_1e6bd0
 {
-    void Forget_1bd9f0(std::uint32_t a_id);
+    // Lowers the smallest temporary identifier when a_id is below it, as in unmapped/support/Obj1bd9f0.h.
+    void UpdateMinTempFormId_1bd9f0(std::uint32_t a_id);
 };
 
 extern FormMap_1e6bd0* g_unk_21a3808;
 extern BSReadWriteLock g_unk_21a3c98;
-extern FileTracker_1e6bd0* g_unk_219ded8;
+extern FormIDSource_1e6bd0* g_unk_219ded8;
 
 // Partial view of a form.
 struct TESForm_1e6bd0
@@ -47,7 +49,7 @@ struct TESForm_1e6bd0
 
     bool IsTemporary() const { return (flags >> kTemporaryIDBit) & 1; }
 
-    void ChangeID(std::uint32_t a_id, bool a_updateFile);
+    void SetFormID(std::uint32_t a_id, bool a_updateFile);
 
     std::uint8_t unk08[0x8];  // 08
     std::uint32_t flags;  // 10

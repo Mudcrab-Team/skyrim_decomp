@@ -1,10 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; placeholder names. The lock release has the form of the project's skyrim/ai/ProcessLists_785310.h.
-// ProcessLists_784e70, UpdateEffects, tempEffects, tempEffectsLock, magicEffects, magicEffectsLock, unk00, a_delta: GUESS(low) STANDIN
-// SpinLock_784e70, TryLock, Unlock, ownerThread, holdCount, thread, acquired: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations and body, through merged units; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; placeholder names. The lock release has the form of skyrim/ai/ProcessLists_785310.h and bscore/BSSpinLock.h, which take it from CommonLibSSE-NG.
+// ProcessLists_784e70, UpdateEffects, tempEffects, tempEffectsLock, unk00, a_delta: GUESS(low) STANDIN
+// magicEffects, magicEffectsLock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SpinLock_784e70, TryLock, ownerThread, holdCount, thread, acquired: GUESS(low) STANDIN
 // EffectList_784e70, Update_78a070, EffectUpdate_784e70, delta, update, a_update, data, capacity, unk0C, size, unk14, g_updatingMagicEffects_3211920: GUESS(low) STANDIN
 // GetCurrentThreadId: the Windows API function
+// Adapted bodies: SpinLock_784e70::Unlock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (BSSpinLock::Unlock, MIT), through the merged units above.
 #pragma once
 
 #include <cstddef>

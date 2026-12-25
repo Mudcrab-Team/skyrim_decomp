@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations and body, through merged units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x784e70 ProcessLists_784e70::UpdateEffects
-// Adapted bodies: none.
+// Adapted bodies: the lock release in the header, from CommonLibSSE-NG (MIT); UpdateEffects itself is original.
 #include "ProcessLists_784e70.h"
 
 // Advances the temporary and the magic effects; a list whose lock is busy waits for the next update.

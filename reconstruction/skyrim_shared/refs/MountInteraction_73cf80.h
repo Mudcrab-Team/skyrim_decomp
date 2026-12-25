@@ -58,7 +58,9 @@ public:
     }
 
     std::uint32_t Function73cf80();
+    // Finds the actor of the reference this interaction names; false when it is not an actor (skyrim_shared/refs/HandleOwner78c890_78c890.h).
     bool          Function78c890(NiPointer<TESObjectREFR_73cf80>& a_ref);
+    // Whether the 3D of that reference is loaded (skyrim_shared/refs/HandleOwner78d580_78d580.h).
     bool          Function78d580();
     std::uint32_t Function73d5e0(NiPointer<Actor_73cf80>& a_actor, NiPointer<TESObjectREFR_73cf80>& a_ref);
 

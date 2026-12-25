@@ -103,7 +103,7 @@ class BGSExplosion_261490 : public FormPart_261490, public ModelPart_261490, pub
 public:
     void Preload(PreloadRequest_261490* a_request, std::uint32_t a_arg2, void* a_arg3) override;
 
-    // Queues one model with this form's kind.
+    // Queues one model with this form's kind (a guess; unmapped/support/FreeFunction_195780.h takes the same value for a priority).
     void QueueModel(ModelPart_261490* a_model, PreloadRequest_261490* a_request)
     {
         const ModelQueueInfo_261490 info = {Function1aa120(), 3, true, false, true, true};
