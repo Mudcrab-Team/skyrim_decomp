@@ -5,7 +5,7 @@
 // dynamicData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GeometryRenderer331d7c0, GeometryRenderer331d7c0::ReleaseGeometry, g_geometryRenderer331d7c0, FreeDynamicData, vertexBlock, unk*: GUESS(low)
 // Slot00, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low)
-// CreateShape, CreateEffectProperty, BSTriShape_ff22e0, BSEffectShaderProperty_ff22e0, Slot0C to Slot1F: GUESS(low)
+// CreateShape, CreateEffectProperty, BSTriShape_ff22e0, BSEffectShaderProperty_ff22e0, NiPoint3_ff22e0, NiPoint2_ff22e0, NiColorA_ff22e0, Slot0C to Slot1F: GUESS(low)
 #pragma once
 
 #include <cstddef>

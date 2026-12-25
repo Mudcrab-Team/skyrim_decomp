@@ -51,7 +51,7 @@ struct ModelEntry_fc9dd0
     bool IsValid() const
     {
         std::uint32_t uiState = uiCtrl.value & 0x70000000u;
-        return !((uiState + 0xD0000000u) & 0xEFFFFFFFu);
+        return uiState == 0x30000000u || uiState == 0x40000000u;
     }
 
     std::uint64_t         unk00;       // 00
