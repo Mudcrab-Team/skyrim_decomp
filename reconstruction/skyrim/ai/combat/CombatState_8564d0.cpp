@@ -10,6 +10,7 @@
 
 // Fills the state in again from what the group and the attacker know of the target: whether it is noticed, lost, seen, and where
 // and when it was last seen.
+// NOTE: unk08, unk09 and unk0C are cleared twice; the original does it again once the group has answered.
 void CombatState::TargetChanged()
 {
     isDetected = false;

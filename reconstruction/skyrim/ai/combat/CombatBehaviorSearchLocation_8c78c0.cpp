@@ -13,8 +13,8 @@
 #include "CombatBehaviorSearchLocation_8c78c0.h"
 
 // Goes to the place to search that the group gives out. When the actor sees that place already, it turns around there instead.
-// Fails without a place or a path. The score of the place
-// becomes the priority of the search, so that only a better place interrupts it (guess).
+// Fails without a place or a path. The score of the place becomes the priority of the search, so that only a better place
+// interrupts it (guess).
 void CombatBehaviorSearchLocation::Enter()
 {
     const CombatActorLock attacker(CurrentController()->GetAttacker());

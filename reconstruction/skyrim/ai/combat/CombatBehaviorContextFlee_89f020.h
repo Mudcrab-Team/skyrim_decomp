@@ -7,7 +7,8 @@
 // Adapted bodies: none
 // BSPathingAvoidNode, BSPathingAvoidNode::BSPathingAvoidNode: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared
 // BSPathingAvoidNode::AVOID_NODE_TYPE, BSPathingAvoidNode::AVOID_NODE_TYPE::kPoint, BSPathingAvoidNode::point1, BSPathingAvoidNode::point2, BSPathingAvoidNode::radius, BSPathingAvoidNode::cost, BSPathingAvoidNode::type: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
-// CombatPath: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out; declared and labelled in CombatPath.h
+// CombatBehaviorContextFlee: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
+// CombatBehaviorContextFlee::AddFleeAvoidNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include "CombatPath.h"
@@ -33,4 +34,10 @@ public:
     float           radius;  // 18
     float           cost;    // 1C
     AVOID_NODE_TYPE type;    // 20
+};
+
+class CombatBehaviorContextFlee
+{
+public:
+    static void AddFleeAvoidNodes(CombatPath* a_path, float a_cost);  // compared: 0x89f020
 };

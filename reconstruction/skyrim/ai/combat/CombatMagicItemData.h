@@ -7,7 +7,7 @@
 // Adapted bodies: none
 // BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // EnchantmentItem, CombatInventoryItemRanged, CombatInventoryItemRanged::CombatInventoryItemRanged, CombatInventoryItemRanged::operator new, CombatInventoryItemTorch, CombatInventoryItemTorch::CombatInventoryItemTorch, CombatInventoryItemTorch::operator new, BGSDefaultObjectManager, CombatMagicItemData, CombatMagicItemData::CombatMagicItemData: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
-// CombatInventoryItemRanged::ammo, CombatInventoryItemRanged::minRange, CombatInventoryItemRanged::maxRange, BGSDefaultObjectManager::Function38fa50, g_unarmedWeapon, CombatMagicEffectData::unk00, CombatMagicItemData::unk00: GUESS(low); the offsets, sizes, order and constants are from the listing
+// CombatInventoryItemRanged::ammo, CombatInventoryItemRanged::minRange, CombatInventoryItemRanged::maxRange, CombatInventoryItemRanged::Function82d6e0, BGSDefaultObjectManager::Function38fa50, g_unarmedWeapon, CombatMagicEffectData::unk00, CombatMagicItemData::unk00: GUESS(low); the offsets, sizes, order and constants are from the listing
 // CombatInventoryItemRanged::CalculateScore, CombatInventoryItemTorch::CalculateScore, CombatInventoryItemTorch::maxRange, CombatMagicEffectData::minimumCastTime, CombatMagicEffectData::createItem, CombatMagicItemData::GatherData, CombatMagicItemData::CalculateCost, CombatMagicItemData::CreateMagicItem, CombatMagicItemData::magic, CombatMagicItemData::combatController, CombatMagicItemData::attacker, CombatMagicItemData::target, CombatMagicItemData::bestEffect, CombatMagicItemData::bestEffectScore, CombatMagicItemData::bestEffectData, CombatMagicItemData::totalScore, CombatMagicItemData::isSelf, CombatMagicItemData::isConcentration: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
 // CombatMagicEffectData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only the members used here are declared
 // Setting: declared here only; labelled in Setting.h
@@ -29,6 +29,8 @@ public:
     CombatInventoryItemRanged(TESForm* a_weapon, TESForm* a_ammo, float a_itemScore, float a_minRange, float a_maxRange);  // callee at 0x82d690
 
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    void* Function82d6e0() const;  // callee at 0x82d6e0
 
     static float CalculateScore(CombatController* a_controller, TESForm* a_weapon, TESForm* a_ammo);                 // compared: 0x82d7b0
     static float CalculateScore(CombatController* a_controller, TESForm* a_weapon, TESForm* a_ammo, float a_range);  // compared: 0x82d8b0
@@ -82,7 +84,7 @@ public:
     float                     CalculateCost();  // compared: 0x832f60
     CombatInventoryItemMagic* CreateMagicItem(CombatInventoryItem::TYPE a_type, TESForm* a_item, float a_score);  // callee at 0x832ed0
 
-    void*                  unk00[2];          // 00
+    void*                  unk00[2];          // 00; the base of the class, a visitor of the effects that starts with its table
     MagicItem*             magic;             // 10
     CombatController*      combatController;  // 18
     NiPointer<Actor>       attacker;          // 20

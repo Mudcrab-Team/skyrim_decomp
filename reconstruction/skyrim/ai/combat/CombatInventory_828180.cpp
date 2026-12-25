@@ -8,7 +8,7 @@
 #include "CombatInventory_828180.h"
 
 // Makes the combat item of a magic item the actor can pay for, with its score, cost and range.
-// NOTE: the original uses the new item without a null test.
+// NOTE: the original uses the new item without a null test, and treats a cost that is not a number as free.
 CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInventoryItem::TYPE a_type, TESForm* a_item, MagicItem* a_magic)
 {
     CombatInventoryItemMagic* item = nullptr;

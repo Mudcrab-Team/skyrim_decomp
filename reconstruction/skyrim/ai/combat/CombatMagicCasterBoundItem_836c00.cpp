@@ -30,6 +30,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* a_controller
                     float maximum = 0.0f;
                     CombatUtilities::CalculateItemRanges(attacker.actor, weapon, &minimum, &maximum, ammo);
                     const float distance = inventory->minimumEffectiveDistance;
+                    // NOTE: tested the other way round, as in the original; a distance that is not a number counts as near.
                     if (!(distance >= fCombatMagicBoundItemDistance.GetFloat() + maximum) && a_controller->IsTargetReachable(maximum)) {
                         result = true;
                     }

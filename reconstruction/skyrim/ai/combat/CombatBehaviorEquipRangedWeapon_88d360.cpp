@@ -14,7 +14,7 @@ void CombatBehaviorEquipRangedWeapon::Enter()
     if (!attacker.actor->HasAttackState()) {
         CombatBehaviorEquipContext* const context = g_currentThread_tls_0x6a0->GetContext<CombatBehaviorEquipContext>();
         TESForm* const currentAmmo = attacker.actor->GetCurrentAmmo();
-        TESForm* const ammo = Function82d6e0(context->item.get());
+        TESForm* const ammo = static_cast<TESForm*>(static_cast<const CombatInventoryItemRanged*>(context->item.get())->Function82d6e0());
         if (currentAmmo != ammo) {
             ActorEquipManager::GetSingleton()->EquipObject(attacker.actor, ammo, nullptr, GetItemCount(attacker.actor, ammo), nullptr, true, false, true, false);
         }

@@ -3,15 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x89f020 CombatPath::Function89f020
-// CI hash: 0x89f020 ?Function89f020@CombatPath@@QEAAXM@Z
+// 0x89f020 CombatBehaviorContextFlee::AddFleeAvoidNodes
+// CI hash: 0x89f020 ?AddFleeAvoidNodes@CombatBehaviorContextFlee@@SAXPEAVCombatPath@@M@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_a_f4.cpp:712-737 is the same function of a later game, CombatBehaviorContextFlee::AddFleeAvoidNodes (read after the body here was drafted, to take over names; no code was adapted from it; CC0-1.0)
 // Adapted bodies: none
-#include "CombatPath_89f020.h"
+#include "CombatBehaviorContextFlee_89f020.h"
 
-// Adds the surroundings of each enemy near the actor to the places the path avoids. Does nothing for a weight of zero or less.
-void CombatPath::Function89f020(float a_weight)
+// Makes a path keep away from each enemy near the actor. Does nothing for a cost of zero or less.
+void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* a_path, float a_cost)
 {
-    if (a_weight > 0.0f) {
+    if (a_cost > 0.0f) {
         const CombatActorLock attacker(CurrentController()->GetAttacker());
         const BGSWorldLocation location = attacker.actor->GetWorldLocation();
         const CombatGroup* const group = CurrentController()->combatGroup;
@@ -23,7 +24,7 @@ void CombatPath::Function89f020(float a_weight)
                 if (enemy.get()->Function86a770(location) < gatherRadius * gatherRadius) {
                     const float avoidRadius = fCombatFleeTargetAvoidRadius.GetFloat();
                     const float radius = enemy.get()->GetBoundRadius() + avoidRadius;
-                    AddAvoidNode(BSPathingAvoidNode(enemy.get()->position, radius, a_weight, BSPathingAvoidNode::AVOID_NODE_TYPE::kPoint));
+                    a_path->AddAvoidNode(BSPathingAvoidNode(enemy.get()->position, radius, a_cost, BSPathingAvoidNode::AVOID_NODE_TYPE::kPoint));
                 }
             }
         }

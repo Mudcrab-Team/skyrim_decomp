@@ -9,8 +9,8 @@
 // Adapted bodies: none
 #include "CombatBehaviorSearch_8c7060.h"
 
-// Follows the search path, starting it first when there is none. Ends early once the actor is near a destination inside the search
-// area. Fails when the path does.
+// Follows the search path, starting it first when there is none. Ends early once the actor is near a destination that the group has
+// already seen. Fails when the path does.
 void CombatBehaviorSearch::Update()
 {
     if (!path) {
@@ -29,8 +29,8 @@ void CombatBehaviorSearch::Update()
             const float           distance = (attacker.actor->position - destination.location).SquaredLength();
             const float           maximum = fCombatSearchCheckDestinationDistanceMax.GetFloat();
             if (distance < maximum * maximum && destination.IsReachable() && destination.HasNavMeshData()) {
-                BSPathingLOSGridMap* const area = CurrentController()->combatGroup->pathingLOSGridMap;
-                if (area && area->IsLocationSeen(destination)) {
+                BSPathingLOSGridMap* const seenMap = CurrentController()->combatGroup->pathingLOSGridMap;
+                if (seenMap && seenMap->IsLocationSeen(destination)) {
                     BSTSmartPointer<BSNavmesh> navmesh{ nullptr };
                     if (!GetNavMesh(destination, navmesh) || IsNearDestination(navmesh.ptr->GetNeighborCount(destination), distance)) {
                         g_currentThread_tls_0x6a0->Ascend();

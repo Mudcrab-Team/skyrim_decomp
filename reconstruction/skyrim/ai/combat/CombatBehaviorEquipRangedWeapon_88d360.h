@@ -6,10 +6,11 @@
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: from the merged header CombatBehaviorThread.h, labelled there
 // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipObject, CombatBehaviorEquipRangedWeapon: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
-// CombatBehaviorEquipRangedWeapon::Enter, Function82d6e0: GUESS(low); the offsets, sizes, order and constants are from the listing
+// CombatBehaviorEquipRangedWeapon::Enter: GUESS(low); the offsets, sizes, order and constants are from the listing
 // CombatBehaviorEquipObject::Enter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
+#include "CombatMagicItemData.h"
 #include "CombatPath.h"
 
 class CombatBehaviorEquipObject
@@ -23,5 +24,4 @@ class CombatBehaviorEquipRangedWeapon : public CombatBehaviorEquipObject
 public:
     void Enter();
 };
-TESForm* Function82d6e0(const CombatInventoryItem* a_item);  // callee at 0x82d6e0
 std::uint32_t GetItemCount(Actor* a_actor, TESForm* a_object);  // callee at 0x2e8630

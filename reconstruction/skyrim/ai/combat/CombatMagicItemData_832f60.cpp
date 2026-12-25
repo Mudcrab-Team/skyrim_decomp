@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CombatMagicItemData_832f60.h"
 
-// What one use of the item costs its caster, times the expected duration when Function5d53a0 holds. Zero without a best effect or
+// What one use of the item costs its caster, times the shortest time it is cast for when Function5d53a0 holds. Zero without a best effect or
 // without a value that pays.
 float CombatMagicItemData::CalculateCost()
 {

@@ -1,19 +1,17 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names and layouts; sibling decompilation code; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations).
-// Code origin: original, except the inline helpers named under Adapted bodies
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14088e450.cpp declares CombatProjectileAimController::aimVariance (read for names only; no code was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_0_f4.cpp declares MagicCaster::State::kConcentrating (read for names only; no code was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_4_f5.cpp:8-237 is CombatMagicCaster::CheckCost, whose steps CombatBehaviorContextMagic::CheckCost follows (read while drafting; CC0-1.0)
-// Adapted bodies: CombatBehaviorContextMagic::CheckCost, its steps, from the sibling source named above
+// Adapted bodies: none
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: from the merged header CombatBehaviorThread.h, labelled there
 // MagicCaster::State, MagicCaster::State::kNone, MagicCaster::GetCasterAsActor, MagicCaster::GetMagicNode, MagicCaster::currentSpell, MagicCaster::state, MagicCaster::castingTimer, MagicCaster::currentSpellCost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatProjectileAimController::CanFireAtTarget, CombatProjectileAimController::GetOffsetAimPosition, CombatProjectileAimController::IsClearToFire: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, MagicCaster, MagicCaster::~MagicCaster, ActorMagicCaster, CombatProjectileAimController, CombatProjectileAimController::CombatProjectileAimController, CombatBehaviorContextMagic, CombatBehaviorContextMagic::CombatBehaviorContextMagic, CombatBehaviorContextMagic::~CombatBehaviorContextMagic: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // MagicCaster::Unk001 to MagicCaster::Unk00B, MagicCaster::Unk00D: GUESS(low); virtual functions of the table that nothing here calls by name
-// Function4221c0, MagicCaster::unk08, MagicCaster::unk3C, CombatProjectileAimController::kUnk2, CombatProjectileAimController::kUnk10, CombatProjectileAimController::SetFlag, CombatProjectileAimController::unk48, CombatProjectileAimController::unk74, CombatProjectileAimController::unk80, CombatProjectileAimController::unk8C, CombatProjectileAimController::unk98, CombatProjectileAimController::unk9C, CombatProjectileAimController::unkA4, CombatBehaviorContextMagic::Function8b49e0, CombatBehaviorContextMagic::Function8b4a00, CombatBehaviorContextMagic::Function8b4b00, CombatBehaviorContextMagic::Function8b4dd0, CombatBehaviorContextMagic::magicCaster, CombatBehaviorContextMagic::spell, CombatBehaviorContextMagic::caster, CombatBehaviorContextMagic::aimController: GUESS(low); the offsets, sizes, order and constants are from the listing
-// MagicCaster::State::kConcentrating, CombatProjectileAimController::aimVariance, CombatBehaviorContextMagic::CheckStartCast, CombatBehaviorContextMagic::CheckDualCastSpells, CombatBehaviorContextMagic::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
-// CombatBehaviorContextMagic::CheckCost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a member of CombatMagicCaster
+// Function4221c0, MagicCaster::unk08, MagicCaster::unk3C, CombatProjectileAimController::kUnk2, CombatProjectileAimController::kUnk10, CombatProjectileAimController::SetFlag, CombatProjectileAimController::unk48, CombatProjectileAimController::unk74, CombatProjectileAimController::unk80, CombatProjectileAimController::unk8C, CombatProjectileAimController::unk98, CombatProjectileAimController::unk9C, CombatProjectileAimController::unkA4, CombatBehaviorContextMagic::Function8b49e0, CombatBehaviorContextMagic::Function8b4a00, CombatBehaviorContextMagic::Function8b4b00, CombatBehaviorContextMagic::magicCaster, CombatBehaviorContextMagic::spell, CombatBehaviorContextMagic::caster, CombatBehaviorContextMagic::aimController: GUESS(low); the offsets, sizes, order and constants are from the listing
+// MagicCaster::State::kConcentrating, CombatProjectileAimController::aimVariance, CombatBehaviorContextMagic::CheckStartCast, CombatBehaviorContextMagic::CheckDualCastSpells, CombatBehaviorContextMagic::CheckDualCastCost, CombatBehaviorContextMagic::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
 #pragma once
 
 #include "CombatPath.h"
@@ -109,30 +107,8 @@ public:
     bool Function8b4a00();                 // callee at 0x8b4a00
     bool Function8b4b00(float a_angle);    // callee at 0x8b4b00
     bool CheckDualCastSpells();                 // callee at 0x8b4d00
-    bool Function8b4dd0();                 // compared: 0x8b4dd0
+    bool CheckDualCastCost() const;        // compared: 0x8b4dd0
     void LoadGame(BGSLoadGameBuffer* a_buf);  // compared: 0x8b4fc0
-
-    // Whether the attacker can pay for the spell.
-    bool CheckCost() const
-    {
-        const CombatBehaviorThread* const thread = g_currentThread_tls_0x6a0;
-        const CombatActorLock attacker(thread->controller->combatController->GetAttacker());
-        Actor* const          actor = attacker.actor;
-        // A stored cost of one means that the cost of the current spell is still to be worked out.
-        float            baseCost;
-        MagicItem* const currentSpell = magicCaster->currentSpell;
-        if (currentSpell) {
-            baseCost = magicCaster->currentSpellCost;
-            if (baseCost == 1.0f) {
-                baseCost = currentSpell->CalculateCost(magicCaster->GetCasterAsActor());
-            }
-        } else {
-            baseCost = spell->CalculateCost(actor);
-        }
-        const float      cost = Function4221c0(actor, baseCost);
-        const ActorValue costValue = spell->GetCostActorValue(0);
-        return costValue == ActorValue::kNone || actor->GetActorValue(costValue) >= cost;
-    }
 
     ActorMagicCaster*                        magicCaster;    // 00
     MagicItem*                               spell;          // 08

@@ -664,6 +664,7 @@ public:
         CheckDistanceProxy(float a_distanceSquared, float a_offset) : distanceSquared(a_distanceSquared), offset(a_offset) {}
 
         // Whether the distance is less than the range plus the offset.
+        // NOTE: tested the other way round, as in the original; a distance that is not a number counts as near.
         bool operator<(float a_range) const
         {
             const float limit = offset + a_range;
@@ -675,6 +676,7 @@ public:
     };
 
     // Whether two objects are closer than a distance.
+    // NOTE: tested the other way round, as in the original; a distance that is not a number counts as near.
     static bool IsWithinDistance(const TESObjectREFR* a_ref1, const TESObjectREFR* a_ref2, float a_distance)
     {
         return !(CalculateDistanceSquared(a_ref1, a_ref2) >= a_distance * a_distance);
@@ -771,7 +773,7 @@ template <class T>
 class HandleManager17ebe0
 {
 public:
-    // The body follows the listing of 0x17ebe0 but is not compared; it is visible for the same reason as the one above.
+    // The body follows the listing of 0x17ebe0 but is not compared; it is visible because the compiler looks into it when it compiles a caller.
     // noinline: own body at 0x17ebe0; the image calls it out of line from the compared function that uses this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {

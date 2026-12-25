@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "CombatBehaviorContextCover_8a0d90.h"
 
+// Guess: the owner class. The method never uses its own object, only the cover context of the running thread.
 // Readies the actor's weapons. When the cover location has flag 0 set, tells the controller too.
 void CombatBehaviorContextCover::Function8a0d90()
 {

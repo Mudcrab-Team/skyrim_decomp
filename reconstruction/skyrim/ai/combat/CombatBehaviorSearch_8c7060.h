@@ -52,6 +52,7 @@ bool GetNavMesh(const BSPathingLocation& a_location, BSTSmartPointer<BSNavmesh>&
 
 // Whether a searcher at the given squared distance is near enough to stop. Dead ends and passages have a reach of their
 // own; open ground has none.
+// NOTE: tested the other way round, as in the original; a distance that is not a number counts as near.
 inline bool IsNearDestination(std::uint8_t a_neighbours, float a_distance)
 {
     float range;

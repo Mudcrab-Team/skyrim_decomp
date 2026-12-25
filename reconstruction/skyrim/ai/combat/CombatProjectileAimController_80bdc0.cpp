@@ -14,6 +14,7 @@ bool CombatProjectileAimController::CanFireAtTarget(const NiPoint3& a_origin, co
     const CombatActorLock attacker(GetAttacker());
     const CombatActorLock target(GetTarget());
     if (attacker.actor && target.actor) {
+        // NOTE: tested the other way round, as in the original; a time that is not a number counts as past.
         if (!(unk40 >= g_clock324430c)) {
             Activate();
         }
