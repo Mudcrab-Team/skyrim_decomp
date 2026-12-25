@@ -7,7 +7,4 @@
 // Adapted bodies: none
 #include "RequestBuffer_1409d70.h"
 
-#include <new>
-
-// Makes an object in place, so that its destructor is built.
-void RequestBuffer::Create(void* a_place) { new (a_place) RequestBuffer; }
+RequestBuffer::RequestBuffer() {}  // emission helper, not compared

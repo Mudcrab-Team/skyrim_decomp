@@ -8,4 +8,4 @@
 #include "ShaderPair_fd7650.h"
 
 // Deletes the pair.
-void ShaderPair::Destroy(ShaderPair* a_pair) { delete a_pair; }
+void ShaderPair::Destroy(ShaderPair* a_pair) { delete a_pair; }  // emission helper, not compared

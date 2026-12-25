@@ -8,4 +8,4 @@
 #include "EffectHolder_ff0a00.h"
 
 // Deletes the holder.
-void EffectHolder::Destroy(EffectHolder* a_holder) { delete a_holder; }
+void EffectHolder::Destroy(EffectHolder* a_holder) { delete a_holder; }  // emission helper, not compared

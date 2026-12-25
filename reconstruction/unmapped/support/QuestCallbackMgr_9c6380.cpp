@@ -12,6 +12,6 @@ QuestCallbackMgr::~QuestCallbackMgr()
 {
     ScriptEventSourceHolder::GetSingleton()->stageDone.RemoveEventSink(this);
     ScriptEventSourceHolder::GetSingleton()->startStop.RemoveEventSink(this);
-    ProcessedSource& source = ScriptEventSourceHolder::GetSingleton()->processed;
+    BSTEventSource<BGSEventProcessedEvent>& source = ScriptEventSourceHolder::GetSingleton()->processed;
     source.RemoveEventSink(this);
 }

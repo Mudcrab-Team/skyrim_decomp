@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxResource, GFxResource::AddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ResourceKey, interface_, data, FontKeyData, resource, source, g_fontKeyInterface, GFxFontKey, Create: GUESS(low); offsets and sizes are from the listing
+// interface_, data, FontKeyData, resource, source, g_fontKeyInterface, GFxFontKey, Create: GUESS(low); offsets and sizes are from the listing
+// ResourceKey: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>

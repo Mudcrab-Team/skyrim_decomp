@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuestStartStopEvent, ScriptEventSourceHolder, ScriptEventSourceHolder::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuestStageItemDoneEvent, BGSEventProcessedEvent, BSTEventSink, StageDoneSource, RemoveEventSink, unk00, StartStopSource, ProcessedSource, unk000, processed, stageDone, startStop, DiscardStage, DiscardStartStop, DiscardProcessed, ProcessedMap, Clear, StartStopMap, StageMap, QuestCallbackMgr, g_questCallbackMgr, CallbackSingleton: GUESS(low); offsets and sizes are from the listing
+// TESQuestStageItemDoneEvent, BGSEventProcessedEvent, BSTEventSink, SinkArray, items, capacity, unk0C, size, unk14, BSTEventSource, RemoveEventSink, sinks, pendingRegisters, pendingUnregisters, lockOwner, lockCount, notifying, processed, unk058, stageDone, startStop, DiscardStage, DiscardStartStop, DiscardProcessed, CallbackEntry, key, callbacks, next, CallbackTable, unk00, free, lastFree, sentinel, unk18, entries, unk28, unk30, ProcessedMap, Clear, StartStopMap, StageMap, QuestCallbackMgr, g_questCallbackMgr, CallbackSingleton: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -17,56 +17,72 @@ class BSTEventSink
 public:
     virtual ~BSTEventSink() {}
 };
-struct StageDoneSource
+template <class T>
+struct SinkArray
 {
-    void RemoveEventSink(BSTEventSink<TESQuestStageItemDoneEvent>* a_sink);  // callee at 0x53dfa0
-
-    std::uint8_t unk00[0x58];  // 00
+    BSTEventSink<T>** items;     // 00
+    std::uint32_t     capacity;  // 08
+    std::uint32_t     unk0C;     // 0C
+    std::uint32_t     size;      // 10
+    std::uint32_t     unk14;     // 14
 };
-struct StartStopSource
+template <class T>
+struct BSTEventSource
 {
-    void RemoveEventSink(BSTEventSink<TESQuestStartStopEvent>* a_sink);  // callee at 0x9ccaa0
+    void RemoveEventSink(BSTEventSink<T>* a_sink);  // callee at 0x53dfa0, 0x9cc910, 0x9ccaa0
 
-    std::uint8_t unk00[0x58];  // 00
-};
-struct ProcessedSource
-{
-    void RemoveEventSink(BSTEventSink<BGSEventProcessedEvent>* a_sink);  // callee at 0x9cc910
-
-    std::uint8_t unk000[0xAA8];  // 000
+    SinkArray<T>  sinks;               // 00
+    SinkArray<T>  pendingRegisters;    // 18
+    SinkArray<T>  pendingUnregisters;  // 30
+    std::uint32_t lockOwner;           // 48
+    std::uint32_t lockCount;           // 4C
+    bool          notifying;           // 50
 };
 class ScriptEventSourceHolder
 {
 public:
     static ScriptEventSourceHolder* GetSingleton();                          // callee at 0x1da8f0
 
-    ProcessedSource processed;  // 000
-    StageDoneSource stageDone;  // AA8
-    StartStopSource startStop;  // B00
+    BSTEventSource<BGSEventProcessedEvent>     processed;      // 000
+    std::uint8_t                               unk058[0xA50];  // 058
+    BSTEventSource<TESQuestStageItemDoneEvent> stageDone;      // AA8
+    BSTEventSource<TESQuestStartStopEvent>     startStop;      // B00
 };
 void DiscardStage();     // callee at 0x9cb8f0
 void DiscardStartStop(); // callee at 0x9cb910
 void DiscardProcessed(); // callee at 0x9cb920
-struct ProcessedMap
+struct CallbackEntry
+{
+    std::uint32_t  key;        // 00
+    void*          callbacks;  // 08
+    CallbackEntry* next;       // 10
+};
+struct CallbackTable
+{
+    std::uint32_t  unk00;     // 00
+    std::uint32_t  capacity;  // 04
+    std::uint32_t  free;      // 08
+    std::uint32_t  lastFree;  // 0C
+    CallbackEntry* sentinel;  // 10
+    std::uint64_t  unk18;     // 18
+    CallbackEntry* entries;   // 20
+    std::uint64_t  unk28;     // 28
+    std::uint64_t  unk30;     // 30
+};
+struct ProcessedMap : CallbackTable
 {
     ~ProcessedMap() { Clear(&DiscardProcessed, true); }
     void Clear(void (*a_discard)(), bool a_free);  // callee at 0x9ca390
-
-    std::uint8_t unk00[0x38];  // 00
 };
-struct StartStopMap
+struct StartStopMap : CallbackTable
 {
     ~StartStopMap() { Clear(&DiscardStartStop, true); }
     void Clear(void (*a_discard)(), bool a_free);  // callee at 0x9ca290
-
-    std::uint8_t unk00[0x38];  // 00
 };
-struct StageMap
+struct StageMap : CallbackTable
 {
     ~StageMap() { Clear(&DiscardStage, true); }
     void Clear(void (*a_discard)(), bool a_free);  // callee at 0x9ca190
-
-    std::uint8_t unk00[0x38];  // 00
 };
 class QuestCallbackMgr;
 extern QuestCallbackMgr* g_questCallbackMgr;

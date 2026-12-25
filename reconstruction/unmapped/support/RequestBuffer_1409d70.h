@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FreeBlock, ByteVector, begin, end, limit, RequestBufferBase, unk08, RequestBuffer, Create, bytes, unk28: GUESS(low); offsets and sizes are from the listing
+// FreeBlock, ByteVector, begin, end, limit, RequestBufferBase, unk08, RequestBuffer, bytes, unk28: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -47,7 +47,7 @@ class RequestBuffer : public RequestBufferBase
 {
 public:
     ~RequestBuffer() override = default;
-    static void Create(void* a_place);
+    RequestBuffer();
 
     ByteVector   bytes;        // 10
     std::uint8_t unk28[0x88];  // 28
