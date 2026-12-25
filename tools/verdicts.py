@@ -114,8 +114,8 @@ def classify(decision, rva):
             # `host-include`: the host's own include check refused a toolchain header.
             # `layout`: the CI hash job could not compare the relocation shape and host 2 matched; ours (#2778).
             return 'needs_review'
-        if category == 'layout-or-source' and not host_category(decision, rva, 'host2'):
-            # Nothing was compared on host 1 and host 2 did not fail: no byte difference is shown yet.
+        if category == 'layout-or-source' and host_category(decision, rva, 'host2') in (None, 'host-include'):
+            # Neither host compared it and found a difference: no byte difference is shown yet.
             return 'needs_review'
         return 'mismatch'
     return 'needs_review'

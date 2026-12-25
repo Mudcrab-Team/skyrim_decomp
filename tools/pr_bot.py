@@ -2362,7 +2362,10 @@ def family_lines(decision):
 def lesson_lines(decision):
     """Lines about lesson notes: an ask when a function mismatched on a host and the PR has no note, a thank-you
     when a note came along and the PR merged, and a family-note ask for generator or bulk PRs. Advisory only."""
-    mismatched = any(v in ('fail:host1', 'fail:host2') for v in decision.get('verdicts', {}).values())
+    # A host that did not recognise a header compared nothing, so there is no near miss to explain.
+    mismatched = any(v in ('fail:host1', 'fail:host2')
+                     and verdicts.host_category(decision, r, v[len('fail:'):]) != 'host-include'
+                     for r, v in decision.get('verdicts', {}).items())
     if decision.get('lesson_note'):
         return [LESSON_THANKS] if decision.get('merge') and not decision.get('blocked') else []
     return ([LESSON_ASK] if mismatched else []) + family_lines(decision)
