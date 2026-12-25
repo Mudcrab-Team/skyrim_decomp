@@ -28,6 +28,7 @@ import sys
 import threading
 import time
 
+import bounded_run
 import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
@@ -242,7 +243,7 @@ class Board:
         if self.opened or not isinstance(request, dict):
             return
         if self.running and self.running != request.get('from'):
-            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, running since '
+            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, restarted '
                        f'{utc(self.started)}')
         elif request.get('restarted'):
             self.close(f'restarted {utc(self.started)}, but still runs {link(self.running)}')
@@ -396,6 +397,12 @@ class Board:
             self.save(comment=comment)
         self.posted, self.posted_key = now, row
 
+    def say_stalled(self, part, since):
+        """The public line of the stall watchdog (bot_stall.py), from its thread: it needs no poll loop and no tick."""
+        body = (f'**{self.name}**: {part} has made no progress since {utc(since)}. A stack snapshot is in the bot\'s '
+                'log; its operator should save it before a restart.')
+        self.api('POST', f'issues/{self.issue}/comments', {'body': body})
+
     def find_comment(self):
         """This bot's comment when only the state file's comment number was lost."""
         for row in board_comments(self.api, self.issue):
@@ -528,7 +535,7 @@ def main(argv=None):
         return 0
 
     def run(argv, **options):
-        return subprocess.run(argv, capture_output=True, **options)
+        return bounded_run.run(argv, capture_output=True, **options)
     check(gh_api(run), issue, time.time(), args.post)
     return 0
 
