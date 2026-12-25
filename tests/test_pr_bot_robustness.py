@@ -1268,6 +1268,14 @@ class PoolTests(WorkDir):
             pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=sleep, rounds=1)
         self.assertEqual(asked, [1])
 
+    def test_a_reviewed_pr_merges_while_every_place_is_taken(self):
+        both = threading.Barrier(2, timeout=30)  # passes only when the two run side by side
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: both.wait())
+        with mock.patch.object(pr_bot, 'merge_ready', lambda state, pr, maintainers: pr['number'] == 2), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=lambda s: None, rounds=1)
+        self.assertFalse(both.broken)
+
     def test_a_waiting_pr_is_looked_at_again_within_minutes_for_the_first_hour(self):
         bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(1)[0]
         bot.process = mock.Mock(side_effect=pr_bot.Waiting('hash check has not finished'))

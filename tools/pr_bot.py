@@ -586,7 +586,7 @@ class ReviewTimeout(Waiting):
 
 
 class SmallFixOffered(Waiting):
-    """A session run stopped before the merge: rejected functions can be fixed first, or left out."""
+    """A session run stopped before the review or the merge: refused functions can be fixed first, or left out."""
 
 
 class SessionRefusal(Stop):
@@ -4388,7 +4388,7 @@ class Bot:
             raise Stop('the small fix was not pushed: an edited unit does not compile, or the branch moved or refused '
                        f'the push; the edits are still in {folder}')
         written[-1].set('small_fix', dict(written[-1].get('small_fix'), arrived=True))
-        self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(offer['rejected']))))
+        self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(written[-1].get('small_fix')['functions']))))
         print(f'{stamp()} small fix {sha[:12]} pushed', flush=True)
         with self.root_lock:
             self.run(['git', 'worktree', 'remove', '--force', folder], check=False)
@@ -10877,7 +10877,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
     cut during a landing; `drain_cap` is then the limit for a stuck landing.
     `at_once` bounds the PRs worked on, on every lane but the read-only self-review recheck and the merge lane.
-    WAITING_PRS more may wait for an outside job meanwhile. While one of them has failed on a fault of the bot only that one runs (`open_work`). None sets no such bound.
+    WAITING_PRS more may wait for an outside job meanwhile. While one of them has failed on a fault of the bot only
+    that one runs (`open_work`). None sets no such bound.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -11211,14 +11212,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         if (number not in waiting_prs | set(faults)
                                 and len(running | waiting_prs) >= at_once + WAITING_PRS):
                             continue
-                        if len(running) >= at_once and not merge_ready(state, pr, bot.maintainers):
-                            bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
-                            continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
                     # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
                     if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        continue
+                    if (at_once is not None and len(running) >= at_once
+                            and not merge_ready(state, pr, bot.maintainers)):
+                        bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                         continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
@@ -11608,7 +11610,7 @@ def main(argv=None):
     p.add_argument('--seed-state', type=Path, help='--dry-run: copy this state directory in first')
     p.add_argument('--sample-limit', type=int, help='--dry-run: replay this many recent PRs plus saved bot-error heads')
     p.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
-    p.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
+    p.add_argument('--land', action='store_true', help='session: leave out what was offered for a fix and go on')
     p.add_argument('--head')
     p.add_argument('--base')
     p.add_argument('--root', type=Path, default=ROOT, help='checkout holding .local and origin')

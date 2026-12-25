@@ -1873,6 +1873,17 @@ class SmallFixTests(Replay):
         self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
         self.assertEqual(len(self.asked), 1)
 
+    def test_the_comment_counts_only_the_functions_the_fix_touched(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)  # now both are offered
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}', unit_path(0x1000))
+        with mock.patch.object(self.bot, 'say') as say:
+            self.push()
+        self.assertIn('kept 1 function(s) out', say.call_args[0][1])
+
     def test_land_before_any_offer_declines_every_rejection(self):
         self.bot.decline_small_fix(7, self.old)
         self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
