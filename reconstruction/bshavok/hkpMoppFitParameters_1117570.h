@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SplitParameters, unk00, CostParameters, hkpMoppFitParameters, unk08, split, cost, unk40, unk44, unk48, tolerance, unk60, unk64: GUESS(low); offsets and sizes are from the listing
+// SplitParameters, unk00, CostParameters, hkpMoppFitParameters, unk08, split, cost, unk40, unk44, unk48, tolerance, unk60, unk64, unk04, unk0C, unk10, unk14, weights: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -12,12 +12,17 @@
 struct SplitParameters
 {
     SplitParameters(std::int32_t a_kind);  // callee at 0x1117520
-    std::uint8_t unk00[0x18];  // 00
+    float        unk00;  // 00
+    std::int32_t unk04;  // 04
+    std::int32_t unk08;  // 08
+    std::int32_t unk0C;  // 0C
+    std::int32_t unk10;  // 10
+    bool         unk14;  // 14
 };
 struct CostParameters
 {
     CostParameters(std::int32_t a_kind);  // callee at 0x11173e0
-    std::uint8_t unk00[0x18];  // 00
+    float weights[6];  // 00
 };
 class hkpMoppFitParameters
 {

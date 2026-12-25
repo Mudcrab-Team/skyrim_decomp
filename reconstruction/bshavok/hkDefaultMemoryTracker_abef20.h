@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkMemoryAllocator, hkMemoryTracker, hkDefaultMemoryTracker: EXE_RTTI STANDIN; only what these functions need is declared
-// g_trackerAllocator, TrackerMap, ClearAndDeallocate, unk00, TrackerList, TrackerTable, unk08, unk10, unk20, unk30, unkA0, unkB0, lock: GUESS(low); offsets and sizes are from the listing
+// g_trackerAllocator, TrackerMap, ClearAndDeallocate, unk00, TrackerList, TrackerTable, unk08, unk10, unk20, unk30, unkA0, unkB0, lock, table, count, mask: GUESS(low); offsets and sizes are from the listing
 // CriticalSection: GUESS(low) STANDIN; only what these functions need is declared
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c60000_o2.cpp:3594 resembles CriticalSection::~CriticalSection (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -22,7 +22,9 @@ struct TrackerMap
 {
     ~TrackerMap() { ClearAndDeallocate(g_trackerAllocator); }
     void ClearAndDeallocate(hkMemoryAllocator* a_allocator);  // callee at 0xaa66b0
-    std::uint8_t unk00[0x10];  // 00
+    void*        table;  // 00
+    std::int32_t count;  // 08
+    std::int32_t mask;   // 0C
 };
 struct TrackerList
 {

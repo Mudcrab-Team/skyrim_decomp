@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// g_identityTransform, hkgpWorkMesh, Append, Fetch, unk00, GeometryLists, numVertices, unk0C, numTriangles, hkgpMeshRepair, Rebuild: GUESS(low); offsets and sizes are from the listing
+// g_identityTransform, hkgpWorkMesh, Append, Fetch, unk00, GeometryLists, numVertices, unk0C, numTriangles, hkgpMeshRepair, Rebuild, unk000, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk0D0, unk0E0, unk0F0, unk100, unk108, unk10C, unk110, unk114: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,23 @@ public:
     ~hkgpWorkMesh();  // callee at 0x113ffc0
     void Append(const void* a_geometry, const hkTransform& a_transform, std::int32_t a_material, bool a_unk4, bool a_unk5);  // callee at 0x11442a0
     void Fetch(void* a_geometry, std::int32_t a_flags) const;                                                                 // callee at 0x11440d0
-    std::uint8_t unk00[0x120];  // 000
+    std::uint8_t   unk000[0x10];  // 000
+    void*          unk010;        // 010
+    void*          unk018;        // 018
+    std::int32_t   unk020;        // 020
+    void*          unk028;        // 028
+    void*          unk030;        // 030
+    std::int32_t   unk038;        // 038
+    void*          unk040;        // 040
+    std::uint8_t   unk048[0x88];  // 048
+    hkArray<void*> unk0D0;        // 0D0
+    hkArray<void*> unk0E0;        // 0E0
+    hkArray<void*> unk0F0;        // 0F0
+    void*          unk100;        // 100
+    std::uint32_t  unk108;        // 108
+    float          unk10C;        // 10C
+    float          unk110;        // 110
+    std::uint8_t   unk114[0xC];   // 114
 };
 struct GeometryLists
 {

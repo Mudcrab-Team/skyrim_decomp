@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpMoppAssembler: EXE_RTTI
-// hkpMoppAssemblerBase, unk00, unk18, hkpMoppCompiler, CreateAssembler: GUESS(low); offsets and sizes are from the listing
+// hkpMoppAssemblerBase, unk00, unk18, hkpMoppCompiler, CreateAssembler, unk19, code: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,9 @@ class hkpMoppAssembler : public hkReferencedObject, public hkpMoppAssemblerBase
 public:
     hkpMoppAssembler();  // callee at 0x1124000
     virtual ~hkpMoppAssembler();
-    std::uint8_t unk18[0x38];  // 18
+    hkBool                unk18;        // 18
+    std::uint8_t          unk19[0x27];  // 19
+    hkArray<std::uint8_t> code;         // 40
 };
 class hkpMoppCompiler
 {
