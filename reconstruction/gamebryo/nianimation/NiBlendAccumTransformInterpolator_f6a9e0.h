@@ -11,7 +11,7 @@
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "NiBlendAccumTransformInterpolator_f6a910.h"
 
