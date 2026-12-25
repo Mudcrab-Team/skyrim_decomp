@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
+// MainMenu_959160, BeginNewGame, Prepare_63bf40, Prepare_65c000, Finish_935710, FormTable_959160, FindFormID_2d6b20, Form_959160, formType, LookupByID_1e5860, Quest_959160, EnsureStarted_3d0cb0, kQuestFormType: GUESS(low) STANDIN
+// Player_959160, unkBit0, unkBit1, unkBit2, flag, Settings_959160, GetFlag_1bfa00, Notifier_959160, Notify_624840, System_959160, GetSystem_1598ef0, IsReady_15993d0: GUESS(low) STANDIN
+// Device_959160, GetDevice_cfac80, Slot00, Slot01, SetSetting, Enable, mode, value, Target_959160, Run_608070, unk00: GUESS(low) STANDIN
+// g_str_197bae8, g_unk_3230521, g_unk_3258202, g_unk_20bb2a0, g_unk_3230778, g_unk_219ded8, g_unk_3223e60, g_unk_20b0208, g_unk_3210eb0, formID, form, started, player, editorID, force, fallback: GUESS(low)
+#pragma once
+
+#include <cstdint>
+
+struct Form_959160
+{
+    std::uint8_t unk00[0x1A];
+    std::uint8_t formType;  // 1A
+};
+
+struct Quest_959160 : Form_959160
+{
+    bool EnsureStarted_3d0cb0(bool& started, bool force);
+};
+
+struct FormTable_959160
+{
+    void FindFormID_2d6b20(const char* editorID, std::uint32_t& formID);
+};
+
+struct Settings_959160
+{
+    bool GetFlag_1bfa00(bool fallback);
+};
+
+struct Player_959160
+{
+    std::uint8_t unk00[0xBED];
+    bool         unkBit0 : 1;  // BED
+    bool         unkBit1 : 1;
+    bool         unkBit2 : 1;
+    bool         flag : 1;
+};
+
+struct Notifier_959160
+{
+    void Notify_624840();
+};
+
+struct System_959160
+{
+    bool IsReady_15993d0();
+};
+
+struct Device_959160
+{
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void SetSetting(std::uint32_t mode, std::uint64_t value);  // 02
+    virtual void Enable(std::uint32_t mode);  // 03
+};
+
+struct Target_959160
+{
+    void Run_608070();
+};
+
+constexpr std::uint8_t kQuestFormType = 0x4D;
+
+extern const char         g_str_197bae8[];
+extern bool               g_unk_3230521;
+extern bool               g_unk_3258202;
+extern FormTable_959160*  g_unk_20bb2a0;
+extern Player_959160*     g_unk_3230778;
+extern Settings_959160*   g_unk_219ded8;
+extern Notifier_959160*   g_unk_3223e60;
+extern std::uint64_t      g_unk_20b0208;
+extern Target_959160*     g_unk_3210eb0;
+
+void           Prepare_63bf40();
+void           Prepare_65c000();
+Form_959160*   LookupByID_1e5860(std::uint32_t formID);
+System_959160* GetSystem_1598ef0();
+Device_959160* GetDevice_cfac80();
+void           Finish_935710();
+
+struct MainMenu_959160
+{
+    void BeginNewGame();
+};
