@@ -227,6 +227,57 @@ class UnchangedAcceptedTests(unittest.TestCase):
         self.assertEqual(self.header_change(cpp.replace('x()', 'z()'), '', 'struct B;\n', cpp), [{0x20}, set()])
 
 
+class TemplateMemberTests(unittest.TestCase):
+    """A template instance is found by its symbol, so a change elsewhere in the shared header costs no review."""
+
+    setUp = UnchangedAcceptedTests.setUp
+    write = UnchangedAcceptedTests.write
+    fake_run = UnchangedAcceptedTests.fake_run
+
+    CPP = ('// CI hash: 0x10 ?Enter@?$Node@VCover@@@@UEAAXXZ\n// CI hash: 0x20 ?Exit@?$Node@VCover@@@@UEAAXXZ\n'
+           '#include "A.h"\ntemplate class Node<Cover>;\n')
+    HEADER = ('template <class T>\nclass Node : public Base\n{\npublic:\n'
+              '    void Enter() override { if (x) { Log("}"); } T::Enter(); }\n'
+              '    void Exit() override;\n};\n'
+              'template <class T>\nvoid Node<T>::Exit() { Enter(); Leave(\'{\'); }\n')
+
+    def unchanged(self, after, cpp=None, before=None):
+        self.base = {'reconstruction/a/A.cpp': self.CPP, 'reconstruction/a/A.h': before or self.HEADER}
+        self.write('reconstruction/a/A.cpp', cpp or self.CPP)
+        self.write('reconstruction/a/A.h', after)
+        files = [{'filename': n, 'status': 'modified'} for n in ('reconstruction/a/A.h', 'reconstruction/a/A.cpp')]
+        return self.bot.unchanged_accepted(BASE, files, {'reconstruction/a/A.cpp': [0x10, 0x20]})
+
+    def test_a_change_elsewhere_in_the_header_leaves_both_members_unchanged(self):
+        more = self.HEADER.replace('public:\n', 'public:\n    int Other() { return Enter(), 1; }\n')
+        self.assertEqual(self.unchanged('// note\n#include <x>\nclass Cover;\n' + more), {0x10, 0x20})
+
+    def test_only_the_member_whose_own_body_changed_is_reviewed(self):
+        self.assertEqual(self.unchanged(self.HEADER.replace('T::Enter();', 'T::Enter(); y();')), {0x20})
+        self.assertEqual(self.unchanged(self.HEADER.replace('Enter(); Leave', 'Leave')), {0x10})
+
+    def test_a_change_after_a_brace_in_a_literal_is_seen(self):
+        self.assertEqual(self.unchanged(self.HEADER.replace("Leave('{')", "Leave('{', 1)")), {0x10})
+        self.assertEqual(self.unchanged(self.HEADER.replace('Log("}")', 'Log("{")')), {0x20})
+
+    def test_a_new_specialisation_or_a_changed_class_head_is_a_change(self):
+        special = 'template <>\nclass Node<Cover>\n{\n    void Enter() { z(); }\n    void Exit() { z(); }\n};\n'
+        self.assertEqual(self.unchanged(self.HEADER + special), set())
+        self.assertEqual(self.unchanged(self.HEADER.replace('public Base', 'public Other')), {0x20})
+
+    def test_another_symbol_or_a_member_that_is_not_defined_is_reviewed(self):
+        self.assertEqual(self.unchanged(self.HEADER, self.CPP.replace('0x10 ?Enter', '0x10 ?Exit')), {0x20})
+        self.assertEqual(self.unchanged(self.HEADER, self.CPP.replace('// CI hash: 0x10', '//')), {0x20})
+        gone = self.HEADER.split('template <class T>\nvoid')[0]
+        self.assertEqual(self.unchanged(gone, before=gone), {0x10})
+
+    def test_symbols_that_name_no_plain_member_are_not_located(self):
+        blobs = [('a.h', self.HEADER.encode())]
+        for symbol in ('??1?$Node@VCover@@@@UEAA@XZ', '??0Node@@QEAA@XZ', '?Free@@YAXXZ', '??$Make@H@@YAXXZ', None):
+            with self.subTest(symbol):
+                self.assertIsNone(pr_bot.member_text(blobs, symbol))
+
+
 class CommentSizeTests(unittest.TestCase):
     def decision(self, lines):
         return dict(blocked=None, merge=False, verdicts={0x10: 'fail:precheck'}, pre={0x10: lines})

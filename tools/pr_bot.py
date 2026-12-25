@@ -1927,6 +1927,88 @@ def function_text(blobs, name, own=False):
     return '\n'.join(found) if found else None
 
 
+MEMBER_SYMBOL = re.compile(r'\?(\w+)@(?:\?\$)?(\w+)@')
+
+
+@functools.lru_cache(maxsize=512)
+def scan_text(blob, fname):
+    """(code, mask) of a source file: comments and preprocessor lines out, and in `mask` literals blanked too.
+
+    Both have the same length, so a place found in the mask is the same place in the code.
+    """
+    from digest_v2 import strip_comments
+    code = re.sub(r'^[ \t]*#(?:.*\\\r?\n)*.*$', '', strip_comments(blob, fname, False), flags=re.M)
+    mask = re.sub(r'"(?:\\.|[^"\\\n])*"|(?<![0-9A-Za-z_])\'(?:\\.|[^\'\\\n])*\'',
+                  lambda m: '_' * len(m[0]), code)
+    return code, mask
+
+
+def closing(mask, at):
+    """Index of the bracket that closes the one at `at`; ValueError when none does."""
+    opened, closed = mask[at], {'(': ')', '{': '}'}[mask[at]]
+    depth = 0
+    for i in range(at, len(mask)):
+        depth += (mask[i] == opened) - (mask[i] == closed)
+        if not depth:
+            return i
+    raise ValueError('unbalanced brackets')
+
+
+def member_text(blobs, symbol):
+    """The definitions of the member function that a decorated symbol names, or None.
+
+    `function_text` needs `Class::Name(` in the source, which a member of a class template defined in the class
+    does not have. This reads the class and function name from the symbol and takes every definition with that name
+    from every class of that name (the template and its specialisations, each with its head), and those outside
+    a class. Constructors, destructors, operators and free functions are left out (None).
+    """
+    found = MEMBER_SYMBOL.match(symbol or '')
+    if not found:
+        return None
+    name, cls = found.groups()
+    heads = re.compile(rf'\b(?:class|struct|union)\s+{cls}\b')
+    member = re.compile(rf'(?<![\w~:.>]){name}\s*\(')
+    outside = re.compile(rf'\b{cls}\s*(?:<[^;{{}}()]*>)?\s*::\s*{name}\s*\(')
+    out = []
+
+    def definition(code, mask, m, low):
+        """The definition whose parameter list the match `m` opens, from the end of the one before, or None."""
+        i = closing(mask, m.end() - 1)
+        while i < len(mask) and mask[i] not in '{;':
+            i += 1
+        if i >= len(mask) or mask[i] == ';':
+            return None
+        start = max(low, max(mask.rfind(c, 0, m.start()) for c in ';{}') + 1)
+        text = ' '.join(code[start:closing(mask, i) + 1].split())
+        return re.sub(r'^(?:(?:public|protected|private) ?: ?)+', '', text)  # the label above it is not its own
+    try:
+        for fname, blob in blobs:
+            code, mask = scan_text(blob, fname)
+            for head in heads.finditer(mask):
+                i = head.end()
+                while i < len(mask) and mask[i] not in '{;()=':
+                    i += 1
+                if i >= len(mask) or mask[i] != '{':
+                    continue
+                start, end = max(mask.rfind(c, 0, head.start()) for c in ';{}') + 1, closing(mask, i)
+                for m in member.finditer(mask, i + 1, end):
+                    if mask.count('{', i + 1, m.start()) != mask.count('}', i + 1, m.start()):
+                        continue  # a call in a body, or a nested class
+                    if text := definition(code, mask, m, i + 1):
+                        out.append(' '.join(code[start:i].split()) + ' | ' + text)
+            out += filter(None, (definition(code, mask, m, 0) for m in outside.finditer(mask)))
+    except ValueError:
+        return None
+    return '\n'.join(out) or None
+
+
+def unit_symbol(blobs, unit, rva):
+    """The decorated symbol on the unit's `// CI hash:` line for `rva`, or None."""
+    return next((m[2] for n, blob in blobs if n == unit
+                 for m in CI_HASH_LINE.finditer(blob.decode('utf-8', 'replace').replace('\r\n', '\n'))
+                 if int(m[1], 16) == rva), None)
+
+
 def credit_unchanged(then, now, unit, rva, name):
     """Whether a function kept its own code, judged only for who gets the credit, never for what skips a review.
 
@@ -5865,6 +5947,8 @@ class Bot:
         comment-free definition is identical, and which an admitted review already accepted, is not
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
+        A function its recorded name does not find is looked up by the symbol on its `// CI hash:` line, as a
+        member of a class template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
         finds unchanged. That list only decides who gets the credit, never what may skip a review.
@@ -5898,6 +5982,10 @@ class Bot:
                         out.add(rva)
                     continue
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
+                if before is None and after is None:
+                    symbol = unit_symbol(now, unit, rva)
+                    if symbol and symbol == unit_symbol(then, unit, rva):
+                        before, after = member_text(then, symbol), member_text(now, symbol)
                 if before is not None and before == after:
                     out.add(rva)
         return out
