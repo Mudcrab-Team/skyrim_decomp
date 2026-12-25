@@ -24,8 +24,7 @@ GFxResourceLib::ResourceSlot::~ResourceSlot()
 void GFxResourceLib::ResourceSlot::SetResource(GFxResource* a_resource)
 {
     GLock::Locker locker(&lib->resourceLock);
-    // The same step as GFxResource::AddRef, written out: the original has it in place here and does not call AddRef.
-    _InterlockedExchangeAdd(&a_resource->_refCount, 1);
+    a_resource->AddRef();
     resource = a_resource;
     state = kSuccess;
     GFxResourceWeakLib::ResourceNode* node = lib->resources.Find(key);

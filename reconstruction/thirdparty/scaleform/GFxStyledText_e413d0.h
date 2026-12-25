@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
-// GFxParagraphFormats, Remove, data, GFxTextParagraph, GetCharacter, GetLength, RemoveTrailingNull, size, formats, startIndex: GUESS(low)
+// GFxParagraphFormats, Remove, data, GFxTextParagraph, GetCharacter, GetLength, RemoveTrailingNull, StripNull, size, formats, startIndex: GUESS(low)
 // GFxTextParagraphs, GFxTextParagraphIterator, IsAtEnd, Get, Next, paragraphs, index, GFxStyledText, GetText, refCount: GUESS(low)
 #pragma once
 
@@ -32,6 +32,14 @@ public:
             --length;
         }
         return length;
+    }
+
+    // Makes the text one shorter if it ends with a null; the formats stay as they are.
+    void StripNull()
+    {
+        if (size > 0 && data[size - 1] == 0) {
+            --size;
+        }
     }
 
     void RemoveTrailingNull();  // compared: 0xe44b00

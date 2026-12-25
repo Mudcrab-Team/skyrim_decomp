@@ -27,9 +27,6 @@ void GFxTextParagraph::RemoveTrailingNull()
     std::uint64_t length = size;
     if (length > 0 && *GetCharacter(length - 1) == 0) {
         formats.Remove(GetLength(), 1);
-        // The original tests the end of the text again here, although it has not changed since the test above.
-        if (size > 0 && data[size - 1] == 0) {
-            --size;
-        }
+        StripNull();
     }
 }
