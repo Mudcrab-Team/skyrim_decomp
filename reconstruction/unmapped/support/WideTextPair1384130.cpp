@@ -18,7 +18,8 @@ WideTextPair1384130::WideTextPair1384130() :
 {
 }
 
-// Compares two ranges as far as the shorter one goes; zero means equal.
+// Compares two ranges as far as the shorter one goes; zero means equal. This is the general comparison, for ranges of
+// different sizes too; operator== below only gets here with equal ones.
 static inline int CompareRanges(const wchar_t* a_left, std::size_t a_leftSize, const wchar_t* a_right, std::size_t a_rightSize)
 {
     return CompareWide1384130(a_left, a_right, std::min(a_leftSize, a_rightSize));

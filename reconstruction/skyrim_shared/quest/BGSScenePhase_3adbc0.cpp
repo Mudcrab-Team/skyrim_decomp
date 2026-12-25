@@ -28,9 +28,13 @@ bool BGSScenePhase::Load(TESFile* a_file)
             }
             break;
         case kNextListTag:
-            // The completion list is the last one; a further separator changes nothing.
-            if (list == kStartList) {
+            // A separator ends the current list. There are two lists, so nothing follows the completion list.
+            switch (list) {
+            case kStartList:
                 list = kCompletionList;
+                break;
+            case kCompletionList:
+                break;
             }
             break;
         case kPhaseEndTag:

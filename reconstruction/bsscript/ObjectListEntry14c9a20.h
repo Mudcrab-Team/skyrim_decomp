@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; one community function name; CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectListEntry14c9a20, ObjectList14c9a20: GUESS(low) STANDIN; the classes are unknown
+// ObjectListEntry14c9a20, ObjectList14c9a20: GUESS(low) STANDIN; the classes are unknown, that the table is the one of attached scripts is a guess from the names of its callers
 // BSScript::Object: declared and labelled in bsscript/Object_11754d0.h
 // Set, count, object, word, handle, objects, next, a_next, a_handle, a_objects: GUESS(low)
 // kTagBit: GUESS(low); the low bit is only seen to be masked off
@@ -28,7 +28,7 @@ struct ObjectList14c9a20
 };
 static_assert(sizeof(ObjectList14c9a20) == 0x10, "the word follows the count");
 
-// An entry of a hash table that finds the objects bound to a script handle.
+// An entry of a hash table; presumably the one that finds the script objects attached to a handle.
 struct ObjectListEntry14c9a20
 {
     void Set(ObjectListEntry14c9a20* a_next, const std::uint64_t& a_handle, const ObjectList14c9a20& a_objects);

@@ -15,6 +15,7 @@ Obj432580::Obj432580() :
     unk5C(0),
     unk60(false)
 {
+    // The number of the memory context is assumed; see the header.
     const AutoMemContext context(kFaceGenMemoryContext432580);
     maxActors = uiNumActorsAllowedToMorph;
 }

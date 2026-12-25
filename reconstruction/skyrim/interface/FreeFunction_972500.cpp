@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_972500.h"
 
+// Calls the visitor for every extra part. The check of the count comes first; the loop has its own for the end.
 template <class Visitor>
 void ForEachExtraPart(HeadPart972500* a_part, const Visitor& a_visitor)
 {
@@ -18,6 +19,7 @@ void ForEachExtraPart(HeadPart972500* a_part, const Visitor& a_visitor)
     }
 }
 
+// Loads one part, then does the same for each part below it.
 inline void PartLoader972500::operator()(HeadPart972500* a_part) const
 {
     LoadPart96a860(a_part);

@@ -59,7 +59,8 @@ struct Entry12ab870
 };
 static_assert(sizeof(Entry12ab870) == 0x430, "entry size");
 
-// The records and the entry that follows them.
+// The records and the entry that follows them. They are one member of the document: the compared constructor sets them up
+// after its own numbers.
 struct Contents12ab870
 {
     Records12ab870 records;  // 0000

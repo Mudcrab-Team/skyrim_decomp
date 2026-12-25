@@ -14,7 +14,7 @@ static inline const char* GetText(const Function_10d6a0& a_text)
 }
 
 // Compares two texts without regard to case. A missing left text is the same as an empty one; a missing right text
-// is only equal to a missing left one.
+// is only equal to a missing left one. This is the general comparison; the caller below never passes a missing right text.
 static inline bool SameText(const Function_10d6a0& a_left, const char* a_right)
 {
     const char* const left = GetText(a_left);

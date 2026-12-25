@@ -62,7 +62,7 @@ struct QueuedObjectOwner51b460
     };
 
     // Whether kUnk20 is set.
-    bool IsUnk20() const { return ((flags >> 5) & 1) != 0; }
+    bool IsUnk20() const { return (flags & kUnk20) != 0; }
 
     // Leaves kUnk80 as the only one of the four flags; the task sets it on the block that gets its model.
     void SetUnk80()

@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "ItemSource1288360.h"
 
-// Builds a copy of the item in the given place.
+// Builds a copy of the item in the given place, as the construct function of an allocator does; that it is one is a guess.
 void ItemSource1288360::Copy(Item1288360* a_place, const Item1288360& a_item)
 {
     new (a_place) Item1288360(a_item);

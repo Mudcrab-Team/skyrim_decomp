@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations; CrashLogger PDB names; sibling symbol-file names; community headers through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpBallSocketChainData_b76920, hkpBallSocketChainData_b76920::AddLink, Link, pointOnA, pointOnB, links, a_pointOnA, a_pointOnB, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; a partial view of the chain data with its array of links
+// hkpBallSocketChainData_b76920: STANDIN GUESS(low); hkpBallSocketChainData, a class name in the run-time type information, with the member function compared here
+// hkpBallSocketChainData_b76920::AddLink, Link, pointOnA, pointOnB, links, a_pointOnA, a_pointOnB, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; a partial view of the chain data with its array of links
 #pragma once
 
 #include <cstddef>

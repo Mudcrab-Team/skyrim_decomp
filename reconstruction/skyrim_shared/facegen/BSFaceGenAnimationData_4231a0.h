@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its RTTI).
+// Source exposure: mixed (the pinned image listing and its RTTI; community headers and CrashLogger PDB names through the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSFaceGenKeyframeMultiple, BSFaceGenKeyframe::timer: declared in BSFaceGenKeyframeMultiple_431ad0.h
 // Entry246fe0, Function246fe0: declared in unmapped/support/FreeFunction_246fe0.h
 // BSFaceGenAnimationData_4231a0: STANDIN GUESS(low); BSFaceGenAnimationData with the member function compared here
-// ReleaseFinishedSpeech, unk000, unk130, speechTime, speech: GUESS(low)
+// ReleaseFinishedSpeech, unk000, unk140, speechKeyframe, speech: GUESS(low)
 // SpeechFrames4231a0, frameCount, startFrame, GetLength: GUESS(low) STANDIN
 // SpeechTask4231a0, unk10, unk18, unk20, frames, IsReady, kStateMask, kStateReady, kStateDone: GUESS(low) STANDIN
 // SpeechPtr4231a0, held, a_task, a_other, incoming, previous: GUESS(low) STANDIN
@@ -12,6 +13,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSFaceGenKeyframeMultiple_431ad0.h"
 
 #include "../../unmapped/support/FreeFunction_246fe0.h"
 
@@ -82,16 +85,16 @@ private:
     SpeechTask4231a0* held;  // 00
 };
 
-// The BSFaceGenAnimationData in BSFaceGenAnimationData_423ae0.h does not have the time as a member.
+// BSFaceGenAnimationData_423ae0.h has the same key frame at 120; it does not declare the file at 228.
 class BSFaceGenAnimationData_4231a0
 {
 public:
     void ReleaseFinishedSpeech();  // compared: 0x4231a0
 
 private:
-    std::uint32_t   unk000[75];  // 000
-    float           speechTime;  // 12C
-    std::uint64_t   unk130[31];  // 130
-    SpeechPtr4231a0 speech;      // 228
+    std::uint64_t             unk000[36];     // 000
+    BSFaceGenKeyframeMultiple speechKeyframe;  // 120; its timer is the time since the start
+    std::uint64_t             unk140[29];     // 140
+    SpeechPtr4231a0           speech;         // 228
 };
 static_assert(sizeof(BSFaceGenAnimationData_4231a0) == 0x230, "BSFaceGenAnimationData size");

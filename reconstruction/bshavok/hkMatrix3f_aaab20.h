@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkMatrix3f_aaab20, hkMatrix3f_aaab20::SetCrossProduct, a_vector: GUESS(low) STANDIN; a view of the three-column matrix with one more function
+// hkMatrix3f_aaab20: STANDIN GUESS(low); hkMatrix3f of bshavok/hkMatrix3f.h with the member function compared here
+// SetCrossProduct, a_vector: GUESS(low)
 // hkMatrix3f_aaab20::m_col0, hkMatrix3f_aaab20::m_col1, hkMatrix3f_aaab20::m_col2: GUESS(low)
 #pragma once
 

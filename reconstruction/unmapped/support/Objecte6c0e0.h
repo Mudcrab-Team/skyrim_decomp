@@ -36,7 +36,8 @@ public:
     void AddRef() { ++refCount; }
 };
 
-// Holds a counted object and adds a reference to it when it is set.
+// Holds a counted object and adds a reference to it when it is set. Only a constructor is compared here, so the release
+// in the destructor is not declared.
 class Holdere6c0e0
 {
 public:

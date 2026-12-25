@@ -11,11 +11,11 @@
 
 #include <cstring>
 
-// Moves bytes within a buffer; an empty range is skipped.
-static inline void MoveBytes(std::uint8_t* a_to, const std::uint8_t* a_from, std::size_t a_size)
+// Removes a_count bytes from the start of a range of a_size bytes; what is left of the range moves down.
+static inline void RemoveFront(std::uint8_t* a_bytes, std::size_t a_count, std::size_t a_size)
 {
-    if (a_size != 0) {
-        std::memmove(a_to, a_from, a_size);
+    if (a_size - a_count != 0) {
+        std::memmove(a_bytes, a_bytes + a_count, a_size - a_count);
     }
 }
 
@@ -23,10 +23,7 @@ static inline void MoveBytes(std::uint8_t* a_to, const std::uint8_t* a_from, std
 void TwoPartBuffer1482fb0::EraseFirst(std::size_t a_count)
 {
     if (a_count < firstSize || secondSize > 0) {
-        std::uint8_t* const bytes = GetData();
-        if (firstSize + secondSize - a_count != 0) {
-            std::memmove(bytes, bytes + a_count, firstSize + secondSize - a_count);
-        }
+        RemoveFront(GetData(), a_count, firstSize + secondSize);
     }
     firstSize -= a_count;
 }
@@ -35,8 +32,7 @@ void TwoPartBuffer1482fb0::EraseFirst(std::size_t a_count)
 void TwoPartBuffer1482fb0::EraseSecond(std::size_t a_count)
 {
     if (a_count < secondSize) {
-        std::uint8_t* const second = GetData() + firstSize;
-        MoveBytes(second, second + a_count, secondSize - a_count);
+        RemoveFront(GetData() + firstSize, a_count, secondSize);
     }
     secondSize -= a_count;
 }

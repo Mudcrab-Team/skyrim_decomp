@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TwoPartBuffer1482fb0: GUESS(low) STANDIN; the owner's name is unknown
-// GetData, EraseFirst, EraseSecond, data, inlineMark, local, firstSize, secondSize, kInlineSize, MoveBytes, a_count, a_to, a_from, a_size: GUESS(low)
+// GetData, EraseFirst, EraseSecond, data, inlineMark, local, firstSize, secondSize, kInlineSize, RemoveFront, a_count, a_bytes, a_size: GUESS(low)
 // unk10, unk18: GUESS(low); named by offset, purposes unknown
 #pragma once
 

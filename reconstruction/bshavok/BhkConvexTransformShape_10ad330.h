@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BhkConvexTransformShape_10ad330: GUESS(low) STANDIN; the shape with a child and a transform next to the units of bhkConvexTransformShape
 // ConvexTransformShapeData_10ad330, ConvexTransformShapeValues_10ad330: GUESS(low) STANDIN
-// ChildTransform10ad330, TransformRow10ad330, x, y, z, w, rotation, translation, GetShapeData, GetValues, GetChildShape, GetTransform, childShape, transform, a_out, g_identityTransform325a850: GUESS(low) STANDIN
+// ChildTransform10ad330, TransformRow10ad330, x, y, z, w, rotation, translation, GetShapeData, GetValues, GetChildShape, GetTransform, childShape, transform, a_out: GUESS(low) STANDIN
+// g_identityTransform325a850: GUESS(low) STANDIN; g_identityTransform of bshavok/CinfoTransform.h with the type used here
 #pragma once
 
 #include <cstddef>

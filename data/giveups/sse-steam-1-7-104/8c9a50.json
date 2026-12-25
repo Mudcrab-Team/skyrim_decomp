@@ -8,7 +8,7 @@
       "tried": [
         "about 20 forms: save helper by pointer and by reference, separate count helper, array with a base class for its size"
       ],
-      "still_differs": "the record and its array have swapped registers, and the array size is read through the record",
+      "still_differs": "the plausible forms have the record and its array in swapped registers; the similarity was measured on a form that is not usable source, because it tests the address of a member for null and reads the array size through the record",
       "suspected_cause": "an inlined save function of the array template",
       "best_similarity": 100.0,
       "similarity_basis": "aligned matching bytes of the last compare",

@@ -10,16 +10,8 @@
 // Gives the function in the value together with its frame, or an empty reference when the value is of another type.
 FunctionRefd0ea60 GASValued0ea60::ToFunction() const
 {
-    const std::uint8_t valueType = type;
-    FunctionRefd0ea60  result;
-    if (valueType == kFunctionType) {
-        result.SetFunction(function);
-        if (frame) {
-            result.SetFrame(frame, flags & FunctionRefd0ea60::kFrameIsWeak);
-        }
-    } else {
-        result.function = nullptr;
-        result.frame = nullptr;
+    if (type == kFunctionType) {
+        return functionRef;
     }
-    return result;
+    return FunctionRefd0ea60();
 }

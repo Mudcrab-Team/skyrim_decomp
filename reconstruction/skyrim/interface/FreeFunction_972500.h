@@ -30,7 +30,7 @@ struct HeadPart972500
 };
 static_assert(offsetof(HeadPart972500, extraPartCount) == 0x80, "extraPartCount offset");
 
-// Loads a head part and then the parts that belong to it, all for the same owner.
+// Loads a head part and then the parts that belong to it. A guess: the word it carries is their common owner.
 class PartLoader972500
 {
 public:

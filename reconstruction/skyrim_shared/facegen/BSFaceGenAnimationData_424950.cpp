@@ -10,7 +10,7 @@
 // Shows one mood at the given strength and no other expression, unless something else controls the face.
 void BSFaceGenAnimationData_424950::SetMood(std::uint32_t a_mood, float a_value)
 {
-    // The two combat values are not listed; they are zero as well.
+    // The two combat values are not listed; they are zero as well. A guess: the list was written before they were added.
     ExpressionValues424950 expressions = {
         0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,        // dialogue
         0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,  // mood

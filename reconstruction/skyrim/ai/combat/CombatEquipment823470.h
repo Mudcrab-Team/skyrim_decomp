@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; CrashLogger names; the sibling-derived iterator of a merged unit).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatEquipment823470, CombatInventoryItem823470, EquipmentItems823470: STANDIN GUESS(low); views of the set of items to equip together, of one item, and of the array of items
@@ -6,7 +6,8 @@
 // CombatInventoryItem823470::slot: GUESS(low)
 // EquipmentItems823470::RemoveRange: GUESS(low); named as in NiPointerArray_202aa0.h
 // CombatEquipment823470::RemoveItemsInSlots, EquipmentItems823470::begin, EquipmentItems823470::end, EquipmentItems823470::Erase, a_item, a_first, a_removed, a_slotMask: GUESS(low)
-// ItemIterator823470, ItemIterator823470::place, a_place, a_other: GUESS(low) STANDIN
+// ItemIterator823470: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; follows ErasableArray202c90::Iterator in bscore/ErasableArray202c90.h, a copy constructor and an empty destructor of its own
+// ItemIterator823470::place, a_place, a_other: GUESS(low)
 // CombatInventoryItem823470::unk00, EquipmentItems823470::data, EquipmentItems823470::capacity, EquipmentItems823470::size, EquipmentItems823470::unk14: GUESS(low)
 #pragma once
 
@@ -27,7 +28,7 @@ class ItemIterator823470
 public:
     explicit ItemIterator823470(CombatInventoryItem823470** a_place) : place(a_place) {}
 
-    // A class with a copy constructor and a destructor of its own, like the array iterators of accepted units.
+    // A class with a copy constructor and a destructor of its own, like the iterator in bscore/ErasableArray202c90.h.
     ItemIterator823470(const ItemIterator823470& a_other) : place(a_other.place) {}
     ~ItemIterator823470() {}
 
