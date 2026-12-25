@@ -3412,7 +3412,7 @@ def start(ctx, args, quiet=False):
     target = target_manifest(ctx.repo)
     # A written unit that only needs its task for `compare` has no use for the drafting hints, which take most of
     # the time: the decompiler, the PDB and sibling lookups, and the open claims and PRs. It drafts nothing, so
-    # another person's claim does not stop it; `submit` still checks the claims.
+    # another person's claim does not stop it (`submit` still checks the claims), and it stays on this branch.
     hints = not getattr(args, 'compare_only', False)
     # The GitHub lookups for the overlap advice do not depend on the unit, so they start now.
     advise = hints and not args.practice and not quiet
@@ -3596,7 +3596,7 @@ def start(ctx, args, quiet=False):
             'drafter_model': getattr(args, 'model', None) or load_config(ctx).get('model') or load_config(ctx).get('drafted_by'),
             'contrib': {'practice': bool(args.practice), 'unit': [header, cpp], 'profile': prof['name']}}
     branch = None
-    if not args.no_branch and not args.practice:
+    if hints and not args.no_branch and not args.practice:  # another branch could hold an older copy of the unit
         branch = f'contrib/{tdir.name[len("contrib-"):]}'
         exists = ctx.run(['git', 'rev-parse', '--verify', '--quiet', branch], cwd=ctx.repo,
                          capture_output=True).returncode == 0
@@ -5858,7 +5858,7 @@ def parser():
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
     s.add_argument('--compare-only', action='store_true',
-                   help='the unit is written: prepare its compare task without the drafting hints (much faster)')
+                   help='the unit is written: prepare its compare task on this branch, without the drafting hints (much faster)')
     s.add_argument('--force', action='store_true', help=argparse.SUPPRESS)
     s = sub.add_parser('compare')
     s.add_argument('task', nargs='?')

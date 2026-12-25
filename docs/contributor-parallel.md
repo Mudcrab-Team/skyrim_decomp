@@ -26,7 +26,8 @@ shared config/claims or the same task; coordinate claims and allocate work befor
 `SR_CONTRIB_OFFLINE=1` with `claim --offline-ok` records unpublished local claims; it does not
 reserve anything on GitHub. Unset it and run `claim` online before submitting. `start --no-branch`
 keeps the worktree's existing branch. To only compare a unit that is already written, add
-`--compare-only`: it skips the drafting hints and the claim check, so `start` takes seconds.
+`--compare-only`: it skips the drafting hints and the claim check, so `start` takes seconds, and it never
+switches branches.
 `start` prints the task id. With several tasks, `compare`
 without a name uses the task whose unit has uncommitted changes, else the most recently modified
 task, and prints which one it chose; `submit` still needs `submit <task-id>`.
