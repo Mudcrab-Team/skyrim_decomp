@@ -2189,6 +2189,16 @@ class NewFunctionRecordTests(unittest.TestCase):
         out, failed = self.build({0x10})
         self.assertEqual(failed, {0x10})
 
+    def test_the_status_names_the_record_steps_reason_without_numbers_or_paths(self):
+        said = b'Traceback\nValueError: CI confirmation: function is in neither the inventory nor the published target list\n'
+        why = 'function is in neither the inventory nor the published target list'
+        self.assertEqual(pr_bot.refusal_reason(said), why)
+        for unsafe in (b'OSError: C:\\Users\\x\\file', b'ValueError: 48 8b c4', b'KeyError: /home/x', b''):
+            self.assertEqual(pr_bot.refusal_reason(unsafe), '')
+        decision = pr_bot.int_keyed_decision({'record_why': {'16': why}})
+        self.assertEqual(pr_bot.reason_text(decision, 0x10, 'record'), f'{pr_bot.REASONS["record"]} ({why})')
+        self.assertEqual(pr_bot.reason_text({}, 0x10, 'record'), pr_bot.REASONS['record'])
+
     def test_only_the_functions_being_recorded_are_bound_so_a_debt_function_cannot_refuse_them(self):
         out, failed = self.build({0x10})
         self.assertEqual((failed, self.bound_rvas), (set(), ['0x10']))
