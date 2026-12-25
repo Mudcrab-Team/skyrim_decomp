@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSScript::ByteCode::Argument::operator==: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_rhs, result: GUESS(low) STANDIN; placeholder names
-// type, value: from unmapped/support/Argument.h, labelled there
+// integer, number, pooled, type, value: from unmapped/support/Argument.h, labelled there
 #pragma once
 
 #include "Argument.h"
