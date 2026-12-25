@@ -16,7 +16,7 @@ public:
     void AddRef();  // callee at 0xcf31e0, declared only
 };
 
-// Holds one reference to an object. The original takes the reference before it stores the pointer. The compared append never
+// Holds one reference to an object. The original takes the reference before it stores the pointer. The compared insertion never
 // destroys an element, so how the reference is given back is not known and no destructor is declared.
 struct Element116ce60
 {
