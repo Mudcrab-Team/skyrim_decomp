@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::ConstructAnimationGraph, IAnimationGraphManagerHolder::Unk_06, IAnimationGraphManagerHolder::Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UnkArg5542a0, Functionbcd240: GUESS(low)
+// UnkArg5542a0, UnkGraph5542a0, Functionbcd240: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "IAnimationGraphManagerHolder_5542a0.h"
 
-// Constructs the animation graph and initializes it with the name at 0x108, or invokes Unk_09 on failure.
+// Constructs the animation graph and calls Functionbcd240 with the string at 0x108 (defaulting to empty), or invokes Unk_09 on failure.
 bool IAnimationGraphManagerHolder::Function5542a0(const UnkArg5542a0* a_arg1, UnkGraph5542a0** a_arg2)
 {
     bool result = false;
