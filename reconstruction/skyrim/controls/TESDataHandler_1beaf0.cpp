@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSSimpleList.h, community declarations)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -17,8 +17,8 @@ const std::uint32_t kFileCacheSize = 0x4000;
 void TESDataHandler::DuplicateCheckedFiles()
 {
     AutoMemContext context(kFileContext);
-    for (BSSimpleList<TESFile*>* node = &files; node && !node->Empty(); node = node->next) {
-        TESFile* const file = node->item;
+    for (BSSimpleList<TESFile*>* node = &files; node && !node->IsEmpty(); node = node->m_pkNext) {
+        TESFile* const file = node->m_item;
         if (file->IsChecked()) {
             file->Duplicate(kFileCacheSize);
         }

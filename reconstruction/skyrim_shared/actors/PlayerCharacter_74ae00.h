@@ -13,9 +13,9 @@
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bssystem/UIntMap1f5830.h"
 
-// The lookup of this table has a unit of its own.
+// noinline: own body at 0x76ac30, which has a unit of its own; the compared function calls it out of line
 template <>
-bool UIntMap1f5830<Tag76ac30>::Find(const std::uint64_t& a_key, std::uint64_t* a_valueOut) const;  // callee at 0x76ac30
+bool UIntMap1f5830<Tag76ac30>::Find(const std::uint64_t& a_key, std::uint64_t* a_valueOut) const;
 
 class PlayerCharacter
 {

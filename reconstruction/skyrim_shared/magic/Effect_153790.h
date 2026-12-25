@@ -18,7 +18,7 @@ static_assert(offsetof(EffectSetting, effectFlags) == 0x68, "EffectSetting::effe
 
 struct Effect
 {
-    bool Function1489c0();
+    bool Function1489c0();  // 0x1489c0; some units on main have a placeholder class here
 
     std::uint8_t unk00[0x10];   // 00
     EffectSetting* baseEffect;  // 10

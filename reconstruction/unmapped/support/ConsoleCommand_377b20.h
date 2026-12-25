@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSSimpleList.h and ConsoleLog_90f1b0.h, community declarations; through Script_343d00.h and TESDataHandler_1beaf0.h, community declarations and CrashLogger PDB names)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources; through ConsoleLog_90f1b0.h, community declarations; through Script_343d00.h and TESDataHandler_1beaf0.h, community declarations and CrashLogger PDB names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleCommand, ConsoleCommand::CloseFile: CRASHLOGGER_PDB(59818@2026.10.24)

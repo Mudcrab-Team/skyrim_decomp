@@ -24,7 +24,7 @@ public:
 class NiParticleMeshesData : public NiParticlesData
 {
 public:
-    NiPointer<NiAVObject> m_spParticleMeshes;  // 90
+    NiPointer<NiAVObject> m_spParticleMeshes;  // 90; NiObject in NiParticleMeshesData_f152b0.h, here the type whose virtual function is called
 };
 static_assert(offsetof(NiParticleMeshesData, m_spParticleMeshes) == 0x90, "NiParticleMeshesData::m_spParticleMeshes offset");
 

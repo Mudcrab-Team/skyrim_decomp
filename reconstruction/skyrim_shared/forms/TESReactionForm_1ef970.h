@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the anonymous Fallout 4 sibling source named below; a sibling body named below, found by the origin check after drafting; the pinned image listing; through BSSimpleList.h, community declarations)
+// Source exposure: mixed (the executable's run-time type information; community declarations; the anonymous Fallout 4 sibling source named below; a sibling body named below, found by the origin check after drafting; the pinned image listing; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources)
 // Code origin: adapted from the cited sibling body; layout checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESReactionForm.cpp:21
@@ -16,6 +16,10 @@
 #include "bscore/BSSimpleList.h"
 
 struct GROUP_REACTION;
+
+// noinline: own body at 0x1f0840, which has a unit of its own; the compared function calls it out of line
+template <>
+BSSimpleList<GROUP_REACTION*>::~BSSimpleList();
 
 class BaseFormComponent
 {

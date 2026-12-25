@@ -6,7 +6,7 @@
 // MovementPostUpdateArbiter: EXE_RTTI
 // IMovementState, IMovementState::~IMovementState, movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/movement/MovementPostUpdateArbiter_121b540.h
 // NiPoint3, ::operator=, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_rhs, g_zeroPoint331c458, IMovementState::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
+// a_rhs, g_zeroPoint331c458, IMovementState::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, MovementPostUpdateArbiter::unk00, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -41,7 +41,8 @@ public:
     virtual void GetRotation(NiPoint3& a_out);  // 04
 };
 
-// The compared function is virtual; the virtual functions are not declared here.
+// The compared function is virtual; the virtual functions are not declared here. The members from 20 to 54 are the deltas
+// that skyrim/ai/movement/MovementPostUpdateArbiter_121b540.h groups in a type of its own.
 class MovementPostUpdateArbiter
 {
 public:
