@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintMotor, hkErrStream, hkError, hkpConstraintData, hkpLimitedHingeConstraintData, hkpRagdollConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintData::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, Unk01, Unk02, Message, g_error, g_sourceFileName, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, motor, GetTwistMotor, GetConeMotor, GetPlaneMotor, hkpConstraintUtils, GetConstraintMotors: GUESS(low); offsets and sizes are from the listing
+// unk00, Unk01, Unk02, Message, g_error, g_sourceFileName, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, motor, GetTwistMotor, GetConeMotor, GetPlaneMotor, hkpConstraintUtils, GetConstraintMotors, g_noMotorsText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkErrStream (hkOstream); hkError (hkSingleton<...>)
 #pragma once
 
@@ -11,6 +11,9 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_noMotorsText[];  // data at 0x19fb700
 
 class hkpConstraintMotor;
 

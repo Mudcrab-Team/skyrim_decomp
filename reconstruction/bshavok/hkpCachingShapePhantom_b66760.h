@@ -4,7 +4,7 @@
 // hkpPhantom, hkpCachingShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpPhantom::CalcContentStatistics, hkpCachingShapePhantom::CalcContentStatistics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CollisionDetail::agent, CollisionDetail::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk010, g_hkpShapePhantomClass, details: GUESS(low); offsets and sizes are from the listing
+// unk010, g_hkpShapePhantomClass, details, g_agentPointersName, g_agentsName: GUESS(low); offsets and sizes are from the listing
 // CollisionDetail: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpPhantom (hkpWorldObject); hkpCachingShapePhantom (hkpShapePhantom)
 #pragma once
@@ -13,6 +13,10 @@
 #include <cstdint>
 
 #include "hkStatisticsCollector_b12620.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_agentPointersName[];  // data at 0x19f5638
+extern const char g_agentsName[];         // data at 0x19f5644
 
 struct CollisionDetail
 {

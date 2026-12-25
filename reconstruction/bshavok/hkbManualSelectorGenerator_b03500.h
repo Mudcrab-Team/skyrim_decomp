@@ -4,7 +4,7 @@
 // hkbBehaviorGraph, hkbCharacter, hkbManualSelectorGenerator: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// RequestUpdate, unk010, needsUpdateOfActiveNodes, unk00, behavior, Update, GetSelectedIndex, unk10, generators, selectedGeneratorIndex, currentGeneratorIndex: GUESS(low); offsets and sizes are from the listing
+// RequestUpdate, unk010, needsUpdateOfActiveNodes, unk00, behavior, Update, GetSelectedIndex, unk10, generators, selectedGeneratorIndex, currentGeneratorIndex, g_updateTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable); hkbCharacter (hkReferencedObject); hkbManualSelectorGenerator (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
@@ -12,6 +12,10 @@
 #include <cstdint>
 
 #include "TimerCommand_b03500.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_updateTimerName[];  // data at 0x19e42b8
+extern const char g_timerEnd[];         // data at 0x19c09c0
 
 class hkbBehaviorGraph : public hkReferencedObject
 {

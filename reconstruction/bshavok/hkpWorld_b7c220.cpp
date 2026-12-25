@@ -13,9 +13,9 @@ void hkpWorld::CheckMemoryWatchDog()
     if (GetMemoryWatchDog()) {
         const std::int32_t amount = GetMemoryWatchDog()->GetAmountOfFreeMemoryRequested();
         if (!hkMemorySystem::GetInstance().CanAllocateTotal(amount)) {
-            AddTimerCommand("TtWatchDog:FreeMem");
+            AddTimerCommand(g_watchDogTimerName);
             GetMemoryWatchDog()->FreeMemory(this);
-            AddTimerCommand("Et");
+            AddTimerCommand(g_timerEnd);
         }
         if (g_isMemoryChecked) {
             Functionc1eca0(0);

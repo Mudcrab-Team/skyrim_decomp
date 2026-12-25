@@ -11,6 +11,6 @@
 void hkpPhantom::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     hkpWorldObject::CalcContentStatistics(a_collector, &g_hkpWorldObjectClass);
-    AddArray(a_collector, "OvrlapLisPtr", overlapListeners);
-    AddArray(a_collector, "PhantmLisPtr", phantomListeners);
+    AddArray(a_collector, g_overlapListenersName, overlapListeners);
+    AddArray(a_collector, g_phantomListenersName, phantomListeners);
 }

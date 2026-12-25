@@ -13,11 +13,11 @@ void hkpCollisionDispatcher::CalcContentStatistics(hkStatisticsCollector* a_coll
     if (!(shapeInheritance._capacityAndFlags & 0x80000000) || a_collector->countExternal) {
         const std::uint32_t capacity = shapeInheritance._capacityAndFlags & 0x3FFFFFFFu;
         const std::int32_t  allocated = GetAllocatedSize(shapeInheritance._data, static_cast<std::int32_t>(capacity * sizeof(ShapeInheritance)));
-        a_collector->AddChunk(hkStatisticsCollector::kUnk3, "shapeInheritanceArray", shapeInheritance._data, shapeInheritance._size * static_cast<std::int32_t>(sizeof(ShapeInheritance)), allocated);
+        a_collector->AddChunk(hkStatisticsCollector::kUnk3, g_shapeInheritanceName, shapeInheritance._data, shapeInheritance._size * static_cast<std::int32_t>(sizeof(ShapeInheritance)), allocated);
     }
     for (std::int32_t i = 0; i < 8; i++) {
         for (std::int32_t j = 0; j < 8; j++) {
-            a_collector->AddChildObject("contactMgrFactory", contactMgrFactory[i][j], nullptr);
+            a_collector->AddChildObject(g_contactFactoryName, contactMgrFactory[i][j], nullptr);
         }
     }
 }

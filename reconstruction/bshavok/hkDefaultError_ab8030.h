@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDefaultError: EXE_RTTI STANDIN; only what these functions need is declared
-// Back, MessageKind, Unk01, Unk02, Message, Unk04, IsEnabled, Unk06, Unk07, Unk08, ShowMessage, unk10, sectionIds: GUESS(low); offsets and sizes are from the listing
+// Back, MessageKind, Unk01, Unk02, Message, Unk04, IsEnabled, Unk06, Unk07, Unk08, ShowMessage, unk10, sectionIds, g_reportTitle, g_warningTitle, g_assertTitle, g_errorTitle: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkDefaultError (hkError)
 #pragma once
 
@@ -10,6 +10,12 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_reportTitle[];   // data at 0x19bfc34
+extern const char g_warningTitle[];  // data at 0x19bfc40
+extern const char g_assertTitle[];   // data at 0x19bfc48
+extern const char g_errorTitle[];    // data at 0x19bfc50
 
 // The last element.
 template <class T>

@@ -29,7 +29,7 @@ std::int32_t hkpConstraintUtils::GetConstraintMotors(const hkpConstraintData* a_
         a_motor0 = a_motor1 = a_motor2 = nullptr;
         char        text[512];
         hkErrStream stream(text, sizeof(text));
-        stream << "This type of constraint does not have motors";
+        stream << g_noMotorsText;
         g_error->Message(1, 0xABBAE233, text, g_sourceFileName, 263);
         return 1;
     }

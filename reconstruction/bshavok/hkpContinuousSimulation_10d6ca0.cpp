@@ -10,10 +10,10 @@
 // Reports the events, the manager and the set of bodies, and then the parts that every simulation has.
 void hkpContinuousSimulation::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass*) const
 {
-    AddArray(a_collector, "toiEvents", toiEvents);
-    a_collector->AddReferencedObject("toiResourceManager", toiResourceManager, 0);
+    AddArray(a_collector, g_impactEventsName, toiEvents);
+    a_collector->AddReferencedObject(g_impactResourcesName, toiResourceManager, 0);
     const std::int32_t size = entitiesNeedingPsiCollisionDetection.GetMemSize();
     const std::int32_t allocated = GetAllocatedSize(entitiesNeedingPsiCollisionDetection.elements, size);
-    a_collector->AddChunk(1, "entitiesNeedingPsiCollisionDetection", entitiesNeedingPsiCollisionDetection.elements, size, allocated);
+    a_collector->AddChunk(1, g_waitingEntitiesName, entitiesNeedingPsiCollisionDetection.elements, size, allocated);
     hkReferencedObject::CalcContentStatistics(a_collector, &g_hkpContinuousSimulationClass);
 }

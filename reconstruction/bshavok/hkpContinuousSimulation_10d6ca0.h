@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpContinuousSimulation: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, GetMemSize, elements, numElements, hashModulus, CalcContentStatistics, unk10, toiEvents, entitiesNeedingPsiCollisionDetection, toiResourceManager, g_hkpContinuousSimulationClass: GUESS(low); offsets and sizes are from the listing
+// unk00, GetMemSize, elements, numElements, hashModulus, CalcContentStatistics, unk10, toiEvents, entitiesNeedingPsiCollisionDetection, toiResourceManager, g_hkpContinuousSimulationClass, g_impactEventsName, g_impactResourcesName, g_waitingEntitiesName: GUESS(low); offsets and sizes are from the listing
 // hkClass, hkpToiEvent, EntitySet: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpContinuousSimulation (hkpSimulation)
 #pragma once
@@ -11,6 +11,11 @@
 #include <cstdint>
 
 #include "hkStatisticsCollector_b12620.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_impactEventsName[];     // data at 0x1a96258
+extern const char g_impactResourcesName[];  // data at 0x1a96268
+extern const char g_waitingEntitiesName[];  // data at 0x1a96280
 
 class hkClass;
 

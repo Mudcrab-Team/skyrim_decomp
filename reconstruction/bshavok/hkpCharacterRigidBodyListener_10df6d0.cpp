@@ -11,9 +11,9 @@
 void hkpCharacterRigidBodyListener::CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body)
 {
     a_world->criticalOperationsLockCount++;
-    AddTimerCommand("TtcharacterCallback");
+    AddTimerCommand(g_callbackTimerName);
     DiscardVerticalPoints(a_body);
     UnweldContactPoints(a_world, a_body);
-    AddTimerCommand("Et");
+    AddTimerCommand(g_timerEnd);
     a_world->UnlockCriticalOperations();
 }

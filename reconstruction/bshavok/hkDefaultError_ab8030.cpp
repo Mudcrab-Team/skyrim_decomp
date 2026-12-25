@@ -20,17 +20,17 @@ std::int32_t hkDefaultError::Message(MessageKind a_kind, std::int32_t a_id, cons
     hkBool      stackTrace(false);
     switch (a_kind) {
     case kReport:
-        kind = "Report";
+        kind = g_reportTitle;
         break;
     case kWarning:
-        kind = "Warning";
+        kind = g_warningTitle;
         break;
     case kAssert:
-        kind = "Assert";
+        kind = g_assertTitle;
         stackTrace = true;
         break;
     case kError:
-        kind = "Error";
+        kind = g_errorTitle;
         stackTrace = true;
         break;
     }

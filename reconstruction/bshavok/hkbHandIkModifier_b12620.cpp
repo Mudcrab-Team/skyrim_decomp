@@ -11,9 +11,9 @@
 void hkbHandIkModifier::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass*) const
 {
     Functionaa89f0(this, &g_hkbHandIkModifierClass, a_collector);
-    AddArray(a_collector, "InternalHandsData", internalHandsData);
+    AddArray(a_collector, g_handsDataName, internalHandsData);
     for (std::int32_t i = 0; i < internalHandsData._size; i++) {
-        a_collector->AddClassObject("InternalHandData", &internalHandsData._data[i], sizeof(InternalHandData), 0);
+        a_collector->AddClassObject(g_handDataName, &internalHandsData._data[i], sizeof(InternalHandData), 0);
     }
     hkReferencedObject::CalcContentStatistics(a_collector, &g_hkbModifierClass);
 }

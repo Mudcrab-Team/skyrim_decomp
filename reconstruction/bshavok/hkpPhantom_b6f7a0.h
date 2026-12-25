@@ -3,13 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, hkpPhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorldObject::CalcContentStatistics, hkpPhantom::CalcContentStatistics, hkpPhantom::overlapListeners, hkpPhantom::phantomListeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, g_hkpWorldObjectClass: GUESS(low); offsets and sizes are from the listing
+// unk10, g_hkpWorldObjectClass, g_overlapListenersName, g_phantomListenersName: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkStatisticsCollector_b12620.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_overlapListenersName[];  // data at 0x19f59f0
+extern const char g_phantomListenersName[];  // data at 0x19f5a00
 
 class hkpWorldObject : public hkReferencedObject
 {
