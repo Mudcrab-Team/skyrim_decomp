@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // NiTriStripsData_f189d0: STANDIN EXE_RTTI; partial view of NiTriStripsData (unmapped/support/NiTriStripsData_f19280.h), which lacks the constructors with arguments and the heap
-// a_size, a_vertices, a_vertex, a_normal, a_color, a_texture, a_nbtMethod, a_triangles, a_strips, a_stripLengths, a_stripLists, numStrips, stripLengths, stripLists: GUESS(low); named after the members and parameters of the data classes that the values reach
+// a_vertices, a_vertex, a_normal, a_color, a_texture, a_nbtMethod, a_triangles, a_strips, a_stripLengths, a_stripLists, numStrips, stripLengths, stripLists: GUESS(low); named after the members and parameters of the data classes that the values reach
 // NiTriBasedGeomData_f1efc0: STANDIN EXE_RTTI; from gamebryo/nimain/NiTriBasedGeomData_f1efc0.h, labelled there
 // NiGeometryData, NiGeometryData::TPtrAllocation, NiColorA, NiPoint2: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
 // NiPoint3: from gamebryo/nimain/NiTransform_f09600.h, labelled there
@@ -13,7 +13,7 @@
 #include "gamebryo/nimain/NiGeometryData_ef9cc0.h"
 #include "gamebryo/nimain/NiTriBasedGeomData_f1efc0.h"
 
-// NiTriStripsData with constructors that take its arrays. Main's NiTriStripsData_f18a70.h declares the same functions
+// NiTriStripsData with constructors that take its arrays. Main declares the same functions
 // for their callers on a base without these arrays, hence a stand-in of its own.
 class NiTriStripsData_f189d0 : public NiTriBasedGeomData_f1efc0
 {
