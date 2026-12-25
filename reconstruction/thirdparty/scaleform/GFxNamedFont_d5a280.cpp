@@ -29,6 +29,6 @@ GFxNamedFont::GFxNamedFont(GFxNamedFontList* a_list, GFxFontResource* a_font, co
     unk24 = 0.0f;
     unk28 = 0.0f;
     if (a_name && CompareNoCase(a_font->font->GetName(), a_name) != 0) {
-        name.GString::operator=(a_name);
+        name = a_name;
     }
 }

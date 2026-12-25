@@ -23,7 +23,8 @@ public:
 
         void Release()
         {
-            // Strings are shared between threads, so the count changes with a locked instruction.
+            // Strings are shared between threads, so the count changes with a locked instruction. The count that is left is a
+            // step of its own: the forms that test the old count or the result of one expression compile differently.
             long remaining = _InterlockedExchangeAdd(&refCount, -1);
             remaining -= 1;
             if (remaining == 0) {
@@ -42,7 +43,8 @@ public:
     // Shares a text that exists already, such as the empty one.
     explicit GString(DataDesc* a_shared) : taggedDesc(reinterpret_cast<std::uintptr_t>(a_shared))
     {
-        // Strings are shared between threads, so the count changes with a locked instruction.
+        // Strings are shared between threads, so the count changes with a locked instruction. The count that is left is a
+            // step of its own: the forms that test the old count or the result of one expression compile differently.
         _InterlockedExchangeAdd(&a_shared->refCount, 1);
     }
     GString(const char* a_text, std::size_t a_size);  // callee at 0xcfc900
@@ -72,6 +74,8 @@ class GStringLH : public GString
 {
 public:
     GStringLH();  // callee at 0xcfd1b0
+
+    using GString::operator=;
 };
 static_assert(sizeof(GStringLH) == 0x8, "GStringLH size");
 

@@ -7,8 +7,8 @@
 // GASObjectInterface_0C, Set__proto__, GASObjectInterface_0E, GASObjectInterface_0F, GASObjectInterface_10, GASObjectInterface_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_12, GASObjectInterface_13, GASObjectInterface_14, __proto__, GASObject, GASEnvironment, IsVerboseActionErrors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASValue, kUndefined, kString, kObject, DropRefs, ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
-// kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, ValueType, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
+// GASValue, DropRefs, ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
+// kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, ValueType, kUndefined, kString, kObject, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
 #pragma once
@@ -129,6 +129,8 @@ public:
     // The last file version whose scripts ignore the case of names.
     static constexpr std::uint8_t kLastCaseless = 6;
 
+    // Whether two names are the same for this version. Without regard to case, only the right one still has to be changed
+    // to lower case; the left one must have been before.
     bool IsSame(const GASString& a_left, const GASString& a_right) const
     {
         if (version > kLastCaseless) {

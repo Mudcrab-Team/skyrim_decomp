@@ -104,8 +104,8 @@ void GFxMovieRoot::RunActions()
             case QueuedAction::kFunction:
                 character->CallFunction(&action->function, &action->arguments);
                 break;
-            case QueuedAction::kNamedFunction:
-                character->CallNamedFunction(action->functionName, &action->arguments);
+            case QueuedAction::kNativeCall:
+                character->CallNativeFunction(action->nativeFunction, &action->arguments);
                 break;
             default:
                 break;

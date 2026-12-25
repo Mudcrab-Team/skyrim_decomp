@@ -20,7 +20,7 @@ public:
     // The place of "useHandCursor" among the strings of the engine.
     static constexpr std::size_t kUseHandCursor = 128;
 
-    std::uint32_t GetCursorType();  // compared: 0xdd8070
+    CursorType GetCursorType();  // compared: 0xdd8070
 
     bool HasButtonEvents() const { return (buttonFlags & kHasButtonEvents) != 0; }
 

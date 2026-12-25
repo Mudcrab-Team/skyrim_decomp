@@ -4,7 +4,8 @@
 // GFxCharacter, GetEnvironment, resourceID, createdFrame, parentClip, colorTransform, matrix, GFxASCharacter, movieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
-// displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNamedFunction, GetName, handle, buttonFlags: GUESS(low)
+// displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
+// GASFnCall: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // The two character classes declare every slot, most of them without a known purpose.
 #pragma once
 
@@ -15,6 +16,10 @@
 class GASFunctionRef;
 class GASValueArray;
 struct GFxEventId;
+struct GASFnCall;
+
+// A C++ function that scripts can call.
+using NativeFunction = void (*)(const GASFnCall& a_call);
 
 // Finds a character again after its clip was rebuilt, and keeps its name.
 class GFxCharacterHandle : public GNewOverrideBase
@@ -154,7 +159,7 @@ public:
     virtual void RunScript(GRefCountNTSImpl* a_script);                           // 53
     virtual void RunEvent(const GFxEventId* a_event);                             // 54
     virtual void CallFunction(const GASFunctionRef* a_function, const GASValueArray* a_arguments);  // 55
-    virtual void CallNamedFunction(const void* a_name, const GASValueArray* a_arguments);  // 56
+    virtual void CallNativeFunction(NativeFunction a_function, const GASValueArray* a_arguments);  // 56
     virtual void Unk_57(void);                                                    // 57
 
     GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90

@@ -1,13 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers through the included headers; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // GFxImageSize, width, height, GFxImageSource, InputType, kNone, kImage, kFileSize, CreateImage, type, image, fileSize: GUESS(low)
 // GFxImageCreator, GFxExportedImage, isValid, format, GFxImageDescription, id, GFxImageRecord, kTwipsPerPixel, GetDescription: GUESS(low)
-// GetExported, left, top, right, bottom, exported: GUESS(low)
+// GetExported, bounds, exported: GUESS(low)
 #pragma once
 
 #include "GFxState.h"
 #include "GImageInfo_e6c1a0.h"
+#include "GRectF.h"
 
 // What a file says about an image before its pixels are loaded.
 struct GFxImageSize
@@ -83,10 +84,7 @@ public:
 
     std::uint32_t    unk00;     // 00
     std::uint32_t    id;        // 04
-    float            left;      // 08
-    float            top;       // 0C
-    float            right;     // 10
-    float            bottom;    // 14
+    GRectF           bounds;    // 08
     float            unk18;     // 18
     float            unk1C;     // 1C
     std::uint32_t    unk20;     // 20

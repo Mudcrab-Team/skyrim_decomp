@@ -5,7 +5,7 @@
 // GFxFocusGroupDescr::flags, GFxFocusGroupDescr, tabable, tabableCount, lastFocused, modalClip, lastFocusKeyCode, lastFocusRect: CRASHLOGGER_PDB(59818@2026.10.24)
 // focusRectShown, focusGroups, focusGroupCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxEventId, id, GASFunctionRef, kWeakLocalFrame, kWeakFunction, function, localFrame, GASFunctionRef::flags, GASValueArray: GUESS(low)
-// QueuedAction, ActionType, kNone, kScript, kEvent, kFunction, kNamedFunction, next, type, character, script, event, functionName: GUESS(low)
+// QueuedAction, ActionType, kNone, kScript, kEvent, kFunction, next, type, character, script, event, kNativeCall, nativeFunction: GUESS(low)
 // arguments, queueId, MovieActionQueue, kPriorityCount, Iterator, GetNext, changeCount, queue, action, priority, ActionList, first: GUESS(low)
 // lastAdded, last, AddAction, FreeAction, Clear, lists, freeActions, currentId, freeCount, heap, GFxCharacterWeakProxy, Release: GUESS(low)
 // refCount, GFxCharacterWeakPtr, Get, proxy, kMaxControllers, RunActions, GetFocusedCharacter, actionQueue: GUESS(low)
@@ -72,7 +72,7 @@ struct QueuedAction : public GNewOverrideBase
         kScript = 1,
         kEvent = 2,
         kFunction = 3,
-        kNamedFunction = 4
+        kNativeCall = 4
     };
 
     QueuedAction() : event(0)
@@ -89,7 +89,7 @@ struct QueuedAction : public GNewOverrideBase
     GPtr<GRefCountNTSImpl> script;        // 18
     GFxEventId             event;         // 20
     GASFunctionRef         function;      // 30
-    void*                  functionName;  // 48
+    NativeFunction         nativeFunction;  // 48; for a call of a C++ function, as in GFxIMEManager_dd4060.h
     GASValueArray          arguments;     // 50
     std::int32_t           queueId;       // 68
 };

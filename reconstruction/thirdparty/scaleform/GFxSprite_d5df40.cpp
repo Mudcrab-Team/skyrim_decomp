@@ -15,6 +15,7 @@ void GFxSprite::QueueLoadEvent()
         ExecuteFrame(0);
         const GFxEventId event(kLoadEvent);
         QueuedAction*    action = movieRoot->actionQueue.AddAction(kLoadEventPriority);
+        // NOTE: original does not test for a missing action, which AddAction returns when there is no memory.
         action->type = QueuedAction::kEvent;
         action->character = this;
         action->script = nullptr;

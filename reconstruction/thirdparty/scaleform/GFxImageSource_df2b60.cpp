@@ -27,8 +27,8 @@ void GFxImageRecord::GetDescription(GFxImageDescription* a_result) const
     a_result->unk04 = unk20;
     a_result->unk10 = unk18;
     a_result->unk14 = unk1C;
-    a_result->width = static_cast<std::int32_t>((right - left) / kTwipsPerPixel + 0.5f);
-    a_result->height = static_cast<std::int32_t>((bottom - top) / kTwipsPerPixel + 0.5f);
+    a_result->width = static_cast<std::int32_t>((bounds.right - bounds.left) / kTwipsPerPixel + 0.5f);
+    a_result->height = static_cast<std::int32_t>((bounds.bottom - bounds.top) / kTwipsPerPixel + 0.5f);
     const GFxExportedImage* image = GetExported();
     if (image) {
         a_result->format = image->format;

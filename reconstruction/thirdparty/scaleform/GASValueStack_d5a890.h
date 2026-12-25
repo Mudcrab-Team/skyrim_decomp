@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
-// kPageSize, Page, sizeof, next, PreviousPage, GetTopIndex, current, pageStart, pageEnd, pages, freePages: GUESS(low)
+// kPageSize, Page, next, PreviousPage, GetTopIndex, current, pageStart, pageEnd, pages, freePages: GUESS(low)
 // GASValueStack: STANDIN GUESS(low)
 #pragma once
 

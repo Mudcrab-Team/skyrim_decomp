@@ -62,6 +62,7 @@ class GFxTextParagraphIterator
 public:
     explicit GFxTextParagraphIterator(const GFxTextParagraphs* a_paragraphs) : paragraphs(a_paragraphs), index(0) {}
 
+    // NOTE: original quirk: the size is cut to 32 bits here but not in Next.
     bool              IsAtEnd() const { return !paragraphs || index < 0 || index >= static_cast<std::int32_t>(paragraphs->size); }
     GFxTextParagraph* Get() const { return paragraphs->data[index]; }
     void              Next()

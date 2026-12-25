@@ -52,12 +52,13 @@ struct GFxTextLine
     bool HasFormats() const { return (small.flags & kHasFormats) != 0; }
 
     std::uint32_t GetGlyphCount() const { return IsSmall() ? small.glyphCount : large.glyphCount; }
-    std::uint8_t* GetGlyphs() { return IsSmall() ? small.firstGlyph : large.firstGlyph; }
+    // Only the start is declared in the two forms, at a place that is not aligned for more than two bytes.
+    GFxTextLineGlyph* GetGlyphs() { return reinterpret_cast<GFxTextLineGlyph*>(IsSmall() ? small.firstGlyph : large.firstGlyph); }
 
     // The formats start at the first multiple of eight behind the glyphs.
     void* GetFormats()
     {
-        std::uint8_t* end = GetGlyphs() + GetGlyphCount() * sizeof(GFxTextLineGlyph);
+        GFxTextLineGlyph* end = GetGlyphs() + GetGlyphCount();
         return reinterpret_cast<void*>((reinterpret_cast<std::uintptr_t>(end) + 7) & ~static_cast<std::uintptr_t>(7));
     }
 
@@ -83,5 +84,5 @@ class GFxTextLineAllocator
 {
 public:
     void        FreeLine(GFxTextLine* a_line);                                                   // compared: 0xe32fc0
-    static void ReleaseFormats(std::uint8_t* a_glyphs, std::uint32_t a_count, void* a_formats);  // callee at 0xe336e0
+    static void ReleaseFormats(GFxTextLineGlyph* a_glyphs, std::uint32_t a_count, void* a_formats);  // callee at 0xe336e0
 };
