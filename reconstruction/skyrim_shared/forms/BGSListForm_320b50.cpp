@@ -10,9 +10,9 @@
 // Under the list's memory context, empties the list and frees the separately allocated added entries.
 BGSListForm_320b50::~BGSListForm_320b50()
 {
-    AutoMemContext context(0x65);
-    entries.Clear();
-    addedCount = 0;
-    delete addedEntries;
-    addedEntries = nullptr;
+    AutoMemContext context(kListContext);
+    forms.Clear();
+    scriptAddedFormCount = 0;
+    delete scriptAddedTempForms;
+    scriptAddedTempForms = nullptr;
 }

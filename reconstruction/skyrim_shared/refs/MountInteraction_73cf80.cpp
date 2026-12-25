@@ -6,13 +6,13 @@
 // Adapted bodies: none.
 #include "MountInteraction_73cf80.h"
 
-// With a live actor and a found reference, either hands this interaction to the global queue or runs it at once.
+// With a live actor and a found mount, either hands this interaction to the global queue or runs it at once.
 std::uint32_t MountInteraction_73cf80::Function73cf80()
 {
     std::uint32_t result = kResultNone;
     ActorPointer_18ff80 actor(actorHandle);
-    NiPointer<TESObjectREFR_73cf80> ref;
-    if (actor && Function78c890(ref)) {
+    NiPointer<Actor_73cf80> mount;
+    if (actor && Function78c890(mount)) {
         if (!Function78d580()) {
             {
                 InteractionPointer_73cf80 self(this);
@@ -20,7 +20,7 @@ std::uint32_t MountInteraction_73cf80::Function73cf80()
             }
             result = kResultQueued;
         } else {
-            result = Function73d5e0(actor, ref);
+            result = Function73d5e0(actor, mount);
         }
     }
     return result;

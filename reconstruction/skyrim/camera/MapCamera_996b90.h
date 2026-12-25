@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names; the handle lookup is the one in the shared header.
 // BSPointerHandle, NiPointer, BSHandleRefObject, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// MapCamera_996b90, Point3_996b90, Form_996b90, Refr_996b90, WorldSpace_996b90, RefrPointer_996b90, GetTargetPosition, GetWorldSpace_2f3e00, AdjustPoint_30e1b0, g_defaultPosition_20ced88, x, y, z, position, unk08, unk30, refr, a_handle, a_point, a_flag, a_other: GUESS(low) STANDIN
+// MapCamera_996b90, Point3_996b90, Form_996b90, Refr_996b90, WorldSpace_996b90, RefrPointer_996b90, GetTargetPosition, AdjustPoint_30e1b0, g_defaultPosition_20ced88, x, y, z, position, unk08, unk30, refr, a_handle, a_point, a_flag, a_other: GUESS(low) STANDIN
+// GetWorldSpace_2f3e00: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

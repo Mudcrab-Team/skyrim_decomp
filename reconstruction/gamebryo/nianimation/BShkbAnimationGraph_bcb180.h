@@ -2,10 +2,12 @@
 // Source exposure: mixed (the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
-// characterInstance, behaviorGraph, physicsWorld, unk243, memSizeAndFlags, referenceCount: CRASHLOGGER_PDB(59818@2026.10.24); member names of the graph at these offsets
-// BShkbAnimationGraph_bcb180, Functionbcb180, Functionbccea0, kMemoryContext, unk008, unk160, unk210, unk240, unk244, a_delta, a_arg, a_callback, a_callbackArg, a_context: STANDIN GUESS(low)
+// characterInstance, behaviorGraph, physicsWorld: CRASHLOGGER_PDB(59818@2026.10.24); member names of the graph at these offsets
+// memSizeAndFlags, referenceCount: CRASHLOGGER_PDB(59818@2026.10.24); members of the embedded character
+// BShkbAnimationGraph_bcb180, Functionbcb180, Functionbccea0, kMemoryContext, unk008, unk160, unk210, unk240, unk243, unk244, a_delta, a_arg, a_callback, a_callbackArg, a_context: STANDIN GUESS(low)
 // Character_bcb180, unk0C: STANDIN GUESS(low); a partial view of the character the graph embeds
-// UpdateContext_acae30, character, unk08, unk30, world, unk40, unk48, a_character, a_world, a_unk40, a_unk48: STANDIN GUESS(low); built out of line at 0xacae30
+// UpdateContext_acae30, a_character, a_world, a_attachmentManager, a_animationCache: STANDIN GUESS(low); built out of line at 0xacae30
+// character, behavior, nodeToIndexMap, eventQueue, sharedEventQueue, generatorOutputListener, eventTriggeredTransition, world, attachmentManager, animationCache: CRASHLOGGER_PDB(59818@2026.10.24); the members of hkbContext
 // World_bcb180, GetWorld, BehaviorGraph_bcb180, Update, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27: STANDIN GUESS(low)
 // Callback_bcb180: GUESS(low)
 #pragma once
@@ -28,14 +30,18 @@ static_assert(sizeof(Character_bcb180) == 0xA0, "Character_bcb180 size");
 
 struct UpdateContext_acae30
 {
-    UpdateContext_acae30(Character_bcb180* a_character, void* a_world, void* a_unk40, void* a_unk48);
+    UpdateContext_acae30(Character_bcb180* a_character, void* a_world, void* a_attachmentManager, void* a_animationCache);
 
-    Character_bcb180* character;  // 00
-    void*             unk08[5];   // 08
-    bool              unk30;      // 30
-    void*             world;      // 38
-    void*             unk40;      // 40
-    void*             unk48;      // 48
+    Character_bcb180* character;                 // 00
+    void*             behavior;                  // 08
+    void*             nodeToIndexMap;            // 10
+    void*             eventQueue;                // 18
+    void*             sharedEventQueue;          // 20
+    void*             generatorOutputListener;   // 28
+    bool              eventTriggeredTransition;  // 30
+    void*             world;                     // 38
+    void*             attachmentManager;         // 40
+    void*             animationCache;            // 48
 };
 static_assert(sizeof(UpdateContext_acae30) == 0x50, "UpdateContext_acae30 size");
 

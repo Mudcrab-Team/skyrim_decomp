@@ -5,7 +5,7 @@
 // TESForm_73cf80, TESObjectREFR_73cf80, Actor_73cf80: STANDIN GUESS(low); placeholders for the engine form, reference and actor classes, only the layout the compared code needs is declared
 // TESForm_73cf80::unk08: GUESS(low)
 // ActorHandleManager_18ff80, ActorHandleManager_18ff80::value_type, ActorHandleManager_18ff80::GetSmartPointer, ActorPointer_18ff80, a_handle, a_out: STANDIN GUESS(low); the actor lookup at 0x18ff80
-// MountInteraction_73cf80, Function73cf80, Function78c890, Function78d580, Function73d5e0, IncRefCount, refCount, unk0C, unk10, actorHandle, kResultNone, kResultQueued, a_ref, a_actor: STANDIN GUESS(low)
+// MountInteraction_73cf80, Function73cf80, Function78c890, Function78d580, Function73d5e0, IncRefCount, refCount, unk0C, refHandle, actorHandle, kResultNone, kResultQueued, a_mount, a_actor: STANDIN GUESS(low)
 // InteractionPointer_73cf80, ptr, interaction, a_interaction: STANDIN GUESS(low); holds a reference to an interaction for its lifetime
 // InteractionQueue_788650, Add, g_unk_219e570: STANDIN GUESS(low)
 #pragma once
@@ -59,14 +59,14 @@ public:
 
     std::uint32_t Function73cf80();
     // Finds the actor of the reference this interaction names; false when it is not an actor (skyrim_shared/refs/HandleOwner78c890_78c890.h).
-    bool          Function78c890(NiPointer<TESObjectREFR_73cf80>& a_ref);
+    bool          Function78c890(NiPointer<Actor_73cf80>& a_mount);
     // Whether the 3D of that reference is loaded (skyrim_shared/refs/HandleOwner78d580_78d580.h).
     bool          Function78d580();
-    std::uint32_t Function73d5e0(NiPointer<Actor_73cf80>& a_actor, NiPointer<TESObjectREFR_73cf80>& a_ref);
+    std::uint32_t Function73d5e0(NiPointer<Actor_73cf80>& a_actor, NiPointer<Actor_73cf80>& a_mount);
 
     long                   refCount;     // 08
     std::uint32_t          unk0C;        // 0C
-    ObjectRefHandle        unk10;        // 10
+    ObjectRefHandle        refHandle;    // 10; the reference that Function78c890 looks up
     BSPointerHandle<Actor_73cf80> actorHandle;  // 14
 };
 static_assert(offsetof(MountInteraction_73cf80, actorHandle) == 0x14, "MountInteraction_73cf80 actorHandle offset");

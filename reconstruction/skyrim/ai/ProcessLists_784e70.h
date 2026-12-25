@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations and body, through merged units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names. The lock release has the form of skyrim/ai/ProcessLists_785310.h and bscore/BSSpinLock.h, which take it from CommonLibSSE-NG.
-// ProcessLists_784e70, UpdateEffects, tempEffects, tempEffectsLock, unk00, a_delta: GUESS(low) STANDIN
-// magicEffects, magicEffectsLock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessLists_784e70, UpdateEffects, unk00, a_delta: GUESS(low) STANDIN
+// globalTempEffects, globalEffectsLock, magicEffects, magicEffectsLock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpinLock_784e70, TryLock, ownerThread, holdCount, thread, acquired: GUESS(low) STANDIN
 // EffectList_784e70, Update_78a070, EffectUpdate_784e70, delta, update, a_update, data, capacity, unk0C, size, unk14, g_updatingMagicEffects_3211920: GUESS(low) STANDIN
 // GetCurrentThreadId: the Windows API function
-// Adapted bodies: SpinLock_784e70::Unlock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (BSSpinLock::Unlock, MIT), through the merged units above.
+// Adapted bodies: SpinLock_784e70::Unlock and the owner test that opens TryLock, after BSSpinLock::Lock, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), through the merged units above.
 #pragma once
 
 #include <cstddef>
@@ -87,10 +87,10 @@ public:
     void UpdateEffects(float a_delta);
 
     std::uint8_t unk00[0xE8];            // 00
-    EffectList_784e70 tempEffects;       // E8
-    SpinLock_784e70 tempEffectsLock;     // 100
+    EffectList_784e70 globalTempEffects; // E8
+    SpinLock_784e70 globalEffectsLock;     // 100
     EffectList_784e70 magicEffects;      // 108
     SpinLock_784e70 magicEffectsLock;    // 120
 };
-static_assert(offsetof(ProcessLists_784e70, tempEffectsLock) == 0x100, "tempEffectsLock offset");
+static_assert(offsetof(ProcessLists_784e70, globalEffectsLock) == 0x100, "globalEffectsLock offset");
 static_assert(offsetof(ProcessLists_784e70, magicEffectsLock) == 0x120, "magicEffectsLock offset");

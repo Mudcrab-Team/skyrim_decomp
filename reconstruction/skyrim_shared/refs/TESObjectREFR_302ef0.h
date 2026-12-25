@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR_302ef0::extraList, ExtraDataList_302ef0::data, ExtraDataList_302ef0::presence, ExtraDataList_302ef0::lockWriterThread, ExtraDataList_302ef0::lockCount, TESObjectREFR_302ef0::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); extraList at 0x70 and the list's data, presence and lock words as in RE/T/TESObjectREFR.h and RE/E/ExtraDataList.h; NG returns the handle by value, here it fills a_out and returns it, the form the merged unit bscore/TaskQueueInterface_6694c0.h gives the call at 0x2f60c0
+// TESObjectREFR_302ef0::extraList, ExtraDataList_302ef0::data, ExtraDataList_302ef0::presence, ExtraDataList_302ef0::lock, TESObjectREFR_302ef0::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); extraList at 0x70 and the list's virtual destructor, data, presence and lock, which that version of the game has at 0x18, as in RE/T/TESObjectREFR.h and RE/E/ExtraDataList.h; NG returns the handle by value, here it fills a_out and returns it, the form the merged unit bscore/TaskQueueInterface_6694c0.h gives the call at 0x2f60c0
 // TESObjectREFR_302ef0, TESForm_302ef0, ExtraDataList_302ef0, BSExtraData_302ef0, PresenceBitfield_302ef0, ObjectRefHandle_302ef0: GUESS(low) STANDIN; partial views named after the community classes, with the unit suffix
 // TESObjectREFR_302ef0::Function302ef0, TESForm_302ef0::unk08, TESObjectREFR_302ef0::unk30, ExtraDataList_302ef0::Function165560, ExtraDataList_302ef0::Function165ad0, ExtraDataList_302ef0::Function165660, RefPtr17ed00_302ef0, RefPtr17ebe0_302ef0, a_handle, a_unlinkPrevious, a_out: GUESS(low)
 // BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESObjectREFR_302ef0;
@@ -21,6 +22,8 @@ using ObjectRefHandle_302ef0 = BSPointerHandle<TESObjectREFR_302ef0>;
 class ExtraDataList_302ef0
 {
 public:
+    virtual ~ExtraDataList_302ef0();  // 00
+
     // guess: reads the handle of the reference this list links to
     void Function165560(ObjectRefHandle_302ef0& a_out) const;
     // guess: drops the given reference from this list's links
@@ -28,12 +31,11 @@ public:
     // guess: stores the handle of the reference this list links to
     void Function165660(const ObjectRefHandle_302ef0& a_handle);
 
-    BSExtraData_302ef0*      data;              // 00
-    PresenceBitfield_302ef0* presence;          // 08
-    std::uint32_t            lockWriterThread;  // 10
-    std::uint32_t            lockCount;         // 14
+    BSExtraData_302ef0*      data;      // 08
+    PresenceBitfield_302ef0* presence;  // 10
+    BSReadWriteLock          lock;      // 18
 };
-static_assert(sizeof(ExtraDataList_302ef0) == 0x18, "ExtraDataList_302ef0 size");
+static_assert(sizeof(ExtraDataList_302ef0) == 0x20, "ExtraDataList_302ef0 size");
 
 class TESForm_302ef0
 {
