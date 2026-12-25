@@ -64,6 +64,7 @@ inline const char* GetGranularityName(std::uint64_t a_granularity)
         return g_text1af3ce8;
     case kGranularity4:
         return g_text1af3cf0;
+    // guess: the original lists these three although an unknown step gets the same text.
     case kNoGranularity:
     case kGranularity5:
     case kGranularity6:

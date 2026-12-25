@@ -49,7 +49,7 @@ struct TelemetryContext
 };
 
 TelemetryContext* GetTelemetryContext12fc5f0();                                  // callee at 0x12fc5f0
-std::uint32_t     GetPlatformId12f6190(std::uint32_t a_platform);                // callee at 0x12f6190
+std::uint32_t     GetPlatformId12f6190(std::int32_t a_platform);                 // callee at 0x12f6190
 void              AppendObject1300540(WebRequestResult& a_text, const char* a_members);  // callee at 0x1300540
 
 // callee at 0x12f59f0; guess: the last argument is not read

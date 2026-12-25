@@ -12,7 +12,7 @@ ContentStatsRequest1352c20::ContentStatsRequest1352c20(std::shared_ptr<Session> 
         RequestCallback<Reply13530e0>&& a_callback) :
     WebRequest<Reply13530e0>(kServiceMods, MakeUrl(g_path1af3988, a_params, g_path1af39a8).Get(), kMethodGet, std::move(a_callback), false, false)
 {
-    if (a_params.granularity - 1 > kGranularity5 - 1) {
+    if (a_params.granularity < kGranularity1 || a_params.granularity > kGranularity5) {
         Reject(g_msg1af3d08);
     }
     SetDefaultHeaders();

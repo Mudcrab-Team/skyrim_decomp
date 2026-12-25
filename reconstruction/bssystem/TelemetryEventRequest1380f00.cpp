@@ -32,7 +32,7 @@ TelemetryEventRequest1380f00::TelemetryEventRequest1380f00(const char* a_eventTy
         if (*a_reason) {
             result.Add(g_name1afd200, a_reason);
         }
-        result.Add(g_name1aed6c8, GetPlatformId12f6190(platform));
+        result.Add(g_name1aed6c8, static_cast<std::int32_t>(GetPlatformId12f6190(platform)));
         result.Add(g_name1aed5d8, GetTelemetryContext12fc5f0()->client->sessionId.Get());
         if (a_data && *a_data) {
             AppendObject1300540(result, a_data);

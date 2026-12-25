@@ -32,7 +32,7 @@ extern const char g_name1afd200[];  // external: 0x1afd200, the name of a value
 extern const char g_name1afd218[];  // external: 0x1afd218, the name of a value
 extern const char* g_ptr20d6008;  // external: 0x20d6008, the address of a path
 
-std::uint32_t GetPlatformId12f6200();  // callee at 0x12f6200
+std::int32_t GetPlatformId12f6200();   // callee at 0x12f6200
 
 void WriteEvent12f56d0(WebRequestResult& a_text, const char* a_eventType);  // callee at 0x12f56d0
 

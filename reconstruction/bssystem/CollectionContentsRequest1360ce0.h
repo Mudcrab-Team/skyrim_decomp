@@ -25,16 +25,16 @@ extern const char g_name1af40f8[];  // external: 0x1af40f8, the name of a value
 extern const char g_path1af6690[];  // external: 0x1af6690, a part of a path
 extern const char g_path1af66a8[];  // external: 0x1af66a8, a part of a path
 
-// Three texts joined with a printf format. How long the text can be is a guess from the room that the caller keeps.
+// Three texts joined with a printf format; 0x63 characters and the terminator, as in unmapped/buffers/FixedText1259ff0.cpp.
 struct FormattedPath1360b50
 {
     explicit FormattedPath1360b50(const char* a_format, ...);  // callee at 0x1360b50
 
     std::uint64_t unk00;       // 00
     std::size_t   length;      // 08
-    char          text[0x70];  // 10
+    char          text[0x64];  // 10
 };
-static_assert(sizeof(FormattedPath1360b50) == 0x80, "FormattedPath1360b50 size");
+static_assert(sizeof(FormattedPath1360b50) == 0x78, "FormattedPath1360b50 size");
 
 // What is asked for. Partial view: only what the constructor reads is declared.
 struct ContentsParams1360ce0

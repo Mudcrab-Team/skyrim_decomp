@@ -101,7 +101,7 @@ class Session
 {
 public:
     std::int32_t  GetLanguage();               // callee at 0x13054e0
-    std::int32_t  GetSecondLanguage1305850();  // callee at 0x1305850
+    std::uint32_t GetSecondLanguage1305850();  // callee at 0x1305850
     std::uint32_t GetCountry();                // callee at 0x13052c0, 0 when it is not known
     const char*   GetToken();                  // callee at 0x1305590
     std::uint64_t GetUnk1305380();             // callee at 0x1305380
@@ -119,7 +119,7 @@ GameState12fc810* GetGameState12fc810();  // callee at 0x12fc810
 
 bool        IsEmpty128eed0(const char* a_text);           // callee at 0x128eed0, says so for a null pointer too
 const char* GetPlatformName(std::uint64_t a_platform);    // callee at 0x13d2850
-const char* GetServiceName(std::uint32_t a_service);      // callee at 0x1318980, the name of a service outside the game
+const char* GetServiceName(std::int32_t a_service);       // callee at 0x1318980, the name of a service outside the game
 const char* GetLanguageName(std::int32_t a_language);     // callee at 0x128f360
 const char* GetCountryName(std::uint32_t a_country);      // callee at 0x1317430
 
@@ -297,7 +297,7 @@ struct WebRequestResult
     void Add(const char* a_name, const char* a_value);     // callee at 0x128ab20
     void Add(const char* a_name, std::uint64_t a_value);   // callee at 0x134d630
     void Add(const char* a_name, bool a_value);            // callee at 0x1327bf0
-    void Add(const char* a_name, std::uint32_t a_value);   // callee at 0x1327ae0
+    void Add(const char* a_name, std::int32_t a_value);    // callee at 0x1327ae0
     void AddElement(const char* a_value);                  // callee at 0x1327e90, adds a text to an array
     void AddRaw(const char* a_name, const char* a_value);  // callee at 0x13005f0, adds a_value without quotes
 
