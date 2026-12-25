@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names and community declarations through the included shared headers).
 // Code origin: adapted from this project's reconstruction of 0x26b310 (bsscript/TESEffectShader_26b310).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ShaderReferenceEffect::~ShaderReferenceEffect from TESEffectShader::~TESEffectShader (reconstruction/bsscript/TESEffectShader_26b310.cpp).

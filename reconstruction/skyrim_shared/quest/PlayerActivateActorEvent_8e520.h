@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing; names of the 2013 linker map; the other sources that BGSStoryEventAutoRegister.h names, through that header).
+// Source exposure: mixed (the pinned image listing; names of the 2013 linker map; the other sources that BGSStoryEventAutoRegister.h names, through that header, of which no text stands in this file).
 // Code origin: adapted from this project's reconstruction of 0x8da30 (skyrim_shared/quest/BGSBribeNPCEvent_8da30).
-// SPDX-License-Identifier: GPL-3.0-only
-// PlayerActivateActorEvent_8e520::CreateMembers, PlayerActivateActorEvent_8e520::MemberArray, PlayerActivateActorEvent_8e520::uiIndex: SYMBOLS(tesv-2013-map)
-// PlayerActivateActorEvent_8e520::QMemberArray: GUESS(low); after the accessor of that name in BGSRegisteredStoryEvent of the 2013 map
+// SPDX-License-Identifier: CC0-1.0
+// PlayerActivateActorEvent_8e520::CreateMembers, PlayerActivateActorEvent_8e520::MemberArray, PlayerActivateActorEvent_8e520::uiIndex, PlayerActivateActorEvent_8e520::QMemberArray: SYMBOLS(tesv-2013-map)
 // PlayerActivateActorEvent_8e520, RegisterPlayerActivateActorEvent_8e520: GUESS(low)
 // g_text_18e5f90, g_text_181cae8, kActorName_1845960, kEventName_18e6478, kEventId_18e646c: GUESS(low)
 // kId_18e5f80: from skyrim_shared/quest/BGSStoryEventAutoRegister.h, labelled there

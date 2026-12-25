@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing); bscore/AutoMemContext.h, bscore/BSSpinLock.h, leaves/BSTEventSource.h labelled there.
 // Code origin: adapted from this project's reconstruction of 0x6a6cb0 (skyrim_shared/actors/Character_6a6cb0.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x6a6cb0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -24,7 +24,7 @@ bool Owner6ae5c0::Function6ae5c0(void* a_arg)
                 AutoMemContext context(0x3A);
                 event_source_send::BSAutoLock<BSSpinLock> lock(target->lock);
                 if (target->index < target->count) {
-                    query.Function549320(reinterpret_cast<DataA549320*>(&target->GetEntries()[target->index]));
+                    query.Function549320(&target->GetEntries()[target->index].data);
                 }
             }
             found = query.unk08;

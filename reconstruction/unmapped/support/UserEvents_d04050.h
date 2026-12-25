@@ -1,7 +1,7 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; bscore/BSFixedString.h labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing; bscore/BSFixedString.h, unmapped/support/FreeFunction_549640.h labelled there; community and type names through them, of which no text stands in this file).
 // Code origin: adapted from this project's reconstruction of 0x1177a90 (reconstruction/unmapped/support/MenuStringArray_1177a90.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// UserEvents, UserEventsRegistration, UserEventsRegistration::UserEventsRegistration, UserEventsRegistration::~UserEventsRegistration, UserEventsRegistration::reserved, g_userEvents32048d0, UserEvents::UserEvents, UserEvents::registration, owner, ControlName_d04050, ControlName_d04050::ControlName_d04050, name, ClassTypeLeaf17eed0: GUESS(low); the table of input event names that other merged units read through this global
+// UserEvents, UserEventsRegistration, UserEventsRegistration::UserEventsRegistration, UserEventsRegistration::~UserEventsRegistration, UserEventsRegistration::reserved, g_userEvents32048d0, UserEvents::UserEvents, UserEvents::registration, owner: GUESS(low); the table of input event names that other merged units read through this global
 // UserEvents::forward, UserEvents::back, UserEvents::strafeLeft, UserEvents::strafeRight, UserEvents::move, UserEvents::look, UserEvents::activate, UserEvents::leftAttackBlock, UserEvents::rightAttackBlock, UserEvents::dualAttack, UserEvents::forceRelease, UserEvents::pause, UserEvents::readyWeapon, UserEvents::togglePOV, UserEvents::jump, UserEvents::journal, UserEvents::sprint: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::sneak, UserEvents::shout, UserEvents::kinectShout, UserEvents::grab, UserEvents::run, UserEvents::toggleAlwaysRun, UserEvents::autoMove, UserEvents::quicksave, UserEvents::quickload, UserEvents::newSave, UserEvents::inventory, UserEvents::stats, UserEvents::map, UserEvents::screenshot, UserEvents::multiScreenshot, UserEvents::console, UserEvents::cameraPath: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::tweenMenu, UserEvents::takeAll, UserEvents::accept, UserEvents::cancel, UserEvents::up, UserEvents::down, UserEvents::left, UserEvents::right, UserEvents::pageUp, UserEvents::pageDown, UserEvents::pick, UserEvents::pickNext, UserEvents::pickPrevious, UserEvents::cursor, UserEvents::kinect, UserEvents::sprintStart, UserEvents::sprintStop: GUESS(low); each is named after the text it holds or by its offset
@@ -9,7 +9,6 @@
 // UserEvents::leftEquip, UserEvents::rightEquip, UserEvents::toggleFavorite, UserEvents::favorites, UserEvents::hotkey1, UserEvents::hotkey2, UserEvents::hotkey3, UserEvents::hotkey4, UserEvents::hotkey5, UserEvents::hotkey6, UserEvents::hotkey7, UserEvents::hotkey8, UserEvents::quickInventory, UserEvents::quickMagic, UserEvents::quickStats, UserEvents::quickMap, UserEvents::toggleCursor: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::wait, UserEvents::click, UserEvents::mapLookMode, UserEvents::equip, UserEvents::dropItem, UserEvents::rotate, UserEvents::nextFocus, UserEvents::previousFocus, UserEvents::setActiveQuest, UserEvents::placePlayerMarker, UserEvents::xButton, UserEvents::yButton, UserEvents::chargeItem, UserEvents::unk318, UserEvents::playerPosition, UserEvents::localMap, UserEvents::localMapMoveMode: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::itemZoom: GUESS(low); each is named after the text it holds or by its offset
-// QClassType: GUESS(low)
 // kText_1803ad8, kText_1817278, kText_1845408, kText_184cb30, kText_184d268, kText_1856148, kText_1856154, kText_185615c, kText_185a718: GUESS(low)
 // kText_1862b8c, kText_18a7a18, kText_18a7aa8, kText_18a9e84, kText_18ab6b0, kText_191e610, kText_191e620, kText_1935188, kText_1970d20: GUESS(low)
 // kText_1971b08, kText_19782c8, kText_197cef0, kText_19872c8, kText_1a275e0, kText_1a275f0, kText_1a27600, kText_1a27618, kText_1a27628: GUESS(low)
@@ -23,9 +22,11 @@
 // kText_1b54478, kText_1b54480, kText_1b54488, kText_1b54490, kText_1b54498, kText_1b544a0, kText_1b544a8, kText_1b544b0, kText_1b544bc: GUESS(low)
 // kText_1b544c8, kText_1b54550, kText_1b54570: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
+#include "FreeFunction_549640.h"
 
 // The event names as the game holds them.
 extern const char kText_1803ad8[];  // rva: 0x1803ad8
@@ -131,13 +132,6 @@ extern const char kText_1b544c8[];  // rva: 0x1b544c8
 extern const char kText_1b54550[];  // rva: 0x1b54550
 extern const char kText_1b54570[];  // rva: 0x1b54570
 
-// Holds the text that stands for "no name given".
-class ClassTypeLeaf17eed0
-{
-public:
-    static const BSFixedString& QClassType();  // callee at 0x17eed0
-};
-
 class UserEvents;
 extern UserEvents* g_userEvents32048d0;
 
@@ -153,20 +147,6 @@ struct UserEventsRegistration
     ~UserEventsRegistration();
 
     void* reserved;
-};
-
-// An event name held by one of the movement and combat controls.
-struct ControlName_d04050 : BSFixedString
-{
-    // Stores the given name, or the default one when there is none.
-    ControlName_d04050(const char* name) : BSFixedString(name)
-    {
-        if (!name) {
-            BSFixedString::operator=(ClassTypeLeaf17eed0::QClassType());
-        }
-    }
-
-    ~ControlName_d04050();
 };
 
 // The names of the input events the game reacts to.
@@ -225,17 +205,17 @@ public:
     BSFixedString pickPrevious;  // 178
     BSFixedString cursor;  // 180
     BSFixedString kinect;  // 188
-    ControlName_d04050 sprintStart;  // 190
-    ControlName_d04050 sprintStop;  // 198
-    ControlName_d04050 sneakStart;  // 1A0
-    ControlName_d04050 sneakStop;  // 1A8
-    ControlName_d04050 blockStart;  // 1B0
-    ControlName_d04050 blockStop;  // 1B8
-    ControlName_d04050 blockBash;  // 1C0
-    ControlName_d04050 attackStart;  // 1C8
-    ControlName_d04050 attackPowerStart;  // 1D0
-    ControlName_d04050 reverseDirection;  // 1D8
-    ControlName_d04050 unequip;  // 1E0
+    BSFixedStringCI sprintStart;  // 190
+    BSFixedStringCI sprintStop;  // 198
+    BSFixedStringCI sneakStart;  // 1A0
+    BSFixedStringCI sneakStop;  // 1A8
+    BSFixedStringCI blockStart;  // 1B0
+    BSFixedStringCI blockStop;  // 1B8
+    BSFixedStringCI blockBash;  // 1C0
+    BSFixedStringCI attackStart;  // 1C8
+    BSFixedStringCI attackPowerStart;  // 1D0
+    BSFixedStringCI reverseDirection;  // 1D8
+    BSFixedStringCI unequip;  // 1E0
     BSFixedString zoomIn;  // 1E8
     BSFixedString zoomOut;  // 1F0
     BSFixedString rotateItem;  // 1F8
