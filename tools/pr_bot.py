@@ -5582,6 +5582,11 @@ class Bot:
         shown = {name: self.run(['git', 'show', f'{ref}:{name}'], check=False) for name in names}
         return {name: done.stdout if done.returncode == 0 else None for name, done in shown.items()}
 
+    def blob_texts(self, ref, names):
+        """Read a revision's unit texts in one Git process, keeping absent and empty files distinct."""
+        return {name: data.decode('utf-8', 'replace') if data is not None else None
+                for name, data in self.blobs(ref, names).items()}
+
     def head_blobs(self, head, names):
         """`head_blob` for many files."""
         found = self.blobs(head, names)
@@ -5701,7 +5706,7 @@ class Bot:
         Best effort: a range git cannot read here yields none, and the CI `scope` job still holds the rule.
         """
         try:
-            return header_check.check(self.root, base, head)
+            return header_check.check(self.root, base, head, read_texts=self.blob_texts)
         except subprocess.CalledProcessError:
             return []
 
@@ -8258,15 +8263,16 @@ class Bot:
         shutil.rmtree(scratch, ignore_errors=True)
         flags = set()
         try:
-            for pair in origin_pairs(units):
+            pairs = list(origin_pairs(units))
+            before = self.blobs(base, (name for pair in pairs for name in pair))
+            for pair in pairs:
                 files = []
                 for name in pair:
-                    shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
-                    if shown.returncode:
+                    if before[name] is None:
                         continue
                     path = scratch / name
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(shown.stdout)
+                    path.write_bytes(before[name])
                     files.append(path)
                 for hit in check_origin.check_unit(files, clones, root=scratch) if files else ():
                     if hit.get('trivial') or hit.get('fork_of'):
@@ -9904,17 +9910,14 @@ class Bot:
         """{path: (new text, [kinds])} for the PR's changed unit files that a mechanical repair applies to."""
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         edits = {}
-        for item in files:
-            name = item['filename']
-            if item.get('status') == 'removed' or not name.startswith(SCOPE_PREFIX) or not name.endswith(('.h', '.cpp')):
-                continue
+        names = [item['filename'] for item in files if item.get('status') != 'removed'
+                 and item['filename'].startswith(SCOPE_PREFIX) and item['filename'].endswith(('.h', '.cpp'))]
+        for name, main_text in self.blob_texts('origin/main', names).items():
             path = self.tree / name
             try:
                 text = path.read_bytes().decode('utf-8')
             except (OSError, UnicodeDecodeError):
                 continue
-            there = self.run(['git', 'show', f'origin/main:{name}'], check=False)
-            main_text = there.stdout.decode('utf-8', 'replace') if there.returncode == 0 else None
             new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted, only_with_new=True)
             if new == text:
                 continue

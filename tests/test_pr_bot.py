@@ -312,6 +312,34 @@ class ScopeAndMergeTests(unittest.TestCase):
 
 
 class DropLandedTests(unittest.TestCase):
+    def test_header_reads_batch_both_revisions_and_retry_a_truncated_answer(self):
+        names = ['reconstruction/a/A.cpp', 'reconstruction/a/B.h', 'reconstruction/a/C.h']
+        long = b'// note\n' * 20 + b'int value;\n'
+        held = {'head:' + name: long for name in names}
+        held.update({'base:' + names[0]: long, 'base:' + names[1]: b''})
+        bot = pr_bot.Bot()
+        calls = []
+
+        def run(argv, **kw):
+            calls.append(argv[1])
+            if argv[1] == 'show':
+                data = held.get(argv[-1])
+                return subprocess.CompletedProcess(argv, 128 if data is None else 0, data)
+            reply = b''
+            for spec in kw['input'].splitlines():
+                data = held.get(spec.decode())
+                reply += (spec + b' missing\n' if data is None else b'0123 blob %d\n%s\n' % (len(data), data))
+            return subprocess.CompletedProcess(argv, 0, reply[:-1] if truncate else reply)
+
+        bot.run = run
+        with mock.patch.object(pr_bot.header_check, 'changed_units', return_value=names):
+            for truncate in (False, True):
+                calls.clear()
+                problems = bot.header_problems('base', 'head')
+                self.assertEqual([line.split(':')[0] for line in problems], names[1:])
+                self.assertEqual(calls.count('cat-file'), 2)
+                self.assertEqual(calls.count('show'), 6 if truncate else 0)
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
