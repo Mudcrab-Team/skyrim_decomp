@@ -75,8 +75,9 @@ Worktree and storage setup for this is in [contributor-parallel.md](contributor-
 
 ## Extending a shared header
 
-A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
-when its new units need them, instead of keeping private copies of those types (R1). The rule is the
+A PR may add members or declarations to a shared header, fold duplicate declarations into one, or
+generalise a definition there (such as a template constructor body) so that accepted instances still
+match, when its new units need them, instead of keeping private copies of those types (R1). The rule is the
 gate itself: every already matched function whose include closure the edit touches must still byte-match
 on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
 only those whose own definition changed, writes their new records into the merge commit and blocks the
