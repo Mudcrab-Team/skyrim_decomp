@@ -26,7 +26,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    // Declared for the constructors of NiTriStrips that call them; each keeps the arrays it is given (0xf18b90: guess).
+    // Declared for the constructors of NiTriStrips that call them; guess: each keeps the arrays it is given.
     NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
         NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiColorA> a_color,
         NiGeometryData::TPtrAllocation<NiPoint2> a_texture, std::uint32_t a_nbtMethod, std::uint16_t a_triangles,
