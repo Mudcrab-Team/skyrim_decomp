@@ -642,11 +642,26 @@ def project_locator(project_dir):
                 alias.unlink()
 
 
+# Known faults by a fixed part of the log line. The log's own words are never quoted: a PR status can show this
+# message, and Ghidra names accounts and paths in ways no censor is sure to catch.
+GHIDRA_FAULTS = (
+    ('Unable to lock project', 'the project is locked (is another Ghidra using it?)'),
+    ('NotOwnerException', 'the project belongs to another account'),
+    ('Project is owned by', 'the project belongs to another account'),
+    ('Requested project program file(s) not found', 'the program is not in the project'),
+    ('VersionException', 'the project or program needs another Ghidra version'),
+    ('UnsupportedClassVersionError', 'the Java version does not suit this Ghidra'),
+    ('OutOfMemoryError', 'Java ran out of memory (see maxmem in the config)'),
+)
+
+
 def ghidra_log_cause(log):
-    """Ghidra's own first error line (else its last line). A PR status can show the message, never the log."""
-    lines = [line.strip() for line in Path(log).read_text(errors='replace').splitlines() if line.strip()]
-    errors = [line for line in lines if line.startswith('ERROR') or 'Exception:' in line]
-    return (errors[0] if errors else lines[-1] if lines else 'the log is empty')[:300]
+    """The first known fault the log names, in our own words."""
+    for line in Path(log).read_text(errors='replace').splitlines():
+        for mark, cause in GHIDRA_FAULTS:
+            if mark in line:
+                return cause
+    return 'no known cause, read the log'
 
 
 def run_ghidra(cfg, selector, out_dir, mode, log):
