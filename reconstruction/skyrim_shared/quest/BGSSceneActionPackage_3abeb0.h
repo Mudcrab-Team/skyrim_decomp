@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSceneActionPackage, BGSSceneActionPackage::Function3abeb0, BGSSceneAction, TESForm, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk14, unk20, unk30, unk3C: GUESS(low)
+// BGSSceneActionPackage, BGSSceneAction, TESForm, TESPackage, unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSceneActionPackage::Function3abeb0, unk08, unk14, unk30, unk3C: GUESS(low)
 #pragma once
 
 #include <cstddef>
