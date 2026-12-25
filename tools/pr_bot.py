@@ -10924,6 +10924,7 @@ LISTING_FRESH = 20
 # Keep a queue for at most one normal rest. Never sleep past a full poll for a refill.
 REFILL_WINDOW = 60
 REFILL_TICK = 2
+PEER_RECHECK = 300  # seconds before probing a still-assigned PR for a lapsed claim
 # A head held for its self-review is looked at again only when GitHub says the PR changed (a comment, a push, a
 # label), or after this long in case a change does not move the PR's update time (a deleted comment).
 RECHECK_MAX_AGE = 600
@@ -11810,6 +11811,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     maint = None  # the running housekeeping pass, if any
     last_turn = {}  # (number, head) -> the turn it last started, with `at_once`
     last_heads = {}  # number -> the head it last started, with `at_once`
+    peer_recheck = {}  # PR number -> when to retry a take refused by a live claim
     said_faults = {}
     issue_retry = {}  # number -> when a failed `announce_fault` may be tried again
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
@@ -12110,6 +12112,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
                             for who in pr.get('assignees') or []
                         )
+                        # A release in the next listing goes straight through. A lapse need not
+                        # change the listing, so periodically try the full live take anyway.
+                        if other_assignee and not holds_claim(bot, pr) and now_fn() < peer_recheck.get(number, 0):
+                            continue
                         if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
                                 and bot.adopt_peer_sticky(pr, state)):
                             continue
@@ -12135,6 +12141,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         waiting_for_claim.append(number)
                         continue
                     except pr_claims.ClaimError as exc:
+                        if isinstance(exc, pr_claims.ClaimHeld):
+                            peer_recheck[number] = now_fn() + PEER_RECHECK
                         print(f'{stamp()} poll: {exc}', flush=True)
                         continue
                     except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:

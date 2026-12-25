@@ -214,6 +214,25 @@ class PrClaimTests(unittest.TestCase):
         self.api.now += timedelta(hours=24)
         self.assertEqual(first.take(2)[0].holder, 'first')
 
+    def test_below_the_cap_only_the_target_timeline_matters(self):
+        first = self.manager('first', cap=2)
+        first.take(1)
+        with patch.object(first, 'pages', wraps=first.pages) as pages:
+            first.take(2)
+        self.assertEqual([call.args[0].split('/')[-1] for call in pages.call_args_list],
+                         ['issues?state=open&assignee=first&per_page=100', 'timeline?per_page=100'])
+        self.assertIn('/issues/2/', pages.call_args_list[-1].args[0])
+
+    def test_restart_probes_a_peer_claim_again(self):
+        self.second.take(1)
+        with tempfile.TemporaryDirectory() as path, contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(self.first, 'inspect', wraps=self.first.inspect) as inspect:
+            bot = self.claim_bot(path, [self.row(1)])
+            for _ in range(2):
+                pr_bot.poll(bot, 60, workers=1, sleep=lambda _: None, rounds=2, clock=lambda: 0)
+            self.assertEqual(inspect.call_count, 2)
+        self.assertEqual(self.api.writes, [(1, 'POST', 'second')])
+
     def test_merge_rechecks_assignment_after_other_merge_checks(self):
         bot = pr_bot.Bot()
         bot.pr_claims = self.first
