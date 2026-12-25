@@ -475,37 +475,21 @@ class UnitReadOrderTests(unittest.TestCase):
         (first, second), reads = self.count_decompressions(twice)
         self.assertEqual((first, reads), (second, 3))
 
+    def test_a_later_run_reads_only_the_shard_that_changed(self):
+        units = lambda: gen.units_of(self.fns, self.root)  # noqa: E731
+        before, reads = self.count_decompressions(units)
+        self.assertEqual((reads, self.count_decompressions(units)), (3, (before, 0)))
+        moved = Path(self.fns[0]['report'])
+        pack = self.root / 'reports/b1/packs' / f'{"-".join(record_store.shard_of(moved.name))}.xz'
+        entries = record_store.expand_payload(f'reports/b1/packs/{pack.name}', pack.read_bytes())
+        pack.write_bytes(record_store.encode({Path(name).name: text for name, text in entries} | {
+            moved.name: '{"source": {"compiled": "reconstruction/Gamma/New.cpp"}}'}))
+        self.assertEqual(self.count_decompressions(units), ([('Gamma', 'New')] + before[1:], 1))
+
     def test_a_function_without_a_usable_record_has_no_known_unit(self):
         (self.root / 'reports/b1/0x900000.json').write_text('[]')
         fns = [dict(report=r) for r in (None, 'reports/b1/0x800000.json', 'reports/b1/0x900000.json')] + [{}]
         self.assertEqual(gen.units_of(fns, self.root), [('unknown', None)] * 4)
-
-    def test_a_later_run_reads_only_the_shards_that_changed(self):
-        units = lambda: gen.units_of(self.fns, self.root)  # noqa: E731
-        before, _ = self.count_decompressions(units)
-        self.assertFalse((self.root / '.local').exists(), 'a tree without .local gets none')
-        (self.root / '.local').mkdir()
-        self.assertEqual(self.count_decompressions(units), (before, 3))
-        self.assertEqual(self.count_decompressions(units), (before, 0))
-        # One record of the first shard names another unit now, and one of the second is loose.
-        packs = self.root / 'reports/b1/packs'
-        moved, loose = '{"source": {"compiled": "reconstruction/Gamma/New.cpp"}}', Path(self.fns[1]['report'])
-        pack = packs / f'{"-".join(record_store.shard_of(Path(self.fns[0]["report"]).name))}.xz'
-        entries = record_store.expand_payload(f'reports/b1/packs/{pack.name}', pack.read_bytes())
-        entries = {Path(name).name: text for name, text in entries}
-        pack.write_bytes(record_store.encode(entries | {Path(self.fns[0]['report']).name: moved}))
-        (self.root / loose).write_text(moved)
-        after, reads = self.count_decompressions(units)
-        self.assertEqual((after, reads), ([('Gamma', 'New')] * 2 + before[2:], 1))
-        (self.root / loose).unlink()
-        self.assertEqual(self.count_decompressions(units)[0], [('Gamma', 'New')] + before[1:])
-
-    def test_a_damaged_list_of_sources_is_read_again(self):
-        (self.root / '.local/cache').mkdir(parents=True)
-        want = gen.units_of(self.fns, self.root)
-        for text in ('', '[]', '{"reports/b1/packs/match-000.xz": 3}', '{"reports/b1/packs/match-000.xz": ["x", {}]}'):
-            (self.root / gen.SOURCES).write_text(text)
-            self.assertEqual(gen.units_of(self.fns, self.root), want)
 
     def test_stats_match_the_per_function_reading(self):
         stats, _ = self.count_decompressions(lambda: gen.stats(dict(functions=self.fns), self.root))

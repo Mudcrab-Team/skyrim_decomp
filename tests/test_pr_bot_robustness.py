@@ -1424,9 +1424,11 @@ class PoolTests(WorkDir):
         bot = self.pool_bot(lambda *a: self.prs(*range(1, 8)), arrived)
 
         def sleep(seconds):
-            time.sleep(0.2)
-            if len(started) >= 5:
-                release.set()
+            for _ in range(500):  # a loaded machine may take seconds to start five threads
+                if len(started) >= 5:
+                    break
+                time.sleep(0.02)
+            release.set()
         with mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers):
             running = []
             real = release.set

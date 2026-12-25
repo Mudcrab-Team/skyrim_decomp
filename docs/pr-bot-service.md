@@ -54,8 +54,8 @@ Only plausibility and hygiene refusals of units with one function are settled th
 
 A bot works on up to three PRs at a time unless its operator sets another number. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
 place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
-tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides the three in
-work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
+tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
+work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
@@ -63,7 +63,7 @@ and if other PRs are waiting it opens one issue that names the PR and the reason
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
 rises with it to two more than that number. Every PR at once has its own checkout on disk, and all of them share the account's
-5,000 GitHub requests an hour: raise it only on a machine whose cores and memory are mostly free with three. The third and later ones start only while the machine has room: at most twice as much load as
+5,000 GitHub requests an hour and the reviewer's own rate limit, at which all reviews pause: raise it only on a machine whose cores and memory are mostly free with three. The third and later ones start only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
