@@ -177,6 +177,12 @@ class CallerTests(Reads):
             dict(event='commented', body='x', created_at='2026-12-25T00:00:00Z', updated_at='2026-12-25T00:00:00Z')]
         self.assertEqual((listed(), self.github.paid), ([1, 2, 3], 5))
 
+    def test_claims_keeps_text_that_does_not_depend_on_the_locale(self):
+        run = mock.Mock(side_effect=self.github)
+        self.github.pages['repos/o/r/issues/7'] = {'n': 1}
+        claims.GitHub(self.folder.parent, runner=run).api('repos/o/r/issues/7')
+        self.assertEqual(run.call_args.kwargs['encoding'], 'utf-8')
+
     def test_the_bot_reads_through_it_and_reports_what_was_free(self):
         self.github = GitHub(text=False)
         self.github.pages['repos/o/r/issues/7'] = {'n': 1}

@@ -354,7 +354,8 @@ class GitHub:
             cmd += ['--body-file', '-']
 
         def call(argv):
-            return self.runner(argv, cwd=self.root, input=body, capture_output=True, text=True,
+            # The answer is kept for other runs, so it must not depend on this one's locale.
+            return self.runner(argv, cwd=self.root, input=body, capture_output=True, text=True, encoding='utf-8',
                                timeout=gh_timeout(argv))
         for attempt in range(2):
             try:
