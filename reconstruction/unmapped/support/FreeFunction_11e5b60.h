@@ -3,13 +3,9 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Function11e5b60.
 // Function11e5b60: GUESS(low); the name is our own, the body is adapted from the code the .cpp names
 // mesh, out, face, circle, corners, i, count, segment, hits, high, hit, start, direction, edge, point, found, vertices, triangles, NavTriangle, NavCrossing, NavMeshGeometry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NavmeshIntersection, BSNavmesh, Function11e78b0: from skyrim_shared/pathfinding/BSNavmesh_11e78b0.h, labelled there
+// NavmeshIntersection, BSNavmesh, Function11e78b0, BSTArray, data, StaticSingleton, Op1ea850, GetRandomNumber: from the 4 headers of main that the exposure line names, labelled there
+// CirclePoint, NavXY, FlatCircle, CircleSegment, CircleIntersections, IntersectionKind, Owner11fc6c0, Function11fc6c0, contacts, kind, radius: from Owner11fc6c0_11fc6c0.h, labelled there
 // Vertex, Triangle, Assign, RandomUpTo, SortEntries, a_entries, a_count, a_compare, a_index, a_point, a_start, a_direction, pRandom, unk00, unk06: GUESS(low)
-// CirclePoint, NavXY, FlatCircle, CircleSegment, CircleIntersections, IntersectionKind, Owner11fc6c0: from Owner11fc6c0_11fc6c0.h, labelled there
-// BSTArray, data: from bscore/BSTArray.h; StaticSingleton, Op1ea850: from leaves/StaticSingleton.h; GetRandomNumber: from skyrim_shared/actors/Actor_6cc990.h; BSNavmesh, Function11e78b0: from skyrim_shared/pathfinding/BSNavmesh_11e78b0.h; labelled there
-// Function11fc6c0, contacts, kind, radius: from unmapped/support/Owner11fc6c0_11fc6c0.h, labelled there
-// Op1ea850, StaticSingleton: from leaves/StaticSingleton.h, labelled there
-// GetRandomNumber: from skyrim_shared/actors/Actor_6cc990.h, labelled there
 #pragma once
 
 #include <cstdint>

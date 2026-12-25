@@ -6,12 +6,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x494500 BGSProcedureWait_494500::Function494500
 // CI hash: 0x494500 ?Function494500@BGSProcedureWait_494500@@UEAAXAEAUContext494500@@@Z
-// Function6e8300, Timer6e8300: from unmapped/support/FreeFunction_6e8300.h, labelled there
-// Actor, IsMoving: from skyrim_shared/actors/Actor_6aefa0.h, labelled there
-// Actor_6a6050, Function6a6050: from skyrim_shared/actors/Actor_6a6050.h, labelled there
-// Unlock4965e0, Function4965e0: from skyrim/ai/Unlock4965e0.h, labelled there
-// Character, ProcessData, process, Function6af250: from skyrim_shared/actors/Character_6af250.h, labelled there
-// Unk45c380, Function45c380: from unmapped/leaves/Unk45c380_45c380.h, labelled there
+// Function6e8300, Timer6e8300, Actor, IsMoving, Actor_6a6050, Function6a6050, Unlock4965e0, Function4965e0, Character, ProcessData, process, Function6af250, Unk45c380, Function45c380: from the 6 headers of main that the exposure line names, labelled there
 // kWaitDuration, kStopMoving, duration, stop: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kDefaultDuration, kStopSpeed: GUESS(low)
 #include "BGSProcedureWait_494500.h"

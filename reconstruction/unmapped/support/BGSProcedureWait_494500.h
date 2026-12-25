@@ -7,8 +7,7 @@
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Function494500, a_context: GUESS(low)
 // Params494500, Context494500, State494500, DataBool494500, DataFloat494500, unk00, unk08, unk18, params, flags, actor, GetPackageData, packageData, deltaTime: GUESS(low)
 // state, remainingTime, value, GetValue, parameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Character: from skyrim_shared/actors/Character_6af250.h, labelled there
-// Unk45c380: from unmapped/leaves/Unk45c380_45c380.h, labelled there
+// Character, Unk45c380: from the headers of main that the exposure line names, labelled there
 #pragma once
 
 #include <cstddef>

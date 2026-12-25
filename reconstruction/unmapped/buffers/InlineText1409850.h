@@ -3,19 +3,8 @@
 // Code origin: adapted from this project's reconstruction of 0x126ba90 (unmapped/buffers/InlineText126ba90); the constructor and members follow unmapped/buffers/HookedText_1268750.h and the append helpers unmapped/buffers/InlineText13fc280.cpp.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // InlineText1409850, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_text, a_count: GUESS(low) STANDIN
-// HookAllocator1268750: from the included header, labelled there
+// HookAllocator1268750, CheckedCopy140ba30, Copy, CountCharacters_128eb90, RecordUpdates, InlineTextShared, Reserve1268070, text1acd350, GuardedLogEmitters1, Text_1acd380, Wrap1271c50, gLogChannel_20d5024, Text_1acd328, Function128c340, Owner128c340, Function128c1a0, Function128c360, Function128c380, Function12586a0, Obj12586a0, Function12586e0, Obj12586e0: from the headers of main that the exposure line names, labelled there
 // Adapted bodies: the constructor, from HookedText (unmapped/buffers/HookedText_1268750.h); Append and AppendText, from InlineText13fc280 (reconstruction/unmapped/buffers/InlineText13fc280.cpp).
-// CheckedCopy140ba30, Copy: from unmapped/buffers/CheckedCopy140ba30.h, labelled there
-// CountCharacters_128eb90, RecordUpdates: from leaves/RecordUpdates.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
-// GuardedLogEmitters1, Text_1acd380, Wrap1271c50, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters1.h, labelled there
-// Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// Function128c340, Owner128c340: from bssystem/Owner128c340.h, labelled there
-// Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h, labelled there
-// Function128c360: from unmapped/support/FreeFunction_128c360.h, labelled there
-// Function128c380: from unmapped/support/FreeFunction_128c380.h, labelled there
-// Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
-// Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
 // blockSize, copied, heapSize, left, newLength, oldLength, wasInline: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
