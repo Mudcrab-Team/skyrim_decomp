@@ -1,8 +1,9 @@
-// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers; locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScatterTableTraits_63def0, Key_63def0, unk00, unk04, unk08: GUESS(low); stand-ins, the original types are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_6_o2.cpp:264 resembles HashKey (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"

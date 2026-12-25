@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image; locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; names of NiRefObject there, used here for an object of unknown type
 // BSScript::Stack, BSScript::Object: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names the destructors and the two count functions, the layouts are reduced to what is seen here
 // BSScript::Object::IncRef, BSScript::Object::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptObjectReference, unk00, unk08, CountedReference, AttachedReference, Attach, SharedReference630200, SharedObject630200, ReleaseSharedObject630200, VirtualCountedObject, DeleteThisObject, uiRefCount, pObject: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 resembles BSScript::Object::operator delete (operatordelete in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "MemoryManager.h"

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names; sibling symbol data and 2013 map names; CrashLogger PDB names; community headers through the included files; compared functions from the pinned image).
+// Source exposure: mixed (sibling game-code names; sibling symbol data and 2013 map names; CrashLogger PDB names; community headers through the included files; compared functions from the pinned image; locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the names are labelled below. Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
@@ -10,6 +10,8 @@
 // ScatterTableEntry, ScatterTableKeyValue, ScatterTableHeapStorage, ScatterTableScrapStorage, ScatterTableFixedStorage, ScatterTableCRCHash, ScatterTableIdentityHash, ScatterTableTextHash, KeysEqual, HashKey, HashOf, Generate, GetKey, Assign, Construct, extracted, ConditionalSetAt, TrySetAt, KeepValueFunctor, ReplaceValueFunctor: GUESS(low)
 // KeyType, ValueType, HashPolicy, StorageType, InsertResult, kKeyPresent, kTableFull, kStored, kForceCase_None, kFirstSize, kStorage, kEntries, pSentinel, pTable, pHeap, unk18: GUESS(low)
 // ScatterTableHeapStorage::Allocate, ScatterTableHeapStorage::Free, ScatterTableScrapStorage::Allocate, ScatterTableScrapStorage::Free, ScatterTableFixedStorage::Allocate, ScatterTableFixedStorage::Free: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_6_o2.cpp:264 resembles HashKey (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:232 resembles AlwaysMatchExtractValueFunctor::operator() (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "BSFixedString.h"
