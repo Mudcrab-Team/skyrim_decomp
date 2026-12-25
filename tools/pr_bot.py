@@ -1457,8 +1457,12 @@ def quota_probe(argv):
 
     GitHub counts one account's calls on more than one counter: the issue endpoints can be used up while
     `rate_limit` and the pull endpoints still show thousands left. Only the refused endpoint knows its reset.
+    None for a call whose endpoint is not known here: another one's answer would say nothing about it.
     """
-    path = next((str(a) for a in argv or () if str(a).startswith('repos/')), None)
+    names = [str(a) for a in argv or ()]
+    path = next((a for a in names if re.match(r'(repos|users|orgs|search)/', a)), None)
+    if path is None and (names[1:2] == ['run'] or names[1:2] == ['api'] and 'graphql' not in names):
+        return None
     return ['gh', 'api', '-i', path] if path else ['gh', 'api', '-i', 'graphql', '-f', 'query={viewer{login}}']
 
 
@@ -1535,8 +1539,13 @@ class GhBackoff:
             waiting = now < self.until
             if not waiting:
                 self.failures += 1
-            wait = min(named, GH_BACKOFF_BY_KIND['rate-limit'][1]) if named else (
-                first if waiting else min(first * 2 ** (self.failures - 1), cap))
+            if named is None:
+                wait = first if waiting else min(first * 2 ** (self.failures - 1), cap)
+            else:
+                # A reset that is already past (this clock runs ahead of GitHub's) must not mean no wait at all.
+                least, most = GH_BACKOFF_BY_KIND['rate-blip']
+                least = min(least * 2 ** (max(self.failures, 1) - 1), most)
+                wait = min(max(named, least), GH_BACKOFF_BY_KIND['rate-limit'][1])
             self.until = max(self.until, now + wait)
             return self.until - now
 
@@ -3941,21 +3950,24 @@ class Bot:
         retry = None
         if kind == 'rate-limit':
             try:
+                METER.call(['gh', 'api', 'rate_limit'])
                 probe = subprocess.run(['gh', 'api', 'rate_limit'], cwd=self.root, capture_output=True, timeout=20,
                                        env=env)
                 retry = rate_limit_reset(json.loads(probe.stdout), time.time()) if probe.returncode == 0 else None
             except (OSError, subprocess.SubprocessError, ValueError, AttributeError):
                 retry = None
-            if retry is None:
+            asking = quota_probe(result.args) if retry is None else None
+            if asking:
                 try:
                     # gh exits nonzero on a refusal and still prints the headers.
-                    probe = subprocess.run(quota_probe(result.args), cwd=self.root, capture_output=True, timeout=20,
+                    METER.call(asking)
+                    probe = subprocess.run(asking, cwd=self.root, capture_output=True, timeout=20,
                                            env=env)
                     retry = quota_probe_wait(probe.stdout.decode(errors='replace'), time.time())
                 except (OSError, subprocess.SubprocessError):
                     retry = None
-                if retry == 0:
-                    kind, retry = 'rate-blip', None
+                if retry == 0:  # GraphQL can refuse with status 200 and an error, which only the exit code shows
+                    kind, retry = 'rate-blip' if probe.returncode == 0 else kind, None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
     @staticmethod

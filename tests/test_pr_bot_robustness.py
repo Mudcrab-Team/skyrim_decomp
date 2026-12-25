@@ -913,6 +913,7 @@ class GhCauseTests(WorkDir):
         self.assertEqual(waits('rate-limit', 2, retry=1800), [1800, 1800])
         self.assertEqual(waits('rate-limit', 2, retry=90000), [3600, 3600])
         self.assertEqual(waits('rate-limit', 2, retry=30), [30, 30])  # a named reset is not padded to the first wait
+        self.assertEqual(waits('rate-limit', 5, retry=-25), [15, 30, 60, 120, 120])  # this clock runs ahead
         self.assertEqual(waits('rate-blip', 5), [15, 30, 60, 120, 120])
         self.assertEqual(waits('other', 3), [60, 120, 240])
         gh = pr_bot.GhBackoff(clock=lambda: 0.0)
@@ -959,8 +960,14 @@ class GhCauseTests(WorkDir):
         self.assertIn('graphql', probe)
         self.assertTrue(pr_bot.is_transient_gh_failure(error))
 
+    def test_the_probe_asks_only_an_endpoint_the_refused_call_used(self):
+        self.assertEqual(pr_bot.quota_probe(['gh', 'api', 'users/alice']), ['gh', 'api', '-i', 'users/alice'])
+        self.assertIn('graphql', pr_bot.quota_probe(['gh', 'api', 'graphql', '-f', 'query=x']))
+        self.assertIsNone(pr_bot.quota_probe(['gh', 'run', 'rerun', '5']))
+        self.assertIsNone(pr_bot.quota_probe(['gh', 'api', 'unknown']))
+
     def test_an_unreadable_answer_keeps_the_cautious_wait(self):
-        for answer in (b'', b'HTTP/2.0 403 Forbidden\r\n\r\n{}', b'HTTP/2.0 502 Bad Gateway\r\n\r\n'):
+        for answer in (b'', b'HTTP/2.0 200 OK\r\nX-Ratelimit-Remaining: 9\r\n\r\n{"errors":[]}', b'HTTP/2.0 403 Forbidden\r\n\r\n{}', b'HTTP/2.0 502 Bad Gateway\r\n\r\n'):
             with self.subTest(answer=answer):
                 error, _ = self.refused(['gh', 'pr', 'list'], subprocess.CompletedProcess(['gh'], 1, answer, b''))
                 self.assertEqual((error.kind, error.retry_after), ('rate-limit', None))
