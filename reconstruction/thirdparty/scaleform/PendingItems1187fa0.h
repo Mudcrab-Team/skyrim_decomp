@@ -1,8 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: treated as adapted (PointerArray1187fa0::Resize and PushBack) from the cited CommonLibSSE-NG bodies; the rest is original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PointerArray1187fa0::Reserve: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after GArrayDataBase::Reserve, as in the accepted thirdparty/scaleform/Arrayd50560.h
-// PendingItems1187fa0, PointerArray1187fa0, data, size, capacity, Resize, PushBack, Add, items, lock, unk000, a_heapAddress, a_newCapacity, a_newSize, a_item, holder: GUESS(low) STANDIN
+// PointerArray1187fa0::Resize, PointerArray1187fa0::PushBack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GArrayDataBase::ResizeNoConstruct and GArrayData::PushBack there
+// Adapted bodies: PointerArray1187fa0::Resize and PointerArray1187fa0::PushBack, treated as adapted: shaped like GArrayDataBase::ResizeNoConstruct and GArrayData::PushBack in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 94 and include/RE/G/GArrayData.h:47 to 51 (MIT)
+// PendingItems1187fa0, PointerArray1187fa0, data, size, capacity, Add, items, lock, unk000, a_heapAddress, a_newCapacity, a_newSize, a_item, holder: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

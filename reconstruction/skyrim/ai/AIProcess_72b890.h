@@ -44,7 +44,8 @@ public:
     void UpdateDeferredKill(Actor_72b890* a_actor, float a_elapsed);
 
 private:
-    // Leaves the deferred state; an actor that should have died meanwhile is killed now, on the player's account.
+    // Leaves the deferred state; an actor that should have died meanwhile is killed now, on the player's account. The kill
+    // may put the actor in the deferred state again, so the flag is cleared at the end.
     void EndDeferredKill(Actor_72b890* a_actor)
     {
         if (middleHigh && !middleHigh->inDeferredKill) {

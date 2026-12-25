@@ -10,7 +10,7 @@
 #include "GFxDisplayList_d3aec0.h"
 
 // Marks the characters at the lower depths that were created after a frame.
-// NOTE: original quirk: an empty entry goes to the marking too, although there is no character to mark.
+// NOTE: original quirk: an empty entry goes to the marking too, which then writes through a null pointer.
 void GFxDisplayList::MarkCharactersCreatedAfter(std::uint32_t a_frame)
 {
     const std::size_t count = size;

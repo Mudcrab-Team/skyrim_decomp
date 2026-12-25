@@ -14,6 +14,7 @@ inline ObjectList14c9a20::ObjectList14c9a20(const ObjectList14c9a20& a_objects) 
     count(a_objects.count)
 {
     if (count == 1) {
+        // The word without the tag is the pointer to the object; the tag comes back once the reference is counted.
         word = a_objects.word & ~kTagBit;
         if (object) {
             object->IncRef();

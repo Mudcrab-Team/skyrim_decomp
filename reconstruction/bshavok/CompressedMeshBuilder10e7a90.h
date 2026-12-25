@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CompressedMeshBuilder10e7a90, CompressedMesh10e7a90, MeshPart10e7a90: GUESS(low) STANDIN
-// FinishLastPart, parts, firstA0, firstB0, firstC0, first1C, countA0, countB0, countC0, count1C, arrayA0, arrayB0, arrayC0, hasExtraItems, extraItemCount, a_mesh: GUESS(low) STANDIN
+// FinishLastPart, parts, first98, firstA8, firstB8, first1C, count98, countA8, countB8, count1C, array98, arrayA8, arrayB8, hasExtraItems, extraItems, a_mesh: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -14,12 +14,12 @@
 struct MeshPart10e7a90
 {
     std::int32_t unk00;    // 00
-    std::int32_t firstB0;  // 04
-    std::int32_t countB0;  // 08
-    std::int32_t firstA0;  // 0C
-    std::int32_t countA0;  // 10
-    std::int32_t firstC0;  // 14
-    std::int32_t countC0;  // 18
+    std::int32_t firstA8;  // 04
+    std::int32_t countA8;  // 08
+    std::int32_t first98;  // 0C
+    std::int32_t count98;  // 10
+    std::int32_t firstB8;  // 14
+    std::int32_t countB8;  // 18
     std::int32_t first1C;  // 1C
     std::int32_t count1C;  // 20
 };
@@ -29,11 +29,11 @@ static_assert(sizeof(MeshPart10e7a90) == 0x24, "mesh part size");
 struct CompressedMesh10e7a90
 {
     std::uint8_t unk00[0x98];  // 00
-    hkArray<void> arrayA0;     // 98
-    hkArray<void> arrayB0;     // A8
-    hkArray<void> arrayC0;     // B8
+    hkArray<void> array98;     // 98
+    hkArray<void> arrayA8;     // A8
+    hkArray<void> arrayB8;     // B8
 };
-static_assert(offsetof(CompressedMesh10e7a90, arrayC0) == 0xB8, "third shared array offset");
+static_assert(offsetof(CompressedMesh10e7a90, arrayB8) == 0xB8, "third shared array offset");
 
 class CompressedMeshBuilder10e7a90
 {
@@ -42,9 +42,7 @@ public:
 
     std::uint8_t unk00[0xB0];             // 00
     hkArray<MeshPart10e7a90> parts;       // B0
-    std::uint8_t unkC0[0x08];             // C0
-    std::int32_t extraItemCount;          // C8
-    std::int32_t unkCC;                   // CC
+    hkArray<void> extraItems;             // C0
     bool hasExtraItems;                   // D0
 };
 static_assert(offsetof(CompressedMeshBuilder10e7a90, hasExtraItems) == 0xD0, "extra item flag offset");

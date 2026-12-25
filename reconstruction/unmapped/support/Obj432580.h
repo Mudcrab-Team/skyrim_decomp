@@ -6,7 +6,7 @@
 // Obj432580, SingletonBase432580, g_instance219e5e0: GUESS(low) STANDIN; the class is not identified
 // unk00, maxActors, unk08, unk10, unk18, unk58, unk5C, unk60: GUESS(low)
 // uiNumActorsAllowedToMorph: GUESS(low); the value of the setting that the image registers under this name
-// kFaceGenMemoryContext432580: GUESS(low); the number is the one 0x4246c0 uses, this function does not show it
+// kAssumedMemoryContext432580: GUESS(low); the number is the one 0x4246c0 uses, this function does not show it
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@ class Obj432580;
 extern Obj432580*    g_instance219e5e0;          // data at 0x219e5e0
 extern std::uint32_t uiNumActorsAllowedToMorph;  // data at 0x20b0778
 
-constexpr std::uint32_t kFaceGenMemoryContext432580 = 0x54;
+constexpr std::uint32_t kAssumedMemoryContext432580 = 0x54;
 
 // Keeps the global pointer to the only object of the class.
 class SingletonBase432580

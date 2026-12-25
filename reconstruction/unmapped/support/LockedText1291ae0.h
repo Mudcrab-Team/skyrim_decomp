@@ -12,7 +12,8 @@
 
 extern const char g_emptyText1b58020[];  // data at 0x1b58020
 
-// Holds a lock until the end of the block; a null lock is not released.
+// Holds a lock until the end of the block. Like CriticalSectionGuard in bscore/BSSmallBlockAllocator_cea9a0.h it checks
+// the pointer only when it leaves.
 class LockHolder1291ae0
 {
 public:
@@ -38,6 +39,7 @@ public:
     };
 
     // Copies the text, if it fits, and its terminator.
+    // NOTE: original quirk: the length is stored even when the text did not fit and was not copied.
     void Assign(const char* a_text, std::uint16_t a_length)
     {
         const std::uint16_t needed = a_length + 1;

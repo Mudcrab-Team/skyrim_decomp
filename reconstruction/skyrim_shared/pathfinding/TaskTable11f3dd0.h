@@ -4,6 +4,7 @@
 // TaskTable11f3dd0, TaskTableOwner11f3dd0, TaskKey11f3dd0, Task11f3dd0, TaskPtr11f3dd0, TaskMap11f3dd0, TaskResult11f3dd0, Entry: GUESS(low) STANDIN
 // SetResult, Lookup, IncRef, DecRef, refCount, result, object, key, value, capacity, sentinel, entries, lock, tasks, table, task, guard, entry, hash, a_key, a_result, a_value, a_other, old, added, a_out, unk00, unk08, unk10, unk20, unk30, unk0000: GUESS(low) STANDIN
 // HashKeyce25f0: GUESS(low)
+// TaskMap11f3dd0::Lookup: the walk along the chain resembles BSTScatterTable::do_find in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); nothing was adapted from it
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

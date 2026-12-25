@@ -12,6 +12,7 @@
 #include <cstring>
 
 // Removes a_count bytes from the start of a range of a_size bytes; what is left of the range moves down.
+// It may be used on a range that ends up empty, as the first part does when the second one is empty.
 static inline void RemoveFront(std::uint8_t* a_bytes, std::size_t a_count, std::size_t a_size)
 {
     if (a_size - a_count != 0) {

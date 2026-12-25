@@ -23,7 +23,7 @@ public:
     GASGlobalContext* globalContext;  // 00
 };
 
-// A script value that holds a function; the members are laid out as in GASValued0ea60.h.
+// A script value that holds a function; behind the type it is laid out like FunctionRef in GASPrototypeBase.h.
 class GASValued2ebe0
 {
 public:

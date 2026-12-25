@@ -18,7 +18,7 @@ bool AreSameElementsca3710(const hkArray<VertexElementca3710>& a_left, const hkA
         const VertexElementca3710* const left = a_left._data;
         const VertexElementca3710* const right = a_right._data;
         int                              i = 0;
-        // The size was checked above, so the loop tests its end last; a for loop there gives other code.
+        // There is at least one element, so the loop tests its end last.
         do {
             if (left[i].unk04 != right[i].unk04 || left[i].unk06 != right[i].unk06 || left[i].unk00 != right[i].unk00 ||
                 left[i].unk08 != right[i].unk08 || left[i].unk0C != right[i].unk0C) {

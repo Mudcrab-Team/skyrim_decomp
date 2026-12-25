@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: declared in skyrim_shared/actors/Array76b060_76b060.h
-// SortedItemArray_452e90, ItemArray452e90, Insert, FindPlace, OpenGap, Fill, IsGreater, Compare, a_item, a_left, a_right, a_index, a_count: GUESS(low) STANDIN
+// SortedItemArray_452e90, ItemArray452e90, Insert, FindPlace, OpenGap, Fill, IsGreater, Compare, a_item, a_left, a_right, a_index, a_count, item, i: GUESS(low) STANDIN
 // ObjectListItem, IAITarget, IPackageData: EXE_RTTI
 // key, value, unk10, unk18, unk20, unk2C, ItemOrder452e90, ItemOrder452fb0: GUESS(low) STANDIN
 // ArrayBase452e90, Function0ce0ab0, a_functor, a_data, a_capacity, a_elementSize, count: GUESS(low) STANDIN
@@ -10,6 +10,7 @@
 #pragma once
 
 #include <cstdint>
+#include <new>
 
 #include "../skyrim_shared/actors/Array76b060_76b060.h"
 
@@ -50,7 +51,8 @@ struct ItemOrder452e90
     }
 };
 
-// A second order that compares in the same way.
+// A second order that compares in the same way. What it stands for is not known; the image has the insertion twice, with
+// the same code.
 struct ItemOrder452fb0 : ItemOrder452e90
 {
 };
@@ -70,9 +72,15 @@ template <class T>
 class ItemArray452e90
 {
 public:
-    // Builds a copy of a_item in each of a_count places from a_index on.
-    // noexcept: a guess; the exception data of both compared callers has no entry for this call.
-    void Fill(std::uint32_t a_index, std::uint32_t a_count, const T& a_item) noexcept;  // callee at 0x4529c0
+    // Builds a copy of a_item in each of a_count places from a_index on. The compiler leaves it out of line for items of
+    // this size; the two compared functions call it.
+    void Fill(std::uint32_t a_index, std::uint32_t a_count, const T& a_item)  // callee at 0x4529c0
+    {
+        T* item = data + a_index;
+        for (std::uint32_t i = 0; i < a_count; ++i, ++item) {
+            new (item) T(a_item);
+        }
+    }
 
     T*              data;      // 00
     std::uint32_t   capacity;  // 08

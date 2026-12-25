@@ -14,6 +14,7 @@ bool BSNavmesh_11e0a80::HasPortalTo(const BSNavmeshInfo_11e0a80* a_info) const
     const std::uint32_t count = triangles.size;
     bool found = false;
     for (std::uint32_t i = 0; i < count && !found; ++i) {
+        // A mesh numbers its triangles with 16 bits.
         const Triangle11e0a80& triangle = triangles[static_cast<std::uint16_t>(i)];
         if (triangle.flags & kEdgeFlags) {
             for (int edge = 0; edge < 3 && !found; ++edge) {

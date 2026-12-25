@@ -11,10 +11,10 @@
 void CompressedMeshBuilder10e7a90::FinishLastPart(const CompressedMesh10e7a90* a_mesh)
 {
     MeshPart10e7a90& part = parts._data[parts._size - 1];
-    part.countB0 = a_mesh->arrayB0._size - part.firstB0;
-    part.countA0 = a_mesh->arrayA0._size - part.firstA0;
-    part.countC0 = a_mesh->arrayC0._size - part.firstC0;
+    part.countA8 = a_mesh->arrayA8._size - part.firstA8;
+    part.count98 = a_mesh->array98._size - part.first98;
+    part.countB8 = a_mesh->arrayB8._size - part.firstB8;
     if (hasExtraItems) {
-        part.count1C = extraItemCount - part.first1C;
+        part.count1C = extraItems._size - part.first1C;
     }
 }

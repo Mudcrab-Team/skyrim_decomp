@@ -33,7 +33,7 @@ public:
         shadowColor(0),
         defaultShadowColor(0)
     {
-        shadowFlags2 = 0;  // in the body, as the followed constructor does
+        shadowFlags2 = 0;  // the place of this statement is a guess
     }
 
     std::uint8_t  blurX;               // 10

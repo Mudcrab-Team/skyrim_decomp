@@ -14,6 +14,7 @@ namespace
 // The error number WinHTTP uses for a cancelled operation.
 constexpr std::int32_t kErrorCancelled = 12017;
 constexpr long kStateCancelled = 2;
+// The library's result for a cancelled operation; what its parts mean is not known.
 constexpr std::uint64_t kResultCancelled = 0x200000000000B;
 }
 

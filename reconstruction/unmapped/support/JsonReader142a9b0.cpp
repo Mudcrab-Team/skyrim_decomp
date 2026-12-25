@@ -24,6 +24,5 @@ JsonValue142a9b0 JsonReader142a9b0::Find(const char* a_key) const
     JsonNode142a9b0 node;
     JsonLookup142a9b0(document->root, a_key, &node);
     JsonValue142a9b0 value(node);
-    // Moved out explicitly: the function builds the value on its own and then hands it over.
     return std::move(value);
 }
