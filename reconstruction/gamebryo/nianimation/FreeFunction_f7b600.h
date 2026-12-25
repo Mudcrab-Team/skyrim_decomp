@@ -5,6 +5,7 @@
 // Functionf7b600, value, translationHandle, rotationHandle, scaleHandle: GUESS(low)
 // NiPoint3, NiQuaternion, NiQuatTransform: from gamebryo/nianimation/NiQuatTransform_f7b600.h, labelled there
 // NiBSplineInterpolatorBasef7a600: from gamebryo/nianimation/NiBSplineFloatInterpolator_f7a600.h, labelled there
+// MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // a_size: GUESS(low) STANDIN; placeholder names
 #pragma once
 

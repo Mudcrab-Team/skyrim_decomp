@@ -9,6 +9,18 @@
 // UserEvents::leftEquip, UserEvents::rightEquip, UserEvents::toggleFavorite, UserEvents::favorites, UserEvents::hotkey1, UserEvents::hotkey2, UserEvents::hotkey3, UserEvents::hotkey4, UserEvents::hotkey5, UserEvents::hotkey6, UserEvents::hotkey7, UserEvents::hotkey8, UserEvents::quickInventory, UserEvents::quickMagic, UserEvents::quickStats, UserEvents::quickMap, UserEvents::toggleCursor: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::wait, UserEvents::click, UserEvents::mapLookMode, UserEvents::equip, UserEvents::dropItem, UserEvents::rotate, UserEvents::nextFocus, UserEvents::previousFocus, UserEvents::setActiveQuest, UserEvents::placePlayerMarker, UserEvents::xButton, UserEvents::yButton, UserEvents::chargeItem, UserEvents::unk318, UserEvents::playerPosition, UserEvents::localMap, UserEvents::localMapMoveMode: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::itemZoom: GUESS(low); each is named after the text it holds or by its offset
+// kText_1803ad8, kText_1817278, kText_1845408, kText_184cb30, kText_184d268, kText_1856148, kText_1856154, kText_185615c, kText_185a718: GUESS(low)
+// kText_1862b8c, kText_18a7a18, kText_18a7aa8, kText_18a9e84, kText_18ab6b0, kText_191e610, kText_191e620, kText_1935188, kText_1970d20: GUESS(low)
+// kText_1971b08, kText_19782c8, kText_197cef0, kText_19872c8, kText_1a275e0, kText_1a275f0, kText_1a27600, kText_1a27618, kText_1a27628: GUESS(low)
+// kText_1a27638, kText_1a27648, kText_1a27658, kText_1a27660, kText_1a2766c, kText_1a27678, kText_1a27690, kText_1a276a0, kText_1a276a8: GUESS(low)
+// kText_1a276b0, kText_1a276c0, kText_1a276d4, kText_1a276e0, kText_1a276ec, kText_1a276f8, kText_1a27708, kText_1a27718, kText_1a27720: GUESS(low)
+// kText_1a27728, kText_1a27738, kText_1a27748, kText_1a27758, kText_1a27768, kText_1a27778, kText_1a27788, kText_1a277a0, kText_1a277b8: GUESS(low)
+// kText_1a277c0, kText_1a277d0, kText_1a277e0, kText_1a277f0, kText_1a27800, kText_1a27810, kText_1a27820, kText_1a27830, kText_1a27840: GUESS(low)
+// kText_1a27850, kText_1a27858, kText_1a27860, kText_1a27868, kText_1a27870, kText_1a27878, kText_1a27880, kText_1a27888, kText_1a27890: GUESS(low)
+// kText_1a278a0, kText_1a278b0, kText_1a278c0, kText_1a278d0, kText_1a278e0, kText_1a278f0, kText_1a27900, kText_1a27910, kText_1a27920: GUESS(low)
+// kText_1a27938, kText_1a27940, kText_1a27948, kText_1a27958, kText_1a27968, kText_1a27978, kText_1a27990, kText_1b54438, kText_1b54440: GUESS(low)
+// kText_1b54478, kText_1b54480, kText_1b54488, kText_1b54490, kText_1b54498, kText_1b544a0, kText_1b544a8, kText_1b544b0, kText_1b544bc: GUESS(low)
+// kText_1b544c8, kText_1b54550, kText_1b54570: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 

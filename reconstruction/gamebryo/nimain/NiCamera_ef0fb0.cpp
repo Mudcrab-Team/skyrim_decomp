@@ -1,4 +1,4 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations; community declarations from CommonLibSSE-NG, CrashLogger PDB names).
+// Source exposure: mixed (local pinned-image analysis and labelled declarations; community declarations through gamebryo/nimain/NiCamera_152e220.h, labelled there, CrashLogger PDB names).
 // Code origin: adapted from this project's reconstruction of 0xef1180 (gamebryo/nimain/NiCamera_ef1180.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0xef1180.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

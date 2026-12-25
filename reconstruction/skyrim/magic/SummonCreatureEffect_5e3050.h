@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonCreatureEffect: EXE_RTTI
 // SummonCreatureEffect::unkB8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_other, SummonPlace, position, direction, unk18, SummonCreatureEffect::place, ::unkB0, ::unkBA, g_zeroPoint331c458, CreateSummonCreatureEffect_5e3050, a_caster, a_source, a_item: GUESS(low)
+// SummonPlace, position, direction, unk18, SummonCreatureEffect::place, ::unkB0, ::unkBA, g_zeroPoint331c458, CreateSummonCreatureEffect_5e3050, a_caster, a_source, a_item: GUESS(low)
 // NiPoint3: from gamebryo/nianimation/NiQuatTransform_f7b600.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
