@@ -24,7 +24,7 @@ std::int32_t hkArrayStreamWriter::Seek(std::int32_t a_offset, Whence a_whence)
     }
     if (place >= 0) {
         if (place > chars->_size) {
-            SetSizeAndFill(*chars, place + 1, '\0');
+            SetSizeAndFill(*chars, place + 1, char());
             chars->_size = place;  // the last zero is not counted
         }
         offset = place;
