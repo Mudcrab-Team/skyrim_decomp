@@ -4,11 +4,11 @@
 // hkTrackerTypeLayout, hkTrackerLayoutHandler, hkTrackerArrayLayoutHandler, hkTrackerRefPtrLayoutHandler, hkTrackerStringPtrLayoutHandler, hkTrackerStringMapLayoutHandler: EXE_RTTI
 // hkTrackerLayoutCalculator, hkTrackerTypeTreeCache: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // hkReferencedObject_ac6040: STANDIN GUESS(low); hkReferencedObject with the inline constructor the shared header leaves out
-// hkTrackerMember, hkTrackerBlock, hkTrackerArrayView, HandlerSlot05: GUESS(low) STANDIN
-// CreateLayout, AppendBlocks, Set, AddMember, SizeOf, NewNode, ParseType, FindBlock: GUESS(low); named for what the compared code does with them
-// type, offset, size, name, flags, members, parents, alignment, unk3C, fullScan, unk10, nodeCache, count, data, start, byteCount, unk0C, kPointerSize, kUnknownSize, kPointerType: GUESS(low)
+// hkTrackerMember, hkTrackerBlock: GUESS(low) STANDIN
+// CreateLayout, AppendBlocks, Set, AddMember, SizeOf, NewNode: GUESS(low); named for what the compared code does with them
+// type, offset, size, name, flags, members, parents, alignment, unk3C, fullScan, unk10, nodeCache, count, data, start, byteCount: GUESS(low)
 // g_name19bf378, g_name19bf3d4, g_name19c070c, g_name19c0718, g_name19c0760, g_name19c07a0, g_havokHeap20bce08: GUESS(low); type and member names and the heap of Havok's arrays, named by address; the merged unmapped/support/Global20bce08.h declares the heap as Global20bce08::unk
-// a_type, a_size, a_fullScan, a_name, a_offset, a_calculator, a_layout, a_tracker, a_object, a_blocks, a_cache, a_kind, a_address: GUESS(low)
+// a_type, a_size, a_fullScan, a_name, a_offset, a_calculator, a_layout, a_tracker, a_object, a_blocks, a_cache: GUESS(low)
 #pragma once
 
 #include <cstddef>
