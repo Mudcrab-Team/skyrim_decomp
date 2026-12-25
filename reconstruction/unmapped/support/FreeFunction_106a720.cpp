@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; the pinned image listing; fo4-pdb symbol names).
+// Source exposure: mixed (the pinned image listing; bscore/MemoryManager.h labelled there; fo4-pdb symbol names).
 // Code origin: adapted from this project's reconstruction of 0x14fd90 (reconstruction/unmapped/support/FreeFunction_14fd90.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: adapted from this project's reconstruction of 0x14fd90 (reconstruction/unmapped/support/FreeFunction_14fd90.cpp).
 // 0x106a720 Function106a720
 // CI hash: 0x106a720 ?Function106a720@@YAXPEAUScatterTable106a720@@@Z
-// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in bscore/MemoryManager.h
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 #include "FreeFunction_106a720.h"
 
 // Doubles the hash table and reinserts every used entry.
