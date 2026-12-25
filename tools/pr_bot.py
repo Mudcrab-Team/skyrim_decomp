@@ -11131,8 +11131,14 @@ def open_fault_issue(bot, url):
 
     A failure of GitHub or of the sign-in is raised: it says nothing about the issue, so the next try asks again."""
     try:
-        if bot.gh_json('issue', 'view', url, '-R', REPOSITORY, '--json', 'state')['state'] == 'OPEN':
-            return True
+        state = bot.gh_json('issue', 'view', url, '-R', REPOSITORY, '--json', 'state')['state']
+    except GhFailure as exc:
+        if exc.kind != 'client':  # only a deleted or unknown issue; gh's offline text is `other`
+            raise
+        return False
+    if state == 'OPEN':
+        return True
+    try:
         bot.run(['gh', 'issue', 'reopen', url, '-R', REPOSITORY])
     except GhFailure as exc:
         if exc.kind not in ('client', 'other'):

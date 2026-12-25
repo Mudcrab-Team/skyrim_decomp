@@ -1279,8 +1279,10 @@ class PoolTests(WorkDir):
                 shutil.rmtree(self.work, ignore_errors=True)
                 self.assertEqual(self.announced(saved, **kw)[0], [])
 
-    def stuck_on(self, number, fault, state='OPEN', reopen=None):
-        """The `gh issue` verbs and bodies of one `announce_fault` for PR `number`, with an issue in `state`."""
+    def stuck_on(self, number, fault, state='OPEN', reopen=None, view=None, ledger=None):
+        """The `gh issue` verbs and bodies of one `announce_fault` for PR `number`, with an issue in `state`.
+
+        `view` is the kind `gh issue view` fails with; `ledger` blocks the head, whose ledger words the fault so."""
         calls = []
 
         def run(argv, **kw):
@@ -1288,10 +1290,17 @@ class PoolTests(WorkDir):
             if argv[2] == 'reopen' and reopen:
                 raise pr_bot.GhFailure('refused', reopen)
             return subprocess.CompletedProcess(argv, 0, f'https://example.test/issues/{number}\n'.encode(), b'')
+
+        def gh_json(*a):
+            if view:
+                raise pr_bot.GhFailure('view failed', view)
+            return dict(state=state)
         bot = mock.Mock(dry_run=False, work=self.work, login='op', code_sha='c' * 40, run=run,
-                        gh_json=lambda *a: dict(state=state), publishable_error=str)
+                        gh_json=gh_json, publishable_error=str)
         saved = pr_bot.State(self.work / 'state', number, f'{number:040x}')
-        saved.set('failure', dict(signature=fault, count=pr_bot.FAILURE_THRESHOLD))
+        saved.set('failure', dict(signature=ledger or fault, count=pr_bot.FAILURE_THRESHOLD))
+        if ledger:
+            saved.set('blocked', 'bot-error')
         with contextlib.redirect_stdout(io.StringIO()):
             pr_bot.announce_fault(bot, dict(number=number, headRefOid=f'{number:040x}'), saved, fault, [1])
         return calls
@@ -1318,6 +1327,26 @@ class PoolTests(WorkDir):
         calls = self.stuck_on(3, 'Stop: no disk', 'CLOSED', reopen='other')
         self.assertEqual([c[0] for c in calls], ['reopen', 'create'])
         self.assertIn('Filed before as https://example.test/issues/2', calls[1][1])
+
+    def test_a_view_that_fails_files_no_second_issue(self):
+        self.stuck_on(2, 'Stop: no disk')
+        for kind in ('other', 'network'):
+            with self.subTest(kind), self.assertRaises(pr_bot.GhFailure):
+                self.stuck_on(3, 'Stop: no disk', view=kind)
+        calls = self.stuck_on(3, 'Stop: no disk', view='client')  # the issue was deleted
+        self.assertEqual([c[0] for c in calls], ['create'])
+
+    def test_task_names_numbers_and_paths_do_not_make_another_fault(self):
+        fault = 'HostFailure: compare of {} failed (exit {}) in {}: locked; see the log'
+        self.stuck_on(2, fault.format('prbot-2-1a2b3c4d-3', 1, 'C:\\work\\a'))
+        calls = self.stuck_on(3, fault.format('prbot-3-deadbeef-3', 2, '/srv/other/run'))
+        self.assertEqual([c[0] for c in calls], ['edit'])
+
+    def test_a_blocked_head_is_the_same_fault_as_its_ledger_words(self):
+        ledger = 'HostFailure: compare failed (exit 2)'
+        self.stuck_on(2, ledger)
+        calls = self.stuck_on(3, 'HostFailure: the verifier log says more', ledger=ledger)
+        self.assertEqual([c[0] for c in calls], ['edit'])
 
     def test_errors_that_take_turns_are_counted_too(self):
         record = None
