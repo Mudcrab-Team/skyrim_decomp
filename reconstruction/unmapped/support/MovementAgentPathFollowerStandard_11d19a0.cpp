@@ -9,14 +9,14 @@
 // kNodeFlag10_11d19a0: GUESS(low); name chosen here, it says the bit
 #include "MovementAgentPathFollowerStandard_11d19a0.h"
 
-// Returns 0 without a path, a request or a positive goal radius. Otherwise returns the parameter the path search finds for the goal radius less 1;
-// when the search fails, 0 if the first node is within that radius of the goal, else the last node's parameter.
 namespace
 {
     // The bit of a path node's flags that is tested here; its meaning is not known.
     constexpr std::uint8_t kNodeFlag10_11d19a0 = 0x10;
 }
 
+// Returns 0 without a path, a request or a positive goal radius. Otherwise returns the parameter the path search finds for the goal radius less 1;
+// when the search fails, 0 if the first node is within that radius of the goal, else the last node's parameter.
 float MovementAgentPathFollowerStandard_11d19a0::ComputePointOnGoalRadiusParameter() const
 {
     float fpointOnRadiusParameter = 0.0f;

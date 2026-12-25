@@ -1,8 +1,8 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; gamebryo/nianimation/NiPathController_f83060.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; gamebryo/nianimation/NiPathController_f83060.h and unmapped/support/PathVector_f66680.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiPathController, Functionf84370, pathData, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
-// PositionDerivative_f84370, PathSpeed_f84370: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// PathSpeed_f84370: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // At, x, y, z, m_pkKeys, m_eType, m_ucKeySize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiPosData_f84370: STANDIN GUESS(low); partial view of NiPosData (gamebryo/nianimation/NiPathController_f83060.h), which lacks the keys, the key type and the key size
 // NiPosKey_f84370: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
