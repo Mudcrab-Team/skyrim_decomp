@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:566
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fdaf0.cpp:1
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/Sky.h:270 (name only)
 // TES, Sky, Mode, Flags, sky, worldSpace, mode, flags, extLightingOverride, BGSLightingTemplate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNone, kInterior, kSkyDomeOnly, kFull, kHideSky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lightingTemplate, cellFlags, kIsInteriorCell, kShowSky, kUseSkyLighting: GUESS(low) STANDIN; the community headers use these names for the same members of the full class
-// ParticleObjectCache, AddTemporaryParticleObjectToCache, spModel, pspClones, pNext, pParticleCacheHead, SetMode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ParticleObjectCache, AddTemporaryParticleObjectToCache, spModel, pspClones, pNext, pParticleCacheHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SetMode: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Clone: GUESS(low) STANDIN; the community headers use these names for the same members of the full class
 // NiRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in gamebryo/nimain/NiPointer.h
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/MemoryManager.h

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_9_f2.cpp:6
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140099fa0.cpp:1
+// Adapted bodies: SetLinearVelocity of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // ExtraDataList, SetWaterCurrentLinearVelocity, SetWaterCurrentAngularVelocity, GetWaterCurrentActionArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, g_pointOrigin331c458: declared in gamebryo/nimain/NiPoint3_f23b90.h
 // BSCurrent, Velocities, SetVel, Action, TYPE, LINEAR, SetLinearVelocity, ActionArray, GetFirstActionOfType, Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

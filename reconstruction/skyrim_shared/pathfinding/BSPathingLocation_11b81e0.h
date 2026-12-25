@@ -2,12 +2,14 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73
-// Adapted bodies: none; the body of DecRef is written for this view.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f2.cpp:8 (name only)
+// Adapted bodies: DecRef of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // BSPathingStreamRead, ReadFloat, ReadDouble, ReadInt64, ReadUInt, ReadInt, ReadUShort, ReadShort, ReadByte, ReadChar, ReadBool, DoReadNumericID, ReadNumericID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingCell, IsValid, GetNavMeshInfoFixID, GetNavMeshInfo, BSPathing, FindNavMeshInfoForCell, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSNavmeshInfoMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot08, Slot09, IsCompatible, refCount: GUESS(low) STANDIN
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot08, Slot09, refCount: GUESS(low) STANDIN
+// IsCompatible: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetPathingCell, ReadPathingCell11b8ac0, kNoTriangle, bsNavmeshInfoMapInstance, g_navmeshInfoSource31ec8d8: GUESS(low) STANDIN
 // unk0C, unk2C, a_stream, a_value, a_resolved, a_place, a_formID, a_other: GUESS(low) STANDIN

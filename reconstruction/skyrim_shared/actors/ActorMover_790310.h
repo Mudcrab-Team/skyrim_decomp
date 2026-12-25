@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_f_f4.cpp:6
 // ActorMover, SetStaticPath, MovementControllerNPC, pActor, IMovementPathFollowing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, BSPathingSolution, SetActorAvoidanceParametersNoActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MakeSimpleRequestFromPath: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
+// MakeSimpleRequestFromPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor790310, BSPathing790310, FollowPath, QueryInterface, MovementInterfaceKey, g_pathFollowingKey3350980, g_pathing31ec8d8, UnkNN, QMovementControllerNPC: GUESS(low) STANDIN
 #pragma once
 

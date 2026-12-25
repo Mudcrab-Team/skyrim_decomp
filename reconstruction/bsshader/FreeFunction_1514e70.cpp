@@ -15,6 +15,7 @@ bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller15
     OccluderItem1514e70* item = g_shadowSceneNode20d68b0->portalGraph->firstOccluder;
     while (item && visible)
     {
+        // The place of the occluder is kept, so that the walk can step on before the occluder is read.
         Occluder1514e70*& entry = item->occluder;
         item = item->next;
         Occluder1514e70* occluder = entry;

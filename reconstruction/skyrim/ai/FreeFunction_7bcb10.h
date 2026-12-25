@@ -2,6 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_7_f4.cpp:169
+// Adapted bodies: the members of ScopedRefPtr of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // ScopedRefPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function7bcb10, ref: GUESS(low) STANDIN
 #pragma once

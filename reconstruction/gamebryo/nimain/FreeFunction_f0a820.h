@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_6_f2.cpp:99
 // Quaternionf0a820, Exponentialf0a820, SineAndCosine, w, x, y, z: GUESS(low) STANDIN
+// a_w, a_x, a_y, a_z, a_angle, a_sine, a_cosine, a_quaternion: GUESS(low) STANDIN
 #pragma once
 
 #include <math.h>

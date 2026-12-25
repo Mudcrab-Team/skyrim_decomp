@@ -2,6 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_2_o2.cpp:233
+// Adapted bodies: GetFileCount with its helpers CountElements and CountFiles, and GetParentWorld of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // TESWorldSpace, TESObjectCELL, FindLandDataInFile, FindCellInFile, GetFileCount, GetParentWorld: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESFile, GetFile, sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in skyrim_shared/forms/TESForm_1e5ae0.h
 // Duplicate, fileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in skyrim_shared/forms/TESFile_1cbfe0.h

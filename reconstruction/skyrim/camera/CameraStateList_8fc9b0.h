@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_0_o2.cpp:10
 // TESCameraState: EXE_RTTI
-// CameraStateList, RemoveRange8fc9b0, ReleaseStates, StatePointer, kInlineCount, capacity, isInline, data, heap, local, count, unk04, unk74, GetData: GUESS(low) STANDIN
+// CameraStateList, RemoveRange8fc9b0, ReleaseStates, StatePointer, kInlineCount, capacity, isInline, data, heap, local, count, unk04, unk74: GUESS(low) STANDIN
+// GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Adapted bodies: GetData of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #pragma once
 
 #include <cstddef>

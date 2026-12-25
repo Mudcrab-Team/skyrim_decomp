@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_d_f2.cpp:168
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_e_f2.cpp:8
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_4_f2.cpp:100
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp (names only)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiAnimationKey.h:21 (names only)
 // Adapted bodies: KeyAt, from the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // NiAnimationKey, KeyType, NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES, m_fTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiFloatKey, NiBoolKey, m_fValue, m_bBool, GetBool, GenInterp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

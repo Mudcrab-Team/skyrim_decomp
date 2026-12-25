@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 // BSPlatform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAsyncRequestBase12b2020, a_other, result, id, name, flag: GUESS(low) STANDIN; a view of BSAsyncRequestBase
-// RequestResult12b3440, unk00: GUESS(low) STANDIN; its destructor is declared without an address, since nothing here calls it
+// RequestResult12b3440, unk00: GUESS(low) STANDIN
 // MovedName12b2020: GUESS(low) STANDIN; the move constructor of BSFixedString
 #pragma once
 
@@ -16,7 +16,8 @@ struct RequestResult12b3440
     // Takes over the contents of the other result.
     // noexcept: the exception data of this constructor itself (0x12b3440) marks it as a function that lets no exception out.
     RequestResult12b3440(RequestResult12b3440&& a_other) noexcept;  // callee at 0x12b3440
-    ~RequestResult12b3440();
+    // Also gives the contents back when the move of the name, which follows in the constructor below, throws.
+    ~RequestResult12b3440();  // callee at 0x1281f80
 
     std::uint64_t unk00[5];  // 00
 };

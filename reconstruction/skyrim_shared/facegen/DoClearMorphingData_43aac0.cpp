@@ -7,4 +7,6 @@
 // CI hash: 0x43aac0 ??$TraverseScenegraphGeometries@VDoClearMorphingData@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoClearMorphingData@@@Z
 // Adapted bodies: TraverseScenegraphGeometries and the visitor follow the cited segment of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "DoClearMorphingData_43aac0.h"
+
+// The walk that takes the morphing data off every geometry below an object.
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>(NiAVObject* a_object, DoClearMorphingData& a_visitor);

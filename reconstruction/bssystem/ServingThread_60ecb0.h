@@ -6,6 +6,7 @@
 // BSThread, BSEventFlag, WaitForSingleObjectEx, bShutDown, bProcessing, bRunning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // newWork, workDone: CRASHLOGGER_PDB(59818@2026.10.24)
 // Reset, g_jobLists3220a78, singletonBase, hEvent, unk00, unk08, unk68, state: GUESS(low) STANDIN
+// a_argument, a_parent, a_wait, a_handle, a_milliseconds, a_alertable: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

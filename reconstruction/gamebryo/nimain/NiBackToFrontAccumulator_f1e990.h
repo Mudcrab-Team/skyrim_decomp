@@ -6,6 +6,7 @@
 // itemsList, numItems, maxItems, items, depths, currItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAccumulator: CRASHLOGGER_PDB(59818@2026.10.24); declared in NiAccumulator_f1eda0.h
 // GeometryListf1e990, head, tail, count: GUESS(low) STANDIN
+// a_left, a_right: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_8_f2_mnipoint3ops-nipoint3.cpp:9
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140930000_c_f2.cpp:6
+// Adapted bodies: CalculateSupport of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // CombatMathUtilities, Sphere, CalculateIntersection, CalculateSupport, Center, fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QCenter, QRadius: GUESS(low) STANDIN; read-only accessors in the style of the shapes of the included header
 #pragma once

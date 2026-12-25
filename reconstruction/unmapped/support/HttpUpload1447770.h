@@ -5,7 +5,7 @@
 // Adapted bodies: GetChunk and GetChunkCount follow the cited sibling.
 // HttpUpload1447770, SendNextChunk, RequestBody1447770, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low) STANDIN
 // GetData, GetSize, GetChunk, GetChunkCount, a_chunk, kChunkSize, unk00, unk48, unk70, unk78, body, request, lastError, chunk: GUESS(low) STANDIN
-// Function1446a90, a_upload: GUESS(low) STANDIN; as in FreeFunction_1446a90.h
+// Function1446a90, a_upload: GUESS(low) STANDIN; the function of FreeFunction_1446a90.h, declared here for the view of this unit instead of the HandleState1446a90 used there
 // WinHttpWriteData, GetLastError, a_request, a_buffer, a_size, a_written: GUESS(low); the system's own functions
 #pragma once
 

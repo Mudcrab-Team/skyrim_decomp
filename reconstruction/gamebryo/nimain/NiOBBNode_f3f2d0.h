@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_3_o2.cpp:314
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_5_o2.cpp:234
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niobbnode.cpp:28
+// Adapted bodies: HasChildren of momusdigital/fnv_decomp@2b07cb3e (CC0-1.0).
 // NiOBBNode, NiOBBLeaf, HasChildren: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TestCollision, FindCollisions, FindIntersections: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_box, m_pLeft, m_pRight, m_uiChangeStamp: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

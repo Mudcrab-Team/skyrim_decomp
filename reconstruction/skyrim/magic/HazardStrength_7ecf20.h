@@ -2,7 +2,8 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_a_o2.cpp:693
-// BGSHazard, BGSHazardData, limit, radius, lifetime, imageSpaceRadius, targetInterval, flags, kInheritDuration, kInheritRadius: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSHazard, BGSHazardData, limit, radius, lifetime, imageSpaceRadius, targetInterval, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// kInheritDuration, kInheritRadius: CRASHLOGGER_PDB(59818@2026.10.24); masks there, turned into bit numbers here
 // Function261fb0: GUESS(low) STANDIN; named as in the merged unit that holds it
 // TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // HazardStrength, SetFromSpell7ecf20, hazard, unk08, magnitude: GUESS(low) STANDIN

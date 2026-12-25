@@ -2,6 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_a_o2.cpp:925
+// Adapted bodies: IsActive of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // MovementHandlerAgentStairsHelper, IsActive, owner, bhkCharacterController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function10542b0, speed, g_minThreshold_793eb0: GUESS(low) STANDIN; named as in the merged units that hold them
 // Function7a67b0, StairsAgent7a67b0, StairsHandler7a67b0, StairsMovement7a67b0, StairsOwner7a67b0, FlagInterface7a67b0, QueryInterface7a67b0, GetInterface, Query, SetFlag: GUESS(low) STANDIN

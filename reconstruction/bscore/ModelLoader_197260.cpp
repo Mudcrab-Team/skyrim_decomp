@@ -26,6 +26,7 @@ FilenameList* ModelLoader::CopyFilenameList(FilenameList* a_source, FilenameList
         const std::size_t size = std::strlen(name) + 1;
         char* copy = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
         strcpy_s(copy, size, name);
+        // NOTE: original quirk, the block is tested only after the name was copied into it.
         if (copy)
         {
             if (target->item)

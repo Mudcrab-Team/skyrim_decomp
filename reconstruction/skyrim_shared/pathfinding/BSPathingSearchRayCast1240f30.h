@@ -2,11 +2,11 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_6_f2.cpp:7
-// Adapted bodies: Smaller and Larger follow the cited sibling.
-// BSNavmeshEdgeLocation, mesh, triangle, edge, point: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSPathingSearchRayCast1240f30, ComputeBounds, startLocation, goalLocation, unk68, unk70, boundsMin, boundsMax, unk8C: GUESS(low) STANDIN; a partial view of BSPathingSearchRayCast
+// Adapted bodies: Smaller, Larger and EdgeAt follow the cited sibling.
+// BSNavmeshEdgeLocation, mesh, triangle, edge, point, ComputeBounds, startLocation, goalLocation, boundsMin, boundsMax, Smaller, Larger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingSearchRayCast1240f30, unk68, unk70, unk8C: GUESS(low) STANDIN; a partial view of BSPathingSearchRayCast
 // BSTArray, BSPathingLocation, NiPoint3: declared in BSPathingLocation_11b81e0.h
-// Smaller, Larger, EdgeAt, unk0A, unk14, unk24, a_a, a_b, a_edges, a_index: GUESS(low) STANDIN
+// EdgeAt, unk0A, unk14, unk24, a_a, a_b, a_edges, a_index: GUESS(low) STANDIN
 // Adapted bodies: Smaller, Larger are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:25431
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:16

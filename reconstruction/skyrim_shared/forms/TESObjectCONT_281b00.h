@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140330000_9_o2.cpp:93
 // TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, REFR_LOCK, Actor, AsActor, gActor31df300: declared in skyrim_shared/actors/Actor_694720.h and skyrim_shared/refs/TESObjectREFR_532c50.h
-// CanBeOpenedBy, HasItem281b00, g_lockpick31df2b0, a_reference, a_opener, a_checkLockpicks: GUESS(low) STANDIN
+// HasItem281b00: GUESS(low) STANDIN; a free-function view of the member function that skyrim_shared/actors/Character_68be80.cpp holds
+// CanBeOpenedBy, g_lockpick31df2b0, a_reference, a_opener, a_checkLockpicks: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 

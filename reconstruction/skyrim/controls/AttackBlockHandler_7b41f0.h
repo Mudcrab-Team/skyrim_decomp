@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_o2.cpp:6
 // AttackBlockHandler, HandlePowerAttacks, POWER_ATTACK_STATE, POWER_ATTACK_STATE_1, POWER_ATTACK_STATE_2, POWER_ATTACK_STATE_3, eCheckForPowerAttack, uiNumPowerAttacks, pInitialDelay, pSubsequentDelay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerControls, DoAction, DEFAULT_OBJECT, ActionInput, ACTIONPRIORITY, ACTIONPRIORITY_2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_playerControls31a5698, FloatSetting7b41f0, value, unk00, unkA4, unkB8, ACTION_POWER_ATTACK, ACTION_POWER_ATTACK_1, ACTION_POWER_ATTACK_2, ACTION_POWER_ATTACK_3: GUESS(low) STANDIN
+// g_playerControls31a5698, FloatSetting7b41f0, value, unk00, unkA4, unkB8: GUESS(low) STANDIN
+// ACTION_POWER_ATTACK, ACTION_POWER_ATTACK_1, ACTION_POWER_ATTACK_2, ACTION_POWER_ATTACK_3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the values come from the pinned image listing
 #pragma once
 
 #include <cstddef>

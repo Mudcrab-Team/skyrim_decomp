@@ -15,6 +15,7 @@ void Object148fb60::SetHandle(VMHandle a_handle)
     if (static_cast<std::uint32_t>(count) > 1)
     {
         g_objectHandlePolicy->PersistHandle(a_handle);
+        // The policy is fetched before the old handle is read.
         BSScript::IObjectHandlePolicy* const policy = g_objectHandlePolicy;
         policy->ReleaseHandle(handle);
     }

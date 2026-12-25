@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_0_o2.cpp:556
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_0_o2.cpp:796
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiOBBRoot.h:6 (names only)
 // NiCollisionData, m_kLocalVelocity, m_kWorldVelocity, m_ePropagationMode, m_eCollisionMode, m_pkModelABV, m_pkWorldABV: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // m_pkOBBRoot, m_pfnCollideCallback, m_pvCollideCallbackData, m_pkWorldVertex, m_pkWorldNormal, m_bWorldVerticesNeedUpdate, m_bWorldNormalsNeedUpdate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // m_usNumVertices, m_usNumTriangles, m_bAuxCallbacks, m_fTimeStep: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiBoundingVolume, NiOBBRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiBoundingVolume: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiOBBRoot: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // CollisionPair, CollideCallback, FindCollisions, RunCallbacks, RunFirstCallback, object0, object1, collider0, collider1, time, point, normal0, normal1: GUESS(low) STANDIN
 // shape0, shape1, unkNN, velocity, world, revision, SetWorld: GUESS(low) STANDIN; NN is the offset
 #pragma once

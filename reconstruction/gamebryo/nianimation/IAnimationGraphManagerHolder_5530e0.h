@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:70
 // IAnimationGraphManagerHolder, SaveAnimationGraphManager, IAnimationStreamWrite, Write, BSAnimationGraphManager, Save: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Unk01 to Unk05: GUESS(low) STANDIN
+// a_value, a_stream, a_manager, a_saveClipInfo: GUESS(low) STANDIN
 #pragma once
 
 #include "bscore/BSTSmartPointer_790310.h"

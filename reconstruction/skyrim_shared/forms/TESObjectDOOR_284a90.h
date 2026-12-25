@@ -2,12 +2,12 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140330000_e_o2_mbstarrayheap.cpp:9
-// TESObjectDOOR, RandomlyTeleportsTo, FindIndexOf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectDOOR, RandomlyTeleportsTo, FindIndexOf, IsInterior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in skyrim_shared/forms/TESForm.h
 // randomTeleports: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cellFlags, kIsInteriorCell: GUESS(low) STANDIN; the community headers use these names for the same members of the full class
 // TESObjectCELL284a90, FormArray284a90: GUESS(low) STANDIN; a cell and an array of forms reduced to the members read here
-// IsInterior, data, capacity, size, kCellForm, kWorldSpaceForm, kNotFound, unk14, unk20: GUESS(low) STANDIN
+// data, capacity, size, kCellForm, kWorldSpaceForm, kNotFound, unk14, unk20: GUESS(low) STANDIN
 #pragma once
 #include <cstddef>
 #include <cstdint>

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_d_o2.cpp:1226
 // FindMovingContactf225a0, TestMovingBoundsf248b0: GUESS(low) STANDIN
+// a_deltaTime, a_object0, a_object1, a_time, a_point, a_calcNormals, a_normal0, a_normal1, a_contact, a_collision: GUESS(low) STANDIN
 #pragma once
 
 #include "NiCollisionData_f23b90.h"

@@ -7,6 +7,7 @@
 // NiCollisionGroup, Record, m_bLocked, m_eIntersectCache, m_pkRoot, m_pkObject, m_iMaxDepth, m_iBinSize, GetRoot, GetAVObject, GetMaxDepth, GetBinSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateOBB, TriToBndVolFindIntersect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Find_OBBvsOBBf22210, CreateWorldVerticesf23900, UpdateWorldVerticesf23910, GetCollisionData: GUESS(low) STANDIN
+// a_data, a_deltaTime, a_object0, a_object1, a_record0, a_record1, a_normals, a_pair, a_collision, a_object: GUESS(low) STANDIN
 #pragma once
 
 #include "NiCollisionData_f23b90.h"

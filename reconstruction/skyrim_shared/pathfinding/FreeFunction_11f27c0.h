@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_b_f2.cpp:7
 // Adapted bodies: none; the reference count bodies are written for this view.
-// IsPointInBox, BSNavmeshObstacleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmeshObstacleData11f27c0, DeleteThis, IncRefCount, DecRefCount, refCount, unk0C, unk10, unk2C, unk7C: GUESS(low) STANDIN; a partial view of BSNavmeshObstacleData
+// IsPointInBox, BSNavmeshObstacleData, Center, Orientation, BoxMin, BoxMax: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshObstacleData11f27c0, DeleteThis, refCount, unk0C, unk10, unk2C, unk7C: GUESS(low) STANDIN; a partial view of BSNavmeshObstacleData
+// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiMatrix3, NiPointer: declared in gamebryo/nimain/NiAVObject_f23b90.h
 // a_point, a_box, a_below, a_above: GUESS(low) STANDIN
 #pragma once

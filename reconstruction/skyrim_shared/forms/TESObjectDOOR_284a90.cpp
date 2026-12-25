@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140330000_e_o2_mbstarrayheap.cpp:9
 // 0x284a90 TESObjectDOOR::RandomlyTeleportsTo
 // CI hash: 0x284a90 ?RandomlyTeleportsTo@TESObjectDOOR@@QEAA_NPEAVTESForm@@@Z
-// Adapted bodies: RandomlyTeleportsTo and FindIndexOf follow the cited segment of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: RandomlyTeleportsTo, FindIndexOf and IsInterior follow the cited segment of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "TESObjectDOOR_284a90.h"
 namespace
 {

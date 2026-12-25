@@ -2,8 +2,10 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_7_f2.cpp:107
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_7_f2.cpp:119
 // Adapted bodies: SignedArea2D follows the cited sibling.
-// IntersectSegments11fb4b0, SignedArea2D: GUESS(low) STANDIN
+// SignedArea2D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IntersectSegments11fb4b0: GUESS(low) STANDIN
 // a_origin, a_a, a_b, a_firstStart, a_firstEnd, a_secondStart, a_secondEnd, a_intersection: GUESS(low) STANDIN
 #pragma once
 

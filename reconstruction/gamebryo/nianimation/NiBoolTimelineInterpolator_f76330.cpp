@@ -76,7 +76,7 @@ bool NiBoolTimelineInterpolator::UpdateBool(float a_time, NiObjectNET*, bool& a_
             }
         }
 
-        m_bBoolValue = (value != 0);
+        m_bBoolValue = value;
         m_bPreviousValue = interpolated;
     }
 

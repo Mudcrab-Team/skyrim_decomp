@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f2.cpp:66
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f2.cpp:8
-// Adapted bodies: VirtualPathingNodeArray::GetData follows the cited sibling.
+// Adapted bodies: GetData and the index operator of VirtualPathingNodeArray, GetSize and Front follow the cited sibling.
 // IsVirtualTeleportDoorNode, ComputeVirtualPathLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSVirtualPathingNode: GUESS(low) STANDIN; named as in the cited sibling
 // BSPathingSolution, BSPathingNode, BSPathingNode::location, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathProjection11da000, point, distance, horizontalDistance, distanceFromStart, distanceToEnd: GUESS(low) STANDIN
+// PathProjection11da000, point: GUESS(low) STANDIN
+// distance, horizontalDistance, distanceFromStart, distanceToEnd, GetData, GetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClosestPointFunctor11da7e0, FindClosestPoint11da200, ProjectOnPath11da000, ProjectOnPath11da7e0, ComputePathLength11d8460: GUESS(low) STANDIN
-// VirtualPathingNodeArray, kLocalNodes, capacity, heap, local, size, GetData, GetSize, Front, refCount, unk04, unk30, unk38, unk7C, unkA8: GUESS(low) STANDIN
+// VirtualPathingNodeArray, kLocalNodes, capacity, heap, local, size, Front, refCount, unk04, unk30, unk38, unk7C, unkA8: GUESS(low) STANDIN
 // a_index, a_firstNode, a_lastNode, a_location, a_projection, a_functor, a_start, a_from, a_to, a_parameter: GUESS(low) STANDIN
 // a_point, a_last, a_next, a_closest, a_distance, a_percent: GUESS(low) STANDIN
 #pragma once

@@ -6,11 +6,11 @@
 // hkbBehaviorClient, setNodeProperty, hkbVariableValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkbSetNodePropertyCommand: EXE_RTTI
 // hkBaseObject, hkReferencedObject, GetClassType, CalcContentStatistics, hkStringPtr, _data, memSizeAndFlags, referenceCount, hkStatisticsCollector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkClass: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryAllocator, BlockAlloc, BlockFree, BufAlloc, BufFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringBuf, startsWith: CRASHLOGGER_PDB(59818@2026.10.24)
 // kCapacityMask, kStackSize, capacityAndFlags, buffer, value, unk0C, unk00: GUESS(low) STANDIN
-// chompStart, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// chompStart, size: GUESS(low) STANDIN; other files of the Fallout 4 sibling use the first name, the cited function has only a member for the second
 // characterId, nodeName, propertyName, propertyValue, CommandReceiver1123fe0, Receive, callback, commandReceiver: GUESS(low) STANDIN
 // g_tempAllocator20bce00, GetTempAllocator, g_text1a97e90, a_text, a_prefix, a_count, a_block, a_command: GUESS(low) STANDIN
 // a_size, a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
