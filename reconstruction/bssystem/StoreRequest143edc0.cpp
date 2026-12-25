@@ -7,7 +7,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 #include "StoreRequest143edc0.h"
 
-// The member function that makes the path runs before the bases are set up; it gets this but cannot use it yet.
+// NOTE: MakeUrl143f230 is a non-static member and is called here before the base is set up, which the language does not
+// define. It works because the function never reads the object. guess: an oversight, it could have been static.
 StoreRequest143edc0::StoreRequest143edc0(const StoreParams143edc0& a_params, RequestCallback<Reply143d090>&& a_callback) :
     WebRequest<Reply143d090>(kServiceStore, MakeUrl143f230(a_params).Get(), kMethodGet, std::move(a_callback), false, false)
 {
