@@ -7,7 +7,7 @@
 // CI hash: 0x10778d0 ?Function10778d0@Free10778d0@@SAXPEAURagdoll_10778d0@@@Z
 #include "Free10778d0_10778d0.h"
 
-// Switches off the motor of every constraint that one of the ragdoll's mapped bones carries.
+// For every constraint of type 2 or 7 on a mapped bone of the ragdoll (type 13 is unwrapped first), passes the bone and false to that type's member.
 void Free10778d0::Function10778d0(Ragdoll_10778d0* ragdoll)
 {
     const int count = ragdoll->m_pSkeleton->m_iCount;

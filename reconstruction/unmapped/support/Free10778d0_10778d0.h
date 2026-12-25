@@ -21,7 +21,7 @@ struct Stop_10778d0
     {}
 };
 
-// What the code uses of a constraint: its type and the calls that switch its motor off.
+// What the code uses of a constraint: its type, its unwrapping and two calls that take a bone and a flag.
 struct Constraint_10778d0
 {
     virtual void Slot00();
@@ -71,6 +71,6 @@ struct Ragdoll_10778d0
 class Free10778d0
 {
 public:
-    // Switches off the motor of every constraint that one of the ragdoll's mapped bones carries.
+    // For every constraint of type 2 or 7 on a mapped bone of the ragdoll (type 13 is unwrapped first), passes the bone and false to that type's member.
     static void Function10778d0(Ragdoll_10778d0* ragdoll);
 };
