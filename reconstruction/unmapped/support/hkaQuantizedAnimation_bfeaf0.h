@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, bshavok/LocalPointerArray_1b2b10.h and unmapped/support/Objbfef30.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, bshavok/LocalPointerArray_1b2b10.h and unmapped/support/Objbfef30.h, labelled there; community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: hkaQuantizedAnimation_bfeaf0::hkaQuantizedAnimation_bfeaf0.
 // builder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkaQuantizedAnimation_bfeaf0, hkaQuantizedAnimation_bfeaf0::hkaQuantizedAnimation_bfeaf0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
@@ -9,7 +9,8 @@
 // Objbfef30, DataAbfef30: from unmapped/support/Objbfef30.h, labelled there
 // BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // Functionbfef30: from unmapped/support/Objbfef30.h, labelled there
-// T: GUESS(low)
+// T, numAnnotationTracks, annotationTracksFlags: GUESS(low)
+// hkaAnimation::type, hkaAnimation::duration, hkaAnimation::numberOfTransformTracks, hkaAnimation::numberOfFloatTracks, hkaAnimation::extractedMotion, hkaAnimation::annotationTracks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of the view hkaAnimation_bfeaf0
 // hkArray_bfeaf0: STANDIN GUESS(low); partial view of hkArray (bshavok/hkArray.h): the members the code uses
 // hkaSkeleton_bfeaf0: STANDIN GUESS(low); partial view of hkaSkeleton (bshavok/hkaSkeleton_bfb070.h), only named here
 // hkaAnimationBinding_bfeaf0: STANDIN GUESS(low); partial view of hkaAnimationBinding (bshavok/hkaAnimationBinding_bfad00.h): the bound animation
@@ -65,7 +66,15 @@ class hkaAnimation_bfeaf0
   protected:
     hkaAnimation_bfeaf0(const hkaAnimation_bfeaf0& a_other);  // callee at 0xc49ca0
 
-    std::uint64_t unk08[6];  // 08, these only keep the offsets
+    std::uint64_t unk08;                    // 08
+    std::int32_t  type;                     // 10
+    float         duration;                 // 14
+    std::int32_t  numberOfTransformTracks;  // 18
+    std::int32_t  numberOfFloatTracks;      // 1C
+    void*         extractedMotion;          // 20
+    void*         annotationTracks;         // 28
+    std::int32_t  numAnnotationTracks;      // 30
+    std::int32_t  annotationTracksFlags;    // 34, the capacity and flags of that array
 };
 
 // What the code reads of an animation binding.

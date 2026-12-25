@@ -6,11 +6,11 @@
 // m_actorValueOwner, m_currentProcess, refraction, value: GUESS(low); the body is adapted from the file named in the .cpp
 // TESObjectREFR_35f470: GUESS(low) STANDIN; partial view of TESObjectREFR (skyrim_shared/refs/TESObjectREFR.h), only what the code uses is declared
 // Actor_35f470, ActorValueOwner_35f470: GUESS(low) STANDIN; partial views of the actor and its actor value owner, only what the code uses is declared; the Skyrim image places the members and slots elsewhere than Fallout does
-// kMaxRefraction, kChameleonValue, unk08, unkC0, Unk_00 to Unk_E1: GUESS(low)
+// kMaxRefraction, kChameleonValue, unk08, unk18, unk48, unkC0, Unk_00 to Unk_E1: GUESS(low)
 // g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as repository headers name them
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters, TESObjectREFR, Actor: from bsscript/GameFunctions_355770.h, labelled there
 // PlayerCharacter: GUESS(low); only declared here, as the class of the player global
-// GetReferenceName: GUESS(low); as repository header skyrim_shared/refs/TESObjectREFR.h names it
+// GetReferenceName, formFlags, formID, objectReference: GUESS(low); as repository header skyrim_shared/refs/TESObjectREFR.h names them
 // ActorProcess, Function727110: from skyrim/ai/ActorProcess.h, labelled there
 // StaticDataReaders, ReadStatic1535c0, ReadStatic1535d0: from unmapped/leaves/StaticDataReaders.h, labelled there
 // ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
@@ -266,7 +266,12 @@ public:
     virtual void Unk_E1(float alpha);  // E1
     const char* GetReferenceName() const;  // callee at 0x2f0b30
 
-    std::uint64_t unk08[22];  // 08
+    std::uint64_t unk08;            // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint64_t unk18[5];         // 18
+    void*         objectReference;  // 40, the base object, whose name GetReferenceName returns
+    std::uint64_t unk48[14];        // 48
 };
 static_assert(sizeof(TESObjectREFR_35f470) == 0xB8, "TESObjectREFR_35f470 size");
 

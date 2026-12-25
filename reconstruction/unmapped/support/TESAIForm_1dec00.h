@@ -5,6 +5,8 @@
 // SetChanged, aggro, confidence, energy, responsibility, mood, aggroRadiusBehavior, radii, flags: GUESS(low); the body is adapted from the file named in the .cpp
 // TESAIFormMembers_1dec00: GUESS(low) STANDIN; partial view of TESAIForm (skyrim_shared/forms/TESAIForm_1defb0.h), a class the image's type information names, whose header lacks these members
 // TESForm_1dec00: GUESS(low) STANDIN; partial view of TESForm: what the code uses
+// formFlags, formID: GUESS(low); as repository header skyrim_shared/refs/TESObjectREFR.h names them
+// unk18: GUESS(low)
 // AIData_1dec00, ActorForm_1dec00, assistance, unk00, unk07, unk08, kMaxRadius, a_data, self, Unk_00 to Unk_09: GUESS(low); names chosen here
 // TESAIForm, LoadAIData, AIDataBuffer: from skyrim_shared/forms/TESAIForm_1defb0.h, labelled there
 // RecordAIChange_1dec00, kAIDataChanged_1dec00: GUESS(low)
@@ -31,7 +33,10 @@ public:
     virtual void Unk_09();  // 09
     virtual void SetChanged(std::uint32_t flags);  // 0A, guess: records that parts of the form changed
 
-    std::uint8_t unk08[0xA8];  // 08
+    std::uint64_t unk08;      // 08
+    std::uint32_t formFlags;  // 10
+    std::uint32_t formID;     // 14
+    std::uint64_t unk18[19];  // 18
 };
 static_assert(sizeof(TESForm_1dec00) == 0xB0, "TESForm_1dec00 size");
 
