@@ -13,8 +13,8 @@ CombinedEntitlementsRequest13cf240::CombinedEntitlementsRequest13cf240(std::shar
     WebRequest<Reply13cfd30>(kServiceEntitlements, MakeUrl(g_path1b09fa8, a_productId, g_path1b0a6b0).Get(), kMethodGet,
         std::move(a_callback), false, true)
 {
-    HideResponseValue(g_name1aed6d4);
-    HideResponseValue(g_name1b09fd8);
+    HideResponseFieldValue(g_name1aed6d4);
+    HideResponseFieldValue(g_name1b09fd8);
     SetDefaultHeaders();
     SetSession(a_session, false);
     DoNothing13d4070();

@@ -10,16 +10,16 @@
 AccountRequest13addd0::AccountRequest13addd0(std::shared_ptr<Session> a_session, RequestCallback<Reply13ae2a0>&& a_callback) :
     WebRequest<Reply13ae2a0>(kServiceAccounts, g_ptr20d6090, kMethodGet, std::move(a_callback), false, true)
 {
-    HideResponseValue(g_name1b03ff8);
-    HideResponseValue(g_name1b04008);
-    HideResponseValue(g_name1b04018);
-    HideResponseValue(g_name18eece4);
-    HideResponseValue(g_name1b04028);
-    HideResponseValue(g_name1b04038);
-    HideResponseValue(g_name1b04048);
-    HideResponseValue(g_name1b04058);
-    HideResponseValue(g_name1b04068);
-    HideResponseValue(g_name1b04080);
+    HideResponseFieldValue(g_name1b03ff8);
+    HideResponseFieldValue(g_name1b04008);
+    HideResponseFieldValue(g_name1b04018);
+    HideResponseFieldValue(g_name18eece4);
+    HideResponseFieldValue(g_name1b04028);
+    HideResponseFieldValue(g_name1b04038);
+    HideResponseFieldValue(g_name1b04048);
+    HideResponseFieldValue(g_name1b04058);
+    HideResponseFieldValue(g_name1b04068);
+    HideResponseFieldValue(g_name1b04080);
     SetDefaultHeaders();
     SetSession(a_session, false);
 }

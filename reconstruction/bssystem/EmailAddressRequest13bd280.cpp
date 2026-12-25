@@ -10,7 +10,7 @@
 EmailAddressRequest13bd280::EmailAddressRequest13bd280(std::shared_ptr<Session> a_session, RequestCallback<Reply13bd880>&& a_callback) :
     WebRequest<Reply13bd880>(kServiceAccounts, g_ptr20d6110, kMethodGet, std::move(a_callback), false, false)
 {
-    HideResponseValue(g_name1b04048);
+    HideResponseFieldValue(g_name1b04048);
     SetDefaultHeaders();
     DoNothing13d4070();
     SetSession(a_session, false);

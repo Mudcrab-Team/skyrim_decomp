@@ -12,8 +12,8 @@ LinkedAccountRequest13be580::LinkedAccountRequest13be580(std::shared_ptr<Session
     WebRequest<Reply13b8930>(kServiceAccounts, g_ptr20d6120, kMethodGet, std::move(a_callback), false, true),
     service(a_service)
 {
-    HideResponseValue(g_name1b04048);
-    HideResponseValue(g_name1b04058);
+    HideResponseFieldValue(g_name1b04048);
+    HideResponseFieldValue(g_name1b04058);
     SetDefaultHeaders();
     DoNothing13d4070();
     SetSession(a_session, false);

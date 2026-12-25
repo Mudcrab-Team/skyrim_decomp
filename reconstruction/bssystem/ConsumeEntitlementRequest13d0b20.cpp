@@ -13,8 +13,8 @@ ConsumeEntitlementRequest13d0b20::ConsumeEntitlementRequest13d0b20(std::shared_p
     WebRequest<Reply13d1510>(kServiceEntitlements, MakeUrl(g_path1b0a6e8, a_mappingId, g_path1b0aa78).Get(), kMethodPut,
         std::move(a_callback), false, true)
 {
-    HideResponseValue(g_name1aed6d4);
-    HideResponseValue(g_name1b09fd8);
+    HideResponseFieldValue(g_name1aed6d4);
+    HideResponseFieldValue(g_name1b09fd8);
     SetDefaultHeaders();
     SetSession(a_session, false);
     DoNothing13d4070();

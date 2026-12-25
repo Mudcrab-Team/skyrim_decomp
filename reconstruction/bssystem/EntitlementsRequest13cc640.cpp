@@ -13,8 +13,8 @@ EntitlementsRequest13cc640::EntitlementsRequest13cc640(std::shared_ptr<Session> 
     WebRequest<Reply13cd7c0>(kServiceEntitlements, MakeUrl(g_path1b09fa8, a_productId, g_path1b09fc8).Get(), kMethodGet,
         std::move(a_callback), false, true)
 {
-    HideResponseValue(g_name1aed6d4);
-    HideResponseValue(g_name1b09fd8);
+    HideResponseFieldValue(g_name1aed6d4);
+    HideResponseFieldValue(g_name1b09fd8);
     SetDefaultHeaders();
     SetSession(a_session, false);
 }

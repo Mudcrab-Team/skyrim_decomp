@@ -13,13 +13,13 @@ AccountsPostRequest145a330::AccountsPostRequest145a330(const char* a_path, bool 
     unk23040(false),
     unk23041(a_unk23041)
 {
-    HideResponseValue(g_name1b04038);
-    HideResponseValue(g_name1aed6d4);
-    HideResponseValue(g_name1b06fb0);
-    HideResponseValue(g_name1b06fd8);
-    HideResponseValue(g_name1b03828);
-    HideResponseValue(g_name1b04068);
-    HideResponseValue(g_name1b04080);
+    HideResponseFieldValue(g_name1b04038);
+    HideResponseFieldValue(g_name1aed6d4);
+    HideResponseFieldValue(g_name1b06fb0);
+    HideResponseFieldValue(g_name1b06fd8);
+    HideResponseFieldValue(g_name1b03828);
+    HideResponseFieldValue(g_name1b04068);
+    HideResponseFieldValue(g_name1b04080);
     SetDefaultHeaders();
     DoNothing13d4070();
     SetContentType(g_jsonContentType);

@@ -13,5 +13,5 @@ LoginTokenRequest1414380::LoginTokenRequest1414380(std::shared_ptr<Session> a_se
     SetDefaultHeaders();
     DoNothing13d4070();
     SetSession13d49e0(a_session, false);
-    HideResponseValue(g_name1b0f5e0);
+    HideResponseFieldValue(g_name1b0f5e0);
 }
