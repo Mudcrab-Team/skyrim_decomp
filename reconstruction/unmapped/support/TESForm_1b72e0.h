@@ -40,17 +40,28 @@
 // specularRadius, speedMult, stamina, staminaOffset, start, strength, sunDamage, sunGlare, sunGlareLensFlare, sunSparkleMagnitude, sunSparklePower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // sunSpecularMagnitude, sunSpecularPower, sunlightScale, sunrise, sunset, templateForms, templateUseFlags, terrainManager, texScroll, textureName, textures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // thunderLightningBeginFadeIn, thunderLightningEndFadeOut, thunderLightningFrequency, timing, tint, tintColor, tintLayers, transDelta, underwaterFogAmount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// underwaterFogDistFar, underwaterFogDistNear, unk01, unk02, unk04, unk0A1, unk0C, unk13, unk138, unk140, unk180, unk1D0, unk241, unk242, unk243, unk244, unk2E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// unk2E8, unk318, unk34, unk38, unk3C, unk44, unk5C, unk6, unk7, unk7C, unk80, unk88, unkA0, usableHeight, usableWidth, uvScaleA, values, verticalOffsetMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// underwaterFogDistFar, underwaterFogDistNear, unk01, unk02, unk04, unk0A1, unk08, unk0C, unk13, unk1C, unk138, unk140, unk180, unk1D0, unk241, unk242, unk243, unk244, unk2E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// unk2E8, unk318, unk34, unk38, unk3C, WaterShaderData::unk40, unk44, unk5C, unk6, unk7, unk7C, unk80, unk88, unkA0, usableHeight, usableWidth, uvScaleA, values, verticalOffsetMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // visualEffectBegin, visualEffectEnd, voiceType, volatility, volumetricLighting, waterEnvMap, waterForm, waterShaderMaterial, waterSound, waterWeatherControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // weatherList, weight, white, windDirection, windDirectionRange, windSpeed, worldMapData, worldMapOffsetData, worldWater, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESImageSpaceModifier_Cinematic, TESImageSpaceModifier_HDR, targetLum: GUESS(low) STANDIN; own names of nested records of the community header
+// BaseFormComponent, TESFullName, TESModel, TESModelTextureSwap, TESContainer, None, Activate, AddChange, AsReference1, AsReference2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BelongsInGroup, CheckSaveGame, ClearData, ClearDataComponent, Copy, CopyComponent, CreateDuplicateForm, CreateGroupData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// FindInFileFast, FinishLoadGame, GetDangerous, GetDescriptionOwnerFile, GetFormDetailedString, GetFormEditorID, GetIgnoredBySandbox: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GetKnown, GetMustUpdate, GetObjectTypeName, GetObstacle, GetOnLocalMap, GetPlayable, GetRandomAnim, GetRefCount, GetSavedFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GetTextForParsedSubTag, InitItemImpl, InitLoadGame, InitializeDataComponent, IsBoundObject, IsFormTypeChild, IsHeadingMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// IsMagicItem, IsObject, IsParentForm, IsParentFormTree, IsWater, Load, LoadEdit, LoadGame, LoadObjectBound, LoadPartial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// QAvailableInGame, QHasCurrents, QIsLODLandObject, RemoveChange, Revert, SaveGame, SaveObjectBound, SetDelete, SetOnLocalMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// a_activatorRef, a_allowParentGroups, a_arg2, a_arg3, a_buf, a_bufLen, a_changeFlags, a_createEditorID, a_currentOnly, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// a_group, a_id, a_mod, a_model, a_object, a_rhs, a_set, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// boundData, formID, fullName, inGameFormFlags, sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// LocalizedString_20d150, Set, a_climate, a_force, a_size, a_text, text, kFormsContext, unk19E, unk1B, unk20, TESObjectWEAP::unk40, unk90: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSTArray_73c7e0.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../bscore/AutoMemContext.h"
-#include "declarations/BSTEventSink.h"
+#include "../../declarations/BSTEventSink.h"
 #include "FreeFunction_549640.h"
 
 #include <cstddef>
