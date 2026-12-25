@@ -107,17 +107,47 @@ def machine():
     return ', '.join(parts)
 
 
+def booted():
+    """When this computer was started (a time.time() value), or None when it does not tell."""
+    try:
+        if sys.platform == 'win32':
+            import ctypes
+            ticks = ctypes.windll.kernel32.GetTickCount64
+            ticks.restype = ctypes.c_uint64
+            return time.time() - ticks() / 1000
+        if sys.platform == 'darwin':
+            said = subprocess.run(['/usr/sbin/sysctl', '-n', 'kern.boottime'], capture_output=True, text=True, timeout=10)
+            return float(re.search(r'sec = (\d+)', said.stdout)[1])
+        return float(re.search(r'^btime (\d+)', Path('/proc/stat').read_text(encoding='utf-8'), re.M)[1])
+    except Exception:  # noqa: BLE001 - it only adds a detail to one line
+        return None
+
+
 class WorkMeter:
-    """How long the steps of the bot's PRs took lately. Holds step names and seconds only, so it can be posted."""
+    """How long the steps of the bot's PRs took lately, and the reviews that failed. Whoever posts the reasons of
+    `failures` censors them first; the rest is step names and seconds."""
 
     def __init__(self, names, clock=time.time):
         self.names, self.clock, self.lock = names, clock, threading.Lock()
         self.steps = collections.deque(maxlen=5000)  # (time it ended, step, seconds)
         self.sleeps = collections.deque(maxlen=500)  # (time it ended, seconds)
+        self.failures = collections.deque(maxlen=500)  # (time, the error of a failed review call)
 
     def add(self, step, seconds):
         with self.lock:
             self.steps.append((self.clock(), step, seconds))
+
+    def review_failed(self, error):
+        """Note the error of a review call; returns it, to be raised."""
+        with self.lock:
+            self.failures.append((self.clock(), str(error)))
+        return error
+
+    def failed_reviews(self, period=WORK_EVERY):
+        """[(error, how often)] of the last `period` seconds, the most frequent first. Not censored."""
+        now = self.clock()
+        with self.lock:
+            return collections.Counter(why for at, why in self.failures if at >= now - period).most_common()
 
     def slept(self, seconds):
         """The machine slept, or the whole bot was frozen, for `seconds` until now."""
@@ -164,6 +194,8 @@ def render(row, now):
         lines.append(f'| Last update error | `{row["error"]}` |')
     if row.get('answer'):
         lines.append(f'| Last `/update` | {row["answer"]} |')
+    if row.get('before'):
+        lines.append(f'| Run before this one | {row["before"]} |')
     lines += [f'| Checked in | {utc(now)} |', '']
     if row.get('work'):
         lines += [f'The hour before {row["work_at"]}:', '', *(f'- {line}' for line in row['work']), '']
@@ -226,6 +258,8 @@ class Board:
         if isinstance(kept[0], list) and all(isinstance(line, str) for line in kept[0]) and isinstance(kept[1], str):
             self.work = dict(work=kept[0], work_at=kept[1])
         self.started = clock()
+        self.before = self.last_run()  # how the process before this one ended
+        self.first_save = True
         self.hurry = False  # a /update is open: the next drain is short
         self.restart = False  # the poll loop should drain and exit, since only a restart updates this bot
         self.opened = False  # whether this process has acted on the saved request
@@ -244,6 +278,33 @@ class Board:
             temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
             temporary.replace(self.path)
             self.saved = saved
+
+    def last_run(self):
+        """How the process before this one ended, or None. `alive` is when it last checked in, `ended` what it said."""
+        ended, alive = self.saved.get('ended'), self.saved.get('alive')
+        if isinstance(ended, str):
+            return censor(ended, self.roots, limit=400)
+        if not isinstance(alive, (int, float)):
+            return None
+        boot = booted()
+        why = (f'the computer was restarted {utc(boot)}' if boot is not None and boot > alive else
+               'it was stopped from outside or crashed; the computer was not restarted since' if boot is not None else
+               'it was stopped from outside, it crashed, or the computer went off')
+        return f'ended without a word after {utc(alive)}: {why}'
+
+    def note_alive(self):
+        """Keep the time on disk, so that the next process can say when this one was cut off."""
+        changes = dict(ended=None) if self.first_save else {}
+        self.save(alive=int(self.clock()), **changes)
+        self.first_save = False
+
+    def end(self, why):
+        """Leave the next process the reason this one ends. Never raises."""
+        try:
+            self.save(ended=f'ended {utc(self.clock())}: {why}')
+            self.first_save = False  # a check-in still under way must not remove it
+        except Exception as exc:  # noqa: BLE001 - the board is an extra; the bot is on its way out
+            self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 
     def due(self):
         return self.ticked is None or self.clock() - self.ticked >= TICK_EVERY
@@ -346,7 +407,7 @@ class Board:
         self.ticked = self.clock()
         trouble = None
         # Each step on its own: a bot that cannot read commands still says that it is alive.
-        for step in (self.read_commands, self.act, lambda: self.settle(draining), self.refresh_work,
+        for step in (self.note_alive, self.read_commands, self.act, lambda: self.settle(draining), self.refresh_work,
                      lambda: self.post(draining)):
             try:
                 step()
@@ -388,7 +449,7 @@ class Board:
         return dict(id=self.saved['id'], name=self.name, login=self.login, running=self.running,
                     started=int(self.started), pinned=self.watcher.pinned() if self.watcher is not None else None,
                     state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer,
-                    **(self.work or {}))
+                    **({'before': self.before} if self.before else {}), **(self.work or {}))
 
     def post(self, draining):
         row = self.row(draining)

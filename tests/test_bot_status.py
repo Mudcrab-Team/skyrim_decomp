@@ -133,6 +133,40 @@ class WorkTests(BoardCase):
         self.assertNotIn('#7', self.status())
         self.assertIn('- No PR work', self.status())
 
+    def ended(self, *, alive=T0, boot=None):
+        with unittest.mock.patch.object(bot_status, 'booted', lambda: boot):
+            board = self.board(watcher=Watcher())
+            board.tick()
+        return next((line for line in self.status().splitlines() if 'Run before this one' in line), None)
+
+    def test_the_next_process_shows_why_the_one_before_it_ended(self):
+        self.assertIsNone(self.ended())  # a first run has none before it
+        self.board(watcher=Watcher()).end(f'it crashed: OSError: {self.work}/x is gone')
+        said = self.ended()
+        self.assertIn(f'ended {bot_status.utc(self.hub.now)}: it crashed: OSError', said)
+        self.assertNotIn(str(self.work), said)
+
+    def test_a_run_cut_off_says_when_it_was_last_alive_and_whether_the_computer_restarted(self):
+        self.board(watcher=Watcher()).end('for its regular restart')
+        self.ended()  # its check-in removes the older reason
+        alive = bot_status.utc(self.hub.now)
+        self.hub.now += 3600
+        self.assertIn(f'after {alive}: it was stopped from outside or crashed; the computer was not restarted since',
+                      self.ended(boot=T0 - 86400))
+        self.assertIn('the computer was restarted', self.ended(boot=self.hub.now + 60))
+        self.assertIn('or the computer went off', self.ended())
+
+    def test_a_reason_that_cannot_be_saved_does_no_harm(self):
+        board = self.board(watcher=Watcher())
+        board.save = lambda **_: 1 / 0
+        board.end('x')
+        self.assertTrue(any('ZeroDivisionError' in line for line in self.logged))
+
+    def test_this_computer_says_when_it_was_started(self):
+        boot = bot_status.booted()
+        self.assertIsNotNone(boot)
+        self.assertLess(boot, time.time())
+
     def test_a_second_restart_without_work_keeps_the_summary_of_the_first(self):
         first = self.board(watcher=Watcher())
         first.summary = lambda: ['Running: #7, writing the result, for 103 min']
@@ -533,6 +567,9 @@ class LoopBoard:
     def keep_work(self):
         self.kept = True
 
+    def end(self, why):
+        self.ended = why
+
     def __init__(self, hurry=False, restart=False):
         self.hurry, self.restart, self.ticks = hurry, restart, []
 
@@ -586,9 +623,11 @@ class LoopTests(PoolTests):
         board = LoopBoard()
         self.assertFalse(self.drain(board))
         self.assertTrue(board.kept)  # an ordinary restart too
+        self.assertEqual(board.ended, 'to start on a new revision')
         board = LoopBoard(hurry=True)
         self.assertTrue(self.drain(board))
         self.assertTrue(board.kept)  # its last summary, before the exit
+        self.assertRegex(board.ended, r'^to start on a new revision, cutting off 1 PR after a wait of \d+ min$')
         self.assertFalse(self.drain(LoopBoard(hurry=True), landing=True))
         self.assertTrue(self.drain(LoopBoard(hurry=True), landing=True, elapsed=40001))
 
@@ -602,6 +641,33 @@ class LoopTests(PoolTests):
         board = LoopBoard(hurry=True, restart=True)
         self.assertFalse(self.drain(board, elapsed=10))
         self.assertIn(True, board.ticks)
+        self.assertEqual(board.ended, 'to restart, as `/update` asked')
+
+    def test_a_crash_and_ctrl_c_leave_their_reason(self):
+        for error, reason in ((RuntimeError('no such lane'), 'it crashed: RuntimeError: no such lane'),
+                              (KeyboardInterrupt(), 'its operator pressed Ctrl+C')):
+            board, bot = LoopBoard(), self.pool_bot(lambda *a: [], lambda *a: None)
+            bot.work.mkdir(parents=True, exist_ok=True)
+
+            def sleep(seconds):
+                raise error
+            with self.assertRaises(type(error)):
+                pr_bot.poll(bot, 0, workers=1, sleep=sleep, board=board)
+            self.assertTrue(board.ended.startswith(reason), board.ended)
+
+    def test_a_stop_signal_leaves_its_reason_and_a_held_lock_cannot_keep_the_bot(self):
+        said, held = [], threading.Event()
+        self.addCleanup(held.set)
+        for note in (said.append, lambda why: held.wait(30)):
+            with unittest.mock.patch.object(pr_bot, 'END_NOTE', [note]), \
+                    unittest.mock.patch.object(pr_bot, 'kill_live_groups'), \
+                    unittest.mock.patch.object(pr_bot.os, '_exit') as left:
+                began = time.monotonic()
+                pr_bot.stop_on_sigterm()
+                self.assertLess(time.monotonic() - began, 10)
+                left.assert_called_once()
+        self.assertEqual(len(said), 1)
+        self.assertIn('told to stop', said[0])
 
 
 for name in dir(PoolTests):

@@ -3149,7 +3149,11 @@ WORK = bot_status.WorkMeter(STEP_NAMES)
 def work_summary(bot):
     """The status board's lines on the last hour: steps, running PRs, review calls and the machine."""
     running = [dict(entry) for progress in list(bot.progress_by_tag.values()) if (entry := progress.entry)]
-    return WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    lines = WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    failed = WORK.failed_reviews()
+    # First the line that `Board.keep_work` looks at, then the errors, one line each.
+    lines[1:1] = [f'Failed review, {times}x: {bot.publishable_error(why)}' for why, times in failed[:3]]
+    return lines
 
 
 def step_text(entry, now):
@@ -3418,10 +3422,18 @@ def kill_export(pid):
         pass
 
 
+END_NOTE = [lambda why: None]  # what leaves the next process the reason this one ends: `Board.end` once there is a board
+
+
 def stop_on_sigterm(signum=None, frame=None):
     """Service stop or restart: end the exporters first, since they sit in their own session and would outlive
     the bot holding the Ghidra project lock, and leave without recording the killed export as a host failure."""
     kill_live_groups()
+    # On a thread and for two seconds only: this may have interrupted the very code that holds the board's lock.
+    note = threading.Thread(target=END_NOTE[0], args=('it was told to stop (by its operator, the service or a shutdown)',),
+                            daemon=True)
+    note.start()
+    note.join(2)
     os._exit(128 + signal.SIGTERM)
 
 
@@ -3929,9 +3941,10 @@ class Bot:
             result = self.model_call('agy', model, chosen_effort, prompt, out, argv,
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
-            raise Stop('agy failed (agy binary missing)') from None
+            raise WORK.review_failed(Stop('agy failed (agy binary missing)')) from None
         except subprocess.TimeoutExpired:
-            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
+            # A wait, as for codex, not a bot error.
+            raise WORK.review_failed(ReviewTimeout('agy reviewer timed out')) from None
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3939,7 +3952,7 @@ class Bot:
                 why = stderr_tail(raw_why.encode())
             else:
                 why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
-            raise Stop(f'agy failed ({why})' if why else 'agy failed')
+            raise WORK.review_failed(Stop(f'agy failed ({why})' if why else 'agy failed'))
         Path(out).write_text(text)
         return text, model
 
@@ -4137,7 +4150,7 @@ class Bot:
         except subprocess.TimeoutExpired:
             # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
             print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
-            raise ReviewTimeout('codex reviewer timed out') from None
+            raise WORK.review_failed(ReviewTimeout('codex reviewer timed out')) from None
         else:
             if result.returncode == 0:
                 return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
@@ -4146,11 +4159,11 @@ class Bot:
             errors = stderr_errors + json_errors
             diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
             if not ACCOUNT_FAILURE.search(diagnostic):
-                raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+                raise WORK.review_failed(Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed'))
             why = errors[-1][:200] if errors else 'account or capacity error'
         until = self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
         print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
-        raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
+        raise WORK.review_failed(ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until))
 
     def run_model(self, prompt, out, effort=None):
         """One review via the configured backend (`codex`, `agy`, or `session`); no other program stands in for it.
@@ -11253,6 +11266,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
+    ending = 'its loop finished'  # for the board: why this process ends
     dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
     sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
     dog.start()
@@ -11271,15 +11285,19 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
                 drain_started = tick_now
+                ending = 'to start on a new revision'
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             if board is not None and board.restart and not draining:
                 draining = True
                 drain_started = tick_now
+                ending = 'to restart, as `/update` asked'
                 print(f'{stamp()} poll: /update asked for a restart; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             expired = restart_after and tick_now - started > restart_after
             if (draining or expired) and not inflight and maint is None:
+                if not draining:
+                    ending = 'for its regular restart'
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
             if expired and not restart_on and not draining and not timer_draining:
                 timer_draining = True
@@ -11297,6 +11315,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: drain cap ({cap}s) reached with {len(waiting)} PR(s) still '
                       f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
                 forced_restart = True
+                ending += f', cutting off {len(waiting)} {'PR' if len(waiting) == 1 else 'PRs'} after a wait of {round(drained / 60)} min'
                 break
             if (watcher is not None and not draining and (watch_job is None or watch_job.done())
                     and (watched is None or time.time() - watched >= watch_every)):
@@ -11528,6 +11547,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
+    except BaseException as exc:
+        ending = ('its operator pressed Ctrl+C' if isinstance(exc, KeyboardInterrupt) else
+                  f'it crashed: {error_signature(exc)}')
+        raise
     finally:
         dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
@@ -11535,6 +11558,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         dog.stop()
         if board is not None:
             board.keep_work()
+            board.end(ending)
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
@@ -11931,6 +11955,7 @@ def main(argv=None):
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
                                          summary=lambda: work_summary(bot))
+                END_NOTE[0] = board.end
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:

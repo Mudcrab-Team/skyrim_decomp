@@ -144,6 +144,9 @@ class StuckBoard:
     def keep_work(self):
         pass
 
+    def end(self, why):
+        pass
+
 
 class PollTests(PoolTests):
     """The wiring in the poll loop, with real time and short limits. Only the tests below run."""
