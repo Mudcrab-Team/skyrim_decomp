@@ -15,9 +15,9 @@
 
 struct hkQsTransform
 {
-    hkVector4 translation;  // 00
-    hkVector4 rotation;     // 10
-    hkVector4 scale;        // 20
+    float translation[4];  // 00
+    float rotation[4];     // 10
+    float scale[4];        // 20
 };
 
 class hkaSkeleton : public hkReferencedObject
