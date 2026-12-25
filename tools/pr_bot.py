@@ -1431,7 +1431,8 @@ GH_FAILURE_PATTERNS = (
 # Per cause: the first wait and its cap, doubling per consecutive failure. A short blip must not cost the quarter
 # hour that a quota or an abuse limit deserves, and a quota that resets in an hour must not be retried every minute.
 # `rate-blip` is a quota refusal that was already over when the same endpoint was asked again.
-GH_BACKOFF_BY_KIND = {'rate-limit': (300, 3600), 'rate-blip': (15, 120), 'secondary': (120, 900), 'server': (15, 120), 'network': (15, 120),
+GH_BACKOFF_BY_KIND = {'rate-limit': (300, 3600), 'rate-blip': (15, 120), 'secondary': (120, 900),
+                      'server': (15, 120), 'network': (15, 120),
                       'timeout': (30, 300), 'auth': (300, 900), 'client': (30, 120),
                       'other': (GH_BACKOFF_FIRST, GH_BACKOFF_CAP)}
 
@@ -8996,6 +8997,7 @@ class Bot:
         import claims
 
         def run(argv, **kwargs):
+            METER.call(argv)
             try:
                 return bounded_run.run(argv, env=self.github_env, **kwargs)
             except subprocess.TimeoutExpired as exc:
