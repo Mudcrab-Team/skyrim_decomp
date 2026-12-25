@@ -6,14 +6,6 @@
 // CI hash: 0x60d740 ?SetupJobLists@@YAXXZ
 // 0x60ef30 JobListMaker::Function60ef30
 // CI hash: 0x60ef30 ?Function60ef30@JobListMaker@@QEAAPEAVJobListWithEvent@@PEBUJobStep@@PEBDEI@Z
-// BSFixedString, data: from bscore/BSFixedString.h, labelled there
-// Allocate, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h, labelled there
-// BSThread: from bscore/BSThread_ce3fa0.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// Setting, data, u: from bsmain/SettingT.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Function6e4b30: from unmapped/support/FreeFunction_6e4b30.h, labelled there
-// Functionec1e10: from unmapped/support/FreeFunction_ec1e10.h, labelled there
 // priority, maker: GUESS(low)
 // Adapted bodies: none.
 #include "FreeFunction_60d740.h"

@@ -17,14 +17,6 @@
 // g_setting20b51c0, g_setting20b51d8, g_setting20b51f0, g_setting20b5208, g_setting20b5220, g_setting20b5230: GUESS(low)
 // kText_1905b98, kText_19063d8, kText_1906408, kText_1906420, kText_1906430, kText_1906448, kText_1906460, kText_1906478, kText_1906490, kText_19064a8, kText_19064b8, kText_19064d0, kText_19064e8, kText_1906500: GUESS(low)
 // kText_1906518, kText_1906528, kText_1906538, kText_1906548, kText_1906558, kText_1906570, kText_1906588, kText_1906598: GUESS(low)
-// BSFixedString, data: from bscore/BSFixedString.h, labelled there
-// Allocate, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h, labelled there
-// BSThread: from bscore/BSThread_ce3fa0.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// Setting, data, u: from bsmain/SettingT.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Function6e4b30: from unmapped/support/FreeFunction_6e4b30.h, labelled there
-// Functionec1e10: from unmapped/support/FreeFunction_ec1e10.h, labelled there
 // priority, maker: GUESS(low)
 // index: GUESS(low) STANDIN; placeholder names
 #pragma once

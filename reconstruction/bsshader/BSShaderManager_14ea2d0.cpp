@@ -16,12 +16,6 @@
 // BSShaderManager, Initialize, GetTexture, InitINISettings, TESImagespaceManager, ImageSpaceEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // Setting, bFXAAEnabled, bShadowsOnGrass, iNumFocusShadow, fShadowDistance, uShadowFilterType: GUESS(low)
 // fLeafAnimDampenDistStart, fLeafAnimDampenDistEnd, Singleton1530c50, Obj1530940, BSShaderResourceManager, Entry33d3e80: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// BSBatchRenderer, InitSDM: from bsshader/BSBatchRenderer_15606b0.h, labelled there
-// UpdateVolumetricLightingRenderData, VolumetricLightingRenderData: from bsshader/FreeFunction_15308a0.h, labelled there
-// SetAllocSize_ce0c10: from unmapped/support/FreeFunction_125c000.h, labelled there
-// Registry1562410, g_registry1562410: from unmapped/support/Registry1562410.h, labelled there
 // Function14e6ec0, Function15769d0, Function14ec060, g_nextEntry_14ecf20, g_array33d3e80, g_float34869b0: GUESS(low)
 // g_float20d8ffc, kText_1b30700, kText_1b30768, kText_1b30788, kText_1b307a0, kText_1b307b8, kText_1b307d0: GUESS(low)
 // kText_1b307e8, kText_1b2ea38, kText_1b2f7d0, kText_1b30800, kText_1b30828, kText_1b30858, kText_1b30880: GUESS(low)
