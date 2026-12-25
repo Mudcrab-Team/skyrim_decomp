@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpShapeCollection, hkpSimpleMeshShape: EXE_RTTI STANDIN; only what these functions need is declared
-// unk28, vertices, triangles, materialIndices, radius, weldingType: GUESS(low); offsets and sizes are from the listing
+// vertices, triangles, materialIndices, radius, weldingType, disableWelding, collectionType: GUESS(low); offsets and sizes are from the listing
 // EmptyArray: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -17,7 +17,8 @@ public:
     hkpShapeCollection(std::int32_t a_type, std::int32_t a_collectionType);  // callee at 0xb49230
     virtual ~hkpShapeCollection();
 
-    std::uint8_t unk28[0x8];  // 28
+    hkBool       disableWelding;  // 28
+    std::uint8_t collectionType;  // 29
 };
 
 // Starts without storage.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintMotor, hkErrStream, hkError, hkpConstraintData, hkpLimitedHingeConstraintData, hkpRagdollConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintData::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, Unk01, Unk02, Message, g_error, g_sourceFileName, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, motor, GetTwistMotor, GetConeMotor, GetPlaneMotor, hkpConstraintUtils, GetConstraintMotors, g_noMotorsText: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Message, g_error, g_sourceFileName, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, motor, GetTwistMotor, GetConeMotor, GetPlaneMotor, hkpConstraintUtils, GetConstraintMotors, g_noMotorsText, writer, unk18: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkErrStream (hkOstream); hkError (hkSingleton<...>)
 #pragma once
 
@@ -17,7 +17,7 @@ extern const char g_noMotorsText[];  // data at 0x19fb700
 
 class hkpConstraintMotor;
 
-class hkErrStream
+class hkErrStream : public hkReferencedObject
 {
 public:
     hkErrStream(char* a_buffer, std::int32_t a_size);  // callee at 0xaa6e90
@@ -25,7 +25,8 @@ public:
 
     hkErrStream& operator<<(const char* a_text);  // callee at 0xaaf000
 
-    std::uint8_t unk00[0x20];  // 00
+    hkReferencedObject* writer;      // 10
+    std::uint8_t        unk18[0x8];  // 18
 };
 
 class hkError : public hkReferencedObject

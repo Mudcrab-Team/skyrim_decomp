@@ -4,9 +4,10 @@
 // hkpPhantom, hkpCachingShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpPhantom::CalcContentStatistics, hkpCachingShapePhantom::CalcContentStatistics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CollisionDetail::agent, CollisionDetail::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk010, g_hkpShapePhantomClass, details, g_agentPointersName, g_agentsName: GUESS(low); offsets and sizes are from the listing
+// g_hkpShapePhantomClass, details, g_agentPointersName, g_agentsName, unk020, unk0F0: GUESS(low); offsets and sizes are from the listing
 // CollisionDetail: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpPhantom (hkpWorldObject); hkpCachingShapePhantom (hkpShapePhantom)
+// hkpPhantom::world, hkpPhantom::userData, hkpPhantom::overlapListeners, hkpPhantom::phantomListeners: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +30,12 @@ class hkpPhantom : public hkReferencedObject
 public:
     void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;  // callee at 0xb6f7a0
 
-    std::uint8_t unk010[0x190];  // 010
+    void*          world;             // 010
+    std::uint64_t  userData;          // 018
+    std::uint8_t   unk020[0xB0];      // 020
+    hkArray<void*> overlapListeners;  // 0D0
+    hkArray<void*> phantomListeners;  // 0E0
+    std::uint8_t   unk0F0[0xB0];      // 0F0
 };
 
 extern const hkClass g_hkpShapePhantomClass;

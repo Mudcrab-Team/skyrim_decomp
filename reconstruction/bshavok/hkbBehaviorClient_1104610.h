@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbWorld: EXE_RTTI
 // hkbBehaviorClient: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, hkbClientInterface, world, unk20, unk30, unk40, unk48, unk60, unk78: GUESS(low); offsets and sizes are from the listing
+// hkbClientInterface, world, unk20, unk30, unk40, unk48, unk60, unk78, table, count, mask, unk10: GUESS(low); offsets and sizes are from the listing
 // NoInit, hkStringMap: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkbBehaviorClient (hkRemoteObjectClientSideListener)
 #pragma once
@@ -22,7 +22,10 @@ class hkStringMap
 public:
     explicit hkStringMap(NoInit a_unk1);  // callee at 0xab5560
 
-    std::uint8_t unk00[0x18];  // 00
+    void*        table;       // 00
+    std::int32_t count;       // 08
+    std::int32_t mask;        // 0C
+    std::uint8_t unk10[0x8];  // 10
 };
 
 class hkbWorld;

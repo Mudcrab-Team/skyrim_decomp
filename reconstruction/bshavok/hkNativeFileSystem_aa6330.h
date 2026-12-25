@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStreamWriter, hkStdioStreamWriter, hkBufferedStreamWriter, hkNativeFileSystem: EXE_RTTI STANDIN; only what these functions need is declared
-// FreeBuffer, _data, _size, _capacityAndFlags, inlineChars, unk10, Unk01, Unk02, Unk03, OpenWriter: GUESS(low); offsets and sizes are from the listing
+// FreeBuffer, _data, _size, _capacityAndFlags, inlineChars, Unk01, Unk02, Unk03, OpenWriter, handle, ownsHandle, writer, buffer, bufferSize, bufferCapacity, ownsBuffer: GUESS(low); offsets and sizes are from the listing
 // hkStringBuf: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkNativeFileSystem (hkFileSystem)
 #pragma once
@@ -55,7 +55,8 @@ class hkStdioStreamWriter : public hkStreamWriter
 public:
     explicit hkStdioStreamWriter(const char* a_name);  // callee at 0xaad100
 
-    std::uint8_t unk10[0x10];  // 10
+    void*  handle;      // 10
+    hkBool ownsHandle;  // 18
 };
 
 class hkBufferedStreamWriter : public hkStreamWriter
@@ -63,7 +64,11 @@ class hkBufferedStreamWriter : public hkStreamWriter
 public:
     hkBufferedStreamWriter(hkStreamWriter* a_writer, std::int32_t a_bufferSize);  // callee at 0xaac8c0
 
-    std::uint8_t unk10[0x20];  // 10
+    hkStreamWriter* writer;          // 10
+    char*           buffer;          // 18
+    std::int32_t    bufferSize;      // 20
+    std::int32_t    bufferCapacity;  // 24
+    hkBool          ownsBuffer;      // 28
 };
 
 class hkNativeFileSystem : public hkReferencedObject

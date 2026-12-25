@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpSimulationIsland: EXE_RTTI STANDIN; only what these functions need is declared
-// StackMemory, Allocate, Free, AllocateSlow, FreeSlow, unk00, slabSize, unk14, current, end, firstLarge, GetStackMemory, LocalInts, data, size, UnionFind, Functionb7b970, Functionb7be60, numEntities: GUESS(low); offsets and sizes are from the listing
+// StackMemory, Allocate, Free, AllocateSlow, FreeSlow, unk00, slabSize, unk14, current, end, firstLarge, GetStackMemory, LocalInts, data, size, UnionFind, Functionb7b970, Functionb7be60, numEntities, parents, numNodes: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpSimulationIsland (hkpConstraintOwner)
 #pragma once
 
@@ -81,7 +81,8 @@ class UnionFind
 public:
     UnionFind(LocalInts& a_parents, std::int32_t a_numNodes);  // callee at 0xc12570
 
-    std::uint8_t unk00[0x10];  // 00
+    LocalInts*   parents;   // 00
+    std::int32_t numNodes;  // 08
 };
 
 class hkpSimulationIsland

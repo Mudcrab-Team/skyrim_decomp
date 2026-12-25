@@ -4,7 +4,7 @@
 // hkpEntity, hkpConstraintData, hkpConstraintInstance, hkpPairCollisionFilter, hkpConstraintListener, hkpConstraintCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintData::GetType, hkpConstraintInstance::data, hkpConstraintInstance::entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::world, hkpEntity::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk18, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, unk20, AgentEntry, FindAgent, Functionb7eff0, Functionb70bb0, ConstraintAddedCallback: GUESS(low); offsets and sizes are from the listing
+// unk18, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk10, unk20, AgentEntry, FindAgent, Functionb7eff0, Functionb70bb0, ConstraintAddedCallback, pairTable, pairCount, pairMask, childFilter: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpEntity (hkpWorldObject); hkpPairCollisionFilter (hkpCollisionFilter)
 #pragma once
 
@@ -56,7 +56,11 @@ class hkpPairCollisionFilter : public hkReferencedObject
 public:
     std::int32_t Functionb70bb0(const hkpEntity* a_entityA, const hkpEntity* a_entityB);  // callee at 0xb70bb0
 
-    std::uint8_t unk10[0x50];  // 10
+    std::uint8_t unk10[0x38];  // 10
+    void*        pairTable;    // 48
+    std::int32_t pairCount;    // 50
+    std::int32_t pairMask;     // 54
+    const void*  childFilter;  // 58
 };
 
 class hkpConstraintListener

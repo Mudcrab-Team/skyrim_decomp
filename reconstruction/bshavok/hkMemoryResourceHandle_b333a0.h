@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkMemoryResourceHandle: EXE_RTTI STANDIN; only what these functions need is declared
-// CountedPtr, _ptr, PushBack, Unk01, Unk02, Unk03, Unk04, SetName, Unk06, Unk07, SetObject, unk10: GUESS(low); offsets and sizes are from the listing
+// CountedPtr, _ptr, PushBack, Unk01, Unk02, Unk03, Unk04, SetName, Unk06, Unk07, SetObject, object, name, links: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 // Bases left out: hkMemoryResourceHandle (hkResourceHandle, hkResourceBase)
 #pragma once
@@ -70,5 +70,7 @@ public:
     virtual void Unk07();
     virtual void SetObject(void* a_object, const void* a_class);
 
-    std::uint8_t unk10[0x20];  // 10
+    void*          object;  // 10
+    char*          name;    // 18
+    hkArray<void*> links;   // 20
 };

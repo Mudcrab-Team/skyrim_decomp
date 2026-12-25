@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkReferencedObject_aac9a0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpArrayAction: EXE_RTTI
 // hkpEntity, hkpConstraintInstance, hkpEaseConstraintsAction: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEaseConstraintsAction::duration, hkpEaseConstraintsAction::timePassed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, ConstraintFilter, IsWanted, CollectSupportedConstraints, CollectConstraints, SaveOriginalValues, constraints, originalValues: GUESS(low); offsets and sizes are from the listing
+// ConstraintFilter, IsWanted, CollectSupportedConstraints, CollectConstraints, SaveOriginalValues, constraints, originalValues: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpArrayAction (hkpAction)
+// hkpArrayAction::world, hkpArrayAction::island, hkpArrayAction::userData, hkpArrayAction::name, hkpArrayAction::entities: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -22,7 +23,11 @@ public:
     hkpArrayAction(const hkArray<hkpEntity*>& a_entities, std::uint64_t a_userData);  // callee at 0xca1800
     virtual ~hkpArrayAction();
 
-    std::uint8_t unk10[0x30];  // 10
+    void*               world;     // 10
+    void*               island;    // 18
+    std::uint64_t       userData;  // 20
+    char*               name;      // 28
+    hkArray<hkpEntity*> entities;  // 30
 };
 
 class ConstraintFilter

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkaSkeleton, hkaMirroredSkeleton: EXE_RTTI STANDIN; only what these functions need is declared
-// unk10, parentIndices, unk20, bones, numBones, AllocateElements, FreeElements, unk00, pairs, unk18, rotations, annotations: GUESS(low); offsets and sizes are from the listing
+// unk10, parentIndices, unk20, bones, numBones, AllocateElements, FreeElements, pairs, unk18, rotations, annotations, table, count, mask: GUESS(low); offsets and sizes are from the listing
 // NoInit, PointerMap: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -44,7 +44,10 @@ public:
     explicit PointerMap(NoInit a_unk1);  // callee at 0xab5560
     ~PointerMap();                     // callee at 0xab55b0
 
-    std::uint8_t unk00[0x18];  // 00
+    void*        table;       // 00
+    std::int32_t count;       // 08
+    std::int32_t mask;        // 0C
+    std::uint8_t unk10[0x8];  // 10
 };
 
 class hkaMirroredSkeleton : public hkReferencedObject
