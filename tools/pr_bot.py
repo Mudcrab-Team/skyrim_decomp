@@ -1072,6 +1072,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 OLD_BASE_MERGES = 3
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
+CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
 OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compiled another text than the record binds
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
@@ -6606,12 +6607,17 @@ class Bot:
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             # Re-export preserves existing bindings for drafters. Bot tasks must start clean even after a kill.
             for previous in (task, *task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
-                try:
-                    shutil.rmtree(previous)
-                except FileNotFoundError:
-                    pass
-                except OSError as exc:
-                    raise HostFailure(f'cannot clear previous export ({tid_of(task)}, {type(exc).__name__})') from exc
+                for wait in (*CLEAR_WAITS, None):
+                    try:
+                        shutil.rmtree(previous)
+                    except FileNotFoundError:
+                        pass
+                    except OSError as exc:
+                        if wait is None:
+                            raise HostFailure(f'cannot clear previous export ({tid_of(task)}, {type(exc).__name__})') from exc
+                        time.sleep(wait)
+                        continue
+                    break
         progress = self.progress_of(tag)
         if progress:
             progress.begin('pack-export', len(tasks))

@@ -256,10 +256,27 @@ class CompareOnHostTest(replay.Replay):
         old = task / 'symbols.json'
         old.write_text('{"symbols": {}}')
         with mock.patch.object(pr_bot.shutil, 'rmtree', side_effect=PermissionError), \
+                mock.patch.object(pr_bot, 'CLEAR_WAITS', (0, 0)), \
                 self.assertRaisesRegex(pr_bot.HostFailure, 'cannot clear previous export'):
             self.compare()
         self.assertFalse((task / 'task.json').exists())
         self.assertTrue(old.is_file())
+
+    def test_a_task_folder_held_for_a_moment_is_cleared_on_the_next_try(self):
+        task = self.bot.tree / '.local/tasks/prbot-7-abcdef15-0'
+        task.mkdir(parents=True)
+        (task / 'stale.txt').write_text('old')
+        real, held = pr_bot.shutil.rmtree, [PermissionError()]
+
+        def rmtree(path, *args, **kwargs):
+            if held and Path(path) == task:
+                raise held.pop()
+            return real(path, *args, **kwargs)
+
+        with mock.patch.object(pr_bot.shutil, 'rmtree', rmtree), mock.patch.object(pr_bot, 'CLEAR_WAITS', (0, 0)):
+            self.compare()
+        self.assertFalse(held)
+        self.assertFalse((task / 'stale.txt').exists())
 
     def test_a_failure_reading_the_image_tables_still_allows_the_body_decode(self):
         with mock.patch('export_pack.ImageFacts', side_effect=ValueError('unreadable image tables')):
