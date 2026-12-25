@@ -4,8 +4,9 @@
 // NiBooleanExtraData, NiExtraData: EXE_RTTI
 // NiObject, MemoryManager, Allocate, NiCloningProcess, CreateClone, CopyMembers, LinkObject, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// NiExtraData::unk10, a_size, a_dest, a_cloning: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
+// a_size, a_dest, a_cloning: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
 // NiBooleanExtraData::unk18: GUESS(low); members the constructor sets, named for their offsets
+// name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +25,7 @@ public:
     // Copy this object's members into a clone; out of line in the image.
     void CopyMembers(NiExtraData* a_dest, NiCloningProcess& a_cloning);
 
-    std::uint8_t unk10[0x8];  // 10
+    const char* name;  // 10, the characters of a shared string
 };
 
 class NiBooleanExtraData : public NiExtraData

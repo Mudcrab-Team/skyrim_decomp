@@ -8,6 +8,8 @@
 // NiLight::unk10, NiLight::unk128, NiInterpolator::unk14, a_time, a_value: GUESS(low)
 // NiTimeController::ShouldSkipUpdate, g_invalidTime, g_niLightRTTI, NiDynamicCast, HasFlagBit: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:31728 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,7 +39,8 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    std::uint8_t unk08[0x08];   // 08
+    std::uint32_t refCount;     // 08
+    std::uint32_t unk0C;        // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 

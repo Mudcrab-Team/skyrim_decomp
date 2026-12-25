@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling decompilation code, names from a sibling symbol file through NiNode_ee1330.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLight, BSShader, BSShaderAccumulator, BSShaderMaterial, BSRenderPass, kSkinned, kTempRefraction, kModelSpaceNormals, kMultiTextureLandscape, kRefraction, kEyeReflect, kDecal, kDynamicDecal, kZBufferWrite, kLODLandscape, kLODObjects, kVertexColors, kVertexLighting, kFitSlope, kBillboard, kNoLODLandBlend, kAnisotropicLighting, kTreeAnim, kEffectLighting, kHDLODObjects, BSShaderProperty, RenderPassArray, a_shader, a_geometry, head, unk08, SetupGeometry, FinishSetupGeometry, Unk_29, GetRenderPasses, a_accumulator, Unk_2B, Unk_2C, Unk_2D, SetFlags, a_flag, a_set, alpha, lastRenderPassState, renderPassList, effectData, material, unk80, BSLightingShaderProperty, unk088, unk0C8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSShaderPropertyLightData, BSShader, BSShaderAccumulator, BSShaderMaterial, BSRenderPass, kSkinned, kTempRefraction, kModelSpaceNormals, kMultiTextureLandscape, kRefraction, kEyeReflect, kDecal, kDynamicDecal, kZBufferWrite, kLODLandscape, kLODObjects, kVertexColors, kVertexLighting, kFitSlope, kBillboard, kNoLODLandBlend, kAnisotropicLighting, kTreeAnim, kEffectLighting, kHDLODObjects, BSShaderProperty, RenderPassArray, a_shader, a_geometry, head, unk08, SetupGeometry, FinishSetupGeometry, Unk_29, GetRenderPasses, a_accumulator, Unk_2B, Unk_2C, Unk_2D, SetFlags, a_flag, a_set, alpha, lastRenderPassState, renderPassList, lightData, material, unk80, BSLightingShaderProperty, unk088, unk0C8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Clear: CRASHLOGGER_PDB(59818@2026.10.24)
 // ShaderFlagBit, AppendNew, a_property, a_passEnum, a_numLights, a_light0, a_light1, a_light2, a_light3, Unk_25, Unk_26, a_renderMode, HasFlag, unk50, g_shader_3698b60: GUESS(low)
 // RenderPassArray::Clear: the merged BSShaderProperty.h declares the callee as BSShaderProperty::Function14e77f0
@@ -43,6 +43,8 @@ enum class ShaderFlagBit : std::uint32_t
     kHDLODObjects = 63
 };
 
+struct BSShaderPropertyLightData;
+
 class BSShaderProperty : public NiObjectNET
 {
 public:
@@ -77,7 +79,7 @@ public:
     std::uint64_t flags;                // 38
     RenderPassArray renderPassList;     // 40
     std::uint8_t  unk50[0x20];          // 50
-    void*         effectData;           // 70, a record only the effect property makes
+    BSShaderPropertyLightData* lightData;  // 70
     BSShaderMaterial* material;         // 78
     std::uint64_t unk80;                // 80
 };

@@ -26,8 +26,8 @@ bool BSEffectShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 {
     AutoMemContext context(kShaderMemoryContext);
     SetFlags(ShaderFlagBit::kVertexColors, GetColorOffset(a_geometry->vertexDesc) != 0);
-    if (HasFlag(ShaderFlagBit::kEffectLighting) && !effectData) {
-        effectData = new EffectShaderEntry();
+    if (HasFlag(ShaderFlagBit::kEffectLighting) && !lightData) {
+        lightData = new BSShaderPropertyLightData();
     }
 
     // Looks for the fade node above the geometry; the result is not used.
