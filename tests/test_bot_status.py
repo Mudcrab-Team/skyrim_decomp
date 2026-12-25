@@ -355,7 +355,7 @@ class CommandTests(BoardCase):
         self.watcher.last_result, self.watcher.last_error = 'failed', 'ValueError: dry run failed'
         board.tick()
         self.assertIn('working on it', self.status())
-        self.assertIn('dry run failed', self.status())
+        self.assertIn('it does not start', self.status())
         watcher = Watcher()
         again = self.board(watcher=watcher)
         again.tick()
@@ -509,14 +509,14 @@ class CensorTests(unittest.TestCase):
 
 
 class WatcherTests(unittest.TestCase):
-    def test_a_retry_asked_for_during_a_replay_that_then_fails_is_not_held_back(self):
+    def test_a_retry_asked_for_during_a_check_that_then_fails_is_not_held_back(self):
         seen = []
 
         def deploy(revision, *args, **options):
             seen.append(revision)
             if len(seen) == 1:
                 watcher.retry_now()
-            raise ValueError('dry run failed')
+            raise ValueError('it does not start')
 
         def run(argv, **options):
             fetch_fails = 'fetch' in argv and down
@@ -535,15 +535,15 @@ class WatcherTests(unittest.TestCase):
             self.assertEqual(pr_bot.watch_main(watcher), 'unreachable')
             down.clear()
             self.assertEqual(pr_bot.watch_main(watcher), 'failed')
-            self.assertIn('dry run failed', watcher.last_error)
+            self.assertIn('it does not start', watcher.last_error)
 
-    def test_retry_now_replays_a_refused_head_and_the_error_is_kept_until_it_passes(self):
+    def test_retry_now_tries_a_refused_head_and_the_error_is_kept_until_it_passes(self):
         seen, broken, head = [], [True], [NEW]
 
         def deploy(revision, *args, **options):
             seen.append((revision, watcher.checking))
             if broken[0]:
-                raise ValueError('dry run failed (KeyError)')
+                raise ValueError('it does not start (KeyError)')
 
         def run(argv, **options):
             text = head[0] if 'rev-parse' in argv else 'tools/pr_bot.py\0' if 'diff' in argv else ''

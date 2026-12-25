@@ -294,7 +294,7 @@ class ServiceTests(unittest.TestCase):
         with patch.object(subprocess, 'run', side_effect=run):
             return service.start_command(config, config.env())
 
-    def test_startup_replays_a_newer_main_before_running_the_new_pin(self):
+    def test_startup_deploys_a_newer_main_before_running_the_new_pin(self):
         config, src, sha, newer = self._stale_pin_config()
         deployed = []
 

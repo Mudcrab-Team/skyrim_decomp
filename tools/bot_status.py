@@ -7,7 +7,7 @@ revision it approved last, what it is doing about updates, and why the last upda
 
 `/update` (every bot) or `/update NAME` as a comment on that issue, from an account with write access, makes a bot
 look at origin/main now instead of waiting out a failed update's retry delay, and restart sooner once the new
-revision is approved. It cannot name a revision or skip the replay that approves one (tools/pr_bot_deploy.py). The
+revision is approved. It cannot name a revision or skip the start check that approves one (tools/pr_bot_deploy.py). The
 bot answers in its own comment, after the restart, with the revision it then runs.
 
 The posts come from the poll loop (tools/pr_bot.py), so a hung or stopped bot goes quiet. It cannot read `/update`
