@@ -8,13 +8,14 @@
 // Adapted bodies: none.
 #include "BSEventEveryNEventsModifier_bb72f0.h"
 
-// Sets unk78 to a random count between unk71 and unk70, both included, drawn from the behaviour graph's generator.
+// Picks how many events to wait for: a random count from the minimum to numberOfEventsBeforeSend, both included,
+// drawn from the behaviour graph's generator.
 // Does nothing when the character has no graph or the graph has no generator.
 void BSEventEveryNEventsModifier::Functionbb72f0(const hkbContext& a_context)
 {
     hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
     hkPseudoRandomGenerator* const generator = graph ? graph->pseudoRandomGenerator : nullptr;
     if (generator) {
-        unk78 = static_cast<std::int8_t>(generator->NextInRange(unk70 - unk71 + 1) + unk71);
+        calculatedNumberOfEventsBeforeSend = static_cast<std::int8_t>(generator->NextInRange(numberOfEventsBeforeSend - minimumNumberOfEventsBeforeSend + 1) + minimumNumberOfEventsBeforeSend);
     }
 }

@@ -7,20 +7,20 @@
 // Adapted bodies: none.
 #include "BSEventEveryNEventsModifier_bb7240.h"
 
-// Checks the modifier's settings. For the first bad one it stores a message in a_message and returns false: unk70 and
-// unk71 must be above zero, unk71 must not exceed unk70, and unk50 and unk60 must not be -1.
+// Checks the modifier's settings. For the first bad one it stores a message in a_message and returns false: both
+// counts must be above zero, the minimum must not exceed numberOfEventsBeforeSend, and both events must be set.
 bool BSEventEveryNEventsModifier::Unk_0A(hkStringPtr& a_message)
 {
     bool valid = false;
-    if (unk70 <= 0) {
+    if (numberOfEventsBeforeSend <= 0) {
         a_message.ctor_1409cb860(g_message1a04150);
-    } else if (unk71 <= 0) {
+    } else if (minimumNumberOfEventsBeforeSend <= 0) {
         a_message.ctor_1409cb860(g_message1a04188);
-    } else if (unk71 > unk70) {
+    } else if (minimumNumberOfEventsBeforeSend > numberOfEventsBeforeSend) {
         a_message.ctor_1409cb860(g_message1a041d0);
-    } else if (unk50 == -1) {
+    } else if (eventToCheckFor.id == -1) {
         a_message.ctor_1409cb860(g_message1a04230);
-    } else if (unk60 == -1) {
+    } else if (eventToSend.id == -1) {
         a_message.ctor_1409cb860(g_message1a04258);
     } else {
         valid = true;

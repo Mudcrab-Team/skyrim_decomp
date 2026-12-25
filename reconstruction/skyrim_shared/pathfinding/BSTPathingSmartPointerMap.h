@@ -1,0 +1,224 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the save-game half of the maps and their class names from the Fallout 4 sibling (f4_decomp); through the included headers, community declarations, sibling game code and names from the 2013 linker map).
+// Code origin: original, from the pinned image listing; the class names, the order of the maps and the forwarding methods follow the opened Fallout 4 sibling.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_0_o2.cpp:286 PathingStreamSaveGame::DoWritePathingSolution (the maps' names and types and the forwarding call; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_o2.cpp:1172 PathingStreamLoadGame::DoReadPathingRequest (the forwarding call; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_o2.cpp:1255 PathingStreamLoadGame::DoReadPlayIdleResult (the forwarding call; CC0-1.0)
+// BSPathingStreamWrite, BSPathingStreamRead, PathingStreamSaveGame, PathingStreamLoadGame: EXE_RTTI STANDIN; partial views
+// GetDynamicDataVersionNumber: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, Write, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// DoWritePathingRequest, DoWritePathingSolution, DoWritePlayIdleResult, DoReadPathingRequest, DoReadPathingSolution, DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the four that the sibling does not define are named after the ones it does
+// WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, playIdleMap, key, value: GUESS(low)
+// PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot*: GUESS(low)
+// a_stream, a_object, a_key, a_value, a_found, address, stored, loaded, known, narrowKey, typeID, count, found, index, i: GUESS(low)
+// PathingObjectPointer, its aliases, BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: from PathingObjectPointer.h, labelled there
+// List6b7650, kNoIndex6b7650: from unmapped/support/List6b7650.h, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "../../unmapped/support/List6b7650.h"
+#include "PathingObjectPointer.h"
+
+// Writes pathing objects. The number writers are pure here; the object writers follow them.
+class BSPathingStreamWrite
+{
+public:
+    virtual void Slot00() = 0;                                                                 // 00
+    virtual void Slot01() = 0;                                                                 // 01
+    virtual void WriteUInt64(std::uint64_t a_value) = 0;                                       // 02
+    virtual void Slot03() = 0;                                                                 // 03
+    virtual void WriteUInt32(std::uint32_t a_value) = 0;                                       // 04
+    virtual void Slot05() = 0;                                                                 // 05
+    virtual void Slot06() = 0;                                                                 // 06
+    virtual void Slot07() = 0;                                                                 // 07
+    virtual void Slot08() = 0;                                                                 // 08
+    virtual void Slot09() = 0;                                                                 // 09
+    virtual void Slot0A() = 0;                                                                 // 0A
+    virtual void Slot0B() = 0;                                                                 // 0B
+    virtual bool DoWritePathingRequest(const PathingRequestPointer& a_object);     // 0C
+    virtual bool DoWritePathingSolution(const PathingSolutionPointer& a_object);   // 0D
+    virtual bool DoWritePlayIdleResult(const PlayIdleResultPointer& a_object);                 // 0E
+};
+
+// Reads pathing objects. It has one more slot in front of the object readers.
+class BSPathingStreamRead
+{
+public:
+    virtual void Slot00() = 0;                                                           // 00
+    virtual void Slot01() = 0;                                                           // 01
+    virtual void ReadUInt64(std::uint64_t& a_value) = 0;                                 // 02
+    virtual void Slot03() = 0;                                                           // 03
+    virtual void ReadUInt32(std::uint32_t& a_value) = 0;                                 // 04
+    virtual void Slot05() = 0;                                                           // 05
+    virtual void Slot06() = 0;                                                           // 06
+    virtual void Slot07() = 0;                                                           // 07
+    virtual void Slot08() = 0;                                                           // 08
+    virtual void Slot09() = 0;                                                           // 09
+    virtual void Slot0A() = 0;                                                           // 0A
+    virtual void Slot0B() = 0;                                                           // 0B
+    virtual void Slot0C() = 0;                                                           // 0C
+    virtual bool DoReadPathingRequest(PathingRequestPointer& a_object);      // 0D
+    virtual bool DoReadPathingSolution(PathingSolutionPointer& a_object);    // 0E
+    virtual bool DoReadPlayIdleResult(PlayIdleResultPointer& a_object);                  // 0F
+    virtual void Slot10();                                                               // 10
+    virtual void Slot11();                                                               // 11
+    virtual void Slot12();                                                               // 12
+    virtual std::uint32_t GetDynamicDataVersionNumber();                                 // 13
+};
+
+// Writes an object with its type in front, and makes one of the type it reads.
+template <class T>
+class BSTSmartPointerPathingFactoryManager
+{
+public:
+    static constexpr std::uint32_t kNoType = 0;
+
+    static bool Write(BSPathingStreamWrite* a_stream, const PathingObjectPointer<T>& a_object)
+    {
+        if (a_object.ptr) {
+            const std::uint32_t typeID = a_object.ptr->GetType();
+            a_stream->WriteUInt32(typeID);
+            a_object.ptr->Write(a_stream);
+        } else {
+            a_stream->WriteUInt32(kNoType);
+        }
+        return true;
+    }
+
+    static bool Read(BSPathingStreamRead* a_stream, PathingObjectPointer<T>& a_object);  // callees at 0x7acbf0, which the merged StoredObjectLoader_79adb0 holds, and 0x7acda0
+};
+
+// Stands in for a factory: idle results are not kept in the stream.
+class IMovementPlayIdleResultDummyFactory
+{
+public:
+    static bool Write(BSPathingStreamWrite*, const PlayIdleResultPointer&) { return true; }
+    static bool Read(BSPathingStreamRead*, PlayIdleResultPointer&) { return true; }
+};
+
+// An object a stream has met, and the address it had when it was written.
+template <class Pointer>
+struct PathingMapEntry
+{
+    std::uint64_t key;    // 00
+    Pointer       value;  // 08
+};
+
+// The objects a stream has met so far. Each object goes into the stream once; after that only its address does.
+template <class Pointer, class Factory>
+class BSTPathingSmartPointerMap : public List6b7650<PathingMapEntry<Pointer>, BSScrapArrayAllocator>
+{
+public:
+    // Writes the object's address, and the object itself when the stream has not met it yet.
+    bool Write(BSPathingStreamWrite* a_stream, const Pointer& a_object)
+    {
+        const std::uint64_t address = reinterpret_cast<std::uint64_t>(a_object.ptr);
+        const std::uint64_t key = address;  // the map keeps the object under its address
+        a_stream->WriteUInt64(address);
+        Pointer known;
+        bool    stored = true;
+        if (address && !Find(address, known)) {
+            stored = Factory::Write(a_stream, a_object);
+            Set(key, a_object);
+        }
+        return stored;
+    }
+
+    // Reads an address, and the object itself when the stream has not met that address yet.
+    bool Read(BSPathingStreamRead* a_stream, Pointer& a_object)
+    {
+        bool                loaded = true;
+        const std::uint64_t key = ReadKey(a_stream);
+        Pointer             known;
+        if (key && !Find(key, known)) {
+            loaded = Factory::Read(a_stream, a_object);
+            Set(key, a_object);
+        } else {
+            a_object = known;
+        }
+        return loaded;
+    }
+
+private:
+    // The first version whose keys are eight bytes wide.
+    static constexpr std::uint32_t kWideKeyVersion = 75;
+
+    // Reads the address of an object as the stream's version has it.
+    static std::uint64_t ReadKey(BSPathingStreamRead* a_stream)
+    {
+        std::uint64_t key;
+        if (a_stream->GetDynamicDataVersionNumber() >= kWideKeyVersion) {
+            a_stream->ReadUInt64(key);
+        } else {
+            std::uint32_t narrowKey;
+            a_stream->ReadUInt32(narrowKey);
+            key = narrowKey;
+        }
+        return key;
+    }
+
+    // Replaces the object of a_key, or adds one. Callees at 0x7acf60, 0x7ad0c0 and 0x7ad240; the merged Owner7acf60 holds the first.
+    void Set(const std::uint64_t& a_key, const Pointer& a_value);
+
+    // Returns the index of the entry with a_key, or kNoIndex6b7650.
+    std::uint32_t FindKey(const std::uint64_t& a_key)
+    {
+        std::uint32_t       found = kNoIndex6b7650;
+        const std::uint32_t count = this->iSize;
+        for (std::uint32_t i = 0; i < count && found == kNoIndex6b7650; ++i) {
+            found = a_key == (*this)[i].key ? i : found;
+        }
+        return found;
+    }
+
+    // Gives a_found the object of a_key; false when there is none.
+    bool Find(const std::uint64_t& a_key, Pointer& a_found)
+    {
+        const std::uint32_t index = FindKey(a_key);
+        if (index != kNoIndex6b7650) {
+            a_found = (*this)[index].value;
+            return true;
+        }
+        return false;
+    }
+};
+
+// Every kind of object that a save game's pathing streams keep apart.
+struct PathingObjectMaps
+{
+    // The maps of the save or load the thread is busy with.
+    static PathingObjectMaps& GetCurrent();
+
+    BSTPathingSmartPointerMap<PathingRequestPointer, BSTSmartPointerPathingFactoryManager<BSPathingRequest>>   pathingRequestMap;   // 00
+    BSTPathingSmartPointerMap<PathingSolutionPointer, BSTSmartPointerPathingFactoryManager<BSPathingSolution>> pathingSolutionMap;  // 20
+    BSTPathingSmartPointerMap<PlayIdleResultPointer, IMovementPlayIdleResultDummyFactory>                                  playIdleMap;         // 40
+};
+static_assert(offsetof(PathingObjectMaps, pathingSolutionMap) == 0x20, "PathingObjectMaps::pathingSolutionMap offset");
+static_assert(offsetof(PathingObjectMaps, playIdleMap) == 0x40, "PathingObjectMaps::playIdleMap offset");
+
+extern thread_local PathingObjectMaps* g_pathingObjectMaps;
+
+inline PathingObjectMaps& PathingObjectMaps::GetCurrent()
+{
+    return *g_pathingObjectMaps;
+}
+
+// Writes pathing objects to a save game.
+class PathingStreamSaveGame : public BSPathingStreamWrite
+{
+public:
+    bool DoWritePathingRequest(const PathingRequestPointer& a_object) override;    // 0C, compared: 0x7ac610
+    bool DoWritePathingSolution(const PathingSolutionPointer& a_object) override;  // 0D, compared: 0x7ac750
+    bool DoWritePlayIdleResult(const PlayIdleResultPointer& a_object) override;                // 0E, compared: 0x7ac8a0
+};
+
+// Reads pathing objects from a save game.
+class PathingStreamLoadGame : public BSPathingStreamRead
+{
+public:
+    bool DoReadPathingRequest(PathingRequestPointer& a_object) override;    // 0D, compared: 0x7abe20
+    bool DoReadPathingSolution(PathingSolutionPointer& a_object) override;  // 0E, compared: 0x7abfa0
+    bool DoReadPlayIdleResult(PlayIdleResultPointer& a_object) override;                // 0F, compared: 0x7ac130
+};

@@ -1,0 +1,196 @@
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkbEventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an opaque class there, the members are from the listing
+// hkbSymbolIdMap: CRASHLOGGER_PDB(59818@2026.10.24); an opaque type there, the members are from the listing
+// hkbEvent, sender: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbEventProperty, hkbEventPayload, hkbContext, hkbCharacter, hkbBehaviorGraph, hkbNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only the members the compared code reads
+// character, eventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// id, payload, setup, animationSkeleton: OBSERVED; member names and offsets in the image's reflection data
+// behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacterSetup, hkaSkeleton: OBSERVED STANDIN; class names in the image's reflection data
+// hkQueue, hkQueue::Enqueue, Grow, data, capacity, head, tail, size: GUESS(low) STANDIN; a ring buffer that doubles when it is full
+// externalToInternal, internalToExternal, ToInternal, ToExternal, GetWithDefault, hkPointerMap: GUESS(low) STANDIN; the merged unmapped/support/hkSerializeMultiMap_c61700.h declares the callee at 0xaa6960 as Calleeaa6960
+// symbolIdMap, internal, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
+// Functionace660: GUESS(low); the merged unmapped/support/Objace660.h declares the callee at 0xace660 as Objace660::Functionace660
+// a_event, a_sender, a_id, a_key, a_default, a_capacity, a_node, newEvent: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkArray.h"
+#include "hkRefPtr.h"
+
+class hkbNode;
+class hkPseudoRandomGenerator;
+class hkbEventPayload;
+class hkaSkeleton;
+
+// An event as a node stores it: the number of the event and data that goes with it.
+class hkbEventProperty
+{
+public:
+    std::int32_t              id;       // 00, -1 when no event is set
+    hkRefPtr<hkbEventPayload> payload;  // 08
+};
+static_assert(offsetof(hkbEventProperty, payload) == 0x8, "hkbEventProperty::payload offset");
+static_assert(sizeof(hkbEventProperty) == 0x10, "hkbEventProperty size");
+
+// An event on its way through a queue, with the node that sent it.
+class hkbEvent
+{
+public:
+    hkbEvent(const hkbEventProperty& a_event, const hkbNode* a_sender) :
+        id(a_event.id),
+        payload(a_event.payload._ptr),
+        sender(a_sender)
+    {}
+
+    std::int32_t     id;       // 00
+    hkbEventPayload* payload;  // 08
+    const hkbNode*   sender;   // 10
+};
+static_assert(sizeof(hkbEvent) == 0x18, "hkbEvent size");
+
+// A ring buffer.
+template <class T>
+class hkQueue
+{
+public:
+    // Adds a copy of a_event at the end and makes more room first when there is none.
+    void Enqueue(const T& a_event)
+    {
+        if (size >= capacity) {
+            if (capacity == 0) {
+                Grow(8);
+            } else {
+                Grow(capacity * 2);
+            }
+        }
+        if (tail == capacity) {
+            tail = 0;
+        }
+        data[tail] = a_event;
+        tail++;
+        size++;
+    }
+
+    T*           data;      // 00
+    std::int32_t capacity;  // 08
+    std::int32_t head;      // 0C
+    std::int32_t tail;      // 10
+    std::int32_t size;      // 14
+
+private:
+    void Grow(std::int32_t a_capacity);  // callee at 0xacb130 for hkbEvent, declared only
+};
+static_assert(sizeof(hkQueue<hkbEvent>) == 0x18, "hkQueue size");
+
+struct hkPointerMap
+{
+    std::uint64_t GetWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;  // callee at 0xaa6960, declared only
+};
+
+// Translates between the event numbers of one behaviour graph and those of the character. Negative numbers stay as they are.
+class hkbSymbolIdMap
+{
+public:
+    std::int32_t ToExternal(std::int32_t a_id) const
+    {
+        if (a_id < 0) {
+            return a_id;
+        }
+        return internalToExternal._data[a_id];
+    }
+
+    // The map holds the numbers plus one.
+    std::int32_t ToInternal(std::int32_t a_id) const
+    {
+        if (a_id < 0) {
+            return a_id;
+        }
+        return static_cast<std::int32_t>(externalToInternal.GetWithDefault(a_id + 1, ~0ull));
+    }
+
+    std::uint8_t          unk00[0x10];         // 00
+    hkArray<std::int32_t> internalToExternal;  // 10
+    hkPointerMap          externalToInternal;  // 20
+};
+static_assert(offsetof(hkbSymbolIdMap, internalToExternal) == 0x10, "hkbSymbolIdMap::internalToExternal offset");
+static_assert(offsetof(hkbSymbolIdMap, externalToInternal) == 0x20, "hkbSymbolIdMap::externalToInternal offset");
+
+class hkbEventQueue
+{
+public:
+    // Queues the event a_event for a_sender, with its number translated for this queue.
+    // __forceinline: every compared modifier has this body inline; the compiler emits a call without the keyword.
+    __forceinline void Enqueue(const hkbEventProperty& a_event, const hkbNode* a_sender)
+    {
+        hkbEvent newEvent(a_event, a_sender);
+        newEvent.id = Translate(newEvent.id);
+        events.Enqueue(newEvent);
+    }
+
+    hkQueue<hkbEvent> events;       // 00
+    hkbSymbolIdMap*   symbolIdMap;  // 18
+    bool              internal;     // 20
+
+private:
+    std::int32_t Translate(std::int32_t a_id) const
+    {
+        if (!symbolIdMap) {
+            return a_id;
+        }
+        if (internal) {
+            return symbolIdMap->ToExternal(a_id);
+        }
+        return symbolIdMap->ToInternal(a_id);
+    }
+};
+static_assert(offsetof(hkbEventQueue, symbolIdMap) == 0x18, "hkbEventQueue::symbolIdMap offset");
+static_assert(offsetof(hkbEventQueue, internal) == 0x20, "hkbEventQueue::internal offset");
+
+class hkbBehaviorGraph
+{
+public:
+    // The template a cloned node was made from, or the node itself. Callee at 0xace660, declared only.
+    const hkbNode* Functionace660(const hkbNode* a_node) const;
+
+    std::uint8_t             unk00[0x78];            // 00
+    hkPseudoRandomGenerator* pseudoRandomGenerator;  // 78
+};
+static_assert(offsetof(hkbBehaviorGraph, pseudoRandomGenerator) == 0x78, "hkbBehaviorGraph::pseudoRandomGenerator offset");
+
+class hkbCharacterSetup
+{
+public:
+    std::uint8_t unk00[0x20];        // 00
+    hkaSkeleton* animationSkeleton;  // 20
+};
+static_assert(offsetof(hkbCharacterSetup, animationSkeleton) == 0x20, "hkbCharacterSetup::animationSkeleton offset");
+
+class hkbCharacter
+{
+public:
+    std::uint8_t       unk00[0x50];    // 00
+    hkbCharacterSetup* setup;          // 50
+    hkbBehaviorGraph*  behaviorGraph;  // 58
+    std::uint8_t       unk60[0x20];    // 60
+    hkbEventQueue*     eventQueue;     // 80
+};
+static_assert(offsetof(hkbCharacter, setup) == 0x50, "hkbCharacter::setup offset");
+static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter::behaviorGraph offset");
+static_assert(offsetof(hkbCharacter, eventQueue) == 0x80, "hkbCharacter::eventQueue offset");
+
+class hkbContext
+{
+public:
+    // The queue of this update, or the character's own when there is none.
+    hkbEventQueue* GetEventQueue() const { return eventQueue ? eventQueue : character->eventQueue; }
+
+    hkbCharacter*  character;    // 00
+    std::uint8_t   unk08[0x10];  // 08
+    hkbEventQueue* eventQueue;   // 18
+};
+static_assert(offsetof(hkbContext, eventQueue) == 0x18, "hkbContext::eventQueue offset");
