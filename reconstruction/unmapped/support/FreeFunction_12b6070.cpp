@@ -14,6 +14,7 @@ const char* FreeFunction12b6070(ResultCode_12b6070 a_code)
 {
     static const std::pair<ResultCode_12b6070, const char*> names[] = {
         std::make_pair(static_cast<ResultCode_12b6070>(0), kText_1adcc50),
+        // NOTE: original registers the codes 0x2F and 0x1D twice; the later name replaces the earlier one.
         std::make_pair(static_cast<ResultCode_12b6070>(0x2f), kText_1adcc88),
         std::make_pair(static_cast<ResultCode_12b6070>(1), kText_1adccc0),
         std::make_pair(static_cast<ResultCode_12b6070>(0x1d), kText_1adccf0),

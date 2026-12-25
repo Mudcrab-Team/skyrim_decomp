@@ -1,8 +1,6 @@
-// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling symbol data and a sibling game-code body through ScatterTable_1c5fb0.h; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, unmapped/support/FreeFunction_549640.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there)
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling game-code names through unmapped/support/ScatterTable_1c5fb0.h, labelled there; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, unmapped/support/FreeFunction_549640.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the slot list of TESForm follows skyrim_shared/world/BGSDefaultObjectManager.h, the story manager nodes follow skyrim_shared/forms/ConcreteFormFactory_535910.h, TESDataHandler::GetFormArray follows CommonLibSSE-NG
-// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
-// BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through the included ScatterTable_1c5fb0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_a_f4.cpp:111 resembles TESForm::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_1_f4.cpp:194 resembles BGSStoryManagerNodeBase::BGSStoryManagerNodeBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x1b72e0 TESDataHandler::CreateHardcodedForms
@@ -42,8 +40,7 @@ void TESDataHandler::CreateHardcodedForms()
     g_explosion31df2d8 = nullptr;
     g_weapon31df2e0 = nullptr;
 
-    // NOTE: the callee is declared for another view of the actor value list; the pointer is the same.
-    Function443660(reinterpret_cast<SlotTable_445370*>(g_actorValueList219dec8));
+    Function443660(g_actorValueList219dec8);
     g_formArray31df558->RegisterDefaultTarget();
 
     g_explosion31df2d8 = dynamic_cast<BGSExplosion*>(TESForm::LookupByID(0x1F5));
@@ -166,7 +163,7 @@ void TESDataHandler::CreateHardcodedForms()
         const std::uint32_t index = GetFormArray(FormType::WorldSpace).Find(world);
         if (index != FormArray_1b72e0::kNotFound) {
             // NOTE: the erase helper is declared for another view of the same array.
-            BSTArrayEraseOrdered5::Op1c9000(reinterpret_cast<BSTArrayHeap*>(&GetFormArray(FormType::WorldSpace)), index, 1);
+            BSTArrayEraseOrdered5::Op1c9000(&GetFormArray(FormType::WorldSpace).heap, index, 1);
         }
         InsertAt_1c5680(&GetFormArray(FormType::WorldSpace), 0, world);
     }
@@ -638,5 +635,5 @@ void TESDataHandler::CreateHardcodedForms()
     }
 
     // NOTE: the included header declares only the destructor slot of this object; the view adds the slot called here.
-    reinterpret_cast<Object_1c8530*>(Owner1c8530::Function1c8530())->Slot04();
+    Owner1c8530::Function1c8530()->Slot04();
 }
