@@ -11,10 +11,9 @@ void TESObjectREFR::SetPosition(const NiPoint3& a_position)
     // a persistent reference is filed by position in its world space, so take it out while it moves
     TESWorldSpace* world = nullptr;
     if (IsPersistentRef() && IsInPersistentList()) {
-        TESWorldSpace* current = GetWorldSpace();
-        world = current;
-        if (current) {
-            current->RemovePersistentReference(this);
+        world = GetWorldSpace();
+        if (world) {
+            world->RemovePersistentReference(this);
         }
     }
 
