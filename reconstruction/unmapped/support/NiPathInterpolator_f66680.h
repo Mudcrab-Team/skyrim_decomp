@@ -7,7 +7,7 @@
 // NiObject, NiPathInterpolator, NiPosData, Functionf66bf0, partialLength, totalLength, pathData, keyCount, keys, type, stride, _ptr: from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>
-// Functionf66680, kMaxSteps, kTolerance: GUESS(low)
+// Functionf66680, count, kMaxSteps, kTolerance: GUESS(low)
 #pragma once
 
 #include <cmath>
