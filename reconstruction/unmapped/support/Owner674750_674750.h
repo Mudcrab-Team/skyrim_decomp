@@ -3,9 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Owner674750::Function674750.
 // Owner674750::Function674750: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // result, typed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// GetTypedBase, item, base, formType, row: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
+// GetTypedBase, item, base, formType, row: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here; the places of item and row were read from the pinned image
 // Owner674750, Item_674750, BaseObject_674750: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// Owner674750::item, BaseObject_674750::row: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // Function7235c0, Function6e9ab0, g_table_20b7dc0, unk00, unk20, unk25, unk26, unk28: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
