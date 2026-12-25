@@ -82,12 +82,14 @@ import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
 import bot_sources  # noqa: E402
+import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
+import tool_closure  # noqa: E402
 import drafter_claim  # noqa: E402
 import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
@@ -147,7 +149,10 @@ SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # What the chart jobs push to main, mostly right after a landing. No record or check of a landing reads these.
 CHART_FILES = ('LEADERBOARD.md', 'data/contributors.json', 'docs/leaderboard.svg', 'docs/progress-trend.svg',
                'docs/summary.svg', 'docs/milestones/')
-CHART_RACES = 5  # times one finished landing is moved onto a main that only got new charts
+# Docs that writing a landing's records reads or rewrites; every other file under docs/ and tests/ is only read by people
+# and by CI.
+RECORD_DOCS = ('docs/progress', 'docs/cookbook', 'docs/matching-cookbook.md', 'docs/verification.md')
+CHART_RACES = 5  # times one finished landing is moved onto a main whose new files leave its records as they are
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -160,6 +165,10 @@ AGY_SETTINGS = json.dumps({
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
+# Seconds one call of a reviewer program may take before it is ended. Real calls took about 5 minutes at most (Codex 2);
+# at 50 minutes a hung one held its PR, and could spend tokens, all that time.
+MODEL_TIMEOUT = 600
+SESSION_TIMEOUT = 3000  # seconds a desktop session gets to answer one review prompt; waiting for it spends nothing
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
@@ -993,7 +1002,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
-OLD_BASE_COMMENT = ('Main changed files your units use after the last CI run of this branch, so the bot merged main into '
+OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
 
@@ -3219,7 +3228,7 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
-        self.config = {**dict(model_timeout=3000, review_effort='high',
+        self.config = {**dict(model_timeout=MODEL_TIMEOUT, session_timeout=SESSION_TIMEOUT, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=self.configured_backend(dry_run),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
@@ -3602,6 +3611,8 @@ class Bot:
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
             raise Stop('agy failed (agy binary missing)') from None
+        except subprocess.TimeoutExpired:
+            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3771,7 +3782,7 @@ class Bot:
         print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
               f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
               f'  model: {model}', flush=True)
-        deadline, told = time.monotonic() + self.config['model_timeout'], None
+        deadline, told = time.monotonic() + self.config['session_timeout'], None
         while True:
             try:
                 text = answer.read_text(encoding='utf-8')
@@ -6170,6 +6181,11 @@ class Bot:
                     # A cancelled run was superseded (the probe's own draft/ready toggle or a newer push cancels
                     # the run in flight through the workflow's concurrency group); it says nothing about the
                     # run that replaced it, so the wait goes on.
+                    # CI lints with the rules of the PR's recorded base, which a probe does not move: an older main
+                    # can refuse what today's allows. Merging main moves it (HeadMoved). Once is enough: a run that
+                    # fails on a current base has another cause.
+                    if state is not None and not state.get('old_base_merges'):
+                        self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     raise Stop('hash check left no result')
                 elif probed_at is None:
                     probed_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -6269,7 +6285,7 @@ class Bot:
             return None
         State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
-        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
+        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
     def refresh_base(self, number, head):
@@ -9493,12 +9509,12 @@ class Bot:
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
-                # Lost the race to another push. The finished commit only moves onto a main that got nothing but new
-                # charts; anything else can change what the records say, so they are built again on the new main.
+                # Lost the race to another push. The finished commit only moves onto a main whose new files the records
+                # do not depend on (`keeps_records`); after anything else they are built again on the new main.
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
-                if newer == main or not all(name.startswith(CHART_FILES) for name in moved.split('\0') if name):
+                if newer == main or not keeps_records([name for name in moved.split('\0') if name], tree):
                     break
                 git('checkout', '--quiet', '--force', '-B', 'land', newer)
                 if git('cherry-pick', squash, check=False).returncode:
@@ -9571,6 +9587,27 @@ def record_failure(done):
     """Keep a sanitized error from record.py, including failures before it prints its JSON result."""
     detail = stderr_tail(done.stderr or b'', 300) or stderr_tail(done.stdout or b'', 300) or 'no output'
     return f'exit {done.returncode}: {detail}'
+
+
+def keeps_records(names, tree):
+    """True when none of the files `names` that main changed can alter the records of a finished landing.
+
+    `tree` is a checkout of the main they were written on. Anything not known to be harmless counts as a change:
+    sources, data, reports, build settings and every tool the record step or its symbol binder can load.
+    The binder's imports reach contrib.py, which holds every contributor command: that file counts, what it loads
+    for those commands does not.
+    """
+    rest = [name for name in names if not name.startswith((*CHART_FILES, 'tests/'))
+            and not (name.startswith('docs/') and not name.startswith(RECORD_DOCS))]
+    if not rest:
+        return True
+    if not all(name.startswith('tools/') and name.endswith('.py') for name in rest):
+        return False
+    tools = Path(tree) / 'tools'
+    cuts = tool_closure.CUT_EDGES | {(path.stem, 'contrib') for path in tool_closure.python_files(tools)}
+    used = (tool_closure.closure(tools, ('record', 'cookbook_rank')) | {'contrib.py'}
+            | tool_closure.closure(tools, ('bind',), cuts))
+    return {'record.py', 'verifier/bind.py'} <= used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
 
 
 def refused_by_record(stdout):
@@ -10688,10 +10725,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
+    dog.start()
     try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
+            dog.beat('the poll loop')
             for number in [n for n, f in inflight.items() if f.done()]:
                 del inflight[number]
                 fast_lanes.pop(number, None)
@@ -10734,7 +10775,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 watched = time.time()
                 watch_job = watch_pool.submit(watch_main, watcher)
             if board is not None and (board_job is None or board_job.done()) and board.due():
+                dog.beat('the status update')
                 board_job = board_pool.submit(board.tick, draining or timer_draining)
+                board_job.add_done_callback(lambda _: dog.done('the status update'))
             if draining:
                 sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - drained)))
                 continue
@@ -10944,12 +10987,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
             sleep(interval)
+        dog.done('the poll loop')
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
     finally:
+        dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+        dog.stop()
         if board is not None:
             board.keep_work()
     if forced_restart and force_exit is not None:
@@ -11342,7 +11388,9 @@ def main(argv=None):
         if issue and not a.dry_run:
             try:
                 running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
-                board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher,
+                # claim_control: a board write is no PR write, so a claim the loop holds must not gate it.
+                post = functools.partial(bot.run, claim_control=True)
+                board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
                                          summary=lambda: work_summary(bot))

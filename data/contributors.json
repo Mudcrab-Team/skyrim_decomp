@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 848,
-      "matched_bytes": 159806
+      "verified_matches": 953,
+      "matched_bytes": 184365
     },
     "david581": {
       "handle": "david581",
@@ -250,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2185,
-      "matched_bytes": 124512
+      "verified_matches": 2189,
+      "matched_bytes": 125192
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3156,
-      "matched_bytes": 270337
+      "verified_matches": 3225,
+      "matched_bytes": 272947
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5472,
-      "matched_bytes": 765001
+      "verified_matches": 5595,
+      "matched_bytes": 783669
     }
   }
 }
