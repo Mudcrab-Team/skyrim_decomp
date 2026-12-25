@@ -24,7 +24,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& a_stream)
         LoadCStringAsFixedString(a_stream, name);
         NiAVObject* object = static_cast<NiAVObject*>(ResolveLinkID(a_stream));
 
-        static const BSFixedString empty("");
+        static const BSFixedString empty(g_emptyText1b58020);
         if (name != empty && object) {
             SetAVObject(name, object);
         }
