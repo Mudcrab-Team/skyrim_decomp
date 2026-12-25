@@ -38,13 +38,13 @@ public:
     virtual ErrorCode_f01d60 DoWrite(const void* buffer, FilePosition_f01d60 length, FilePosition_f01d60& written) const;  // 07
     virtual ErrorCode_f01d60 DoSeek(std::int64_t offset, SeekMode_f01d60 mode, FilePosition_f01d60& sought) const;         // 08
 
-    // Writes to a stream that is open for writing; any other stream does not support it.
+    // Writes when bit 0 of flags is set (guess: open for writing); otherwise unsupported.
     ErrorCode_f01d60 Write(const void* buffer, FilePosition_f01d60 length, FilePosition_f01d60& written) const
     {
         return (flags & 1) ? DoWrite(buffer, length, written) : kUnsupported_f01d60;
     }
 
-    // Reads from a stream that is open for reading; any other stream does not support it.
+    // Reads when bit 0 of flags is clear (guess: open for reading); otherwise unsupported.
     ErrorCode_f01d60 Read(void* buffer, FilePosition_f01d60 length, FilePosition_f01d60& moved) const
     {
         return (flags & 1) ? kUnsupported_f01d60 : DoRead(buffer, length, moved);

@@ -1,9 +1,8 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/Unlockef8a30.h of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendAccumTransformInterpolator_f6b930::BlendValues.
 // NiBlendAccumTransformInterpolator_f6b930::BlendValues, NiPoint3_f6b930, NiQuaternion_f6b930, NiQuatTransform_f6b930, AccumArrayItem_f6b930, NiInterpolator_f6b930, NiBlendInterpolator_f6b930, NiObjectNET_f6b930, x, y, z, pt, q, fW, fX, fY, fZ: GUESS(low); as in the adapted body, with an address added here
-// Unlockef8a30, Functionef8a30, Valueef8a30: from bscore/Unlockef8a30.h, labelled there
-// g_object20cf010, g_object20cf250, g_object331dde8, g_number1a53380, g_point331c458, unk0c, unk44, kFinalRotate: GUESS(low); own names; g_point331c458 is the name bsaudio/BSXAudio2AudioListener_cd8b90.h has for it
+// g_object20cf010, g_object20cf250, g_object331dde8, g_number1a53380, g_point331c458, unk08, unk44, kFinalRotate: GUESS(low); own names; g_point331c458 is the name bsaudio/BSXAudio2AudioListener_cd8b90.h has for it
 // NiBlendAccumTransformInterpolator_f6b930: GUESS(low)
 // uc: GUESS(low)
 // m_spInterpolator, m_fWeight, m_fNormalizedWeight, m_cPriority, m_fEaseSpinner, m_fUpdateTime, fTotalTransWeight, fTotalScaleWeight, kFinalTranslate, fFinalScale, bTransChanged, bRotChanged, bScaleChanged, kAccum, bReset, bFirstRotation, kItem, kAccumItem, kRotValue, fCos, kFinalTransform, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
@@ -14,8 +13,6 @@
 #include <cfloat>
 #include <cmath>
 #include <cstdint>
-
-#include "../../bscore/Unlockef8a30.h"
 
 class NiObjectNET_f6b930;
 class NiQuaternion_f6b930;
@@ -77,11 +74,8 @@ class NiQuaternion_f6b930
 {
   public:
     float m_fW, m_fX, m_fY, m_fZ;
-    // Builds a rotation from four values.
-    inline NiQuaternion_f6b930(float fW, float fX, float fY, float fZ)
-    {
-        Unlockef8a30::Functionef8a30(reinterpret_cast<Valueef8a30*>(this), fW, fX, fY, fZ);
-    }
+    // Builds a rotation from four values; not defined here, the image has it at 0xef8a30.
+    NiQuaternion_f6b930(float fW, float fX, float fY, float fZ);
     // Copies another rotation.
     inline NiQuaternion_f6b930(const NiQuaternion_f6b930& q) : m_fW(q.m_fW), m_fX(q.m_fX), m_fY(q.m_fY), m_fZ(q.m_fZ)
     {}
@@ -160,7 +154,7 @@ class NiInterpolator_f6b930
 {
   public:
     virtual ~NiInterpolator_f6b930();
-    std::uint32_t unk0c[2];
+    std::uint32_t unk08[2];
     float m_fLastTime;
 };
 
