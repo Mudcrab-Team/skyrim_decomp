@@ -6,7 +6,7 @@
 // ReleaseFormats: GUESS(low)
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 
 // One glyph of a line.
 struct GFxTextLineGlyph

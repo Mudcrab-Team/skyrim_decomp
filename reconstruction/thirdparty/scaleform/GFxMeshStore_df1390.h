@@ -5,7 +5,7 @@
 // SetListener, GFxMeshStoreListener, GFxMeshStore, Clear, owner, listener, batchPool, meshPool, lock: GUESS(low)
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 
 // Elements that all come from big pages; the pages form a list.
 template <std::size_t ElementSize>

@@ -5,7 +5,7 @@
 // GFxStateBag declares only the first part of its virtual table; of the state types only those that the units use are listed.
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 
 // An object that applications hand to a movie, such as a log or a font library.
 class GFxState : public GRefCountImpl

@@ -6,7 +6,7 @@
 // GFxResource and GFxResourceLibBase are shared by several units; no unit owns them.
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 
 class GFxResource;
 

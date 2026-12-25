@@ -6,7 +6,7 @@
 // GFxShapeBase and GFxShapeNoStyles declare only the destructor of their virtual tables. The community headers keep unk38 in the base; here it is the first member after the base.
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 #include "GRectF.h"
 
 class GFxMeshCache;

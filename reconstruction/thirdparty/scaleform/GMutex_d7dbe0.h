@@ -11,7 +11,7 @@
 // GWaitable declares its handlers only as a pointer; no unit looks behind it.
 #pragma once
 
-#include "GPtr.h"
+#include "GRefCount.h"
 
 class GMutexImpl;
 class GWaitConditionImpl;
