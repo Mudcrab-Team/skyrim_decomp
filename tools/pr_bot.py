@@ -11391,7 +11391,8 @@ def force_restart_exit():
 DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
 # A restart leaves slots empty until the last running PR is done, so a busy bot groups the updates of this many seconds
-# after its start into one. An idle bot, and one that was sent /update, restarts at once.
+# after its start into one. An idle bot, one that was sent /update, and one that does not pin origin/main itself (its
+# operator set the pin, perhaps to go back) restarts at once.
 UPDATE_EVERY = 3 * 3600
 
 
@@ -11406,7 +11407,7 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file: once its text differs from what it held at start, and no PR is running, the
-    bot has run for UPDATE_EVERY or `board` was sent an /update, the loop stops
+    bot has run for UPDATE_EVERY, there is no `watcher` or `board` was sent an /update, the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
@@ -11582,11 +11583,12 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 maint = None
             tick_now = now_fn()
             pinned = restart_on and not draining and marker_text(restart_on) != marker_at_start
-            if pinned and inflight and tick_now - started < UPDATE_EVERY and not (board is not None and board.hurry):
+            urgent = watcher is None or board is not None and board.hurry
+            if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
                 if not pin_noted:
                     pin_noted = True
-                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running, in '
-                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min at the latest', flush=True)
+                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; in '
+                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min no new PR is taken until then', flush=True)
             elif pinned:
                 draining = True
                 drain_started = tick_now
@@ -12187,7 +12189,7 @@ def main(argv=None):
     p.add_argument('--interval', type=int, default=60)
     p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
-                   'take no new work, let the running PRs finish, then exit for the supervisor to restart')
+                   'at once or, with a watch on main and PRs running, within three hours of the start, take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')

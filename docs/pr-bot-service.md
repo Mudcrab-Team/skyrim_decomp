@@ -175,7 +175,9 @@ exits, and the service restarts it on the new revision, about two minutes after 
 the 30-second restart delay and startup). A busy bot keeps taking PRs, because a restart leaves its slots empty until the
 last running PR is done: it restarts once it has run for three hours (`UPDATE_EVERY`), onto the newest revision pinned by
 then. It then takes no new PR and lets the running ones finish. When a fix cannot wait, comment `/update` on
-[the status board](#status-board). A head that does not start is
+[the status board](#status-board). Do that too after merging a change to both `pr_bot.py` and a script it runs from a PR's
+tree (such as `record.py`): those come from `main`, so until the restart an old bot calls the new script. A pin written by
+hand, on a bot that does not watch `main`, takes effect at once. A head that does not start is
 tried again after 30 minutes, or as soon as `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 

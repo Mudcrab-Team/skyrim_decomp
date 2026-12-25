@@ -1439,7 +1439,7 @@ class PoolTests(WorkDir):
         # One slot, one PR started before the pin changed; the other never started and the loop ended by itself.
         self.assertEqual(len(calls), 1)
 
-    def pinned_while_busy(self, board=None, step=60.0):
+    def pinned_while_busy(self, board=None, step=60.0, watcher=types.SimpleNamespace(check=lambda: 'current')):
         """The PRs taken by a bot whose PR 1 runs while a new revision is pinned at the first tick."""
         marker = Path(tempfile.mkdtemp()) / 'pin'
         marker.write_text('old')
@@ -1468,7 +1468,7 @@ class PoolTests(WorkDir):
             self.assertLess(len(ticks), 500)
             time.sleep(0.02)
         with mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600):
-            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, board=board,
+            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, board=board, watcher=watcher,
                                          clock=lambda: now[0]), 0)
         return sorted(set(taken))  # the stand-in never settles a PR, so PR 2 is taken again each tick
 
@@ -1479,6 +1479,9 @@ class PoolTests(WorkDir):
 
     def test_a_busy_bot_that_ran_long_enough_restarts_onto_a_new_pin(self):
         self.assertEqual(self.pinned_while_busy(step=3600.0), [1])
+
+    def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
+        self.assertEqual(self.pinned_while_busy(watcher=None), [1])
 
     def test_an_update_command_does_not_wait_for_the_spacing(self):
         board = types.SimpleNamespace(hurry=True, restart=False, due=lambda: False, end=lambda why: None,
