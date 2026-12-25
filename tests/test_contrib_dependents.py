@@ -318,8 +318,13 @@ class DependentChecks(unittest.TestCase):
             SimpleNamespace(name=new, section=1, storage=2),
             SimpleNamespace(name=new, section=1, storage=2),
         ])
-        with patch('pecoff.CoffObject', return_value=ambig):
+        with patch('pecoff.CoffObject', return_value=ambig), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
             self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
+        # A symbol another accepted function of the unit records is not a candidate.
+        with patch('pecoff.CoffObject', return_value=obj), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes, {new}))
         # A corrected return type beside a longer overload: the one that hash-matches is taken.
         pair = make_obj([SimpleNamespace(name=name, section=1, storage=2) for name in ('?f@@YAXHH@Z', '?f@@YA_NH@Z')])
         with patch('pecoff.CoffObject', return_value=pair), \
@@ -355,6 +360,7 @@ class DependentChecks(unittest.TestCase):
                 patch.object(dependents, '_moved_symbol_match', return_value=new) as kw:
             rows = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_called_once()
+        self.assertEqual(kw.call_args.args[4], {old})  # the unit's recorded symbols are passed on
         self.assertEqual(rows[0]['result'], 'hash-match')
         self.assertTrue(rows[0]['re_recorded'])
         self.assertEqual(rows[0]['old_symbol'], old)

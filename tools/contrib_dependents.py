@@ -438,8 +438,11 @@ def _is_allowed_symbol_change(old_symbol, new_symbol):
             or _is_added_parameters_variant(old_symbol, new_symbol))
 
 
-def _moved_symbol_match(blob, symbol, target, hashes):
-    """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None."""
+def _moved_symbol_match(blob, symbol, target, hashes, recorded=()):
+    """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None.
+
+    `recorded` symbols belong to the unit's accepted functions already and are no candidates.
+    """
     from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
     try:
         obj = CoffObject(blob)
@@ -449,7 +452,7 @@ def _moved_symbol_match(blob, symbol, target, hashes):
                 continue
             if not (obj.section(sym.section).flags & SCN_CNT_CODE):
                 continue
-            if _is_allowed_symbol_change(symbol, sym.name):
+            if sym.name not in recorded and _is_allowed_symbol_change(symbol, sym.name):
                 matches.append(sym.name)
         # An unrelated overload can be an allowed change too; only the bytes tell them apart.
         matches = [name for name in matches if hashes.candidate(blob, name, target) == 'hash-match']
@@ -500,6 +503,8 @@ def compare_units(ctx, root, work, units, manifest):
                 lacking = getattr(exc, 'data', {}).get('toolset')
                 failure = f'toolset {lacking} not installed' if lacking else 'compile or include check failed'
         rows = []
+        recorded = {run['report'].get('function', {}).get('symbol')
+                    for _fn, record in refs for run in (record.get('runs') or [])[:1]}
         for fn, record in refs:
             rva = fn['rva']
             row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes,
@@ -518,7 +523,7 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject) as exc:
-                        alt = (_moved_symbol_match(blob, symbol, target, hashes)
+                        alt = (_moved_symbol_match(blob, symbol, target, hashes, recorded)
                                if isinstance(exc, Reject) and exc.reason == 'function-symbol-missing'
                                else None)
                         if alt is not None:
