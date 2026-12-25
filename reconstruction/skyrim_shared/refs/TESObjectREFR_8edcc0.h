@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // TESObjectREFR_8edcc0, TESObjectREFR_8edcc0::CreatePath: GUESS(low) STANDIN
 // PathOwner_8edcc0, SharedObject_8edcc0, refCount, SharedPtr_8edcc0, object, PathTarget_8edcc0, handle: GUESS(low) STANDIN
-// PathBase_8edcc0, PathBase_8edcc0::Prepare_8da190, PathBase_8edcc0::SetMode_8d95e0, unk08, TargetPath_8edcc0, held: GUESS(low) STANDIN
-// HandleHelper_8edcc0, HandleHelper_8edcc0::GetHandle_2f60c0, MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low)
-// a_owner, a_target, a_mode, a_object, a_out, a_handle, a_other, a_size, self, state, align, alignReq: GUESS(low)
+// PathBase_8edcc0, PathBase_8edcc0::Prepare_8da190, PathBase_8edcc0::SetSpeed_8d95e0, TargetPath_8edcc0, held: GUESS(low) STANDIN
+// RefHandle_8edcc0, value, TargetRef_8edcc0, TargetRef_8edcc0::GetHandle_2f60c0, MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low)
+// a_owner, a_target, a_speed, a_handle, a_other, a_size, self, state, align, alignReq: GUESS(low)
+// CombatObject_8edcc0, AITimer_8edcc0, aiTimer, actorhandle, state, last_state, speed, PathRetryTimer, timer, speedcontroller: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the layout of CombatPath there, which PathBase_8edcc0 follows
 #pragma once
 
 #include <cstddef>
@@ -22,10 +23,17 @@ void* MemMgrAlloc_cde250(void* self, std::size_t size, std::uint32_t align, bool
 
 class PathOwner_8edcc0;
 
-// Produces the handle that names an object.
-struct HandleHelper_8edcc0
+// The handle that names a reference.
+struct RefHandle_8edcc0
 {
-    static std::uint32_t* GetHandle_2f60c0(void* a_object, std::uint32_t* a_out);
+    std::uint32_t value;  // 00
+};
+
+// The reference a path is built towards.
+class TargetRef_8edcc0
+{
+public:
+    RefHandle_8edcc0 GetHandle_2f60c0();
 };
 
 // A reference-counted object released through its virtual destructor.
@@ -64,19 +72,35 @@ public:
 // The target a path is built towards: the resolved object and its handle.
 struct PathTarget_8edcc0
 {
-    explicit PathTarget_8edcc0(const std::uint32_t& a_handle);  // 0x8db720
+    explicit PathTarget_8edcc0(const RefHandle_8edcc0& a_handle);  // 0x8db720
 
     SharedPtr_8edcc0 object;  // 00
-    std::uint32_t handle;     // 08
+    RefHandle_8edcc0 handle;  // 08
 };
 static_assert(sizeof(PathTarget_8edcc0) == 0x10, "path target size");
 
+// A timer of two floats.
+struct AITimer_8edcc0
+{
+    float aiTimer;  // 00
+    float timer;    // 04
+};
+
+// The reference-counted base of the path.
+class CombatObject_8edcc0
+{
+public:
+    virtual ~CombatObject_8edcc0();
+
+    long refCount;  // 08
+};
+
 // The base path object; instances live in the game's memory manager.
-class PathBase_8edcc0
+class PathBase_8edcc0 : public CombatObject_8edcc0
 {
 public:
     explicit PathBase_8edcc0(PathOwner_8edcc0* a_owner);  // 0x8d8ba0
-    virtual ~PathBase_8edcc0();
+    ~PathBase_8edcc0() override;
 
     static void* operator new(std::size_t a_size)
     {
@@ -87,9 +111,15 @@ public:
     }
 
     void Prepare_8da190();
-    void SetMode_8d95e0(std::uint32_t a_mode);
+    void SetSpeed_8d95e0(std::uint32_t a_speed);
 
-    std::uint8_t unk08[0x30];  // 08
+    RefHandle_8edcc0 actorhandle;     // 10
+    std::int32_t     state;           // 14
+    std::int32_t     last_state;      // 18
+    std::uint32_t    speed;           // 1C
+    AITimer_8edcc0   PathRetryTimer;  // 20
+    AITimer_8edcc0   timer;           // 28
+    void*            speedcontroller; // 30
 };
 static_assert(sizeof(PathBase_8edcc0) == 0x38, "path base size");
 
@@ -107,5 +137,5 @@ static_assert(sizeof(TargetPath_8edcc0) == 0x48, "target path size");
 
 struct TESObjectREFR_8edcc0
 {
-    static PathBase_8edcc0* CreatePath(PathOwner_8edcc0* a_owner, void* a_target, std::uint32_t a_mode);  // compared: 0x8edcc0
+    static PathBase_8edcc0* CreatePath(PathOwner_8edcc0* a_owner, TargetRef_8edcc0* a_target, std::uint32_t a_speed);  // compared: 0x8edcc0
 };

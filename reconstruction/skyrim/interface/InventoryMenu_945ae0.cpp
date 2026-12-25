@@ -17,6 +17,7 @@ void InventoryMenu_945ae0::ToggleFavorite()
     if (CanFavorite_940f50(entry->object)) {
         Changes_945ae0* changes = g_player_3230778->GetInventoryChanges_22b2c0();
         ExtraList_945ae0* favoriteList = entry->GetFavoriteList_228c60();
+        // the list is looked up again for the test
         if (entry->GetFavoriteList_228c60()) {
             changes->RemoveFavorite_237a20(entry, favoriteList);
         } else {

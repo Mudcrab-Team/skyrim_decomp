@@ -7,7 +7,7 @@
 #include "ArrowProjectile_7f4e80.h"
 
 // In the hit states, report an actor hit when the hit target resolves to an actor; in the stuck
-// state, update it; then finish in the stuck or done state when kept alive or the setting allows.
+// state, update it; then finish in the stuck or done state when kept alive or the save-load flags allow it.
 void ArrowProjectile_7f4e80::UpdateImpact()
 {
     if (state == 4 || state == 3) {
@@ -26,7 +26,7 @@ void ArrowProjectile_7f4e80::UpdateImpact()
     if (state == 4) {
         UpdateStuck_7f43a0();
     }
-    if ((state == 4 || state == 2) && (keepAlive || TestBit(g_settings_3223e18->flags, 1))) {
+    if ((state == 4 || state == 2) && (keepAlive || TestBit(g_saveLoadGame_3223e18->flags, 1))) {
         Finish_7f4c80(false);
     }
 }

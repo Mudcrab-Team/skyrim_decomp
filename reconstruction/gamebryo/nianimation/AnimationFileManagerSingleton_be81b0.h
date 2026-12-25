@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// AnimationFileManagerSingleton_be81b0, LoadFromSource, Build_be7410, Result_be81b0, Source_be81b0, Collect_bea4f0, kLoadContext: GUESS(low) STANDIN
+// AnimationFileManagerSingleton_be81b0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// LoadFromSource, Build_be7410, Result_be81b0, Source_be81b0, Collect_bea4f0, kLoadContext: GUESS(low) STANDIN
 // ScrapArray_be81b0, ScrapAllocator_be81b0, ScrapArrayHeader_be81b0, Free_ce11f0, heap, data, capacity, size, unk04, unk14: GUESS(low) STANDIN; a scratch array with its own constructors, a partial view
 // id, first, second, source, entries, flag, result, out, extra, scope: GUESS(low)
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h

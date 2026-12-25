@@ -5,6 +5,7 @@
 // ItemList_945ae0, Update_905930: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); ItemList::Update_Impl there
 // RemoveFavorite_237a20, SetFavorite_2374c0, PlaySound_9920a0, ShowNotification_991a30: CRASHLOGGER_PDB(59818@2026.10.24); the suffixes are the addresses
 // GetInventoryChanges_22b2c0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESObjectREFR::GetInventoryChanges there, as in the merged unit skyrim_shared/refs/TESObjectREFR_22b2c0.h
+// The merged unit skyrim_shared/inventory/InventoryEntry228c60.h guesses that 0x228c60 finds the worn list; both meanings are guesses.
 #pragma once
 
 #include <cstdint>
