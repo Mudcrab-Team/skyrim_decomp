@@ -1,8 +1,7 @@
 // Source exposure: mixed (compared functions from the pinned image; community headers; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScatterTableTraits_bd5c60, Key_bd5c60, text, Array_bd5c60, Value_bd5c60, CopyTo, unk14, first, second: GUESS(low); stand-ins, the original types are not known
-// allocator, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSScrapArray there
+// ScatterTableTraits_bd5c60, Key_bd5c60, text, Array_bd5c60, Value_bd5c60, CopyTo, allocator, data, capacity, unk14, size, first, second: GUESS(low); stand-ins, the original types are not known; the array has the layout of BSScrapArray in the community headers
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
