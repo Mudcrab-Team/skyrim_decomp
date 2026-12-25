@@ -11490,9 +11490,11 @@ def force_restart_exit():
 DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
 # A restart leaves slots empty until the last running PR is done, so a busy bot groups the updates of this many seconds
-# after its start into one. An idle bot, one that was sent /update, and one that does not pin origin/main itself (its
-# operator set the pin, perhaps to go back) restarts at once.
+# after its start into one, or UPDATES_AT_MOST of them if that many come sooner. An idle bot,
+# one that was sent /update, and one that does not pin origin/main itself (its operator set the pin, perhaps to go back)
+# restarts at once.
 UPDATE_EVERY = 3 * 3600
+UPDATES_AT_MOST = 5
 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
@@ -11506,7 +11508,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file: once its text differs from what it held at start, and no PR is running, the
-    bot has run for UPDATE_EVERY, there is no `watcher` or `board` was sent an /update, the loop stops
+    bot has run for UPDATE_EVERY, the text has changed UPDATES_AT_MOST times, there is no `watcher` or
+    `board` was sent an /update, the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
@@ -11613,6 +11616,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     draining = False
     timer_draining = False
     pin_noted = False  # whether the log says that a new pin waits
+    pin_seen, updates = marker_at_start, 0  # the pin at the last look, and how many new ones came since the start
     drain_started = None
     watch_job, watched = None, None
     board_job = None
@@ -11681,13 +11685,18 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
-            pinned = restart_on and not draining and marker_text(restart_on) != marker_at_start
+            pin_now = marker_text(restart_on) if restart_on else None
+            if pin_now != pin_seen:
+                pin_seen, updates = pin_now, updates + 1
+            pinned = restart_on and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
-            if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
+            if (pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY
+                    and updates < UPDATES_AT_MOST):
                 if not pin_noted:
                     pin_noted = True
                     print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; if some '
-                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, no new PR starts from then on', flush=True)
+                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, or once {UPDATES_AT_MOST} updates '
+                          'have come, no new PR starts from then on', flush=True)
             elif pinned:
                 draining = True
                 drain_started = tick_now
