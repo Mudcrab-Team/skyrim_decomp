@@ -207,9 +207,17 @@ def _patch_index(root, fns):
     if not path.is_file():
         return False
     lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
-    for fn in fns:
-        key = f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |'
-        hits = [i for i, line in enumerate(lines) if key in line]
+    entries = [(fn, f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |') for fn in fns]
+    # Index the requested cells once. Keep every line number so duplicate rows still refuse the patch.
+    positions = {key: set() for _, key in entries}
+    for i, line in enumerate(lines):
+        start = 0
+        while cell := build_index.ROW_KEY.search(line, start):
+            if cell[0] in positions:
+                positions[cell[0]].add(i)
+            start = cell.end() - 1  # adjacent cells share the separator
+    for fn, key in entries:
+        hits = [i for i in positions[key] if key in lines[i]]
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))

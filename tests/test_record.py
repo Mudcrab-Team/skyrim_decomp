@@ -125,6 +125,30 @@ class RecordTests(GateFixture, unittest.TestCase):
         data = json.loads((self.root / 'data/progress.json').read_text())
         self.assertEqual((self.root / build_index.INDEX).read_text(), build_index.render_index(data, self.root))
 
+    def test_index_patch_checks_all_requested_cells_in_one_pass(self):
+        path = self.root / build_index.INDEX
+        full = path.read_text()
+        lines = full.splitlines(keepends=True)
+
+        class Rows(list):
+            passes = 0
+
+            def __iter__(self):
+                self.passes += 1
+                return super().__iter__()
+
+        rows = Rows(lines)
+        with mock.patch.object(Path, 'read_text', **{'return_value.splitlines.return_value': rows}), \
+                mock.patch.object(build_index, 'row', return_value='new\n'):
+            record._patch_index(self.root, self.data['functions'])
+        self.assertEqual(rows.passes, 2)  # one lookup pass and one join
+        self.assertEqual(path.read_text(), build_index.HEADER + 'new\nnew\n')
+        for text, count in ((full + lines[-1], 2), (''.join(lines[:-1]), 0)):
+            path.write_text(text)
+            with self.assertRaisesRegex(ValueError, f'has {count} lines'):
+                record._patch_index(self.root, self.data['functions'])
+            self.assertEqual(path.read_text(), text)
+
     def test_validator_refusal_leaves_everything_untouched(self):
         before = (self.root / 'data/progress.json').read_bytes()
         self.write('reconstruction/synthetic/SyntheticSum.h', 'int SyntheticAddOne(int);\nint drift;\n')
