@@ -66,8 +66,8 @@ QueuedAction* MovieActionQueue::Iterator::GetNext()
         queue->lists[priority].first = found->next;
         found->next = nullptr;
     }
-    // NOTE: original quirk: when no action is left, priority is one past the last list, and this reads behind the lists. If that place
-    // holds a null, the two fields after it are set to null as well.
+    // NOTE: original quirk: when no action is left, priority is one past the last list, and this reads behind the lists, where changeCount
+    // is. If that is zero, freeActions, currentId and freeCount are cleared too.
     if (!queue->lists[priority].first) {
         queue->lists[priority].lastAdded = nullptr;
         queue->lists[priority].last = nullptr;

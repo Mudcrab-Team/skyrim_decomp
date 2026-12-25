@@ -40,9 +40,6 @@ movieInfo.frameRect.SetRect(a_info.frameRect.left, a_info.frameRect.top,
     a_info.frameRect.right, a_info.frameRect.bottom);
 ```
 
-The same setter explains 0xe24970 (`GFxShapeNoStyles` constructor): its rectangle is cleared twice, once by the default constructor
-and once by `SetRect(0, 0, 0, 0)` in the body.
-
 Other shapes solved in the same family of small Scaleform helpers:
 
 - 0xe6c1a0: the order of the stores in the constructor was right only when the texture member was a counted pointer that
