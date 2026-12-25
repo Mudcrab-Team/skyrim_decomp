@@ -4,7 +4,7 @@
 // GImageBase, GTexture, ChangeHandler, EventType, kDataChange, kDataLost, kRendererReleased, OnChange, Recreate, InitTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InitDynamicTexture, Update, Map, Unmap, GetRenderer, IsDataValid, GetUserData, SetUserData, AddChangeHandler, RemoveChangeHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, GImageInfoBase, GetWidth, GetHeight, GetTexture, CreateSubImage, GetRect, GetImageInfoType, GImageInfoBaseImpl, texture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// textureUsage, GImage, GImageInfo, image, targetWidth, targetHeight, releaseImage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// textureUsage, GRect, GImage, GImageInfo, image, targetWidth, targetHeight, releaseImage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GTextureMapRect, GTextureUpdateRect, AddRef, Release: GUESS(low)
 #pragma once
 
@@ -66,6 +66,10 @@ public:
     volatile long refCount;  // 08
 };
 
+// A rectangle with corners of one number type; only named here.
+template <class T>
+class GRect;
+
 // Part of a picture that is drawn together with its size.
 class GImageInfoBase : public GRefCountNTSImpl, public GTexture::ChangeHandler
 {
@@ -73,8 +77,8 @@ public:
     virtual std::uint32_t   GetWidth() const;                                         // 01
     virtual std::uint32_t   GetHeight() const;                                        // 02
     virtual GTexture*       GetTexture(GRenderer* a_renderer);                        // 03
-    virtual GImageInfoBase* CreateSubImage(const void* a_rect, GMemoryHeap* a_heap);  // 04
-    virtual GRectF          GetRect() const;                                          // 05
+    virtual GImageInfoBase* CreateSubImage(const GRect<std::int32_t>& a_rect, GMemoryHeap* a_heap);  // 04
+    virtual GRect<std::int32_t> GetRect() const;  // 05
     virtual std::uint32_t   GetImageInfoType() const;                                 // 06
 };
 static_assert(sizeof(GImageInfoBase) == 0x18, "GImageInfoBase size");

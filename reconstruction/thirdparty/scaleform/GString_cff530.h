@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (community headers; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened while drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GString, DataDesc, Release, capacity, refCount, data, get_desc, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

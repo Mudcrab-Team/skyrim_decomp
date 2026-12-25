@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // GFxTextLineGlyph, index, advance, lengthFlags, GFxTextLine, kSmall, kHasFormats, Small, flags, paragraphId, position, glyphCount: GUESS(low)
-// firstGlyph, Large, IsSmall, HasFormats, GetGlyphCount, GetGlyphs, ClearGlyphCount, small, large, GFxTextLineAllocator, FreeLine: GUESS(low)
+// firstGlyph, Large, IsSmall, HasFormats, GetGlyphCount, GetGlyphs, GetFormats, ClearGlyphCount, small, large, GFxTextLineAllocator, FreeLine: GUESS(low)
 // ReleaseFormats: GUESS(low)
 #pragma once
 
@@ -53,6 +53,13 @@ struct GFxTextLine
 
     std::uint32_t GetGlyphCount() const { return IsSmall() ? small.glyphCount : large.glyphCount; }
     std::uint8_t* GetGlyphs() { return IsSmall() ? small.firstGlyph : large.firstGlyph; }
+
+    // The formats start at the first multiple of eight behind the glyphs.
+    void* GetFormats()
+    {
+        std::uint8_t* end = GetGlyphs() + GetGlyphCount() * sizeof(GFxTextLineGlyph);
+        return reinterpret_cast<void*>((reinterpret_cast<std::uintptr_t>(end) + 7) & ~static_cast<std::uintptr_t>(7));
+    }
 
     void ClearGlyphCount()
     {

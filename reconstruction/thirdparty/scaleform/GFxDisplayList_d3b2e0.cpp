@@ -12,22 +12,24 @@
 // Takes a character out of the list. Returns false when it is not there.
 bool GFxDisplayList::RemoveCharacter(GFxCharacter* a_character)
 {
+    std::uint64_t count = entries.size;
     std::int32_t  depth = a_character->depth;
     std::uint64_t index = FindIndex(depth);
-    std::uint64_t count = entries.size;
+    GFxCharacter* character = nullptr;
     if (index < count) {
+        // Several characters may share a depth, so all of them are looked at.
         GFxCharacter** place = &entries.data[index];
-        GFxCharacter*  character = *place;
+        character = *place;
         while (character && character != a_character && depth == character->depth && index + 1 < count) {
             ++index;
             ++place;
             character = *place;
         }
-        if (index < count && character == a_character) {
-            RemoveAt(index);
-            unk18 = nullptr;
-            return true;
-        }
+    }
+    if (index < count && character == a_character) {
+        RemoveAt(index);
+        unk18 = nullptr;
+        return true;
     }
     return false;
 }

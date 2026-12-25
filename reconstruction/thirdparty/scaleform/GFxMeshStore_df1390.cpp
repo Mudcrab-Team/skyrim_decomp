@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxMeshStore_df1390.h"
 
-// Leaves the renderer and throws everything away.
+// Takes itself out of its owner and throws everything away.
 GFxMeshStore::~GFxMeshStore()
 {
     owner->SetListener(nullptr);

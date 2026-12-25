@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GASBlurFilterObject_de2be0.h"
 
-// Changes the size of the blur or the number of its passes. The compiler compares the short names in place, so their lengths are part of the code.
+// Changes the size of the blur or the number of its passes. All other names go to the plain object.
 bool GASBlurFilterObject::SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags)
 {
     if (std::strcmp(a_name.c_str(), "blurX") == 0) {

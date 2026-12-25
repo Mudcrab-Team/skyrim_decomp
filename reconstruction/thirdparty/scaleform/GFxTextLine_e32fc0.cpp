@@ -14,8 +14,7 @@ void GFxTextLineAllocator::FreeLine(GFxTextLine* a_line)
         if (a_line->HasFormats()) {
             std::uint8_t* glyphs = a_line->GetGlyphs();
             std::uint32_t count = a_line->GetGlyphCount();
-            std::uint8_t* end = a_line->GetGlyphs() + a_line->GetGlyphCount() * sizeof(GFxTextLineGlyph);
-            ReleaseFormats(glyphs, count, reinterpret_cast<void*>((reinterpret_cast<std::uintptr_t>(end) + 7) & ~static_cast<std::uintptr_t>(7)));
+            ReleaseFormats(glyphs, count, a_line->GetFormats());
             a_line->ClearGlyphCount();
         }
         g_globalHeap->Free(a_line);

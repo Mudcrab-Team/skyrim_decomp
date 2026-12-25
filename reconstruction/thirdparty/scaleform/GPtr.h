@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened while drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the counted bases, the shared pointer and the lock of the Scaleform units in this folder
 // GSysAllocPaged, GMemoryHeap, HeapDesc, LimitHandler, CreateArena, DestroyArena, ArenaIsEmpty, CreateHeap, SetLimitHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,7 +8,7 @@
 // _RTL_CRITICAL_SECTION, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, GAllocDebugInfo: GUESS(low)
 // AllocAligned, g_globalHeap, Adopt, capacity: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: OBSERVED
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_b_f4.cpp:338 resembles Locker::Locker and Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_b_f4.cpp:338 resembles Locker::Locker and Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; its header marks the text there as library text, so no licence is claimed for it)
 // Adapted bodies: GRefCountNTSImpl::AddRef follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5 (MIT)
 // GMemoryHeap declares only the first part of its virtual table.
 #pragma once

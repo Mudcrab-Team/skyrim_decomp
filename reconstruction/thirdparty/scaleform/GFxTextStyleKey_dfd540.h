@@ -21,7 +21,7 @@ static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
 struct GFxSharedStyle
 {
     void AddRef() { ++refCount; }
-    void Release();  // its address is not known
+    void Release();  // GPtr needs the declaration; no compared function calls it, and its address is not known
 
     std::int32_t refCount;  // 00
 };

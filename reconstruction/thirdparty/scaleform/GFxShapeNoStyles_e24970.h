@@ -47,7 +47,7 @@ public:
 
     GRectF       edgeBounds;  // 08
     std::int32_t unk18;       // 18
-    // volatile: the renderer's thread replaces the meshes
+    // volatile: guess: another thread replaces the meshes; the original reads the member once and tests the copy
     GFxMeshCache* volatile meshes;  // 20
     void*              unk28;       // 28
     GFxShapeExtraData* unk30;       // 30

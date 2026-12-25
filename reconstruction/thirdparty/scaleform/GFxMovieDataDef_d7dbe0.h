@@ -78,7 +78,7 @@ public:
     };
     static_assert(sizeof(LoadTaskDataBase) == 0x38, "GFxMovieDataDef::LoadTaskDataBase size");
 
-    // What the thread that loads the file has found so far. A partial view: more fields follow.
+    // What the thread that loads the file has found so far. A partial view: more fields follow, and its virtual functions are not declared.
     class LoadTaskData : public LoadTaskDataBase
     {
     public:

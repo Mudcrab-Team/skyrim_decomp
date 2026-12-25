@@ -38,7 +38,7 @@ public:
     void*         freeElements;  // 18
 };
 
-// Draws and counts for the cache. Partial virtual table.
+// Whom the store tells about itself; that it is the renderer is a guess. Partial virtual table.
 class GFxMeshStoreOwner
 {
 public:
@@ -51,14 +51,14 @@ public:
     virtual void SetListener(void* a_listener);  // 06
 };
 
-// Is told when the renderer needs memory.
+// Guess: is told when the renderer needs memory.
 class GFxMeshStoreListener
 {
 public:
     virtual ~GFxMeshStoreListener() {}  // 00
 };
 
-// Keeps the triangles of the shapes that were drawn lately.
+// Guess: keeps the triangles of the shapes that were drawn lately.
 class GFxMeshStore : public GRefCountImpl
 {
 public:

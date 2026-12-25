@@ -15,6 +15,7 @@ bool GFxLoadVarsRequest::Finish()
     bool         succeeded;
     bool         isDone = task->GetData(&text, &fileSize, &succeeded);
     if (entry->isCanceled) {
+        // A canceled request still waits for the end of the file, but does nothing with it.
         if (!isDone) {
             return false;
         }

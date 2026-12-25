@@ -12,8 +12,6 @@
 class GASFilterObject : public GASObject
 {
 public:
-    bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags) override;  // 03
-
     std::uint8_t                unk68;   // 68
     std::uint32_t               unk6C;   // 6C
     GRenderer::BlurFilterParams filter;  // 70

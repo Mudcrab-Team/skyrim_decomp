@@ -1,12 +1,12 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; locations in the Fallout 4 sibling, reported by the origin check and not opened while drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the lock and the wait condition of the Scaleform units in this folder
 // GWaitable, HandlerArray, handlers, GAcquireInterface, CanAcquire, TryAcquire, TryAcquireCommit, TryAcquireCancel, GMutex, impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GWaitCondition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMutexImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // GWaitConditionImpl, Locker, mutex, Lock, Unlock, NotifyAll: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423f0000_6_f4.cpp:509 resembles Locker::Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423f0000_6_f4.cpp:509 resembles Locker::Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; its header marks the text there as library text, so no licence is claimed for it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; its header marks the text there as library text, so no licence is claimed for it)
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:14, for Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; MIT)
 // GWaitable declares its handlers only as a pointer; no unit looks behind it.
 #pragma once

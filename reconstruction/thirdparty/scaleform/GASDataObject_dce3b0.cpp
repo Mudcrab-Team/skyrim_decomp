@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GASDataObject_dce3b0.h"
 
-// Leaves the member named data as it is. The compiler compares the short text in place, so its length is part of the code.
+// Leaves the member named data as it is. All other names go to the plain object.
 bool GASDataObject::SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags)
 {
     if (std::strcmp(a_name.c_str(), "data") == 0) {
