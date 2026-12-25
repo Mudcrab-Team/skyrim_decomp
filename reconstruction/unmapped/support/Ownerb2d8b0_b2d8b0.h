@@ -6,7 +6,7 @@
 // hkString: STANDIN GUESS(low); partial view with the three methods this function calls, because bshavok/hkString_aa5790.h and bshavok/hkString_aa5a90.h each define the class and cannot be included together
 // hkString::toLower, a_char, hkString::Functionaa5a90, text: from the two headers of main that the exposure line names, labelled there
 // hkString::strRchr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a comment there names its counterpart so (src/f4global/f4g_1417079f0.cpp:24)
-// a_string, a_character, kSeparator: GUESS(low)
+// a_string, a_character, kSeparator, i: GUESS(low)
 #pragma once
 
 #include <cstddef>

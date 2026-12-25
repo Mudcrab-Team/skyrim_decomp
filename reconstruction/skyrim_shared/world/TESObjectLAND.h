@@ -1,10 +1,12 @@
-// Source exposure: mixed (sibling decompilation code; sibling symbol-file names; names from momusdigital/f4_decomp@ac7151ed, another sibling; through TESForm.h, binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (sibling decompilation code; sibling symbol-file names; names and two resemblance locations from momusdigital/f4_decomp@ac7151ed, another sibling; through TESForm.h, binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; see Adapted bodies.
 // Adapted bodies: TESObjectLAND::GetTexturePercent follows the sibling body at the 2b07cb3e Sibling source line below (CC0-1.0); the older 91e1b6e8 line is the no-licence pin carried from main and no body here follows it. Function2ab550 is defined in TESObjectLAND.cpp, which claims its own adapted body.
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesland_od_variant.cpp:928
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_o2.cpp:97 (declares the two functions and the coordinates; no body taken here)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:236 resembles TESObjectLAND::GetTexturePercent (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
 // GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectLAND::AddTexturePercent, TESObjectLAND::AddTexturePercentAll, acBlock, asVertIndex, apTexture, afPercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // cellX, cellY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from its LandLoadedData, the LoadedLandData here
