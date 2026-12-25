@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB virtual table names).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB virtual table names; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, BaseFormComponent, TESForm::CreateDuplicateForm, TESForm::Copy, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CreateDuplicateForm in slot 0x09, Copy in slot 0x2F, GetFormEditorID in slot 0x32, SetFormEditorID in slot 0x33 (RE/T/TESForm.h)
@@ -8,6 +8,7 @@
 // TESForm::sourceFiles, TESForm::inGameFormFlags, TESForm::pad1B, TESForm::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles reduced to a pointer-sized slot
 // BSStringT::Assign, BSStringT::Clear, NiTMapBase::BucketOf, NiTMapBase::SameKey, NiTMapBase::StoreEntry, NiTMapBase::ClearEntry, NiTMapBase::SetAt, NiTMapBase::count, NiTMapBase::unk0C, FormCopyMap, BaseFormComponent::Slot01, BaseFormComponent::Slot02, BaseFormComponent::Slot03, Function1c20f0, maxLength, wanted, stored, entry, key, value, source, copyMap, createEditorID, duplicate, savedEditorID: GUESS(low)
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404e7620.cpp:48 resembles BSStringT::~BSStringT (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../../../reconstruction/bscore/MemoryManager.h"

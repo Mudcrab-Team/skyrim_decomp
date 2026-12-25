@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing; F4 sibling bodies named by the origin check only, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; declarations cut down to what the function touches.
 // Adapted bodies: none known. This header's BSTArray::operator[] element access follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:468 (MIT); that body was not opened.
@@ -10,6 +10,11 @@
 // BSMultiBoundRoom, BSPortalSharedNode, BSCullingProcess, BSPortalGraphEntry, BSCompoundFrustum: EXE_RTTI
 // NiBound::radiusBits, BSTArrayIterator, NiAVObject::TestFlagBit, NiAVObject::kAlwaysDrawBit, BSCullingProcess::TestBoundVisibility, CollectGraphLights, GetThreadScrapHeap, Function1577060, Function150ed00, Function150f0c0, CompareLights1512370: GUESS(low)
 // NiAVObject::unk08, NiAVObject::unk38, NiAVObject::unkF8, NiNode::unk110, BSLight::refCount, BSLight::unk0C, BSLight::unk50, BSLight::unk60, BSLight::unk138, BSMultiBoundRoom::unk128, BSPortalSharedNode::unk140, BSCullingProcess::cullData08, BSCullingProcess::Slot00 to Slot1B, BSTArray::unk0C, BSTArray::unk14: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:315 resembles BSTArrayIterator::operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 resembles BSTArrayIterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_f_f4.cpp:421 resembles BSTArray::begin (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_f_f4.cpp:422 resembles BSTArray::end (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, a 2013 map name; through bscore/AutoMemContext.h and bscore/MemoryManager.h).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, a 2013 map name; through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -10,6 +10,7 @@
 // SetInitialized, TESForm::Function1e6900, TESForm::Function1e6640, TESFile::chunkSize, ContainerItemExtra::Load, TESLeveledList::AddEntry, TESLeveledList::ReserveEntries, LeveledObjectRecord, g_lastLoadedEntry31a5488: GUESS(low)
 // LeveledObjectRecord::level, LeveledObjectRecord::formID, LeveledObjectRecord::count, LeveledObjectRecord::unk02, LeveledObjectRecord::unk0A, SwapInPlace: GUESS(low)
 // TESFile::unk000, TESFile::unk2A4, TESForm::unk08, TESBoundObject::unk20, LEVELED_OBJECT::unk0C, ContainerItemExtra::unk08: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4.cpp:175 resembles ContainerItemExtra::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

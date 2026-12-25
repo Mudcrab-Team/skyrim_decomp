@@ -1,6 +1,7 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; community declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; community declarations; the executable's RTTI; the pinned image listing; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none known. The array's operator[] follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); that body was not opened.
 // TESForm, TESObjectACTI, TESFurniture, SpellItem, BGSKeyword: EXE_RTTI
 // TESFurniture::InitializeAfterAllFormsAreReadFromFile, TESFurniture::EntryPointData, EntryPointData::entryPoint, EntryPointData::disabledEntryPoints, EntryPointData::keyword, TESFurniture::entryPointDataArray, TESFurniture::workBenchData, TESFurniture::furnFlags, TESFurniture::associatedForm, WorkBenchData, WorkBenchData::benchType, WorkBenchData::usesSkill, TESForm::GetFile, TESForm::AddCompileIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::formFlags, TESForm::formID, TESForm::kInitialized, TESForm::LookupByID, TESForm::IsInitialized, TESFurniture::padE2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,6 +9,11 @@
 // TESObjectACTI::InitializeAfterAllFormsAreReadFromFile: CRASHLOGGER_PDB(59818@2026.10.24); the base class's override of the same virtual slot
 // TESForm::SetInitialized, TESForm::kInitializedBit, TESForm::unk08, TESForm::unk18, TESForm::Slot01, TESForm::Slot02, TESForm::Slot03, TESForm::Slot04, TESForm::Slot05, TESForm::Slot06, TESForm::Slot07, TESForm::Slot08, TESForm::Slot09, TESForm::Slot0A, TESForm::Slot0B, TESForm::Slot0C, TESForm::Slot0D, TESForm::Slot0E, TESForm::Slot0F, TESForm::Slot10, TESForm::Slot11, TESForm::Slot12: GUESS(low)
 // TestFlagBit, ResolveFormID, TESObjectACTI::unk20, BSTArray::IteratorAt, BSTArray::RemoveAt, BSTArrayBase::RemoveAt, BSTArray::Erase, BSTArray::items, BSTArrayBase, BSTArrayBase::Move, BSTArrayBase::count, TESFurniture::ClearEntryPointKeyword, TESFurniture::AddEntryPointKeyword, TESFurniture::UpdateCanLeanFlag: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:228 resembles TestFlagBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140040000_9_o2.cpp:61 resembles ResolveFormID (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_f4.cpp:60 resembles BSTArray::items (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:35 resembles BSTArray::begin (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14013a5e0.cpp:372 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

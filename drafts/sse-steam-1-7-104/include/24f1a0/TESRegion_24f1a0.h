@@ -1,15 +1,15 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; FNV and F3 sibling files named only by the origin check, not opened; through bscore/AutoMemContext.h and bscore/MemoryManager.h).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports BSSimpleList::~BSSimpleList as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTList.h:188 (MIT), momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:91 and momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5557 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:91 (BSSimpleList::~BSSimpleList resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5557 (BSSimpleList::~BSSimpleList resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_f4.cpp:150 resembles IsBitSet (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESRegion, TESRegion::Load, TESRegion::dataList, TESRegion::pointLists, TESRegion::worldSpace, TESRegion::currentWeather, TESRegion::emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::formFlags, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFile, TESFile::GetFormType, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::isBigEndian, TESFile::unk2EA, FormType, FormType::Region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler, TESDataHandler::regionDataManager, TESRegionDataManager, TESRegionDataManager::LoadRegionData, TESWorldSpace, TESWeather, NiColor, BSSimpleList, BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetCurrentSubRecordType, AutoScrapBuffer, TESDataHandler::singleton, TESDataHandler::loadingFiles: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetInitialized, TESForm::Function1e6900, TESForm::Function1e6640, TESWorldSpace::Function30dc50, TESRegionPointList, TESRegionPoint: GUESS(low)
-// TESFile::chunkSize, TESRegionPointList::LoadPoints, TESRegionPointList::SetPointCount, TESRegionPointList::Validate, SwapInPlace, IsBitSet, TESRegion::RegionFlagBits, TESRegion::kBorderRegionBit, BSSimpleList::Clear, BSSimpleList::AddLast, BSSimpleList::DropValue, BSSimpleList::IsBlank: GUESS(low)
+// TESFile::chunkSize, TESRegionPointList::LoadPoints, TESRegionPointList::SetPointCount, TESRegionPointList::Validate, SwapInPlace, IsBitSet, TESRegion::RegionFlagBits, TESRegion::kBorderRegionBit, BSSimpleList::AddLast, BSSimpleList::DropValue, BSSimpleList::IsBlank: GUESS(low)
 // TESFile::unk000, TESFile::unk2A4, TESForm::unk08, TESForm::unk14, TESDataHandler::unk000, TESDataHandler::unkDA9, TESRegionPointList::unk00, TESRegionPointList::unk10, TESRegionPointList::unk18, TESRegionDataManager::unk08, TESRegion::unk4C: GUESS(low)
 #pragma once
 
@@ -83,10 +83,8 @@ public:
         next(nullptr)
     {}
 
-    ~BSSimpleList() { Clear(); }
-
     // Frees every node after the head and empties the head.
-    void Clear()
+    ~BSSimpleList()
     {
         while (next) {
             BSSimpleList* rest = next->next;

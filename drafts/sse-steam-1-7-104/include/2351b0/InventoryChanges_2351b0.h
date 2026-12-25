@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges::GetWorstAmmo, TESAmmo::data, AMMO_DATA, AMMO_DATA::flags, AMMO_DATA::pa09, TESContainer::HasItem, ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,6 +8,7 @@
 // TESAmmo::IsBoltAmmo, TESAmmo::kAmmoFormType, TESAmmo::kNonBoltBit, TESAmmo::IsKind, InventoryChanges::GetOwnerContainer, InventoryChanges::EntryFor, BSSimpleList::PushFront, ExtraDataList::HasRecord15f0b0, TESForm::unk00, TESForm::unk1B, TESBoundObject::unk20, TESContainer::unk00, InventoryChanges::unk10, AllocateFromHeap, g_memoryManager369a810, g_heapGuard369ac98, InitMemoryManager, ContainerOf: GUESS(low)
 // wanted, value, holder, second, cursor, searching, bytes, manager, guard, matchFlag, bolts, ammo, memContext, worstDamage, worst, container, record, link, entry, leveled, lists, found, result, changed, carried: GUESS(low)
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402f0000_c_o2_mnipoint3copy.cpp:251 resembles BSSimpleList::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; through bscore/AutoMemContext.h and bscore/MemoryManager.h).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -6,6 +6,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size, ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate, BSFixedString, BSTArray::resize, TESFile::unk2EA, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetCurrentSubRecordType, TESFile::ReadUInt32MaybeSwapped, AutoScrapBuffer, GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::Function1e6900, TESForm::Function1e6640, TESDescription::LoadDescription, TESFile::chunkSize, BSTArrayHeapAllocator::Allocate, BSTArrayHeapAllocator::Reallocate, TESFile::ReadArray, SwapInPlace, SwapArray, unk08, unk000, unk2A4, unk0C, unk04: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_3_o2.cpp:49 resembles BSTArray::elements (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

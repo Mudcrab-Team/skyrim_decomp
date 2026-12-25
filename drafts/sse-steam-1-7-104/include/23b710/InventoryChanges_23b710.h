@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -7,6 +7,7 @@
 // ExtraDataList::IsQuestItem, ExtraDataList::IsWorn, Actor::SendActorValueUpdate, TESForm::formType: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, BSSimpleList, TESForm, TESBoundObject, TESObjectREFR, TESObjectREFR::GetContainer, TESObjectARMO, Actor, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleEntryPoint, TESBoundObject::Function1f37b0, InventoryEntryData::HasQuestItemList, InventoryChanges::EntryFor, InventoryChanges::GetOwnerContainer, ContainerOf, BSSimpleList::IsEmptyNode, kActorFormType, kArmorFormType, kInventoryWeightValue, kWornArmorWeightEntry, kInvalidWeight, TESObjectREFR::AsActor: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

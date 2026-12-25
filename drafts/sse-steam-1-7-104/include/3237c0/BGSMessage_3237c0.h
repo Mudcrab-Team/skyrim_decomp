@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names and layouts; a sibling symbol-file name and a sibling source through the included shared headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names and layouts; a sibling symbol-file name and a sibling source through the included shared headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -7,6 +7,7 @@
 // TESFile, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::isBigEndian, TESFile::unk2EA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetCurrentSubRecordType, AutoScrapBuffer, TESFullName::LoadFullNameChunk, BGSMessage::flags, BGSMessage::displayTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetInitialized, TESForm::Function1e6900, TESForm::Function1e6640, TESDescription::LoadDescription, TESCondition::LoadConditions, BSFixedString::LoadFromFile, BSSimpleList::push_back, TESFile::chunkSize, TESFile::ReadSwapped, SwapInPlace, TESForm::unk08, TESDescription::unk08, TESFile::unk000, TESFile::unk2A4: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -1,10 +1,8 @@
 // Near miss: 74.27% | inline-set
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; FNV and F3 sibling files named only by the origin check, not opened; through bscore/AutoMemContext.h and bscore/MemoryManager.h).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; through bscore/AutoMemContext.h and bscore/MemoryManager.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports BSSimpleList::~BSSimpleList as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTList.h:188 (MIT), momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:91 and momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5557 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:91 (BSSimpleList::~BSSimpleList resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5557 (BSSimpleList::~BSSimpleList resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known.
 // 0x24f1a0 TESRegion::Load
 // CI hash: 0x24f1a0 ?Load@TESRegion@@UEAA_NPEAVTESFile@@@Z
 #include "include/24f1a0/TESRegion_24f1a0.h"

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community headers; the pinned image listing; an FO4 PDB name via the shared AutoMemContext header).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community headers; the pinned image listing; an FO4 PDB name via the shared AutoMemContext header; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. TES::CreateTextureImage is the same body as this project's merged unit bsmain/TES_1a4170 (its out-of-line copy at 0x1a44d0). The shared NiPointer and AutoMemContext headers carry their own credits.
@@ -10,6 +10,9 @@
 // BSAutoQueuedResourceCollection::Queue, BSAutoQueuedResourceCollection::collection, BSAutoQueuedResourceCollection::parent, BSAutoQueuedResourceCollection::priority, BSModelDB::QueuedHandles::QueueModel, ArgsType::unk00, ArgsType::unk04, ArgsType::unk08, ArgsType::unk09, ArgsType::unk0A, ArgsType::unk0B, PostFlushNotify::Slot00: GUESS(low)
 // TES::kBloodEffectsMemoryContext, TES::kBloodEffectsPriority, Functionfd39a0, g_memoryManager369a810, g_memoryManagerState369ac98, g_bloodSprayModel20a66b0, g_waterSplashModel20a94e8, g_bloodDecalTexture20a66f8, g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

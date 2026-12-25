@@ -1,8 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; an F3 sibling resemblance found after drafting, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; an F3 sibling resemblance found after drafting, not opened; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141730000_8_o2.cpp:97 resembles hkRefPtr::~hkRefPtr (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_f_o2.cpp:857 resembles BSTArray::Clear (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESDataHandler, TESDataHandler::UnloadCell, TESDataHandler::singleton, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload, TESObjectCELL::HasProcessMiddleLow: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::singleton, ProcessLists, GrassManager, GrassManager::RemoveCellGrass, hkReferencedObject::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectCELL, TESObjectLAND, TESWorldSpace, PlayerCharacter, BGSSaveLoadGame, hkReferencedObject, hkRefPtr, hkRefPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
