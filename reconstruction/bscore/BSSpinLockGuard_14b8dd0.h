@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A recursive spin lock: the owning thread and the number of holds.
 // RULE-EXCEPTION: R1, bscore/BSSpinLock.h declares Lock without noexcept, and the accepted units that include it depend on
-// that; the functions here match only with it.
+// that; the unwind tables of the functions here have no entry for the call.
 class BSSpinLock
 {
 public:

@@ -11,7 +11,7 @@
 
 #include "../world/TESObjectCELL_2bec10.h"
 
-// A placed object, with only the members that this body reads.
+// A placed object, with only the members that this body reads; its virtual functions are not declared, ClampToGround among them.
 class TESObjectREFR
 {
 public:

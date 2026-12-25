@@ -11,7 +11,7 @@
 void CraftingSubMenus::ConstructibleObjectMenu::SetDescription(const char* a_text)
 {
     GFxValue description;
-    if (menu.GetMember(g_text1973a30, &description)) {
+    if (craftingMenu.GetMember(g_text1973a30, &description)) {
         description.SetMember(g_text18eecd4, GFxValue(a_text));
     }
 }

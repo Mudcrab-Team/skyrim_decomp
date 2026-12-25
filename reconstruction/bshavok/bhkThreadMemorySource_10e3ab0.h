@@ -81,7 +81,7 @@ private:
     // Whether the block lies in the range that belongs to the rows.
     bool IsRowBlock(const void* a_block) const { return a_block >= blockPageCommit && a_block < addressSpaceEnd; }
 
-    std::uint64_t        unk08;           // 08
+    std::uint64_t        unk08;           // 08, the table of a second base class in the community headers
     CriticalSection      lock;            // 10
     Row*                 rows;            // 38
     const std::uint16_t* smallRowIndexes;  // 40; the size counts in units of 16 bytes

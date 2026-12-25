@@ -1,10 +1,13 @@
 // Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through NiStream_ee3980.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_2_o2.cpp:48 (similar body: NiBoundingVolume::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_2_o2.cpp:48 (similar body: NiBoundingVolume::operatornew, CC0-1.0; this file was not opened while drafting)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_2_f4.cpp:162 (the same body of operator new, in the file that the .cpp cites; CC0-1.0)
+// Adapted bodies: NiBoundingVolume::operator new, treated as adapted from that file
 // NiBoundingVolume, NiUnionBV: EXE_RTTI
 // Clone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_stream, Type, WhichObjectIntersect, Slot05, Create, a_other, Differs, a_size, a_array, volumes, whichObject, operator new: GUESS(low)
+// Create, WhichObjectIntersect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_stream, Type, Slot05, a_other, Differs, a_size, a_array, volumes, whichObject, operator new: GUESS(low)
 // LoadBinary, SaveBinary, Copy, IsEqual: GUESS(low)
 #pragma once
 

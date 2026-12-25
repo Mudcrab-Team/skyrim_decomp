@@ -4,8 +4,8 @@
 // BSTask, IOTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, IOManager: EXE_RTTI
 // BSResource, IEntryDB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessStateMachine, refCount, pendingCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk18, unk40, kInactive, kQueued, kUnk2, kClaimed, kLoading, kCancelled, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, key, TryChangeState, a_state, a_from, a_to, changed, _InterlockedCompareExchange, DoOnNotify, DoOnFinalize, IsCancelled, wasQueued, OnTaskFinished, a_task, g_ioManager: GUESS(low)
-// threadDepthMarker, parent, children: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk18, unk40, kInactive, kQueued, kUnk2, kClaimed, kLoading, kCancelled, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, key, TryChangeState, a_state, a_from, a_to, changed, _InterlockedCompareExchange, DoOnNotify, DoOnFinalize, IsCancelled, OnTaskFinished, a_task, g_ioManager: GUESS(low)
+// threadDepthMarker, parent, children, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)
 // State, kFinished, state, unk1C, unk30, unk34: GUESS(low)
 #pragma once
 
@@ -106,7 +106,7 @@ public:
 
     std::uint8_t  unk40[0x10];  // 40
     std::uint32_t pendingCount;  // 50
-    bool          wasQueued;    // 54
+    bool          needNotifyFlag;  // 54
 };
 static_assert(offsetof(BSQueuedResourceCollectionBase, pendingCount) == 0x50, "BSQueuedResourceCollectionBase pendingCount offset");
 

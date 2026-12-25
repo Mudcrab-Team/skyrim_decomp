@@ -30,7 +30,7 @@ bool ClipAddingFunctor::VisitClip(void*, float a_timeOffset, const hkbClipGenera
         const float controlTime = a_clip->animationControl->localTime;
         localTime = controlTime + a_timeOffset;
     }
-    Append(*clips, ActiveClip(a_clip->animationName.GetText(), a_clip->playbackSpeed, a_weights->unk00, a_weights->unk04, localTime, (a_clip->flags & hkbClipGenerator::kMirror) > 0));
+    Append(*clips, ActiveClip(a_clip->name.GetText(), a_clip->playbackSpeed, a_weights->unk00, a_weights->unk04, localTime, (a_clip->flags & hkbClipGenerator::kMirror) > 0));
     return true;
 }
 

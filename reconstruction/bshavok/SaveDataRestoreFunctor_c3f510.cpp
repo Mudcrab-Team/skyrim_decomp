@@ -8,10 +8,10 @@
 // Adapted bodies: none
 #include "SaveDataRestoreFunctor_c3f510.h"
 
-// Sets the clip to the time that was saved for its animation.
+// Sets the clip to the time that was saved under its name.
 bool BShkbUtils::SaveDataRestoreFunctor::RestoreClip(void*, hkbClipGenerator* a_clip)
 {
-    const NonNullFixedString name(a_clip->animationName.GetText());
+    const NonNullFixedString name(a_clip->name.GetText());
     const auto* entry = saveData->clipTimes->Find(name);
     if (entry) {
         a_clip->SetLocalTime(entry->value);

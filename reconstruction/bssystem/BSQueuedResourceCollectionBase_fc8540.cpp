@@ -21,11 +21,11 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
         if (waiting == 0) {
             pendingCount = 0;
             state = kLoading;
-            wasQueued = before == kQueued;
+            needNotifyFlag = before == kQueued;
             ProcessStateMachine();
-            if (wasQueued) {
+            if (needNotifyFlag) {
                 g_ioManager->OnTaskFinished(this);
-                wasQueued = false;
+                needNotifyFlag = false;
             }
             after = kFinished;
         } else {

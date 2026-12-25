@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling decompilation code; names from a sibling symbol file through NiStream_ee3980.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// bhkWorld, hkpWorld, ahkpWorld, hkpCharacterProxy, bhkRefObject, SetReferencedObject, a_object, AdjustRefCount, a_increment, referencedObject, bhkSerializable, GetWorld1, GetWorld2, a_world, GetPosition, a_position, velocity, bhkCharacterProxy, position, hkpShapePhantom, bhkShapePhantom, bhkCharacterController, GetPositionImpl, a_applyCenterOffset, SetPositionImpl, a_forceWarp, hkpCharacterProxyListener, bhkCharProxyController, proxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkWorld, hkpWorld, ahkpWorld, hkpCharacterProxy, bhkRefObject, SetReferencedObject, a_object, AdjustRefCount, a_increment, referencedObject, bhkSerializable, GetWorld1, GetWorld2, a_world, GetPosition, a_position, oldDisplacement, bhkCharacterProxy, position, hkpShapePhantom, bhkShapePhantom, bhkCharacterController, GetPositionImpl, a_applyCenterOffset, SetPositionImpl, a_forceWarp, hkpCharacterProxyListener, bhkCharProxyController, proxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // userData, size: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWorld: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_zeroVector, cinfo, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, unk000, WorldLockMode, kRead, kWrite, a_mode, WorldLock, mode, world, ProxyManifold, capacityAndFlags, SetPosition, GetManifold, unk00, character, lock, unk20, rotation, GetShapePhantom, unk010, centerOffset, unk0D0, unk08, phantom: GUESS(low)
@@ -64,6 +64,8 @@ enum class WorldLockMode : std::uint32_t
 };
 
 // Holds the lock of a Havok world for the length of a scope; a null world is not locked.
+// RULE-EXCEPTION: R1, the WorldLock of bhkRigidBody.h takes the Havok world and marks itself released; here the world is
+// looked up from the engine's world and nothing is marked.
 class WorldLock
 {
 public:
@@ -112,9 +114,9 @@ public:
     ProxyManifold&   GetManifold();                       // callee at 0xb9dd70
 
     std::uint8_t unk00[0x70];  // 00
-    float        velocity[4];  // 70
+    float        oldDisplacement[4];  // 70
 };
-static_assert(offsetof(hkpCharacterProxy, velocity) == 0x70, "hkpCharacterProxy velocity offset");
+static_assert(offsetof(hkpCharacterProxy, oldDisplacement) == 0x70, "hkpCharacterProxy oldDisplacement offset");
 
 class bhkCharacterProxy : public bhkSerializable
 {
@@ -126,14 +128,14 @@ public:
         return world ? world->userData : nullptr;
     }
 
-    // Moves the Havok proxy to a position, stops it and forgets its contacts.
+    // Moves the Havok proxy to a position and forgets its last displacement and its contacts.
     void SetPosition(const hkVector4& a_position)
     {
         hkpCharacterProxy* character = static_cast<hkpCharacterProxy*>(referencedObject);
         if (character) {
             WorldLock lock(GetWorld(), WorldLockMode::kWrite);
             character->SetPosition(a_position);
-            _mm_storeu_ps(character->velocity, _mm_setzero_ps());  // all four floats at once
+            _mm_storeu_ps(character->oldDisplacement, _mm_setzero_ps());  // all four floats at once
             character->GetManifold().size = 0;
         }
     }
@@ -176,7 +178,7 @@ public:
     virtual void SetPositionImpl(const hkVector4& a_position, bool a_applyCenterOffset, bool a_forceWarp) = 0;  // 03
 
     std::uint8_t          unk010[0xB0];   // 010
-    TransformData::Vector centerOffset;   // 0C0
+    TransformData::Vector centerOffset;   // 0C0; called direction in the community headers
     std::uint8_t          unk0D0[0x260];  // 0D0
 };
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController size");

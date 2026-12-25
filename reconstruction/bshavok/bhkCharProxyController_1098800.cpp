@@ -10,7 +10,7 @@
 // Adapted bodies: none
 #include "bhkCharProxyController_1098800.h"
 
-// Moves the proxy to a position, stops it and forgets its contacts.
+// Moves the proxy to a position and forgets its last displacement and its contacts.
 void bhkCharProxyController::SetPositionImpl(const hkVector4& a_position, bool a_applyCenterOffset, bool)
 {
     __m128 offset = _mm_load_ps(g_zeroVector.quad);  // all four floats at once

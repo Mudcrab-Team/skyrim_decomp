@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProjectile, TESRace, kExtraLarge, TESNPC, MagicSystem, Delivery, kTargetLocation, EffectSetting, Archetype, associatedForm, archetype, projectileBase, delivery, Effect, a_type, GetArea, magnitude, area, duration, baseEffect, MagicItemTraversalFunctor, a_effect, MagicItemDataCollector, kSkipProjectiles, projectileEffectList, costliestEffect, maxCost, largestAreaEffect, highestArea, summonsExtraLargeCreature, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0C, Result, Size, unk20, size, race, kSummonCreature, LacksFlag25, unk6C, unk78, unkC4, unkD0, Function151d70, a_check, a_costliest, a_maxCost, kStop, kContinue, kSkipCostliest, kSkipLargestArea, kSingleEffect, IsSet, a_bit, unk34: GUESS(low)
+// cost, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -82,8 +84,11 @@ public:
     std::uint32_t  duration;    // 08
     std::uint32_t  unk0C;       // 0C
     EffectSetting* baseEffect;  // 10
+    float          cost;        // 18
+    std::uint32_t  unk1C;       // 1C
+    void*          conditions;  // 20
 };
-static_assert(sizeof(Effect) == 0x18, "Effect size");
+static_assert(sizeof(Effect) == 0x28, "Effect size");
 
 // Told of each effect of a magic item in turn.
 class MagicItemTraversalFunctor

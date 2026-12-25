@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GraphInspectionFunctor: EXE_RTTI
-// hkStringPtr, hkaDefaultAnimationControl, localTime, hkbClipGenerator, Flags, animationName, playbackSpeed, animationControl, a_context, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkStringPtr, hkaDefaultAnimationControl, localTime, hkbClipGenerator, Flags, name, playbackSpeed, animationControl, a_context, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk40, unk74, GetText, kMirror, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, SetLocalTime, a_time, unk68, BShkbUtils, NodeWeights, unk04, RestoreClip, a_clip, VisitClip, a_timeOffset, a_weights: GUESS(low)
 #pragma once
 
@@ -63,7 +63,7 @@ public:
     virtual void SetLocalTime(float a_time);  // 1A
 
     std::uint8_t                unk08[0x30];       // 08
-    hkStringPtr                 animationName;     // 38
+    hkStringPtr                 name;              // 38, a member of the node base class in the community headers
     std::uint8_t                unk40[0x24];       // 40
     float                       playbackSpeed;     // 64
     std::uint8_t                unk68[0xB];        // 68
