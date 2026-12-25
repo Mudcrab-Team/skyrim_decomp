@@ -5,7 +5,7 @@
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // DEFAULT_OBJECTS, DEFAULT_OBJECTS::DEFAULT_OBJECT, ::kLeftHandEquip, ::kRightHandEquip, ::kVoiceEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_index: GUESS(low)
-// BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kVoice, ::kOther, BGSEquipSlot::unk3C: GUESS(low)
+// BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kOther, ::kInstant, BGSEquipSlot::unk3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -36,16 +36,16 @@ public:
 class BGSEquipSlot : public TESForm
 {
 public:
-    // The answers of the function below.
+    // The answers of the function below, with the values that CommonLibSSE-NG gives MagicSystem::CastingSource.
     enum EquipSource : std::uint32_t
     {
         kLeft = 0,
         kRight = 1,
-        kVoice = 2,
-        kOther = 3
+        kOther = 2,
+        kInstant = 3
     };
 
-    // Tells which of the left hand, right hand and voice slots this one is or comes from by way of its first parent.
+    // Tells which hand this slot belongs to; the voice slot counts as kOther, and a slot without a known parent as kInstant.
     EquipSource Function1536e0() const;
 
     BGSEquipSlot* GetParent(std::uint32_t a_index) const { return static_cast<BGSEquipSlot* const*>(parentSlots.data)[a_index]; }

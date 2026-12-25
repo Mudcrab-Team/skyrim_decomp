@@ -20,9 +20,9 @@ void Projectile::CleanUpPointersOnDisable()
 {
     AutoMemContext context(kProjectileContext);
     Function6d1e90();
-    if (cause120) {
-        ActorCause* previous = cause120;
-        cause120 = nullptr;
+    if (actorCause) {
+        ActorCause* previous = actorCause;
+        actorCause = nullptr;
         ReleaseActorCause(previous);
     }
     if (value148) {

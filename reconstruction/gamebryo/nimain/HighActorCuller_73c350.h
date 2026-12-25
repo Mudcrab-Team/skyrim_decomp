@@ -96,7 +96,7 @@ static_assert(sizeof(BSMultiBoundNode) == 0x138, "BSMultiBoundNode size");
 class NiCullingProcess
 {
 public:
-    void SetFrustum(const NiFrustum* a_frustum);
+    void SetFrustum(const NiFrustum& a_frustum);
 
     std::uint8_t unk00[0x18];   // 000
     NiCamera*    camera;        // 018

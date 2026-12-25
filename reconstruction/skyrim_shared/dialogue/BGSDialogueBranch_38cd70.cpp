@@ -37,6 +37,7 @@ void BGSDialogueBranch::InitItemImpl()
 
         id = static_cast<FormID>(reinterpret_cast<std::uintptr_t>(startingTopic));
         AddCompileIndex(id, GetFile(-1));
+        // NOTE: original clears the member before the lookup, although both answers of the lookup set it
         startingTopic = nullptr;
         form = LookupByID(id);
         startingTopic = form && form->formType == kTopicFormType ? reinterpret_cast<TESTopic*>(form) : nullptr;

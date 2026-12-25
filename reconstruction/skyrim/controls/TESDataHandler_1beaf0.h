@@ -19,9 +19,10 @@
 class TESFile
 {
 public:
-    bool IsChecked();
+    bool IsChecked() const;
     bool IsESM() const;
     void Duplicate(std::uint32_t a_cacheSize);
+    // callee at 0x1cfed0; its merged unit ignores the size and declares no parameter, but the caller here passes one
     void SetBufferSize(std::uint32_t a_size);
     bool CloseTES(bool a_force);
 };
@@ -32,7 +33,7 @@ public:
     void DuplicateCheckedFiles();
     void AllocateBufferforMasters(std::uint32_t a_size);
     TESFile* FindModByFileName(const char* a_fileName) const;
-    void Function1c2290(bool a_arg1);
+    void Function1c2290(std::uint8_t a_arg1);
 
     std::uint8_t unk000[0xD60];    // 000
     BSSimpleList<TESFile*> files;  // D60

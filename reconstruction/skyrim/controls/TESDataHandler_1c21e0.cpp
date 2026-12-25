@@ -12,7 +12,7 @@ namespace
 const std::uint32_t kFileContext = 0x64;
 }
 
-// Gives every master file a read buffer of the size asked for.
+// Sets the read buffer size of every master file. The size asked for is passed on, but 0x1cfed0 sets a fixed one.
 void TESDataHandler::AllocateBufferforMasters(std::uint32_t a_size)
 {
     AutoMemContext context(kFileContext);

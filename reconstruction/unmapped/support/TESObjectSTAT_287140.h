@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_6_o2.cpp:159 (similar body: TESObjectSTAT::TESObjectSTAT, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // ConcreteFormFactory<TESObjectSTAT, 34>, TESObject, TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB (59818@2026.10.24) calls this address TESObjectSTAT::Create, and the image has it in the second slot of the factory
-// TESObjectSTAT::operator new, a_size, a_rhs, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
+// TESObjectSTAT::operator new, a_size, a_rhs, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATBytes11, ::unk11, ::unk12, ::unk13, TESObjectSTATData::unk14: GUESS(low)
 // NiNPShortPoint3, ::x, ::y, ::z, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, ::boundMax, TESBoundObject::boundData, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResource, BSResource::ID, TESModelTextureSwap::AlternateTexture, ::model, ::textures, ::addons, ::numTextures, ::numAddons, ::pad24, ::alternateTextures, ::numAlternateTextures, ::pad34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first six members belong to its base TESModel there
 // TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide
@@ -78,9 +78,14 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
-// The constructor clears the flag byte and, as one block, the three bytes after it, while it leaves the padding at 04 and 14
-// alone. So those three are a member of their own, an array of bytes, and neither padding nor the upper part of a wider flag
-// word. What they are for is not known.
+// Three bytes beside the flags; what they are for is not known.
+struct TESObjectSTATBytes11
+{
+    std::uint8_t unk11;  // 0
+    std::uint8_t unk12;  // 1
+    std::uint8_t unk13;  // 2
+};
+
 struct TESObjectSTATData
 {
     TESObjectSTATData() : materialThresholdAngle(90.0f), materialObj(nullptr), flags(0), unk11() {}
@@ -89,7 +94,7 @@ struct TESObjectSTATData
     std::uint32_t unk04;             // 04
     BGSMaterialObject* materialObj;  // 08
     std::uint8_t flags;              // 10
-    std::uint8_t unk11[3];           // 11
+    TESObjectSTATBytes11 unk11;      // 11
     std::uint32_t unk14;             // 14
 };
 static_assert(sizeof(TESObjectSTATData) == 0x18, "TESObjectSTATData size");

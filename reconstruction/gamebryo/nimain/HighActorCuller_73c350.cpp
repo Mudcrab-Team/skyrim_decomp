@@ -21,7 +21,7 @@ void HighActorCuller::Initialize(NiCamera* a_camera)
 {
     AutoMemContext context(kActorCullerContext);
     culler.camera = a_camera;
-    culler.SetFrustum(&a_camera->viewFrustum);
+    culler.SetFrustum(a_camera->viewFrustum);
     multiBoundSphere = new BSMultiBoundSphere();
     multiBound = new BSMultiBound();
     multiBoundNode = new BSMultiBoundNode();

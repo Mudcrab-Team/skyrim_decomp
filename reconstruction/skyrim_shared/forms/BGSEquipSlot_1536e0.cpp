@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "BGSEquipSlot_1536e0.h"
 
+// Compares the slot with the left hand, right hand and voice slots, and goes on with its first parent when it is none of them.
 BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
 {
     if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kLeftHandEquip)) {
@@ -16,7 +17,7 @@ BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
         return kRight;
     }
     if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kVoiceEquip)) {
-        return kVoice;
+        return kOther;
     }
-    return parentSlots.size != 0 ? GetParent(0)->Function1536e0() : kOther;
+    return parentSlots.size != 0 ? GetParent(0)->Function1536e0() : kInstant;
 }

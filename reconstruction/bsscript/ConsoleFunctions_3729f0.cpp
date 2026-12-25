@@ -16,6 +16,7 @@ bool ConsoleFunctions::SetTriLinearThreshold(const SCRIPT_PARAMETER* a_paramInfo
         return false;
     }
     std::uint32_t level = static_cast<std::uint32_t>(threshold);
+    // NOTE: original only reports the capped value; nothing is stored.
     if (level > kMaxTriLinearThreshold) {
         level = kMaxTriLinearThreshold;
     }

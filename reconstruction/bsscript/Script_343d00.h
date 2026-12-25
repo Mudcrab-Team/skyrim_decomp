@@ -39,6 +39,7 @@ enum class COMPILER_NAME : std::uint32_t
 class ScriptCompiler
 {
 public:
+    // callee at 0x347930; its merged unit declares only the first three parameters, but the caller here passes a fourth
     bool Compile(Script* a_source, TESObjectREFR* a_targetRef, COMPILER_NAME a_kind, bool a_quick);
 };
 
