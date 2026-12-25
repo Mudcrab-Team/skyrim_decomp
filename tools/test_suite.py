@@ -135,6 +135,24 @@ def failure_line(trace):
     return clean(line or next((line for line in reversed(lines) if line.strip()), 'no traceback'))
 
 
+NO_SYMLINKS = 'this Windows account may not create symbolic links (Developer Mode is off)'
+
+
+def lacks_symlinks(exc):
+    """Whether a test stopped because Windows refused it a symbolic link (WinError 1314), directly or through the
+    tool it called. Only that refusal counts, so on such a machine every other failure is still a failure. In CI
+    nothing is excused: there every test has to run."""
+    seen = set()
+    if sys.platform != 'win32' or os.environ.get('GITHUB_ACTIONS') == 'true':
+        return False
+    while exc is not None and id(exc) not in seen:
+        if getattr(exc, 'winerror', None) == 1314 or '[WinError 1314]' in str(exc):
+            return True
+        seen.add(id(exc))
+        exc = exc.__cause__ or exc.__context__
+    return False
+
+
 class NamingResult(unittest.TextTestResult):
     """Keeps each failure's exception line, read from the exception itself rather than its formatted text."""
 
@@ -150,14 +168,23 @@ class NamingResult(unittest.TextTestResult):
             pass
 
     def addError(self, test, err):
+        if lacks_symlinks(err[1]):
+            self.addSkip(test, NO_SYMLINKS)
+            return
         self.name(test, err)
         super().addError(test, err)
 
     def addFailure(self, test, err):
+        if lacks_symlinks(err[1]):
+            self.addSkip(test, NO_SYMLINKS)
+            return
         self.name(test, err)
         super().addFailure(test, err)
 
     def addSubTest(self, test, subtest, err):
+        if err is not None and lacks_symlinks(err[1]):
+            self.addSkip(subtest, NO_SYMLINKS)
+            return
         if err is not None:
             self.name(subtest, err)
         super().addSubTest(test, subtest, err)
@@ -178,11 +205,14 @@ def _forbid_http(conn):
 
 
 def run_module(ids, result_path):
+    started = time.monotonic()
     suite = unittest.defaultTestLoader.loadTestsFromNames(ids)
     with mock.patch.object(http.client.HTTPConnection, 'connect', _forbid_http), \
             mock.patch.object(http.client.HTTPSConnection, 'connect', _forbid_http):
         result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2, resultclass=NamingResult).run(suite)
     result_path.write_text(json.dumps(dict(run=result.testsRun, skipped=len(result.skipped),
+                                           no_symlinks=sum(why == NO_SYMLINKS for _, why in result.skipped),
+                                           seconds=round(time.monotonic() - started, 1),
                                            failures=failures_of(result))))
     return 0 if result.wasSuccessful() else 1
 
@@ -212,7 +242,8 @@ def inherited_worker(ids, result, log):
 
 
 def module_results(modules, root, tmp, jobs):
-    pending = iter(modules.items())
+    # The longest first, so none of them starts when the others are done.
+    pending = iter(sorted(modules.items(), key=lambda item: -estimate(*item)))
     if 'fork' not in multiprocessing.get_all_start_methods() or threading.active_count() != 1:
         with ProcessPoolExecutor(max_workers=jobs) as pool:
             futures = {pool.submit(execute, str(root), ids, tmp / (module + '.json')): (module, ids)
@@ -255,6 +286,10 @@ def module_results(modules, root, tmp, jobs):
             child.close()
 
 
+def estimate(name, ids):
+    return max(len(ids), SHARD_WEIGHTS.get(name, 0)) + 5
+
+
 def shard_modules(modules, index, count):
     """Partition modules and opt-in classes while preserving their fixtures and order."""
     if count < 1 or not 0 <= index < count:
@@ -263,7 +298,7 @@ def shard_modules(modules, index, count):
         return modules
     shards = [{} for _ in range(count)]
     weights = [0] * count
-    estimates = {name: max(len(ids), SHARD_WEIGHTS.get(name, 0)) + 5 for name, ids in modules.items()}
+    estimates = {name: estimate(name, ids) for name, ids in modules.items()}
     for name in sorted(modules, key=lambda name: (-estimates[name], name)):
         shard = min(range(count), key=weights.__getitem__)
         shards[shard][name] = modules[name]
@@ -302,6 +337,7 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
         return 0
     expected = sum(map(len, modules.values()))
     started, total, skipped, failed, failures = time.monotonic(), 0, 0, False, []
+    no_symlinks, times = 0, {}
     annotate = os.environ.get('GITHUB_ACTIONS') == 'true'
     # Module fixtures, class fixtures and their ordering stay inside one normal unittest run.
     with tempfile.TemporaryDirectory(prefix='test-suite-') as tmp:
@@ -324,6 +360,8 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
             if report:
                 total += report['run']
                 skipped += report['skipped']
+                no_symlinks += report.get('no_symlinks', 0)
+                times[module] = report.get('seconds', 0)
     failed |= total != expected
     seconds = time.monotonic()-started
     # A filtered run never overwrites the full run's report.
@@ -334,7 +372,7 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(dict(discovered=discovered, selected=expected, executed=total,
                                       shard_index=shard_index, shard_count=shard_count, only=list(only),
-                                      skipped=skipped, failed=failed, failures=failures,
+                                      skipped=skipped, failed=failed, failures=failures, module_seconds=times,
                                       jobs=jobs, seconds=seconds, python=sys.version.split()[0]), indent=2)+'\n')
     if annotate and len(failures) > ANNOTATED_FAILURES:
         rest = failures[ANNOTATED_FAILURES:]
@@ -347,6 +385,9 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
             print(f'- {item["id"]} ({item["kind"]}): {item["line"]}')
     print(f'\nRan {total} tests in {time.monotonic()-started:.3f}s; discovered {discovered}; '
           f'selected {expected}; shard {shard_index}/{shard_count}; module processes {jobs}')
+    print('slowest: ' + ', '.join(f'{name} {times[name]:.0f}s' for name in sorted(times, key=lambda n: -times[n])[:8]))
+    if no_symlinks:
+        print(f'{no_symlinks} not run: {NO_SYMLINKS}; CI runs them')
     print('FAILED' if failed else f'OK (skipped={skipped}; existing unittest decorators only)')
     return int(failed)
 

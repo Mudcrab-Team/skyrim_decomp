@@ -225,6 +225,37 @@ class T(unittest.TestCase):
             self.assertIn('Ran 1 tests', run.stdout)
             self.assertIn('skipped=1', run.stdout)
 
+    @unittest.skipUnless(sys.platform == 'win32', 'only Windows can refuse an ordinary account a symbolic link')
+    def test_only_a_refused_symbolic_link_is_set_aside_and_never_in_ci(self):
+        refused = 'OSError(22, "A required privilege is not held by the client", None, 1314)'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_link', 'import unittest\nclass T(unittest.TestCase):\n'
+                                            f' def test_direct(self): raise {refused}\n'
+                                            ' def test_behind_a_tool(self):\n'
+                                            f'  try: raise {refused}\n'
+                                            '  except OSError as exc: raise RuntimeError("the tool stopped") from exc\n'
+                                            ' def test_reported(self): self.assertEqual(1, 0, "error: [WinError 1314] x")\n')
+            local = self.run_suite(root)
+            self.assertEqual(local.returncode, 0, local.stdout + local.stderr)
+            self.assertIn('3 not run: this Windows account may not create symbolic links', local.stdout)
+            self.assertNotEqual(self.run_suite(root, env={'GITHUB_ACTIONS': 'true'}).returncode, 0)
+            self.fixture(root, 'test_other', 'import unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_denied(self): raise OSError(13, "Access is denied", None, 5)\n')
+            other = self.run_suite(root)
+            self.assertNotEqual(other.returncode, 0)
+            self.assertIn('test_other.T.test_denied', other.stdout)
+            self.assertNotIn('test_link.T.test_direct (', other.stdout.split('Ran 4 tests')[0].split('FAILURES')[-1])
+
+    def test_the_slowest_modules_are_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_a', 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n')
+            run = self.run_suite(root)
+            self.assertIn('slowest: test_a 0s', run.stdout)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(list(report['module_seconds']), ['test_a'])
+
     def test_workers_preserve_full_discovery_import_environment(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

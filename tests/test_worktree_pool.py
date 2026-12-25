@@ -76,8 +76,8 @@ class WorktreePool(unittest.TestCase):
         return code, stdout.getvalue(), stderr.getvalue()
 
     def test_fill_makes_sparse_kit_linked_idle_trees(self):
-        code, text, _ = self.cli('fill', '--size', '2')
-        self.assertEqual(code, 0)
+        code, text, err = self.cli('fill', '--size', '2')
+        self.assertEqual(code, 0, err)
         self.assertEqual(json.loads(text)['idle'], 2)
         rows = self.pool.status()
         self.assertEqual([r['state'] for r in rows], ['idle', 'idle'])
