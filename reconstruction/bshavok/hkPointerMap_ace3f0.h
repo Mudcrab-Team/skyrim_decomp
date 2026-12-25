@@ -30,8 +30,8 @@ public:
 
     std::uint64_t GetWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;                // callee at 0xaa6960
     void          Insert(hkMemoryAllocator& a_allocator, std::uint64_t a_key, std::uint64_t a_value);  // callee at 0xaa6a60
-    std::int32_t  FindKey(std::uint64_t a_key) const;                                                // callee at 0xaa6700
-    void          RemoveAt(std::int32_t a_place);                                                    // callee at 0xaa6bf0
+    std::uint64_t FindKey(std::uint64_t a_key) const;                                                // callee at 0xaa6700
+    void          RemoveAt(std::uint64_t a_place);                                                   // callee at 0xaa6bf0
     void          Remove(std::uint64_t a_key);                                                       // callee at 0xaa6bb0
 
     void*        elements;     // 00

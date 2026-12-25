@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbGenerator, hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
+// hkaAnimationBinding, hkbAnimationBindingWithTriggers, hkbAnimationBindingSet, hkbGenerator, hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbAnimationBindingSet::bindings, CharacterSetup::animationBindingSet, hkbCharacter::setup, hkbCharacter::animationBindingSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkaAnimationBinding, unk00, animation, hkbAnimationBindingWithTriggers, binding, hkbAnimationBindingSet, CharacterSetup, unk10, index, Functionbbc7c0, GetAnimationBindingSet, unk58: GUESS(low); offsets and sizes are from the listing
-// Bases left out: hkbGenerator (hkbNode, hkbBindable)
+// unk00, animation, binding, CharacterSetup, unk10, index, Functionbbc7c0, GetAnimationBindingSet, unk58: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkaAnimationBinding, hkbAnimationBindingWithTriggers, hkbAnimationBindingSet (hkReferencedObject); hkbGenerator (hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

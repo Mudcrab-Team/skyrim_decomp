@@ -7,10 +7,9 @@
 // Adapted bodies: none
 #include "bhkCharRigidBodyController_109b0c0.h"
 
-// The world of the body is locked in the meantime.
+// The world of the body is locked in the meantime. As in the original, a missing character is not noticed.
 void bhkCharRigidBodyController::SetTransform(const void* a_transform)
 {
     OwnerWriteLockGuard guard(GetWorld());
-    hkpRigidBody*       body = character ? character->GetRigidBody() : nullptr;
-    body->SetTransform(a_transform);
+    GetRigidBody()->SetTransform(a_transform);
 }

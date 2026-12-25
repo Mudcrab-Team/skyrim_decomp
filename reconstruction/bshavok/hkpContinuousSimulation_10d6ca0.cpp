@@ -15,5 +15,5 @@ void hkpContinuousSimulation::CalcContentStatistics(hkStatisticsCollector* a_col
     const std::int32_t size = entitiesNeedingPsiCollisionDetection.GetMemSize();
     const std::int32_t allocated = GetAllocatedSize(entitiesNeedingPsiCollisionDetection.elements, size);
     a_collector->AddChunk(1, g_waitingEntitiesName, entitiesNeedingPsiCollisionDetection.elements, size, allocated);
-    hkReferencedObject::CalcContentStatistics(a_collector, &g_hkpContinuousSimulationClass);
+    hkReferencedObject::CalcContentStatistics(a_collector, &g_hkpSimulationClass);
 }

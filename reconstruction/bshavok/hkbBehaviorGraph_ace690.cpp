@@ -17,5 +17,5 @@ void hkbBehaviorGraph::SetState(void* a_unk1, hkbNode* a_stateMachine, std::int3
     if (updateActiveNodes) {
         UpdateActiveNodes(a_context, nullptr);
     }
-    a_context.current = nullptr;
+    a_context.current = nullptr;  // cleared once more, as in the original
 }

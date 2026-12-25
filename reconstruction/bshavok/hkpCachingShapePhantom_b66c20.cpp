@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpCachingShapePhantom_b66c20.h"
 
-// Every agent checks again which of its child shapes may collide.
+// Every agent checks again which of its child shapes may collide. They get a copy of the input of the world, not the one that others use.
 void hkpCachingShapePhantom::UpdateShapeCollectionFilter()
 {
     hkpCollisionInput  input = *world->collisionInput;

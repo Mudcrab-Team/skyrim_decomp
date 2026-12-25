@@ -18,11 +18,10 @@ public:
     virtual hkBool IsOk() const;
 };
 
+// One value in a type of its own, like the other enumerations of the library.
 struct TagfileFormat
 {
-    TagfileFormat();
-
-    std::int32_t value;  // 0
+    TagfileFormat() {}    std::int32_t value;  // 0
 };
 
 TagfileFormat DetectTagfile(hkStreamReader* a_reader);  // callee at 0xc68310

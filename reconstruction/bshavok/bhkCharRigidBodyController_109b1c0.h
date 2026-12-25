@@ -4,7 +4,7 @@
 // hkpRigidBody, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
 // hkVector4::quad, hkpRigidBody::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// unk00, SetLinearVelocityImpl, unk000, deltaTime, unk08C, character: GUESS(low); offsets and sizes are from the listing
+// unk00, SetLinearVelocityImpl, unk000, deltaTime, unk08C, GetRigidBody, character: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpRigidBody (hkpEntity); bhkCharRigidBodyController (bhkCharacterController, hkpCharacterRigidBodyListener)
 #pragma once
 
@@ -32,6 +32,8 @@ class bhkCharRigidBodyController
 public:
     void SetLinearVelocityImpl(const hkVector4& a_velocity);
 
+    // The body of the character, if there is one.
+    hkpRigidBody* GetRigidBody() const { return character ? character->GetRigidBody() : nullptr; }
     std::uint8_t           unk000[0x88];   // 000
     float                  deltaTime;      // 088
     std::uint8_t           unk08C[0x2C4];  // 08C
