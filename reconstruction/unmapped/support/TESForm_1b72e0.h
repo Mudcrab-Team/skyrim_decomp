@@ -1172,7 +1172,7 @@ class TESObjectCONT : public TESBoundAnimObject, public TESContainer, public TES
 public:
     TESObjectCONT();  // callee at 0x281350
 
-    CONT_DATA data;                                   // B9
+    CONT_DATA data;                                   // B8
     std::uint16_t padBA;                              // BA
     std::uint32_t padBC;                              // BC
     BGSSoundDescriptorForm* openSound;                // C0

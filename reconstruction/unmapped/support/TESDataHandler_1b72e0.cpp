@@ -18,6 +18,7 @@ void TESDataHandler::CreateHardcodedForms()
 {
     AutoMemContext context(kFormsContext);
 
+    // NOTE: original clears these globals first, although each of them is set again below before it is read.
     g_static31df238 = nullptr;
     g_static31df240 = nullptr;
     g_static31df268 = nullptr;
