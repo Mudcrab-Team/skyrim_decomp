@@ -4,16 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_a_f4.cpp:111 resembles TESForm::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_1_f4.cpp:194 resembles BGSStoryManagerNodeBase::BGSStoryManagerNodeBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x1b72e0 TESDataHandler::CreateHardcodedForms
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// g_lock21a3ca0: from bscore/BSReadWriteLock_ef20.h, labelled there
-// BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// Owner1c8530, Function1c8530: from bsinput/Owner1c8530.h, labelled there
-// g_instance21a3700, BGSStoryManager: from skyrim_shared/quest/BGSStoryManager_5340e0.h, labelled there
-// BSTArrayEraseOrdered5, BSTArrayHeap, Op1c9000, data, size: from unmapped/wrappers/BSTArrayEraseOrdered5.h, labelled there
-// BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// FixedString_1c5fb0, NoOpPreviousValueFunctor_1c5fb0, ScatterTable_1c5fb0, SetAtImpl: from unmapped/support/ScatterTable_1c5fb0.h, labelled there
-// kFormsContext: from unmapped/support/TESForm_1b72e0.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h; g_lock21a3ca0: from bscore/BSReadWriteLock_ef20.h; BSTArray: from bscore/BSTArray_73c7e0.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; Owner1c8530, Function1c8530: from bsinput/Owner1c8530.h; g_instance21a3700, BGSStoryManager: from skyrim_shared/quest/BGSStoryManager_5340e0.h; BSTArrayEraseOrdered5, BSTArrayHeap, Op1c9000, data, size: from unmapped/wrappers/BSTArrayEraseOrdered5.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; FixedString_1c5fb0, NoOpPreviousValueFunctor_1c5fb0, ScatterTable_1c5fb0, SetAtImpl: from unmapped/support/ScatterTable_1c5fb0.h; kFormsContext: from unmapped/support/TESForm_1b72e0.h, labelled there
 // heap, a_list, a_name: GUESS(low)
 // TESForm, TESBoundObject, BGSExplosion, TESObjectWEAP, TESEyes, TESObjectACTI, BGSVoiceType, TESWaterForm, TESObjectSTAT, TESObjectMISC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESWorldSpace, TESObjectDOOR, TESObjectCONT, TESGlobal, TESNPC, TESWeather, TESClimate, Sky, BGSListForm, BGSMessage, TESImageSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
