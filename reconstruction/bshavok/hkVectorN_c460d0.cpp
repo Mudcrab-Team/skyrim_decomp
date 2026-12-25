@@ -18,6 +18,6 @@ void hkVectorN::SetMul(const hkVector4& a_factor, const hkVectorN& a_in)
     const hkVector4* in = a_in.data;
     const __m128     factor = _mm_shuffle_ps(a_factor.quad, a_factor.quad, 0);  // the first lane everywhere
     for (; it < end; it++, in++) {
-        it->quad = _mm_mul_ps(in->quad, factor);  // blends all lanes at once
+        it->quad = _mm_mul_ps(in->quad, factor);  // multiplies all lanes at once
     }
 }

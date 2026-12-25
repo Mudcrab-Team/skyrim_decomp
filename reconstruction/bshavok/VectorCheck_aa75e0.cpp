@@ -11,7 +11,7 @@
 hkBool VectorCheck::IsNormalized4(float a_tolerance) const
 {
     if (IsFinite4()) {
-        return std::fabs(First(SumOfLanes(_mm_mul_ps(vec.quad, vec.quad))) - 1.0f) < a_tolerance;  // blends all lanes at once
+        return std::fabs(First(SumOfLanes(_mm_mul_ps(vec.quad, vec.quad))) - 1.0f) < a_tolerance;  // multiplies all lanes at once
     }
     return false;
 }

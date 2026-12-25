@@ -20,7 +20,7 @@ struct VectorCheck
 // The squared length of the first three lanes.
 inline float LengthSquared3(const __m128& a_vector)
 {
-    const __m128 product = _mm_mul_ps(a_vector, a_vector);  // blends all lanes at once
+    const __m128 product = _mm_mul_ps(a_vector, a_vector);  // multiplies all lanes at once
     const __m128 xy = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);  // the sum of the first three lanes
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), xy);  // the sum of the first three lanes
     float        result;

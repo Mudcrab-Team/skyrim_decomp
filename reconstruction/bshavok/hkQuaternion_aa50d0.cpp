@@ -11,7 +11,7 @@
 hkBool hkQuaternion::IsOk() const
 {
     hkBool result = IsFinite();
-    float length = First(SumOfLanes(_mm_mul_ps(vec.quad, vec.quad)));  // blends all lanes at once
+    float length = First(SumOfLanes(_mm_mul_ps(vec.quad, vec.quad)));  // multiplies all lanes at once
     result = result && std::fabs(length - 1.0f) < 0.001f;
     return result;
 }

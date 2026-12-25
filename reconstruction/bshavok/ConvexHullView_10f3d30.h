@@ -17,7 +17,7 @@ inline float PlaneDistance(const hkVector4& a_plane, const hkVector4& a_point)
 {
     const __m128 plane = a_plane.quad;
     const __m128 offset = _mm_shuffle_ps(plane, plane, 0xFF);  // the fourth lane everywhere
-    const __m128 product = _mm_mul_ps(plane, a_point.quad);  // blends all lanes at once
+    const __m128 product = _mm_mul_ps(plane, a_point.quad);  // multiplies all lanes at once
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product));  // the sum of the first three lanes
     float        result;
     _mm_store_ss(&result, _mm_add_ps(_mm_shuffle_ps(sum, sum, 0), _mm_shuffle_ps(offset, offset, 0)));  // adds all lanes at once

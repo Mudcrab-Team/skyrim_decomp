@@ -12,5 +12,5 @@ void hkQuaternion::SetAndNormalize(const hkRotation& a_rotation)
 {
     Set(a_rotation);
     const __m128 value = vec.quad;
-    vec.quad = _mm_mul_ps(InverseLength(SumOfLanes(_mm_mul_ps(value, value))), value);  // blends all lanes at once
+    vec.quad = _mm_mul_ps(InverseLength(SumOfLanes(_mm_mul_ps(value, value))), value);  // multiplies all lanes at once
 }

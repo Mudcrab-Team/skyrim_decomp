@@ -11,5 +11,5 @@
 void VectorMath::Normalize4(hkVector4& a_vector)
 {
     const __m128 value = a_vector.quad;
-    a_vector.quad = _mm_mul_ps(InverseLength(SumOfLanes(_mm_mul_ps(value, value))), value);  // blends all lanes at once
+    a_vector.quad = _mm_mul_ps(InverseLength(SumOfLanes(_mm_mul_ps(value, value))), value);  // multiplies all lanes at once
 }

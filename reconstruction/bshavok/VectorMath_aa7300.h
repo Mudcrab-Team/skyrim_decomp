@@ -15,14 +15,14 @@
 // The cross product.
 inline __m128 Cross(const __m128& a_first, const __m128& a_second)
 {
-    return _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a_first, a_first, 0xC9), _mm_shuffle_ps(a_second, a_second, 0xD2)),  // blends all lanes at once
-        _mm_mul_ps(_mm_shuffle_ps(a_first, a_first, 0xD2), _mm_shuffle_ps(a_second, a_second, 0xC9)));  // blends all lanes at once
+    return _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a_first, a_first, 0xC9), _mm_shuffle_ps(a_second, a_second, 0xD2)),  // multiplies all lanes at once
+        _mm_mul_ps(_mm_shuffle_ps(a_first, a_first, 0xD2), _mm_shuffle_ps(a_second, a_second, 0xC9)));  // multiplies all lanes at once
 }
 
 // The dot product of the first three lanes, in every lane.
 inline __m128 Dot3(const __m128& a_first, const __m128& a_second)
 {
-    const __m128 product = _mm_mul_ps(a_first, a_second);  // blends all lanes at once
+    const __m128 product = _mm_mul_ps(a_first, a_second);  // multiplies all lanes at once
     const __m128 xy = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);  // the sum of the first three lanes
     const __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), xy);  // the sum of the first three lanes
     return _mm_shuffle_ps(sum, sum, 0);  // the first lane everywhere

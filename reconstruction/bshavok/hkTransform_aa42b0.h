@@ -29,7 +29,5 @@ inline bool IsNear3(const __m128& a_first, const __m128& a_second, float a_toler
 {
     const __m128 limit = _mm_set1_ps(a_tolerance);  // the same margin in every lane
     const __m128 difference = _mm_and_ps(_mm_sub_ps(a_first, a_second), g_absoluteMask);  // subtracts all lanes at once
-    unsigned mask = _mm_movemask_ps(_mm_cmple_ps(difference, limit));  // one bit per lane
-    mask &= 7;
-    return (mask & 0xFF) == 7;
+    return (_mm_movemask_ps(_mm_cmple_ps(difference, limit)) & 7) == 7;  // one bit per lane
 }

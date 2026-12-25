@@ -11,7 +11,7 @@
 void PlaneArray::SnapPlane(hkVector4& a_plane, float a_step)
 {
     const float inverse = 1.0f / a_step;
-    a_plane.quad = _mm_mul_ps(_mm_set1_ps(inverse), a_plane.quad);  // blends all lanes at once
+    a_plane.quad = _mm_mul_ps(_mm_set1_ps(inverse), a_plane.quad);  // multiplies all lanes at once
     for (std::int32_t i = 0; i < 3; i++) {
         a_plane(i) = static_cast<float>(FloorToInt(a_plane(i) + 0.5f)) * a_step;
     }

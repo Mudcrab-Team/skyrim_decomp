@@ -13,9 +13,9 @@ void VectorMath::TransformInversePosition(hkVector4& a_out, const hkQTransform& 
     const __m128 v = _mm_sub_ps(a_point.quad, a_transform.translation.quad);  // subtracts all lanes at once
     const __m128 q = a_transform.rotation.quad;
     const __m128 w = _mm_shuffle_ps(q, q, 0xFF);  // the fourth lane everywhere
-    const __m128 along = _mm_mul_ps(Dot3(q, v), q);  // blends all lanes at once
-    const __m128 side = _mm_mul_ps(Cross(v, q), w);  // blends all lanes at once
-    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), v);  // blends all lanes at once
+    const __m128 along = _mm_mul_ps(Dot3(q, v), q);  // multiplies all lanes at once
+    const __m128 side = _mm_mul_ps(Cross(v, q), w);  // multiplies all lanes at once
+    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), v);  // multiplies and adds all lanes at once
     result = _mm_add_ps(result, along);  // adds all lanes at once
     result = _mm_add_ps(side, result);  // adds all lanes at once
     a_out.quad = _mm_add_ps(result, result);  // adds all lanes at once
