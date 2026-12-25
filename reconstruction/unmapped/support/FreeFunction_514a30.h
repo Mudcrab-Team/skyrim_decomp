@@ -2,12 +2,12 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; unmapped/support/FreeFunction_50ee90.h, unmapped/support/FreeFunction_513730.h, unmapped/support/Obj514ca0.h labelled there).
 // Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.h); layout from the pinned image listing.
 // Function514a30, EntryDB514a30, ReleaseQueue514a30, Push, lists, flushIndex, unk34, unk000, unk160, releaseQueue, argsPool: GUESS(low)
-// LoadEntry_5148a0, ReleaseArgs: GUESS(low); LoadEntry_5148a0 has the role of BSResource::EntryDBBase's load member
+// LoadEntry_5148a0, ReleaseArgs: GUESS(low)
 // a_args, a_db, a_entry, a_name, a_pool, a_state, args, ctrl, current, error, expected, locked, old, refs, slot, spinCount, state, unlocked: GUESS(low) STANDIN; placeholder names
 // Entry_513730, Function513730, Pool_513730, Sleep, clearName_513730, entries, first, name, next, release_513730, second, slots: from unmapped/support/FreeFunction_513730.h, labelled there
 // ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
 // Node514ca0, Obj514ca0, Queue514ca0: from unmapped/support/Obj514ca0.h, labelled there
-// CASCtrl, BSResource::EntryDBBase: SYMBOLS(tesv-2013-map)
+// CASCtrl: SYMBOLS(tesv-2013-map)
 #pragma once
 #include <cstddef>
 #include "FreeFunction_513730.h"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names).
+// Source exposure: mixed (binary-analysis of the pinned image listing; TESV 2013 symbol map names).
 // Code origin: adapted from this project's reconstruction of 0x246c20 (reconstruction/unmapped/support/LipSynchAnimDB_246c20.cpp).
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: adapted from this project's reconstruction of 0x246c20 (reconstruction/unmapped/support/LipSynchAnimDB_246c20.cpp) and of 0xfd47d0 (reconstruction/unmapped/support/FreeFunction_fd47d0.cpp).

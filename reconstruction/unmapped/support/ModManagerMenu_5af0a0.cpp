@@ -10,11 +10,13 @@
 // Close the menu session, unregister input and reapply the saved settings.
 ModManagerMenu::~ModManagerMenu()
 {
-    if (movie && movie->methods->check(movie, ModManagerMenuCheckName))
+    if (movie && movie->methods->check(movie, ModManagerMenuCheckName)) {
         movie->methods->invoke(movie, ModManagerMenuInvokeName, nullptr, nullptr, 0);
+    }
 
-    if (ModManagerMenuSession)
+    if (ModManagerMenuSession) {
         ModManagerMenuSession->methods->close(ModManagerMenuSession);
+    }
     ModManagerMenuSession = nullptr;
 
     ModManagerMenuUpdate(ModManagerMenuState, false);
@@ -25,6 +27,7 @@ ModManagerMenu::~ModManagerMenu()
     }
     ModManagerMenuResume(ModManagerMenuManager);
     auto* settings = ModManagerMenuSettings;
+    // NOTE: original reads the second value before the first.
     const float secondSetting = settings[2];
     auto* value = ModManagerMenuMake(ModManagerMenuFactory, 3, 0, settings[1], secondSetting, 0.0f, 0);
     ModManagerMenuApply(&ModManagerMenuContext->target, value);

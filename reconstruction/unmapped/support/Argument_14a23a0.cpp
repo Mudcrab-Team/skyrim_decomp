@@ -60,8 +60,9 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument& a_out, BitReader14a3a
             a_out.value.integer = static_cast<std::int32_t>(Function14a3ab0(&a_source, a_memberVarBits));
             break;
         default:
-            // The switch lists six of the eight kinds; the two text kinds belong to the other branch and are refused here.
-            // NOTE: original has this refusal, although the test above already keeps the text kinds out.
+            // The kind is read from a file, so the switch refuses whatever it does not list.
+            // NOTE: original keeps this refusal although three bits hold no ninth kind; the sibling source named above has
+            // the same one and reads the kind from four bits, where it can happen.
             success = false;
         }
     } else {

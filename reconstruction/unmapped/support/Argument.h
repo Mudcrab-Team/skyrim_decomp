@@ -1,12 +1,12 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation and community headers; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; the bodies are declared in the units that define them.
+// Source exposure: mixed (names and declarations from the sibling decompilation and community headers; the pinned image listing; bscore/BSFixedString.h and unmapped/support/FreeFunction_14a3ab0.h, labelled there).
+// Code origin: adapted from the sibling decompilation; the members type and value from CommonLibSSE-NG; the bodies are in the units that define them.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::ByteCode::Argument: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadBitStream, SkipBitStream, WriteBitStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // integer, number, bits, pooled, text, Stored: GUESS(low)
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// Type, type, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// None, Identifier, String, Integer, Float, Boolean, Local, Member, IsString: GUESS(low); as in the momusdigital/f4_decomp code that the units of this class name
+// BSFixedString: from bscore/BSFixedString.h; BitReader14a3ab0, Function14a3ab0: from unmapped/support/FreeFunction_14a3ab0.h, labelled there
+// type, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Type, None, Identifier, String, Integer, Float, Boolean, Local, Member, IsString: GUESS(low); as in the momusdigital/f4_decomp code that the units of this class name
 // BitWriter14a3b10, Function14a3b10, ReadBits, SkipBits, a_source, a_bits: GUESS(low)
 #pragma once
 

@@ -7,7 +7,7 @@
 // CI hash: 0x95c820 ?Function95c820@Owner95c820@@QEAAXXZ
 #include "Owner95c820.h"
 
-// Publish one action and release the temporary callback after assignment.
+// Makes a callback from the menu's handler and an action number and stores it in the movie object under a name.
 static inline void Owner95c820Bind(Owner95c820& menu, MainMenu57e180Value& target, const char* name, unsigned action)
 {
     MainMenu57e180Value callback;
@@ -15,11 +15,12 @@ static inline void Owner95c820Bind(Owner95c820& menu, MainMenu57e180Value& targe
     target.setMember(name, callback);
 }
 
-// Register the login screen callbacks on the movie object and notify it when the bindings are ready.
+// Stores the menu's thirteen callbacks in its movie object, then calls the object's own function when it has one.
 void Owner95c820::Function95c820()
 {
-    if (!movie->methods->available(movie, g_mainMenu57e180Target))
+    if (!movie->methods->available(movie, g_mainMenu57e180Target)) {
         return;
+    }
 
     MainMenu57e180Value target;
     movie->methods->getVariable(movie, &target, g_mainMenu57e180Target);
@@ -38,6 +39,7 @@ void Owner95c820::Function95c820()
     Owner95c820Bind(*this, target, g_owner95c820BlockedByBnet, 11);
     Owner95c820Bind(*this, target, g_owner95c820BlockedByPermissions, 12);
 
-    if (movie->methods->available(movie, g_mainMenu57e180Ready))
+    if (movie->methods->available(movie, g_mainMenu57e180Ready)) {
         movie->methods->invoke(movie, g_mainMenu57e180Ready, nullptr, nullptr, 0);
+    }
 }

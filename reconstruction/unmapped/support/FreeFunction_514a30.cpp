@@ -5,7 +5,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp) and of 0x513730 (reconstruction/unmapped/support/FreeFunction_513730.cpp).
 // 0x514a30 Function514a30
 // CI hash: 0x514a30 ?Function514a30@@YAXPEAUEntryDB514a30@@PEAUResourceEntry50ee90@@@Z
-// CASCtrl, BSResource::EntryDBBase: SYMBOLS(tesv-2013-map)
+// CASCtrl: SYMBOLS(tesv-2013-map)
 #include "FreeFunction_514a30.h"
 
 // Puts a load request back into the pool. It does the same as Function513730 and serves an entry whose load is cancelled.
