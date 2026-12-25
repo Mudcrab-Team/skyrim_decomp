@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the RemoveRange instantiation from NiPointerArray<T>::RemoveRange (reconstruction/bscore/NiPointerArray_202aa0.cpp); the two bodies are in RefElementArray_116dac0.h
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x9c1920 Owner9c1920::RemoveRange
+// 0x9c1920 RefElementArray<Holder9c1920, VirtualBase9c1920>::RemoveRange
 // CI hash: 0x9c1920 ?RemoveRange@?$RefElementArray@UHolder9c1920@@UVirtualBase9c1920@@@@QEAAXII@Z
 #include "Owner9c1920.h"
 

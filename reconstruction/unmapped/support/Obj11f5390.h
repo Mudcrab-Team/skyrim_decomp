@@ -4,7 +4,7 @@
 // BSTMessageQueue, BSTCommonStaticMessageQueue: EXE_RTTI STANDIN
 // Obj11f5390, Array11f5390, Table11f5390, g_tableEnd_20d4090: GUESS(low)
 // count, items, head, size, capacity, freeCount, good, end, entries, unk00, unk08, unk28, unk30, unk38, unk3C, unk40, unk48, unk20: GUESS(low)
-// queueA, queueB, array10, lock, table, array10C8, a_item, T, N: GUESS(low)
+// Push, queueA, queueB, array10, lock, table, array10C8, a_item, T, N: GUESS(low)
 // compared: 0x11f5390
 // Unlockce3230: from bscore/Unlockce3230.h, labelled there
 // BSTArrayBase, BSTArrayHeapAllocator: from bssystem/BSThreadEvent_ceb2d0.h, labelled there

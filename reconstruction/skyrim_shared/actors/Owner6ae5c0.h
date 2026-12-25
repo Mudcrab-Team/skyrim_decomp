@@ -4,8 +4,8 @@
 // Owner6ae5c0, Function6ae5c0, Function6ae3e0, Value6ae5c0, Function3937d0, unk00, holder38, data, a_arg, a_value: GUESS(low)
 // DataA549320, Function549320, Obj549320: from unmapped/support/Obj549320.h, labelled there
 // Objeb1100: from unmapped/support/Objeb1100.h, labelled there
-// GetEntries, Holder6a6cb0, NiPointer, Object6a6cb0, _ptr, count, index, lock: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
-// found, held, object, query, result, target, value: GUESS(low) STANDIN; placeholder names
+// GetEntries, Holder6a6cb0, Unk_02, NiPointer, Object6a6cb0, _ptr, count, index, lock: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
+// context, found, held, object, query, result, target, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

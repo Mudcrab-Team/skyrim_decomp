@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function_bdb040, Entrybdb040, GetNewEntry, Functionbdb040, unk00, capacity, freeCount, lastFree, sentinel, allocator, entries, key, value, next: GUESS(low)
 // Allocate, Allocator148d7c0, BSCRC32, Deallocate, Function_148d7c0, hashValue: from bsscript/Function_148d7c0.h, labelled there
-// a_table, available, candidate, count, cur, freeSlot, i, mask, newCap, newEntries, oldCap, oldEntries, other, p, result, slot, table: GUESS(low) STANDIN; placeholder names
+// a_table, available, candidate, count, cur, freeSlot, i, keyHash, mask, newCap, newEntries, oldCap, oldEntries, other, p, result, slot, slotHash, table: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +11,7 @@
 
 #include "Function_148d7c0.h"
 
-// An open-addressing hash table with 64-bit keys and large entries.
+// A hash table with 64-bit keys and large entries; keys that collide are chained through next, in slots of the same array.
 class Function_bdb040
 {
 public:
@@ -20,7 +20,7 @@ public:
     {
         std::uint64_t key;
         std::uint64_t value[19];
-        const Entrybdb040* next;
+        Entrybdb040* next;
     };
     static_assert(sizeof(Entrybdb040) == 0xA8, "Entrybdb040 size");
 
@@ -50,7 +50,7 @@ public:
     std::uint32_t capacity;        // 04
     std::uint32_t freeCount;       // 08
     std::uint32_t lastFree;        // 0C
-    const Entrybdb040* sentinel;   // 10
+    Entrybdb040* sentinel;         // 10
     Function_148d7c0::Allocator148d7c0* allocator;  // 18
     Entrybdb040* entries;          // 20
 };

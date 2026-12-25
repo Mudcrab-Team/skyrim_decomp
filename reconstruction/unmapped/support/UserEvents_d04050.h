@@ -9,6 +9,7 @@
 // UserEvents::leftEquip, UserEvents::rightEquip, UserEvents::toggleFavorite, UserEvents::favorites, UserEvents::hotkey1, UserEvents::hotkey2, UserEvents::hotkey3, UserEvents::hotkey4, UserEvents::hotkey5, UserEvents::hotkey6, UserEvents::hotkey7, UserEvents::hotkey8, UserEvents::quickInventory, UserEvents::quickMagic, UserEvents::quickStats, UserEvents::quickMap, UserEvents::toggleCursor: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::wait, UserEvents::click, UserEvents::mapLookMode, UserEvents::equip, UserEvents::dropItem, UserEvents::rotate, UserEvents::nextFocus, UserEvents::previousFocus, UserEvents::setActiveQuest, UserEvents::placePlayerMarker, UserEvents::xButton, UserEvents::yButton, UserEvents::chargeItem, UserEvents::unk318, UserEvents::playerPosition, UserEvents::localMap, UserEvents::localMapMoveMode: GUESS(low); each is named after the text it holds or by its offset
 // UserEvents::itemZoom: GUESS(low); each is named after the text it holds or by its offset
+// QClassType: GUESS(low)
 // kText_1803ad8, kText_1817278, kText_1845408, kText_184cb30, kText_184d268, kText_1856148, kText_1856154, kText_185615c, kText_185a718: GUESS(low)
 // kText_1862b8c, kText_18a7a18, kText_18a7aa8, kText_18a9e84, kText_18ab6b0, kText_191e610, kText_191e620, kText_1935188, kText_1970d20: GUESS(low)
 // kText_1971b08, kText_19782c8, kText_197cef0, kText_19872c8, kText_1a275e0, kText_1a275f0, kText_1a27600, kText_1a27618, kText_1a27628: GUESS(low)

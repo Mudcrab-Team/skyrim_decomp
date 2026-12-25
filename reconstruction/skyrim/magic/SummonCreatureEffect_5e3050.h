@@ -8,7 +8,7 @@
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ActiveEffect, ActiveEffectCaster, ActiveEffectItem, ActiveEffectSource: from unmapped/support/ActiveEffect_5baa30.h, labelled there
-// a_size, kEffectMemoryContext: GUESS(low) STANDIN; placeholder names
+// a_size, context, kEffectMemoryContext: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -32,8 +32,8 @@ extern const NiPoint3 g_zeroPoint331c458;
 class SummonCreatureEffect : public ActiveEffect
 {
 public:
-    // The engine heap; the caller tests the allocation before constructing.
-    static void* operator new(std::size_t a_size) throw()
+    // Takes the object's memory from the engine heap.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

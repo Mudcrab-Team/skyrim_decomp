@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; run-time type information); BSStringT_10d660.h, FreeFunction_ce7ac0.h, Lambda22f0981d_5ae5a0.h; reconstruction/unmapped/support/FreeFunction_12a1270.h read and adapted.
+// Source exposure: mixed (the pinned image listing and its RTTI; run-time type information); BSStringT_10d660.h, declarations of bscore/BSTArray.h, labelled there (of which no text stands in this file), FreeFunction_ce7ac0.h, Lambda22f0981d_5ae5a0.h; reconstruction/unmapped/support/FreeFunction_12a1270.h read and adapted.
 // Code origin: adapted from this project's reconstruction of 0x12a1270 (reconstruction/unmapped/support/FreeFunction_12a1270.h).
 // SPDX-License-Identifier: CC0-1.0
 // BSPlatform::BSUserContentCollection: EXE_RTTI
-// CollectionText, CollectionPart5acb00, CollectionPart5ac8c0, CollectionPart5acc10, CollectionPart5ac9f0, value, unk08, unk18, unk28, unk38, unk48, unk58, unk68, unk78, unk88, unkA0, unkB0, unkD8, unkD9, unkDA, unkDB, unkDC, unkDD, unkDE, unkDF, unkE0, unkE1, unkE2, unkE3, unkE4, unkE5, unkE8, unkEC, unkF0, unkF8, unk100, unk110, unk120, unk138, unk150, unk168, unk180: GUESS(low)
+// CollectionText, CollectionEntry5ac8c0, CollectionArray, unk08, unk18, unk28, unk38, unk48, unk58, unk68, unk78, unk88, unkA0, unkB0, unkD8, unkD9, unkDA, unkDB, unkDC, unkDD, unkDE, unkDF, unkE0, unkE1, unkE2, unkE3, unkE4, unkE5, unkE8, unkEC, unkF0, unkF8, unk100, unk110, unk120, unk138, unk150, unk168, unk180: GUESS(low)
+// BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray.h, labelled there
 // BSStringT, DynamicMemoryManagementPol: from bscore/BSStringT_10d660.h, labelled there
 // Capture584b00: from std/Lambda22f0981d_5ae5a0.h, labelled there
 // Functionce7ac0: from unmapped/support/FreeFunction_ce7ac0.h, labelled there
@@ -14,6 +15,7 @@
 #include <memory>
 
 #include "../../bscore/BSStringT_10d660.h"
+#include "../../bscore/BSTArray.h"
 #include "../../std/Lambda22f0981d_5ae5a0.h"
 #include "FreeFunction_ce7ac0.h"
 
@@ -23,41 +25,18 @@ struct CollectionText : BSStringT<char, -1, DynamicMemoryManagementPol>
     ~CollectionText();
 };
 
-// Not reconstructed here: a list copied by the function at 0x5acb00, declared only.
-struct CollectionPart5acb00
+// One entry of the list that the function at 0x5ac8c0 copies; declared only.
+struct CollectionEntry5ac8c0;
+
+// An engine array as far as this class needs it: its copy and its release are the game's own functions.
+template <class T>
+struct CollectionArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    CollectionPart5acb00(const CollectionPart5acb00& a_other);
-    ~CollectionPart5acb00();
-
-    std::uint64_t value[3];  // 00
+    // Copies the elements; declared only (0x5acb00, 0x5ac8c0, 0x5acc10 and 0x5ac9f0 for the four element types).
+    CollectionArray(const CollectionArray& a_other);
+    ~CollectionArray();
 };
-
-// Not reconstructed here: a list copied by the function at 0x5ac8c0, declared only.
-struct CollectionPart5ac8c0
-{
-    CollectionPart5ac8c0(const CollectionPart5ac8c0& a_other);
-    ~CollectionPart5ac8c0();
-
-    std::uint64_t value[3];  // 00
-};
-
-// Not reconstructed here: a list copied by the function at 0x5acc10, declared only.
-struct CollectionPart5acc10
-{
-    CollectionPart5acc10(const CollectionPart5acc10& a_other);
-    ~CollectionPart5acc10();
-
-    std::uint64_t value[3];  // 00
-};
-
-// Not reconstructed here: a list copied by the function at 0x5ac9f0, declared only.
-struct CollectionPart5ac9f0
-{
-    CollectionPart5ac9f0(const CollectionPart5ac9f0& a_other);
-    ~CollectionPart5ac9f0();
-
-    std::uint64_t value[3];  // 00
-};
+static_assert(sizeof(CollectionArray<std::uint32_t>) == 0x18, "CollectionArray size");
 
 namespace BSPlatform
 {
@@ -100,10 +79,10 @@ namespace BSPlatform
         std::uint64_t         unkF8;       // F8
         std::shared_ptr<void> unk100;      // 100
         std::shared_ptr<void> unk110;      // 110
-        CollectionPart5acb00  unk120;      // 120
-        CollectionPart5ac8c0  unk138;      // 138
-        CollectionPart5ac8c0  unk150;      // 150
-        CollectionPart5acc10  unk168;      // 168
-        CollectionPart5ac9f0  unk180;      // 180
+        CollectionArray<std::shared_ptr<void>> unk120;      // 120
+        CollectionArray<CollectionEntry5ac8c0> unk138;      // 138
+        CollectionArray<CollectionEntry5ac8c0> unk150;      // 150
+        CollectionArray<std::uint32_t> unk168;      // 168
+        CollectionArray<CollectionText> unk180;      // 180
     };
 }

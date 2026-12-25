@@ -30,7 +30,7 @@ struct NodeArray5e2250 : Allocator222980
     ArrayBase222980 base;  // 0x10
 };
 
-// The first array, a BSTArray of texture requests in main; its header declares another ShaderReferenceEffect, so only
+// The first array, an array whose element type is not reconstructed here; only
 // the destructor is declared here.
 struct RequestArray5e19a0
 {

@@ -23,6 +23,7 @@ void Owner473c90::Function473c90(BGSLoadGameBuffer* buffer, const void*)
         {
             subState = factory->Create();
         }
+        // NOTE: original calls LoadGame without testing subState, although it is only set when the factory is found.
         subState->LoadGame(buffer);
         subState08 = subState;
     }

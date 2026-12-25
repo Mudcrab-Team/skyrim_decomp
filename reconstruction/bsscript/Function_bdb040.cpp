@@ -51,7 +51,7 @@ void Function_bdb040::Functionbdb040()
                                 slot->next = freeSlot;
                             } else {
                                 while (other->next != slot) {
-                                    other = const_cast<Entrybdb040*>(other->next);
+                                    other = other->next;
                                 }
                                 memcpy_s(freeSlot, sizeof(Entrybdb040), slot, sizeof(Entrybdb040));
                                 other->next = freeSlot;

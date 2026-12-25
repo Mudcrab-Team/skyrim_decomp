@@ -4,6 +4,7 @@
 // TESObjectREFR, NiAVObject, NiNode, BSFixedString: EXE_RTTI
 // Owner302240, Function302240, kPlaneLinkLine0Name, kPlaneLinkLine1Name, kPlaneLinkLine2Name, kPlaneLinkLine3Name: GUESS(low)
 // AsNode, DetachChild2, GetObjectByName: from skyrim_shared/refs/TESObjectREFR_301ec0.h, labelled there
+// Get3D2: GUESS(low) STANDIN; placeholder name
 // line, node, root: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include "TESObjectREFR_301ec0.h"
