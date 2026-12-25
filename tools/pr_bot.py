@@ -3038,6 +3038,12 @@ def stamp():
     return time.strftime('%Y-%m-%dT%H:%M:%S%z')
 
 
+def say_stamped(line):
+    """Print one line with its time, in a single write: with several PRs at once, two `print` calls can share a line."""
+    sys.stdout.write(f'{stamp()} {line}\n')
+    sys.stdout.flush()
+
+
 def functions_of(texts):
     """RVAs named by `RVA 0x..` header lines in the unit sources."""
     return rva_headers.claimed_rvas(texts)
@@ -3318,7 +3324,7 @@ class Progress:
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
         self.clock, self.interval, self.every = clock, interval, every
-        self.say = say if say is not None else (lambda line: print(line, flush=True))
+        self.say = say if say is not None else say_stamped
         self.lock = threading.Lock()
         self.entry = None
         self.last_write = 0.0
@@ -11719,7 +11725,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             pin_now = marker_text(restart_on) if restart_on else None
             if pin_now is not None and pin_now != pin_seen:  # None: the file could not be read at this look
                 pin_seen, updates = pin_now, updates + 1
-            pinned = restart_on and not draining and pin_now != marker_at_start
+            pinned = pin_now is not None and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
             if (pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY
                     and updates < UPDATES_AT_MOST):
