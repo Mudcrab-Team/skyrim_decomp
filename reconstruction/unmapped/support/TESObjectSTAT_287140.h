@@ -8,7 +8,7 @@
 // TESObjectSTAT::operator new, a_size, a_rhs, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
 // NiNPShortPoint3, ::x, ::y, ::z, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, ::boundMax, TESBoundObject::boundData, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResource, BSResource::ID, TESModelTextureSwap::AlternateTexture, ::model, ::textures, ::addons, ::numTextures, ::numAddons, ::pad24, ::alternateTextures, ::numAlternateTextures, ::pad34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first six members belong to its base TESModel there
-// TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide; here it is one byte and three unknown ones, because the constructor clears them apart and compares equal only that way
+// TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -78,6 +78,9 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
+// The constructor clears the flag byte and, as one block, the three bytes after it, while it leaves the padding at 04 and 14
+// alone. So those three are a member of their own, an array of bytes, and neither padding nor the upper part of a wider flag
+// word. What they are for is not known.
 struct TESObjectSTATData
 {
     TESObjectSTATData() : materialThresholdAngle(90.0f), materialObj(nullptr), flags(0), unk11() {}

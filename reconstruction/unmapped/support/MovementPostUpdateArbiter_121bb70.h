@@ -40,7 +40,7 @@ public:
     virtual void GetRotation(NiPoint3& a_out);  // 04
 };
 
-// The compared function is virtual (slot 9); the virtual functions are not declared here.
+// The compared function is virtual; the virtual functions are not declared here.
 class MovementPostUpdateArbiter
 {
 public:

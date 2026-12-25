@@ -1,10 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through BSSpinLock.h, community declarations)
+// Source exposure: mixed (community declarations; the pinned image listing; through BSSpinLock.h and BSSpinLockGuard_199fa0.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class and origin that the merged unit of 0x199fa0 gives; no source ties the name to that address
-// PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, a_lock, guard: GUESS(low); the owner is a guess, the argument types are not known
-// BSSpinLockGuard::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference there
+// PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, guard: GUESS(low); the owner is a guess, the argument types are not known
 // PlayerPart5A8: GUESS(low) STANDIN; a part of the player whose class is not known
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -12,25 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSSpinLock.h"
-
-// Holds a spin lock for the length of a scope.
-class BSSpinLockGuard
-{
-public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw. The spelling of the specification is a guess.
-    explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
-    ~BSSpinLockGuard()
-    {
-        if (_lock) {
-            _lock->Unlock();
-        }
-    }
-
-private:
-    BSSpinLock* _lock;  // 00
-};
-static_assert(sizeof(BSSpinLockGuard) == 0x8, "BSSpinLockGuard size");
+#include "bscore/BSSpinLockGuard_199fa0.h"
 
 class PlayerPart5A8
 {

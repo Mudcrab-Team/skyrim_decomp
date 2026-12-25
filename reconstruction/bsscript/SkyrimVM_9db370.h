@@ -10,7 +10,7 @@
 // SkyrimVM::impl, ::handlePolicy, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandlePolicy::GetHandleForInventoryID: SYMBOLS(tesv-2013-map); as in HandlePolicy_9ba460.h
 // HandlePolicy::unk08, ::unk10, ::unk40: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); both tables are BSTHashMap there, with unknown key and value types
-// HandleTable::pad00, ::pad08, ::capacity, ::free, ::good, ::sentinel, ::allocatorPad, ::entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSTScatterTable there, with its heap allocator
+// HandleTable::pad00, ::pad08, ::capacity, ::free, ::good, ::sentinel, ::allocatorPad, ::entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSTScatterTable there, spelled with a leading underscore, with its heap allocator
 // SkyrimVM::SendAndRelayEvent, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::ISendEventFilter: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine::Slot01, ::Slot02, ::Slot03, ::Slot04, ::Slot05, ::Slot06, ::Slot07, ::Slot08, ::Slot09, ::Slot0A, ::Slot0B, ::Slot0C, ::Slot0D, ::Slot0E, ::Slot0F, ::Slot10, ::Slot11, ::Slot12, ::Slot13, ::Slot14, ::Slot15, ::Slot16, ::Slot17, ::Slot18, ::Slot19, ::Slot1A, ::Slot1B, ::Slot1C, ::Slot1D, ::Slot1E, ::Slot1F, ::Slot20, ::Slot21, ::Slot22, ::Slot23, ::Slot25, ::Slot26, ::Slot27, ::Slot28, ::Slot29, ::Slot2A, ::Slot2B, ::Slot2C: GUESS(low); placeholders for slots not used here

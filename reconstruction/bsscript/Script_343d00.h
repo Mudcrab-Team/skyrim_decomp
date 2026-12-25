@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Script, ScriptCompiler, SCRIPT_HEADER, Script::header, COMPILER_NAME, COMPILER_NAME::kDefaultCompiler, COMPILER_NAME::kSystemWindowCompiler, Script::CompileAndRun_Impl, Script::ParseParameters, SCRIPT_PARAMETER, SCRIPT_FUNCTION, SCRIPT_FUNCTION::ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The CrashLogger PDB (59818@2026.10.24) calls 0x343d00 Console::CompileAndExecuteCommand; the community name is kept.
 // ScriptCompiler::Compile, Script::Run: CRASHLOGGER_PDB(59818@2026.10.24)
 // SCRIPT_HEADER::variableCount, ::refObjectCount, ::dataSize, ::lastID, ::isQuestScript, ::isMagicEffectScript, ::isCompiled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Script_tls_0x600, g_31dfb70: GUESS(low); the console-mode flag and the console log pointer, named as in skyrim_shared/conditions/Script.h
