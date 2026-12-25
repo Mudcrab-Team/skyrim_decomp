@@ -56,7 +56,5 @@ public:
     NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
         std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
         std::uint16_t* a_stripLists);  // 0xf18da0
-    // 0xf189d0, 0xf18a70, 0xf18b00, 0xf18c20, 0xf18ca0 and 0xf18d20 are reconstructed in NiTriStripsData_f189d0.cpp,
-    // under that file's stand-in NiTriStripsData_f189d0.
 };
 static_assert(sizeof(NiTriStripsData_f18a70) == 0x88, "the size that the constructors of NiTriStrips ask the heap for");
