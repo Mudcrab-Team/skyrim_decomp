@@ -33,7 +33,7 @@ struct GFxTextLine
         std::uint32_t unk0C[4];       // 0C
         std::uint8_t  glyphCount;     // 1C
         std::uint8_t  unk1D;          // 1D
-        std::uint8_t  firstGlyph[2];  // 1E
+        GFxTextLineGlyph firstGlyph;  // 1E
     };
 
     struct Large
@@ -45,15 +45,14 @@ struct GFxTextLine
         std::uint32_t paragraphId;    // 1C
         std::uint32_t unk20[2];       // 20
         std::uint16_t unk28;          // 28
-        std::uint8_t  firstGlyph[2];  // 2A
+        GFxTextLineGlyph firstGlyph;  // 2A
     };
 
     bool IsSmall() const { return (small.flags & kSmall) != 0; }
     bool HasFormats() const { return (small.flags & kHasFormats) != 0; }
 
     std::uint32_t GetGlyphCount() const { return IsSmall() ? small.glyphCount : large.glyphCount; }
-    // Only the start is declared in the two forms, at a place that is not aligned for more than two bytes.
-    GFxTextLineGlyph* GetGlyphs() { return reinterpret_cast<GFxTextLineGlyph*>(IsSmall() ? small.firstGlyph : large.firstGlyph); }
+    GFxTextLineGlyph* GetGlyphs() { return IsSmall() ? &small.firstGlyph : &large.firstGlyph; }
 
     // The formats start at the first multiple of eight behind the glyphs.
     void* GetFormats()
@@ -77,7 +76,8 @@ struct GFxTextLine
         Large large;  // 00
     };
 };
-static_assert(sizeof(GFxTextLine) == 0x2C, "GFxTextLine size");
+static_assert(offsetof(GFxTextLine::Small, firstGlyph) == 0x1E, "GFxTextLine::Small::firstGlyph offset");
+static_assert(offsetof(GFxTextLine::Large, firstGlyph) == 0x2A, "GFxTextLine::Large::firstGlyph offset");
 
 // Gives the memory of lines back.
 class GFxTextLineAllocator

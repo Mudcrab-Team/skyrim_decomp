@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GString, DataDesc, Release, capacity, refCount, data, get_desc, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH: GUESS(low)
+// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, DecRef: GUESS(low)
 // g_emptyStringData, GetByteIndex: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp:1301 resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -21,13 +21,17 @@ public:
         // The top bit of the capacity says that every character is one byte long.
         bool HasOneByteCharacters() const { return static_cast<std::int64_t>(capacity) < 0; }
 
+        // Gives one reference back and returns how many are left.
+        long DecRef()
+        {
+            // Strings are shared between threads, so the count changes with a locked instruction.
+            const long old = _InterlockedExchangeAdd(&refCount, -1);
+            return old - 1;
+        }
+
         void Release()
         {
-            // Strings are shared between threads, so the count changes with a locked instruction. The count that is left is a
-            // step of its own: the forms that test the old count or the result of one expression compile differently.
-            long remaining = _InterlockedExchangeAdd(&refCount, -1);
-            remaining -= 1;
-            if (remaining == 0) {
+            if (DecRef() == 0) {
                 g_globalHeap->Free(this);
             }
         }
@@ -43,8 +47,7 @@ public:
     // Shares a text that exists already, such as the empty one.
     explicit GString(DataDesc* a_shared) : taggedDesc(reinterpret_cast<std::uintptr_t>(a_shared))
     {
-        // Strings are shared between threads, so the count changes with a locked instruction. The count that is left is a
-            // step of its own: the forms that test the old count or the result of one expression compile differently.
+        // Strings are shared between threads, so the count changes with a locked instruction.
         _InterlockedExchangeAdd(&a_shared->refCount, 1);
     }
     GString(const char* a_text, std::size_t a_size);  // callee at 0xcfc900
