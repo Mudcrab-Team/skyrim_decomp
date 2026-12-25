@@ -38,7 +38,7 @@ Owner_e5a710* Functione5a710(Owner_e5a710* owner, unsigned int flags)
     DropRef_e5a710(owner->secondRef);
     DropRef_e5a710(owner->firstRef);
     DropList_e5a710(owner->firstEntries, owner->firstCount);
-    reinterpret_cast<TableStoreLeafcf3100*>(owner)->TableStoreLeafcf3100::~TableStoreLeafcf3100();
+    owner->TableStoreLeafcf3100::~TableStoreLeafcf3100();
     if (flags & 1) {
         if (!(flags & 4)) {
             g_pool_e5a710->methods->release(g_pool_e5a710, owner);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, its virtual table names and existing tree declarations; run-time type information); bscore/Unlockce3230.h, bssystem/BSThreadEvent_ceb2d0.h labelled there.
+// Source exposure: mixed (pinned image listing, its virtual table names and existing tree declarations; run-time type information); bscore/Unlockce3230.h, bssystem/BSThreadEvent_ceb2d0.h labelled there; leaves/BSTArrayMemberCtors_02.h read and adapted.
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x8ce5c0 (leaves/BSTArrayMemberCtors_02.h).
 // BSTMessageQueue, BSTCommonStaticMessageQueue: EXE_RTTI STANDIN

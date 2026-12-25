@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (binary-analysis of the pinned image listing; thirdparty/scaleform/GRefCountImpl.h, unmapped/leaves/TableStoreLeafcf3100.h labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing; thirdparty/scaleform/GRefCountImpl.h, unmapped/leaves/TableStoreLeafcf3100.h labelled there); unmapped/support/FreeFunction_de7c60.h read and adapted.
 // Code origin: adapted from this project's reconstruction of 0xde7c60 (unmapped/support/FreeFunction_de7c60.h).
-// Functione5a710, Owner_e5a710, Pool_e5a710, Methods_e5a710, slots, release, methods, unrecovered000, unrecovered0C0, unrecovered0E0, unrecovered0F8, unrecovered130: GUESS(low)
+// Functione5a710, Owner_e5a710, Pool_e5a710, Methods_e5a710, slots, release, methods, unrecovered008, unrecovered0C0, unrecovered0E0, unrecovered0F8, unrecovered130: GUESS(low)
 // firstEntries, firstCount, firstRef, secondRef, firstBlock, secondBlock, thirdRef, fourthRef, fifthRef, lastEntries, lastCount, lastRef, g_pool_e5a710, dispose_e5a710, owner, flags: GUESS(low)
 // DropRef_e5a710, DropList_e5a710, ref, entries, count: GUESS(low)
 // GRefCountImpl, Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
@@ -14,8 +14,8 @@
 #include "thirdparty/scaleform/GRefCountImpl.h"
 #include "unmapped/leaves/TableStoreLeafcf3100.h"
 
-struct Owner_e5a710 {
-    unsigned char unrecovered000[0xB0];
+struct Owner_e5a710 : TableStoreLeafcf3100 {
+    unsigned char unrecovered008[0xA8];
     GRefCountImpl** firstEntries;      // B0
     std::size_t firstCount;            // B8
     unsigned char unrecovered0C0[8];

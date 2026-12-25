@@ -18,7 +18,8 @@ bool Owner6b13d0::Function6b13d0()
 {
     bool result = g_animationQueryEnabled6b13d0 && !(flags & 0x3C000);
     NiPointer<Object6a6cb0> object;
-    NiPointer<NiRefObject> current;  // NOTE: original holds a second reference that is never set
+    // NOTE: original declares a second smart pointer that is never assigned; it is still released when the function ends.
+    NiPointer<NiRefObject> current;
     if (result && holder38.Unk_02(object)) {
         bool found = false;
         Object6a6cb0* target = object._ptr;

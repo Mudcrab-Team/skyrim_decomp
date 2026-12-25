@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing).
 // Code origin: adapted from this project's reconstruction of 0x2545b0 (skyrim_shared/world/TESRegionGrassObjectList_2545b0).
+// SPDX-License-Identifier: CC0-1.0
 // Owner2961e0, Table2961e0, Table2961e0::unused00, Table2961e0::unused08, Table2961e0::capacity: GUESS(low)
 // Table2961e0::freeCount, Table2961e0::lastFree, Table2961e0::endOfChain, Table2961e0::unused20: GUESS(low)
 // Table2961e0::entries, Table2961e0::lockOwner, Table2961e0::lockCount, Table2961e0::count: GUESS(low)
@@ -9,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The end-of-chain mark of the tables, in writable data.
+// The end-of-chain mark of the tables.
 extern std::uint32_t g_endOfChain_207b678;
 
 // A hash table with a lock and an item count; it starts out empty.

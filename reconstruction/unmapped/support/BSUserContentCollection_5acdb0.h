@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; run-time type information); BSStringT_10d660.h, FreeFunction_ce7ac0.h, Lambda22f0981d_5ae5a0.h.
+// Source exposure: mixed (the pinned image listing and its RTTI; run-time type information); BSStringT_10d660.h, FreeFunction_ce7ac0.h, Lambda22f0981d_5ae5a0.h; reconstruction/unmapped/support/FreeFunction_12a1270.h read and adapted.
 // Code origin: adapted from this project's reconstruction of 0x12a1270 (reconstruction/unmapped/support/FreeFunction_12a1270.h).
 // SPDX-License-Identifier: CC0-1.0
-// BSPlatform::BSUserContentCollection: EXE_RTTI; the vtable its copy constructor stores
+// BSPlatform::BSUserContentCollection: EXE_RTTI
 // CollectionText, CollectionPart5acb00, CollectionPart5ac8c0, CollectionPart5acc10, CollectionPart5ac9f0, value, unk08, unk18, unk28, unk38, unk48, unk58, unk68, unk78, unk88, unkA0, unkB0, unkD8, unkD9, unkDA, unkDB, unkDC, unkDD, unkDE, unkDF, unkE0, unkE1, unkE2, unkE3, unkE4, unkE5, unkE8, unkEC, unkF0, unkF8, unk100, unk110, unk120, unk138, unk150, unk168, unk180: GUESS(low)
 // BSStringT, DynamicMemoryManagementPol: from bscore/BSStringT_10d660.h, labelled there
 // Capture584b00: from std/Lambda22f0981d_5ae5a0.h, labelled there

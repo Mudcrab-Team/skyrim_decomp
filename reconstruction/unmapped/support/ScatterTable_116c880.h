@@ -33,8 +33,8 @@ struct Value_116c880
 struct Entry_116c880
 {
     // Destroys what the value of the entry refers to; not reconstructed here.
-    // noexcept: a terminate state in the exception data (without it: eh-data mismatch); the body at 0x116cf50 is empty.
-    void DestroyValue(Value_116c880* a_value) noexcept;
+    // noexcept: the destructor of the table has a terminate state that covers this call.
+    void DestroyValue(Value_116c880* a_value) noexcept;  // callee at 0x116cf50
 
     Objeb1100  Key;
     Value_116c880  Value;

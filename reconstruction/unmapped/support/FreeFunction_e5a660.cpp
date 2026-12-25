@@ -20,12 +20,12 @@ Owner_e5a660* Functione5a660(Owner_e5a660* owner, unsigned int flags)
         }
     }
     g_pool_e5a660->methods->release(g_pool_e5a660, owner->entries);
-    reinterpret_cast<TableStoreLeafcf3100*>(owner)->TableStoreLeafcf3100::~TableStoreLeafcf3100();
+    owner->TableStoreLeafcf3100::~TableStoreLeafcf3100();
     if (flags & 1) {
         if (!(flags & 4)) {
             g_pool_e5a660->methods->release(g_pool_e5a660, owner);
         } else {
-            dispose_e5a660(owner, 40);
+            dispose_e5a660(owner, sizeof(Owner_e5a660));
         }
     }
     return owner;

@@ -1,12 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through the included ones; locations in the Fallout siblings reported by the origin check, not opened); bscore/AutoMemContext.h, bscore/MemoryManager.h, unmapped/support/ActiveEffect_5baa30.h labelled there.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through the included ones; locations in the Fallout siblings reported by the origin check, not opened); bscore/AutoMemContext.h, bscore/MemoryManager.h, unmapped/support/ActiveEffect_5baa30.h, gamebryo/nianimation/NiQuatTransform_f7b600.h labelled there.
 // Code origin: adapted from this project's reconstruction of 0xfaa8a0 (gamebryo/niparticle/NiPSysData_faa8a0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonCreatureEffect: EXE_RTTI
 // SummonCreatureEffect::unkB8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_other, SummonPlace, position, direction, unk18, SummonCreatureEffect::place, ::unkB0, ::unkBA, g_zeroPoint331c458, CreateSummonCreatureEffect_5e3050, a_caster, a_source, a_item: GUESS(low)
+// NiPoint3: from gamebryo/nianimation/NiQuatTransform_f7b600.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ActiveEffect, ActiveEffectCaster, ActiveEffectItem, ActiveEffectSource: from unmapped/support/ActiveEffect_5baa30.h, labelled there
@@ -18,27 +16,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nianimation/NiQuatTransform_f7b600.h"
 #include "unmapped/support/ActiveEffect_5baa30.h"
-
-// Three floats, copied one by one.
-struct NiPoint3
-{
-    NiPoint3() = default;
-    NiPoint3(const NiPoint3&) = default;
-
-    // Copies the three components.
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // Where the summoned creature is placed.
 struct SummonPlace

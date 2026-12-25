@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing and its exception data.
 // ContentMenu: EXE_RTTI
 // ArrayStorage56fac0, ArraySize56fac0, FirstArray56fac0, SecondArray56fac0, ThirdArray56fac0, Part08_56fac0, Held56fac0, List56fac0, Pair56fac0, Function572ee0: GUESS(low)
-// data, capacity, size, object, count, unrecovered, part08, value40, held48, list50, list68, list80, list98, unrecovered10, unrecovered158, unrecoveredFA, arrayB0, arrayC8, arrayE0, flagF8, flagF9, flagFB, flagFC, flagFD, flagFE, flagFF: GUESS(low)
+// data, capacity, size, object, count, unrecovered00, unrecovered08, unrecovered18, unrecovered20, unrecovered28, unrecovered30, part08, value40, held48, list50, list68, list80, list98, unrecovered10, unrecovered158, unrecoveredFA, arrayB0, arrayC8, arrayE0, flagF8, flagF9, flagFB, flagFC, flagFD, flagFE, flagFF: GUESS(low)
 // pair100, pair110, value120, pair128, pair138, pair148, groups160: GUESS(low)
 // Function576720: from unmapped/support/FreeFunction_576720.h, labelled there
 #pragma once
@@ -48,12 +48,18 @@ struct ThirdArray56fac0 : ArrayStorage56fac0, ArraySize56fac0
     ~ThirdArray56fac0();
 };
 
-// A part whose setup writes nothing.
+// A part of the menu whose members are not recovered; only its destructor is called here.
 struct Part08_56fac0
 {
     ~Part08_56fac0();
 
-    unsigned char unrecovered[0x38];  // 00
+    std::uint64_t unrecovered00;  // 00
+    std::uint64_t unrecovered08;  // 08
+    std::uint64_t unrecovered10;  // 10
+    std::uint64_t unrecovered18;  // 18
+    std::uint64_t unrecovered20;  // 20
+    std::uint64_t unrecovered28;  // 28
+    std::uint64_t unrecovered30;  // 30
 };
 
 // A held object that starts empty.

@@ -12,9 +12,8 @@
 // Projects a world-space point through this camera into viewport coordinates and normalized depth.
 bool NiCamera::WorldPtToScreenPt3(const NiPoint3& in, float& xOut, float& yOut, float& zOut, float zeroTolerance) const
 {
-    const auto& projection = *reinterpret_cast<const NiCameraProjection*>(unrecovered110);
-    const auto& matrix = projection.worldToCam;
-    const auto& port = projection.port;
+    const auto& matrix = worldToCam;
+    const auto& view = port;
 
     float w = std::fabs(in.x * matrix[3][0] + in.y * matrix[3][1] + in.z * matrix[3][2] + matrix[3][3]);
     if (w > zeroTolerance) {
@@ -24,10 +23,10 @@ bool NiCamera::WorldPtToScreenPt3(const NiPoint3& in, float& xOut, float& yOut, 
         xOut *= invW;
         yOut *= invW;
 
-        xOut *= (port.right - port.left) * 0.5f;
-        yOut *= (port.top - port.bottom) * 0.5f;
-        xOut += (port.left + port.right) * 0.5f;
-        yOut += (port.bottom + port.top) * 0.5f;
+        xOut *= (view.right - view.left) * 0.5f;
+        yOut *= (view.top - view.bottom) * 0.5f;
+        xOut += (view.left + view.right) * 0.5f;
+        yOut += (view.bottom + view.top) * 0.5f;
 
         zOut = (in.y * matrix[2][1] + in.x * matrix[2][0] + in.z * matrix[2][2] + matrix[2][3]) * invW;
         return true;

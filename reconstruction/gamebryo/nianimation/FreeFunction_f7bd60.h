@@ -1,57 +1,15 @@
-// Source exposure: mixed (pinned image listing and its run-time type information; shared headers cited below; community declarations from CommonLibSSE-NG); gamebryo/nianimation/NiBSplineFloatInterpolator_f7a600.h labelled there.
+// Source exposure: mixed (pinned image listing and its run-time type information; shared headers cited below; community declarations from CommonLibSSE-NG); gamebryo/nianimation/NiBSplineFloatInterpolator_f7a600.h, gamebryo/nianimation/NiQuatTransform_f7b600.h labelled there; gamebryo/nianimation/FreeFunction_f7a8f0.h read and adapted.
 // Code origin: adapted from this project's reconstruction of 0xf7a8f0 (gamebryo/nianimation/FreeFunction_f7a8f0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineTransformInterpolator: EXE_RTTI
-// NiPoint3, NiQuaternion, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functionf7bd60, NiQuatTransform, kInvalidPoint3, kInvalidQuaternion, kInvalidFloat, m_kTranslate, m_kRotate, m_fScale, value, translationHandle, rotationHandle, scaleHandle, other: GUESS(low)
+// Functionf7bd60, value, translationHandle, rotationHandle, scaleHandle: GUESS(low)
+// NiPoint3, NiQuaternion, NiQuatTransform: from gamebryo/nianimation/NiQuatTransform_f7b600.h, labelled there
 // NiBSplineInterpolatorBasef7a600: from gamebryo/nianimation/NiBSplineFloatInterpolator_f7a600.h, labelled there
 // a_size: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "NiBSplineFloatInterpolator_f7a600.h"
-
-// A point or vector of three floats.
-// A point or vector of three floats.
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other)
-        : x(other.x)
-        , y(other.y)
-        , z(other.z)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
-
-extern NiPoint3 kInvalidPoint3;
-extern NiQuaternion kInvalidQuaternion;
-extern const float kInvalidFloat;
-
-struct NiQuatTransform
-{
-    // Starts with every part marked as unset.
-    NiQuatTransform()
-        : m_kTranslate(kInvalidPoint3)
-        , m_kRotate(kInvalidQuaternion)
-        , m_fScale(kInvalidFloat)
-    {
-    }
-
-    NiPoint3 m_kTranslate;
-    NiQuaternion m_kRotate;
-    float m_fScale;
-};
+#include "NiQuatTransform_f7b600.h"
 
 class NiBSplineTransformInterpolator : public NiBSplineInterpolatorBasef7a600
 {
