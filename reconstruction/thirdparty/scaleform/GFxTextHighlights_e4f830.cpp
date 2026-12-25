@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xe4f830 GFxTextHighlights::Remove
 // CI hash: 0xe4f830 ?Remove@GFxTextHighlights@@QEAAXPEBVGRefCountNTSImpl@@@Z
-// Adapted bodies: none
+// Adapted bodies: GFxTextHighlights::RemoveAt follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:410-424 (GArrayBase::RemoveAt, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxTextHighlights_e4f830.h"
 

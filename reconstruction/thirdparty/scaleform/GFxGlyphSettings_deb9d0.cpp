@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xdeb9d0 GFxGlyphSettings::CopyFrom

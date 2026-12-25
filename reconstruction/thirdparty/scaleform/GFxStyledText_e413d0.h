@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GFxParagraphFormats, Remove, data, GFxTextParagraph, GetCharacter, GetLength, RemoveTrailingNull, StripNull, size, formats, startIndex: GUESS(low)
 // GFxTextParagraphs, GFxTextParagraphIterator, IsAtEnd, Get, Next, paragraphs, index, GFxStyledText, GetText, refCount: GUESS(low)
+// Adapted bodies: GFxTextParagraphIterator::IsAtEnd and GFxTextParagraphIterator::Next follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:109-112 and 154-162 (IsFinished and operator++ of the iterators, MIT)
 #pragma once
 
 #include "GString_cff530.h"

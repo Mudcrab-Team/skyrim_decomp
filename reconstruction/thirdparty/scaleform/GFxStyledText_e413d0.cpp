@@ -1,11 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xe413d0 GFxStyledText::GetText
 // 0xe44b00 GFxTextParagraph::RemoveTrailingNull
 // CI hash: 0xe413d0 ?GetText@GFxStyledText@@QEBA?AVGString@@XZ
 // CI hash: 0xe44b00 ?RemoveTrailingNull@GFxTextParagraph@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: GFxTextParagraphIterator::IsAtEnd and GFxTextParagraphIterator::Next follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:109-112 and 154-162 (IsFinished and operator++ of the iterators, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxStyledText_e413d0.h"
 

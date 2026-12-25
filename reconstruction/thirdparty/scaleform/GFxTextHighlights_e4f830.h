@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
-// Resize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxTextHighlight, format, GFxTextHighlights, Remove, RemoveAt: GUESS(low)
+// Resize, RemoveAt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxTextHighlight, format, GFxTextHighlights, Remove: GUESS(low)
+// Adapted bodies: GFxTextHighlights::RemoveAt follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:410-424 (GArrayBase::RemoveAt, MIT)
 #pragma once
 
 #include "GRefCountImplCore.h"

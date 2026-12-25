@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GFxNameTable, Key, id, name, hash, Entry, kEmpty, IsEmpty, next, key, value, Table, GetEntry, count, mask, Iterator, IsAtEnd, Get: GUESS(low)
 // Next, owner, index, Begin, table, Clear, fonts, lock: GUESS(low)
 // GFxFontsByName: STANDIN GUESS(low)
+// Adapted bodies: GFxNameTable::Begin, Iterator::Next and Iterator::IsAtEnd follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:398-409, 42-50 and 66-69 (begin, operator++ and IsEnd, MIT)
 #pragma once
 
 #include "GString_cff530.h"

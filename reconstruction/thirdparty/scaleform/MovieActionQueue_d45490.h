@@ -38,17 +38,7 @@ public:
         function = nullptr;
         localFrame = nullptr;
     }
-    ~GASFunctionRef()
-    {
-        if (!(flags & kWeakFunction) && function) {
-            function->Release();
-        }
-        function = nullptr;
-        if (!(flags & kWeakLocalFrame) && localFrame) {
-            localFrame->Release();
-        }
-        localFrame = nullptr;
-    }
+    ~GASFunctionRef();  // releases what is counted; not compared
 
     GRefCountBaseGC* function;    // 00
     GRefCountBaseGC* localFrame;  // 08

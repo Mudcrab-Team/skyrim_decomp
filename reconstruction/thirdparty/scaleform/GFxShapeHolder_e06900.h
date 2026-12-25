@@ -33,7 +33,7 @@ public:
 };
 static_assert(sizeof(GFxShapeWithStyles) == 0xD0, "GFxShapeWithStyles size");
 
-// The part of the holder at 18; it starts with zeros.
+// The part of the holder at 18; its constructor sets most of it to zero.
 struct GFxShapeHolderStyle
 {
     GFxShapeHolderStyle();  // callee at 0xe247a0

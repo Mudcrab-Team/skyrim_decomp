@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xe678f0 GFxFillStyles::Append
 // CI hash: 0xe678f0 ?Append@GFxFillStyles@@QEAAXAEBVGFxFillStyle@@@Z
-// Adapted bodies: GFxFillStyles::Resize and GFxFillStyles::DestructLast follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82-95 (GArrayDataBase::ResizeNoConstruct, MIT)
+// Adapted bodies: GFxFillStyles::Resize follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82-95 (GArrayDataBase::ResizeNoConstruct, MIT); GFxFillStyles::DestructLast follows include/RE/G/GConstructorMov.h:54-60 (DestructArray, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxFillStyles_e678f0.h"
 

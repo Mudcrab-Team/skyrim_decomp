@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // GetUnkAC, GetUnkB0, GetUnkB4, GetUnkBC, GetUnkB8, CopyFrom, lock: GUESS(low)

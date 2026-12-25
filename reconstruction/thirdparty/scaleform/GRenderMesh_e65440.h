@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
-// GRenderMesh, DestructArray, indices, cache: GUESS(low)
+// DestructArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRenderMesh, indices, cache: GUESS(low)
 #pragma once
 
 #include "GRenderer.h"

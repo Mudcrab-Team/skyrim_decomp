@@ -1,9 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xe65440 GRenderMesh::DestructArray
 // CI hash: 0xe65440 ?DestructArray@GRenderMesh@@SAXPEAV1@_K@Z
-// Adapted bodies: none
+// Adapted bodies: GRenderMesh::DestructArray follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GConstructorMov.h:54-60 (DestructArray, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GRenderMesh_e65440.h"
 
