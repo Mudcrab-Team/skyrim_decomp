@@ -4,7 +4,7 @@
 // GFxSharedPixels, Release, Data, bytes, refCount, data, lock, GFxSharedImage, pixels: GUESS(low)
 #pragma once
 
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 
 // Pixels that several images share.
 struct GFxSharedPixels

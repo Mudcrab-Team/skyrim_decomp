@@ -5,7 +5,7 @@
 // GFxTextHighlight, format, GFxTextHighlights, Remove, RemoveAt: GUESS(low)
 #pragma once
 
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 
 // Marks a part of a text with a format.
 struct GFxTextHighlight

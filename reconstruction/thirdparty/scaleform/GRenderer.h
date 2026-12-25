@@ -14,7 +14,7 @@
 #pragma once
 
 #include "GMatrix2D_d034f0.h"
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 #include "GRectF.h"
 #include "Cxform_d6ea60.h"
 

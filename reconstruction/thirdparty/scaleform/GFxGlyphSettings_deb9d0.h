@@ -5,7 +5,7 @@
 // GFxGlyphSettingsSource, GFxGlyphSettings: STANDIN GUESS(low)
 #pragma once
 
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 
 // Where the settings come from. Partial virtual table.
 class GFxGlyphSettingsSource

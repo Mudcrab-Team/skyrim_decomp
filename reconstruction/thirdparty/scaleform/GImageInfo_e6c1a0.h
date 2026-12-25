@@ -8,7 +8,7 @@
 // GTextureMapRect, GTextureUpdateRect, AddRef, Release: GUESS(low)
 #pragma once
 
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 #include "GRectF.h"
 
 class GImageBase;

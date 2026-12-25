@@ -5,7 +5,7 @@
 // GRenderVertexCounts: STANDIN GUESS(low)
 #pragma once
 
-#include "GRefCount.h"
+#include "GRefCountImplCore.h"
 
 // A list of groups, each with a list of sizes that can be scaled together.
 class GRenderVertexCounts
