@@ -3594,7 +3594,7 @@ class Bot:
         if not self.dry_run:
             if self.login not in self.maintainers:
                 raise Stop(f'{self.login} is outside the maintainer set (check SR_MAINTAINERS and repository access)')
-            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', '10'))
+            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', str(POOL_SIZE + WAITING_PRS)))
             if cap < 1:
                 raise Stop('SR_PR_CLAIM_LIMIT must be a positive integer')
             self.pr_claims = pr_claims.Claims(self.claim_api, REPOSITORY, self.login, self.maintainers, cap=cap)
@@ -7193,6 +7193,8 @@ class Bot:
                 record['waiting'] = isinstance(exc, Waiting)
                 start = now if now is not None else began  # the time spent waiting inside this run counts too
                 record['since'] = previous.get('since', start) if (previous or {}).get('waiting') else start
+                if record['waiting'] and at - record['since'] < AT_ONCE_WAIT:
+                    record['next'] = at + min(WAIT_RETRY * 2 ** min(record['count'] - 1, 10), FAILURE_BACKOFF_FIRST)
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
                     # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
@@ -10272,9 +10274,13 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 
 POOL_SIZE = 3
-
-# How long a PR that waits for an outside job keeps the next one from starting (`in_hand`).
+# How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
+# The bot holds a claim on each, so this also bounds its claims.
+WAITING_PRS = 2
+# How long such a wait counts towards that number (`in_hand`).
 AT_ONCE_WAIT = 3600
+# Seconds until a waiting PR is looked at again; doubles up to FAILURE_BACKOFF_FIRST, so a finished job is soon seen.
+WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
 FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR.
@@ -10522,8 +10528,8 @@ def on_fault(state):
 
 
 def in_hand(state, now):
-    """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT the next PR
-    may start, so one CI run that never comes cannot stop the whole intake."""
+    """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT it no
+    longer counts towards WAITING_PRS, so CI runs that never come cannot stop the whole intake."""
     ledger = state.get('failure') or {}
     return (state.get('blocked') != 'bot-error' and bool(ledger.get('waiting'))
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
@@ -10556,9 +10562,9 @@ def announce_fault(bot, pr, state, fault, held):
 
 
 def prs_at_once(env):
-    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default 1, at most POOL_SIZE."""
+    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default and at most POOL_SIZE."""
     value = str(env.get('SR_PRS_AT_ONCE') or '').strip()
-    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else 1
+    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else POOL_SIZE
 
 
 def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads=None):
@@ -10870,8 +10876,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `board` (see bot_status.Board) posts this bot's state to the status issue and takes `/update` from it, beside the
     loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
     cut during a landing; `drain_cap` is then the limit for a stuck landing.
-    `at_once` bounds the PRs begun and not finished, on every lane but the read-only self-review recheck, and while
-    one of them has failed on a fault of the bot only that one runs (`open_work`). None sets no such bound.
+    `at_once` bounds the PRs worked on, on every lane but the read-only self-review recheck and the merge lane.
+    WAITING_PRS more may wait for an outside job meanwhile. While one of them has failed on a fault of the bot only that one runs (`open_work`). None sets no such bound.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -11198,12 +11204,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             rechecks += 1
                         continue
                     if at_once is not None:
-                        running = {n for n in inflight if fast_lanes.get(n) is not recheck_pool}
-                        if (faults and number not in faults or len(running) >= at_once
-                                or number not in waiting_prs | set(faults)
-                                and len(running | waiting_prs) >= at_once):
-                            if faults and number not in faults:
-                                held_up.append(number)
+                        if faults and number not in faults:
+                            held_up.append(number)
+                            continue
+                        running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool)}
+                        if (number not in waiting_prs | set(faults)
+                                and len(running | waiting_prs) >= at_once + WAITING_PRS):
+                            continue
+                        if len(running) >= at_once and not merge_ready(state, pr, bot.maintainers):
+                            bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                             continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
