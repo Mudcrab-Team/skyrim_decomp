@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // TESRegionList_255270::Add, apRegion, Contains, AddHead, m_item, m_pkNext: GUESS(low); the body is adapted from the file named in the .cpp
 // TESRegionList_255270: GUESS(low) STANDIN; partial view of TESRegionList (skyrim_shared/world/TESRegionList_2550a0.h), which lacks the method
-// BSSimpleList_255270: GUESS(low) STANDIN; partial view of BSSimpleList (bscore/BSSimpleList_1c7780.h), whose allocation is declared never to throw
+// BSSimpleList_255270: GUESS(low) STANDIN; partial view of BSSimpleList (bscore/BSSimpleList_1c7780.h); that header declares its operator new never to throw, the operator new here makes no such promise
 // Unk_00, a_item, a_region, a_size, node, oldHead: GUESS(low)
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // TESRegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp

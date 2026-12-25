@@ -20,7 +20,7 @@ void GFx_DefineExternalGradientImageLoader_e0dff0(LoadProcess_e0dff0* p, const T
     in->Functiond634c0(g_table_1a3d500, tagInfo.TagType, bitmapResourceId, bitmapFormat, GetData_e0dff0(imageFileName)->data, gradientSize);
     Functione0e950(p, ResourceId_e0dff0(bitmapResourceId), GetData_e0dff0(imageFileName)->data, g_emptyText1b58020, bitmapFormat, 0, 0, true);
     GString::DataDesc* data = GetData_e0dff0(imageFileName);
-    if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->refCount)) == 0) {  // volatile: the type the interlocked intrinsic takes; the count is a reference count
+    if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->refCount)) == 0) {  // refCount is a volatile std::int32_t; the interlocked intrinsic takes the same 32 bits as volatile long
         g_globalHeap3275ae0->Free(data);
     }
 }

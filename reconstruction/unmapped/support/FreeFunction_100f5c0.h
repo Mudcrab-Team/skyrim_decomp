@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x100f5c0 Function100f5c0
 // Adapted bodies: none
-// Function100f5c0, RequestDesc_100f5c0, TargetArg_100f5c0, GlobalSink_100f5c0, first_00, kind_04, third_08, extra_0c, handle_00, sub_08, vfn_00, vfn_01, vfn_02, vfn_03, vfn_04, vfn_05, vfn_06, vfn_07, vfn_08, g_sink_3330190: GUESS(low) STANDIN
+// Function100f5c0, RequestDesc_100f5c0, TargetArg_100f5c0, GlobalSink_100f5c0, first_00, kind_04, third_08, extra_0c, handle_00, sub_08, vfn_00, vfn_01, vfn_02, vfn_03, vfn_04, vfn_05, vfn_06, vfn_08, g_sink_3330190: GUESS(low) STANDIN
 // CreateShaderResourceView, a_resource, a_desc, a_view, ID3D11Resource_100f980, ID3D11ShaderResourceView_100f980, D3D11_SHADER_RESOURCE_VIEW_DESC_100f980: GUESS(low)
 #pragma once
 
