@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; the pinned image listing).
+// Source exposure: mixed (community headers through GHashSetBase.h; one CrashLogger PDB name in the unit's header; the pinned image listing).
 // Code origin: explicit instantiation of the adapted templates in GHashSetBase.h with the stand-in types of the unit's header; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe6d4d0 GHashSetBase::Add<NodeRef>, HashTypes_e733b0::Table

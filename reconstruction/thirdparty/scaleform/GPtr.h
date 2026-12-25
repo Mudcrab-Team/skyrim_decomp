@@ -1,9 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through GRefCountNTSImpl.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through GRefCountNTSImpl.h; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
 // Code origin: original implementation from the pinned image listing; the class name and its pointer follow the community declaration.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GPtr, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CollectedObject, CountedObject, AddRef, Release, a_src, T: STANDIN GUESS(low); give the shared declarations the counting members that the copies need
+// FunctionRef, function, localFrame, flags: STANDIN GUESS(low); the shape and the names of FunctionRef in GASPrototypeBase.h, with the assignment that is not declared there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423a0000_c_o2.cpp:485 resembles CollectedObject::AddRef (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423a0000_e_o2.cpp:1046 resembles CollectedObject::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
+
+#include <cstdint>
 
 #include "GASRefCountCollector.h"
 #include "GRefCountNTSImpl.h"
@@ -60,6 +65,19 @@ struct CollectedObject : GCNode
         }
     }
 };
+
+// A script function together with the frame it was made in. Each of the two owns a count unless its bit in flags is set:
+// bit 0 for the frame, bit 1 for the function. The merged FunctionRef in GASPrototypeBase.h has the same members. Only the
+// assignment is a function of its own; the copies and the destructors are written inside the functions of the owners.
+struct FunctionRef
+{
+    void operator=(const FunctionRef& a_src);  // callee at 0xd16820, declared only
+
+    CollectedObject* function;    // 00
+    CollectedObject* localFrame;  // 08
+    std::uint8_t     flags;       // 10
+};
+static_assert(sizeof(FunctionRef) == 0x18, "FunctionRef size");
 
 // An object that one thread counts.
 class CountedObject : public GRefCountNTSImpl
