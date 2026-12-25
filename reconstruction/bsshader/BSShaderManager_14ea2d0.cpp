@@ -19,7 +19,7 @@ namespace
     constexpr std::uint32_t kRenderContext = 0x1A;      // memory context of the whole start-up
     constexpr std::uint32_t kImageSpaceContext = 0x21;  // memory context of the image space manager
     constexpr std::size_t kPathLength = 0x104;          // the longest Windows path
-    constexpr std::uint32_t kSwitchedEffect = 2;        // the effect that a setting switches
+    constexpr std::uint32_t kSwitchedEffect = 2;        // Initialize sets its `active` from g_setting20d6a88
     constexpr std::uint32_t kReservedEntries = 4;
     constexpr unsigned int kMaxBatchCount = 0x63;
 }
@@ -40,8 +40,10 @@ inline void LoadTexture(NiPointer<NiTexture>& a_target, const char* a_path)
 }
 
 // 0x14ea2d0 InitModeFunctions: inlined into BSShaderManager::Initialize
-// NOTE: original names each of the thirty modes in a call of its own, all with the same function, and then sets modes
-// again by group.
+// Every mode first gets the common pair: the function that adds the lit passes, and none to finish with. The lines after
+// that replace one or both for the modes that need their own. Half of the sixty entries keep what the first calls gave
+// them; the modes 1 to 11, 27 and 29 keep both.
+// NOTE: original gives the common pair in thirty calls, one for each mode, and not in a loop.
 inline void InitModeFunctions()
 {
     BSShaderAccumulator::SetModeFunctions(0, &BSShaderAccumulator::FinishAccumulatingAppendLitPasses, nullptr);

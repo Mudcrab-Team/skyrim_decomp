@@ -4,7 +4,7 @@
 // 0x958690 MainMenu::Accept
 // CI hash: 0x958690 ?Accept@MainMenu@@UEAAXPEAVCallbackProcessor@@@Z
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
-// CallbackProcessor, MessageBoxMenu, PlayMenuSound, Process: from skyrim/interface/Console_909ad0.h, labelled there
+// CallbackProcessor, MessageBoxMenu, PlayMenuSound, Process, g_playSoundName184ce08: from skyrim/interface/Console_909ad0.h, labelled there
 // RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_990820.h, labelled there
 // a_processor, a_params: GUESS(low)
 // Adapted bodies: none.
@@ -22,7 +22,7 @@ void MainMenu::Accept(CallbackProcessor* a_processor)
     a_processor->Process(kText_197b8b0, EndPressStartState);
     a_processor->Process(kText_197b8c8, OnDisabledLoadPress);
     a_processor->Process(kText_197b8e0, FadeOutStarted);
-    a_processor->Process(kText_184ce08, MessageBoxMenu::PlayMenuSound);
+    a_processor->Process(g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound);
     a_processor->Process(kText_197b8f0, OpenCreditsMenu);
     a_processor->Process(kText_197b900, DoLoadDLCPlugins);
     a_processor->Process(kText_197b918, LoadDLC);

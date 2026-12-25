@@ -32,6 +32,8 @@
 // initialized, accumulatorCount, accumulators, bloodSplatterShader, distantTreeShader, grassShader, particleShader: GUESS(low)
 // skyShader, effectShader, lightingShader, utilityShader, waterShader, Function14e6ec0, Function15769d0, Function14ec060: GUESS(low)
 // g_registryStorage, g_defaultShaderResourceManager, g_shaderResourceManager, g_shaderPackage, g_shaderStream: GUESS(low)
+// BSBatchRenderer: CRASHLOGGER_PDB(59818@2026.10.24); declared only
+// iAllocSize: GUESS(low)
 // g_imagespaceManager, g_volumetricLightingData, g_array33d3e80, g_flag20d6812, g_count20d6814, g_value20d6840: GUESS(low)
 // g_value20d6844, g_float34869a8, g_float34869ac, g_float34869b0, g_float20d8ffc, g_float20d6950: GUESS(low)
 // g_float20d6954, g_callback331f118, g_texture33363a0, g_texture33363a8, g_texture33363b0, g_texture33363b8: GUESS(low)

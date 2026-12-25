@@ -58,7 +58,7 @@ extern const char kText_1906570[];
 extern const char kText_1906588[];
 extern const char kText_1906598[];
 
-// Every job list of a frame is made for these threads.
+// The value that SetupJobLists hands over for every list it makes.
 constexpr std::uint8_t kFrameJobs = 0x87;
 
 // The storage of a singleton lies in the image.
@@ -145,7 +145,8 @@ public:
         BSEventFlag   workDone;  // 60
         std::uint32_t unk68;  // 68; the constructor does not set it
         std::uint32_t unk6C;  // 6C
-        // volatile: flags that the thread and its owner share without a lock; each side waits for what the other one sets.
+        // volatile: bShutDown and bRunning are shared by the thread and its owner without a lock; each side waits for what
+        // the other one sets.
         volatile bool bShutDown;    // 70
         bool          bProcessing;  // 71
         volatile bool bRunning;     // 72
@@ -197,7 +198,7 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     BSEventFlag    doneEvent;  // 08
-    const JobStep* unk10;      // 10; the step that 0x60ec20 runs after the list has finished
+    const JobStep* unk10;      // 10; guess: the step that follows when the list has finished
 };
 static_assert(sizeof(JobListWithEvent) == 0x18, "JobListWithEvent size");
 

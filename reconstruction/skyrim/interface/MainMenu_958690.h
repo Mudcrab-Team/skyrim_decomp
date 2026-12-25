@@ -5,7 +5,7 @@
 // MainMenu: EXE_RTTI; partial view with only what the function here uses, its own members are left out
 // MainMenu::Continue, MainMenu::New, MainMenu::QuitToDesktop, MainMenu::ContinueLastSavedGame, MainMenu::StartNewGame, MainMenu::EndPressStartState, MainMenu::OnDisabledLoadPress, MainMenu::FadeOutStarted, MainMenu::OpenCreditsMenu, MainMenu::DoLoadDLCPlugins, MainMenu::LoadDLC, MainMenu::OpenMarketplace: GUESS(low); named after the text each callback is registered under
 // MainMenu::Help, MainMenu::DoDeleteSaveUISanityCheck, MainMenu::ActivateJoyConStrapInstruction, MainMenu::ChangeUser, MainMenu::Mod, MainMenu::CreationClub, MainMenu::DownloadAll, MainMenu::Sky10DLCPressed, MainMenu::OnPS5DataTransfer, MainMenu::OnOunceDataTransfer, MainMenu::FirstTimeOunceDataTransferCheck, MainMenu::MyLog: GUESS(low); named after the text each callback is registered under
-// kText_1b5ae78, kText_197b874, kText_197b878, kText_197b888, kText_197b8a0, kText_197b8b0, kText_197b8c8, kText_197b8e0, kText_184ce08, kText_197b8f0, kText_197b900, kText_197b918, kText_197b920, kText_197b930, kText_197b938, kText_197b958, kText_197b978, kText_197b984, kText_197b988, kText_197b998, kText_197b9a8, kText_197b9b8, kText_197b9d0, kText_197b9e8, kText_19769f0: GUESS(low); the address of the text
+// kText_1b5ae78, kText_197b874, kText_197b878, kText_197b888, kText_197b8a0, kText_197b8b0, kText_197b8c8, kText_197b8e0, kText_197b8f0, kText_197b900, kText_197b918, kText_197b920, kText_197b930, kText_197b938, kText_197b958, kText_197b978, kText_197b984, kText_197b988, kText_197b998, kText_197b9a8, kText_197b9b8, kText_197b9d0, kText_197b9e8, kText_19769f0: GUESS(low); the address of the text
 // Adapted bodies: none.
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
 // CallbackProcessor, FxDelegateArgs, MessageBoxMenu, PlayMenuSound, Process: from skyrim/interface/Console_909ad0.h, labelled there
@@ -26,7 +26,6 @@ extern const char kText_197b8a0[];  // 0x197b8a0
 extern const char kText_197b8b0[];  // 0x197b8b0
 extern const char kText_197b8c8[];  // 0x197b8c8
 extern const char kText_197b8e0[];  // 0x197b8e0
-extern const char kText_184ce08[];  // 0x184ce08
 extern const char kText_197b8f0[];  // 0x197b8f0
 extern const char kText_197b900[];  // 0x197b900
 extern const char kText_197b918[];  // 0x197b918
