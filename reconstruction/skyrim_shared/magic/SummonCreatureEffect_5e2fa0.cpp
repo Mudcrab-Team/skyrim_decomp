@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "SummonCreatureEffect_5e2fa0.h"
 
+// Makes the call that other effects make in their destructors.
 SummonCreatureEffect::~SummonCreatureEffect()
 {
     Function5bcbc0();

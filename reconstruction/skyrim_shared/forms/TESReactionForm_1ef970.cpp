@@ -9,6 +9,7 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESReactionForm.cpp:21
 #include "TESReactionForm_1ef970.h"
 
+// Frees the reactions; the list itself goes with the members.
 TESReactionForm::~TESReactionForm()
 {
     FreeReactionList();

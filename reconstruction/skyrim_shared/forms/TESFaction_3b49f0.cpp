@@ -12,6 +12,7 @@ namespace
 const std::uint32_t kFormContext = 0x65;
 }
 
+// Sets the insignia texture of the rank at this position in the list, when there is one.
 void TESFaction::Function3b49f0(std::uint32_t a_rank, const char* a_name)
 {
     std::uint32_t index = 0;

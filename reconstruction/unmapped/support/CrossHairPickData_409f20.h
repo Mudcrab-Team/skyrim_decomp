@@ -4,7 +4,7 @@
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSingletonExplicit, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the class has this singleton base is a guess
 // BSTSingletonExplicit::~BSTSingletonExplicit, ::singleton: GUESS(low)
-// bhkSimpleShapePhantom, CrossHairPickData::pickCollider: CRASHLOGGER_PDB(59818@2026.10.24); there in the type record CrosshairPickData
+// CrossHairPickData::pickCollider: CRASHLOGGER_PDB(59818@2026.10.24); there in the type record CrosshairPickData
 // CrossHairPickData::unk00: GUESS(low)
 // kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "bshavok/bhkSimpleShapePhantom_409f20.h"
 #include "gamebryo/nimain/NiPointer.h"
 
 // The base of a class with one instance; the pointer to it is cleared when the instance goes.
@@ -23,11 +24,6 @@ struct BSTSingletonExplicit
     ~BSTSingletonExplicit() { singleton = nullptr; }
 
     static T* singleton;
-};
-
-// Partial: only the counted base is needed here.
-class bhkSimpleShapePhantom : public NiRefObject
-{
 };
 
 // What the player's crosshair rests on.

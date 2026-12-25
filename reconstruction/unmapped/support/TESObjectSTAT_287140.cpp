@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "TESObjectSTAT_287140.h"
 
+// Makes a new static form.
 template <>
 TESForm* ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl()
 {

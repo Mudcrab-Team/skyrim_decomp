@@ -7,6 +7,7 @@
 // Adapted bodies: NiRefObject::~NiRefObject, in the included header
 #include "CombatBehaviorResource_872810.h"
 
+// The controller no longer lists this resource.
 CombatBehaviorResource::~CombatBehaviorResource()
 {
     controller->RemoveResource(this);

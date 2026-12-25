@@ -27,7 +27,7 @@ inline BSTEventSink<Event>::~BSTEventSink()
 {
 }
 
-// The accepted unit of this list (bscore/BSTList.cpp) has the destructor; the image calls it from here.
+// noinline: own body at 0x6606a0 (accepted unit bscore/BSTList.cpp); the compared function calls it out of line
 extern template class BSTList<CollisionSoundHistoryItem, BSTListHeapAllocator>;  // destructor at 0x6606a0
 
 class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>, public BSTEventSink<BGSCollisionSoundEvent>, public BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>

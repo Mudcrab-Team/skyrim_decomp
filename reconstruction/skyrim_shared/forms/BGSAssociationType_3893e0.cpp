@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "BGSAssociationType_3893e0.h"
 
+// Clears the form data; the labels go with the members.
 BGSAssociationType::~BGSAssociationType()
 {
     TESForm::ClearData();

@@ -330,6 +330,7 @@ public:
     BSEventNotifyControl ProcessEvent(const TESCellAttachDetachEvent* a_event, BSTEventSource<TESCellAttachDetachEvent>* a_eventSource) override;
     BSEventNotifyControl ProcessEvent(const TESCombatEvent* a_event, BSTEventSource<TESCombatEvent>* a_eventSource) override;
 
+    // 0x9e3580; its accepted unit has placeholder types for the name, the arguments and the filter
     void RelayEvent(BSScript::VMHandle a_handle, const BSFixedString& a_eventName, BSScript::IFunctionArguments* a_args, ISendEventFilter* a_filter);
 
     // Sends an event to the scripts of a handle, then to whatever registered for that handle.
@@ -339,7 +340,7 @@ public:
         RelayEvent(a_handle, a_eventName, a_args, a_filter);
     }
 
-    BSScript::IVirtualMachine* impl;                       // 0210
+    BSScript::IVirtualMachine* impl;                       // 0210; a smart pointer in the CrashLogger record
     std::uint8_t               unk0218[0x120];             // 0218
     SkyrimScript::HandlePolicy handlePolicy;               // 0338
 };

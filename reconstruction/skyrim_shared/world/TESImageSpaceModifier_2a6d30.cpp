@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "TESImageSpaceModifier_2a6d30.h"
 
+// Clears the form data; the interpolators go with the members.
 TESImageSpaceModifier::~TESImageSpaceModifier()
 {
     TESImageSpaceModifier::ClearData();

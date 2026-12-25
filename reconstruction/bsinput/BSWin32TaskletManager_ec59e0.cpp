@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "BSWin32TaskletManager_ec59e0.h"
 
+// Closes the handle and deletes the lock.
 BSWin32TaskletManager::~BSWin32TaskletManager()
 {
     CloseHandle(handle);

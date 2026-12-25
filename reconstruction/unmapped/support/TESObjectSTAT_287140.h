@@ -78,8 +78,8 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
-// Three bytes beside the flags; what they are for is not known. They are apart from the flags because the constructor
-// clears the flags with one store and these bytes with others.
+// Three bytes beside the flags; what they are for is not known. The accepted units of 0x263f70 and 0x287850 have
+// flags four bytes wide; here the constructor sets the first byte and these three apart from each other.
 struct TESObjectSTATBytes11
 {
     std::uint8_t unk11;  // 0

@@ -34,7 +34,7 @@ class Actor : public TESObjectREFR
 public:
     static constexpr std::uint32_t kIsAMountBit = 1;
 
-    bool Function6abe40(Actor* a_mount);
+    bool Function6abe40(Actor* a_mount);  // FreeFunction_45c650.h passes 0 here and declares a number
     bool Dismount();
 
     std::uint8_t  unk0A0[0x164];  // 0A0
