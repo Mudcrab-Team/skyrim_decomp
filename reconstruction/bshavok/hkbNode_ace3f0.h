@@ -4,7 +4,7 @@
 // hkbBehaviorGraph, hkbNode: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbNode::cloneState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CloneState, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, unk10: GUESS(low); offsets and sizes are from the listing
-// CloneNode: GUESS(low) STANDIN; only what these functions need is declared
+// CloneNode: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 // Bases left out: hkbNode (hkbBindable)
 #pragma once

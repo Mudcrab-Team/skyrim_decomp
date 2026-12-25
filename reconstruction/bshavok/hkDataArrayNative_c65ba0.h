@@ -44,7 +44,7 @@ std::int32_t GetStoredSize(std::int32_t a_type, std::int32_t a_subtype, const hk
 class hkDataArrayNative : public hkBaseObject
 {
 public:
-    // Not counted, so the block does not remember its size.
+    // Every object of the library notes its size here; the constructor then marks this one as not counted.
     static void* operator new(std::size_t a_size)
     {
         auto* object = static_cast<hkDataArrayNative*>(GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)));

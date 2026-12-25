@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// 0xb55a60 WorldView::RemoveConstraint
-// CI hash: 0xb55a60 ?RemoveConstraint@WorldView@@QEAA?AUhkBool@@PEAVhkpConstraintInstance@@@Z
+// 0xb55a60 hkpWorld::RemoveConstraint
+// CI hash: 0xb55a60 ?RemoveConstraint@hkpWorld@@QEAA?AUhkBool@@PEAVhkpConstraintInstance@@@Z
 // Adapted bodies: none
-#include "WorldView_b55a60.h"
+#include "hkpWorld_b55a60.h"
+#include "RemoveConstraintOperation_b55a60.h"
 
 // While the world is locked, the constraint waits in its queue, and the result is false.
-hkBool WorldView::RemoveConstraint(hkpConstraintInstance* a_constraint)
+hkBool hkpWorld::RemoveConstraint(hkpConstraintInstance* a_constraint)
 {
     if (criticalOperationsLockCount) {
         RemoveConstraintOperation operation;

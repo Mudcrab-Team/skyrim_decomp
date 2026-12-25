@@ -24,7 +24,19 @@ std::int32_t hkArrayStreamWriter::Seek(std::int32_t a_offset, Whence a_whence)
     }
     if (place >= 0) {
         if (place > chars->_size) {
-            SetSizeZeroed(*chars, place + 1);
+            hkArray<char>&     text = *chars;
+            const std::int32_t size = place + 1;
+            const std::int32_t capacity = text._capacityAndFlags & 0x3FFFFFFF;
+            if (capacity < size) {
+                const std::int32_t doubled = capacity * 2;
+                ReserveArray(g_containerHeapAllocator, &text, size < doubled ? doubled : size, 1);
+            }
+            char*              next = text._data + text._size;
+            const std::int32_t numNew = size - text._size;
+            for (std::int32_t i = 0; i < numNew; i++) {
+                next[i] = 0;
+            }
+            text._size = size;
             chars->_size = place;
         }
         offset = place;

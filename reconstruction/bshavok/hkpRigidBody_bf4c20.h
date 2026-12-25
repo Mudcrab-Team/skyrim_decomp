@@ -28,7 +28,6 @@ public:
     void* owner;  // 10
 };
 
-// Both work like the functions of the world with the same names.
 class hkpWorld : public hkReferencedObject
 {
 public:

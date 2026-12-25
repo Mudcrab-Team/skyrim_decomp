@@ -82,8 +82,7 @@ struct hkArray
         _size(0),
         _capacityAndFlags(kDontDeallocate)
     {}
-    // Forced: the original holds this code in the caller, and with a plain inline helper the compiler
-    // makes a separate call instead (tested).
+    // __forceinline: guess: a hot, small destructor that the library wants without a call
     __forceinline ~hkArray()
     {
         DestroyElements(_data, _size);

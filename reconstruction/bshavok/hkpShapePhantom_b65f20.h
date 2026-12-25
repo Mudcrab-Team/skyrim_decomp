@@ -4,8 +4,7 @@
 // hkpShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpShapePhantom::SetShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpShapePhantom::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetShapeOperation, phantom, shape, Functionb5e5d0, Functionb6a840, Functionb5e430, Functionb6f940, unk18: GUESS(low); offsets and sizes are from the listing
-// WorldView: GUESS(low) STANDIN; only what these functions need is declared
+// SetShapeOperation, phantom, shape, Functionb6f940, unk18: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpShapePhantom (hkpPhantom, hkpWorldObject)
 #pragma once
 
@@ -23,21 +22,13 @@ struct SetShapeOperation : public WorldOperation
     const hkpShape*  shape;    // 10
 };
 
-class WorldView : public hkpWorld
-{
-public:
-    void Functionb5e5d0(hkpShapePhantom* a_phantom);  // callee at 0xb5e5d0
-    void Functionb6a840(hkpShapePhantom* a_phantom);  // callee at 0xb6a840
-    void Functionb5e430(hkpShapePhantom* a_phantom);  // callee at 0xb5e430
-};
-
 class hkpShapePhantom : public hkReferencedObject
 {
 public:
     std::int32_t SetShape(const hkpShape* a_shape);
     void         Functionb6f940();  // callee at 0xb6f940
 
-    WorldView*      world;       // 10
+    hkpWorld*       world;       // 10
     std::uint8_t    unk18[0x8];  // 18
     const hkpShape* shape;       // 20
 };

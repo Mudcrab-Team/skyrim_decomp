@@ -1,24 +1,24 @@
 // Source exposure: binary-analysis (the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpRigidBody, hkpCharacterProxy, bhkCharacterController, bhkCharProxyController: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpCharacterObjectInteractionEvent, GetUnkb9ddf0, FindTarget, Function1066f50, InteractionListener, OnInteraction, g_interactionListener, characterInteractionCallback, unk08, controller: GUESS(low); offsets and sizes are from the listing
+// hkpPhantom, hkpCharacterProxy, bhkCharacterController, bhkCharProxyController: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpCharacterObjectInteractionEvent, GetPhantom, FindTarget, Function1066f50, InteractionListener, OnInteraction, g_interactionListener, characterInteractionCallback, unk08, controller: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCharacterProxy (hkReferencedObject, hkpEntityListener, hkpPhantomListener); bhkCharacterController (NiRefObject, BSTEventSource<...>); bhkCharProxyController (hkpCharacterProxyListener, bhkCharacterController)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class hkpRigidBody;
+class hkpPhantom;
 struct hkpCharacterObjectInteractionEvent;
 
 class hkpCharacterProxy
 {
 public:
-    hkpRigidBody* GetUnkb9ddf0() const;  // callee at 0xb9ddf0
+    const hkpPhantom* GetPhantom() const;  // callee at 0xb9ddf0
 };
 
-void* FindTarget(std::uint32_t a_unk1, hkpRigidBody* a_unk2);  // callee at 0x10668a0
+void* FindTarget(std::uint32_t a_unk1, const hkpPhantom* a_unk2);  // callee at 0x10668a0
 
 struct bhkCharacterController
 {

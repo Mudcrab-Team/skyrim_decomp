@@ -6,7 +6,8 @@
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbNode::variableBindingSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // stringAndFlag, GetName, GetObjectSize, Unk01, Unk02, Unk03, FinishLoadedObject, GetClassFromVirtualInstance, GetLoadedObjectRegistry, Unk04, GetVtableClassRegistry, g_builtinTypeRegistry, MemCpy, unk18, unk40: GUESS(low); offsets and sizes are from the listing
-// hkClass, CloneNode: GUESS(low) STANDIN; only what these functions need is declared
+// hkClass: GUESS(low) STANDIN; only what these functions need is declared
+// CloneNode: GUESS(low); offsets and sizes are from the listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:72536 resembles hkStringPtr::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Bases left out: hkTypeInfoRegistry (hkSingleton<...>); hkVtableClassRegistry (hkSingleton<...>); hkBuiltinTypeRegistry (hkSingleton<...>); hkbNode (hkbBindable)
 #pragma once

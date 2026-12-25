@@ -10,10 +10,15 @@
 // A part without a material gets the common one.
 void hkpMeshShape::AddSubpart(const hkpMeshShapeSubpart& a_part)
 {
-    hkpMeshShapeSubpart& part = AddDefault(subparts);
+    hkArray<hkpMeshShapeSubpart>& parts = subparts;
+    if (parts._size == (parts._capacityAndFlags & 0x3FFFFFFF)) {
+        ReserveOneMore(g_containerHeapAllocator, &parts, sizeof(hkpMeshShapeSubpart));
+    }
+    new (&parts._data[parts._size]) hkpMeshShapeSubpart;
+    hkpMeshShapeSubpart& part = parts._data[parts._size++];
     part = a_part;
-    if (!part.materialBase) {
+    if (!part.materialIndexBase) {
         part.numMaterials = 1;
-        part.materialBase = part.unk38 = &g_defaultMeshMaterial;
+        part.materialIndexBase = part.materialBase = &g_defaultMeshMaterial;
     }
 }

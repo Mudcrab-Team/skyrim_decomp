@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpCdBody_b3fce0.h, hkpWorld_b55a60.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpWorld, hkpEntity, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpEntity, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, SetOwner, unk10, unk80, RemoveConstraintOperation, constraint, RemoveConstraint, Functionb55e60, RemoveConstraintNow: GUESS(low); offsets and sizes are from the listing
-// WorldOperation, WorldView: GUESS(low) STANDIN; only what these functions need is declared
+// type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, SetOwner, unk10, unk80, RemoveConstraintOperation, constraint: GUESS(low); offsets and sizes are from the listing
+// WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 
@@ -18,7 +18,6 @@ struct WorldOperation
     std::uint8_t type;  // 00
 };
 
-class hkpWorld;
 
 class hkpEntity : public hkReferencedObject
 {
@@ -47,10 +46,3 @@ struct RemoveConstraintOperation : public WorldOperation
     hkpConstraintInstance* constraint;  // 08
 };
 
-class WorldView : public hkpWorld
-{
-public:
-    hkBool RemoveConstraint(hkpConstraintInstance* a_constraint);
-    void   Functionb55e60(hkpEntity* a_entity);                                            // callee at 0xb55e60
-    void   RemoveConstraintNow(hkpConstraintInstance* a_constraint, std::int32_t a_unk2);  // callee at 0xb5ea10
-};
