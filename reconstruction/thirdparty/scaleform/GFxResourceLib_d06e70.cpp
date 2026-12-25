@@ -24,7 +24,7 @@ GFxResourceLib::ResourceSlot::~ResourceSlot()
 void GFxResourceLib::ResourceSlot::SetResource(GFxResource* a_resource)
 {
     GLock::Locker locker(&lib->resourceLock);
-    // The count changes with a locked instruction, because several threads share the resource.
+    // The same step as GFxResource::AddRef, written out: the original has it in place here and does not call AddRef.
     _InterlockedExchangeAdd(&a_resource->_refCount, 1);
     resource = a_resource;
     state = kSuccess;

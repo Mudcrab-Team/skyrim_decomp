@@ -8,7 +8,7 @@
 #pragma once
 
 #include "GFxFillStyles_e678f0.h"
-#include "GFxShapeNoStyles_e24970.h"
+#include "GFxShapeNoStyles.h"
 
 // An outline with its own lists of styles. Partial virtual table.
 class GFxShapeWithStyles : public GFxShapeNoStyles

@@ -10,6 +10,7 @@
 // Takes out the parts that use the given format.
 void GFxTextHighlights::Remove(const GRefCountNTSImpl* a_format)
 {
+    // NOTE: original quirk: the count is not lowered when a part is taken out, so the search goes on past the new end.
     std::uint64_t count = size;
     std::uint64_t i = 0;
     while (i < count) {

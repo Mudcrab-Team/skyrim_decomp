@@ -38,6 +38,9 @@ public:
     void*         freeElements;  // 18
 };
 
+class GFxMeshStore;
+class GFxMeshStoreListener;
+
 // Whom the store tells about itself; that it is the renderer is a guess. Partial virtual table.
 class GFxMeshStoreOwner
 {
@@ -47,8 +50,8 @@ public:
     virtual void Unk_02(void);                   // 02
     virtual void Unk_03(void);                   // 03
     virtual void Unk_04(void);                   // 04
-    virtual void SetStore(void* a_store);        // 05
-    virtual void SetListener(void* a_listener);  // 06
+    virtual void SetStore(GFxMeshStore* a_store);                // 05
+    virtual void SetListener(GFxMeshStoreListener* a_listener);  // 06
 };
 
 // Guess: is told when the renderer needs memory.

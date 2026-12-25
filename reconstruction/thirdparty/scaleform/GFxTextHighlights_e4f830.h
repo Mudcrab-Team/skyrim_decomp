@@ -29,7 +29,7 @@ public:
             Resize(0);
         } else {
             data[a_index].~GFxTextHighlight();
-            std::memmove(&data[a_index], &data[a_index + 1], (size - a_index) * sizeof(GFxTextHighlight) - sizeof(GFxTextHighlight));
+            std::memmove(&data[a_index], &data[a_index + 1], (size - 1 - a_index) * sizeof(GFxTextHighlight));
             --size;
         }
     }

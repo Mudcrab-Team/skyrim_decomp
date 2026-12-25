@@ -12,6 +12,10 @@
 #include "GASValue.h"
 #include "GMatrix2D_d034f0.h"
 
+class GASFunctionRef;
+class GASValueArray;
+struct GFxEventId;
+
 // Finds a character again after its clip was rebuilt, and keeps its name.
 class GFxCharacterHandle : public GNewOverrideBase
 {
@@ -148,9 +152,9 @@ public:
     virtual void Unk_51(void);                                                    // 51
     virtual void Unk_52(void);                                                    // 52
     virtual void RunScript(GRefCountNTSImpl* a_script);                           // 53
-    virtual void RunEvent(const void* a_event);                                   // 54
-    virtual void CallFunction(const void* a_function, const void* a_arguments);   // 55
-    virtual void CallNamedFunction(const void* a_name, const void* a_arguments);  // 56
+    virtual void RunEvent(const GFxEventId* a_event);                             // 54
+    virtual void CallFunction(const GASFunctionRef* a_function, const GASValueArray* a_arguments);  // 55
+    virtual void CallNamedFunction(const void* a_name, const GASValueArray* a_arguments);  // 56
     virtual void Unk_57(void);                                                    // 57
 
     GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90
