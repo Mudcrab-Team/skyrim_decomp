@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; momusdigital/f4_decomp@ac7151ed; unmapped/support/Objd904a0.cpp, labelled there).
-// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original, from the pinned image listing, plus CommonLibSSE-NG (MIT) declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none.
 // 0xd945c0 GFxEditTextCharacterDef::Functiond945c0

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; sibling-build symbol names; names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/magic/IngredientItem_14efd0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed, plus CommonLibSSE-NG (MIT) declarations.
 // IngredientItem, IngredientItem::AddChange, IngredientItem::knownEffectFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class in skyrim_shared/magic/IngredientItem_14efd0.h, which cannot be included because it defines this function inline
 // IngredientItem::ChangeFlags, IngredientItem::ChangeFlags::ChangeFlag, IngredientItem::ChangeFlags::kIngredientUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IngredientItem::LearnNextIngredientEffect: SYMBOLS(tesv-2013-map) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as in that header, body adapted from the file named in the .cpp

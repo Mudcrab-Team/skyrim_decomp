@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; sibling-build symbol names; names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/magic/IngredientItem_14efd0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed, plus CommonLibSSE-NG (MIT) declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_5_o2.cpp:268
 // Adapted bodies: IngredientItem::LearnNextIngredientEffect, from src/f4staging/f4blk_140070000_5_o2.cpp (0x140075440) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

@@ -35,7 +35,7 @@ struct ObjectRefHandle
 extern ObjectRefHandle g_emptyHandle219e55c;                                // not yet defined in this repository
 void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // callee at 0x17e640, not reconstructed here
 
-// Gives the empty handle for a reference that nothing holds, otherwise the handle made for it; without a reference the maker decides.
+// Gives the empty handle for a reference whose count in the low ten bits of refCount is zero, otherwise the handle made for it; without a reference the maker decides.
 inline ObjectRefHandle GetHandle(TESObjectREFR* a_ref)
 {
     if (a_ref && !(a_ref->refCount & 0x3FF)) {

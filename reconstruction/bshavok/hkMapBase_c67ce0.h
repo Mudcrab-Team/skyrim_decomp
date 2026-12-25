@@ -1,14 +1,12 @@
-// Source exposure: mixed (sibling body from momusdigital/fnv_decomp@2b07cb3e; one name from momusdigital/f4_decomp@ac7151ed, another sibling; the 2013 symbol map; the pinned image listing; community declarations through the included header).
+// Source exposure: mixed (sibling body from momusdigital/fnv_decomp@2b07cb3e; the 2013 symbol map; the pinned image listing; community declarations through the included header).
 // Code origin: hkMapBase::resizeTable adapted from the sibling decompilation; the rest is original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMapBase, resizeTable, insert, hkMapOperations: SYMBOLS(tesv-2013-map)
 // HandleKey: SYMBOLS(tesv-2013-map); hkDataObject::Handle there
 // HandleMap_c67ce0, markEmpty, isValid, Pair, unk00, unk08, key, value, elem, numElems, hashMod: GUESS(low)
-// hkMapBase::getWithDefault: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_alloc, a_key, a_value, a_default, a_capacity, oldCapacity, keepOld, oldElem: GUESS(low)
+// a_alloc, a_key, a_value, a_capacity, oldCapacity, keepOld, oldElem: GUESS(low)
 // body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:804
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1416d0000_c_o2.cpp:1056 (declares hkMapBase::getWithDefault; no body taken)
 // Adapted bodies: hkMapBase::resizeTable follows the CC0 sibling body named above.
 #pragma once
 
@@ -45,8 +43,6 @@ public:
 
     // Adds a_value under a_key, or replaces the value that is there.
     int insert(hkMemoryAllocator& a_alloc, K a_key, V a_value);  // out of line
-    // Returns the value under a_key, or a_default when the map has none.
-    V getWithDefault(K a_key, V a_default) const;  // callee at 0xaa6960 for a map of numbers, not reconstructed here
 
 protected:
     // Moves all pairs into a new table with room for a_capacity of them, eight at least.

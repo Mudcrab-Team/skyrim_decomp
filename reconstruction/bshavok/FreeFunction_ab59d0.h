@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; FO4 PDB layout; one member name from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
-// Code origin: original; the pinned image listing and PDB layout only
+// Code origin: original, from the pinned image listing and the PDB layout; the declaration of insert follows momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // hkCachedHashMap, hkStringMapOperations, getKey, m_elem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ef0000_9_f4.cpp:29 (declares hkCachedHashMap::insert; no body taken)
@@ -18,7 +18,7 @@ struct hkCachedHashMapElem_ab59d0
 };
 static_assert(sizeof(hkCachedHashMapElem_ab59d0) == 0x18, "element layout");
 
-// An empty value that picks how the map compares its keys.
+// guess: an empty value that picks how the map compares its keys.
 struct hkStringMapOperations
 {
 };

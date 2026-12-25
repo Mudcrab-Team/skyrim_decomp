@@ -5,7 +5,7 @@
 // TESWaterSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSingletonSDM: STANDIN GUESS(low)
 // WaterItem, items, count, flags, Function52cf60, TestBit: GUESS(low); offsets and the flag bits are read from the listing
-// unkA8, unkB8: GUESS(low); written by 0x9a0600, and unkB8 is a flag there as in TESWaterSystem_52d3a0.h
+// unk08, unk40, unk4C, unkA8, unkB0, unkB8, unkB9: GUESS(low); NN is the offset; 0x9a0600 writes unkA8 and unkB8, the second as a flag
 #pragma once
 
 #include <cstdint>
@@ -28,7 +28,7 @@ class TESWaterSystem : public BSTSingletonSDM
 public:
     WaterItem* Function52cf60(bool a_flag);  // compared: 0x52cf60
 
-    std::uint8_t pad08[0x30];
+    std::uint8_t unk08[0x30];
     WaterItem** items;    // 38
     std::uint8_t unk40[8];
     std::uint32_t count;  // 48

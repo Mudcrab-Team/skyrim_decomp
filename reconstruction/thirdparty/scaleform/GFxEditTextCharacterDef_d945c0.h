@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; momusdigital/f4_decomp@ac7151ed; unmapped/support/Objd904a0.cpp, labelled there).
-// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original, from the pinned image listing, plus CommonLibSSE-NG (MIT) declarations.
 // GFxEditTextCharacterDef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; the one caller makes an object of this class's size with the constructor whose virtual table holds CreateASCharacter (unmapped/support/Objd904a0.cpp)
 // GColor, RGB32, blue, green, red, alpha, ColorData, channels, raw, colorData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GColor::GColor, GColor::operator=, Functiond945c0, SetColor, a_red, a_green, a_blue, a_alpha, a_other, a_color, unk00, unk44, textColor, unk4C, textFlags: GUESS(low)

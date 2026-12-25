@@ -1,6 +1,6 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; community declarations; the pinned image listing; skyrim_shared/world/TESObjectLAND.h, labelled there).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; CommonLibSSE-NG (MIT) declarations; the pinned image listing; skyrim_shared/world/TESObjectLAND.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed, plus CommonLibSSE-NG (MIT) declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x2aba40 TESObjectLAND::AddTexturePercentAll
 // CI hash: 0x2aba40 ?AddTexturePercentAll@TESObjectLAND@@QEAAXEGPEAVTESLandTexture@@M@Z
@@ -18,21 +18,8 @@ void TESObjectLAND::AddTexturePercentAll(std::uint8_t acBlock, std::uint16_t asV
     bool bWest = false, bEast = false, bNorthBlock = false, bSouthBlock = false;
     TESObjectCELL *pN = 0, *pS = 0;
     TESObjectCELL *pW = 0, *pE = 0, *pNW = 0, *pNE = 0, *pSW = 0, *pSE = 0;
-    int cellX, cellY;
-    if (loadedData) {
-        cellX = loadedData->cellX;
-    } else if (parentCell) {
-        cellX = parentCell->GetCellX();
-    } else {
-        cellX = 0;
-    }
-    if (loadedData) {
-        cellY = loadedData->cellY;
-    } else if (parentCell) {
-        cellY = parentCell->GetCellY();
-    } else {
-        cellY = 0;
-    }
+    const int cellX = LandCellX_2aba40(*this);
+    const int cellY = LandCellY_2aba40(*this);
     // NOTE: original does not test for the null that an interior cell gives here; the look-ups below use it as it is.
     TESWorldSpace* pWorld = parentCell->IsInteriorCell() ? nullptr : parentCell->worldSpace;
     int y = vi / 17;

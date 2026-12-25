@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; momusdigital/f4_decomp@ac7151ed; bsscript/Argument_14a21c0.h, labelled there).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; bsscript/Argument_14a21c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
 // Argument: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view of its own of the class in bsscript/Argument_14a21c0.h, which ends after four value bytes where this function clears eight
 // type, value: GUESS(low) STANDIN; as in bsscript/Argument_14a21c0.h
 // Function14a2320, a_value, ArgumentValue, integer, number, bytes: GUESS(low)

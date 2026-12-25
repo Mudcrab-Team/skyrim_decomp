@@ -5,7 +5,7 @@
 // BSSimpleList_6d7560, m_item, m_pkNext: GUESS(low)
 // TESActorBase, TESRace, AIProcess: GUESS(low) STANDIN; partial views of the classes in skyrim_shared/actors/TESNPC_3cba60.h, skyrim_shared/actors/TESRace_3e3350.h and skyrim/ai/AIProcess.h, which cannot be included together with TESSpellList_1f2020.h
 // unk00: GUESS(low)
-// g_player31df300: GUESS(low); declared as in bsscript/Actor_9ff9b0.h, which has its own Actor and SpellItem and cannot be included here; it holds the player
+// g_player31df300: GUESS(low); the name is that of bsscript/Actor_9ff9b0.h, whose Actor is another class, so this declaration uses the Actor of this header; it holds the player
 // arList, apActor, abIncludeDiseases, a_visitor, eResult, pbase, iCount, iRaceCount, pspell, prace, plist, i: GUESS(low)
 // Actor, SpellVisitor, Visit, AddedSpellsA, pActorBase, pRace, pCurrentProcess: from skyrim_shared/actors/Actor_6d7710.h, labelled there
 // size, GetData: from bscore/BSTSmallArray_19aa30.h, which that header includes, labelled there
