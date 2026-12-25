@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2e5e10 NiNode_2e5e10::ApplyEntries
@@ -16,7 +16,7 @@ bool NiNode_2e5e10::ApplyEntries(NiNode_2e5e10* node)
         while (rtti) {
             if (rtti == &g_rtti_3327880) {
                 IndexedNode_2e5e10* indexed = static_cast<IndexedNode_2e5e10*>(node);
-                Entry_2e5e10* entry = g_dataHandler_219ded8->GetEntry_1ba9d0(indexed->entryIndex);
+                Entry_2e5e10* entry = g_dataHandler219ded8->GetEntry_1ba9d0(indexed->entryIndex);
                 if (entry && (entry->entryFlags & 1)) {
                     entry->Apply_25bc00(node);
                     node->flags &= ~1u;

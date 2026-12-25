@@ -15,7 +15,7 @@ void InventoryMenu_945ae0::ToggleFavorite()
         return;
     }
     if (CanFavorite_940f50(entry->object)) {
-        Changes_945ae0* changes = g_player_3230778->GetInventoryChanges_22b2c0();
+        Changes_945ae0* changes = g_player3230778->GetInventoryChanges_22b2c0();
         ExtraList_945ae0* favoriteList = entry->GetFavoriteList_228c60();
         // the list is looked up again for the test
         if (entry->GetFavoriteList_228c60()) {
@@ -24,10 +24,10 @@ void InventoryMenu_945ae0::ToggleFavorite()
             changes->SetFavorite_2374c0(entry, entry->extraLists ? entry->extraLists->head : nullptr);
         }
         if (entry->object->formType == 0x29) {
-            g_player_3230778->process->Refresh_724600(1);
+            g_player3230778->process->Refresh_724600(1);
         }
         PlaySound_9920a0(g_favoriteSound_1971bc8);
-        itemList->Update_905930(g_player_3230778);
+        itemList->Update_905930(g_player3230778);
     } else {
         ShowNotification_991a30(g_cannotFavorite_20aecc0, g_notificationSound_1b58f80, true);
     }

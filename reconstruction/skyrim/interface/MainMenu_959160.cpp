@@ -19,8 +19,8 @@ void MainMenu_959160::BeginNewGame()
     if (form && form->formType == kQuestFormType) {
         bool started = false;
         if (static_cast<Quest_959160*>(form)->EnsureStarted_3d0cb0(started, true)) {
-            if (Player_959160* player = g_player_3230778) {
-                player->flag = g_dataHandler_219ded8->GetFlag_1bfa00(false);
+            if (PlayerCharacter* player = g_player3230778) {
+                player->flag = g_dataHandler219ded8->GetFlag_1bfa00(false);
             }
             g_saveLoadManager_3223e60->Notify_624840();
         }
