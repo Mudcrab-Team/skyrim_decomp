@@ -4,11 +4,14 @@
 // TESObjectREFR, Actor: EXE_RTTI
 // ConsoleLog, ConsoleLog::Print: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::formType: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_consoleLog, g_consoleOutput_tls_0x600, unk000, unk01B, unk098, currentSpell, ConditionFunctions, IsCurrentSpell: GUESS(low); offsets and sizes are from the listing
+// g_consoleLog, g_consoleOutput_tls_0x600, unk000, unk01B, unk098, currentSpell, ConditionFunctions, IsCurrentSpell, g_isCurrentSpellFormat: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// A text of the game, referred to and not repeated here.
+extern const char g_isCurrentSpellFormat[];  // data at 0x1838878
 
 class ConsoleLog
 {

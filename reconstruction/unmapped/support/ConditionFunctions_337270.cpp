@@ -20,7 +20,7 @@ bool ConditionFunctions::IsCurrentSpell(TESObjectREFR* a_ref, void* a_param1, vo
         a_result = 1.0;
     }
     if (g_consoleOutput_tls_0x600) {
-        g_consoleLog->Print("IsCurrentSpell>> %0.2f", a_result);
+        g_consoleLog->Print(g_isCurrentSpellFormat, a_result);
     }
     return true;
 }
