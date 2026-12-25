@@ -10,8 +10,8 @@
 // Reports the atom with the contact points and the list of their ids.
 void hkpSimpleConstraintContactMgr::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    a_collector->BeginObject("hkpSimpleConstraintContactMgr", a_class);
-    a_collector->AddClassObject("ContactAtom", atom, atom->sizeOfAllAtoms, 0);
-    AddArray(a_collector, "ContactIds", contactIds);
+    a_collector->BeginObject(g_contactManagerName, a_class);
+    a_collector->AddClassObject(g_contactAtomName, atom, atom->sizeOfAllAtoms, 0);
+    AddArray(a_collector, g_contactIdsName, contactIds);
     a_collector->EndObject();
 }

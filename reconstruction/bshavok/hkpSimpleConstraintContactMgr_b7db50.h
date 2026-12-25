@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpContactMgr, hkpWorld, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpContactMgr::world: GUESS(low)
 // hkpContactPointProperties, contactPointId, contactPointProperties, entityA, entityB, callbackFiredFrom, internalContactMgr, constraintOwner, Functionb6c9a0, Functionb68c30, unk18, numContactListeners, type, RemoveToi, unk20: GUESS(low); offsets and sizes are from the listing
 // hkpContactPointRemovedEvent: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject); hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr)

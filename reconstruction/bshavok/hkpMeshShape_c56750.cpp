@@ -10,6 +10,6 @@
 // Reports the parts and then what every collection reports.
 void hkpMeshShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    AddArray(a_collector, "SubParts", subparts);
+    AddArray(a_collector, g_subpartsName, subparts);
     hkpShapeCollection::CalcContentStatistics(a_collector, &g_class3261aa0);
 }

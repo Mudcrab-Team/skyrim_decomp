@@ -7,19 +7,21 @@
 // Adapted bodies: none.
 #include "hkpBroadPhaseBorder_b7cb40.h"
 
+// The body that owns the collidable, or null for anything else.
+inline hkpEntity* GetEntity(const hkpCollidable* a_collidable)
+{
+    return a_collidable->type == 1 ? reinterpret_cast<hkpEntity*>(const_cast<char*>(reinterpret_cast<const char*>(a_collidable) + a_collidable->ownerOffset)) : nullptr;
+}
+
 // A body that touches a wall leaves the world, now or after the step.
 void hkpBroadPhaseBorder::CollidableAddedCallback(const hkpCollidableAddedEvent& a_event)
 {
-    const hkpCollidable* collidable = a_event.collidable;
-    if (collidable->type == 1) {
-        auto* entity = reinterpret_cast<hkpEntity*>(const_cast<char*>(reinterpret_cast<const char*>(collidable) + collidable->ownerOffset));
-        if (entity) {
-            if (postponeAndSortCallbacks) {
-                entitiesExitingBroadPhase.PushBack(g_containerHeapAllocator, entity);
-                entity->AddReference();
-            } else {
-                MaxPositionExceededCallback(entity);
-            }
+    if (hkpEntity* entity = GetEntity(a_event.collidable)) {
+        if (postponeAndSortCallbacks) {
+            entitiesExitingBroadPhase.PushBack(g_containerHeapAllocator, entity);
+            entity->AddReference();
+        } else {
+            MaxPositionExceededCallback(entity);
         }
     }
 }

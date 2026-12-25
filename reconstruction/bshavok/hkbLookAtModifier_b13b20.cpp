@@ -11,10 +11,11 @@
 bool hkbLookAtModifier::IsValid(hkStringPtr& a_error) const
 {
     const hkbVariableBindingSet* bindings = variableBindingSet;
-    const bool                   hasHead = IsBoneSet(headIndex, bindings, "headIndex");
-    const bool                   hasNeck = IsBoneSet(neckIndex, bindings, "neckIndex");
+    const bool                   hasHead = IsBoneSet(headIndex, bindings, g_headPath);
+    const bool                   hasNeck = IsBoneSet(neckIndex, bindings, g_neckPath);
+    // Counts how many of the two are given.
     if (hasNeck + hasHead < 2) {
-        a_error = "You must specify both the head and the neck bone.";
+        a_error = g_missingBoneText;
         return false;
     }
     return true;

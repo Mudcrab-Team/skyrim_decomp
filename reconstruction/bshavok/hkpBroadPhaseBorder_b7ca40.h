@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpWorld, hkpWorldDeletionListener, hkpPhantomOverlapListener, hkpBroadPhaseBorder: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpBroadPhaseBorder::world: GUESS(low)
 // RemoveEntity, SetMotionType, Unk00, Unk01, Unk02, MaxPositionExceededCallback, unk20, unk30, type: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpBroadPhaseBorder (hkpWorldPostSimulationListener)
 #pragma once

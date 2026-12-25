@@ -13,23 +13,18 @@ std::int32_t hkbStateMachine::GetMaxNumChildren(std::uint32_t a_flags) const
     if (a_flags & 1) {
         return 1;
     }
-    // The loop over the states: a plain for loop compiles to different code here.
     int       numChildren = states._size;
     const int numStates = numChildren;
-    int       i = 0;
-    if (i < numStates) {
+    for (int i = 0; i < numStates; i++) {
         StateInfo* const* infos = states._data;
-        do {
-            if (infos[i]->transitions) {
-                const int numTransitions = infos[i]->transitions->transitions._size;
-                for (int j = 0; j < numTransitions; j++) {
-                    if (infos[i]->transitions->transitions._data[j].transition) {
-                        numChildren++;
-                    }
+        if (infos[i]->transitions) {
+            const int numTransitions = infos[i]->transitions->transitions._size;
+            for (int j = 0; j < numTransitions; j++) {
+                if (infos[i]->transitions->transitions._data[j].transition) {
+                    numChildren++;
                 }
             }
-            i++;
-        } while (i < numStates);
+        }
     }
     if (wildcardTransitions) {
         const int numTransitions = wildcardTransitions->transitions._size;

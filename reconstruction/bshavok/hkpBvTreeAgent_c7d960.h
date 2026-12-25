@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpBvTreeAgent: EXE_RTTI STANDIN; only what these functions need is declared
-// key, agent, CalcContentStatistics, unk10, agents: GUESS(low); offsets and sizes are from the listing
+// key, agent, CalcContentStatistics, unk10, agents, g_agentPointersName, g_agentName: GUESS(low); offsets and sizes are from the listing
 // KeyAgentPair: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpBvTreeAgent (hkpCollisionAgent)
 #pragma once
@@ -11,6 +11,10 @@
 #include <cstdint>
 
 #include "hkClass_b05680.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_agentPointersName[];  // data at 0x1a19e88
+extern const char g_agentName[];          // data at 0x1a19e94
 
 struct KeyAgentPair
 {

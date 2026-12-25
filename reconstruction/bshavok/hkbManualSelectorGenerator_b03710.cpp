@@ -12,17 +12,17 @@ bool hkbManualSelectorGenerator::IsValid(hkStringPtr& a_error) const
 {
     const int numGenerators = generators._size;
     if (numGenerators == 0) {
-        a_error = "You must have at least one child generator.";
+        a_error = g_noGeneratorText;
         return false;
     }
     for (int i = 0; i < numGenerators; i++) {
         if (!generators._data[i]) {
-            a_error = "At least one of the child generators is null.";
+            a_error = g_nullGeneratorText;
             return false;
         }
     }
     if (selectedGeneratorIndex < 0 || selectedGeneratorIndex >= numGenerators) {
-        a_error = "The selected generator is out of range.";
+        a_error = g_selectionRangeText;
         return false;
     }
     return true;

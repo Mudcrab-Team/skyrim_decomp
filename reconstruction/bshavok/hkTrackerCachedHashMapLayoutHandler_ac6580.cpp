@@ -16,7 +16,7 @@ void hkTrackerCachedHashMapLayoutHandler::GetReferences(const void* a_type, Layo
     if (FindBlock(a_blocks, a_map.elements)) {
         array.start = a_map.elements;
         array.count = a_map.hashMod + 1;
-        array.type = types->NewType(0x12, "hkCachedHashMap::Elem", 0);
+        array.type = types->NewType(0x12, g_hashMapElementName, 0);
         array.size = static_cast<std::int64_t>(a_map.hashMod + 1) * 0x18;
     }
 }

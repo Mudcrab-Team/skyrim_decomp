@@ -10,8 +10,8 @@
 // The sphere sits in the middle of its space.
 hkBool hkpSphereShape::CastRay(const RayCastInput& a_input, RayCastOutput& a_output) const
 {
-    AddTimerCommand("TtrcSphere");
+    AddTimerCommand(g_castTimerName);
     hkBool isHit = CastRayAgainstSphere(radius, a_input, a_output);
-    AddTimerCommand("Et");
+    AddTimerCommand(g_timerEnd);
     return isHit;
 }

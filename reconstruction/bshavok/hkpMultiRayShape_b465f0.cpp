@@ -10,6 +10,6 @@
 // Reports the rays and then what every shape reports.
 void hkpMultiRayShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    AddArray(a_collector, "Rays", rays);
+    AddArray(a_collector, g_raysName, rays);
     hkReferencedObject::CalcContentStatistics(a_collector, &g_class32624f0);
 }

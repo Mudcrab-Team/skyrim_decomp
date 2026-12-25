@@ -10,9 +10,9 @@
 // Reports the list, every shape in it and what every collection reports.
 void hkpListShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    AddArray(a_collector, "ChildPtrs", childInfo);
+    AddArray(a_collector, g_childPointersName, childInfo);
     for (int i = 0; i < childInfo._size; i++) {
-        a_collector->AddReferencedObject("Child", childInfo._data[i].shape, 0);
+        a_collector->AddReferencedObject(g_childName, childInfo._data[i].shape, 0);
     }
     hkpShapeCollection::CalcContentStatistics(a_collector, &g_class3261aa0);
 }

@@ -11,14 +11,14 @@
 bool hkbDetectCloseToGroundModifier::IsValid(hkStringPtr& a_error) const
 {
     const hkbVariableBindingSet* bindings = variableBindingSet;
-    const bool                   hasRagdollBone = IsBoneSet(boneIndex, bindings, "boneIndex");
-    const bool                   hasAnimationBone = IsBoneSet(animBoneIndex, bindings, "animBoneIndex");
+    const bool                   hasRagdollBone = IsBoneSet(boneIndex, bindings, g_ragdollBonePath);
+    const bool                   hasAnimationBone = IsBoneSet(animBoneIndex, bindings, g_animationBonePath);
     if (!hasRagdollBone && !hasAnimationBone) {
-        a_error = "You must specify a valid bone index for detecting the ground.";
+        a_error = g_noBoneText;
         return false;
     }
     if (hasRagdollBone && hasAnimationBone) {
-        a_error = "You cannot specify both a ragdoll bone and an animation bone for detecting the ground.";
+        a_error = g_twoBonesText;
         return false;
     }
     return true;

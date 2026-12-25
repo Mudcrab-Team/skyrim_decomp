@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerCachedHashMapLayoutHandler: EXE_RTTI STANDIN; only what these functions need is declared
-// TrackedArray, type, count, start, size, CachedHashMap, elements, numElements, hashMod, FindBlock, TypeCache, NewType, LayoutContext, unk00, types, GetReferences: GUESS(low); offsets and sizes are from the listing
+// TrackedArray, type, count, start, size, CachedHashMap, elements, numElements, hashMod, FindBlock, TypeCache, NewType, LayoutContext, unk00, types, GetReferences, g_hashMapElementName: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkTrackerCachedHashMapLayoutHandler (hkTrackerLayoutHandler)
 #pragma once
 
@@ -10,6 +10,9 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_hashMapElementName[];  // data at 0x19c0728
 
 struct TrackedArray
 {
