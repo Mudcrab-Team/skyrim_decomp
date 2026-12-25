@@ -1928,19 +1928,30 @@ def function_text(blobs, name, own=False):
 
 
 MEMBER_SYMBOL = re.compile(r'\?(\w+)@(?:\?\$)?(\w+)@')
+FREE_SYMBOL = re.compile(r'\?\w+@(?:\w+@)*@[YZ]')
+DIRECTIVE = re.compile(r'^[ \t]*#(?:.*\\\r?\n)*.*$', re.M)
+INCLUDE = re.compile(r'# ?include\b')
+LITERAL = re.compile(r'(?<![0-9A-Za-z_])(?:u8|[uUL])?(?:(R)"|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')')
+# What may stand between a member's parameter list and its body; a bracket after one of these belongs to it.
+MEMBER_TAIL = re.compile(r'\s*(?:(?:const|volatile|noexcept|override|final|throw)\b|&&?|->[\w\s:*&<>,]*)\s*')
 
 
 @functools.lru_cache(maxsize=512)
 def scan_text(blob, fname):
-    """(code, mask) of a source file: comments and preprocessor lines out, and in `mask` literals blanked too.
+    """(code, mask, directives) of a source file without its comments.
 
-    Both have the same length, so a place found in the mask is the same place in the code.
+    In `mask` literals and preprocessor lines are blanked. It has the length of `code`, so a place found in one is the
+    same place in the other. `directives` lists each preprocessor line as (place, text). ValueError for a raw string.
     """
     from digest_v2 import strip_comments
-    code = re.sub(r'^[ \t]*#(?:.*\\\r?\n)*.*$', '', strip_comments(blob, fname, False), flags=re.M)
-    mask = re.sub(r'"(?:\\.|[^"\\\n])*"|(?<![0-9A-Za-z_])\'(?:\\.|[^\'\\\n])*\'',
-                  lambda m: '_' * len(m[0]), code)
-    return code, mask
+    code = strip_comments(blob, fname, False)
+
+    def blank(m):
+        if m[1]:
+            raise ValueError('raw string literal')
+        return '_' * len(m[0])
+    mask = LITERAL.sub(blank, DIRECTIVE.sub(lambda m: ' ' * len(m[0]), code))
+    return code, mask, tuple((m.start(), ' '.join(m[0].split())) for m in DIRECTIVE.finditer(code))
 
 
 def closing(mask, at):
@@ -1954,52 +1965,128 @@ def closing(mask, at):
     raise ValueError('unbalanced brackets')
 
 
+def statement_start(mask, at, low=0):
+    """Where the statement or definition that holds `at` begins, past blanks and preprocessor lines."""
+    start = max(low, max(mask.rfind(c, 0, at) for c in ';{}') + 1)
+    return start + len(mask[start:at]) - len(mask[start:at].lstrip())
+
+
+def bare(text):
+    """`text` without bracketed parts, attributes, template arguments and a leading access label."""
+    for pattern in (r'\([^()]*\)', r'\[\[[^\[\]]*\]\]', r'<[^<>]*>'):
+        count = 1
+        while count:
+            text, count = re.subn(pattern, ' ', text)
+    return re.sub(r'^\s*(?:(?:public|protected|private)\s*:(?!:)\s*)+', '', text)
+
+
+def member_definition(code, mask, m, low=0):
+    """The definition whose parameter list the match `m` opens, or None for a declaration or a call.
+
+    ValueError when it cannot be told which of these it is.
+    """
+    start = statement_start(mask, m.start(), low)
+    i = closing(mask, m.end() - 1) + 1
+    while tail := MEMBER_TAIL.match(mask, i):
+        i = tail.end()
+        if mask[i:i + 1] == '(':
+            i = closing(mask, i) + 1
+    stop = re.compile(r'[{;]').search(mask, i)
+    before = mask[start:m.start()]
+    if not stop or stop[0] == ';' or before.count('(') > before.count(')'):
+        return None
+    if mask[i:stop.start()].strip():
+        raise ValueError('neither a definition nor a call')
+    text = ' '.join(code[start:closing(mask, stop.start()) + 1].split())
+    return re.sub(r'^(?:(?:public|protected|private) ?: ?)+', '', text)  # the label above it is not its own
+
+
+def class_bodies(mask, cls):
+    """(start, brace) of every definition of a class named `cls`; ValueError for one that cannot be read."""
+    out, seen = [], set()
+    for m in re.finditer(rf'\b{cls}\b', mask):
+        stop = re.compile(r'[{;]').search(mask, m.end())
+        if not stop or stop[0] == ';' or stop.start() in seen:
+            continue
+        seen.add(stop.start())
+        start = statement_start(mask, m.start())
+        head = bare(mask[start:stop.start()])
+        if not re.search(r'\b(?:class|struct|union)\b', head):
+            continue
+        named = re.split(r'(?<!:):(?!:)', head)[0]
+        if not re.search(r'[<>]', head) and not re.search(rf'\b{cls}\b', named):
+            continue  # only a base class
+        if not re.fullmatch(rf'\s*(?:template\s+)*(?:class|struct|union)\s+(?:\w+\s+)*?{cls}\s*(?:final\s*)?'
+                            r'(?::(?!:)[^<>]*)?', head):
+            raise ValueError('class head not understood')
+        out.append((start, stop.start()))
+    return out
+
+
 def member_text(blobs, symbol):
     """The definitions of the member function that a decorated symbol names, or None.
 
     `function_text` needs `Class::Name(` in the source, which a member of a class template defined in the class
     does not have. This reads the class and function name from the symbol and takes every definition with that name
     from every class of that name (the template and its specialisations, each with its head), and those outside
-    a class. Constructors, destructors, operators and free functions are left out (None).
+    a class. The files' preprocessor lines other than includes are part of the text, and each definition carries how
+    many of them stand above it, so a changed macro or a move into another `#if` branch shows.
+    Constructors, destructors, operators and free functions are left out (None), and so is everything when a class
+    head or a definition of that name cannot be read with certainty: a missed specialisation would hide a change.
     """
     found = MEMBER_SYMBOL.match(symbol or '')
-    if not found:
+    if not found or FREE_SYMBOL.match(symbol):
         return None
     name, cls = found.groups()
-    heads = re.compile(rf'\b(?:class|struct|union)\s+{cls}\b')
-    member = re.compile(rf'(?<![\w~:.>]){name}\s*\(')
-    outside = re.compile(rf'\b{cls}\s*(?:<[^;{{}}()]*>)?\s*::\s*{name}\s*\(')
-    out = []
-
-    def definition(code, mask, m, low):
-        """The definition whose parameter list the match `m` opens, from the end of the one before, or None."""
-        i = closing(mask, m.end() - 1)
-        while i < len(mask) and mask[i] not in '{;':
-            i += 1
-        if i >= len(mask) or mask[i] == ';':
-            return None
-        start = max(low, max(mask.rfind(c, 0, m.start()) for c in ';{}') + 1)
-        text = ' '.join(code[start:closing(mask, i) + 1].split())
-        return re.sub(r'^(?:(?:public|protected|private) ?: ?)+', '', text)  # the label above it is not its own
+    member = re.compile(rf'(?<![\w~:.])(?<!->){name}\s*\(')
+    outside = re.compile(rf'::\s*(?:template\s+)?{name}\s*\(')
+    makes_code = re.compile(rf'# ?define\b.*(?:\b(?:class|struct|union|template|{cls}|{name})\b|::)')
+    texts, out, classes = [], [], 0
     try:
         for fname, blob in blobs:
-            code, mask = scan_text(blob, fname)
-            for head in heads.finditer(mask):
-                i = head.end()
-                while i < len(mask) and mask[i] not in '{;()=':
-                    i += 1
-                if i >= len(mask) or mask[i] != '{':
-                    continue
-                start, end = max(mask.rfind(c, 0, head.start()) for c in ';{}') + 1, closing(mask, i)
-                for m in member.finditer(mask, i + 1, end):
-                    if mask.count('{', i + 1, m.start()) != mask.count('}', i + 1, m.start()):
+            code, mask, directives = scan_text(blob, fname)
+            kept = [(at, text) for at, text in directives
+                    if not INCLUDE.match(text) and not re.fullmatch(r'# ?pragma once', text)]
+            if any(makes_code.match(text) for _, text in kept):
+                return None
+            texts += [f'{fname} {text}' for _, text in kept]
+
+            def above(at):
+                return f'{fname} {sum(place < at for place, _ in kept)} '
+            for start, brace in class_bodies(mask, cls):
+                classes += 1
+                for m in member.finditer(mask, brace + 1, closing(mask, brace)):
+                    if mask.count('{', brace + 1, m.start()) != mask.count('}', brace + 1, m.start()):
                         continue  # a call in a body, or a nested class
-                    if text := definition(code, mask, m, i + 1):
-                        out.append(' '.join(code[start:i].split()) + ' | ' + text)
-            out += filter(None, (definition(code, mask, m, 0) for m in outside.finditer(mask)))
+                    if text := member_definition(code, mask, m, brace + 1):
+                        out.append(above(m.start()) + ' '.join(code[start:brace].split()) + ' | ' + text)
+            for m in outside.finditer(mask):
+                before = mask[statement_start(mask, m.start()):m.start()]
+                if not re.search(rf'\b{cls}\b', before):
+                    continue
+                owner = bare(before)
+                if re.search(rf'\b{cls}\s*$', owner):
+                    if text := member_definition(code, mask, m):
+                        out.append(above(m.start()) + text)
+                elif re.search(r'[<>]', owner) and member_definition(code, mask, m):
+                    return None
     except ValueError:
         return None
-    return '\n'.join(out) or None
+    return '\n'.join(texts + out) if out and classes else None
+
+
+def same_member(then, now, symbol):
+    """Whether the member function `symbol` names has the same definitions in both versions of a unit's files.
+
+    `then` holds only the files the new version still includes, so a dropped include counts as a change: it may
+    have brought a specialisation.
+    """
+    before = member_text(then, symbol)
+    if before is None or before != member_text(now, symbol):
+        return False
+    old, new = ({(n, text) for n, blob in blobs for _, text in scan_text(blob, n)[2] if INCLUDE.match(text)}
+                for blobs in (then, now))
+    return old <= new
 
 
 def unit_symbol(blobs, unit, rva):
@@ -5984,8 +6071,8 @@ class Bot:
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
                 if before is None and after is None:
                     symbol = unit_symbol(now, unit, rva)
-                    if symbol and symbol == unit_symbol(then, unit, rva):
-                        before, after = member_text(then, symbol), member_text(now, symbol)
+                    if symbol and symbol == unit_symbol(then, unit, rva) and same_member(then, now, symbol):
+                        out.add(rva)
                 if before is not None and before == after:
                     out.add(rva)
         return out

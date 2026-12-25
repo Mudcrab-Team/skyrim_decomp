@@ -277,6 +277,65 @@ class TemplateMemberTests(unittest.TestCase):
             with self.subTest(symbol):
                 self.assertIsNone(pr_bot.member_text(blobs, symbol))
 
+    def test_a_changed_preprocessor_line_is_a_change(self):
+        body = self.HEADER.replace('T::Enter(); }', 'T::Enter();\n#if 0\n y();\n#endif\n }')
+        self.assertEqual(self.unchanged(body, before=body), {0x10, 0x20})
+        for before, after in ((body, body.replace('#if 0', '#if 1')),
+                              ('#define LIMIT 1\n' + self.HEADER, '#define LIMIT 2\n' + self.HEADER),
+                              ('#define LIMIT \\\n 1\n' + self.HEADER, '#define LIMIT \\\n 2\n' + self.HEADER),
+                              ('#if 0\n#endif\n' + self.HEADER, '#if 0\n' + self.HEADER + '#endif\n')):
+            with self.subTest(after):
+                self.assertEqual(self.unchanged(after, before=before), set())
+        moved = body.replace('#if 0\n y();\n', ' y();\n#if 0\n')
+        self.assertEqual(self.unchanged(moved, before=body), {0x20})
+
+    def test_a_macro_that_can_write_a_class_or_member_leaves_all_to_review(self):
+        for macro in ('#define SPECIAL(C) template <> class C<Cover>', '#define OF(C) void C<Cover>::Enter()',
+                      '#define ENTER \\\n  Node'):
+            with self.subTest(macro):
+                header = macro + '\n' + self.HEADER
+                self.assertEqual(self.unchanged(header, before=header), set())
+
+    def test_every_spelling_of_a_new_specialisation_is_a_change(self):
+        body = '\n{\n    void Enter() { z(); }\n    void Exit() { z(); }\n};\n'
+        for head in ('class __declspec(novtable) Node<Cover>', 'class alignas(16) Node<Cover>', 'class API Node<Cover>',
+                     'class [[nodiscard]] Node<Cover>', 'struct Node<Cover> final : B<sizeof(int)>',
+                     'class Node<Cover> : public B<T{}>', 'class ns::Node<Cover>', 'class Node<(1 > 0)>',
+                     'class Node<1 << 2>', 'class Node<Cover> : public ns::B<int>::Type'):
+            with self.subTest(head):
+                self.assertEqual(self.unchanged(self.HEADER + 'template <>\n' + head + body), set())
+        for member in ('Node<Cover>::Enter()', 'Node<decltype(g)>::Enter()', 'Node<Cover>::Enter() noexcept(sizeof(T{}))',
+                       'ns::Node<Cover>::Enter()', 'Node<(1 > 0)>::Enter()', 'Node<1 << 2>::Enter()',
+                       'Node<Cover>::Enter() API'):
+            with self.subTest(member):
+                self.assertNotIn(0x10, self.unchanged(self.HEADER + f'template <>\nvoid {member} {{ z(); }}\n'))
+
+    def test_a_call_is_not_a_definition(self):
+        calls = 'void f() { if (ns::Free(), true) { h(); } }\n'
+        self.assertIsNone(pr_bot.member_text([('a.h', calls.encode())], '?Free@ns@@YAXXZ'))
+        self.assertIsNone(pr_bot.member_text([('a.h', calls.encode())], '?Free@ns@@QEAAXXZ'))
+        only = ('class Node;\nvoid f() { if (Node::Enter(), true) { h(); } }\nclass alignas(16) Node { void Enter(); };\n')
+        self.assertIsNone(pr_bot.member_text([('a.h', only.encode())], '?Enter@Node@@QEAAXXZ'))
+        self.assertEqual(self.unchanged(self.HEADER + 'void f() { if (Node<int>::Enter(), true) { h(); } }\n'),
+                         {0x10, 0x20})
+
+    def test_a_brace_in_a_prefixed_literal_does_not_end_the_body(self):
+        for literal in ("L'}'", "u'}'", "U'}'", "u8'}'", 'L"}"', "'\\''", "1'000"):
+            with self.subTest(literal):
+                before = self.HEADER.replace('Log("}");', f'Log({literal}); a();')
+                self.assertEqual(self.unchanged(before, before=before), {0x10, 0x20})
+                self.assertEqual(self.unchanged(before.replace('a();', 'b();'), before=before), {0x20})
+        raw = self.HEADER.replace('"}"', 'R"(})"')
+        self.assertIsNone(pr_bot.member_text([('a.h', raw.encode())], '?Enter@?$Node@VCover@@@@UEAAXXZ'))
+
+    def test_a_noexcept_with_braces_does_not_cut_the_body_off(self):
+        before = self.HEADER.replace('Enter() override {', 'Enter() noexcept(noexcept(T{})) override {')
+        self.assertEqual(self.unchanged(before, before=before), {0x10, 0x20})
+        self.assertEqual(self.unchanged(before.replace('T::Enter();', 'y();'), before=before), {0x20})
+
+    def test_a_dropped_include_is_a_change(self):
+        self.assertEqual(self.unchanged(self.HEADER, before='#include "Special.h"\n' + self.HEADER), set())
+
 
 class CommentSizeTests(unittest.TestCase):
     def decision(self, lines):
