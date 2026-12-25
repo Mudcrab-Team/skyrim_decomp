@@ -1,8 +1,8 @@
-# 0xf8320 SharedTeardown17b8a20::initializer
+# 0xf8320 noSession (initializer)
 
 <!-- tags: method/binding, construct/destructor -->
 
-- Function: 0xf8320 SharedTeardown17b8a20::initializer
+- Function: 0xf8320 noSession (initializer)
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: other
@@ -17,19 +17,19 @@ function that forwards one global to a callee. The hash cannot tell the three ap
 of the others passes the CI hash with the wrong meaning.
 
 ## Spellings tried that did not help
-- None were needed.
+- One stand-in struct around a `std::shared_ptr<void>` for each teardown. It matches, but review refused it: nothing
+  showed a type or a use of the static.
 
 ## Spelling that fixed it
-Look up the function the initializer registers. When that teardown is already matched, its unit defines the global,
-and the initializer belongs in the same unit: keep the one definition and name both helpers.
+Look for the type in the few copies that are read. These statics come in pairs, 0x10 apart, and the pair repeats once per
+source file: two constants defined in a header, so most copies are never read. The copies that are read are
+compared with the result of a lookup, and the lookup gives the type. Declare both constants once, in a shared header,
+and give each source file one unit with its two initializers and two teardowns.
 
 ```cpp
-// 0x17b8a20 SharedTeardown17b8a20::teardown
-// CI hash: 0x17b8a20 ??__Fobject@@YAXXZ
-// 0xf8320 SharedTeardown17b8a20::initializer
-// CI hash: 0xf8320 ??__Eobject@@YAXXZ
+static const std::shared_ptr<ServiceSession>      noSession;
+static const std::shared_ptr<AccountOwner1308620> noAccount;
 ```
 
-A second unit for the initializer would define the same storage twice. Check each member yourself: the registered function
-must be the teardown whose unit is edited. `compare` does not check this. With another teardown's address on the
-teardown's own `CI hash` line, the initializer still passed.
+Check each member yourself: the function an initializer registers must be the teardown listed beside it. `compare` does
+not check this. With another teardown's address on the teardown's own `CI hash` line, the initializer still passed.
