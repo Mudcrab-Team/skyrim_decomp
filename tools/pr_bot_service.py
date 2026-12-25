@@ -474,7 +474,7 @@ def start_command(config, env):
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
                 if pr_bot_deploy.needs_deploy(config.source, pin, candidate, git_bin=executable, env=env):
-                    timeout = pr_bot_deploy.dry_run_timeout_from_env(env) + 300
+                    timeout = pr_bot_deploy.dry_run_timeout_from_env(env) + pr_bot_deploy.CHECKOUT_TIMEOUT + 300
                     subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')),
                                     '--allow-stale', candidate],
                                    cwd=config.root, env=env, check=True, timeout=timeout,
@@ -540,7 +540,7 @@ def main(argv=None):
     parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run', 'session'])
     parser.add_argument('number', type=int, nargs='?', help='session: the pull request to work on; without one, list the reviews waiting for a session')
     parser.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
-    parser.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
+    parser.add_argument('--land', action='store_true', help='session: leave out what was offered for a fix and go on')
     args = parser.parse_intermixed_args(argv)
     if (args.fix or args.land) and args.command != 'session' or args.fix and args.land:
         parser.error('--fix and --land belong to `session`, one of them at a time')
