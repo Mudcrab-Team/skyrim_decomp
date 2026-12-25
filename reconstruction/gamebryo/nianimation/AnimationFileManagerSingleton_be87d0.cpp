@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Queue, Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_context, a_clip, a_owner, memoryContext, guard, info, status, found, result, graph, queued, kAnimationMemory: GUESS(low)
+// Adapted bodies: BSSpinLock::Unlock, inlined through AnimationFileManagerSingleton_be7920.h, has the steps of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:55 (MIT); no other
 // 0xbe8630 AnimationFileManagerSingleton_be87d0::Queue
 // CI hash: 0xbe8630 ?Queue@AnimationFileManagerSingleton_be87d0@@UEAAHAEBVhkbContext@@PEAVhkbClipGenerator@@PEAX@Z
 // 0xbe87d0 AnimationFileManagerSingleton_be87d0::Load

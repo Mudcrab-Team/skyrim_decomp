@@ -9,7 +9,7 @@
 // Forgets what unk58 points to and deletes every queued command.
 void VATS::ClearCommandQueue()
 {
-    // The image writes the pointer only when it is set.
+    // NOTE: original tests the pointer before it clears it; the result is the same without the test.
     if (unk58) {
         unk58 = nullptr;
     }

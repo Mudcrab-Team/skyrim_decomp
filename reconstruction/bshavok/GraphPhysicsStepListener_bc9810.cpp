@@ -5,7 +5,7 @@
 // CI hash: 0xbc9810 ?StepGraphs@GraphPhysicsStepListener_bc9810@@UEAAXMM@Z
 // 0xbc9920 GraphPhysicsStepListener_bc9810::FinishGraphs
 // CI hash: 0xbc9920 ?FinishGraphs@GraphPhysicsStepListener_bc9810@@UEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: BSReadLockGuard and BSWriteLockGuard follow CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), through the included header; no other
 #include "GraphPhysicsStepListener_bc9810.h"
 
 // Steps every waiting graph.
