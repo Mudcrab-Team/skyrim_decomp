@@ -1276,6 +1276,13 @@ class PoolTests(WorkDir):
             pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=lambda s: None, rounds=1)
         self.assertFalse(both.broken)
 
+    def test_a_reviewed_pr_merges_while_the_most_prs_wait(self):
+        wait = dict(signature='Waiting: hash run', count=9, next=2 ** 40, posted=False, waiting=True, since=time.time())
+        full = pr_bot.WAITING_PRS + 1
+        with mock.patch.object(pr_bot, 'merge_ready', lambda state, pr, maintainers: pr['number'] == full + 1):
+            taken = self.taken_by_poll(self.prs(*range(1, full + 2)), {n: {'failure': wait} for n in range(1, full + 1)})[0]
+        self.assertEqual(taken, [full + 1])
+
     def test_a_waiting_pr_is_looked_at_again_within_minutes_for_the_first_hour(self):
         bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(1)[0]
         bot.process = mock.Mock(side_effect=pr_bot.Waiting('hash check has not finished'))
@@ -1287,6 +1294,19 @@ class PoolTests(WorkDir):
             delays.append(pr_bot.State(path, 1, pr['headRefOid']).get('failure')['next'] - at)
         self.assertEqual(delays[:4], [60, 120, 240, 300])
         self.assertGreater(delays[4], 300)
+
+    def test_a_timed_out_review_is_not_started_again_within_minutes(self):
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(1)[0]
+        bot.say, delays = mock.Mock(), {}  # repeated timeouts are said on the PR
+        for kind in (pr_bot.Waiting, pr_bot.ReviewTimeout):
+            shutil.rmtree(self.work / 'state', ignore_errors=True)
+            bot.process = mock.Mock(side_effect=kind('no answer yet'))
+            for at in (1000, 1700, 2400, 3100):
+                with self.assertRaises(kind), contextlib.redirect_stderr(io.StringIO()):
+                    bot.attempt(pr, now=at)
+            delays[kind] = pr_bot.State(self.work / 'state', 1, pr['headRefOid']).get('failure')['next'] - 3100
+        self.assertEqual(delays[pr_bot.Waiting], 300)
+        self.assertGreater(delays[pr_bot.ReviewTimeout], 300)
 
     def test_prs_at_once_defaults_to_and_stops_at_the_pool_size(self):
         got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '99')]
@@ -1791,6 +1811,7 @@ class PoolTests(WorkDir):
             with self.assertRaises(pr_bot.Waiting) as caught:
                 pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
         self.assertIn('slot released', str(caught.exception))
+        self.assertEqual(bot.demand, [0])  # the next PR that waits for CI keeps its place
 
     def test_a_gh_outage_lists_nothing_and_waits_out_the_shared_backoff(self):
         now, naps, listed = [0.0], [], []

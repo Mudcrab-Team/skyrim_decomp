@@ -6417,6 +6417,7 @@ class Bot:
                 # of the same head is still running the slot is busy anyway, and the caller only sees this
                 # exception once that compare ends, so yielding early would throw away a result that arrives
                 # minutes later and cost the head a tick.
+                self.demand[0] = max(self.demand[0] - 1, 0)  # one place per PR that asks, not everyone's at once
                 raise Waiting('hash check has not finished; slot released for waiting PRs')
             time.sleep(20)
         table = results_from_report(found[0]) if found else {}
@@ -7193,7 +7194,9 @@ class Bot:
                 record['waiting'] = isinstance(exc, Waiting)
                 start = now if now is not None else began  # the time spent waiting inside this run counts too
                 record['since'] = previous.get('since', start) if (previous or {}).get('waiting') else start
-                if record['waiting'] and at - record['since'] < AT_ONCE_WAIT:
+                # A review that timed out would cost another whole call, so it keeps the growing delay.
+                if (record['waiting'] and not isinstance(exc, ReviewTimeout)
+                        and at - record['since'] < AT_ONCE_WAIT):
                     record['next'] = at + min(WAIT_RETRY * 2 ** min(record['count'] - 1, 10), FAILURE_BACKOFF_FIRST)
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
@@ -10529,7 +10532,7 @@ def on_fault(state):
 
 def in_hand(state, now):
     """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT it no
-    longer counts towards WAITING_PRS, so CI runs that never come cannot stop the whole intake."""
+    longer counts towards WAITING_PRS. The bot's claim on it still counts towards SR_PR_CLAIM_LIMIT."""
     ledger = state.get('failure') or {}
     return (state.get('blocked') != 'bot-error' and bool(ledger.get('waiting'))
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
@@ -11210,7 +11213,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             continue
                         running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool)}
                         if (number not in waiting_prs | set(faults)
-                                and len(running | waiting_prs) >= at_once + WAITING_PRS):
+                                and len(running | waiting_prs) >= at_once + WAITING_PRS
+                                and not merge_ready(state, pr, bot.maintainers)):
                             continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
