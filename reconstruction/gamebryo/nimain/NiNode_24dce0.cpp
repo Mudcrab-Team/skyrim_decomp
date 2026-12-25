@@ -20,6 +20,7 @@ void NiNode::DetachAllChildren()
             child->parentIndex = kNoIndex;
         }
     }
+    // The array's own RemoveAll assigns a plain null pointer instead, and the function does not match with it.
     for (std::uint16_t i = 0; i < children._freeIdx; ++i) {
         children._data[i] = NiPointer<NiAVObject>(nullptr);
     }
