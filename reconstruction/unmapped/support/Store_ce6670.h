@@ -21,7 +21,7 @@ class IMemoryStoreBase_ce6670
 {
 public:
     // Not reconstructed here; only holds the table's first slot.
-    virtual void Unk_00();  // 00
+    virtual ~IMemoryStoreBase_ce6670();  // 00
 };
 static_assert(sizeof(IMemoryStoreBase_ce6670) == 0x8, "IMemoryStoreBase_ce6670 size");
 

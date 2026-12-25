@@ -29,18 +29,16 @@ bool BSNavmeshMath_11fcae0::CheckArcAgainstCircle(const Sphere_11fcae0& aCircle1
     }
     float sum = radius1 + radius2;
     float sumSquared = sum * sum;
-    if (sumSquared < distanceXYSquared) {
-        return true;
-    }
-    if (sumSquared < distanceSquared) {
+    // Too far apart, on the ground plane or in space.
+    // NOTE: original holds both distances against each limit. The flat one is never the longer, so of each pair one test
+    // would do.
+    if (sumSquared < distanceXYSquared || sumSquared < distanceSquared) {
         return true;
     }
     float difference = radius1 - radius2;
     float differenceSquared = difference * difference;
-    if (differenceSquared > distanceXYSquared) {
-        return true;
-    }
-    if (differenceSquared > distanceSquared) {
+    // One lies inside the other, on the ground plane or in space.
+    if (differenceSquared > distanceXYSquared || differenceSquared > distanceSquared) {
         return true;
     }
     float radiusSquared = radius1 * radius1;
