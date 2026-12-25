@@ -682,10 +682,10 @@ class AttemptTests(WorkDir):
 
     def test_other_infrastructure_failures_back_off_without_a_comment(self):
         bot = self.bot_failing_with(pr_bot.Waiting('hash check has not finished'))
-        for _ in range(3):
+        for now in (5.0, 65.0, 185.0):
             with self.assertRaises(pr_bot.Stop):
-                bot.attempt(PR, now=5.0)
-        self.assertIsNone(bot.attempt(PR, now=5.0))
+                bot.attempt(PR, now=now)
+            self.assertIsNone(bot.attempt(PR, now=now))
         self.assertEqual((bot.runs, bot.comments), (3, []))
 
     def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
