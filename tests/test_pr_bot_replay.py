@@ -1844,10 +1844,9 @@ class SmallFixTests(Replay):
         self.bot.decline_small_fix(7, self.old)
         self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
         self.assertFalse(self.merged(7))
-        state = self.w.state(self.bot, 7)
-        self.assertEqual(state.get('fix_offer')['rejected'], [0x1000, 0x2000])
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_offer')['rejected'], [0x1000, 0x2000])
         self.bot.decline_small_fix(7, self.old)
-        self.assertEqual(state.get('fix_declined'), [0x1000, 0x2000])
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_declined'), [0x1000, 0x2000])
         self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
         self.assertEqual(len(self.asked), 1)
 
