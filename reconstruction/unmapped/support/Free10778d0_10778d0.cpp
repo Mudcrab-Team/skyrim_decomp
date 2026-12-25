@@ -1,4 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function10778d0.
 // Adapted bodies: Function10778d0, from src/staging/blk_00c60000_o2.cpp (0x00c7a380) of momusdigital/fnv_decomp@2b07cb3e, CC0-1.0.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c60000_o2.cpp:12057

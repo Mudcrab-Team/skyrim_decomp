@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_8_f2_mnipoint3copy.cpp:9
-// Adapted bodies: <ComputeTangentPointsToCircleFromPoint>, from src/f4staging/f4blk_1424c0000_8_f2_mnipoint3copy.cpp (0x1424c80d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Owner11fbe10::Function11fbe10, from src/f4staging/f4blk_1424c0000_8_f2_mnipoint3copy.cpp (0x1424c80d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x11fbe10 Owner11fbe10::Function11fbe10
 // CI hash: 0x11fbe10 ?Function11fbe10@Owner11fbe10@@SA_NAEBVNiPoint3@@M0AEAV2@1@Z
