@@ -23,6 +23,7 @@ constexpr std::uint32_t kPassDepth = 0x2002;
 constexpr std::uint32_t kPassLODObject = 0x8000000;
 }
 
+// Makes the depth pass of the geometry; refracting, skinned, animated and landscape surfaces and decals get none.
 BSShaderProperty::RenderPassArray* BSLightingShaderProperty::Unk_2D(BSGeometry* a_geometry)
 {
     unk0C8.Clear();

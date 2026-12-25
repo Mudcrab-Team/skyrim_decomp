@@ -22,6 +22,7 @@ inline std::uint32_t GetColorOffset(std::uint64_t a_vertexDesc)
 }
 }
 
+// Prepares the property for a geometry: the vertex colour flag, the light data and the default textures.
 bool BSEffectShaderProperty::SetupGeometry(BSGeometry* a_geometry)
 {
     AutoMemContext context(kShaderMemoryContext);

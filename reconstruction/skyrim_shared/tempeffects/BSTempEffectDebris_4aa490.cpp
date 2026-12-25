@@ -12,6 +12,7 @@ namespace
 {
 using DebrisList = BSList<BSTempEffectDebris*>;
 
+// Takes the first node out of the list.
 inline void RemoveFirst(DebrisList& a_list)
 {
     DebrisList::Node* node = a_list.first;
@@ -25,6 +26,7 @@ inline void RemoveFirst(DebrisList& a_list)
     --a_list.count;
 }
 
+// Takes the last node out of the list.
 inline void RemoveLast(DebrisList& a_list)
 {
     DebrisList::Node* node = a_list.last;
@@ -64,6 +66,7 @@ inline void RemoveAt(DebrisList& a_list, DebrisList::Node*& a_position)
 }
 }
 
+// Detaches the debris from the scene and takes it out of the global list.
 BSTempEffectDebris::~BSTempEffectDebris()
 {
     if (debris3D && debris3D->parent) {

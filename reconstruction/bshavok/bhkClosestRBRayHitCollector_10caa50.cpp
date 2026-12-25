@@ -5,7 +5,7 @@
 // 0x10caa50 bhkClosestRBRayHitCollector::AddRayHit
 // CI hash: 0x10caa50 ?AddRayHit@bhkClosestRBRayHitCollector@@UEAAXAEBUhkpCdBody@@AEBUhkpShapeRayCastCollectorOutput@@@Z
 // GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
-// kOwnerRigidBody, a_collidable, ownerOffset: GUESS(low)
+// kOwnerRigidBody, a_collidable: GUESS(low)
 // AddRayHit: CrashLogger has the function as the destructor of the class; it is entry 0 of the class table, before the destructor
 // Adapted bodies: none
 #include "bhkClosestRBRayHitCollector_10caa50.h"
@@ -14,12 +14,11 @@
 const std::int8_t kOwnerRigidBody = 1;
 
 // The rigid body that owns a collidable; null for one owned by something else. A collidable is a part of its owner
-// and keeps the distance to the start of the owner in its member at 0x20.
+// and keeps the distance to the start of the owner.
 inline const hkpRigidBody* GetRigidBody(const hkpCollidable* a_collidable)
 {
-    if (static_cast<std::int8_t>(a_collidable->broadPhaseHandle.unk04) == kOwnerRigidBody) {
-        const std::int8_t ownerOffset = static_cast<std::int8_t>(a_collidable->unk20);
-        return reinterpret_cast<const hkpRigidBody*>(reinterpret_cast<const std::uint8_t*>(a_collidable) + ownerOffset);
+    if (a_collidable->broadPhaseHandle.type == kOwnerRigidBody) {
+        return reinterpret_cast<const hkpRigidBody*>(reinterpret_cast<const std::uint8_t*>(a_collidable) + a_collidable->ownerOffset);
     }
     return nullptr;
 }

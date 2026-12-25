@@ -39,6 +39,7 @@ inline const void* GetTranslationKeys(const NiTransformData* a_data, std::uint32
     return nullptr;
 }
 
+// The rotation channel also has a key type.
 inline const void* GetRotationKeys(const NiTransformData* a_data, std::uint32_t& a_count, KeyType& a_type, std::uint8_t& a_stride)
 {
     if (a_data) {
@@ -53,6 +54,7 @@ inline const void* GetRotationKeys(const NiTransformData* a_data, std::uint32_t&
     return nullptr;
 }
 
+// The scale channel.
 inline const void* GetScaleKeys(const NiTransformData* a_data, std::uint32_t& a_count, std::uint8_t& a_stride)
 {
     if (a_data) {
@@ -66,6 +68,7 @@ inline const void* GetScaleKeys(const NiTransformData* a_data, std::uint32_t& a_
 }
 }
 
+// Finds the first and the last key time over all channels; both are zero without keys.
 void NiTransformInterpolator::GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const
 {
     bool hasKeys = false;

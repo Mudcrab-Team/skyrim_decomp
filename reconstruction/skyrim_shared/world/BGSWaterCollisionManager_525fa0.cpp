@@ -13,7 +13,7 @@ namespace
 // Collects collidables of the tracked bodies: all of them, or the first camera sphere of each body.
 struct CollidableCollector
 {
-    explicit CollidableCollector(std::uint32_t a_capacity) : collidables(a_capacity), cameraSpheresOnly(true) {}
+    CollidableCollector(std::uint32_t a_capacity, bool a_cameraSpheresOnly) : collidables(a_capacity), cameraSpheresOnly(a_cameraSpheresOnly) {}
 
     // Returns false when the rest of the body needs no look.
     bool Visit(hkpCollidable* const& a_collidable)
@@ -39,7 +39,7 @@ struct CollidableCollector
 void BGSWaterCollisionManager::bhkPlaceableWater::RefreshOverlaps()
 {
     const std::uint32_t count = trackedBodies._size;
-    CollidableCollector collector(count);
+    CollidableCollector collector(count, true);
     for (std::uint32_t i = 0; i < count; ++i) {
         TrackedBody* body = static_cast<TrackedBody**>(trackedBodies._data)[i];
         if (body->overlapCount) {

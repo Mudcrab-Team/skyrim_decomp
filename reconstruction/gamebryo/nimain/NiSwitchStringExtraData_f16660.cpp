@@ -84,10 +84,13 @@ inline void NiSwitchStringExtraData::CopyMembers(NiSwitchStringExtraData* a_dest
     }
 }
 
+// The allocation context the clone of this extra data is made in.
+const std::uint32_t kExtraDataMemoryContext = 0x3E;
+
 // Clones this object under its memory allocation context.
 NiObject* NiSwitchStringExtraData::CreateClone(NiCloningProcess& a_cloning)
 {
-    AutoMemContext           context(0x3E);
+    AutoMemContext           context(kExtraDataMemoryContext);
     NiSwitchStringExtraData* clone = new NiSwitchStringExtraData();
     CopyMembers(clone, a_cloning);
     return clone;

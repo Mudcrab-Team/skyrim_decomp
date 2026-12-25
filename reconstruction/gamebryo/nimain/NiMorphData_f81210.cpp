@@ -17,6 +17,7 @@ inline void NiMorphData::MorphTarget::LoadBinary(NiStream& a_stream, std::uint32
     a_stream.iStr->Read(m_aTargetVerts, a_numVerts * sizeof(NiPoint3), sizeof(float));
 }
 
+// Reads the number of shapes and vertices and then every shape.
 void NiMorphData::LoadBinary(NiStream& a_stream)
 {
     NiObject::LoadBinary(a_stream);

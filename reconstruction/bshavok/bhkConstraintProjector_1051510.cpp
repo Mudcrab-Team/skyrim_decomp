@@ -9,6 +9,7 @@
 
 #include "bshavok/hkSizedBlock.h"
 
+// Gives the listener back to the Havok allocator with its size.
 inline void hkpConstraintListener_1051510::operator delete(void* a_ptr)
 {
     if (a_ptr) {

@@ -74,6 +74,7 @@ inline bool BSBlendTreadTransfInterpolator::BlendValues(float a_time, NiObjectNE
     return true;
 }
 
+// Updates the interpolators: a single one gives its value, several are blended by their weights.
 bool BSBlendTreadTransfInterpolator::Update1(float a_time, NiObjectNET* a_interpTarget, NiQuatTransform& a_value)
 {
     bool updated = false;

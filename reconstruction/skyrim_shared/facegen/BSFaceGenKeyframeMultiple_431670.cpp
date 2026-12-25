@@ -26,6 +26,7 @@ const std::uint32_t kFaceGenMemoryContext = 0x54;
 
 const float kNearlyZero = 0.001f;
 
+// Whether a value is too close to zero to count.
 inline bool IsNearlyZero(float a_value)
 {
     if (a_value > 0.0f) {
@@ -65,6 +66,7 @@ bool BSFaceGenKeyframeMultiple::Unk_03(BSFaceGenKeyframe* a_other, float a_weigh
 }
 
 // Fills the entries with a blend of two keyframes; an entry only one of them has is taken from that one.
+// NOTE: original reports only whether the last entry it set changed; Unk_03 above collects all of them.
 bool BSFaceGenKeyframeMultiple::Unk_02(BSFaceGenKeyframe* a_from, BSFaceGenKeyframe* a_to, float a_weight)
 {
     AutoMemContext context(kFaceGenMemoryContext);

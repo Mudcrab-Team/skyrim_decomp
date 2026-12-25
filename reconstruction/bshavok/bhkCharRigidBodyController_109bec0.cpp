@@ -23,6 +23,7 @@ inline void ToHavok(hkVector4& a_out, const NiPoint3& a_point)
 }
 }
 
+// Counts the contacts with character controllers of the wanted collision group; may stop the body at each one.
 void bhkCharRigidBodyController::sub_140DF35B0()
 {
     contactPointsCount = 0;

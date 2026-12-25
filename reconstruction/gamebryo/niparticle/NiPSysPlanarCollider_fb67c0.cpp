@@ -18,6 +18,7 @@ void NiPSysPlanarCollider::Func38_140D287E0(float a_time, NiPSysData* a_data, st
     if (a_time == m_fCollisionTime && normalSpeed < 0.001f) {
         particle.velocity -= correction;
     } else {
+        // Once stops the particle at the plane, twice mirrors it.
         particle.velocity -= correction;
         particle.velocity -= correction;
         particle.velocity = particle.velocity * m_fBounce;

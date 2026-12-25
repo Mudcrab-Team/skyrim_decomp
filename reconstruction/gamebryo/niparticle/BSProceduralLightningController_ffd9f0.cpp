@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "BSProceduralLightningController_ffd9f0.h"
 
+// Clones the interpolators and gives the clone the shader property of the first child of the target.
 void BSProceduralLightningController::ProcessClone(NiCloningProcess& a_cloning)
 {
     NiTimeController::ProcessClone(a_cloning);

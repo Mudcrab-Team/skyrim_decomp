@@ -29,10 +29,13 @@ inline void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* a_dest, NiClonin
     }
 }
 
+// The allocation context the clone of this extra data is made in.
+const std::uint32_t kTextKeyMemoryContext = 0x3F;
+
 // Clones this object under its memory allocation context.
 NiObject* NiTextKeyExtraData::CreateClone(NiCloningProcess& a_cloning)
 {
-    AutoMemContext      context(0x3F);
+    AutoMemContext      context(kTextKeyMemoryContext);
     NiTextKeyExtraData* clone = new NiTextKeyExtraData();
     CopyMembers(clone, a_cloning);
     return clone;

@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "BSFadeNode_14e6850.h"
 
+// Keeps the time of the update and goes on with the pass of the node.
 void BSFadeNode::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)
 {
     if (!g_flag20d663c) {

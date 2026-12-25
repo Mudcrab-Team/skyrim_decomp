@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x109ee70 bhkSPCollisionObject::Unk_2C
 // CI hash: 0x109ee70 ?Unk_2C@bhkSPCollisionObject@@UEAAXXZ
-// kHavokScale, SetHavokTransform, column, translation, object, phantom: GUESS(low)
+// kHavokScale, SetHavokTransform, translation, object, phantom: GUESS(low)
 // Adapted bodies: none
 #include "bhkSPCollisionObject_109ee70.h"
 
@@ -14,20 +14,24 @@ const float kHavokScale = 0.0142875f;
 // Turns a rotation and a position of the game into a Havok transform; Havok keeps the columns of the rotation.
 inline void SetHavokTransform(hkTransform& a_out, NiTransform a_world)
 {
-    // The three columns of the rotation and the position, seen as floats.
-    float(*columns)[4] = reinterpret_cast<float(*)[4]>(&a_out);
-    for (int column = 0; column < 3; ++column) {
-        columns[column][0] = a_world.rotate.entry[0][column];
-        columns[column][1] = a_world.rotate.entry[1][column];
-        columns[column][2] = a_world.rotate.entry[2][column];
-        columns[column][3] = 0.0f;
-    }
+    a_out.basis.x.m128_f32[0] = a_world.rotate.entry[0][0];
+    a_out.basis.x.m128_f32[1] = a_world.rotate.entry[1][0];
+    a_out.basis.x.m128_f32[2] = a_world.rotate.entry[2][0];
+    a_out.basis.x.m128_f32[3] = 0.0f;
+    a_out.basis.y.m128_f32[0] = a_world.rotate.entry[0][1];
+    a_out.basis.y.m128_f32[1] = a_world.rotate.entry[1][1];
+    a_out.basis.y.m128_f32[2] = a_world.rotate.entry[2][1];
+    a_out.basis.y.m128_f32[3] = 0.0f;
+    a_out.basis.z.m128_f32[0] = a_world.rotate.entry[0][2];
+    a_out.basis.z.m128_f32[1] = a_world.rotate.entry[1][2];
+    a_out.basis.z.m128_f32[2] = a_world.rotate.entry[2][2];
+    a_out.basis.z.m128_f32[3] = 0.0f;
     __m128 translation;
     translation.m128_f32[0] = a_world.translate.x * kHavokScale;
     translation.m128_f32[1] = a_world.translate.y * kHavokScale;
     translation.m128_f32[2] = a_world.translate.z * kHavokScale;
     translation.m128_f32[3] = 0.0f;
-    reinterpret_cast<__m128*>(&a_out)[3] = translation;
+    a_out.origin = translation;
 }
 
 // Moves the phantom to where the scene object is.

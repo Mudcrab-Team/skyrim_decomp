@@ -23,17 +23,20 @@ constexpr std::uint32_t kPassBillboard = 0x5C000040;
 constexpr std::uint32_t kPassBillboardSloped = 0x5C000041;
 constexpr std::uint32_t kPassShadowMap = 0x5C00005C;
 
+// Whether the render mode is one of the first group of shadow map modes.
 inline bool IsShadowMapMode(std::uint32_t a_renderMode)
 {
     return a_renderMode >= 0x0C && a_renderMode <= 0x0F;
 }
 
+// Whether the render mode is one of the second group of shadow map modes.
 inline bool IsLocalShadowMapMode(std::uint32_t a_renderMode)
 {
     return a_renderMode >= 0x10 && a_renderMode <= 0x11;
 }
 }
 
+// Returns the passes that draw the grass in a render mode, and makes them when they are missing.
 BSShaderProperty::RenderPassArray* BSGrassShaderProperty::GetRenderPasses(BSGeometry* a_geometry, std::uint32_t a_renderMode, BSShaderAccumulator*)
 {
     RenderPassArray* passes = &renderPassList;
