@@ -4,9 +4,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // MovementPostUpdateArbiter: EXE_RTTI
-// IMovementState, movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/movement/MovementPostUpdateArbiter_121b540.h
+// IMovementState, IMovementState::~IMovementState, movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/movement/MovementPostUpdateArbiter_121b540.h
 // NiPoint3, ::operator=, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_rhs, g_zeroPoint331c458, IMovementState::~IMovementState, ::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
+// a_rhs, g_zeroPoint331c458, IMovementState::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
