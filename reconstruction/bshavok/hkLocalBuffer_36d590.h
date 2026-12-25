@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkLocalBuffer, CachedRBInitData: SYMBOLS(tesv-2013-map); the map lists the buffer of char[512] beside the script functions and the one of CachedRBInitData beside the animation graph
 // hkMemoryRouter, hkMemoryRouter::Stack, hkMemoryRouter::Temp, hkMemoryRouter::Heap, hkMemoryRouter::Debug, hkMemoryRouter::Solver, hkMemoryRouter::UserData: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetMemoryRouter, ReleaseStackArray, TakeStackArray, hkLocalBuffer::data, hkLocalBuffer::count, linearVelocity, angularVelocity, position, rotation, a_block, a_count: GUESS(low)
+// ReleaseStackArray, TakeStackArray, hkLocalBuffer::data, hkLocalBuffer::count, linearVelocity, angularVelocity, position, rotation, a_block, a_count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,17 +26,11 @@ struct hkMemoryRouter
 static_assert(offsetof(hkMemoryRouter, Heap) == 0x58, "hkMemoryRouter::Heap offset");
 static_assert(sizeof(hkMemoryRouter) == 0x78, "hkMemoryRouter size");
 
-// The calling thread's allocators.
-inline hkMemoryRouter& GetMemoryRouter()
-{
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-}
-
 // Takes an array from the calling thread's stack allocator; ReleaseStackArray gives it back.
 template <class T>
 inline T* TakeStackArray(std::int32_t a_count)
 {
-    hkLifoAllocator* const stack = &GetMemoryRouter().Stack;
+    hkLifoAllocator* const stack = &static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->Stack;
     const std::int32_t     bytes = (a_count * static_cast<std::int32_t>(sizeof(T)) + 0x7F) & ~0x7F;
     void* const            block = stack->Cur;
     void* const            next = static_cast<char*>(block) + bytes;
@@ -52,7 +46,7 @@ template <class T>
 inline void ReleaseStackArray(T* a_block, std::int32_t a_count)
 {
     const std::int32_t     bytes = (a_count * static_cast<std::int32_t>(sizeof(T)) + 0x7F) & ~0x7F;
-    hkLifoAllocator* const stack = &GetMemoryRouter().Stack;
+    hkLifoAllocator* const stack = &static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->Stack;
     const std::int32_t     aligned = (bytes + 0x0F) & ~0x0F;
     if (bytes <= stack->SlabSize && reinterpret_cast<char*>(a_block) + aligned == stack->Cur && stack->FirstNonLifoEnd != a_block) {
         stack->Cur = a_block;
