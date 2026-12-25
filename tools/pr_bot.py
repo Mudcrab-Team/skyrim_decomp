@@ -6640,9 +6640,14 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
+        # A replay can pin a tree whose verifier predates the optional recompare path.
+        script = self.tree / 'tools/verifier/attempt'
+        reuse = ['--reuse-local-object'] if script.is_file() and b'--reuse-local-object' in script.read_bytes() else []
+
         def attempt_once(task):
             try:
-                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py', '--no-advisory'],
+                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py',
+                                 '--no-advisory', *reuse],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
@@ -6699,10 +6704,10 @@ class Bot:
                     report_path = attempts[-1] / f'0x{rva:x}' / 'report.json'
                     report = json.loads(report_path.read_text())
                 except (IndexError, OSError, ValueError):
-                    out[rva] = 'fail'
-                    why[rva] = host_category(None)
-                    continue
-                out[rva] = 'pass' if report.get('result') == 'pass' else 'fail'
+                    raise HostFailure(f'verifier compare wrote no readable report ({tid_of(task)})') from None
+                if not isinstance(report, dict) or report.get('result') not in ('pass', 'fail'):
+                    raise HostFailure(f'verifier compare wrote no verdict ({tid_of(task)})')
+                out[rva] = report['result']
                 if out[rva] == 'fail':
                     why[rva] = host_category(report.get('reason') or 'differs')
                     retry = self.isolate_vftable_compare(task, info, fn, report)
