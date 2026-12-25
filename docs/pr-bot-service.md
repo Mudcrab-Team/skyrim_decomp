@@ -268,11 +268,12 @@ A bot ignores PRs opened by the account it runs under; another maintainer's bot 
 ### Early check
 
 Beside its slots the bot has one that is always open and looks at the PRs still waiting for a slot, one at a time and
-once per pushed head, plus once when main moves into a conflict with it. It checks what needs no compile and no review: conflicts with main, the linked claim, the
+once per pushed head, plus once when main moves into a conflict with it. It checks what needs no compare and no review: conflicts with main, the linked claim, the
 self-review, files out of scope, functions already on main, the limits per PR, and the header, lint and note rules. A PR
 without a finding is left alone and waits for its slot. On a finding the bot takes the claim, repairs the PR or posts its
 usual comment, and gives the claim back. The comment is the ordinary status comment, so the other bots read it too and do
-not repeat the check. It does not look at failed CI jobs; a normal slot does.
+not repeat the check. It does not look at failed CI jobs, nor at the source of a PR whose target rows the bot still has to
+publish; a normal slot does.
 
 ### Status board
 

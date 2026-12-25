@@ -155,6 +155,7 @@ class NoFindingTests(EarlyCheck):
         self.assertEqual((self.writes(), self.claims.log, self.w.compiled), ([], [], []))
         self.assertEqual(set(self.w.state(self.bot, 8).data), {'early'})  # a normal slot starts from nothing
         self.assertEqual(list((self.bot.work / 'early').rglob('*.json')), [])
+        self.assertFalse((self.bot.work / 'dry').exists())
         self.assertFalse(self.due(8))
         self.w.poll(self.bot)
         self.assertTrue(self.merged(8))
@@ -176,7 +177,51 @@ class NoFindingTests(EarlyCheck):
             state.drop(key)
 
 
+class UnpublishedRowTests(EarlyCheck):
+    """A PR may define functions whose target rows the bot publishes itself, on a normal slot."""
+
+    def setUp(self):
+        super().setUp()
+        self.published = {0x1000}
+        for patch in (mock.patch.object(ReplayBot, 'target_rvas', lambda bot: set(self.published)),
+                      mock.patch.object(ReplayBot, 'ensure_rows', lambda *a: self.published.add(0x2000))):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_a_missing_row_is_no_finding(self):
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        self.assertIn('nothing found', self.early(8))
+        self.assertEqual((self.w.sticky(8), self.published), ([], {0x1000}))
+
+    def test_an_answer_that_was_no_longer_needed_leaves_nothing_for_the_normal_slot(self):
+        self.w.make_pr(8, {unit_path(rva): unit(rva) for rva in (0x1000, 0x2000)})
+        pr = {**self.w.github.view(8), 'mergeable': 'CONFLICTING'}  # listed so, and mergeable when read again
+        with mock.patch.object(self.w.github, 'view', side_effect=[pr, self.w.github.view(8)]):
+            self.early(8)
+        self.assertEqual(set(self.w.state(self.bot, 8).data), {'early'})
+        self.assertEqual((self.w.sticky(8), self.claims.held), ([], set()))
+        self.w.poll(self.bot)
+        self.assertTrue(self.merged(8))
+        self.assertEqual({int(r) for r in self.w.state(self.bot, 8).get('decision')['verdicts']}, {0x1000, 0x2000})
+
+
 class FaultTests(EarlyCheck):
+    def test_a_failed_answer_leaves_no_saved_steps(self):
+        self.w.make_pr(8, NO_FUNCTIONS)
+        with mock.patch.object(ReplayBot, 'tell_rejection', side_effect=pr_bot.GhFailure('x', 'server')):
+            self.early(8)
+        self.assertEqual(set(self.w.state(self.bot, 8).data), {'early'})
+        self.assertEqual(self.claims.held, set())
+
+    def test_an_outage_on_one_head_is_not_tried_for_ever(self):
+        self.w.make_pr(8, NO_FUNCTIONS)
+        looks = 0
+        with mock.patch.object(ReplayBot, 'early_probe', side_effect=pr_bot.GhFailure('x', 'server')):
+            while self.due(8) and looks < 9:
+                self.early(8)
+                looks += 1
+        self.assertEqual(looks, pr_bot.EARLY_TRIES)
+
     def test_a_fault_in_the_answer_gives_the_claim_back_and_holds_no_other_pr_up(self):
         self.w.make_pr(8, NO_FUNCTIONS)
         with mock.patch.object(ReplayBot, 'early_answer', side_effect=pr_bot.Stop('disk full')):

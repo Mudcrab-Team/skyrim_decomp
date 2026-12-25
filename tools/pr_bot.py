@@ -3408,6 +3408,11 @@ class State:
             self._save()
         return value
 
+    def replace(self, data):
+        with self.lock:
+            self.data = dict(data)
+            self._save()
+
     def drop(self, key):
         with self.lock:
             if key in self.data:
@@ -3637,6 +3642,12 @@ class Bot:
         self.progress_cache_lock = threading.Lock()
         self.progress_cache = collections.OrderedDict()
         self.progress_tree_cache = {}
+
+    dry_folder = 'dry'  # where a dry run keeps its state; the early check has a folder of its own
+
+    @property
+    def state_dir(self):
+        return self.work / (self.dry_folder if self.dry_run else 'state')
 
     def tree_lock(self):
         with self.tree_locks_guard:
@@ -4980,7 +4991,7 @@ class Bot:
 
     def hold_for_self_review(self, pr, status, release=False, text=None):
         number, head = pr['number'], pr['headRefOid']
-        state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        state = State(self.state_dir, number, head)
         # A claim-first hold shares the self-review hold's state, sticky and recheck lane; only its text differs.
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
@@ -6919,7 +6930,7 @@ class Bot:
         A request is not repeated within PROBE_COOLDOWN unless `force`: every tick asks again for a head that
         has no run yet, and each request restarts the workflow.
         """
-        state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        state = State(self.state_dir, number, head)
         if not force and time.time() - (state.get('probe_at') or 0) < PROBE_COOLDOWN:
             return not state.get('probe_blocked')
         if not self.dry_run:
@@ -6989,7 +7000,7 @@ class Bot:
         """
         listed = self.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', '200', '--json',
                               'number,title,headRefName,headRefOid,author')
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         closed = []
         for probe in listed:
             named = PROBE_TITLE.fullmatch(probe['title'])
@@ -7375,9 +7386,9 @@ class Bot:
             self._ensure_clone()
             self._link_local()
         probe = copy.copy(self)
-        probe.work = self.work / 'early'
+        probe.dry_folder = 'early'
         probe.dry_run, probe.active_claim, probe.blocked_writes, probe.progress_by_tag = True, None, [], {}
-        state = State(probe.work / 'dry', pr['number'], pr['headRefOid'])
+        state = State(probe.state_dir, pr['number'], pr['headRefOid'])
         state.path.unlink(missing_ok=True)
         try:
             result = probe.process(pr)
@@ -7392,16 +7403,24 @@ class Bot:
         """Answer a head that `early_probe` found something on, as a normal slot would: repair it, or tell its author.
 
         Runs under a claim. It does not use the failure ledger of `attempt`: a fault here must not stop other PRs
-        from starting, and a normal slot meets the head again anyway.
+        from starting, and a normal slot meets the head again anyway. For the same reason a run that ends without an
+        answer leaves no saved steps behind: a normal slot would take over lists made before it published the rows.
         """
         with self.pr_lock(pr['number']) as mine:
-            if not mine or self.already_rejected(pr) or self.adopt_peer_sticky(
-                    pr, State(self.work / 'state', pr['number'], pr['headRefOid'])):
+            state = State(self.work / 'state', pr['number'], pr['headRefOid'])
+            if not mine or self.already_rejected(pr) or self.adopt_peer_sticky(pr, state):
                 return None
+            before, answered = dict(state.data), False
             try:
-                return self.process(pr)
+                result = self.process(pr)
+                answered = 'pr' in result  # a summary; a run that stopped early returns the saved steps
+                return result if answered else None
             except Rejected as exc:  # said on the PR and saved by `process`
+                answered = True
                 return dict(pr=pr['number'], head=pr['headRefOid'], blocked=str(exc), merge=False, verdicts={})
+            finally:
+                if not answered:
+                    state.replace(before)
 
     def session_fault_first(self, number):
         """Refuse a session run of another PR while the last one failed on a fault and is still open at that head."""
@@ -7491,7 +7510,7 @@ class Bot:
         bot's backoff.
         """
         number, head = pr['number'], pr['headRefOid']
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         with self.pr_lock(number) as mine:
             if not mine:
                 return None
@@ -7610,7 +7629,7 @@ class Bot:
 
     def _process(self, pr, base=None):
         number, head = pr['number'], pr['headRefOid']
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         state = State(directory, number, head)
         leak_policy = self.leak_policy
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
@@ -7712,7 +7731,11 @@ class Bot:
             state.set('summary', summary)
             self.mark_done(state)
             return summary
-        if not self.early_only:  # it publishes to main, which a head with a finding does not need yet
+        if self.early_only:
+            # A normal slot publishes missing rows to main first; without them a correct header looks like a typo.
+            if {r for rs in self.unit_claims(files).values() for r in rs} - self.target_rvas():
+                return state.data
+        else:
             self.ensure_rows(number, head, files, state)
         units = state.once('units', lambda: self.units(files))
         state.once('dropped_claims', lambda: self.dropped_claims(files))
@@ -10768,6 +10791,7 @@ MERGE_LANE_FINAL = frozenset({'fail:review'})
 
 # What the early check may answer when the head ends blocked; any other outcome is left to a normal slot.
 EARLY_BLOCKS = frozenset({'conflict', 'self-review', 'scope'})
+EARLY_TRIES = 3  # early checks of one head that a GitHub failure may cut short
 
 
 def merge_ready(state, pr, maintainers):
@@ -11132,6 +11156,7 @@ def early_check(slots, gh, pr):
     def seen(**values):
         # Read again: the check itself may have written this head's state.
         State(slot.work / 'state', number, head).set('early', {**values, 'at': time.time()})
+    tries = (state.get('early') or {}).get('tries', 0) + 1
     found = 'conflict' if pr.get('mergeable') == 'CONFLICTING' else (state.get('early') or {}).get('found')
     try:
         if slot.adopt_peer_sticky(pr, state):
@@ -11162,8 +11187,8 @@ def early_check(slots, gh, pr):
         seen(done=True, found=found)
         print(f'{stamp()} poll: early check: {exc}', flush=True)
     except GhFailure as exc:
-        if not is_transient_gh_failure(exc):
-            seen(done=True, found=found)  # the same call would fail again on every tick and hold up the whole bot
+        # A call that keeps failing for this head would hold up the whole bot again after every backoff.
+        seen(done=not is_transient_gh_failure(exc) or tries >= EARLY_TRIES, found=found, tries=tries)
         delay = gh.failed(exc)
         print(f'{stamp()} pr {number}: early check: gh failed ({exc}); GitHub calls back off for {delay:.0f}s',
               file=sys.stderr, flush=True)
