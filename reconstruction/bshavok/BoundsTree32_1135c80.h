@@ -6,7 +6,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 struct TreeNode32
 {

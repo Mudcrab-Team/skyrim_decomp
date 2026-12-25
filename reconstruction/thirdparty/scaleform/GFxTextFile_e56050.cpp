@@ -16,8 +16,8 @@ void GFxTextFile::Load(const GString& a_path, GFileOpener* a_opener)
         if (length) {
             text = static_cast<char*>(g_globalHeap->Alloc(length + 2, nullptr));
             file.file->Read(text, length);
-            text[length + 1] = '\0';
-            text[length] = '\0';
+            text[length + 1] = 0;
+            text[length] = 0;
         }
     }
 }

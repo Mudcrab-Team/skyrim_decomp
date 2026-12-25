@@ -14,7 +14,7 @@ char* StringReader::ReadString()
     if (length > 0) {
         char* text = static_cast<char*>(AllocateBlock(GetMemoryRouter().heap, length + 1));
         stream.Read(text, length);
-        text[length] = '\0';
+        text[length] = 0;
         strings.PushValue(text);
         return text;
     }
