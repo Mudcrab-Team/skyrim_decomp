@@ -19,6 +19,7 @@ bool BSTArray_71fb50<DebugDataEntry_71fb50, BSTArrayHeapAllocator_71fb50>::SetSi
             size = 0;
         }
     } else if (aiNewSize == size) {
+        // NOTE: original sets the result again when the size stays the same; it is already true here.
         ok = true;
     } else {
         if (aiNewSize > capacity) {

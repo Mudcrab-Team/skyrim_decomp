@@ -21,6 +21,7 @@ bool NiBoolKey_f8fe00::GenInterp(float fTime, NiBoolKey_f8fe00* pkKeys, KeyType 
         uiIndex = 0;
     }
     std::uint32_t uiNext = uiIndex + 1;
+    // NOTE: original leaves this at 0 when there is no later key, and the ratio is then computed from it.
     float fNextTime = 0.0f;
     while (uiNext < uiNumKeys) {
         fNextTime = GetKeyAt(pkKeys, uiNext, ucSize)->GetTime();

@@ -16,132 +16,132 @@ ShaderMacro_158d770* Function158d770(std::uint32_t flags, ShaderMacro_158d770* m
     if (flags & 0x1) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1ae9c68;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x2) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1a74408;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x4) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b506d8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x8) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b4f668;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x10) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b380f0;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x20) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b506e8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x40) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50700;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x80) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50708;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x100) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50718;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x400) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50720;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x800) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50730;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x1000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50740;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x2000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50750;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x4000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50760;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x8000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50768;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x10000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50778;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x20000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b4f6e8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x40000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50784;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x80000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50790;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x100000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b507a8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x200000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b507c0;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x400000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b507d8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x800000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b507e8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x1000000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b507f8;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x2000000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50808;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     if (flags & 0x4000000) {
         ShaderMacro_158d770& macro = macros[count++];
         macro.name = g_text1b50818;
-        macro.definition = g_text1b58020;
+        macro.definition = g_emptyText1b58020;
     }
     macros[count].name = nullptr;
     macros[count].definition = nullptr;

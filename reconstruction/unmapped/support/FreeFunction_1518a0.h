@@ -40,6 +40,7 @@ struct EntryList_1518a0
 };
 
 // Returns the number rounded down to a whole one; it must fit in 32 bits.
+// NOTE: original rounds with the step for negative numbers in place, although Function1518a0 passes none.
 inline float Floor_1518a0(float value)
 {
     const float whole = static_cast<float>(static_cast<std::int32_t>(value));
