@@ -1,17 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; Fallout 4 symbol file names; through ActiveEffectFactory_5d0880.h, names from a sibling reconstruction).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; Fallout 4 symbol file names).
 // Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ParalysisEffect, ParalysisEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24); declared static, as the compared code reads the target straight from the first argument
-// ActiveEffectFactory, CheckTargetArgs, pTarget: from ActiveEffectFactory_5d0880.h, labelled there
-// ValueModifierEffect, ValueModifierEffect::CheckTarget: from ValueModifierEffect_5e6dd0.h, labelled there
-// a_args: GUESS(low)
+// ActiveEffectFactory, CheckTargetArgs, ValueModifierEffect, ValueModifierEffect::CheckTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in skyrim/magic/ValueModifierEffect_5e6fc0.h
+// CheckTargetArgs::target, a_args: GUESS(low)
 // MagicTarget, MagicTarget::GetOwnerActor: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/magic/MagicTarget_5d26e0.h
 // Actor, Actor::IsInRagdollState, ActorState1, actorState1, lifeState, ACTOR_LIFE_STATE, boolBits: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the words at 0xc8 and 0xe8
 // Character, Character::Function6cc970: GUESS(low); the name used by skyrim_shared/actors/Character_6cc970.h
 // Actor::IsParalyzed, CanParalyze, kParalyzedBit, unk000, unk0CC: GUESS(low)
 #pragma once
-
-#include "ParalysisEffect_5d9b80.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -63,5 +60,25 @@ public:
     bool Function6cc970();  // compared callee: 0x6cc970
 };
 
+struct ActiveEffectFactory
+{
+    struct CheckTargetArgs
+    {
+        MagicTarget* target;  // 00
+    };
+};
+
+class ValueModifierEffect
+{
+public:
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& a_args);  // compared callee: 0x5e6fc0
+};
+
 // True when the target's owner actor can be paralyzed.
 inline bool CanParalyze(MagicTarget* a_target);
+
+class ParalysisEffect
+{
+public:
+    static bool ShouldApply(ActiveEffectFactory::CheckTargetArgs& a_args);  // compared: 0x5d9d90
+};

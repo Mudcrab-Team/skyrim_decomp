@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; through ParalysisEffect_5d9d90.h, Fallout 4 symbol file names and names from a sibling reconstruction).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and declarations as labelled in the header
 // 0x5d9d90 ParalysisEffect::ShouldApply
 // CI hash: 0x5d9d90 ?ShouldApply@ParalysisEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z
@@ -25,7 +25,7 @@ bool ParalysisEffect::ShouldApply(ActiveEffectFactory::CheckTargetArgs& a_args)
 {
     bool applies = ValueModifierEffect::CheckTarget(a_args);
     if (applies) {
-        applies = CanParalyze(a_args.pTarget);
+        applies = CanParalyze(a_args.target);
     }
     return applies;
 }

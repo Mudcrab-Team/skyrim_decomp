@@ -1,22 +1,17 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; sibling symbol-file names; through ActiveEffectFactory_5d0880.h, names from a sibling reconstruction; a sibling body named below, found by the origin check after drafting).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; community class declarations, stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_f_f4.cpp:56 (similar body: ActiveEffect::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Base form: local stand-ins (no ancestor has a shared header).
 // ValueModifierEffect, ValueModifierEffect::OnAdd, ValueModifierEffect::Update, ValueModifierEffect::IsCausingHealthDamage, ValueModifierEffect::GetAllowMultipleCastingSourceStacking, ValueModifierEffect::ClearTargetImpl, ValueModifierEffect::~ValueModifierEffect, ValueModifierEffect::Start, ValueModifierEffect::Finish, ValueModifierEffect::CheckCustomSkillUseConditions, ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::SetActorValue, ValueModifierEffect::ShouldModifyOnStart, ValueModifierEffect::ModifyOnStart, ValueModifierEffect::ShouldModifyOnUpdate, ValueModifierEffect::ModifyOnUpdate, ValueModifierEffect::ShouldModifyOnFinish, ValueModifierEffect::ModifyOnFinish, ValueModifierEffect::ModifyActorValue, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, MagicTarget, MagicItem, Actor, TESObjectREFR, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueModifierEffect::Constructor: CRASHLOGGER_PDB(59818@2026.10.24)
 // Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value: GUESS(low); member offsets read from the listing.
-// ActiveEffect::operator new, a_size: GUESS(low); written after the calls in the functions that create an effect
-// ValueModifierEffect::CheckTarget: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
 // ActiveEffect::Constructor: GUESS(low); base constructor called with the same three arguments, prototype from the listing.
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include "../../bscore/MemoryManager.h"
 #include "../../generated/crashlogger_pdb/types/ActorValue.h"
-#include "ActiveEffectFactory_5d0880.h"
 
 class MagicTarget;
 class MagicItem;
@@ -74,9 +69,6 @@ public:
     virtual bool CanFinish();  // 16
     virtual bool CheckCustomSkillUseConditions() const;  // 17
     virtual float GetCustomSkillUseMagnitudeMultiplier(float a_mult) const;  // 18
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
     std::uint64_t unknown08_q[14];
     float magnitude;              // 78
     std::uint32_t unk7C;          // 7C
@@ -107,8 +99,6 @@ public:
     virtual bool ShouldModifyOnFinish() const;  // 1E
     virtual void ModifyOnFinish(Actor* a_caster, Actor* a_target, float a_value);  // 1F
     virtual void ModifyActorValue(Actor* a_actor, float a_value, ActorValue a_actorValue);  // 20
-
-    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& a_args);  // compared: 0x5e6fc0
 
     ActorValue actorValue;  // 90
     float value;            // 94
