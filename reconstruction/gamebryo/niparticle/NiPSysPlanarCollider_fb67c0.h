@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysColliderManager, NiPSysSpawnModifier, NiPSysCollider, NiPSysPlanarCollider: EXE_RTTI
 // m_fBounce, m_bSpawnOnCollide, m_bDieOnCollide, m_pkSpawnModifier, m_kCollisionPoint, m_fCollisionTime, m_pkManager, m_spNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Resolve, a_time, a_collisionTime, a_deltaTime, a_index, a_data, Func38_140D287E0, a_positions, a_normals, a_colors, unk40, planeNormal, unk7C: GUESS(low)
+// Resolve, a_time, a_collisionTime, a_deltaTime, a_index, a_data, a_positions, a_normals, a_colors, unk40, planeNormal, unk7C: GUESS(low)
 // Func38_140D287E0: the merged NiPSysCollider_fc1f30.h has this placeholder name for the slot, from CrashLogger
+// Func38_140D287E0: CRASHLOGGER_PDB(59818@2026.10.24); a placeholder name there
 #pragma once
 
 #include "gamebryo/niparticle/NiPSysEmitter_fa03b0.h"

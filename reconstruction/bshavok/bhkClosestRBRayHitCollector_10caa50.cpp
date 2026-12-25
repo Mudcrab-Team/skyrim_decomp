@@ -27,7 +27,7 @@ inline const hkpRigidBody* GetRigidBody(const hkpCollidable* a_collidable)
 // Passes a hit on only if the shape hit belongs to a rigid body.
 void bhkClosestRBRayHitCollector::AddRayHit(const hkpCdBody& body, const hkpShapeRayCastCollectorOutput& hit)
 {
-    // The root is looked up twice; only the second result is used.
+    // The root is looked up twice: once for the null test and once for its owner.
     if (body.GetRootCollidable() && GetRigidBody(body.GetRootCollidable())) {
         hkpClosestRayHitCollector::AddRayHit(body, hit);
     }

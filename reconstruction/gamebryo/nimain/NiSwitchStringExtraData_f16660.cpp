@@ -93,6 +93,8 @@ NiObject* NiSwitchStringExtraData::CreateClone(NiCloningProcess& a_cloning)
     return clone;
 }
 
+// Makes a list with copies of the strings.
+// NOTE: original does not clear the number of strings, which SetValue reads first.
 NiSwitchStringExtraData::NiSwitchStringExtraData(std::uint32_t a_size, const char** a_data, std::int32_t a_index)
 {
     m_ppcData = nullptr;

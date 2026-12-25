@@ -5,6 +5,7 @@
 // hkpShapePhantom, hkpCharacterProxy, shapePhantom, hkpEntityListener, hkpPhantomListener, up, ahkpCharacterProxy, bhkCharacterProxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryRouter: CRASHLOGGER_PDB(59818@2026.10.24)
 // TlsGetValue, a_slot, heap58, g_hkMemoryRouterTlsSlot, unk34, unk38, unk40, unk50, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, a_storage, a_info, unkA0, unkF0, a_size, router, object, unkF8, a_cinfo, a_created, a_ptr, operator new, operator delete: GUESS(low)
+// GetCinfo, removeReference: GUESS(low); the CrashLogger PDB has a placeholder name of bhkCharacterProxy for the callee at 0xb9cde0
 #pragma once
 
 #include <cfloat>

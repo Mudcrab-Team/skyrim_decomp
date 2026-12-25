@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiUVData: EXE_RTTI
 // m_uiNumUOffsetKeys, m_pkUOffsetKeys, m_eUOffsetType, m_uiNumVOffsetKeys, m_pkVOffsetKeys, m_eVOffsetType, m_uiNumUTilingKeys, m_pkUTilingKeys, m_eUTilingType, m_uiNumVTilingKeys, m_pkVTilingKeys, m_eVTilingType, m_fLastUOffset, m_fLastVOffset, m_fLastUTiling, m_fLastVTiling, m_ucUOffsetSize, m_ucVOffsetSize, m_ucUTilingSize, m_ucVTilingSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ReplaceUOffsetAnim, ReplaceVOffsetAnim, ReplaceUTilingAnim, ReplaceVTilingAnim: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ReplaceUOffsetAnim, ReplaceVOffsetAnim, ReplaceUTilingAnim, ReplaceVTilingAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_stream, a_keys, a_numKeys, a_type: GUESS(low)
 #pragma once
 

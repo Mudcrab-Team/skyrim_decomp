@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCompressedMeshShapeData, hkpCompressedMeshShape, bhkCompressedMeshShape, a_out, materialID, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk44, unk120, bhkCompressedMeshShapeCinfo, a_storage, a_created, Function1082fb0, operator new, operator delete: GUESS(low)
-// Function1082fb0: the merged Unlock1082fb0.h declares it for a class of its own; the common owner is not known
+// Function1082fb0: the merged Unlock1082fb0.h declares it for a class of its own; the CrashLogger PDB places it on bhkShape
 #pragma once
 
 #include "bshavok/bhkCapsuleShape_1088490.h"

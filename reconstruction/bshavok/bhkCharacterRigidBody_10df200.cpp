@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
-// 0x10df200 bhkCharacterRigidBody_10df200::Unk_2F
-// CI hash: 0x10df200 ?Unk_2F@bhkCharacterRigidBody_10df200@@UEAAPEAUbhkCinfo@@AEA_N@Z
+// 0x10df200 bhkCharacterRigidBody::Unk_2F
+// CI hash: 0x10df200 ?Unk_2F@bhkCharacterRigidBody@@UEAAPEAUbhkCinfo@@AEA_N@Z
 // kCharacterMemoryContext, kScrapAlignment, context, missing, storage, info: GUESS(low)
 #include "bhkCharacterRigidBody_10df200.h"
 
@@ -17,7 +17,7 @@ const std::uint32_t kCharacterMemoryContext = 0x36;
 const std::size_t kScrapAlignment = 16;
 
 // Returns the stored construction data; missing data is created with Havok's defaults.
-bhkCinfo* bhkCharacterRigidBody_10df200::Unk_2F(bool& a_created)
+bhkCinfo* bhkCharacterRigidBody::Unk_2F(bool& a_created)
 {
     AutoMemContext context(kCharacterMemoryContext);
 
@@ -25,7 +25,7 @@ bhkCinfo* bhkCharacterRigidBody_10df200::Unk_2F(bool& a_created)
     a_created = missing;
     if (missing) {
         void* storage = GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(sizeof(bhkCharacterRigidBodyCinfo), kScrapAlignment);
-        hkSerializableCinfo_10df200* info = new (storage) bhkCharacterRigidBodyCinfo;
+        hkSerializableCinfo* info = new (storage) bhkCharacterRigidBodyCinfo;
         cinfo = reinterpret_cast<bhkCinfo*>(info);
     }
     return cinfo;

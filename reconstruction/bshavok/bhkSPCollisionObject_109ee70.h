@@ -5,7 +5,8 @@
 // NiMatrix3, NiTransform, NiUpdateData, NiAVObject, NiCollisionObject, a_object, Update, a_data, Unk_27, Unk_28, Unk_29, sceneObject, bhkNiCollisionObject, Unk_2A, bhkPCollisionObject, bhkSPCollisionObject, entry, time, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RecalculateWorldTransform: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSceneObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// sub_140DE09A0, a_transform: GUESS(low)
+// sub_140DE09A0: CRASHLOGGER_PDB(59818@2026.10.24); a placeholder name there
+// a_transform: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 // bhkSimpleShapePhantom: the merged bhkSimpleShapePhantom_1087940.h has the classes between it and bhkWorldObject; its headers cannot be used beside bhkRigidBody.h
 #pragma once

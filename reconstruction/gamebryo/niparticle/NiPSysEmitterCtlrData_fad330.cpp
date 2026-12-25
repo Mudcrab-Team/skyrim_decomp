@@ -34,6 +34,8 @@ inline void NiPSysEmitterCtlrData::ReplaceBirthRateAnim(NiAnimationKey* a_keys, 
     }
 }
 
+// Takes the keys of the on/off switch over.
+// NOTE: original deletes the old keys through the unshifted key type and keeps the key type when there are no new keys.
 inline void NiPSysEmitterCtlrData::ReplaceEmitterActiveAnim(NiAnimationKey* a_keys, std::uint32_t a_numKeys, std::int32_t a_type)
 {
     if (m_pkEmitterActiveKeys) {
