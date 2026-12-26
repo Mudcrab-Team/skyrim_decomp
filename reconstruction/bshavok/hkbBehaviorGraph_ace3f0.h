@@ -15,12 +15,11 @@
 class hkbBehaviorGraph : public hkReferencedObject
 {
 public:
-    hkbNode*            CloneNode(hkbNode* a_node);
-    hkReferencedObject* GetInstance(hkbNode* a_node);
-    void                RemoveClone(hkbNode* a_node);
+    hkbNode* CloneNode(hkbNode* a_node);
+    void     RemoveClone(hkbNode* a_node);
 
-    std::uint8_t  unk10[0xD0];   // 10
-    hkPointerMap* nodeToClone;   // E0
-    hkPointerMap* cloneToNode;   // E8
+    std::uint8_t  unk10[0xD0];      // 10
+    hkPointerMap* nodeToClone;      // E0
+    hkPointerMap* cloneToNode;      // E8
     hkPointerMap* listenerToClone;  // F0
 };
