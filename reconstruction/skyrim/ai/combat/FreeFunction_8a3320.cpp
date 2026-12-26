@@ -3,28 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover, CombatCoverSearch, coverSearch, GetGoalPosition, Finish: from the included headers, labelled there
 // Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C: from gamebryo/nimain/Owner8141b0.h, labelled there
-// SearchOf, a_search, a_position, search, kGoalState: GUESS(low)
+// a_position, search: GUESS(low)
+// SearchOf, kGoalState: from FreeFunction_8a3320.h, labelled there
 // Adapted bodies: adapted from this project's reconstruction of 0x88c3c0; the body is the template's in CombatNavmeshSearchT.h.
 // 0x8a3320 CombatNavmeshSearchT<CombatPathingGoalPolicyFindHideCover, CombatPathingSearchPolicyStandard>::Finish
 // 0x8d2530 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>::Finish
 // CI hash: 0x8a3320 ?Finish@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@UEAA_NXZ
 // CI hash: 0x8d2530 ?Finish@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@UEAA_NXZ
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-#include "CombatPathingGoalPolicyRetreat.h"
-#include "gamebryo/nimain/Owner8141b0.h"
-
-namespace
-{
-// The state in which the search holds a goal position.
-const std::uint32_t kGoalState = 0x10;
-
-// Both policies point to a CombatCoverSearch. The members read here are reconstructed on Owner8141b0, the class of
-// the function at 0x8141b0, so the object is used through it.
-Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search)
-{
-    return reinterpret_cast<Owner8141b0*>(a_search.get());
-}
-}
+#include "FreeFunction_8a3320.h"
 
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindHideCover::GetGoalPosition(NiPoint3& a_position) const
