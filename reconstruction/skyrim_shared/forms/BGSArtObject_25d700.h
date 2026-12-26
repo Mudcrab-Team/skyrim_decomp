@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSArtObject, TESBoundObject, TESObject, TESForm, BaseFormComponent, TESModelTextureSwap, TESModel: EXE_RTTI
-// BGSArtObject::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk20, unk68: GUESS(low)
+// TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSArtObject::data_raw: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk08, unk20: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -60,9 +60,9 @@ class BGSArtObject : public TESBoundObject, public TESModelTextureSwap
 {
 public:
     BGSArtObject();
-    ~BGSArtObject() override;
+    ~BGSArtObject() override { ClearData(); }  // inline here because the compared function contains it
 
     // 68
-    std::uint64_t unk68;
+    std::uint32_t data_raw;
 };
 static_assert(0x70 == sizeof(BGSArtObject), "the art object takes 0x70 bytes");

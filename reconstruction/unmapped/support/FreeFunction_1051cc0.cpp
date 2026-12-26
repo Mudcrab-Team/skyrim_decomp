@@ -1,21 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
-// 0x1051cc0 Function1051cc0
+// Source exposure: mixed (community declarations; names from the 2013 Skyrim map; the pinned image listing).
+// Code origin: original; written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x1051cc0 bhkUtilFunctions::FindhkpShapeCollection
+// CI hash: 0x1051cc0 ?FindhkpShapeCollection@bhkUtilFunctions@@YAPEBVhkpShapeCollection@@PEBVhkpCdBody@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1051cc0.h"
 
-// Resolves the active node, checks its inner kind tag, and adjusts the returned interface pointer.
-void* Function1051cc0(Node1051cc0* self)
+// Returns the shapes behind the search tree of a body, or of the body that a child shape belongs to; null when its shape is no such tree.
+const hkpShapeCollection* bhkUtilFunctions::FindhkpShapeCollection(const hkpCdBody* a_body)
 {
-    Node1051cc0* node = self->alt == nullptr ? self : self->alt;
-    if (node != nullptr) {
-        Inner1051cc0* inner = node->inner;
-        if (inner->kind == 8 || inner->kind == 10) {
-            void* sub = inner->GetSub();
-            if (sub != nullptr) {
-                return static_cast<std::uint8_t*>(sub) - 0x20;
-            }
+    const hkpCdBody* body = !a_body->parent ? a_body : a_body->parent;
+    if (body) {
+        const hkpShape* shape = body->shape;
+        if (shape->type == hkpShapeType::kBVTree || shape->type == hkpShapeType::kMOPP) {
+            return static_cast<const hkpShapeCollection*>(shape->GetContainer());
         }
     }
     return nullptr;

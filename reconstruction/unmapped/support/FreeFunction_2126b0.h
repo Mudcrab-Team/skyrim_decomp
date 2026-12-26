@@ -1,27 +1,30 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations through gamebryo/nimain/NiQuatTransform.h).
 // Code origin: original reconstruction from the pinned image listing.
-// Function2126b0, Input2126b0, Point2126b0, Options2126b0, reserved, id, position, x, y, z, values, g_options2126b0, Submit2126b0: GUESS(low)
+// BGSPrimitive: CRASHLOGGER_PDB(59818@2026.10.24); the callee makes the derived classes BGSPrimitiveBox, BGSPrimitiveSphere, BGSPrimitivePlane and BGSPrimitiveLine
+// NiPoint3, NiColorA, g_opaqueBlack20ceee0: from gamebryo/nimain/NiQuatTransform.h, labelled there
+// BGSPrimitive::type, BGSPrimitive::bounds: GUESS(low); the merged BGSPrimitiveSphere_2137f0.h has the same bounds
+// CreatePrimitive_212710, ClonePrimitive_2126b0, a_type, a_bounds, a_color, a_source, bounds, color: GUESS(low)
 #pragma once
 
-struct Point2126b0 {
-    float x, y, z;
+#include <cstddef>
+#include <cstdint>
 
-    Point2126b0(const Point2126b0& other)
-        : x(other.x), y(other.y), z(other.z) {}
+#include "gamebryo/nimain/NiQuatTransform.h"
+
+// A simple shape drawn or tested in place of a model, such as the area of a trigger.
+class BGSPrimitive
+{
+public:
+    virtual ~BGSPrimitive();  // 00
+
+    std::uint32_t type;    // 08; 1 box, 2 sphere, 3 plane, 4 line
+    NiPoint3      bounds;  // 0C
 };
+static_assert(offsetof(BGSPrimitive, bounds) == 0x0C, "BGSPrimitive::bounds offset");
+static_assert(sizeof(BGSPrimitive) == 0x18, "the size the callee requests for each shape");
 
-struct Input2126b0 {
-    void* reserved;
-    unsigned id;
-    Point2126b0 position;
-};
+// Makes a primitive of the class that belongs to the type.
+BGSPrimitive* CreatePrimitive_212710(std::uint32_t a_type, const NiPoint3& a_bounds, const NiColorA& a_color);  // declared only
 
-struct Options2126b0 {
-    float values[4];
-};
-
-extern "C" const Options2126b0 g_options2126b0;
-extern "C" void* Submit2126b0(unsigned id, Point2126b0* position, Options2126b0* options);
-
-void* Function2126b0(const Input2126b0* input);
+BGSPrimitive* ClonePrimitive_2126b0(const BGSPrimitive* a_source);  // compared: 0x2126b0
