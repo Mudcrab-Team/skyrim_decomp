@@ -250,6 +250,12 @@ class RunnerConfig(unittest.TestCase):
         with self.assertRaisesRegex(runners.RunnerError, 'toolset 19.00.24247 not installed: no configured runner host '
                                                          'has a toolchain for compiler 19.00.24247'):
             runners.for_toolset(cfg, one, '19.00.24247')
+        # a setup command is named only for a compiler `contrib.py setup` can install
+        with self.assertRaises(runners.RunnerError) as other:
+            runners.for_toolset(cfg, one, '19.00.24247')
+        self.assertNotIn('setup --toolchain', str(other.exception))
+        with self.assertRaisesRegex(runners.RunnerError, 'setup --toolchain vs2005 --accept-vs2005-license'):
+            runners.for_toolset(cfg, one, '14.00.50727')
 
     def test_the_ci_host_decides_for_itself(self):
         self.assertTrue(runners.supports({'backend': 'ci-hash'}, '19.00.23918'))
