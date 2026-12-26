@@ -374,6 +374,11 @@ class LintTests(unittest.TestCase):
         for outside in ('0xc52caf', '0xc53b16'):
             self.assert_problem('Havok quaternion packing range',
                                 source=fpfast.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
+        inside = fpfast.replace('0x1000 Widget::Get', '0xc52cb0 Widget::Get')
+        self.assert_problem('Havok quaternion packing range', source=inside + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        # Windows opens the recipe under any spelling of its name.
+        self.assert_problem('Havok quaternion packing range', source=fpfast.replace('msvc-19', 'MSVC-19'))
+        self.assert_problem('recorded libraries only', source=update1.replace('msvc-19', 'MSVC-19'))
         # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
         (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
         vs2005 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json\n#include', 1)

@@ -94,7 +94,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
-from rva_headers import UPDATE1_HAVOK_RANGE, XAPOBASE_RANGE, claimed_rvas  # noqa: E402
+from rva_headers import UPDATE1_HAVOK_RANGE, UPDATE1_HAVOK_RECIPES, XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -1221,7 +1221,7 @@ def free_function_header_problems(blob, name, header):
 
 # Recipes admitted for one range of the image only: the start of their file names, the range and what it is.
 RANGE_RECIPES = (('msvc-14.00.50727-', XAPOBASE_RANGE, 'XAPOBase'),
-                 ('msvc-19.00.23506-o2-fpfast', UPDATE1_HAVOK_RANGE, 'Havok quaternion packing'))
+                 (UPDATE1_HAVOK_RECIPES, UPDATE1_HAVOK_RANGE, 'Havok quaternion packing'))
 
 
 def recipe_range_problems(root, name, area, cls, cpp_text=None):
@@ -1234,7 +1234,8 @@ def recipe_range_problems(root, name, area, cls, cpp_text=None):
         return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
     cpp = read(files[0]) if cpp_text is None else cpp_text
     built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
-    rule = next((r for r in RANGE_RECIPES if built_with and f'/{r[0]}' in built_with[0]), None)
+    # In lower case: Windows opens the recipe under any spelling of its name.
+    rule = next((r for r in RANGE_RECIPES if built_with and f'/{r[0]}' in built_with[0].lower()), None)
     if rule is None:
         return []
     recipes, admitted, what = rule
@@ -1342,8 +1343,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                             'leave it out for the default recipe')
         # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
         built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
-        if (built_with and '/msvc-19.00.23506-' in built_with[0]
-                and '/msvc-19.00.23506-o2-fpfast' not in built_with[0]
+        if (built_with and '/msvc-19.00.23506-' in built_with[0].lower()
+                and f'/{UPDATE1_HAVOK_RECIPES}' not in built_with[0].lower()
                 and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
             problems.append(f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
                             'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
