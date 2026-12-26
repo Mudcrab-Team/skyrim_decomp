@@ -8,14 +8,7 @@
 // lastPosition, lastFrameSpringVelocity, dampeningOffset, firstPersonCameraObj, firstPersonFOVControl, sittingRotation, currentPitchOffset, targetPitchOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, transitionFrom, transitionTo, horseRefHandle, horseCurrentDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ThirdPersonState, applyOffsets, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458: from ThirdPersonState_8fd210.h, labelled there
-// Acquire, Release: from bscore/BSTSmartPointer_194880.h, labelled there
-// NiAVObject: from gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h, labelled there
-// NiNode: from gamebryo/nimain/NiNode_1745e80.h, labelled there
-// NiMatrix3: from gamebryo/nimain/NiMatrix3_edd880.h, labelled there
-// TESCamera, SetState, BSTPoint2, BSTPoint3, x, y, g_zeroPoint2: from TESCamera_558c80.h; BSTSmartPointer, get, _ptr, a_rhs: from bscore/BSTSmartPointer_194880.h; labelled there
-// BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// ThirdPersonState, applyOffsets, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458, Acquire, Release, NiAVObject, NiNode, NiMatrix3, TESCamera, SetState, BSTPoint2, BSTPoint3, x, y, g_zeroPoint2, BSTSmartPointer, get, _ptr, a_rhs, BSSoundHandle, AutoMemContext: from ThirdPersonState_8fd210.h, bscore/BSTSmartPointer_194880.h, gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h, gamebryo/nimain/NiNode_1745e80.h, gamebryo/nimain/NiMatrix3_edd880.h, TESCamera_558c80.h, bsaudio/BSSoundHandle_164a40.h and bscore/AutoMemContext.h, labelled there
 // furnitureYaw, savedAutoVanityMode, togglePressed: GUESS(low); named as in the accepted FurnitureCameraState_8f6630.h and FirstPersonState_8f54b0.h beside this one
 // AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, old, a_camera, a_id, g_identityMatrix20ced98: GUESS(low)
 // unk6C, unk70, unk7C, unk80, unk84, unk88, unk89, unk8A, unk8B, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk3D, unk44, unk48, unk4C, unkF0, unkEC, unkF1, unkF4, unkF8, unkFC, unk104, unk10C, a_rhs: GUESS(low); offset, size and starting value observed in the constructor
