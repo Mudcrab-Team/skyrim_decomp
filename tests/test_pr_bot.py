@@ -842,7 +842,8 @@ class ProcessTests(unittest.TestCase):
         bot.gh_json = lambda *a: {'id': 99, 'headRefOid': HEAD, 'state': 'OPEN', 'mergeable': 'UNKNOWN'}
         with mock.patch.object(pr_bot.time, 'sleep') as sleep, self.assertRaises(pr_bot.Waiting):
             bot.attempt(PR)
-        self.assertEqual(sleep.call_args_list, [mock.call(1), mock.call(2)])
+        # subprocess polls a slow child through the same time.sleep, in steps of at most 0.05 s.
+        self.assertEqual([c.args[0] for c in sleep.call_args_list if c.args[0] >= 1], [1, 2])
         state = pr_bot.State(bot.state_dir, PR['number'], HEAD)
         self.assertTrue(state.get('failure')['waiting'])
         self.assertFalse(pr_bot.on_fault(state))
