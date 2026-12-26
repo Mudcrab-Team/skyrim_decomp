@@ -9654,7 +9654,13 @@ class Bot:
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
         import claims
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
-        return claims.sweep(self.github_issues(), claims.git_json(self.tree, 'origin/main'))
+        gh = self.github_issues()
+        result = claims.sweep(gh, claims.git_json(self.tree, 'origin/main'))
+        # After the sweep, so that a claim it has just closed releases its draft in the same pass.
+        drafts = claims.close_idle_drafts(gh)
+        if drafts:
+            print(f'{stamp()} closed idle drafts: ' + ', '.join(f'#{n}' for n in drafts), flush=True)
+        return result
 
     def refresh_rendering(self):
         """Publish the rendering milestone from main when the public progress inventory changes."""
