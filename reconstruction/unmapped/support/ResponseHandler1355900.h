@@ -6,9 +6,8 @@
 // kMissingResponse_1af4440: GUESS(low) STANDIN
 // ReadResponse, PageRequest, PageResponse, CopyStatus, bnet: from unmapped/support/ResponseHandler135d910.h, labelled there
 // ReplyList: from unmapped/support/ReplyList.h, labelled there
-// AsHttpResponse: from unmapped/support/ServiceResponse.h, labelled there
 // CopyStatus, FailWith, JsonCallbackExtractors, PageRequest, ReadResponse, ReplyList, ResponseHandler135d910, SetPage, SetResponseText, error, gLogChannel_20d5040, page, response, text: GUESS(low) STANDIN; declared in the included header
-// gGlobalAllocFn: GUESS(low); declared in the included header
+// AsHttpResponse, gGlobalAllocFn: GUESS(low); declared in the included header
 // a_error, a_http, a_message, a_node, a_page, items: GUESS(low)
 // GetServiceError_133fbb0, LogConsole_12d7c70, LogSink_12d7cb0: GUESS(low) STANDIN; declared in the included header
 // serviceError, node, message: GUESS(low)
