@@ -112,9 +112,10 @@ unit and RVA lists as given and only replace the placeholders.
 
 The project's reviewer judges every function by the rule below, and most rejections come from it. Apply it to each
 function: open every type the function touches and look for a field it reads or writes behind an array or filler, then
-for a branch, test or statement that can never matter. A type whose only data member is an array passes only where the
-function uses nothing but its size and its destructor; constructing it, copying it, indexing it or calling another
-method on it needs the real members. A function that breaks the rule is blocking.
+for a branch, test or statement that can never matter (a labelled quirk of the original that meets the rule's
+exception is advisory, not blocking). A type whose only data member is an array passes only where the function uses
+nothing but its size and its destructor; constructing it, copying it, indexing it or calling another method on it
+needs the real members. A function that breaks the rule is blocking.
 
 {plausible}
 
