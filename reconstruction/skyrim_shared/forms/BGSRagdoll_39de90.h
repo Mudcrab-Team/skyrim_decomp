@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; sibling decompilation code through TESForm_39de90.h; names from a sibling symbol file through MemoryManager.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 (similar body: FreeBlock, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BGSRagdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Part39e950, Part39e790, Part39e8b0, Part39e820, unk00, unk08, unk20, unk38, unk40, FreeBlock, a_block: GUESS(low); the parts and their members are named as in the merged BGSRagdoll_39d8d0.h
 // unk058, unk0B0, unk100, unk138: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in that header, where the parts replace plain words of the community class
