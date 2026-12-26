@@ -490,7 +490,7 @@ namespace BSScript
         ~NativeFunction0() override;
 
         // Runs the callback on the script's object and gives the script its result; without such an object the call fails.
-        // The class's table of virtual functions holds it. Each instance is compared in its own unit, as in bsscript/NativeFunction0_a0ed90.cpp.
+        // The class's table of virtual functions holds it. The instances that return a form are compared in units of their own, such as bsscript/NativeFunction0_a0ed90.cpp.
         bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override
         {
             const Stack* stack = a_frame.parent;
@@ -528,7 +528,7 @@ namespace BSScript
         ~NativeFunction0() override;
 
         // Runs the callback on the script's object; the script gets no value. Without such an object the call fails.
-        // It is compared in its own unit, bsscript/NativeFunction0_a0ee30.cpp.
+        // The instance for Actor is compared in its own unit, bsscript/NativeFunction0_a0ee30.cpp.
         bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override
         {
             const Stack* stack = a_frame.parent;
