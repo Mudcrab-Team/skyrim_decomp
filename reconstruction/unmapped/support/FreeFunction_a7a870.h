@@ -8,5 +8,7 @@
 #include <ostream>
 #include <string>
 
-extern template std::basic_ostream<char, std::char_traits<char>>& std::_Insert_string<char, std::char_traits<char>, std::size_t>(
-    std::basic_ostream<char, std::char_traits<char>>&, const char* const, std::size_t);  // compared: 0xa7a870
+namespace std {
+extern template basic_ostream<char, char_traits<char>>& _Insert_string<char, char_traits<char>, size_t>(
+    basic_ostream<char, char_traits<char>>&, const char* const, size_t);  // compared: 0xa7a870
+}  // namespace std
