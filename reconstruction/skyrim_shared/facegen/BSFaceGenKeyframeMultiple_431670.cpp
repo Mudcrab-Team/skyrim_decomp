@@ -36,6 +36,7 @@ inline bool IsNearlyZero(float a_value)
 }
 
 // Moves the entries towards those of another keyframe and reports whether one changed.
+// NOTE: original sets the updated mark again at the end, although SetValue already cleared it if an entry changed.
 bool BSFaceGenKeyframeMultiple::Unk_03(BSFaceGenKeyframe* a_other, float a_weight, bool a_copyZero, bool a_copyUnset)
 {
     BSFaceGenKeyframeMultiple* other = static_cast<BSFaceGenKeyframeMultiple*>(OnlyMultiple(a_other));
@@ -67,6 +68,7 @@ bool BSFaceGenKeyframeMultiple::Unk_03(BSFaceGenKeyframe* a_other, float a_weigh
 
 // Fills the entries with a blend of two keyframes; an entry only one of them has is taken from that one.
 // NOTE: original reports only whether the last entry it set changed; Unk_03 above collects all of them.
+// It also tests both keyframes again before the blend, and sets the updated mark again at the end.
 bool BSFaceGenKeyframeMultiple::Unk_02(BSFaceGenKeyframe* a_from, BSFaceGenKeyframe* a_to, float a_weight)
 {
     AutoMemContext context(kFaceGenMemoryContext);
@@ -100,7 +102,7 @@ bool BSFaceGenKeyframeMultiple::Unk_02(BSFaceGenKeyframe* a_from, BSFaceGenKeyfr
 }
 
 // Moves the entries towards a target keyframe. The speed grows with a value the target reports (a guess: its largest entry).
-// NOTE: original keeps the updated mark only if an entry changed; Unk_02 and Unk_03 above do the reverse.
+// NOTE: original sets the updated mark again at the end; SetValue already cleared it if an entry changed, so it is always clear here.
 bool BSFaceGenKeyframeMultiple::Unk_0A(float a_time, BSFaceGenKeyframe* a_target)
 {
     BSFaceGenKeyframeMultiple* target = static_cast<BSFaceGenKeyframeMultiple*>(OnlyMultiple(a_target));

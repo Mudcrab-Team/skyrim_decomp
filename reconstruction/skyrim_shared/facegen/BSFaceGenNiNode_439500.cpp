@@ -33,9 +33,10 @@ NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess& a_cloning)
 {
     AutoMemContext context(kFaceGenMemoryContext);
 
-    BSFaceGenNiNode* const clone = new BSFaceGenNiNode();
+    BSFaceGenNiNode* clone = new BSFaceGenNiNode();
     if (clone) {
         NiNode::CopyMembers(clone, a_cloning);
+        // NOTE: original tests the pointer here, and the assignment tests it again.
         if (clone->animationData.get() != animationData.get()) {
             clone->animationData = animationData.get();
         }
