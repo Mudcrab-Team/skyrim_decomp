@@ -1,9 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing and names; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing and the names in it.
 // SPDX-License-Identifier: CC0-1.0
-// 0xcc080 g_value20bd890 (startup)
-// CI hash: 0xcc080 ??__Eg_value20bd890@@YAXXZ
+// 0xcc080 hkSemanticsAttributeMembers (startup)
+// CI hash: 0xcc080 ??__EhkSemanticsAttributeMembers@@YAXXZ
 // Adapted bodies: none.
 #include "FreeFunction_cc080.h"
 
-const hkClassEnum* g_value20bd890 = g_value20bcff8;
+hkClassMember hkSemanticsAttributeMembers[] = {
+    { kMemberType, nullptr, hkSemanticsAttributeSemanticsEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_INT8, 0, hkClassMember::FLAGS_NONE, 0x0, nullptr },
+};
