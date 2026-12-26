@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObjectPalette, NiDefaultAVObjectPalette: EXE_RTTI
 // scene: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_stream, GetAVObject, a_name, SetAVObject, a_object, g_emptyText1b58020: GUESS(low)
+// a_stream, GetAVObject, a_name, SetAVObject, a_object, g_emptyText1b58020, objects: GUESS(low)
 #pragma once
 
 #include "bscore/BSTHashMap_bda0f0.h"

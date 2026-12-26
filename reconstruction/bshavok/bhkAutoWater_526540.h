@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSWaterUpdateI, bshkAutoWater, bhkAutoWater: EXE_RTTI
 // BGSWaterCollisionManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, next, unk38, entry, first, found, IsActive, Update, ClearTrackedRefs, trackedBodies, a_cinfo: GUESS(low)
+// unk08, next, unk38, entry, first, found, IsActive, Update, ClearTrackedRefs, trackedBodies, a_cinfo, unk30, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_03, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
 #pragma once
 
 #include "../bscore/BSTArray_ce0cb0.h"

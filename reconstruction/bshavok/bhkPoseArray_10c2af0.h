@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkPoseArray: EXE_RTTI
-// a_stream, a_string, BoneTransform, translation, rotation, scale, SaveBoneTransform, a_transform, BonePose, transforms, capacity, unk0C, boneCount, unk14, bones, poseCount, unk24, poses: GUESS(low)
+// a_stream, a_string, BoneTransform, translation, rotation, scale, SaveBoneTransform, a_transform, BonePose, transforms, capacity, unk0C, boneCount, unk14, bones, poseCount, unk24, poses, BonePose::count: GUESS(low)
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"

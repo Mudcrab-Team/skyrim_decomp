@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTHashMap, Entry, entries, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CRC32Calculator, SizeOf64, a_crc, a_data, GetHashSource, a_key, value, Find, capacity, sentinel, Get, found, unk00, unk08, freeCount, lastFree, unk20: GUESS(low)
+// CRC32Calculator, SizeOf64, a_crc, a_data, GetHashSource, a_key, value, Find, capacity, sentinel, Get, found, unk00, unk08, freeCount, lastFree, unk20, key, next: GUESS(low)
 // SizeOf64: CrashLogger has the callee under the name of an array allocator functor; it computes a checksum of eight bytes
 #pragma once
 

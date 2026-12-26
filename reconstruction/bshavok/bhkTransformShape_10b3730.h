@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkSphereRepShape, bhkConvexShape, bhkSphereShape, bhkTransformShape: EXE_RTTI
 // materialID, bhkShape, a_stream, filterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkShapeCinfo, a_created, bhkConvexShapeCinfo, bhkSphereShapeCinfo, a_radius, bhkTransformShapeCinfo, childShape, a_cinfo, GetSettings, created: GUESS(low)
+// bhkShapeCinfo, a_created, bhkConvexShapeCinfo, bhkSphereShapeCinfo, a_radius, bhkTransformShapeCinfo, childShape, a_cinfo, GetSettings, created, bhkConvexShapeCinfo::radius, bhkShape::objectCount, bhkSphereRepShape::objectCount, bhkConvexShape::objectCount, bhkSphereShape::objectCount, bhkSphereShape::Unk_2E: GUESS(low)
 #pragma once
 
 #include "bhkRigidBody.h"

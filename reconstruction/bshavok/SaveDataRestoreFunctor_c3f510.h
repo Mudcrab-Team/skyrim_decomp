@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SaveDataRestoreFunctor: EXE_RTTI
-// GraphSaveData, clipTimes, a_context, a_clip, a_timeOffset, a_weights, saveData: GUESS(low)
+// GraphSaveData, clipTimes, a_context, a_clip, a_timeOffset, a_weights, saveData, unk00: GUESS(low)
 #pragma once
 
 #include "bshavok/hkbClipGenerator_c3f510.h"

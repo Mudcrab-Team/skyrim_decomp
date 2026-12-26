@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ClipAddingFunctor, ProspectiveEventClipAddingFunctor: EXE_RTTI
-// ActiveClip, a_name, a_playbackSpeed, a_unk0C, a_unk10, a_localTime, a_mirrored, name, unk0C, unk10, mirrored, a_context, a_timeOffset, a_clip, a_weights, clips, unk1C: GUESS(low)
+// ActiveClip, a_name, a_playbackSpeed, a_unk0C, a_unk10, a_localTime, a_mirrored, name, unk0C, unk10, mirrored, a_context, a_timeOffset, a_clip, a_weights, clips, unk1C, ActiveClip::playbackSpeed, ActiveClip::localTime: GUESS(low)
 // ClipAddingFunctor: the image keeps the class in an unnamed namespace; here it is declared outside of one, so that this header can declare it
 #pragma once
 

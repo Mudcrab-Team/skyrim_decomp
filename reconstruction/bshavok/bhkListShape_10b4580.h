@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts through BhkConvexShape_1083d00.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkShapeCinfo.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LinkShape, a_shape, AdjustShapeRefCount, Retain, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
+// a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, ChildInfo::shape, collisionFilterInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LinkShape, a_shape, AdjustShapeRefCount, Retain, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
 #pragma once
 
 #include "bhkShapeCinfo.h"

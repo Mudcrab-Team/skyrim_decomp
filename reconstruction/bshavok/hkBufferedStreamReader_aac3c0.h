@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkBufferedStreamReader, hkStreamReader: EXE_RTTI
 // hkBufferedStreamReader::read, hkBufferedStreamReader::skip: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// hkStreamReader::isOk: CRASHLOGGER_PDB(59818@2026.10.24), after hkBufferedStreamReader::isOk, the same slot
+// hkStreamReader::isOk: GUESS(low); named after hkBufferedStreamReader::isOk of the CrashLogger PDB, which has the same slot
 // FillBuffer, Functionaac6b0, CopyBytes, unk06 to unk0b, m_buffer, m_current, m_end, m_size, m_stream, a_buffer, a_numBytes, a_wanted, a_destination, a_source, destination, remaining, available: GUESS(low)
 // Adapted bodies: hkBufferedStreamReader::read, from the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp:156 (hkBufferedStreamReader_read)
