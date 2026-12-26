@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkbModifierUtils_aef420.h"
 
-// Deactivates the modifier if it is active; tells whether it was.
+// Deactivates the modifier if it is active, and has the graph updated if the modifier has events; tells whether it was active.
 bool hkbModifierUtils::Deactivate(const hkbContext& a_context, hkbModifier* a_modifier, ModifierState* a_state)
 {
     if (a_state->isActive) {
