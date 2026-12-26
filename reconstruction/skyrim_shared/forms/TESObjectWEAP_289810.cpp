@@ -19,16 +19,6 @@ bool TESObjectWEAP::Load(TESFile* a_file)
     SetFormFlag(false);
     while (const std::int32_t code = a_file->GetCurrentSubRecordType()) {
         switch (code) {
-        case kUnequipSoundCode:
-            if (ReadNumber(a_file, number)) {
-                unequipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
-        case kAttackLoopSoundCode:
-            if (ReadNumber(a_file, number)) {
-                attackLoopSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
         case kEditorIDCode: {
             AutoMemContext context(kFormContext);
             AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
@@ -37,42 +27,62 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             SetFormEditorID(text);
             break;
         }
-        case kExtraModelCode:
-            if (a_file->actualChunkSize != 0) {
-                AutoMemContext context(kFormContext);
-                if (!unk1B8) {
-                    unk1B8 = new Unk1B8;
-                }
-                AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
-                char* path = static_cast<char*>(buffer.QPtr());
-                a_file->Function1cdf30(path);
-                unk1B8->unk00.SetModel(path);
-            }
-            break;
-        case kEquipSoundCode:
-            if (ReadNumber(a_file, number)) {
-                equipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
         case kScriptDataCode:
             Function1e6640(this, a_file);
-            break;
-        case kDescriptionCode:
-            LoadDescriptionChunk(this, a_file);
-            break;
-        case kFormDataCode:
-            LoadData(a_file, nullptr, 0);
-            break;
-        case kEffectNumberCode:
-            if (ReadNumber(a_file, number)) {
-                Function28c040(number);
-            }
             break;
         case kObjectBoundCode:
             LoadObjectBound(a_file);
             break;
         case kFullNameCode:
             LoadFullNameChunk(this, a_file);
+            break;
+        case kModelCode:
+        case kModelInfoCode:
+        case kModelDataCode:
+        case kModelSoundCode:
+            LoadModelChunk(this, a_file);
+            break;
+        case kModelSwapCode: {
+            const std::uint32_t size = a_file->actualChunkSize;
+            AutoScrapBuffer buffer(size, kScratchAlignment);
+            void* data = buffer.QPtr();
+            a_file->ReadData(data, size);
+            LoadTextureSwapData(this, data, size, a_file->formVersion);
+            break;
+        }
+        case kIconCode:
+            LoadTextureChunk(static_cast<TESIcon*>(this), a_file);
+            break;
+        case kMessageIconCode:
+            LoadMessageIconChunk(this, a_file);
+            break;
+        case kEnchantmentCode:
+        case kSecondEnchantmentCode:
+            LoadFormNumber(a_file, formEnchanting);
+            break;
+        case kEnchantmentAmountCode:
+        case kSecondEnchantmentAmountCode: {
+            std::uint16_t amount = 0;
+            a_file->ReadData(&amount, sizeof(amount));
+            OrderValue(*a_file, amount);
+            amountofEnchantment = amount;
+            break;
+        }
+        case kDestructibleCode:
+        case kSecondDestructibleCode:
+            LoadDestructibleChunk(this, a_file);
+            break;
+        case kEquipTypeCode: {
+            BGSEquipSlot* slot;
+            LoadFormNumber(a_file, slot);
+            SetEquipSlot(slot);
+            break;
+        }
+        case kBlockImpactCode:
+            LoadFormNumber(a_file, blockBashImpactDataSet);
+            break;
+        case kBlockMaterialCode:
+            LoadFormNumber(a_file, altBlockMaterialType);
             break;
         case kPickupSoundCode:
         {
@@ -88,6 +98,15 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             putdownSound = FormFromNumber<BGSSoundDescriptorForm>(sound);
             break;
         }
+        case kKeywordCountCode:
+            LoadKeywords(a_file);
+            break;
+        case kDescriptionCode:
+            LoadDescriptionChunk(this, a_file);
+            break;
+        case kFormDataCode:
+            LoadData(a_file, nullptr, 0);
+            break;
         case kWeaponDataCode: {
             std::memset(&weaponData, 0, sizeof(weaponData));
             if (a_file->formVersion < kWeaponDataVersion) {
@@ -212,111 +231,6 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             }
             break;
         }
-        case kFirstPersonModelCode:
-            if (ReadNumber(a_file, number)) {
-                firstPersonModelObject = FormFromNumber<TESObjectSTAT>(number);
-            }
-            break;
-        case kEmbeddedNodeCode: {
-            const std::uint32_t size = a_file->actualChunkSize;
-            BSScrapArray<char> text(size);
-            a_file->Function1cdf30(text.data());
-            embeddedNode = BSFixedString(text.data());
-            break;
-        }
-        case kImpactDataSetCode:
-            if (ReadNumber(a_file, number)) {
-                impactDataSet = FormFromNumber<BGSImpactDataSet>(number);
-            }
-            break;
-        case kAttackSoundCode:
-            if (ReadNumber(a_file, number)) {
-                attackSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
-        case kAttackSound2DCode:
-            if (ReadNumber(a_file, number)) {
-                attackSound2D = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
-        case kAttackFailSoundCode:
-            if (ReadNumber(a_file, number)) {
-                attackFailSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
-        case kIdleSoundCode:
-            if (ReadNumber(a_file, number)) {
-                idleSound = FormFromNumber<BGSSoundDescriptorForm>(number);
-            }
-            break;
-        case kSoundLevelCode: {
-            std::uint32_t level;
-            ReadNumber(a_file, level);
-            soundLevel = static_cast<SOUND_LEVEL>(level > 4 ? static_cast<std::uint32_t>(SOUND_LEVEL::kNormal) : level);
-            break;
-        }
-        case kTemplateCode:
-            LoadFormNumber(a_file, templateWeapon);
-            break;
-        case kEnchantmentCode:
-        case kSecondEnchantmentCode:
-            LoadFormNumber(a_file, formEnchanting);
-            break;
-        case kEquipTypeCode: {
-            BGSEquipSlot* slot;
-            LoadFormNumber(a_file, slot);
-            SetEquipSlot(slot);
-            break;
-        }
-        case kMessageIconCode:
-            LoadMessageIconChunk(this, a_file);
-            break;
-        case kIconCode:
-            LoadTextureChunk(static_cast<TESIcon*>(this), a_file);
-            break;
-        case kBlockImpactCode:
-            LoadFormNumber(a_file, blockBashImpactDataSet);
-            break;
-        case kExtraModelInfoCode: {
-            AutoMemContext context(kFormContext);
-            if (!unk1B8) {
-                unk1B8 = new Unk1B8;
-            }
-            LoadExtraModelChunk(&unk1B8->unk00, a_file);
-            break;
-        }
-        case kModelSwapCode: {
-            const std::uint32_t size = a_file->actualChunkSize;
-            AutoScrapBuffer buffer(size, kScratchAlignment);
-            void* data = buffer.QPtr();
-            a_file->ReadData(data, size);
-            LoadTextureSwapData(this, data, size, a_file->formVersion);
-            break;
-        }
-        case kModelCode:
-        case kModelInfoCode:
-        case kModelDataCode:
-        case kModelSoundCode:
-            LoadModelChunk(this, a_file);
-            break;
-        case kKeywordCountCode:
-            LoadKeywords(a_file);
-            break;
-        case kDestructibleCode:
-        case kSecondDestructibleCode:
-            LoadDestructibleChunk(this, a_file);
-            break;
-        case kEnchantmentAmountCode:
-        case kSecondEnchantmentAmountCode: {
-            std::uint16_t amount = 0;
-            a_file->ReadData(&amount, sizeof(amount));
-            OrderValue(*a_file, amount);
-            amountofEnchantment = amount;
-            break;
-        }
-        case kBlockMaterialCode:
-            LoadFormNumber(a_file, altBlockMaterialType);
-            break;
         case kCriticalDataCode: {
             CriticalFileData data;
             if (a_file->isBigEndian && a_file->actualChunkSize < sizeof(data)) {
@@ -333,6 +247,92 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             criticalData.flags = data.flags;
             break;
         }
+        case kEffectNumberCode:
+            if (ReadNumber(a_file, number)) {
+                Function28c040(number);
+            }
+            break;
+        case kExtraModelCode:
+            if (a_file->actualChunkSize != 0) {
+                AutoMemContext context(kFormContext);
+                if (!unk1B8) {
+                    unk1B8 = new Unk1B8;
+                }
+                AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
+                char* path = static_cast<char*>(buffer.QPtr());
+                a_file->Function1cdf30(path);
+                unk1B8->unk00.SetModel(path);
+            }
+            break;
+        case kExtraModelInfoCode: {
+            AutoMemContext context(kFormContext);
+            if (!unk1B8) {
+                unk1B8 = new Unk1B8;
+            }
+            LoadExtraModelChunk(&unk1B8->unk00, a_file);
+            break;
+        }
+        case kFirstPersonModelCode:
+            if (ReadNumber(a_file, number)) {
+                firstPersonModelObject = FormFromNumber<TESObjectSTAT>(number);
+            }
+            break;
+        case kEmbeddedNodeCode: {
+            const std::uint32_t size = a_file->actualChunkSize;
+            BSScrapArray<char> text(size);
+            a_file->Function1cdf30(text.data());
+            embeddedNode = BSFixedString(text.data());
+        }
+        break;
+        case kImpactDataSetCode:
+            if (ReadNumber(a_file, number)) {
+                impactDataSet = FormFromNumber<BGSImpactDataSet>(number);
+            }
+            break;
+        case kAttackSoundCode:
+            if (ReadNumber(a_file, number)) {
+                attackSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kAttackSound2DCode:
+            if (ReadNumber(a_file, number)) {
+                attackSound2D = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kAttackLoopSoundCode:
+            if (ReadNumber(a_file, number)) {
+                attackLoopSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kAttackFailSoundCode:
+            if (ReadNumber(a_file, number)) {
+                attackFailSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kIdleSoundCode:
+            if (ReadNumber(a_file, number)) {
+                idleSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kEquipSoundCode:
+            if (ReadNumber(a_file, number)) {
+                equipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kUnequipSoundCode:
+            if (ReadNumber(a_file, number)) {
+                unequipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+            }
+            break;
+        case kSoundLevelCode: {
+            std::uint32_t level;
+            ReadNumber(a_file, level);
+            soundLevel = static_cast<SOUND_LEVEL>(level > 4 ? static_cast<std::uint32_t>(SOUND_LEVEL::kNormal) : level);
+            break;
+        }
+        case kTemplateCode:
+            LoadFormNumber(a_file, templateWeapon);
+            break;
         }
         if (!a_file->SeekNextSubrecord()) {
             break;
