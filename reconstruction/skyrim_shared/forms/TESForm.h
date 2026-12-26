@@ -14,6 +14,11 @@
 // TESDataHandler, TESDataHandler::IsTemporaryFormID: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESDataHandler::singleton: GUESS(low); the global pointer at RVA 0x219ded8, which NG reads through GetSingleton
 // ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ExtraDataList::GetTeleportData, ExtraDataList::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callees at RVA 0x1644b0 (id 11688) and 0x164c20 (id 11717)
+// ExtraDataList::GetExtraLocation, ExtraDataList::Unk15eb00, ExtraDataList::Unk166af0, ExtraDataList::Function16c9f0, ExtraDataList::Function16cb90, ExtraDataList::unk00: GUESS(low); the callees at RVA 0x16a1f0, 0x15eb00, 0x166af0, 0x16c9f0 and 0x16cb90
+// DoorTeleportData, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here
+// FormType::Container, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::NPC, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
+// TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
 // EnchantmentItem, TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; the names of the type descriptors the casts use, read from the image RTTI
 // BGSSaveGameBuffer, BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveFormBuffer::unk18: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; SaveDataEndian takes more parameters than NG declares
@@ -24,7 +29,16 @@
 #include <cstdint>
 
 enum class FormType : std::uint8_t {
-    None = 0
+    None             = 0,
+    Container        = 0x1C,
+    Light            = 0x1F,
+    Static           = 0x22,
+    StaticCollection = 0x23,
+    Tree             = 0x26,
+    Flora            = 0x27,
+    Furniture        = 0x28,
+    NPC              = 0x2B,
+    ActorCharacter   = 0x3E,
 };
 
 using FormID = std::uint32_t;
@@ -37,6 +51,9 @@ class FORM_GROUP;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class EnchantmentItem;
+class BGSLocation;
+class InventoryChanges;
+struct DoorTeleportData;
 
 class BaseFormComponent {
 public:
@@ -63,6 +80,23 @@ public:
 class ExtraDataList {
 public:
     EnchantmentItem* GetEnchantment();
+
+    // reads a location from the list
+    BGSLocation* GetExtraLocation() const;
+
+    DoorTeleportData* GetTeleportData() const;
+
+    // takes the same argument as TESObjectREFR::GetInventoryChanges
+    InventoryChanges* GetInventoryChanges(FormType a_type) const;
+
+    void Unk15eb00(TESObjectREFR* a_ref);
+    void* Unk166af0() const;
+
+    // per-light extra data
+    void Function16c9f0();
+    bool Function16cb90() const;
+
+    std::uint8_t unk00[0x28];
 };
 
 class TESForm : public BaseFormComponent {
@@ -151,6 +185,7 @@ public:
     EnchantmentItem* GetEnchantment(ExtraDataList* a_extraList);
     bool             IsPersistent() const;
     bool             IsTemporaryFormID() const;
+    const char*      GetFormName() const;
 
     // members
     TESFileContainer sourceFiles;      // 08
