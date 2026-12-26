@@ -1,13 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts through BhkConvexShape_1083d00.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkShapeCinfo.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, ChildInfo::shape, collisionFilterInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LinkShape, a_shape, AdjustShapeRefCount, Retain, Release, count, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
+// a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, hkpListShape, ChildInfo, ChildInfo::shape, collisionFilterInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LinkShape, a_shape, AdjustShapeRefCount, Retain, Release, count, a_object, bhkListShapeCinfo, childShapes, childFilters, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
 #pragma once
 
 #include "bhkShapeCinfo.h"
 
 // The two functions below have placeholder owners in the accepted units that hold them (LeafForward1082d50, FreeFunction_1082f90).
+// They are free functions here, because the shared bhkShape of bhkCapsuleShape_1088490.h declares neither of them.
 // The part of a shape's link step that all shape wrappers share.
 void LinkShape(bhkShape& a_shape, NiStream& a_stream);  // callee at 0x1082d50
 
@@ -46,16 +47,8 @@ struct bhkListShapeCinfo : bhkShapeCinfo
 };
 static_assert(sizeof(bhkListShapeCinfo) == 0x28, "bhkListShapeCinfo size");
 
-// A container of child shapes that hands out their keys one after the other.
-class hkpShapeKeyContainer : public hkpShapeContainer
-{
-public:
-    virtual std::uint32_t GetFirstKey() const;                         // 02
-    virtual std::uint32_t GetNextKey(std::uint32_t a_oldKey) const;  // 03
-};
-
 // A Havok shape made of other shapes.
-class hkpListShape : public hkpShape, public hkpShapeKeyContainer
+class hkpListShape : public hkpShapeCollection
 {
 public:
     struct ChildInfo

@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; sibling decompilation code through BSTArray_3aa130.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProjectile, TESRace, kExtraLarge, TESNPC, MagicSystem, Delivery, kTargetLocation, EffectSetting, Archetype, associatedForm, archetype, projectileBase, delivery, Effect, a_type, GetArea, magnitude, area, duration, baseEffect, MagicItemTraversalFunctor, a_effect, MagicItemDataCollector, kSkipProjectiles, projectileEffectList, costliestEffect, maxCost, largestAreaEffect, highestArea, summonsExtraLargeCreature, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0C, Result, Size, unk20, size, race, kSummonCreature, LacksFlag25, unk6C, unk78, unkC4, unkD0, Function151d70, a_check, a_costliest, a_maxCost, kStop, kContinue, kSkipCostliest, kSkipLargestArea, kSingleEffect, IsSet, a_bit, unk34: GUESS(low)
+// BGSProjectile, TESRace, kExtraLarge, TESNPC, MagicSystem, Delivery, kTargetLocation, EffectSetting, Archetype, associatedForm, archetype, projectileBase, delivery, Effect, a_type, GetArea, magnitude, area, duration, baseEffect, MagicItemTraversalFunctor, a_effect, MagicItemDataCollector, kSkipCostiest, kSkipProjectiles, kSkipArea, kOnlyFirstEffect, projectileEffectList, costliestEffect, maxCost, largestAreaEffect, highestArea, summonsExtraLargeCreature, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0C, Result, Size, unk20, size, race, kSummonCreature, LacksFlag25, unk6C, unk78, unkC4, unkD0, Function151d70, a_check, a_costliest, a_maxCost, kStop, kContinue, IsSet, a_bit, unk34: GUESS(low)
 // cost, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk1C, index: GUESS(low)
 #pragma once
@@ -75,9 +75,11 @@ static_assert(offsetof(EffectSetting, delivery) == 0xDC, "EffectSetting delivery
 class Effect
 {
 public:
-    // callee at 0x151d70
-    void Function151d70(std::int32_t a_type, bool a_check, Effect** a_costliest, std::int32_t* a_maxCost);
-    std::int32_t GetArea();   // callee at 0x148900
+    // Keeps this effect when it costs more than the costliest one so far. The merged skyrim_shared/magic/MagicItem_151d70.h
+    // compares it as a member of MagicItem. The object is an Effect here: it comes from the list of effects that the item walks.
+    void Function151d70(std::int32_t a_type, bool a_check, Effect** a_costliest, std::int32_t* a_maxCost);  // callee at 0x151d70
+    // Signed as in the merged MagicCaster_5cf950.h: the caller turns the result into a float as a signed number.
+    std::int32_t GetArea();  // callee at 0x148900
 
     float          magnitude;   // 00
     std::uint32_t  area;        // 04
@@ -113,13 +115,13 @@ static_assert(sizeof(MagicItemTraversalFunctor) == 0x10, "MagicItemTraversalFunc
 class MagicItemDataCollector : public MagicItemTraversalFunctor
 {
 public:
-    // The bits of flags.
+    // The bits of flags, by number; the community header has them as masks, with the same names.
     enum : std::uint32_t
     {
-        kSkipCostliest = 0,
+        kSkipCostiest = 0,
         kSkipProjectiles = 1,
-        kSkipLargestArea = 2,
-        kSingleEffect = 3
+        kSkipArea = 2,
+        kOnlyFirstEffect = 3
     };
 
     Result operator()(Effect* a_effect) override;  // 01, compared: 0x5d5c80

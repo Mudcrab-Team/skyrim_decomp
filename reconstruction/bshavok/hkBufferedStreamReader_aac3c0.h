@@ -20,7 +20,7 @@ void CopyBytes(void* a_destination, const void* a_source, std::int32_t a_numByte
 class hkStreamReader : public hkReferencedObject
 {
 public:
-    virtual hkBool       isOk();                                             // 03
+    virtual hkBool       isOk() const;                                       // 03
     virtual std::int32_t read(void* a_buffer, std::int32_t a_numBytes) = 0;  // 04
     virtual std::int32_t skip(std::int32_t a_numBytes);                      // 05
     virtual void         unk06();                                            // 06

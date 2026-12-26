@@ -28,7 +28,7 @@ std::int32_t hkBufferedStreamReader::FillBuffer(std::int32_t a_wanted)
     }
     std::int32_t total = 0;
     while (total < wanted) {
-        // NOTE: original rounds down on every pass, although only the first one can change the number.
+        // NOTE: original tests for a rest and takes it away on every pass, although only the first one can change the number.
         if ((wanted & (kReadBlock - 1)) != 0) {
             wanted -= wanted & (kReadBlock - 1);
         }

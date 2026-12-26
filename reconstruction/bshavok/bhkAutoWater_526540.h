@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSWaterUpdateI, bshkAutoWater, bhkAutoWater: EXE_RTTI
 // BGSWaterCollisionManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, next, unk38, entry, first, found, IsActive, Update, ClearTrackedRefs, trackedBodies, a_cinfo, unk30, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_03, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
+// unk08, next, unk38, entry, first, found, ClearTrackedRefs, trackedBodies, a_cinfo, unk30, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
+// Update: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/world/BGSWaterCollisionManager_526290.h
+// ShouldUpdate, OnUpdateCamera, a_deltaTime: GUESS(low); the first two are named as in the merged skyrim_shared/forms/BGSWaterUpdateI_525200.h
 #pragma once
 
 #include "../bscore/BSTArray_ce0cb0.h"
@@ -35,13 +37,13 @@ namespace BGSWaterCollisionManager
             }
         }
 
-        virtual ~BGSWaterUpdateI();       // 00
-        virtual void Unk_01() = 0;        // 01
-        virtual bool IsActive() = 0;      // 02
-        virtual void Unk_03();            // 03
-        virtual void Update();            // 04
-        virtual void ClearTrackedRefs();  // 05
-        virtual bool Unk_06();            // 06
+        virtual ~BGSWaterUpdateI();              // 00
+        virtual void Unk_01() = 0;               // 01
+        virtual bool ShouldUpdate() = 0;         // 02
+        virtual void OnUpdateCamera();           // 03
+        virtual void Update(float a_deltaTime);  // 04
+        virtual void ClearTrackedRefs();         // 05
+        virtual bool Unk_06();                   // 06
 
         static BGSWaterUpdateI* first;
 
@@ -62,9 +64,9 @@ namespace BGSWaterCollisionManager
 
         ~bshkAutoWater() override;  // 00
 
-        void Unk_01() override;    // 01
-        bool IsActive() override;  // 02
-        void Update() override;    // 04
+        void Unk_01() override;                   // 01
+        bool ShouldUpdate() override;             // 02
+        void Update(float a_deltaTime) override;  // 04
     };
     static_assert(sizeof(bshkAutoWater) == 0x170, "the allocation size the wrapper requests");
 

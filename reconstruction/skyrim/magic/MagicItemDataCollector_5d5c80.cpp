@@ -11,7 +11,7 @@
 MagicItemTraversalFunctor::Result MagicItemDataCollector::operator()(Effect* a_effect)
 {
     if (a_effect) {
-        if (!IsSet(kSkipCostliest)) {
+        if (!IsSet(kSkipCostiest)) {
             a_effect->Function151d70(5, false, &costliestEffect, &maxCost);
         }
         if (!IsSet(kSkipProjectiles) && a_effect->baseEffect->delivery == MagicSystem::Delivery::kTargetLocation && a_effect->baseEffect->projectileBase) {
@@ -26,7 +26,7 @@ MagicItemTraversalFunctor::Result MagicItemDataCollector::operator()(Effect* a_e
                 }
             }
         }
-        if (!IsSet(kSkipLargestArea) && a_effect->baseEffect->LacksFlag25()) {
+        if (!IsSet(kSkipArea) && a_effect->baseEffect->LacksFlag25()) {
             const float area = static_cast<float>(a_effect->GetArea());
             if (area > highestArea) {
                 highestArea = area;
@@ -34,5 +34,5 @@ MagicItemTraversalFunctor::Result MagicItemDataCollector::operator()(Effect* a_e
             }
         }
     }
-    return IsSet(kSingleEffect) ? kStop : kContinue;
+    return IsSet(kOnlyFirstEffect) ? kStop : kContinue;
 }

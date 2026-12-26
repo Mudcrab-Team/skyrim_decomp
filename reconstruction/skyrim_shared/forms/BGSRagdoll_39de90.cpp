@@ -11,23 +11,23 @@
 // Frees everything the record holds before it is read again.
 void BGSRagdoll::ClearData()
 {
-    unk98.Clear();
-    for (std::uint32_t i = 0; i < unkD0.records.size; ++i) {
-        void** const blocks = static_cast<void**>(unkD0.records.data);
-        RagdollRecords::Free(blocks[i]);
+    unk058.unk40.Clear();
+    for (std::uint32_t i = 0; i < unk0B0.unk20.size; ++i) {
+        void** const blocks = static_cast<void**>(unk0B0.unk20.data);
+        FreeBlock(blocks[i]);
     }
-    unkD0.unk18.Clear();
-    unkD0.records.Clear();
-    for (std::uint32_t i = 0; i < unk108.records.size; ++i) {
-        void** const blocks = static_cast<void**>(unk108.records.data);
-        RagdollRecords::Free(blocks[i]);
+    unk0B0.unk38.Clear();
+    unk0B0.unk20.Clear();
+    for (std::uint32_t i = 0; i < unk100.unk08.size; ++i) {
+        void** const blocks = static_cast<void**>(unk100.unk08.data);
+        FreeBlock(blocks[i]);
     }
-    unk108.unk18.Clear();
-    unk108.records.Clear();
-    for (std::uint32_t i = 0; i < unk140.records.size; ++i) {
-        void** const blocks = static_cast<void**>(unk140.records.data);
-        RagdollRecords::Free(blocks[i]);
+    unk100.unk20.Clear();
+    unk100.unk08.Clear();
+    for (std::uint32_t i = 0; i < unk138.unk08.size; ++i) {
+        void** const blocks = static_cast<void**>(unk138.unk08.data);
+        FreeBlock(blocks[i]);
     }
-    unk140.unk18.Clear();
-    unk140.records.Clear();
+    unk138.unk20.Clear();
+    unk138.unk08.Clear();
 }

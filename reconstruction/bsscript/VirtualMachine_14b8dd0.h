@@ -41,7 +41,8 @@ namespace BSJobs
     class JobList
     {
     public:
-        // callee at 0xebb070
+        // callee at 0xebb070. The merged bssystem/JobList_ebb070.cpp reads only two arguments; its callers pass three, as here and
+        // in the merged TESQuest_3d1610.h.
         void QueueJob(void (*a_function)(void*), void* a_data, std::uint32_t a_unk03);
     };
 }

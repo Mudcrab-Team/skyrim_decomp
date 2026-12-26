@@ -67,7 +67,8 @@ struct NiColor
     float blue;   // 08
 };
 
-// Shader properties that are laid over a model, together with the direction they come from.
+// Shader properties that are laid over a model, together with the direction they come from. The slots stand in the order
+// of the community header; the merged BSMaterialObject.h declares the same two the other way round.
 class BSMaterialObject
 {
 public:
