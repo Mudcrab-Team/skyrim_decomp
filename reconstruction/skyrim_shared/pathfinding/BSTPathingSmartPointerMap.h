@@ -27,9 +27,9 @@ class BSPathingStreamWrite
 public:
     virtual void Slot00() = 0;                                                                 // 00
     virtual void Slot01() = 0;                                                                 // 01
-    virtual void WriteUInt64(std::uint64_t a_value) = 0;                                       // 02
+    virtual bool WriteUInt64(std::uint64_t a_value) = 0;                                       // 02
     virtual void Slot03() = 0;                                                                 // 03
-    virtual void WriteUInt32(std::uint32_t a_value) = 0;                                       // 04
+    virtual bool WriteUInt32(std::uint32_t a_value) = 0;                                       // 04
     virtual void Slot05() = 0;                                                                 // 05
     virtual void Slot06() = 0;                                                                 // 06
     virtual void Slot07() = 0;                                                                 // 07
@@ -43,14 +43,15 @@ public:
 };
 
 // Reads pathing objects. It has one more slot in front of the object readers.
+// Slot 02 reads the eight-byte keys here, so it takes an unsigned integer; the merged BSPathingLocation_11b81e0.h has it as ReadDouble.
 class BSPathingStreamRead
 {
 public:
     virtual void Slot00() = 0;                                                           // 00
     virtual void Slot01() = 0;                                                           // 01
-    virtual void ReadUInt64(std::uint64_t& a_value) = 0;                                 // 02
+    virtual bool ReadUInt64(std::uint64_t& a_value) = 0;                                 // 02
     virtual void Slot03() = 0;                                                           // 03
-    virtual void ReadUInt32(std::uint32_t& a_value) = 0;                                 // 04
+    virtual bool ReadUInt32(std::uint32_t& a_value) = 0;                                 // 04
     virtual void Slot05() = 0;                                                           // 05
     virtual void Slot06() = 0;                                                           // 06
     virtual void Slot07() = 0;                                                           // 07

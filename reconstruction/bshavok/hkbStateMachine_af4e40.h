@@ -8,10 +8,9 @@
 // ActiveTransitionInfo, transitionEffect, transitionEffectInternalStateInfo, transitionInfoReference, transitionInfoReferenceForTE, fromStateId, toStateId, isReturnToPreviousState: OBSERVED; reflection data
 // TransitionInfoReference, fromStateIndex, transitionIndex, stateMachineId: OBSERVED; reflection data
 // CalcContentStatistics: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkStatisticsCollector, m_includeUnmanagedArrayMemory: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; its virtual functions have no names there
-// AddObject, AddChunk, AddArrayMemory, AddMapMemory, ChunkKind, kMapMemory, kArrayMemory, Slot04, unk10, Functionaa89f0, Functionab05c0, a_name, a_object, a_flags, a_kind, a_memory, a_used, a_allocated, a_class, a_collector, a_array, a_size: GUESS(low)
-// kCapacityMask, owned, used, allocated, a_map: GUESS(low)
-// hkArray, hkReferencedObject, hkClass, Objaa68c0, Functionab0710: from the included headers, labelled there
+// AddMapMemory, unk10, Functionaa89f0, Functionab05c0, a_name, a_object, a_flags, a_class, a_collector, a_size: GUESS(low)
+// used, allocated, a_map: GUESS(low)
+// hkArray, hkReferencedObject, hkClass, hkStatisticsCollector, AddMemory, kObjectMemory, Objaa68c0, Functionab0710: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -21,51 +20,18 @@
 #include "../unmapped/support/Objaa68c0.h"
 #include "hkArray.h"
 #include "hkReferencedObject.h"
+#include "hkStatisticsCollector.h"
 
-// Adds up the memory of an object and of all that belongs to it.
-class hkStatisticsCollector : public hkReferencedObject
+// guess: reports what an object of a_size bytes inside an array points to. Callee at 0xab05c0.
+void Functionab05c0(hkStatisticsCollector* a_collector, const char* a_name, const void* a_object, std::int32_t a_size, std::int32_t a_flags);
+
+// Reports the memory of a map.
+inline void AddMapMemory(hkStatisticsCollector* a_collector, const char* a_name, const Objaa68c0& a_map)
 {
-public:
-    // guess: what a reported block of memory is used for.
-    enum ChunkKind : std::int32_t
-    {
-        kMapMemory = 1,
-        kArrayMemory = 3
-    };
-
-    virtual void AddObject(const char* a_name, const void* a_object, std::int32_t a_flags);  // 03
-    virtual void Slot04();                                                                   // 04
-    virtual void AddChunk(ChunkKind a_kind, const char* a_name, const void* a_memory, std::int32_t a_used, std::int32_t a_allocated);  // 05
-
-    // guess: reports what an object of a_size bytes inside an array points to. Callee at 0xab05c0.
-    void Functionab05c0(const char* a_name, const void* a_object, std::int32_t a_size, std::int32_t a_flags);
-
-    // Reports the memory of an array. Memory that the array does not own counts only when the collector is told to include it.
-    template <class T>
-    void AddArrayMemory(const char* a_name, const hkArray<T>& a_array)
-    {
-        constexpr std::int32_t kCapacityMask = 0x3FFFFFFF;  // the two top bits of the word are flags
-        const bool             owned = a_array._capacityAndFlags >= 0;
-        if (owned || m_includeUnmanagedArrayMemory) {
-            const std::int32_t allocated = Functionab0710(reinterpret_cast<std::uint64_t>(a_array._data),
-                                                          (a_array._capacityAndFlags & kCapacityMask) * static_cast<std::int32_t>(sizeof(T)));
-            AddChunk(kArrayMemory, a_name, a_array._data, a_array._size * static_cast<std::int32_t>(sizeof(T)), allocated);
-        }
-    }
-
-    // Reports the memory of a map.
-    void AddMapMemory(const char* a_name, const Objaa68c0& a_map)
-    {
-        const std::int32_t used = a_map.Functionaa68c0();
-        const std::int32_t allocated = Functionab0710(a_map.unk00, used);
-        AddChunk(kMapMemory, a_name, reinterpret_cast<const void*>(a_map.unk00), used, allocated);
-    }
-
-    std::uint8_t unk10[0x10];                    // 10
-    bool         m_includeUnmanagedArrayMemory;  // 20
-};
-static_assert(offsetof(hkStatisticsCollector, m_includeUnmanagedArrayMemory) == 0x20, "m_includeUnmanagedArrayMemory offset");
-static_assert(sizeof(hkStatisticsCollector) == 0x28, "hkStatisticsCollector size");
+    const std::int32_t used = a_map.Functionaa68c0();
+    const std::int32_t allocated = Functionab0710(a_map.unk00, used);
+    a_collector->AddMemory(hkStatisticsCollector::kObjectMemory, a_name, reinterpret_cast<const void*>(a_map.unk00), used, allocated);
+}
 
 // guess: reports the object itself, under its class. Callee at 0xaa89f0.
 void Functionaa89f0(const hkReferencedObject* a_object, const hkClass* a_class, hkStatisticsCollector* a_collector);

@@ -24,6 +24,7 @@ namespace BSExternalAudioIO
     // Sound data that something else than the file system provides.
     struct ExternalLoad;
 
+    // The merged unmapped/support/LipAudioInterface_12990.h calls slot 01 Open, a guess; Request is the sibling's name for it.
     class ExternalIOInterface
     {
     public:

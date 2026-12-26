@@ -2,19 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbEventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an opaque class there, the members are from the listing
-// hkbSymbolIdMap: CRASHLOGGER_PDB(59818@2026.10.24); an opaque type there, the members are from the listing
 // hkbEvent, sender: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbEventProperty, hkbEventPayload, hkbContext, hkbCharacter, hkbBehaviorGraph, hkbNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only the members the compared code reads
 // character, eventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // id, payload, setup, animationSkeleton: OBSERVED; member names and offsets in the image's reflection data
 // behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaSkeleton: OBSERVED STANDIN; class names in the image's reflection data
-// hkQueue, hkQueue::Enqueue, Grow, data, capacity, head, tail, size: GUESS(low) STANDIN; a ring buffer that doubles when it is full
-// externalToInternal, internalToExternal, ToInternal, ToExternal, GetWithDefault, hkPointerMap: GUESS(low) STANDIN; the merged unmapped/support/hkSerializeMultiMap_c61700.h declares the callee at 0xaa6960 as Calleeaa6960
-// symbolIdMap, internal, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
+// hkQueue, hkQueue::Enqueue, Grow, _data, _capacity, _head, _tail, _elementsInUse: GUESS(low) STANDIN; members as in the merged hkpBallGun_ba7490.h; a ring buffer that doubles when it is full
+// hkbSymbolIdMap, ToShared, ToLocal: from hkbSymbolIdMap.h, labelled there
+// symbolIdMap, takesLocalIds, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)
 // Functionace660: GUESS(low); the merged unmapped/support/Objace660.h declares the callee at 0xace660 as Objace660::Functionace660
-// a_event, a_sender, a_id, a_key, a_default, a_capacity, a_node, newEvent: GUESS(low)
+// a_event, a_sender, a_id, a_capacity, a_node, newEvent: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +21,7 @@
 
 #include "hkArray.h"
 #include "hkRefPtr.h"
+#include "hkbSymbolIdMap.h"
 
 class hkbNode;
 class hkPseudoRandomGenerator;
@@ -62,64 +62,31 @@ public:
     // Adds a copy of a_event at the end and makes more room first when there is none.
     void Enqueue(const T& a_event)
     {
-        if (size >= capacity) {
-            if (capacity == 0) {
+        if (_elementsInUse >= _capacity) {
+            if (_capacity == 0) {
                 Grow(8);
             } else {
-                Grow(capacity * 2);
+                Grow(_capacity * 2);
             }
         }
-        if (tail == capacity) {
-            tail = 0;
+        if (_tail == _capacity) {
+            _tail = 0;
         }
-        data[tail] = a_event;
-        tail++;
-        size++;
+        _data[_tail] = a_event;
+        _tail++;
+        _elementsInUse++;
     }
 
-    T*           data;      // 00
-    std::int32_t capacity;  // 08
-    std::int32_t head;      // 0C
-    std::int32_t tail;      // 10
-    std::int32_t size;      // 14
+    T*           _data;           // 00
+    std::int32_t _capacity;       // 08
+    std::int32_t _head;           // 0C
+    std::int32_t _tail;           // 10
+    std::int32_t _elementsInUse;  // 14
 
 private:
     void Grow(std::int32_t a_capacity);  // callee at 0xacb130 for hkbEvent, declared only
 };
 static_assert(sizeof(hkQueue<hkbEvent>) == 0x18, "hkQueue size");
-
-struct hkPointerMap
-{
-    std::uint64_t GetWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;  // callee at 0xaa6960, declared only
-};
-
-// Translates between the event numbers of one behaviour graph and those of the character. Negative numbers stay as they are.
-class hkbSymbolIdMap
-{
-public:
-    std::int32_t ToExternal(std::int32_t a_id) const
-    {
-        if (a_id < 0) {
-            return a_id;
-        }
-        return internalToExternal._data[a_id];
-    }
-
-    // The map holds the numbers plus one.
-    std::int32_t ToInternal(std::int32_t a_id) const
-    {
-        if (a_id < 0) {
-            return a_id;
-        }
-        return static_cast<std::int32_t>(externalToInternal.GetWithDefault(a_id + 1, ~0ull));
-    }
-
-    std::uint8_t          unk00[0x10];         // 00
-    hkArray<std::int32_t> internalToExternal;  // 10
-    hkPointerMap          externalToInternal;  // 20
-};
-static_assert(offsetof(hkbSymbolIdMap, internalToExternal) == 0x10, "hkbSymbolIdMap::internalToExternal offset");
-static_assert(offsetof(hkbSymbolIdMap, externalToInternal) == 0x20, "hkbSymbolIdMap::externalToInternal offset");
 
 class hkbEventQueue
 {
@@ -133,9 +100,9 @@ public:
         events.Enqueue(newEvent);
     }
 
-    hkQueue<hkbEvent> events;       // 00
-    hkbSymbolIdMap*   symbolIdMap;  // 18
-    bool              internal;     // 20
+    hkQueue<hkbEvent> events;         // 00
+    hkbSymbolIdMap*   symbolIdMap;    // 18
+    bool              takesLocalIds;  // 20
 
 private:
     std::int32_t Translate(std::int32_t a_id) const
@@ -143,14 +110,14 @@ private:
         if (!symbolIdMap) {
             return a_id;
         }
-        if (internal) {
-            return symbolIdMap->ToExternal(a_id);
+        if (takesLocalIds) {
+            return symbolIdMap->ToShared(a_id);
         }
-        return symbolIdMap->ToInternal(a_id);
+        return symbolIdMap->ToLocal(a_id);
     }
 };
 static_assert(offsetof(hkbEventQueue, symbolIdMap) == 0x18, "hkbEventQueue::symbolIdMap offset");
-static_assert(offsetof(hkbEventQueue, internal) == 0x20, "hkbEventQueue::internal offset");
+static_assert(offsetof(hkbEventQueue, takesLocalIds) == 0x20, "hkbEventQueue::takesLocalIds offset");
 
 class hkbBehaviorGraph
 {

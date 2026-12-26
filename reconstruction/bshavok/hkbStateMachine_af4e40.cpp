@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CrashLogger PDB names; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // CalcContentStatistics: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_stateMachineClass, g_referencedObjectClass, g_activeTransitionsName, g_activeTransitionName, g_stateIdToIndexMapName, a_collector, i: GUESS(low)
 // 0xaf4e40 hkbStateMachine_af4e40::CalcContentStatistics
@@ -19,10 +19,10 @@ extern const char g_stateIdToIndexMapName[];
 void hkbStateMachine_af4e40::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass*) const
 {
     Functionaa89f0(this, &g_stateMachineClass, a_collector);
-    a_collector->AddArrayMemory(g_activeTransitionsName, activeTransitions);
+    a_collector->AddArray(g_activeTransitionsName, activeTransitions);
     for (std::int32_t i = 0; i < activeTransitions._size; ++i) {
-        a_collector->Functionab05c0(g_activeTransitionName, &activeTransitions._data[i], sizeof(ActiveTransitionInfo), 0);
+        Functionab05c0(a_collector, g_activeTransitionName, &activeTransitions._data[i], sizeof(ActiveTransitionInfo), 0);
     }
-    a_collector->AddMapMemory(g_stateIdToIndexMapName, *stateIdToIndexMap);
+    AddMapMemory(a_collector, g_stateIdToIndexMapName, *stateIdToIndexMap);
     hkReferencedObject::CalcContentStatistics(a_collector, &g_referencedObjectClass);
 }
