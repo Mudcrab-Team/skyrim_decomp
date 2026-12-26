@@ -31,7 +31,7 @@ struct Element6efce0
     }
 
     std::uint32_t unk00;  // 00
-    TESBoundObject* unk08;  // 08; the object the caller of 0x6efd80 stores
+    TESBoundObject* unk08;  // 08; the object that 0x6efd80 records
     std::uint32_t unk10;  // 10
     std::uint32_t unk14;  // 14
     std::uint64_t unk18;  // 18
