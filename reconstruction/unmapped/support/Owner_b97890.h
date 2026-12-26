@@ -26,12 +26,11 @@ class Item_b97890
     virtual void Leave(Owner_b97890* a_owner, std::uint32_t a_other, void* a_first, void* a_second);  // 05
 };
 
-// The list of entries. The read of one entry is a call to 0xb98550, a function the linker shares among classes
-// (main has it under the name of a texture set's path getter).
+// The list of entries; it gives out the entry at a position.
 class EntryList_b97890
 {
   public:
-    Item_b97890* GetEntry(std::uint32_t a_index) const;  // callee at 0xb98550
+    Item_b97890* GetEntry(std::uint32_t a_index) const;  // callee at 0xb98550, declared only
 };
 
 // What the code uses of the owner: its list and the current position.

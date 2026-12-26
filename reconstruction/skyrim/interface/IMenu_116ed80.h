@@ -33,7 +33,10 @@ class GFxMovieView
 public:
     virtual ~GFxMovieView();
     virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual bool IsAvailable(const char* a_pathToVar) const; virtual void Slot0B(); virtual void Slot0C();
+    virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
+    // slot 0x0A
+    virtual bool IsAvailable(const char* a_pathToVar) const;
+    virtual void Slot0B(); virtual void Slot0C();
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
     virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16();
     // slot 0x17

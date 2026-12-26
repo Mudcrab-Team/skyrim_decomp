@@ -5,15 +5,10 @@
 // CombatPathingGoalPolicyFindHideCover: from skyrim/ai/combat/CombatPathingGoalPolicyRetreat.h, labelled there
 // CombatPathingSearchPolicyStandard, NiPoint3, NiPointer: from skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there
 // Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C: from gamebryo/nimain/Owner8141b0.h, labelled there
-// SearchOf, a_search, a_position, search, kGoalState: GUESS(low)
+// a_position, search, kGoalState: GUESS(low)
 #pragma once
 
 #include "CombatPathingGoalPolicyRetreat.h"
-#include "gamebryo/nimain/Owner8141b0.h"
 
 // The state in which the search holds a goal position.
 const std::uint32_t kGoalState = 0x10;
-
-// Both policies point to a CombatCoverSearch. The members the unit reads are reconstructed on Owner8141b0, the class
-// of the function at 0x8141b0, so the object is used through it.
-Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search);

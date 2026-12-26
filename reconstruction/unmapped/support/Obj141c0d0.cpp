@@ -1,25 +1,16 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (binary-analysis of the pinned image listing; skyrim_shared/conditions/ConditionalVirtualCall.h, unmapped/support/Obj127e0a0.h labelled there).
-// Code origin: adapted from this project's reconstructions of 0x127e0a0 (reconstruction/unmapped/support/Obj127e0a0.cpp) and 0x12836a0 (reconstruction/unmapped/support/Obj12836a0.cpp).
-// Adapted bodies: Obj141c0d0::Function141c0d0, adapted from this project's reconstruction of 0x127e0a0 (reconstruction/unmapped/support/Obj127e0a0.cpp); Obj141c0d0::Function141e590, adapted from this project's reconstruction of 0x12836a0 (reconstruction/unmapped/support/Obj12836a0.cpp).
+// Source exposure: mixed (the pinned image listing; what CopyableCallback1299450.h and its includes took from other sources, labelled there).
+// Code origin: explicit instantiation of the template in CopyableCallback1299450.h with the stand-in types of the unit's header.
+// Adapted bodies: CopyableCallback1299450::MakeCopy and CopyableCallback1299450::Clone, the template's bodies in unmapped/support/CopyableCallback1299450.h.
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x141c0d0 Obj141c0d0::Function141c0d0
-// CI hash: 0x141c0d0 ?Function141c0d0@Obj141c0d0@@SA?AVHolder127e0a0@@AEBV1@@Z
-// 0x141e590 Obj141c0d0::Function141e590
-// CI hash: 0x141e590 ?Function141e590@Obj141c0d0@@QEBA?AVHolder127e0a0@@XZ
+// 0x141c0d0 CopyableCallback1299450<Response141c0d0>::MakeCopy
+// CI hash: 0x141c0d0 ?MakeCopy@?$CopyableCallback1299450@UResponse141c0d0@@@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@UResponse141c0d0@@@@@bnet@@AEBV1@@Z
+// 0x141e590 CopyableCallback1299450<Response141c0d0>::Clone
+// CI hash: 0x141e590 ?Clone@?$CopyableCallback1299450@UResponse141c0d0@@@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@UResponse141c0d0@@@@@bnet@@XZ
 #include "Obj141c0d0.h"
-#include <new>
 
-// Copies the source into a new heap object and returns it with the function that frees it.
-Holder127e0a0 Obj141c0d0::Function141c0d0(const Obj141c0d0& a_source)
-{
-    void* memory = g_allocator3356368.acquire(sizeof(Obj141c0d0));
-    return Holder127e0a0(new (memory) Obj141c0d0(a_source),
-                         reinterpret_cast<Holder127e0a0::Release>(&ConditionalCallAt141c400));
-}
+// Copies a callback without its reply and pairs the copy with the function that releases it.
+template bnet::UniquePtr<CopyableCallback1299450<Response141c0d0>> CopyableCallback1299450<Response141c0d0>::MakeCopy(const CopyableCallback1299450<Response141c0d0>&);
 
-// Returns a heap copy of this object with the function that frees it.
-Holder127e0a0 Obj141c0d0::Function141e590() const
-{
-    return Function141c0d0(*this);
-}
+// The same copy, made by the callback itself.
+template bnet::UniquePtr<CopyableCallback1299450<Response141c0d0>> CopyableCallback1299450<Response141c0d0>::Clone() const;

@@ -19,14 +19,14 @@
 // The functions of the prototype object.
 extern const NameFunction g_functions1a37168[];
 
-// main's GColor with a start value: black and opaque (presumably; the top byte is the alpha channel).
+// A GColor with a start value. guess: opaque black.
 struct OpaqueColordc8610 : GColor
 {
     // Sets the start value.
     OpaqueColordc8610() { colorData.raw = 0xFF000000; }
 };
 
-// The settings of a run of characters. It starts with one reference, empty texts and an opaque black color.
+// The settings of a run of characters. It starts with one reference, empty texts and the start value of the color.
 struct CharacterSettingsdc8610
 {
     // Makes the two texts on the given heap.
