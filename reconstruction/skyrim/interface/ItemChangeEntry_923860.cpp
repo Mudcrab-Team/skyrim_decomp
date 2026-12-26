@@ -1,14 +1,14 @@
-// Source exposure: mixed (community headers; sibling decompilation code through GFxValue_923860.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names through GFxValue_9a8880.h; sibling decompilation names through IItemChangeVisitor_974850.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the inline members of GFxValue that it calls are adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x923860 CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry::SetData
 // CI hash: 0x923860 ?SetData@ItemChangeEntry@EnchantConstructMenu@CraftingSubMenus@@UEAAXPEAVGFxValue@@@Z
-// Adapted bodies: none
+// Adapted bodies: GFxValue::GFxValue, GFxValue::SetMember and GFxValue::ReleaseManagedValue, which this function calls inline, come through GFxValue_9a8880.h from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp (MIT).
 #include "ItemChangeEntry_923860.h"
 
-// Fills the row's text and its item count.
-void CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry::SetData(GFxValue* a_value)
+// Stores the name and the count of the item as members of the row's script object.
+void CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry::SetData(GFxValue* a_target)
 {
-    a_value->SetMember(g_text18eecd4, GFxValue(GetName()));
-    a_value->SetMember(g_text196f660, GFxValue(static_cast<double>(data->GetCountDelta())));
+    a_target->SetMember(g_string18eecd4, GFxValue(GetName()));
+    a_target->SetMember(g_string196f660, GFxValue(static_cast<double>(data->GetCountDelta())));
 }

@@ -1,21 +1,21 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included header, whose other bodies follow a sibling).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header and below.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling body; community declarations through the included header).
+// Code origin: adapted from the sibling decompilation's body; the asked number of bytes and the whole blocks are added from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0xaac790 hkBufferedStreamReader::FillBuffer
 // CI hash: 0xaac790 ?FillBuffer@hkBufferedStreamReader@@UEAAHH@Z
-// kReadAlignment, wanted, total, partial, got: GUESS(low)
-// Adapted bodies: none
+// kReadBlock, wanted, total, got: GUESS(low)
+// Adapted bodies: hkBufferedStreamReader::FillBuffer, from the sibling body cited below (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp:282 (BufferedReaderBuffer::RefillBuffer)
 #include "hkBufferedStreamReader_aac790.h"
 
 namespace
 {
-    // Reads are made in whole blocks of this many bytes.
-    constexpr std::int32_t kReadAlignment = 32;
+    // The stream is asked for whole blocks of this many bytes.
+    constexpr std::int32_t kReadBlock = 32;
 }
 
-// Reads more bytes from the stream, up to the asked number or the free room; a negative number asks for all of the room.
-// Only whole blocks are read, so less than one block asks the stream for nothing.
+// Fills the buffer again, with at most the asked number of bytes; a negative number asks for as many as there is room for.
 std::int32_t hkBufferedStreamReader::FillBuffer(std::int32_t a_wanted)
 {
     if (!m_stream->isOk()) {
@@ -27,19 +27,17 @@ std::int32_t hkBufferedStreamReader::FillBuffer(std::int32_t a_wanted)
         wanted = wanted < a_wanted ? wanted : a_wanted;
     }
     std::int32_t total = 0;
-    // NOTE: original loops, although a read that gives everything ends the loop and any other read returns.
     while (total < wanted) {
-        const std::int32_t partial = wanted & (kReadAlignment - 1);
-        // NOTE: original tests for a partial block, although taking away zero would change nothing.
-        if (partial != 0) {
-            wanted -= partial;
+        // NOTE: original rounds down on every pass, although only the first one can change the number.
+        if ((wanted & (kReadBlock - 1)) != 0) {
+            wanted -= wanted & (kReadBlock - 1);
         }
-        // NOTE: original reads to the current position, while the end of the held bytes moves on.
+        // The call above leaves the current position at the end of the held bytes.
         const std::int32_t got = m_stream->read(m_buffer + m_current, wanted);
         m_end += got;
         total += got;
         if (got != wanted) {
-            return total == 0 ? 1 : 0;
+            return total == 0;
         }
     }
     return 0;
