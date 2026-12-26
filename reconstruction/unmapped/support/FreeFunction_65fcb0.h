@@ -2,7 +2,7 @@
 // Code origin: adapted from reconstruction/skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Entry65fcb0, Entry65fcb0::key, Entry65fcb0::value, Compare65fcb0, Function65fcb0, a_arr, a_cmp, a_low, a_high, SwapElements65fcb0, a_lhs, a_rhs: GUESS(low)
-// BSTArray, size: from bscore/BSTArray.h, labelled there
+// BSTArray, data, size: from bscore/BSTArray.h, labelled there
 // lhs, rhs, temp, i, j, pivotIdx, pivot: GUESS(low); locals of the unit
 #pragma once
 
