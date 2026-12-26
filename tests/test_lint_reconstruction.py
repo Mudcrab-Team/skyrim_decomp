@@ -372,6 +372,20 @@ class LintTests(unittest.TestCase):
         for outside in ('0xfff', '0x7870', '0x140001000'):
             self.assert_problem('XAPOBase range', source=vs2005.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
         self.assert_problem('XAPOBase range', source=vs2005 + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        # Every spelling the CI hash job reads as a claim is held to the range too.
+        for claim in ('// compared at RVA 0x1000, 0x9000', '// Compared at RVAs 0x9000',
+                      '// RVA  0x9000, 40 bytes', '  // 0x9000 Widget::Other'):
+            changed = vs2005.replace('#include', claim + '\n#include', 1)
+            self.assert_problem('XAPOBase range', source=changed)
+        self.assert_problem('XAPOBase range', source='\ufeff// 0x9000 Widget::Other\n' + vs2005)
+        # Prose about an address outside the range is no claim.
+        self.write(source=vs2005 + '// calls the function at RVA 0x9000\n')
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        header = self.root / 'reconstruction/skyrim_shared/combat/Widget.h'
+        for path in self.root.glob('reconstruction/**/Widget.h'):
+            header = path
+        header.write_text(header.read_text() + '// compared at RVA 0x9000\n')
+        self.assertTrue(any('XAPOBase range' in p for p in self.problems()))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.

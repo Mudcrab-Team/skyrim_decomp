@@ -177,7 +177,8 @@ objects, validates records before publication, and refuses to overwrite records 
   image of the Windows SDK Update for Windows Vista. Only four cabinets (about 11 MB of 1.2 GB) are read, by range
   request at the pinned offsets, each checked by SHA-256, and unpacked with `expand.exe` (Windows) or `cabextract`; the
   four binaries are checked against `pinned/14.00.50727.sha256`. Beside `cl.exe` it puts the image's VC 2005 runtime
-  DLLs, unchanged, with a manifest of the project's own for version 8.0.50608.0, which the binaries ask for.
+  DLLs, unchanged, with a manifest of the project's own for version 8.0.50608.0, which the binaries ask for. That fallback is untried with `cl`
+  on a machine without the runtime.
   `python vs2005_sdk.py install --accept-license --root <dir> --sdk-from <pinned toolchain>`; the two workflows run it
   when a unit's recipe names the compiler.
 - `build_pilot.sh <msvc-dir> <new-output-dir>`: compiles `synthetic/pilot.cpp` and

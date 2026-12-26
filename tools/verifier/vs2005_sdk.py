@@ -15,7 +15,8 @@ The compiler's binaries load the Visual C++ 2005 runtime through a side-by-side 
 8.0.50608.0. A machine with that runtime installed redirects it to its own copy. One without it takes the
 private assembly written beside `cl.exe`: the three runtime DLLs of the image, unchanged, and a manifest of
 this project's own that declares the version the binaries ask for (the image's own manifest says
-8.0.50727.762, which Windows would refuse).
+8.0.50727.762, which Windows would refuse). The private assembly has not been tried with this compiler on a
+machine without the runtime.
 
 The result is `DIR/VC/Tools/MSVC/14.00.50727/{bin/Hostx64/x64,include}` in the layout of the pinned 2017
 install, plus `DIR/Windows Kits` from `--sdk-from`, as vs2015_u2.py lays it out. Cabinets are unpacked
