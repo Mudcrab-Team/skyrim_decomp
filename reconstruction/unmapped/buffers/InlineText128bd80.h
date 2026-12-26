@@ -4,13 +4,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText128bd80, Append, AppendText, a_text, a_count, a_message, kInlineCapacity: GUESS(low)
 // heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low)
-// Check128c100: from unmapped/support/FreeFunction_128c100.h, labelled there
-// gLogLevels_20d4ff0, kWarningLevel, LogFilter_1258690, LogSinkEn_12584b0: from unmapped/support/FreeFunction_128bf80.h, labelled there
-// gUnk3351380: from unmapped/support/FreeFunction_128c380.h, labelled there
-// Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
-// Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
-// CheckedCopy128e660, Copy: from unmapped/buffers/CheckedCopy128e660.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h, labelled there
+// Check128c100: GUESS(low); from unmapped/support/FreeFunction_128c100.h, labelled there
+// gLogLevels_20d4ff0, kWarningLevel, LogFilter_1258690, LogSinkEn_12584b0: GUESS(low); from unmapped/support/FreeFunction_128bf80.h, labelled there
+// gUnk3351380: GUESS(low); from unmapped/support/FreeFunction_128c380.h, labelled there
+// Obj12586a0: GUESS(low); from unmapped/support/Obj12586a0.h, labelled there
+// Obj12586e0: GUESS(low); from unmapped/support/Obj12586e0.h, labelled there
+// CheckedCopy128e660, Copy: GUESS(low); from unmapped/buffers/CheckedCopy128e660.h, labelled there
+// InlineTextShared, Reserve1268070, text1acd350, text1acfa70: GUESS(low); from unmapped/buffers/InlineTextShared.h, labelled there
 // heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
 #pragma once
 
