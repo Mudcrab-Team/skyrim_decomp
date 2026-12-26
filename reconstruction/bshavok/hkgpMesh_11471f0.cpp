@@ -10,7 +10,8 @@
 // Reports each triangle near the shape; tells whether there was one.
 bool hkgpMesh::Collide(const hkpShapeView* a_shape, void* a_collector, float a_tolerance, bool a_unk4) const
 {
-    CollideShapeTriangle visitor(a_shape, a_tolerance, dispatcher, a_collector, a_unk4);
+    CollideShapeTriangle visitor(a_shape, a_tolerance, dispatcher, a_unk4);
+    visitor.collector = a_collector;
     hkAabb               aabb;
     tree.Query(a_shape->GetAabb(aabb), &visitor);
     return visitor.hasHit;

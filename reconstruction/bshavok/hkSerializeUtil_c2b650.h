@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkStringPtr::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// FormatType, value, type, version, unk10, DetectFormat, DetectFormat: GUESS(low); offsets and sizes are from the listing
+// FileFormat, FormatType, E, S, storage, type, version, unk10, DetectFormat, DetectFormat: GUESS(low); offsets and sizes are from the listing
 // FormatDetails, hkSerializeUtil: GUESS(low) STANDIN; only what these functions need is declared
+// hkEnum: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only what these functions need is declared
 #pragma once
 
 #include <cstddef>
@@ -17,13 +18,23 @@ public:
     ~hkStringPtr();  // callee at 0xaa77d0
     const char* _data;  // 00
 };
-// NOTE: original gives it back through memory, so it has constructors of its own.
-struct FormatType
+// The kinds of file; the enumerators are not known.
+enum FileFormat : std::int32_t
 {
-    FormatType() {}
-    FormatType(const FormatType& a_rhs) : value(a_rhs.value) {}
-    std::int32_t value;  // 0
 };
+
+// An enumerator kept in an integer of a chosen size.
+template <class E, class S>
+class hkEnum
+{
+public:
+    // Left unset until a value is stored.
+    hkEnum() {}
+
+    S storage;  // 00
+};
+typedef hkEnum<FileFormat, std::int32_t> FormatType;
+
 struct FormatDetails
 {
     FormatType   type;         // 00

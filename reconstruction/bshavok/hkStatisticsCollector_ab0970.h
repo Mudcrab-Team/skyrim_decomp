@@ -12,7 +12,6 @@
 
 #include "HeapAllocator_aa9540.h"
 
-class hkStringPtr;
 class hkClass;
 class hkStringPtr;
 

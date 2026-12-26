@@ -29,13 +29,7 @@ public:
 class CollideShapeTriangle
 {
 public:
-    // No hit yet. NOTE: original sets the collector after the other members here.
-    CollideShapeTriangle(const hkpShapeView* a_shape, float a_tolerance, void* a_dispatcher, void* a_collector, bool a_unk29) :
-        tolerance(a_tolerance), dispatcher(a_dispatcher), shape(a_shape), hasHit(false), unk29(a_unk29)
-    {
-        collector = a_collector;
-    }
-    // No hit yet, and nobody to tell. NOTE: original sets the members in their order here.
+    // No hit yet, and nobody to tell.
     CollideShapeTriangle(const hkpShapeView* a_shape, float a_tolerance, void* a_dispatcher, bool a_unk29) :
         tolerance(a_tolerance), dispatcher(a_dispatcher), shape(a_shape), collector(nullptr), hasHit(false), unk29(a_unk29)
     {}

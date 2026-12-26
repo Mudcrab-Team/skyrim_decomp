@@ -9,7 +9,7 @@
 
 #include "hkpRigidBody_ba7ca0.h"
 
-// Copies eight bytes at a time from the front. NOTE: original counts the bytes and the elements.
+// Copies eight bytes at a time from the front.
 inline void MoveDown(void* a_to, const void* a_from, std::int32_t a_numBytes)
 {
     std::uint64_t*       to = static_cast<std::uint64_t*>(a_to);

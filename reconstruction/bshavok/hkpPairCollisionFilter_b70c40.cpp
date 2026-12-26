@@ -10,13 +10,13 @@
 // Whether nothing has disabled the pair.
 hkBool hkpPairCollisionFilter::IsEnabled(std::uint64_t a_first, std::uint64_t a_second) const
 {
-    if (a_first && a_second) {
-        const PairKey  key(a_first, a_second);
-        const PairMap& pairs = disabledPairs;
-        if (pairs.FindKey(key) <= pairs.hashMod) {
-            return false;
-        }
-        return true;  // NOTE: original leaves here as well
+    if (!a_first || !a_second) {
+        return true;
+    }
+    const PairKey  key(a_first, a_second);
+    const PairMap& pairs = disabledPairs;
+    if (pairs.FindKey(key) <= pairs.hashMod) {
+        return false;
     }
     return true;
 }

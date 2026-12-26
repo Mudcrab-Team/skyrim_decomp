@@ -11,7 +11,7 @@
 std::int32_t hkpConstraintDataUtil::ConvertChain(ConstraintLink* a_link, void* a_unk2, void* a_unk3)
 {
     std::int32_t result = 0;
-    for (; a_link->type >= 0x1A; a_link = a_link->next) {
+    for (; a_link->type >= kFirstModifier; a_link = a_link->next) {
         result |= ConvertLink(a_link, a_unk2, a_unk3);
     }
     return result;

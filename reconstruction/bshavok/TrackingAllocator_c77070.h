@@ -32,7 +32,7 @@ struct TraceTree
 };
 
 // What is known about one block.
-struct alignas(16) AllocationRecord  // NOTE: original keeps it on a sixteen-byte boundary
+struct alignas(16) AllocationRecord  // GUESS(low): aligned so that a map can copy the whole record in one piece
 {
     std::uint64_t time;   // 00
     std::int32_t  trace;  // 08

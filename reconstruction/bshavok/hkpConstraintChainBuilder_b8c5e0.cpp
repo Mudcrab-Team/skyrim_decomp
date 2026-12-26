@@ -11,5 +11,5 @@
 void hkpConstraintChainBuilder::EndLoop()
 {
     depth--;
-    list->commands.PushBack(g_containerHeapAllocator, 0x17);
+    list->commands.PushBack(g_containerHeapAllocator, kEndLoop);
 }

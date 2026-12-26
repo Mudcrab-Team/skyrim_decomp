@@ -14,7 +14,9 @@ bool hkbModifierUtils::Deactivate(const hkbContext& a_context, hkbModifier* a_mo
         a_modifier->Deactivate(a_context);
         a_state->isActive = false;
         hkbBehaviorGraph* graph = a_context.character->behaviorGraph;
-        graph->updateActive = (a_state->numEvents > 0) | static_cast<bool>(graph->updateActive);  // NOTE: original looks at both, whatever the first one says
+        bool update = a_state->numEvents > 0;
+        update |= graph->updateActive;
+        graph->updateActive = update;
         return true;
     }
     return false;

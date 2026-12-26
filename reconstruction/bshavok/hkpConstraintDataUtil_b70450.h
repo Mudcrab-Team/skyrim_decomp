@@ -1,11 +1,17 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ConstraintLink, type, unk02, next, hkpConstraintDataUtil, ConvertChain, ConvertLink: GUESS(low); offsets and sizes are from the listing
+// LinkType, kFirstModifier, ConstraintLink, type, unk02, next, hkpConstraintDataUtil, ConvertChain, ConvertLink: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// The first kind of link that only changes the ones after it.
+enum LinkType : std::uint16_t
+{
+    kFirstModifier = 0x1A,
+};
 
 struct ConstraintLink
 {

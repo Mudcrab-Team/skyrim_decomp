@@ -31,4 +31,3 @@ public:
     void         AddClassObject(const hkClass* a_class, const void* a_object, std::int32_t a_flags);
 };
 std::int32_t GetAllocatedSize(const void* a_buffer, std::int32_t a_numBytes);  // callee at 0xab0710
-class hkClass;

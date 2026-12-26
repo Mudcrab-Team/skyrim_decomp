@@ -33,7 +33,6 @@ public:
     static void* Load(const void* a_source, void* a_unk2, void* a_unk3, LoadOptions a_options);
     static void* LoadInPlace(const void* a_source, void* a_unk2, void* a_unk3, void* a_unk4, LoadOptions a_options);
     static void* LoadInPlace(const void* a_memory, std::int32_t a_numBytes, void* a_unk3, void* a_unk4, void* a_unk5, LoadOptions a_options);
-    static void* Load(void* a_reader, void* a_unk2, void* a_unk3, LoadOptions a_options, std::int32_t a_unk5 = 0);
 };
 
 void* LoadFromReader(void* a_reader, void* a_unk2, void* a_unk3, LoadOptions a_options);                          // callee at 0xc2ab70
