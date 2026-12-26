@@ -5,10 +5,13 @@
 // CombatPathingGoalPolicyFindHideCover: from skyrim/ai/combat/CombatPathingGoalPolicyRetreat.h, labelled there
 // CombatPathingSearchPolicyStandard, NiPoint3, NiPointer: from skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there
 // Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C: from gamebryo/nimain/Owner8141b0.h, labelled there
-// a_position, search, kGoalState: GUESS(low)
+// GetCoverPosition, a_search, a_position, kGoalState: GUESS(low)
 #pragma once
 
 #include "CombatPathingGoalPolicyRetreat.h"
 
 // The state in which the search holds a goal position.
 const std::uint32_t kGoalState = 0x10;
+
+// Gives the position that a search for cover has found; false when it has none.
+bool GetCoverPosition(const CombatCoverSearch* a_search, NiPoint3& a_position);

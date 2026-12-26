@@ -11,15 +11,20 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 #include "FreeFunction_8a3320.h"
 
+// Gives the position that a search for cover has found; false when it has none.
+inline bool GetCoverPosition(const CombatCoverSearch* a_search, NiPoint3& a_position)
+{
+    if (a_search->unk70 != kGoalState) {
+        return false;
+    }
+    a_position = NiPoint3(a_search->unk74, a_search->unk78, a_search->unk7C);
+    return true;
+}
+
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindHideCover::GetGoalPosition(NiPoint3& a_position) const
 {
-    const CombatCoverSearch* search = coverSearch.get();
-    if (search->unk70 != kGoalState) {
-        return false;
-    }
-    a_position = NiPoint3(search->unk74, search->unk78, search->unk7C);
-    return true;
+    return GetCoverPosition(coverSearch.get(), a_position);
 }
 
 // Lets the search go of what it holds.
@@ -31,12 +36,7 @@ inline void CombatPathingGoalPolicyFindHideCover::Finish()
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindCover::GetGoalPosition(NiPoint3& a_position) const
 {
-    const CombatCoverSearch* search = coverSearch.get();
-    if (search->unk70 != kGoalState) {
-        return false;
-    }
-    a_position = NiPoint3(search->unk74, search->unk78, search->unk7C);
-    return true;
+    return GetCoverPosition(coverSearch.get(), a_position);
 }
 
 // Lets the search go of what it holds.

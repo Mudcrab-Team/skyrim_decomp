@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; what CopyableCallback1299450.h and its includes took from other sources, labelled there).
 // Code origin: original stand-in types from the pinned image listing; the callback is the template's in CopyableCallback1299450.h.
-// Response141c0d0, Text141c0d0, Room, data, size, unk10, text, heap, length: GUESS(low) STANDIN; the program's own names are unknown
-// CopyableCallback1299450, CallbackInfo1299450, MakeCopy, Clone: from unmapped/support/CopyableCallback1299450.h, labelled there
+// Obj141c0d0, Text141c0d0, Room, data, size, unk10, text, heap, length: GUESS(low) STANDIN; the program's own names are unknown
+// CopyableCallback1299450, CallbackInfo1299450, Params, MakeCopy, Clone: from unmapped/support/CopyableCallback1299450.h, labelled there
 // bnet::CallbackParams: from unmapped/support/Callback.h, labelled there
 #pragma once
 #include <cstddef>
@@ -27,21 +27,21 @@ struct Text141c0d0
     char              text[Room];  // 20
 };
 
-// The answer of this kind of request; it starts empty.
-struct Response141c0d0
+// guess: the answer that this kind of request gives; it starts empty.
+struct Obj141c0d0
 {
     void*             data = nullptr;  // 00
     std::uint64_t     size = 0;        // 08
     std::uint16_t     unk10 = 0;       // 10
     Text141c0d0<0x50> text;            // 18
 };
-static_assert(sizeof(Response141c0d0) == 0x88, "Response141c0d0 size");
+static_assert(sizeof(Obj141c0d0) == 0x88, "Obj141c0d0 size");
 
 // This kind of request gives a text beside its answer.
 template <>
-struct CallbackInfo1299450<Response141c0d0>
+struct CallbackInfo1299450<Obj141c0d0>
 {
     using Type = Text141c0d0<0x200>;
 };
-static_assert(sizeof(CopyableCallback1299450<Response141c0d0>::Params) == 0x2C0, "size of the parameters");
-static_assert(sizeof(CopyableCallback1299450<Response141c0d0>) == 0x340, "size of the callback");
+static_assert(sizeof(CopyableCallback1299450<Obj141c0d0>::Params) == 0x2C0, "size of the parameters");
+static_assert(sizeof(CopyableCallback1299450<Obj141c0d0>) == 0x340, "size of the callback");

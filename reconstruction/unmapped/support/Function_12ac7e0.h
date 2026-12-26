@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and existing tree declarations; declarations of unmapped/support/Function_10c540.h, labelled there); declarations of bscore/MemoryManager.h, labelled there.
+// Source exposure: mixed (the pinned image listing and existing tree declarations; declarations of unmapped/support/Function_10c540.h, labelled there); declarations of bscore/MemoryManager.h, labelled there; bscore/BSString_10d710.h, labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x10c540 (unmapped/support/Function_10c540.h).
 // Function_12ac7e0: GUESS(low)
