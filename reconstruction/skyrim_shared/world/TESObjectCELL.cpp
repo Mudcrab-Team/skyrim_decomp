@@ -18,8 +18,10 @@
 // 0x2bf5c0 TESObjectCELL::Function2bf5c0
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
+// Adapted bodies: none known. The origin check reports TESObjectCELL::TestBit as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422; that file was not opened while drafting and nothing was adapted from it.
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
+// 0x2c1210 TESObjectCELL::Function2c1210
 #include "TESObjectCELL.h"
 
 void TESObjectCELL::EnterReferenceListLock()
@@ -197,6 +199,13 @@ void TESObjectCELL::Function2bf5c0(bool a_set)
 }
 
 
+
+int TESObjectCELL::Function2c1210()
+{
+    struct ZeroedRecord { std::int32_t a, b, c, d; };
+    ZeroedRecord record{};
+    return record.a;
+}
 
 void TESObjectCELL::Function2c5ca0(LODSource* a_src)
 {

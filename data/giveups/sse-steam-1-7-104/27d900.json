@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x27d900",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "CI hash binding with empty dtor body"
+      ],
+      "still_differs": "function-symbol-missing",
+      "suspected_cause": "destructor symbol mangling / alias binding",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

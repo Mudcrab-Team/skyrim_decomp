@@ -387,6 +387,7 @@ class TESObjectARMO :
 {
 public:
     TESObjectARMO();
+    ~TESObjectARMO() override;
 
     void InitializeData() override;  // 04, compared: 0x27dae0
     bool Load(TESFile* a_mod) override;  // 06
