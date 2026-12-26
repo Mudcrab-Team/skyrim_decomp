@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::NativeFunction0, BSScript::NativeFunction1, BSScript::NativeFunction2, BSScript::NativeFunction3, BSScript::NativeFunction4, BSScript::NativeFunction5, BSScript::NativeFunction6, BSScript::NativeFunction8, BSScript::NativeFunction9, BSScript::NativeFunction10, BSScript::NativeFunction11, BSScript::NativeLatentFunction0, BSScript::NativeLatentFunction1, BSScript::NativeLatentFunction2, BSScript::NativeLatentFunction3, BSScript::NativeLatentFunction4, BSScript::NativeLatentFunction5, BSScript::NativeLatentFunction9, BSScript::NativeLatentFunction10, BSScript::StaticFunctionTag: EXE_RTTI; the class names of the tables the registrations store
 // ActiveEffect, Actor, BGSAssociationType, BGSBaseAlias, BGSEncounterZone, BGSImpactDataSet, BGSKeyword, BGSListForm, BGSLocation, BGSLocationRefType, BGSMessage, BGSOutfit, BGSPerk, BGSScene, BGSTextureSet, BGSVoiceType, EffectSetting, SpellItem, TESClass, TESFaction, TESForm, TESGlobal, TESIdleForm, TESImageSpaceModifier, TESKey, TESNPC, TESObjectARMO, TESObjectCELL, TESObjectREFR, TESObjectWEAP, TESPackage, TESQuest, TESRace, TESShout, TESTopic, TESWeather, TESWordOfPower, TESWorldSpace: EXE_RTTI; the template arguments of those classes
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140530000_3_o2.cpp:482 resembles ObjectTypeInfo::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ObjectTypeInfo, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScript::IVirtualMachine, GetScriptObjectType2, ObjectTypeInfo, BSTSmartPointer, BSFixedString: from bsscript/IVirtualMachine.h; IFunction: from bsscript/IFunction.h; TypeInfo: from bsscript/NativeFunctionBase.h, labelled there
 // NativeFunctionBase_a30a20, ScriptType_a30a20, ScriptParameter_a30a20, ParameterTable_a30a20: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
-// AutoMemContext, ScriptRegistryContext, GetScriptObjectType2: from bsscript/SkyrimVM_9d8e40.h; IFunction: from bsscript/NativeFunctionBase_14aa340.h, labelled there
+// AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
+// ScriptRegistryContext, NativeMemoryContext, NativeMemoryContext::Slot, NativeMemoryContext::Current, NativeMemoryContext::Set, NativeMemoryContext::Leave, NativeMemoryContext::previous, Memory, SetReturnType: GUESS(low); the numbers are those the image stores, how the constructors are divided into such helpers is not visible in it
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
 // Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
 // What the lists of native script commands share: the function classes with their constructors and the script types of their arguments.
@@ -88,15 +88,16 @@ namespace BSScript
 
         ~NativeMemoryContext() { Leave(); }
 
+        // Where the thread keeps its memory context, and the two ways to use that place.
         static std::uint32_t& Slot() { return g_memoryContext_tls_0x768; }
         static std::uint32_t  Current() { return Slot(); }
         static void           Set(std::uint32_t a_context) { Slot() = a_context; }
 
+        // Puts the former context back.
         void Leave() { Set(previous); }
 
         std::uint32_t previous;  // 00
     };
-
 
     // A script type that is copied as a whole. The merged TypeInfo does not declare its assignment.
     class ScriptType_a30a20 : public TypeInfo
@@ -396,13 +397,6 @@ namespace BSScript
         static constexpr bool value = true;
     };
 
-    // Whether the functions of a script class are called without an object.
-    template <class Base>
-    inline bool IsStaticOf()
-    {
-        return IsStatic<Base>::value;
-    }
-
     // A described parameter: its name and its script type.
     struct ScriptParameter_a30a20
     {
@@ -437,8 +431,10 @@ namespace BSScript
         // This destructor and those of the function classes below are declared only; they are not reconstructed here.
         ~NativeFunctionBase_a30a20() override;
 
+        // The manager that function objects take their memory from.
         static MemoryManager& Memory() { return MemoryManager::Instance(); }
 
+        // Says what type the script gets back.
         void SetReturnType(ScriptType_a30a20 a_type) { returnType = a_type; }
 
         const char*           name;                    // 10
@@ -463,7 +459,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result.
         NativeFunction0(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 0),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 0),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -498,7 +494,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and that of the parameter.
         NativeFunction1(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 1),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 1),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -534,7 +530,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction2(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 2),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 2),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -571,7 +567,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction3(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 3),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 3),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -609,7 +605,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction4(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 4),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 4),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -648,7 +644,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction5(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 5),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 5),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -688,7 +684,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction6(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 6),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 6),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -713,7 +709,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction8(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 8),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 8),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -740,7 +736,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction9(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 9),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 9),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -784,7 +780,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction10(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 10),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 10),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);
@@ -829,7 +825,7 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction11(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 11),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 11),
             callback(a_callback)
         {
             NativeMemoryContext context(ScriptRegistryContext);

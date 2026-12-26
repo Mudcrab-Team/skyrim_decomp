@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part14dd0d0, Part14dd0d0::unk00: GUESS(low) STANDIN
-// BSScript::IFunction, BSScript::NF_util::NativeFunctionBase: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// NativeFunctionBase::unk10, NativeFunctionBase::unk18, NativeFunctionBase::unk20, NativeFunctionBase::unk28, NativeFunctionBase::unk30, NativeFunctionBase::unk38, NativeFunctionBase::unk48, IFunction::unk08: GUESS(low); offsets from the image, purposes unknown
+// BSScript::IFunction: from bsscript/IFunction.h, labelled there
+// BSScript::NF_util::NativeFunctionBase: EXE_RTTI; class name as the image's type descriptors give it; other bases may be left out, and their storage and members are then declared on the class here
+// NativeFunctionBase::unk10, NativeFunctionBase::unk18, NativeFunctionBase::unk20, NativeFunctionBase::unk28, NativeFunctionBase::unk30, NativeFunctionBase::unk38, NativeFunctionBase::unk48: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>

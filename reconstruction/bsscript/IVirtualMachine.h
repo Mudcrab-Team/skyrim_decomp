@@ -10,6 +10,9 @@
 // SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); these are the community names of the uncalled slots 01 to 2F
 // IVirtualMachine, Object, ObjectTypeInfo, IObjectHandlePolicy, ObjectBindPolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declarations with only the members and slots these functions use (uncalled slots without parameters)
 // Object::DecRef, Object::~Object, Object::GetHandle, ObjectBindPolicy::BindObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTSmartPointer::TryDetach: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer::Release: GUESS(low); the name is that of BSTSmartPointerIntrusiveRefCount::Release in CommonLibSSE-NG, which stands apart from the pointer there
+// BSScript::IFunction: EXE_RTTI; declared only
 // BSTSmartPointer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declarations with only the members these functions use
 // refCount, ptr, unk00, unk04, unk10, PackObject, GetObjectTypeInfo, VMTypeIDOf, g_objectHandlePolicy: GUESS(low)
 // The script machine interfaces that move a native object into a script value: the machine, its handle and bind
