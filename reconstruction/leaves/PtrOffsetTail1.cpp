@@ -34,37 +34,31 @@
 // CI hash: 0x1153d10 ?Op1153d10@PtrOffsetTail1@@SAXPEAUSelf_Pot1_460@@@Z
 #include "PtrOffsetTail1.h"
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op2464e0(Self_Pot1_d0* self)
 {
     Target_246280(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op42d5f0(Self_Pot1_d0* self)
 {
     Target_42d360(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op508540(Self_Pot1_d0* self)
 {
     Target_5082e0(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op50e6a0(Self_Pot1_d0* self)
 {
     Target_50e440(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op514050(Self_Pot1_d0* self)
 {
     Target_513df0(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Op51f650(Self_Pot1_d0* self)
 {
     Target_51f400(&self->field_d0);
@@ -88,13 +82,11 @@ void PtrOffsetTail1::Op6bada0(Self_Pot1_58* self)
     Target_eb1100(&self->field_58);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Opfcb440(Self_Pot1_d0* self)
 {
     Target_19ca40(&self->field_d0);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail1::Opfd8500(Self_Pot1_d0* self)
 {
     Target_fd82b0(&self->field_d0);

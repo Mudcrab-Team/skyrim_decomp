@@ -24,7 +24,6 @@ void PtrOffsetTail2::Op1159270(Self_Pot2_460* self)
     Target_11506c0(&self->field_460);
 }
 
-// Stand-in reconstructed helper.
 void PtrOffsetTail2::Op11768d0(Self_Pot2_d0* self)
 {
     Target_1176670(&self->field_d0);
