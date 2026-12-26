@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through NiRefObject_10483b0.h, bscore/AutoMemContext.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through NiRefObject_108a390.h, bscore/AutoMemContext.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPhantom, hkpCharacterProxy, bhkCharacterProxy: EXE_RTTI STANDIN; only what these functions need is declared
@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "NiRefObject_10483b0.h"
+#include "NiRefObject_108a390.h"
 #include "bscore/AutoMemContext.h"
 
 class hkpPhantom
