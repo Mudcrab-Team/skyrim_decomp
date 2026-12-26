@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers GFxPlaceObjectUnpackedData_dde680.h, GASPrototypeBase.h and StringDHcfcc30.h, labelled there).
 // Code origin: adapted from 0xd874f0 (reconstruction/thirdparty/scaleform/GASLoadVarsProto_d874f0.cpp), the constructor of another prototype object; the members come from the pinned image listing. No Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // 0xdc8610 GASTextFormatProto::GASTextFormatProto

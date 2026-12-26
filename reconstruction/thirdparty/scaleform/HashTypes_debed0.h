@@ -2,7 +2,7 @@
 // Code origin: adapted from 0xe2e1c0 (reconstruction/thirdparty/scaleform/HashTypes_e2e1c0.cpp): original stand-in types from the pinned image listing; the tables themselves are adapted in GHashSetBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_debed0, Table, Value, unk00, unk08: STANDIN GUESS(low); the game's own names for these types are not known
-// AutoHashAllocator, Clear, GFixedSizeHash, GHash, NodeRef, ValueType: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// Add, AutoHashAllocator, Clear, GFixedSizeHash, GHash, NodeRef, ValueType: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // Key_de78e0: from thirdparty/scaleform/Key_de78e0.h, labelled there
 #pragma once
 

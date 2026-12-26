@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, sibling source resemblances and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, sibling source resemblances and sibling names through CombatPathingGoalPolicyRetreat.h and Owner8141b0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: FreeFunction_8a3320.h.
@@ -10,10 +10,16 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 #include "FreeFunction_8a3320.h"
 
+// The search as the class that carries the members read here.
+inline Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search)
+{
+    return reinterpret_cast<Owner8141b0*>(a_search.get());
+}
+
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindHideCover::GetGoalPosition(NiPoint3& a_position) const
 {
-    const CombatCoverSearch* search = coverSearch.get();
+    const Owner8141b0* search = SearchOf(coverSearch);
     if (search->unk70 != kGoalState) {
         return false;
     }
@@ -24,13 +30,13 @@ inline bool CombatPathingGoalPolicyFindHideCover::GetGoalPosition(NiPoint3& a_po
 // Lets the search go of what it holds.
 inline void CombatPathingGoalPolicyFindHideCover::Finish()
 {
-    coverSearch->Function8141b0();
+    SearchOf(coverSearch)->Function8141b0();
 }
 
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindCover::GetGoalPosition(NiPoint3& a_position) const
 {
-    const CombatCoverSearch* search = coverSearch.get();
+    const Owner8141b0* search = SearchOf(coverSearch);
     if (search->unk70 != kGoalState) {
         return false;
     }
@@ -41,7 +47,7 @@ inline bool CombatPathingGoalPolicyFindCover::GetGoalPosition(NiPoint3& a_positi
 // Lets the search go of what it holds.
 inline void CombatPathingGoalPolicyFindCover::Finish()
 {
-    coverSearch->Function8141b0();
+    SearchOf(coverSearch)->Function8141b0();
 }
 
 // Ends the search for cover to hide in and puts the last point of the path on the goal.

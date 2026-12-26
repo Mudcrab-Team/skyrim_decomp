@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; the pinned image listing).
+// Source exposure: mixed (community headers through GHashSetBase.h and Key_de78e0.h, labelled there; the pinned image listing).
 // Code origin: adapted from 0xe2e1c0 (reconstruction/thirdparty/scaleform/HashTypes_e2e1c0.cpp): explicit instantiation of the templates in GHashSetBase.h with the stand-in types of the unit's header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xdebed0 GHashSetBase::SetRawCapacity, HashTypes_debed0::Table

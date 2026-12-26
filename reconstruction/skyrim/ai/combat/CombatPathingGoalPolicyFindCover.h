@@ -4,7 +4,7 @@
 // CombatPathingGoalPolicyFindCover: EXE_RTTI
 // CombatCoverSearch: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
-// radius, center, SaveGame, LoadGame, GetHeuristic, IsGoal, GetGoalPosition, Finish, coverSearch, Function8141b0, unk*: GUESS(low)
+// radius, center, SaveGame, LoadGame, GetHeuristic, IsGoal, GetGoalPosition, Finish, coverSearch, unk*: GUESS(low)
 #pragma once
 
 #include "CombatNavmeshSearchT.h"
@@ -17,13 +17,6 @@ public:
     float radius;              // 24
     std::uint8_t unk28[0x10];  // 28
     NiPoint3 center;           // 38
-    std::uint8_t unk44[0x2C];  // 44
-    std::uint32_t unk70;       // 70, a goal position is given when it is 0x10
-    float unk74;               // 74, unk74 to unk7C: that position
-    float unk78;               // 78
-    float unk7C;               // 7C
-
-    void Function8141b0();     // callee at 0x8141b0, declared only; main reconstructs it as Owner8141b0::Function8141b0
 };
 
 // Goes to cover to fight from.
