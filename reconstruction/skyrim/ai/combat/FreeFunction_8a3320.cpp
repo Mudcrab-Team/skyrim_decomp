@@ -1,10 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, sibling source resemblances and sibling names through the included headers).
 // Code origin: adapted from this project's reconstruction of 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover, CombatCoverSearch, coverSearch, GetGoalPosition, Finish: from the included headers, labelled there
-// Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C: from gamebryo/nimain/Owner8141b0.h, labelled there
+// CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover, CombatCoverSearch, coverSearch, GetGoalPosition, Finish, Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C, SearchOf, kGoalState: from the included headers, labelled there
 // a_position, search: GUESS(low)
-// SearchOf, kGoalState: from FreeFunction_8a3320.h, labelled there
 // Adapted bodies: adapted from this project's reconstruction of 0x88c3c0; the body is the template's in CombatNavmeshSearchT.h.
 // 0x8a3320 CombatNavmeshSearchT<CombatPathingGoalPolicyFindHideCover, CombatPathingSearchPolicyStandard>::Finish
 // 0x8d2530 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>::Finish
