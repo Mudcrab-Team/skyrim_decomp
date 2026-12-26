@@ -1,4 +1,4 @@
-// Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, also through FreeFunction_15d8600.h, labelled there; the FO4 sibling's body of this function, which an earlier draft adapted; community headers; the pinned image listing).
+// Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, also through FreeFunction_15d8600.h, labelled there; the FO4 sibling's body of this function, which an earlier draft adapted; community headers; sibling symbol-file names, through bscore/MemoryManager.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h, its allocation and free replaced by the game's memory manager.
 // Labels: v2
