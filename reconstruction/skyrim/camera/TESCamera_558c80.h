@@ -5,11 +5,15 @@
 // TESCamera::TESCamera: CRASHLOGGER_PDB(59818@2026.10.24)
 // ~TESCamera, SetCameraRoot, Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, pad31, pad32, pad34, BSTPoint2, BSTPoint3, x, y, z, NiNode, TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_zeroPoint2, g_zeroPoint3: GUESS(low); cameraRoot and currentState are plain pointers standing in for NiPointer and BSTSmartPointer
+// TESCamera::SetState: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiNode, NiPointer: from gamebryo/nimain/NiNode_1745e80.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-class NiNode;
+#include "../../gamebryo/nimain/NiNode_1745e80.h"
+
 class TESCameraState;
 
 struct BSTPoint2
@@ -47,10 +51,12 @@ public:
     virtual void SetCameraRoot(NiNode* a_root);  // 01
     virtual void Update();                    // 02
 
+    void SetState(TESCameraState* a_state);  // callee at 0x558f90
+
     BSTPoint2       rotationInput;     // 08
     BSTPoint3       translationInput;  // 10
     float           zoomInput;         // 1C
-    NiNode*         cameraRoot;        // 20
+    NiPointer<NiNode> cameraRoot;      // 20
     TESCameraState* currentState;      // 28
     bool            enabled;           // 30
     std::uint8_t    pad31;             // 31
