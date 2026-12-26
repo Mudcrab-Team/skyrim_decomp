@@ -1,36 +1,30 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
-// Function15d84c0, stbi__zbuf, zbuffer, zbuffer_end, num_bits, code_buffer, zout, zout_start, zout_end, z_expandable, huff: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Function15d84c0, MemoryManager_15d84c0, g_memMgrState_15d84c0, g_memMgr_15d84c0, InitMemMgr_15d84c0, stbi_parse_zlib_15d84c0: GUESS(low); allocates an expandable output buffer and parses a zlib stream with stb_image
+// Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, also through FreeFunction_15d8600.h, labelled there; the FO4 sibling's body of this function, which an earlier draft adapted; CrashLogger names; the pinned image listing).
+// SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
+// Code origin: adapted from stb_image.h, its allocation and free replaced by the game's memory manager.
+// Labels: v2
+// StbImageB::stbi_zlib_decode_malloc_guesssize_headerflag, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
+// buffer, len, initial_size, outlen, parse_header, obuf, olen, exp, z, a, p: COMMUNITY(nothings/stb@21866938, MIT)
+// MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager::Deallocate, g_memoryManager, g_memoryManagerState, GetMemoryManager: GUESS(low); the heap object, its init flag and its free
 #pragma once
+
+#include "FreeFunction_15d8600.h"
 
 #include <cstddef>
 #include <cstdint>
 
-struct MemoryManager_15d84c0
+class MemoryManager
 {
-    void* Allocate(std::size_t bytes, std::uint32_t align, bool aligned);  // external: 0xcde250
-    void Deallocate(void* ptr, bool aligned);  // external: 0xcde6a0
+public:
+    void* Allocate(std::size_t size, std::int32_t alignment, bool alignmentRequired);  // external: 0xcde250
+    void Deallocate(void* ptr, bool alignmentRequired);                                // external: 0xcde6a0
+    void EnsureInit(std::uint32_t* state);                                             // external: 0xcde810
 };
 
-extern std::uint32_t g_memMgrState_15d84c0;  // data at 0x369ac98
-extern MemoryManager_15d84c0 g_memMgr_15d84c0;  // data at 0x369a810
-void InitMemMgr_15d84c0(MemoryManager_15d84c0* mgr, std::uint32_t* state);  // external: 0xcde810
+extern std::uint32_t g_memoryManagerState;  // data at 0x369ac98
+extern MemoryManager g_memoryManager;       // data at 0x369a810
 
-struct stbi__zbuf_15d84c0
+namespace StbImageB
 {
-    unsigned char* zbuffer;
-    unsigned char* zbuffer_end;
-    int num_bits;
-    unsigned int code_buffer;
-    char* zout;
-    char* zout_start;
-    char* zout_end;
-    int z_expandable;
-    char huff[0x1000 - 0x38];
-};
-
-int stbi_parse_zlib_15d84c0(stbi__zbuf_15d84c0* a, int parse_header);  // external: 0x15d8600
-
-char* Function15d84c0(const char* buffer, int len, int initial_size, int* outlen, int parse_header);
+char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, int initial_size, int* outlen, int parse_header);
+}  // namespace StbImageB

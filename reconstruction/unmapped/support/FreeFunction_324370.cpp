@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function324370.
+// Code origin: adapted from the sibling decompilation, its jumps rewritten as a loop; adapted bodies: Function324370.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x324370 Function324370
@@ -10,103 +10,85 @@
 
 #include <cstdint>
 
-// Returns true when apText has valid %f format specifiers (no '*' width/precision) and at most 10 of them.
+namespace
+{
+// Where the scan stands inside one conversion. The names are chosen here.
+enum class FormatState : std::uint32_t
+{
+    Text,
+    Percent,
+    Width,
+    Point,
+    Precision,
+    Conversion
+};
+}  // namespace
+
+// Returns true when every conversion in apText is %f without '*' width or precision, and there are at most 10.
 bool Function324370(const char* apText)
 {
     std::uint32_t count = 0;
-    const char* text = apText;
     bool valid = true;
-    std::uint32_t state = 0;
-    std::int8_t ch;
-loopTop:
-    if (text == 0)
-        goto endCheck;
-    ch = static_cast<std::int8_t>(*text);
-    if (ch == 0)
-        goto endCheck;
-    if (state == 0)
+    FormatState state = FormatState::Text;
+    for (const char* text = apText; valid && text && *text; ++text)
     {
-        if (ch == '%')
-            state = 1;
-        goto increment;
-    }
-    if (state == 1)
-    {
-        if (ch == '%')
+        const char ch = *text;
+        if (state == FormatState::Text)
         {
-            state = 0;
-            goto increment;
+            if (ch == '%')
+                state = FormatState::Percent;
+            continue;
         }
-        switch (ch)
+        if (state == FormatState::Percent)
         {
-        case ' ':
-        case '#':
-        case '+':
-        case '-':
-        case '0':
-            goto increment;
+            if (ch == '%')
+            {
+                state = FormatState::Text;
+                continue;
+            }
+            switch (ch)
+            {
+            case ' ':
+            case '#':
+            case '+':
+            case '-':
+            case '0':
+                continue;
+            }
+            state = FormatState::Width;
         }
-        state = 2;
-    }
-    if (state == 2)
-    {
-        if (isdigit(ch) != 0)
-            goto increment;
-        if (ch == '.')
+        if (state == FormatState::Width)
         {
-            state = 3;
-            goto increment;
+            if (isdigit(ch))
+                continue;
+            if (ch == '.')
+            {
+                state = FormatState::Point;
+                continue;
+            }
+            if (ch == '*')
+            {
+                return false;
+            }
+            state = FormatState::Conversion;
         }
-        if (ch == '*')
+        if (valid && (state == FormatState::Point || state == FormatState::Precision))
         {
-            valid = false;
-            goto increment;
+            if (isdigit(ch))
+            {
+                state = FormatState::Precision;
+                continue;
+            }
+            if (ch == '*' || state == FormatState::Point)
+                return false;
+            state = FormatState::Conversion;
         }
-        state = 5;
-    }
-    if (!valid)
-        goto increment;
-    if (static_cast<std::uint32_t>(state - 3) <= 1)
-    {
-        if (isdigit(ch) != 0)
+        if (valid && state == FormatState::Conversion)
         {
-            state = 4;
-            goto increment;
-        }
-        if (ch == '*')
-        {
-            valid = false;
-            goto increment;
-        }
-        if (state == 3)
-        {
-            valid = false;
-            goto increment;
+            valid = ch == 'f';
+            state = FormatState::Text;
+            ++count;
         }
     }
-    else
-    {
-        if (state != 5)
-            goto increment;
-    }
-    valid = (ch == 'f');
-    state = 0;
-    ++count;
-increment:
-    ++text;
-    if (valid)
-        goto loopTop;
-    return false;
-endCheck:
-    if (!valid)
-        goto falseReturn;
-    if (state != 0)
-        goto falseReturn;
-    if (count > 10)
-        goto falseReturn;
-    goto trueReturn;
-falseReturn:
-    return false;
-trueReturn:
-    return true;
+    return valid && state == FormatState::Text && count <= 10;
 }
