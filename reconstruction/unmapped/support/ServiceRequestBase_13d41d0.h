@@ -2,6 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // QuotedText, Append_13d4d20, Get, heap, length, inlineText, FieldName, FieldNameList, Append_1379590, Add, count, items, ServiceRequestBase_13d41d0, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList, unk00008, hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, g_quoteMark_1b588fc: GUESS(low) STANDIN
+// Reader, IsValid, Next, list, field, a_list: GUESS(low)
 // Adapted bodies: none.
 #pragma once
 
@@ -81,6 +82,32 @@ public:
             ++count;
         }
     }
+
+    // Goes through the names from the first to the last.
+    struct Reader
+    {
+        // Starts at the first name.
+        explicit Reader(const FieldNameList& a_list) :
+            list(&a_list),
+            field(a_list.items)
+        {
+        }
+
+        // Tells whether there is a name here. There is none once the reader has gone past the last one.
+        bool IsValid() const
+        {
+            if (field >= list->items + list->count) {
+                return false;
+            }
+            return true;
+        }
+
+        // Goes on to the next name.
+        void Next() { ++field; }
+
+        const FieldNameList* list;   // 00
+        const FieldName*     field;  // 08
+    };
 
     std::size_t count;  // 000
 

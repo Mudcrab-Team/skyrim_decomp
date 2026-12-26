@@ -20,6 +20,8 @@
 // a_country, a_format, a_isOptional, a_language, a_length, a_name, a_other, a_platform, a_session, a_sessionId, a_text, a_type, a_value, a_reason: GUESS(low); parameters by their use
 // Adapted bodies: FixedString::Get from InlineText::Get in reconstruction/unmapped/support/ServiceRequest.h:76; ReplyError::Set and RequestLabel::Set from FixedText::Set in reconstruction/unmapped/support/ServiceRequest.h:92; WebRequest::Reject from ServiceRequest::SetResponseText in reconstruction/unmapped/support/ServiceRequest.h:173. The origin check reports FixedString::FixedString as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142610000_c_gs.cpp:1233 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142610000_c_gs.cpp:1233 resembles FixedString::FixedString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// AddHeaders, HideRequestFieldList, HideResponseFieldList, a_headers, a_host, a_port, a_address, a_unk28, a_hasHiddenFields, a_unk38: GUESS(low); the constructor only passes its values on
+// RequestHeader1376c50: declared only; labelled in unmapped/support/DescribedRequest1376c50.h
 #pragma once
 
 #include <cstddef>
@@ -245,14 +247,19 @@ struct RequestLabel
 };
 static_assert(sizeof(RequestLabel) == 0x30, "RequestLabel size");
 
+struct RequestHeader1376c50;
+
 class WebRequestBase
 {
 public:
     // callee at 0x13d39a0. The path is a text; the accepted functions in the .cpp were recorded with void*, so the type stays.
     WebRequestBase(std::uint32_t a_service, void* a_path, std::uint32_t a_method, bool a_isSecure, bool a_canRetry);
+    // callee at 0x13d3800; for a request whose address the caller describes
+    WebRequestBase(const char* a_host, std::uint16_t a_port, const wchar_t* a_address, std::uint32_t a_method, bool a_unk28, bool a_hasHiddenFields, bool a_unk38);
     virtual ~WebRequestBase();  // callee at 0x13283c0
 
     void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
+    void AddHeaders(const FixedVector1281c90<RequestHeader1376c50, 16>& a_headers);  // callee at 0x13d3d60, declared only
     void SetDefaultHeaders();                                              // callee at 0x13d4000
     void SetPlatformHeader();                                              // callee at 0x13d3e90
     void SetClientSessionHeader();                                         // callee at 0x13d3e40
@@ -275,6 +282,9 @@ public:
     // guess: keep the value of the field a_name out of logs.
     void HideRequestFieldValue(const char* a_name);   // callee at 0x13d4330
     void HideResponseFieldValue(const char* a_name);  // callee at 0x13d45f0
+    // guess: do the same for a field that holds a list.
+    void HideRequestFieldList(const char* a_name);   // callee at 0x13d41d0
+    void HideResponseFieldList(const char* a_name);  // callee at 0x13d4490
 
     std::uint32_t unk08;                 // 08
     bool          unk0C;                 // 0C
@@ -374,6 +384,16 @@ public:
     // The same constructor with the type that the path has. The requests that derive from this class use it.
     WebRequest(std::uint32_t a_service, const char* a_path, std::uint32_t a_method, RequestCallback<Reply>&& a_callback, bool a_isSecure,
         bool a_canRetry);
+
+    // For a request whose address the caller describes.
+    WebRequest(const char* a_host, std::uint16_t a_port, const wchar_t* a_address, std::uint32_t a_method, bool a_unk28, bool a_hasHiddenFields, bool a_unk38,
+        RequestCallback<Reply>&& a_callback) :
+        WebRequestBase(a_host, a_port, a_address, a_method, a_unk28, a_hasHiddenFields, a_unk38),
+        callback(static_cast<RequestCallback<Reply>&&>(a_callback)),
+        unk23038(0)
+    {
+        SetHeader(g_acceptHeader, g_acceptedType);
+    }
 
     ~WebRequest() override;
 
