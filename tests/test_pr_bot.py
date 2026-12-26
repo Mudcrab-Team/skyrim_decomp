@@ -842,7 +842,8 @@ class ProcessTests(unittest.TestCase):
         bot.gh_json = lambda *a: {'id': 99, 'headRefOid': HEAD, 'state': 'OPEN', 'mergeable': 'UNKNOWN'}
         with mock.patch.object(pr_bot.time, 'sleep') as sleep, self.assertRaises(pr_bot.Waiting):
             bot.attempt(PR)
-        self.assertEqual(sleep.call_args_list, [mock.call(1), mock.call(2)])
+        # On Linux `subprocess` waits for a slow process with the same function, for fractions of a second.
+        self.assertEqual([c for c in sleep.call_args_list if type(c.args[0]) is int], [mock.call(1), mock.call(2)])
         state = pr_bot.State(bot.state_dir, PR['number'], HEAD)
         self.assertTrue(state.get('failure')['waiting'])
         self.assertFalse(pr_bot.on_fault(state))
@@ -940,6 +941,45 @@ class ProcessTests(unittest.TestCase):
         body = bot.seen('gh', 'pr', 'comment')[0][-1]
         self.assertIn('0x20', body)
         self.assertNotIn('0x10:', body)
+
+    def failing_records(self, failures):
+        """A bot whose record step fails `failures` times after the merge; (bot, tries, pauses, errors said)."""
+        bot, tries, pauses, said = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'pass'}), [], [], []
+
+        def record(pr, state, rvas):
+            tries.append((bot.land_lock.locked(), list(rvas)))
+            if len(tries) <= failures:
+                raise pr_bot.Stop(f'push {len(tries)} failed')
+            state.set('recorded', True)
+        bot.record, bot.republish_rows = record, lambda rvas: self.assertFalse(bot.land_lock.locked())
+        bot.say_unrecorded = lambda state, number, head, count, exc: said.append((number, count, str(exc)))
+
+        def sleep(seconds):
+            if type(seconds) is not int:
+                return  # `subprocess` on Linux, which waits for a slow process with the same function
+            self.assertFalse(bot.land_lock.locked(), 'the turn at main is free during a pause')
+            pauses.append(seconds)
+        patch = mock.patch.object(pr_bot.time, 'sleep', sleep)
+        patch.start()
+        self.addCleanup(patch.stop)
+        return bot, tries, pauses, said
+
+    def test_records_that_fail_after_the_merge_are_tried_again_before_the_worker_goes_on(self):
+        bot, tries, pauses, said = self.failing_records(2)
+        bot.process(PR)
+        self.assertEqual(tries, [(True, [0x10, 0x20])] * 3)
+        self.assertEqual((pauses, said), (list(pr_bot.RECORD_AT_ONCE[:2]), []))
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 1)
+        self.assertEqual(pr_bot.merged_unrecorded(self.work / 'state', time.time()), [])
+
+    def test_records_that_keep_failing_are_said_on_the_pr_and_left_to_the_later_retries(self):
+        bot, tries, pauses, said = self.failing_records(99)
+        with self.assertRaisesRegex(pr_bot.Stop, 'push 4 failed'):
+            bot.process(PR)
+        self.assertEqual((len(tries), pauses), (4, list(pr_bot.RECORD_AT_ONCE)))
+        self.assertEqual(said, [(PR['number'], 2, 'push 4 failed')])
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual([row[0] for row in pr_bot.merged_unrecorded(self.work / 'state', time.time())], [PR['number']])
 
     def test_nothing_passing_does_not_merge(self):
         bot = FakeBot(self.work, review=json.dumps({'leak': 'no', 'functions': {}}))
