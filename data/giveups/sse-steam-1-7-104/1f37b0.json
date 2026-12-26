@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1f37b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "case reordering to target layout, int and uint32 discriminant, pointer and integer null-test formulations"
+      ],
+      "still_differs": "4 bytes: null test and table base register",
+      "suspected_cause": "MSVC null-test elimination / switch table register choice",
+      "best_similarity": 12.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
