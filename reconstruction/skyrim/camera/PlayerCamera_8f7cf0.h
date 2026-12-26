@@ -3,18 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_d_o2.cpp:462 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // TESCamera, PlayerCamera, FirstPersonState, AutoVanityState, VATSCameraState, FreeCameraState, IronSightsState, FurnitureCameraState, PlayerCameraTransitionState, TweenMenuCameraState, HorseCameraState, BleedoutCameraState, DragonCameraState, NiAVObject, NiNode: EXE_RTTI
-// PlayerCamera::SetCameraRoot, TESCamera::SetCameraRoot, TESCamera::rotationInput, TESCamera::translationInput, TESCamera::zoomInput, TESCamera::cameraRoot, TESCamera::currentState, TESCamera::enabled, PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CameraStates, kFirstPerson, kAutoVanity, kVATS, kFree, kIronSights, kFurniture, kPCTransition, kTween, kAnimated, kThirdPerson, kMount, kBleedout, kDragon, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera::SetCameraRoot, TESCamera::SetCameraRoot, a_root, a_state, TESCamera::rotationInput, TESCamera::translationInput, TESCamera::zoomInput, TESCamera::cameraRoot, TESCamera::currentState, TESCamera::enabled, PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CameraStates, CameraState, kFirstPerson, kAutoVanity, kVATS, kFree, kIronSights, kFurniture, kPCTransition, kTween, kAnimated, kThirdPerson, kMount, kBleedout, kDragon, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lastPosition, lastFrameSpringVelocity, dampeningOffset, firstPersonCameraObj, firstPersonFOVControl, sittingRotation, currentPitchOffset, targetPitchOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, transitionFrom, transitionTo, horseRefHandle, horseCurrentDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading, BSTSmartPointer, NiMatrix3, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declarations
-// BSTPoint2, BSTPoint3: GUESS(low) STANDIN; plain forms of the community templates in BSTPoint.h
+// rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading, BSTSmartPointer, get, NiMatrix3, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declarations
+// BSTPoint2, BSTPoint3, x, y, z: GUESS(low) STANDIN; plain forms of the community templates in BSTPoint.h
 // TESCamera::SetState: CRASHLOGGER_PDB(59818@2026.10.24)
 // ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458: from ThirdPersonState_8fd210.h, labelled there
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h; BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 // furnitureYaw, savedAutoVanityMode, togglePressed: GUESS(low); named as in the accepted FurnitureCameraState_8f6630.h and FirstPersonState_8f54b0.h beside this one
-// AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, object, a_object, a_root, a_camera, a_id, g_zeroPoint20ccb20, g_identityMatrix20ced98: GUESS(low)
+// AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, object, a_object, a_camera, a_id, g_zeroPoint20ccb20, g_identityMatrix20ced98: GUESS(low)
 // every member called unk with its offset: GUESS(low); offset, size and starting value from the constructor's listing
+// refCount, applyOffsets: from skyrim/camera/ThirdPersonState_8fd210.h, labelled there
 #pragma once
 
 #include <cfloat>

@@ -20,7 +20,7 @@ inline float RoundToWhole(float a_value)
 // The value an actor has when nothing has been taken off it.
 inline float GetUndamagedValue(PlayerCharacter* a_player, ActorValue a_value)
 {
-    return a_player->GetActorValue(a_value) - a_player->GetActorValueModifier(kDamageModifier, a_value);
+    return a_player->GetActorValue(a_value) - a_player->GetActorValueModifier(ACTOR_VALUE_MODIFIER::kDamage, a_value);
 }
 }
 
@@ -28,13 +28,13 @@ inline float GetUndamagedValue(PlayerCharacter* a_player, ActorValue a_value)
 // health, magicka and stamina with their full values and colours, the shout points and the dragon souls.
 void Function966d10(GFxValue& a_playerInfo)
 {
-    // brings the ratings that depend on the worn armour up to date
+    // tells the player that the worn armour may have changed; no single item is named
     g_player3230778->WornArmorChanged(nullptr);
 
     GFxValue value;
     value.SetNumber(g_player3230778->GetEquippedWeaponsDamage());
     a_playerInfo.SetMember(kDamageMember, value);
-    value.SetNumber(g_player3230778->GetDamageResist());
+    value.SetNumber(g_player3230778->Function6c9f00());
     a_playerInfo.SetMember(kArmorMember, value);
     if (Function9924d0()) {
         value.SetNumber(g_player3230778->GetWarmthRating());
@@ -58,21 +58,21 @@ void Function966d10(GFxValue& a_playerInfo)
     a_playerInfo.SetMember(kHealthMember, value);
     value.SetNumber(GetUndamagedValue(g_player3230778, ActorValue::kHealth));
     a_playerInfo.SetMember(kMaxHealthMember, value);
-    value.SetString(Function992510(ActorValue::kHealth));
+    value.SetString(GetActorValueColor992510(ActorValue::kHealth));
     a_playerInfo.SetMember(kHealthColorMember, value);
 
     value.SetNumber(g_player3230778->GetActorValue(ActorValue::kMagicka));
     a_playerInfo.SetMember(kMagickaMember, value);
     value.SetNumber(GetUndamagedValue(g_player3230778, ActorValue::kMagicka));
     a_playerInfo.SetMember(kMaxMagickaMember, value);
-    value.SetString(Function992510(ActorValue::kMagicka));
+    value.SetString(GetActorValueColor992510(ActorValue::kMagicka));
     a_playerInfo.SetMember(kMagickaColorMember, value);
 
     value.SetNumber(g_player3230778->GetActorValue(ActorValue::kStamina));
     a_playerInfo.SetMember(kStaminaMember, value);
     value.SetNumber(GetUndamagedValue(g_player3230778, ActorValue::kStamina));
     a_playerInfo.SetMember(kMaxStaminaMember, value);
-    value.SetString(Function992510(ActorValue::kStamina));
+    value.SetString(GetActorValueColor992510(ActorValue::kStamina));
     a_playerInfo.SetMember(kStaminaColorMember, value);
 
     value.SetNumber(g_player3230778->GetActorValue(ActorValue::kVoicePoints));
