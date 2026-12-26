@@ -10471,6 +10471,7 @@ class Bot:
         """
         # A PR can name an accepted function itself, so companions alone miss some stale records.
         refresh = state.get('stale') or state.get('companions')
+        read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
         def fallback():
             if refresh:
@@ -10482,14 +10483,13 @@ class Bot:
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
+            self.refuse_unread_main(number, head, state, read)
             return fallback()
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
         if live.get('headRefOid') != head or live.get('state') != 'OPEN':
             return fallback()
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
         squash_only = self.history_problem(base, head)
-        if squash_only and not refresh:
-            return False
         tree = self.tree
 
         def git(*args, check=True, pr_number=None):
@@ -10519,6 +10519,9 @@ class Bot:
             if main != state.get('compared_main') and self.stale_since_compare(state):
                 abandon(prepared=True)
                 self.compare_again(pr, state)
+            read = main
+            if squash_only and not refresh:
+                return abandon(prepared=True)
             build = json.loads((tree / 'builds/target.json').read_text())['build_id']
             inventory = self.progress_inventory(tree)
             matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
@@ -10579,7 +10582,31 @@ class Bot:
                     git('cherry-pick', '--abort', check=False)
                     break
                 main = checked_main = newer
-        return abandon()
+        abandon(prepared=True)
+        self.refuse_unread_main(number, head, state, read)
+        return fallback()
+
+    def refuse_unread_main(self, number, head, state, read):
+        """Before GitHub's own squash: raise when main moved past `read` and this PR can make records stale.
+
+        That squash lands on whatever main is by then, with no scan. Only a change to a file under reconstruction/
+        that main already has can make a record stale.
+        """
+        self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
+        if self.run(['git', 'rev-parse', 'origin/main'], cwd=self.tree).stdout.decode().strip() == read:
+            return
+        done = self.run(['git', 'diff', '--name-only', '--no-renames', '--diff-filter=a', f'origin/main...{head}', '--',
+                         'reconstruction'], cwd=self.tree, check=False, pr_number=number)
+        if done.returncode or done.stdout.strip():
+            self.forget_compare(state)
+            raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again')
+
+    @staticmethod
+    def forget_compare(state):
+        for key in COMPARE_KEYS:
+            state.drop(key)
+            state.drop(key + '-c')
+        state.drop('done')
 
     def stale_since_compare(self, state):
         """RVAs that the squash on the checked-out main would leave stale and this head never compared.
@@ -10605,10 +10632,7 @@ class Bot:
         """
         if self.merge_newer_main(pr, state) is None:
             self.say(pr['number'], sticky_body(pr['headRefOid'], STALE_AGAIN_COMMENT), create=False)
-        for key in COMPARE_KEYS:
-            state.drop(key)
-            state.drop(key + '-c')
-        state.drop('done')
+        self.forget_compare(state)
         raise Stop('main gained accepted functions this PR makes stale; not landed, to be compared again')
 
     COOKBOOK_FILES = ('docs/cookbook-hits.json', 'docs/matching-cookbook.md')
