@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f4290",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the pinned listing and resolved every direct call target against reconstruction/INDEX.md and the community/sibling headers",
+        "checked CommonLibSSE-NG, CommonLibSSE-po3 and the FNV/FO3/FO4 siblings for the callee names and prototypes"
+      ],
+      "still_differs": "the one external callee (0x15a8050) is declared in Exit_998970.h, but the body loads float constants by RIP-relative reference to external data addresses (0x17ed6a0, 0x1814590, 0x1b5bdb0, 0x1b5be28) whose values the function pack does not carry; the normalize float logic is not byte-matchable",
+      "suspected_cause": "external constant data unavailable within the sanctioned inputs",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

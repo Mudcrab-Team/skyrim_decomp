@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x449940",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the pinned listing and bytes; resolved both callees and the float-constant RVAs; checked the private pack, which carries only the function body",
+        "checked CommonLibSSE and the siblings for the constant values and the second callee prototype"
+      ],
+      "still_differs": "the float constant values and the cross-unit callee prototype are unavailable to this unit, so the distance/visibility body cannot be reproduced and compiled to a match",
+      "suspected_cause": "external constant data and a cross-unit callee are unavailable within the sanctioned inputs",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
