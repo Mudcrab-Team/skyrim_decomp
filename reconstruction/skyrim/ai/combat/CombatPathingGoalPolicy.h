@@ -46,7 +46,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../../bscore/BSScrapArrayAllocator.h"
+#include "bscore/BSScrapArrayAllocator.h"
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
