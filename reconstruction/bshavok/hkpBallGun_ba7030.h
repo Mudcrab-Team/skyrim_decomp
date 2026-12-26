@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpBallGun: EXE_RTTI STANDIN; only what these functions need is declared
-// BodyQueue, SetCapacity, unk38, maxBullets, unk4C, addedBodies, bodies, capacity, head, tail, numBodies: GUESS(low); offsets and sizes are from the listing
+// hkpBallQueue, SetCapacity, unk38, maxBullets, unk4C, addedBodies, bodies, capacity, head, tail, numBodies: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -10,9 +10,9 @@
 
 #include "hkpFirstPersonGun_ba7030.h"
 
-struct BodyQueue
+struct hkpBallQueue
 {
-    BodyQueue();                             // callee at 0xba7550
+    hkpBallQueue();                             // callee at 0xba7550
     void SetCapacity(std::int32_t a_count);  // callee at 0xba7640
     // A full heap gives null; it does not throw.
     static void* operator new(std::size_t a_size) throw() { return GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)); }
@@ -31,5 +31,5 @@ public:
     std::uint8_t unk38[0x10];  // 38
     std::int32_t maxBullets;   // 48
     std::uint8_t unk4C[0x14];  // 4C
-    BodyQueue*   addedBodies;  // 60
+    hkpBallQueue*   addedBodies;  // 60
 };

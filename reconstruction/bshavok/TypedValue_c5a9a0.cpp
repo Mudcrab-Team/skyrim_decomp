@@ -7,12 +7,12 @@
 // Adapted bodies: none
 #include "TypedValue_c5a9a0.h"
 
-// Compares the keys of both values.
+// Compares the handles of both values.
 bool TypedValue::operator==(const TypedValue& a_other) const
 {
-    ValueKey first;
-    ValueKey second;
-    GetKey(first);
-    a_other.GetKey(second);
+    DataHandle first;
+    DataHandle second;
+    GetHandle(first);
+    a_other.GetHandle(second);
     return first.low == second.low && first.high == second.high;
 }

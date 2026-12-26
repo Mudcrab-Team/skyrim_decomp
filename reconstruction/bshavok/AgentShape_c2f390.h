@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// unk00, type, shape, AgentInput, bodyA, bodyB, unk10, transform, AgentEntry, size, GskCache, Reset, GetSize, AlignUp16, Init, End, numPoints, dimA, dimB, unk3, GskAgentData, flags, cache, InitPenetrating, InitTriangle, GskAgentUtil, Create, CreateCached, CreateTyped: GUESS(low); offsets and sizes are from the listing
+// unk00, type, shape, AgentInput, bodyA, bodyB, unk10, transform, AgentEntry, size, GskCache, Reset, GetSize, AlignUp16, Cleanup, End, numVerticesA, numVerticesB, numPoints, unk3, GskAgentData, flags, cache, Init, InitTriangle, GskAgentUtil, Create, Destroy, CreateTyped: GUESS(low); offsets and sizes are from the listing
 // AgentShape, AgentBody: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 #pragma once
@@ -36,16 +36,16 @@ struct AgentEntry
 
 struct GskCache
 {
-    void Init(const void* a_shapeA, const void* a_shapeB);  // callee at 0xc9a310
+    void Cleanup(void* a_contactMgr, void* a_constraintOwner);  // callee at 0xc9a310
 
     // Forgets all points.
-    void Reset() { numPoints = dimA = dimB = unk3 = 0; }
+    void Reset() { numVerticesA = numVerticesB = numPoints = unk3 = 0; }
 
-    std::int32_t GetSize() const { return static_cast<std::int32_t>(sizeof(GskCache)) + 2 * (dimA + 4 * dimB + numPoints); }
-    std::uint8_t numPoints;  // 0
-    std::uint8_t dimA;       // 1
-    std::uint8_t dimB;       // 2
-    std::uint8_t unk3;       // 3
+    std::int32_t GetSize() const { return static_cast<std::int32_t>(sizeof(GskCache)) + 2 * (numVerticesB + 4 * numPoints + numVerticesA); }
+    std::uint8_t numVerticesA;  // 0
+    std::uint8_t numVerticesB;       // 1
+    std::uint8_t numPoints;       // 2
+    std::uint8_t unk3;          // 3
 };
 
 // The next multiple of sixteen.
@@ -64,12 +64,12 @@ struct GskAgentData
     void* End() { return reinterpret_cast<std::uint8_t*>(this) + ((static_cast<std::int32_t>(offsetof(GskAgentData, cache)) + cache.GetSize() + 15) & ~15); }
 };
 
-void InitPenetrating(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const void* a_transform);  // callee at 0xc95760
+void Init(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const void* a_transform);          // callee at 0xc95760
 void InitTriangle(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const void* a_transform);     // callee at 0xc95900
 
 struct GskAgentUtil
 {
     static void* Create(const AgentInput& a_input, AgentEntry* a_entry, GskAgentData* a_data);
-    static void* CreateCached(AgentEntry* a_entry, GskAgentData* a_data, const void* a_shapeA, const void* a_shapeB);
+    static void* Destroy(AgentEntry* a_entry, GskAgentData* a_data, void* a_contactMgr, void* a_constraintOwner);
     static void* CreateTyped(const AgentInput& a_input, AgentEntry* a_entry, GskAgentData* a_data);
 };

@@ -13,7 +13,7 @@ hkpBallGun::hkpBallGun(hkFinishLoadedObjectFlag a_flag) :
 {
     if (a_flag.isFinishing) {
         type = 1;
-        addedBodies = new BodyQueue;
+        addedBodies = new hkpBallQueue;
         addedBodies->SetCapacity(maxBullets);
     }
 }

@@ -15,7 +15,7 @@ void* GskAgentUtil::Create(const AgentInput& a_input, AgentEntry* a_entry, GskAg
     if (shapeB->type == 3) {
         InitTriangle(a_data, shapeA, shapeB, a_input.transform);
     } else {
-        InitPenetrating(a_data, shapeA, shapeB, a_input.transform);
+        Init(a_data, shapeA, shapeB, a_input.transform);
     }
     a_entry->size = 0;
     a_data->flags &= ~0x10;

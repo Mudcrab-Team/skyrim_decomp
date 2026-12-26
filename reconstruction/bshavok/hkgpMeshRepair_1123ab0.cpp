@@ -10,7 +10,7 @@
 // Runs the geometry through a work mesh and back.
 void hkgpMeshRepair::Rebuild(GeometryLists& a_geometry)
 {
-    hkgpWorkMesh mesh;
+    hkgpMesh mesh;
     mesh.Append(&a_geometry, g_identityTransform, -1, false, false);
     a_geometry.numTriangles = 0;
     a_geometry.numVertices = 0;

@@ -1,27 +1,20 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbRaiseEventCommand, hkbSetWordVariableCommand: EXE_RTTI STANDIN; only what these functions need is declared
-// hkbDebugCommand, Unk00, memSizeAndFlags, referenceCount, hkbCommandQueue, Add, hkbWorldCommands, RaiseEvent, SetWord, SetQuad, SetGlobalQuad, unk00, queue, character, isGlobal, eventId, quad, variable, word, type: GUESS(low); offsets and sizes are from the listing
+// hkbCommandQueue, Add, hkbWorldCommands, RaiseEvent, SetWord, SetQuad, SetGlobalQuad, unk00, queue, character, isGlobal, eventId, quad, variable, word, type: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
-// Bases left out: hkbRaiseEventCommand (hkReferencedObject); hkbSetWordVariableCommand (hkReferencedObject)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class hkbDebugCommand
-{
-public:
-    hkbDebugCommand() : memSizeAndFlags(0xFFFF), referenceCount(1) {}
-    virtual void Unk00();
-    std::uint16_t memSizeAndFlags;  // 08
-    std::int16_t  referenceCount;   // 0A
-};
+#include "hkReferencedObject_aac9a0.h"
+
 class hkbCommandQueue
 {
 public:
-    void Add(const hkbDebugCommand& a_command);  // callee at 0x1123fe0
+    void Add(const hkReferencedObject& a_command);  // callee at 0x1123fe0
 };
 class hkbWorldCommands
 {
@@ -33,7 +26,7 @@ public:
     std::uint8_t    unk00[0x10];  // 00
     hkbCommandQueue queue;        // 10
 };
-class hkbRaiseEventCommand : public hkbDebugCommand
+class hkbRaiseEventCommand : public hkReferencedObject
 {
 public:
     hkbRaiseEventCommand(void* a_character, bool a_isGlobal, std::int32_t a_eventId)
@@ -42,16 +35,16 @@ public:
         eventId = a_eventId;
         isGlobal = a_isGlobal;
     }
-    void Unk00() override;
+    ~hkbRaiseEventCommand() override {}
     void*        character;  // 10
     bool         isGlobal;   // 18
     std::int32_t eventId;    // 1C
 };
-class hkbSetWordVariableCommand : public hkbDebugCommand
+class hkbSetWordVariableCommand : public hkReferencedObject
 {
 public:
     hkbSetWordVariableCommand() {}
-    void Unk00() override;
+    ~hkbSetWordVariableCommand() override {}
     __m128       quad;       // 10
     void*        character;  // 20
     std::int32_t variable;   // 28

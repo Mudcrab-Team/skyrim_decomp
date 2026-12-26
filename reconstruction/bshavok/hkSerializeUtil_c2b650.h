@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkStringPtr::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// FormatType, value, type, version, unk10, DetectFormat, ReadDetails: GUESS(low); offsets and sizes are from the listing
+// FormatType, value, type, version, unk10, DetectFormat, DetectFormat: GUESS(low); offsets and sizes are from the listing
 // FormatDetails, hkSerializeUtil: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -33,5 +33,5 @@ class hkSerializeUtil
 {
 public:
     static FormatType DetectFormat(void* a_reader);
-    static void       ReadDetails(void* a_reader, FormatDetails& a_out);  // callee at 0xc2b6a0
+    static void       DetectFormat(void* a_reader, FormatDetails& a_out);  // callee at 0xc2b6a0
 };

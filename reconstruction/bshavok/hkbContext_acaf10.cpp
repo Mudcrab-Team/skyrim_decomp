@@ -15,5 +15,5 @@ bool hkbContext::IsNodeActive(const void* a_node) const
         return map->FindKey(a_node) <= map->hashMod;
     }
     const hkbBehaviorGraph* graph = character->behaviorGraph;
-    return graph->isActive && (a_node == graph || graph->nodeToIndex->GetWithDefault(a_node, -1) != -1);
+    return graph->isActive && (a_node == graph || static_cast<std::int32_t>(graph->nodeToIndex->GetWithDefault(a_node, -1)) != -1);
 }

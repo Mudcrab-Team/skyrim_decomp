@@ -11,6 +11,6 @@
 FormatType hkSerializeUtil::DetectFormat(void* a_reader)
 {
     FormatDetails details;
-    ReadDetails(a_reader, details);
+    DetectFormat(a_reader, details);
     return details.type;
 }
