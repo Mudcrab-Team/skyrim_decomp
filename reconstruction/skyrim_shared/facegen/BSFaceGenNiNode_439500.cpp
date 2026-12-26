@@ -28,26 +28,22 @@ BSFaceGenNiNode::BSFaceGenNiNode() :
 {
 }
 
-// Copies the animation data, the base rotation, the flags and the time to a clone.
-inline void BSFaceGenNiNode::CopyMembers(BSFaceGenNiNode* a_dest, NiCloningProcess& a_cloning)
-{
-    NiNode::CopyMembers(a_dest, a_cloning);
-    if (a_dest->animationData.get() != animationData.get()) {
-        a_dest->animationData = animationData.get();
-    }
-    a_dest->baseRotation = baseRotation;
-    a_dest->flags = flags;
-    a_dest->lastTime = lastTime;
-}
-
-// Clones the node under the memory context of the face classes.
+// Clones the node: the copy gets the base node's members and the face members, then the children are processed.
 NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess& a_cloning)
 {
     AutoMemContext context(kFaceGenMemoryContext);
-    BSFaceGenNiNode* clone = new BSFaceGenNiNode();
+
+    BSFaceGenNiNode* const clone = new BSFaceGenNiNode();
     if (clone) {
-        CopyMembers(clone, a_cloning);
+        NiNode::CopyMembers(clone, a_cloning);
+        if (clone->animationData.get() != animationData.get()) {
+            clone->animationData = animationData.get();
+        }
+        clone->baseRotation = baseRotation;
+        clone->flags = flags;
+        clone->lastTime = lastTime;
     }
+
     ProcessClone(a_cloning);
     return clone;
 }
