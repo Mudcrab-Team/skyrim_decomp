@@ -346,7 +346,8 @@ the reviewer). Code style, casts, unusual control flow or a "decompiler-like" sh
 A cast, integer conversion or other legal construct that the byte match needs is justified codegen:
 for a function that matched on both hosts it is a plausibility note, never a reject, unless it
 misleads about what the function does; record it in "notes" and approve. That does not cover a virtual table
-address stored by hand, which checklist item 1 rejects.
+address stored by hand, which checklist item 1 rejects. Nor a test, branch, read or statement that cannot
+change the result: checklist item 1's exception for quirks of the original decides that.
 An inline noexcept helper around a call, with a `// noexcept:` comment citing a terminate state in the target's
 exception data and a GUESS(low) helper name, is evidence-backed source, not steering (docs/code-rules.md, R38);
 a codegen-only noinline with no own body at its own RVA is still steering.

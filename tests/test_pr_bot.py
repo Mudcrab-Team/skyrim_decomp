@@ -2797,6 +2797,14 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('only the class size and the destructor call', text)
         self.assertIn('must not be used to fake field access', text)
 
+    def test_a_quirk_of_the_original_passes_only_when_compiled_and_labelled(self):
+        text = ' '.join(pr_bot.runbook_checklist(ROOT).split())
+        self.assertIn('the compiled function itself does it', text)
+        self.assertIn('without the comment it is judged as dead code', text)
+        self.assertIn('Ordinary defensive code', text)
+        self.assertIn("checklist item 1's exception for quirks of the original decides that",
+                      ' '.join(pr_bot.PREAMBLE.split()))
+
     def test_a_reply_with_reasons_still_parses_and_only_approve_approves(self):
         leak, got = pr_bot.parse_review(json.dumps({'leak': 'no', 'functions': {
             '0x10': {'verdict': 'approve', 'ground': 'none', 'why': 'fine'},

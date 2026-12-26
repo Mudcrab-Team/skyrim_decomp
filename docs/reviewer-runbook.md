@@ -113,12 +113,15 @@ blocks; list what you find as `naming_findings` and still approve.
    - nothing that cannot be what it claims: an unreachable branch or impossible type use that
      signals a wrong binding or a wrong class;
    - exception: a quirk the original has is not byte steering. A test, branch, read or statement that cannot
-     change the result does not block when all of this holds: the compiled function needs it (without it the
-     function no longer matches); it is ordinary C++ a programmer could have written (no `volatile` to keep it);
-     the types and bindings around it are right, so it is not the sign of a wrong one above; and a `// BUG:` or
-     `// NOTE: original ...` comment (R36) says what is odd about what the program does. A comment that only says
-     the bytes need it is not such a reason, and without the comment it is judged as dead code. Note one that
-     passes as advisory;
+     change the result, and that a programmer would have no ordinary reason to write, does not block when all of
+     this holds: the compiled function itself does it (the test, branch, read or store is in its code, not only a
+     source line that changes how the rest is compiled), and it no longer matches without it; it is ordinary C++
+     a programmer could have written (no `volatile` to keep it); the types and bindings around it are right, so
+     it is not the sign of a wrong one above; and a `// BUG:` or `// NOTE: original ...` comment (R36) says what
+     is odd about what the program does. A comment that only says the bytes need it is not such a reason, and
+     without the comment it is judged as dead code. Record one that passes in `reasons` (the bot's `notes`).
+     Ordinary defensive code, such as a null test before `delete` or a repeated guard, is not this case and needs
+     no comment;
    - no vtable set-up by hand: a constructor, destructor or other function that writes the address of a class's
      virtual table into the object as a plain store is a reject. The class is modelled as polymorphic, so that the
      compiler writes it (maintainer decision, 2026-12-24, `docs/authorizations.md`, Notes). Only text
