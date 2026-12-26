@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h, unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
 // Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
 // Adapted bodies: InlineText128bd80::Append and AppendText, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
@@ -7,14 +7,19 @@
 // Check128c100: GUESS(low); from unmapped/support/FreeFunction_128c100.h, labelled there
 // gLogLevels_20d4ff0, kWarningLevel, LogFilter_1258690, LogSinkEn_12584b0: GUESS(low); from unmapped/support/FreeFunction_128bf80.h, labelled there
 // gUnk3351380: GUESS(low); from unmapped/support/FreeFunction_128c380.h, labelled there
-// Obj12586a0: GUESS(low); from unmapped/support/Obj12586a0.h, labelled there
-// Obj12586e0: GUESS(low); from unmapped/support/Obj12586e0.h, labelled there
+// gLogChannel_20d5024, Text_1acd380, Text_1acd328: GUESS(low); from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
+// Obj12586a0, Function12586a0: GUESS(low); from unmapped/support/Obj12586a0.h, labelled there
+// Obj12586e0, Function12586e0: GUESS(low); from unmapped/support/Obj12586e0.h, labelled there
 // CheckedCopy128e660, Copy: GUESS(low); from unmapped/buffers/CheckedCopy128e660.h, labelled there
 // InlineTextShared, Reserve1268070, text1acd350, text1acfa70: GUESS(low); from unmapped/buffers/InlineTextShared.h, labelled there
 // heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
 #pragma once
 
 #include "../support/FreeFunction_128c100.h"
+#include "../support/FreeFunction_128c380.h"
+#include "../support/Obj12586a0.h"
+#include "../support/Obj12586e0.h"
+#include "../wrappers/NullCheckedLogForwarders.h"
 #include "CheckedCopy128e660.h"
 #include "InlineTextShared.h"
 
