@@ -326,7 +326,7 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   merged PR, and its comment there lists them with the reasons. Have your agent check for the label, and
   fix those functions in a follow-up PR if you wish; nothing requires it:
   `gh pr list --repo <owner>/<repo> --state merged --author @me --label unfixed-functions`.
-  The bot removes the label once each of them is matched or your claim on it has lapsed or been released
+  An hourly job removes the label once each of them is matched or your claim on it has lapsed or been released
   ([claims](go.md#6-claim-the-whole-batch-first)). Keep the claim active while you work on them.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.

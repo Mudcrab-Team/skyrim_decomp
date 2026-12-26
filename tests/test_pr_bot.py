@@ -516,9 +516,6 @@ class FakeBot(pr_bot.Bot):
     def refresh_rendering(self):
         pass
 
-    def sweep_unfixed(self):
-        return []  # tests/test_pr_bot_unfixed_label.py calls the real one
-
     def run(self, argv, **kw):
         argv = [str(a) for a in argv]
         self.calls.append(argv)

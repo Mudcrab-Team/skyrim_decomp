@@ -105,6 +105,7 @@ import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
 import original_authors  # noqa: E402
 import pr_claims  # noqa: E402
+import unfixed_label  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import progress_io  # noqa: E402
@@ -120,9 +121,6 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = repo_slug.current_slug()
 # A maintainer PR outside the automatic lanes needs this label.
 OPT_IN_LABEL = 'bot-process'
-# On a merged PR: the merge left functions out, and its author still holds a claim on one that is not matched.
-UNFIXED_LABEL = 'unfixed-functions'
-REFUSED_TAG = re.compile(r'<!-- pr-refused ([0-9a-f ]+) -->')  # hex RVAs the merge left out, in the sticky comment
 PRIORITY_LABEL = 'bot-priority'  # counts only when a maintainer added it (`mark_priority`)
 SHA = re.compile(r'[0-9a-f]{40}')
 SCOPE_PREFIX = 'reconstruction/'
@@ -2708,7 +2706,7 @@ def waits_on_author_meta(meta):
     return kind in AUTHOR_WAIT_KINDS or (kind == 'settled' and meta.get('retry') == '0' and meta.get('author') == '1')
 
 
-def sticky_body(sha, text, batch=False, *, meta=None):
+def sticky_body(sha, text, batch=False, *, meta=None, footer=''):
     """The whole bot comment: current head and outcome only, since earlier heads no longer matter. A status
     that waits on the author ends with the fix deadline (FIX_DEADLINE_NOTICE)."""
     lines = [STICKY, f'Bot status for head {sha[:8]} (this comment is updated in place on each push).', '', text]
@@ -2720,13 +2718,12 @@ def sticky_body(sha, text, batch=False, *, meta=None):
         lines[3] = text.replace('\n\n' + FIX_DEADLINE_NOTICE, '').replace(FIX_DEADLINE_NOTICE, '').rstrip()
     body = '\n'.join(lines)
     tag = format_bot_state(meta) if meta else ''
-    limit = GITHUB_COMMENT_LIMIT - (len(tag) + 1 if tag else 0) - len(deadline)
+    limit = GITHUB_COMMENT_LIMIT - sum(len(part) + 1 for part in (tag, footer) if part) - len(deadline)
     if len(body) > limit:
         # The sticky marker stays at the top; only the tail is dropped, never a half-line of it.
         notice = '\n\n(comment cut at the GitHub size limit; the checks ran in full)'
         body = body[:limit - len(notice)].rsplit('\n', 1)[0] + notice
-    body += deadline
-    return f'{body}\n{tag}' if tag else body
+    return '\n'.join(part for part in (body + deadline, tag, footer) if part)
 
 
 def self_review_hold_text(number, status, notice=None):
@@ -2878,11 +2875,9 @@ def finish_sticky(head, state, decision, comment=None, leak_codes=(), *, code_sh
     if notice:
         text = f'{text}\n\n{notice}'
     meta = decision_meta(head, fixed, code_sha, leak_policy) if code_sha is not None else None
-    body = sticky_body(head, text, state.get('batch'), meta=meta)
     refused = sorted(int(r) for r, v in verdicts.items() if v.startswith('fail:')) if fixed.get('merge') else []
-    if refused:
-        body += f'\n<!-- pr-refused {" ".join(f"{r:x}" for r in refused)} -->'
-    return body, create
+    footer = unfixed_label.tag(refused) if refused else ''
+    return sticky_body(head, text, state.get('batch'), meta=meta, footer=footer), create
 
 
 def comment_body(sha, decision, leak_codes=()):
@@ -2995,7 +2990,9 @@ def outcome_body(sha, decision, leak_codes=()):
             lines.append(BIG_PR_THANKS)
     failed = {r: v.split(':', 1)[1] for r, v in decision['verdicts'].items() if v.startswith('fail:')}
     if failed:
-        lines.append('Not accepted yet (they stay drafted; push a fix and the bot re-checks the new head):')
+        how = ('fix them in a follow-up PR if you wish' if decision.get('merge')
+               else 'push a fix and the bot re-checks the new head')
+        lines.append(f'Not accepted yet (they stay drafted; {how}):')
         notes = decision.get('notes', {})
         lines += grouped_lines((r, reason_text(decision, r, c), notes.get(r, []) if c == 'review' else ())
                                for r, c in sorted(failed.items()))
@@ -9586,46 +9583,10 @@ class Bot:
         state.drop('final_comment')
 
     def label_unfixed(self, number, body):
-        """Label a merged PR whose comment names functions the merge left out. A failure is only printed."""
-        if not REFUSED_TAG.search(body):
-            return
-        done = self.run(['gh', 'pr', 'edit', str(number), '-R', REPOSITORY, '--add-label', UNFIXED_LABEL], check=False)
-        if done.returncode:
-            print(f'{stamp()} pr {number}: could not add the {UNFIXED_LABEL} label: '
-                  f'{done.stderr.decode(errors="replace").strip()}', file=sys.stderr, flush=True)
-
-    def sweep_unfixed(self):
-        """Take UNFIXED_LABEL off each merged PR with nothing left for its author: every function its merge left
-        out is matched on origin/main, or the author's claim on it has lapsed or was released. Returns the PRs."""
-        import claims
-        rows = self.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'merged', '--label', UNFIXED_LABEL,
-                            '--limit', '500', '--json', 'number,author')
-        if not rows:
-            return []
-        self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
-        public = claims.git_json(self.tree, 'origin/main')
-        matched = {f['rva'] for f in public['functions'] if f['status'] == 'matched'}
-        authors = {pr_claims.login(row['author']) for row in rows}
-
-        def claimants(item):
-            return {name.casefold() for name in item.get('assignees') or [item.get('author')] if name}
-
-        # The timeline counts the merged PR as activity on the claim it links, so read it before calling one lapsed.
-        items = self.github_issues().open_claims(
-            with_activity=lambda item: bool(claimants(item) & authors) and claims.lapsed(item))
-        held = {author: claims.ClaimIntervals(entry for item in items if author in claimants(item)
-                                              for entry in claims.live_entries(item))
-                for author in authors}
-        cleared = []
-        for row in rows:
-            number = row['number']
-            tags = [tag for comment in self.bot_comments(number) for tag in REFUSED_TAG.findall(comment['body'])]
-            left = [r for r in (int(x, 16) for x in (tags[-1].split() if tags else ()))
-                    if r not in matched and r in held[pr_claims.login(row['author'])]]
-            if not left:
-                self.run(['gh', 'pr', 'edit', str(number), '-R', REPOSITORY, '--remove-label', UNFIXED_LABEL])
-                cleared.append(number)
-        return cleared
+        """Label a merged PR whose comment names functions the merge left out. A failure raises, so the comment
+        stays owed and `retry_comments` writes it and the label again."""
+        if unfixed_label.TAG.search(body):
+            self.run(['gh', 'pr', 'edit', str(number), '-R', REPOSITORY, '--add-label', unfixed_label.LABEL])
 
     def retry_comments(self, directory):
         """Post the final sticky comment for PRs that merged before their comment write succeeded."""
@@ -12111,11 +12072,6 @@ def _housekeeping(bot, directory, due):
                 print(f'{stamp()} claim #{number}: lapsed, closed', flush=True)
         except errors + (RuntimeError,) as exc:
             print(f'{stamp()} claim sweep: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-        try:
-            for number in slot.sweep_unfixed():
-                print(f'{stamp()} pr {number}: nothing left to fix, label removed', flush=True)
-        except errors + (RuntimeError,) as exc:
-            print(f'{stamp()} unfixed label sweep: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         try:
             slot.refresh_rendering()
         except errors + (RuntimeError,) as exc:
