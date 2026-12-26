@@ -5,11 +5,8 @@
 // GFxFunctionHandler, GFxFunctionHandler::Call, Params, MainMenu::~MainMenu, MainMenu::ProcessEvent, MainMenu::Call, a_event, a_eventSource, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MainMenu::gamerIconTexture, MainMenu::unk68, MainMenu::unk6C, MainMenu::unk6D, MainMenu::unk6E, MessageBoxData, UISaveLoadManager, BSTEventSource, BSTEventSource::RemoveEventSink, a_eventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::Function98f390, Function600350: GUESS(low); named as in the merged units skyrim/interface/UISaveLoadManager_98f390.h and skyrim/interface/FreeFunction_600350.h
-// IMenu, GFxMovieView, GPtr, GFxValue, BSScaleformExternalTexture, Function63bf40: from the included headers, labelled there
+// IMenu, GFxMovieView, GPtr, GFxValue, BSScaleformExternalTexture, Function63bf40, Invoke, SetNull, SetTexture, GRefCountImplCore, IsAvailable, ReleaseMovie, ptr: from the included headers, labelled there
 // BSEventNotifyControl, BSTEventSink: from bscore/BSTEventSink.h, labelled there
-// Invoke, SetNull: from bsscaleform/GFxValue.h, labelled there
-// SetTexture: from bsshader/BSScaleformExternalTexture_116f430.h, labelled there
-// GRefCountImplCore, IsAvailable, ReleaseMovie, ptr: from skyrim/interface/IMenu_116ed80.h, labelled there
 // SystemUtility957fd0, SaveDataUtility957fd0, unk00, events, GetSystemUtility1598ef0, GetSaveDataUtility159a8d0: GUESS(low) STANDIN; the objects the two getters return, of which only the event source is used
 // Function963370, Function610430, Object610430, g_object3220e70, a_message, a_object: GUESS(low) STANDIN; named after the addresses
 // g_messageBox3258210, g_messageBox3258218, g_movie3258250, g_value3258258, g_value3258270, g_mainMenu3258220, g_uiSaveLoadManager31e0140: GUESS(low); named after the addresses

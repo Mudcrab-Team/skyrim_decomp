@@ -13,6 +13,11 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 #include "FreeFunction_8a3320.h"
 
+inline Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search)
+{
+    return reinterpret_cast<Owner8141b0*>(a_search.get());
+}
+
 // Where the path should end, when that is known.
 inline bool CombatPathingGoalPolicyFindHideCover::GetGoalPosition(NiPoint3& a_position) const
 {

@@ -14,7 +14,4 @@ const std::uint32_t kGoalState = 0x10;
 
 // Both policies point to a CombatCoverSearch. The members the unit reads are reconstructed on Owner8141b0, the class
 // of the function at 0x8141b0, so the object is used through it.
-inline Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search)
-{
-    return reinterpret_cast<Owner8141b0*>(a_search.get());
-}
+Owner8141b0* SearchOf(const NiPointer<CombatCoverSearch>& a_search);
