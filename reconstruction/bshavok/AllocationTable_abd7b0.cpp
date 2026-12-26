@@ -20,7 +20,7 @@ const Allocation* AllocationTable::Find(std::uintptr_t a_address) const
         } else if (a_address < allocation->start + allocation->size) {
             return allocation;
         } else {
-            count += -1 - middle;
+            count -= middle + 1;
             first += middle + 1;
         }
     }

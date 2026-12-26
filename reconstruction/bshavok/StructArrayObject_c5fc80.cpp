@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc5fc80 StructArrayObject::SetByName
-// CI hash: 0xc5fc80 ?SetByName@StructArrayObject@@QEAAXPEBDAEBT__m128@@@Z
+// CI hash: 0xc5fc80 ?SetByName@StructArrayObject@@QEAAXPEBDPEBM@Z
 // Adapted bodies: none
 #include "StructArrayObject_c5fc80.h"
 

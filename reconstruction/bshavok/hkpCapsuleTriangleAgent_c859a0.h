@@ -24,7 +24,7 @@ void SetupCapsuleTriangle(const __m128* a_vertices, CapsuleCache& a_cache);  // 
 class hkpCapsuleTriangleAgent : public hkpCollisionAgent
 {
 public:
-    // Takes the capsule of the body.
+    // Sets the cache up from the vertices of the triangle.
     hkpCapsuleTriangleAgent(const AgentBody& a_body, hkpContactMgr* a_manager) :
         hkpCollisionAgent(a_manager)
     {
