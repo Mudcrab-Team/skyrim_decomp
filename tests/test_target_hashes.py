@@ -182,6 +182,8 @@ class TargetHashTest(unittest.TestCase):
         self.assertEqual(fields(plain(0x2000000) + add + ret), [])
         # Loaded on one of two paths only: `jz over the lea`.
         self.assertEqual(fields(base + bytes.fromhex('7407') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
+        # The same with the path that has the `lea` walked first: `jz L1; jmp L2; L1: lea; L2: add`.
+        self.assertEqual(fields(base + bytes.fromhex('7402' 'eb07') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
 
     def test_thread_local_epoch_offset_is_inferred_only_in_the_guard_shape(self):
         try:

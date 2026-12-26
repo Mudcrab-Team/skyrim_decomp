@@ -91,7 +91,7 @@ class ExportV2Tests(unittest.TestCase):
         def sized(body, referenced):
             data = b'\x90' * 16 + body + b'\xcc' * 32
             img = types.SimpleNamespace(pdata_begins=[], read=lambda at, n: data[at - 0x1000:at - 0x1000 + n])
-            return ep.switch_tables(img, 0x1000, 0x1010, referenced)
+            return ep.switch_tables(img, 0x1000, 0x1010, referenced, following=True)
 
         padded = entry * 2 + b'\x00\x01' + b'\xcc' * 2 + entry * 3 + b'\x02\x00\x01'
         self.assertEqual(sized(padded, {0x1018, 0x101c, 0x1028}), (0x102b, 5))

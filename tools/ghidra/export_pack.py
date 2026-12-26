@@ -294,7 +294,7 @@ def next_boundary(img, end):
     return img.pdata_begins[i] if i < len(img.pdata_begins) else end + 0x10000
 
 
-def switch_tables(img, rva, code_end, referenced):
+def switch_tables(img, rva, code_end, referenced, following=False):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
@@ -302,7 +302,8 @@ def switch_tables(img, rva, code_end, referenced):
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
     length is not encoded anywhere, so it runs to int3 padding, a referenced aligned address or the next
     .pdata entry. A function with several switches has the next dword table behind that, at an aligned
-    address it references (#5326). Returns (end, number of dword entries).
+    address it references (#5326); `following` takes those too, for a caller that needs the size and not
+    one contiguous table. Returns (end, number of dword entries).
     """
     limit = next_boundary(img, code_end)
     end, total = code_end, 0
@@ -323,6 +324,8 @@ def switch_tables(img, rva, code_end, referenced):
                     and not (pos > first and not pos & 3 and pos in referenced)):
                 pos += 1
         end = pos
+        if not following:
+            return end, total
 
 
 def tables_in_range(img, rva, end, referenced):
@@ -919,7 +922,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
     data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
-    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs},
+                                      following=True)
     if not tables:
         tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva

@@ -168,10 +168,6 @@ def followed_fields(code, rva, tls_size, cases):
             for held, other in ((base, index), (index, base)):
                 if state.get(held) == 'block':
                     found.update(loaded(other))
-        if ins.mnemonic == Mnemonic.ADD and dest is not None and source is not None and width(ins.op0_register) == 8:
-            for held, other in ((state.get(dest), state.get(source)), (state.get(source), state.get(dest))):
-                if type(held) is tuple and other == 'image':
-                    later[held[0]] = held[1]
         if ins.mnemonic == Mnemonic.ADD and dest is not None:
             if state.get(dest) == 'block':
                 if fields.immediate_size == 4 and 0 <= ins.immediate(1) < tls_size:
@@ -247,6 +243,14 @@ def followed_fields(code, rva, tls_size, cases):
                 following.append(ins.near_branch_target)
             following += cases.get(ins.ip, ())
             work += [ip for ip in following if ip in by_ip and meet(ip, state)]
+    for ins, _fields in code:  # after the walk, so only what holds on every path counts
+        if (ins.mnemonic == Mnemonic.ADD and ins.op_count == 2 and ins.op0_kind == ins.op1_kind == OpKind.REGISTER
+                and width(ins.op0_register) == 8):
+            state = entry.get(ins.ip, {})
+            a, b = state.get(full(ins.op0_register)), state.get(full(ins.op1_register))
+            for held, other in ((a, b), (b, a)):
+                if type(held) is tuple and other == 'image':
+                    later[held[0]] = held[1]
     images = {}
     for ins, fields in code:
         held = [entry.get(ins.ip, {}).get(full(reg)) for reg in (ins.memory_base, ins.memory_index)]
