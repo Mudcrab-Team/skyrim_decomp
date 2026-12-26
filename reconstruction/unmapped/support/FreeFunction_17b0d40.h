@@ -1,14 +1,30 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its RTTI).
+// Code origin: original reconstruction from the pinned image listing and its RTTI.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b0d40, g_obj17b0d40, Function17b0d40: GUESS(low) STANDIN; original owner is unknown
+// hkBaseObject, hkReferencedObject, InternedStringRefCounted: EXE_RTTI
+// g_obj17b0d40, Function17b0d40: GUESS(low); named after their addresses
 #pragma once
 
-class Obj17b0d40
+class hkBaseObject
 {
 public:
-    virtual ~Obj17b0d40() {}
+    virtual ~hkBaseObject() {}
 };
 
-extern Obj17b0d40 g_obj17b0d40;
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual ~hkReferencedObject() {}
+};
+
+namespace
+{
+class InternedStringRefCounted : public hkReferencedObject
+{
+public:
+    virtual ~InternedStringRefCounted() {}
+};
+}
+
+extern InternedStringRefCounted g_obj17b0d40;
 void Function17b0d40();

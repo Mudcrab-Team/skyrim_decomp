@@ -1,14 +1,24 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its RTTI).
+// Code origin: original reconstruction from the pinned image listing and its RTTI.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b4fb0, g_obj17b4fb0, Function17b4fb0: GUESS(low) STANDIN; original owner is unknown
+// hkpConstraintListener, bhkConstraintDisabler: EXE_RTTI
+// g_obj17b4fb0, Function17b4fb0: GUESS(low); named after their addresses
 #pragma once
 
-class Obj17b4fb0
+class hkpConstraintListener
 {
 public:
-    virtual ~Obj17b4fb0() {}
+    virtual ~hkpConstraintListener() {}
 };
 
-extern Obj17b4fb0 g_obj17b4fb0;
+namespace
+{
+class bhkConstraintDisabler : public hkpConstraintListener
+{
+public:
+    virtual ~bhkConstraintDisabler() {}
+};
+}
+
+extern bhkConstraintDisabler g_obj17b4fb0;
 void Function17b4fb0();

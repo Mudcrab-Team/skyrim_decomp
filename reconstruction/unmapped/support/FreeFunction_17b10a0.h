@@ -1,14 +1,24 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its RTTI).
+// Code origin: original reconstruction from the pinned image listing and its RTTI.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b10a0, g_obj17b10a0, Function17b10a0: GUESS(low) STANDIN; original owner is unknown
+// CompactingStore::MoveCallback, CompactingStore::NoopMoveCallback: EXE_RTTI
+// g_obj17b10a0, Function17b10a0: GUESS(low); named after their addresses
 #pragma once
 
-class Obj17b10a0
+namespace CompactingStore
+{
+class MoveCallback
 {
 public:
-    virtual ~Obj17b10a0() {}
+    virtual ~MoveCallback() {}
 };
 
-extern Obj17b10a0 g_obj17b10a0;
+class NoopMoveCallback : public MoveCallback
+{
+public:
+    virtual ~NoopMoveCallback() {}
+};
+}
+
+extern CompactingStore::NoopMoveCallback g_obj17b10a0;
 void Function17b10a0();

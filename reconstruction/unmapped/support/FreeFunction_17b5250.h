@@ -1,14 +1,23 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its RTTI).
+// Code origin: original reconstruction from the pinned image listing and its RTTI.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b5250, g_obj17b5250, Function17b5250: GUESS(low) STANDIN; original owner is unknown
+// hkgpMesh::IConvexOverlap, IConvexOverlapImpl: EXE_RTTI
+// g_obj17b5250, Function17b5250: GUESS(low); named after their addresses
 #pragma once
 
-class Obj17b5250
+namespace hkgpMesh
+{
+class IConvexOverlap
 {
 public:
-    virtual ~Obj17b5250() {}
+    virtual ~IConvexOverlap() {}
+};
+}
+
+struct IConvexOverlapImpl : public hkgpMesh::IConvexOverlap
+{
+    virtual ~IConvexOverlapImpl() {}
 };
 
-extern Obj17b5250 g_obj17b5250;
+extern IConvexOverlapImpl g_obj17b5250;
 void Function17b5250();
