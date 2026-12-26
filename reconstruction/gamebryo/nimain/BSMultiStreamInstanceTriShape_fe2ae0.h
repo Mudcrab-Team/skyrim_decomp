@@ -10,6 +10,7 @@
 // GroupPointerArray, kNoIndex, worldBoundRadius, kGroupsChanged, unk000, unk0F8, unk184, unk19C: GUESS(low)
 // a_size, a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance, a_group, a_index, a_header, count, found, i: GUESS(low)
 // GroupLockGuard, g_groupLock332e210: from BSMultiStreamInstanceTriShape_fe37a0.h, labelled there
+// bound, vertexBuffer, unk48: GUESS(low)
 #pragma once
 
 #include <cstddef>

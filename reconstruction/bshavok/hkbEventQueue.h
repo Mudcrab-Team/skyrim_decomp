@@ -14,6 +14,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)
 // Functionace660: GUESS(low); the merged unmapped/support/Objace660.h declares the callee at 0xace660 as Objace660::Functionace660
 // a_event, a_sender, a_id, a_capacity, a_node, newEvent: GUESS(low)
+// events: GUESS(low); as in the merged hkbEventSequencedData_b1ade0.h
+// unk00, unk08, unk60: GUESS(low); placeholders for what is not used here
 #pragma once
 
 #include <cstddef>

@@ -5,6 +5,7 @@
 // unk10, unk18, unk20, unk28: GUESS(low)
 // hIdleMarker, StartMoving, ProcessHigh, ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk08, a_context: GUESS(low)
+// Process: GUESS(low)
 #pragma once
 
 #include <cstdint>

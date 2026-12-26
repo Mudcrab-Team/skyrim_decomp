@@ -10,6 +10,7 @@
 // Slot00, Slot02, Slot03, Slot04, Slot05, Open, GetName, DataSourcePointer, WarnAbout, externalAudio, GetSingleton, Function1c9850, SoundName: GUESS(low)
 // kStreamingShift, kStreamed, kOpened, kAsyncOpening, kErrorNone, kErrorBusy, kAudioWarning, g_audioWarnings, earlier, ptr, data: GUESS(low)
 // refCount, unk000, unk008, unk018, unk04C, unk054, unk060, unk080, unk0B4, a_size, a_source, a_id, a_load, a_opened, a_channel, a_format: GUESS(low)
+// AddRef, Release: GUESS(low); the usual names of a reference count's two methods
 #pragma once
 
 #include <cstddef>

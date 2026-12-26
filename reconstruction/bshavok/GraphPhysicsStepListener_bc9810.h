@@ -5,6 +5,7 @@
 // StepGraphs, FinishGraphs, Functionbca840, Functionbcab40, GraphPointer, GraphArray, Clear, reset, get: GUESS(low)
 // kFixedGraphs, lock, graphCount, unk14, fixedGraphs, moreGraphs, data, unk08, size, ptr, refCount, kScratchBytes, kScratchAlignment, ScratchBuffer, Get, bytes: GUESS(low)
 // a_unk1, a_unk2, a_buffer, graph, count, held, i: GUESS(low)
+// Release, FreeStorage: GUESS(low)
 #pragma once
 
 #include <cstddef>

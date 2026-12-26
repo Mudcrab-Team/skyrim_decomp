@@ -9,6 +9,8 @@
 // type, offset, size, name, flags, members, parents, alignment, unk3C, fullScan, unk10, nodeCache, count, data, start, byteCount: GUESS(low)
 // g_name19bf378, g_name19bf3d4, g_name19c070c, g_name19c0718, g_name19c0760, g_name19c07a0, g_havokHeap20bce08: GUESS(low); type and member names and the heap of Havok's arrays, named by address; the merged unmapped/support/Global20bce08.h declares the heap as Global20bce08::unk
 // a_type, a_size, a_fullScan, a_name, a_offset, a_calculator, a_layout, a_tracker, a_object, a_blocks, a_cache: GUESS(low)
+// hkMemoryRouter, allocator58, ExpandOne: GUESS(low) STANDIN; the router as other merged Havok headers declare it
+// unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CrashLogger PDB names; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CrashLogger PDB names; community declarations, sibling decompilation names and sibling symbol-file names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine_af4e40: EXE_RTTI STANDIN; hkbStateMachine with the members that the image's reflection data names; the other merged headers leave them out

@@ -13,6 +13,7 @@
 // Actor, TESObjectREFR, TESForm, TESObjectCELL, sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ProcessLevel, kHigh, kMiddleHigh, kMiddleLow, kLow, MovementControllerPointer, GetMovementController, a_other, held, ptr, refCount, IExecStateCreator, GetSingleton, Find, GetActor, GetPackageData, MoveTo, ExecState, Function687080, Function2bf630, pPackageData, g_travelStateName, unk*, Slot*: GUESS(low)
 // a_context, a_location, a_state, a_actor, a_ref, a_name, a_enabled, a_markerID, a_mount, a_unk, creator, state: GUESS(low)
+// Slot01 to Slot17, unk08, unk30, unk68: GUESS(low); placeholders for what is not used here
 #pragma once
 
 #include <cstddef>

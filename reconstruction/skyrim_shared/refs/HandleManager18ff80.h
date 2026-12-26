@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included header).
+// Source exposure: mixed (the pinned image listing; community declarations and sibling decompilation code through the included header).
 // Code origin: original reconstruction from the pinned image listing; moved here from skyrim_shared/saveload/HandleManager18ff80_442be0.h so that units with their own actor view can use it
 // SPDX-License-Identifier: CC0-1.0
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); the image looks some handles up through 0x18ff80, a third copy of the lookup

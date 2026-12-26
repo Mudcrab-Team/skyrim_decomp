@@ -9,7 +9,7 @@
 // BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, Write, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DoWritePathingRequest, DoWritePathingSolution, DoWritePlayIdleResult, DoReadPathingRequest, DoReadPathingSolution, DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the four that the sibling does not define are named after the ones it does
 // WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, playIdleMap, key, value: GUESS(low)
-// PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot*: GUESS(low)
+// PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot00 to Slot12: GUESS(low)
 // a_stream, a_object, a_key, a_value, a_found, stored, loaded, known, narrowKey, object, GetKey, typeID, count, found, index, i: GUESS(low)
 // PathingObjectPointer, its aliases, BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: from PathingObjectPointer.h, labelled there
 // List6b7650, kNoIndex6b7650: from unmapped/support/List6b7650.h, labelled there
@@ -22,6 +22,8 @@
 #include "PathingObjectPointer.h"
 
 // Writes pathing objects. The number writers are pure here; the object writers follow them.
+// The merged BGSProcedureDialogueActivateExecState_4632c0.h and _4634d0.h call the slots for a request Write and Read, which are guesses;
+// the names here are the sibling's.
 class BSPathingStreamWrite
 {
 public:

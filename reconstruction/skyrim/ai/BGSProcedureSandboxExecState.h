@@ -5,6 +5,7 @@
 // unk10, unk18, unk20, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk88, unk90, unk98, unkA0, unkB0: GUESS(low)
 // eState, pLocation, hCurrentTargetObject, cCurrentTargetMarker, bShouldPickNewProcedure, PickProcedure: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk0C, unk85, unkAD, a_context, a_actor, a_unk: GUESS(low)
+// unkA8: GUESS(low)
 #pragma once
 
 #include <cstdint>

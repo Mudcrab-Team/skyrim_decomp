@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community declarations and sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedTree_1982d0: EXE_RTTI STANDIN; a view of QueuedTree, whose merged headers QueuedTree_198280.h and QueuedReference.h bring a handle without a lookup
@@ -6,6 +6,7 @@
 // ModelRequest, kind, flags, Function2e49c0, Function1eb580, Function1aa120, Function1d1790, g_modelContext_tls_0x5d4, GetModelContext: GUESS(low)
 // memoryContext, dependencyCount, firstModelDependency, refHandle, LoadTreeModel, Slot*, unk*: GUESS(low)
 // a_queued, a_context, a_base, a_model, a_request: GUESS(low)
+// Slot01 to Slot18, unk04, unk008, unk01C, unk084, unk08C, unk20, unk30: GUESS(low); placeholders for what is not used here
 #pragma once
 
 #include <cstddef>
