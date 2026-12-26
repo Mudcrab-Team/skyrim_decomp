@@ -404,6 +404,9 @@ not legal advice; a maintainer may amend or revoke it.
 - What an entry of a table holds decides it, more than the length.
 - References only: allowed at any length. `extern` texts and tables, addresses of other declarations, running numbers,
   zeros and small program constants (flags, enumerator values).
+- A code from the program's own enum (a result or kind number the code computes or tests, not one that identifies game
+  content) is an enumerator value, not a code of the game's data
+  ([#5302](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5302), 2026-12-26, decided the same way).
 - Values of the game's data (identifiers, codes, settings): at most 8 entries in one table, and no splitting a longer
   one. Above that it is an extracted data table (`LEGAL.md`).
 - The limit of 8 distinct texts per function stays; saying so in a pull request does not lift it. **0x3803a0 and
