@@ -16,7 +16,6 @@
 
 #include "hkSmallArray_b4abb0.h"
 
-
 class hkpEntityListener;
 class hkpEntityActivationListener;
 
