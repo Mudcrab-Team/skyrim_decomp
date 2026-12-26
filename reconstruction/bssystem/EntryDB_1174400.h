@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // ScaleformFile, DBTraits: EXE_RTTI; the database is BSResource::EntryDB<ScaleformFile::DBTraits>
 // Function1174400, kReleaseQueues, g_storage333bd20, g_extension333bcf4, g_extension333bd04: GUESS(low) STANDIN
-// BSResource, EntryDB, Location, RegisterDatabase, GetLocation_ece4c0: from reconstruction/bssystem/EntryDB_242720.h, labelled there
+// BSResource, EntryDB, Location, RegisterDatabase, GetLocation_ece4c0, GetSingleton, singleton, rootLocation: from reconstruction/bssystem/EntryDB_242720.h, labelled there
+// Database, location: GUESS(low)
 #pragma once
 
 #include <cstdint>

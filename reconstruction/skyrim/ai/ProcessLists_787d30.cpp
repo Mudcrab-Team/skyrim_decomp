@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; the merged unit ProcessLists_787c50 and what it draws on).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: adapted from reconstruction/skyrim/ai/ProcessLists_787c50.cpp and checked against the pinned image listing.
 // 0x787d30 ProcessLists_787d30::GetActors787d30
 // CI hash: 0x787d30 ?GetActors787d30@ProcessLists_787d30@@QEAAXAEBUPosition787c50@@MAEAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@AEAVGetActorsFilter@ProcessLists_787c50@@_N@Z
 // Labels: ProcessLists_787d30.h.

@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names, partly through the included merged header; the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing; the function follows the merged unit ItemList_904df0.
+// Source exposure: mixed (community declarations and CrashLogger PDB names, partly through skyrim/interface/ItemList_904df0.h, labelled there; the pinned image listing and its run-time type information).
+// Code origin: adapted from reconstruction/skyrim/interface/ItemList_904df0.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicItemData: EXE_RTTI; its constructor is the merged unit unmapped/support/MagicItemData_9551d0, which does not read the third argument
-// MagicItemData::MagicItemData, MagicItemData::unk40, ItemList9567f0, ItemList9567f0::Function9567f0, a_view, a_entry, a_id: GUESS(low)
-// ItemList, ItemList::items, StandardItemData, ContextScope904df0, kInterfaceContext904df0: from skyrim/interface/ItemList_904df0.h, labelled there
+// MagicItemData::unk40, ItemList9567f0, ItemList9567f0::Function9567f0, a_view, a_entry, a_id: GUESS(low)
+// ItemList, ItemList::items, Push, StandardItemData, ContextScope904df0, kInterfaceContext904df0: from skyrim/interface/ItemList_904df0.h, labelled there
+// context, item: GUESS(low)
 #pragma once
 
 #include "ItemList_904df0.h"

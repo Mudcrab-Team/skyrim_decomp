@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names; skyrim/interface/SafeZoneMenu_974b60.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -34,7 +34,7 @@
 // BSInputDeviceManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functioncf97b0, g_inputDeviceManager3204b30, g_messageBoxMenu32583f8, g_messageBoxMovieName197c478: GUESS(low)
 // kPausesGame975, kUsesCursor975, kUpdateUsesCursor975, kMenuMode975: GUESS(low); meaning of the stored flag values is a guess
-// BSScaleformManager, ScaleModeType, g_scaleformManager369b060: from skyrim/interface/SafeZoneMenu_974b60.h, labelled there
+// BSScaleformManager, ScaleModeType, LoadMovie, kExactFit, g_scaleformManager369b060: from skyrim/interface/SafeZoneMenu_974b60.h, labelled there
 #include "Console_909ad0.h"
 #include "SafeZoneMenu_974b60.h"
 

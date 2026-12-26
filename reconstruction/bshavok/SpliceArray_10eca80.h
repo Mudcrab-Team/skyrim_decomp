@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations, symbol-file names and CrashLogger PDB names through bshavok/hkArrayUtil.h).
+// Source exposure: mixed (the pinned image listing; community declarations, symbol-file names and CrashLogger PDB names through bshavok/hkArrayUtil.h; bshavok/SpliceArray_ac1ed0.h, labelled there).
 // Code origin: adapted from 0xb39cd0 (reconstruction/bshavok/SpliceArray_b39cd0.cpp) and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpliceArray_10eca80, Function10eca80, a_allocator, a_index, a_removed, a_items, a_added: GUESS(low)
 // Element_10eca80, value: GUESS(low) STANDIN; eight bytes copied as they are, what they hold is not known
+// newSize, behind, gap, i: GUESS(low)
+// SpliceArray_ac1ed0, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
 #pragma once
 
 #include <cstdint>

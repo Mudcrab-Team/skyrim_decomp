@@ -59,6 +59,6 @@ struct GFxLoader_df2c40
 // guess: an object with a path-building member that does not use its own data.
 struct Loaderdf2690
 {
-    // The same work as GFxLoader_df2c40::BuildPath, as a member function.
+    // Writes the path to open, as GFxLoader_df2c40::BuildPath does.
     void BuildPath(GStringdf2c40* a_out, const PathLocationdf2c40& a_location);
 };

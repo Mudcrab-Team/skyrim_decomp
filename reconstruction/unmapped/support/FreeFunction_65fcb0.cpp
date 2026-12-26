@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included bscore/BSTArray.h; the merged unit BGSMusicSingleTrack_326aa0).
-// Code origin: original reconstruction from the pinned image listing; the sort follows the merged unit BGSMusicSingleTrack_326aa0.
+// Code origin: adapted from reconstruction/skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x65fcb0 Function65fcb0
@@ -9,11 +9,12 @@
 #include "FreeFunction_65fcb0.h"
 
 // Exchanges two entries of the array.
-static void SwapElements65fcb0(BSTArray<Entry65fcb0>* a_arr, std::uint32_t a_lhs, std::uint32_t a_rhs)
+static inline void SwapElements65fcb0(BSTArray<Entry65fcb0>* a_arr, std::uint32_t a_lhs, std::uint32_t a_rhs)
 {
     // An entry moves as one eight-byte word, as the merged sort does with its four-byte elements.
-    auto& lhs = reinterpret_cast<std::uint64_t&>(static_cast<Entry65fcb0*>(a_arr->data)[a_lhs]);
-    auto& rhs = reinterpret_cast<std::uint64_t&>(static_cast<Entry65fcb0*>(a_arr->data)[a_rhs]);
+    Entry65fcb0* const data = static_cast<Entry65fcb0*>(a_arr->data);
+    auto& lhs = reinterpret_cast<std::uint64_t&>(data[a_lhs]);
+    auto& rhs = reinterpret_cast<std::uint64_t&>(data[a_rhs]);
     const std::uint64_t temp = lhs;
     lhs = rhs;
     rhs = temp;

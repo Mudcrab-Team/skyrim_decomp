@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names, partly through the included merged header; the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing; the function follows the merged unit ItemList_904df0.
+// Source exposure: mixed (community declarations and CrashLogger PDB names, partly through skyrim/interface/ItemList_904df0.h, labelled there; the pinned image listing and its run-time type information).
+// Code origin: adapted from reconstruction/skyrim/interface/ItemList_904df0.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x9567f0 ItemList9567f0::Function9567f0

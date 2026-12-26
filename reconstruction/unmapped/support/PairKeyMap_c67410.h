@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkMemoryAllocator: SYMBOLS(tesv-2013-map)
 // PairKeyMap_c67410, Key, Value, words, Element, Insert, Hash, IsValid, Equal, ResizeTable_c67ee0, elements, numElements, hashMod, first, second, value: GUESS(low); a Havok hash map keyed by a pair, the numeric suffix is the address
+// key, a_key, a_mod, a_lhs, a_rhs, a_allocator, a_value, a_capacity, count, isNew, i: GUESS(low)
 #pragma once
 
 #include <cstddef>

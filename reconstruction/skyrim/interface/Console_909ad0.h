@@ -96,7 +96,7 @@ public:
 class MessageBoxMenu : public IMenu
 {
 public:
-    // defined beside the creator, which is the only place that constructs the menu
+    // Loads the box's movie; without a gamepad it also asks for the cursor to be updated, and it records the new menu.
     MessageBoxMenu();
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }

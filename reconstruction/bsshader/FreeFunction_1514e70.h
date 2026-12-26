@@ -119,5 +119,5 @@ public:
     BoundShape1514e70* data;   // 18
 };
 
-// The same test for the volume a bound object holds.
+// Whether no occluder of the scene hides the volume of the bound object from the view point.
 bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller1514e70& a_culler, MultiBound1514e70* a_bound);
