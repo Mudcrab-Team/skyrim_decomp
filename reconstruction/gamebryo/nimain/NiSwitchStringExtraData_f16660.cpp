@@ -7,7 +7,7 @@
 // CI hash: 0xf16660 ?CreateClone@NiSwitchStringExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xf16c80 NiSwitchStringExtraData::NiSwitchStringExtraData
 // CI hash: 0xf16c80 ??0NiSwitchStringExtraData@@QEAA@IPEAPEBDH@Z
-// CopyString, i, length, context, clone: GUESS(low)
+// CopyString, a_destination, a_source, kExtraDataMemoryContext, i, length, context, clone: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_f4.cpp:11
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_o2.cpp:567
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_o2.cpp:593
@@ -18,7 +18,7 @@
 
 #include "bscore/AutoMemContext.h"
 
-// Copies a string into a buffer of the given size.
+// The checked string copy of the C runtime, for a buffer of the given size.
 inline void CopyString(char* a_destination, std::size_t a_size, const char* a_source)
 {
     strcpy_s(a_destination, a_size, a_source);
@@ -97,9 +97,11 @@ NiObject* NiSwitchStringExtraData::CreateClone(NiCloningProcess& a_cloning)
 }
 
 // Makes a list with copies of the strings.
-// NOTE: original does not clear the number of strings, which SetValue reads first.
-NiSwitchStringExtraData::NiSwitchStringExtraData(std::uint32_t a_size, const char** a_data, std::int32_t a_index)
+// BUG: original leaves m_uiSize out of the initializers, although SetValue first frees m_uiSize old strings. A new
+// object has none, so this is only harmless while the memory it is made in holds zero there. The default constructor
+// of this class and the same constructor of NiStringsExtraData (0xeeea80) do clear the number.
+NiSwitchStringExtraData::NiSwitchStringExtraData(std::uint32_t a_size, const char** a_data, std::int32_t a_index) :
+    m_ppcData(nullptr)
 {
-    m_ppcData = nullptr;
     SetValue(a_size, a_data, a_index);
 }

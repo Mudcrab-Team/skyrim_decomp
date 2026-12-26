@@ -3,15 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSwitchStringExtraData: EXE_RTTI
 // SetValue, m_ppcData, m_uiSize, m_iIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// strcpy_s, a_destination, a_sizeInBytes, a_source, a_size, a_data, a_index, a_cloning, a_dest, operator new: GUESS(low)
+// a_size, a_data, a_index, a_cloning, a_dest, operator new: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_f4.cpp:11
 // Adapted bodies: NiSwitchStringExtraData::NiSwitchStringExtraData
 #pragma once
 
 #include "gamebryo/nimain/NiBooleanExtraData_f0fd60.h"
 #include "gamebryo/nimain/NiTMallocInterface_fa3d20.h"
-
-extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* a_destination, std::size_t a_sizeInBytes, const char* a_source);
 
 // A list of strings with the index of the chosen one.
 class NiSwitchStringExtraData : public NiExtraData
@@ -30,6 +28,7 @@ public:
         m_iIndex = -1;
     }
 
+    // Takes copies of the strings; the CrashLogger prototype lists no parameters, but the body uses all three.
     NiSwitchStringExtraData(std::uint32_t a_size, const char** a_data, std::int32_t a_index);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;
