@@ -421,8 +421,9 @@ Maintainer decision by Staff-Member, 2026-12-26, for
 [#5490](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5490), recorded here by an agent. It is a project rule,
 not legal advice.
 
-- Contributors may run c2scope locally, patched copy included, as their own licence decision. The project neither
-  endorses nor forbids it and cannot give permission on Microsoft's behalf.
+- Contributors may run [c2scope](https://github.com/NoahBPeterson/c2scope) (MIT, at `c4b305bb` on 2026-12-26)
+  locally, patched copy included, as their own licence decision. The project neither endorses nor forbids it and
+  cannot give permission on Microsoft's behalf.
 - Patch only a separate copy, never the compiler used for `compare`, and set `C2TRACE_REMOTE=0`. No traces, symbols,
   compiler files or tool code go into commits, PRs, issues or CI. A forced build is never a match; only the official
   compare with the unmodified compiler counts.
