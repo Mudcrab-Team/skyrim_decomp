@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through hkBufferedStreamReader_aac790.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included header, whose other bodies follow a sibling).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header and below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
-// 0xaac790 hkBufferedStreamReader::Unk_0C
-// CI hash: 0xaac790 ?Unk_0C@hkBufferedStreamReader@@UEAA?AW4hkResult@@H@Z
+// 0xaac790 hkBufferedStreamReader::FillBuffer
+// CI hash: 0xaac790 ?FillBuffer@hkBufferedStreamReader@@UEAAHH@Z
 // kReadAlignment, wanted, total, partial, got: GUESS(low)
 // Adapted bodies: none
 #include "hkBufferedStreamReader_aac790.h"
@@ -11,33 +11,34 @@
 namespace
 {
     // Reads are made in whole blocks of this many bytes.
-    constexpr int kReadAlignment = 32;
+    constexpr std::int32_t kReadAlignment = 32;
 }
 
-// Fetches at most the asked number of bytes, in whole blocks; a negative number asks for a full buffer.
-// NOTE: original loops although one full read already ends it, and tests for a partial block although taking away zero would change nothing.
-hkResult hkBufferedStreamReader::Unk_0C(int a_minimum)
+// Reads more bytes from the stream, in whole blocks, up to the asked number or the free room; a negative number asks for all of the room.
+std::int32_t hkBufferedStreamReader::FillBuffer(std::int32_t a_wanted)
 {
-    if (!stream->IsGood()) {
-        return kFailure;
+    if (!m_stream->isOk()) {
+        return 1;
     }
     Functionaac6b0();
-    int wanted = buffer.size - buffer.left;
-    if (a_minimum >= 0) {
-        wanted = wanted < a_minimum ? wanted : a_minimum;
+    std::int32_t wanted = m_size - m_end;
+    if (a_wanted >= 0) {
+        wanted = wanted < a_wanted ? wanted : a_wanted;
     }
-    int total = 0;
+    std::int32_t total = 0;
+    // NOTE: original loops, although a read that gives everything ends the loop and any other read returns.
     while (total < wanted) {
-        const int partial = wanted & (kReadAlignment - 1);
-        if (partial) {
+        const std::int32_t partial = wanted & (kReadAlignment - 1);
+        // NOTE: original tests for a partial block, although taking away zero would change nothing.
+        if (partial != 0) {
             wanted -= partial;
         }
-        const int got = stream->Read(buffer.begin + buffer.current, wanted);
-        buffer.left += got;
+        const std::int32_t got = m_stream->read(m_buffer + m_current, wanted);
+        m_end += got;
         total += got;
         if (got != wanted) {
-            return total == 0 ? kFailure : kSuccess;
+            return total == 0 ? 1 : 0;
         }
     }
-    return kSuccess;
+    return 0;
 }
