@@ -109,6 +109,8 @@ class RecipeToolset(unittest.TestCase):
     def test_the_gate_accepts_exactly_the_registered_second_pins(self):
         self.assertEqual(check.SECOND_TOOLCHAIN_PINS, tuple(toolsets.pin_path(toolset) for toolset in SECOND))
         self.assertEqual(set(contrib.SECOND_TOOLCHAINS), set(SECOND))
+        self.assertEqual({tid: (info['alias'], info['flag']) for tid, info in contrib.SECOND_TOOLCHAINS.items()},
+                         toolsets.SETUP)
         self.assertEqual(check.recipe_toolchain_pin(ROOT, 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json'),
                          toolsets.pin_path(toolsets.VS2015_U1))
         cl = toolsets.known(ROOT)[toolsets.HAVOK]['cl.exe']

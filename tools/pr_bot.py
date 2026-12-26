@@ -7910,16 +7910,15 @@ class Bot:
     def check_toolchains(self, head, units):
         """Raise NoToolchain before the compare when a unit's recipe names a compiler no runner host has."""
         from verifier import toolsets
-        lacking = lacking_toolchains({path.stem for path in (self.tree / toolsets.PIN_DIR).glob('*.sha256')})
-        if not lacking:
-            return
         found = set()
         for cpp in units:
             recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
             if recipe:
                 found.add(toolsets.toolset_of_recipe(self.tree, recipe))
-        if found & lacking:
-            raise NoToolchain(found & lacking)
+        # The runners config is read only for a unit that declares a recipe.
+        lacking = found and lacking_toolchains(found)
+        if lacking:
+            raise NoToolchain(lacking)
 
     def early_probe(self, pr):
         """Why this head cannot be accepted as it is, from the checks that need no compile and no review; None when

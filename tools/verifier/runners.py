@@ -991,10 +991,9 @@ def for_toolset(config, host, toolset, probe_fn=None):
     for name, other in config['hosts'].items():
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
-    import contrib  # only the compilers it lists have a setup command
-    info = contrib.SECOND_TOOLCHAINS.get(toolset)
-    how = (f'install it with tools/contrib.py setup --toolchain {info["alias"]} {info["flag"]}, after a person has '
-           'read the licence, and name' if info else 'name')
+    setup = toolsets.SETUP.get(toolset)  # only these compilers have a setup command
+    how = (f'install it with tools/contrib.py setup --toolchain {" ".join(setup)}, after a person has '
+           'read the licence, and name' if setup else 'name')
     raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
                       f'({how} its folder in "toolchains" of a local or ssh host in runners.json; docs/pr-bot-service.md)')
 
