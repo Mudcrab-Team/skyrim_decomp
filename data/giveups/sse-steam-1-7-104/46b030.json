@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared TESObjectREFR.h with the shared BSHandleRefObject and handle lookup",
+        "visible normalise body; fpfast recipe"
+      ],
+      "still_differs": "flow, calls, lookup and release line up; the target keeps the actor position in registers across the normalise call and loads two globals earlier",
+      "suspected_cause": "callee side-effect knowledge the unit lacks; pathfinding/BSPathingLocation.h and refs/TESObjectREFR.h each define NiPoint3; owner unidentified",
+      "best_similarity": 54.9,
+      "similarity_basis": "exact target instructions of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/46b030/1"
+      }
     }
   ]
 }
