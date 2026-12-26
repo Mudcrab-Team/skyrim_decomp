@@ -15,8 +15,8 @@
 
 extern std::uint32_t g_tableEnd20b9ea0;
 
-// How a table handles its keys. It has no data; that the entries derive from it is a guess, which gives the
-// image's offset for the destination half of the flanking path.
+// How a table handles its keys. It has no data. The layout of the flanking path shows it as an empty base of the entries:
+// the destination half starts at the offset that such a base leaves. Its name and purpose are guesses.
 struct ScatterTableTraits
 {
 };

@@ -1,11 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsLastHostileActor: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h)
-// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BSScrapArray, BSScrapArrayAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a scratch array of handles, laid out as the merged header bscore/BSTArray.h does
 // BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArrayAllocator::Free: GUESS(low); named as in the merged header bscore/BSTArray.h (callee at 0xce11f0)
@@ -17,39 +18,14 @@
 // ProcessLists::AreHostileActorsNear: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0x785b30, which fills the array with the hostile actors near the player
 // g_processLists219e570: GUESS(low); declared as the merged unit bsscript/GameFunctions_3510d0.h does
 // BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::Function687400: GUESS(low); declared as the merged unit bsscript/Actor_a010d0.h does (the handle of an actor, written to the out value and returned)
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_buffer, a_index, a_subject, a_out, a_thisObj, a_result, actor, hostiles, handle: GUESS(low)
+// a_buffer, a_index, a_subject, a_out, a_thisObj, a_result, actor, hostiles, handle: GUESS(low)
+// TESForm, TESBoundObject, TESObjectREFR and their parts: from skyrim_shared/refs/TESObjectREFR_3691f0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class Actor;
-
-class TESObjectREFR : public TESForm
-{
-public:
-    // Returns this reference as an Actor when its form type says it is one, otherwise null.
-    Actor* AsActor();
-
-    std::uint8_t unk20[0x80];  // 20
-};
+#include "../refs/TESObjectREFR_3691f0.h"
 
 class Actor : public TESObjectREFR
 {

@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xcfc470 Functioncfc470
+// CI hash: 0xcfc470 ?Functioncfc470@@YAGG@Z
 // Adapted bodies: none.
 #include "FreeFunction_cfc470.h"
 
@@ -9,13 +10,15 @@
 std::uint16_t Functioncfc470(std::uint16_t code)
 {
     unsigned page = g_pages_cfc470[code >> 8];
-    if (!page)
+    if (!page) {
         return code;
-    if (page != 1 && !(g_pages_cfc470[page + ((code >> 4) & 15)] & (1u << (code & 15))))
+    }
+    if (page != 1 && !(g_pages_cfc470[page + ((code >> 4) & 15)] & (1u << (code & 15)))) {
         return code;
+    }
 
     std::int64_t first = 0;
-    std::int64_t count = 636;
+    std::int64_t count = kMappingCount;
     while (count > 0) {
         auto half = count >> 1;
         auto middle = first + half;

@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33c630 ConditionFunctions::HasAssociationType
+// CI hash: 0x33c630 ?HasAssociationType@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // Adapted bodies: none
 #include "ConditionFunctions_33c630.h"
 

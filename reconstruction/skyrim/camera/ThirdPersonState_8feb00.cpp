@@ -1,8 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; a community source (CommonLibSSE-NG) and sibling sources f3_decomp and f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe reason: the pitch comparisons have no unordered-result check, which the default recipe adds.
 // 0x8feb00 ThirdPersonState::HandleLookInput
+// CI hash: 0x8feb00 ?HandleLookInput@ThirdPersonState@@UEAAXAEBUNiPoint2@@@Z
 // Adapted bodies: none
 #include "ThirdPersonState_8feb00.h"
 
@@ -20,7 +22,7 @@ void ThirdPersonState::HandleLookInput(const NiPoint2& a_input)
             const float minPitch = actorPitch - 1.5707964f;
             if (freeRotation.y > maxPitch) {
                 freeRotation.y = maxPitch;
-            } else if (!(freeRotation.y >= minPitch)) {
+            } else if (freeRotation.y < minPitch) {
                 freeRotation.y = minPitch;
             }
             pitchDelta = freeRotation.y - actorPitch;
@@ -28,7 +30,7 @@ void ThirdPersonState::HandleLookInput(const NiPoint2& a_input)
             pitchDelta = -actor.ptr->GetRotationX();
         }
 
-        if (!(pitchDelta >= 0.0f)) {
+        if (pitchDelta < 0.0f) {
             pitchZoomOffset = pitchDelta * -0.63661975f * g_zoomPitchScaleB;
         }
     }

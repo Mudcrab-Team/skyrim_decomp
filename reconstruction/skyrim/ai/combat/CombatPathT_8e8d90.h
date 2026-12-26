@@ -1,9 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestStandard, CombatPathRequestGeneric, CombatPathDestination, CombatPathDestinationNone, CombatPathDestinationRef: EXE_RTTI; the names, the bases and the offsets of the bases are those of the image's type descriptors
 // CombatPathingRequest, CombatPathingRequestStandard, CombatPathingRequestGeneric, CombatPathingSearchPolicyStandard: EXE_RTTI; same source
-// BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the base BSIntrusiveRefCounted is left out and its counter declared here
+// BSPathingRequest, PathingRequest and their parts: from skyrim_shared/pathfinding/PathingRequestRotate_4f8e60.h, labelled there
 // CombatObject: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view without the slots past the destructor
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout of the combat path and its timer
 // pathState, pathSpeed, pathTimer: GUESS(low); the CrashLogger layout calls them state, speed and timer
@@ -12,7 +13,7 @@
 // x, y, z, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DestinationPlace: STANDIN GUESS(low); a type for the position and pointer that the destinations keep together
 // CombatPathingSearchPolicy: EXE_RTTI STANDIN; the empty base that the type descriptor of the navmesh search lists for the search rules
-// GoalPolicy, SearchPolicy, goalPolicy, searchPolicy, Request, Destination, pathingRequest, unk00, BSPathingRequest::unk08, unk08, unk09, unk0A, unk0B, unk0C, unk10, unk20, unk24, unk100, unk104, unk108, unk110, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
+// GoalPolicy, SearchPolicy, goalPolicy, searchPolicy, Request, Destination, pathingRequest, unk00, unk08, unk09, unk0A, unk0B, unk0C, unk10, unk20, unk24, unk100, unk104, unk108, unk110, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
@@ -22,6 +23,7 @@
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "skyrim_shared/pathfinding/PathingRequestRotate_4f8e60.h"
 
 // The base of the combat objects; its slots past the destructor are not declared here.
 class CombatObject : public NiRefObject
@@ -142,32 +144,6 @@ class CombatPathRequest
 public:
     BSTSmartPointer<T> pathingRequest;  // 00
 };
-
-// The base of the pathing requests, with the reference count that follows its vftable pointer.
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();  // 00
-
-    // The engine heap.
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    std::uint32_t unk08;        // 08
-    std::uint32_t unk0C;        // 0C
-    std::uint8_t  unk10[0xF0];  // 10
-};
-static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
-
-class PathingRequest : public BSPathingRequest
-{
-public:
-    PathingRequest();  // callee at 0x4e3260
-    ~PathingRequest() override;
-};
-static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
 // The base of the combat pathing requests. What its members hold is not known.
 class CombatPathingRequest : public PathingRequest
