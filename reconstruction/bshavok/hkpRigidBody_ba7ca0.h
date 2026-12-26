@@ -19,7 +19,7 @@ struct hkSimdReal
     float GetReal() const
     {
         float result;
-        _mm_store_ss(&result, real);
+        _mm_store_ss(&result, real);  // only the first lane counts
         return result;
     }
 
@@ -30,7 +30,7 @@ struct hkSimdReal
 inline hkSimdReal GetSimdAt(const hkVector4& a_vector, int a_index)
 {
     hkSimdReal result;
-    result.real = _mm_load_ss(&a_vector(a_index));
+    result.real = _mm_load_ss(&a_vector(a_index));  // the wanted lane becomes the first
     return result;
 }
 
