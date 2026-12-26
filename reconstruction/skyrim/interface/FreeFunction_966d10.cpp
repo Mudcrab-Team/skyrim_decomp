@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names and sibling sources through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, sibling-build symbol names and sibling sources through Setting_69bc90.h, GFxValue.h and PlayerCharacter_761490.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the form, one value that is filled and stored again for each member, follows ItemCard::SetForm (reconstruction/unmapped/support/ItemCard_948740.cpp)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x966d10 Function966d10
 // CI hash: 0x966d10 ?Function966d10@@YAXAEAVGFxValue@@@Z
 // Adapted bodies: none

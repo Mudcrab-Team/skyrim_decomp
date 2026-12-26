@@ -2,10 +2,9 @@
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_ed9ff0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: Function3db5b0, from Functioned9ff0 (reconstruction/unmapped/support/FreeFunction_ed9ff0.cpp)
 // 0x3db5b0 Function3db5b0
 // CI hash: 0x3db5b0 ?Function3db5b0@@YAXAEAV?$ScrapSortArray@PEAUItem3db5b0@@@@AEBUOrder3db5b0@@II@Z
-// Labels: FreeFunction_3db5b0.h.
 #include "FreeFunction_3db5b0.h"
 
 // guess: sorts a range of items by their rank.

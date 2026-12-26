@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's unit for 0xed9ff0; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0xed9ff0; HeapSortArray_ce0f40.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_ed9ff0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Item3db5b0, Order3db5b0: GUESS(low) STANDIN
@@ -19,6 +19,7 @@ struct Item3db5b0
 // guess: orders two items by their rank.
 struct Order3db5b0
 {
+    // Gives 1, -1 or 0 as the left rank is higher than, lower than or the same as the right one.
     int operator()(const Item3db5b0* a_left, const Item3db5b0* a_right) const
     {
         if (a_left->rank > a_right->rank) {

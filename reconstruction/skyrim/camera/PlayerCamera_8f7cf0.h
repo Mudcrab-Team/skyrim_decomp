@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing; sibling sources through the included headers).
+// Source exposure: mixed (the executable's run-time type information; community declarations, CrashLogger PDB names and sibling sources through BSSoundHandle_164a40.h, AutoMemContext.h, BSTSmartPointer_194880.h, NiMatrix3_edd880.h, NiNode_1745e80.h, NiPSysMeshUpdateModifier_fa2290.h, TESCamera_558c80.h and ThirdPersonState_8fd210.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; members of the VATS, tween and dragon states as in the accepted headers VATSCameraState_8ffa20.h, TweenMenuCameraState_8ff2a0.h and DragonCameraState.h beside this one
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_4_f4.cpp:56 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
@@ -9,12 +9,16 @@
 // translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, transitionFrom, transitionTo, horseRefHandle, horseCurrentDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState, applyOffsets, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458: from ThirdPersonState_8fd210.h, labelled there
-// NiAVObject: from gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h; NiNode: from gamebryo/nimain/NiNode_1745e80.h; NiMatrix3: from gamebryo/nimain/NiMatrix3_edd880.h; labelled there
+// Acquire, Release: from bscore/BSTSmartPointer_194880.h, labelled there
+// NiAVObject: from gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h, labelled there
+// NiNode: from gamebryo/nimain/NiNode_1745e80.h, labelled there
+// NiMatrix3: from gamebryo/nimain/NiMatrix3_edd880.h, labelled there
 // TESCamera, SetState, BSTPoint2, BSTPoint3, x, y, g_zeroPoint2: from TESCamera_558c80.h; BSTSmartPointer, get, _ptr, a_rhs: from bscore/BSTSmartPointer_194880.h; labelled there
-// BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
+// BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // furnitureYaw, savedAutoVanityMode, togglePressed: GUESS(low); named as in the accepted FurnitureCameraState_8f6630.h and FirstPersonState_8f54b0.h beside this one
 // AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, old, a_camera, a_id, g_identityMatrix20ced98: GUESS(low)
-// every member called unk with its offset: GUESS(low); offset, size and starting value from the constructor's listing
+// unk6C, unk70, unk7C, unk80, unk84, unk88, unk89, unk8A, unk8B, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk3D, unk44, unk48, unk4C, unkF0, unkEC, unkF1, unkF4, unkF8, unkFC, unk104, unk10C, a_rhs: GUESS(low); offset, size and starting value observed in the constructor
 #pragma once
 
 #include <cfloat>
@@ -103,7 +107,7 @@ public:
 };
 static_assert(sizeof(AutoVanityState) == 0x28, "AutoVanityState size");
 
-// RULE-EXCEPTION: R1, VATSCameraState_8ffa20.h has the constructor, but on a TESCameraState of its own, which cannot stand beside
+// RULE-EXCEPTION: R1, the accepted unit of 0x8ffa20 has the constructor, but on a TESCameraState of its own, which cannot stand beside
 // the base of the other states.
 class VATSCameraState : public TESCameraState
 {
@@ -210,7 +214,7 @@ public:
 };
 static_assert(sizeof(PlayerCameraTransitionState) == 0x40, "PlayerCameraTransitionState size");
 
-// RULE-EXCEPTION: R1, TweenMenuCameraState_8ff2a0.h has the constructor, but on a base class and with point types of its own, which
+// RULE-EXCEPTION: R1, the accepted unit of 0x8ff2a0 has the constructor, but on a base class and with point types of its own, which
 // cannot stand beside those of the other states.
 class TweenMenuCameraState : public TESCameraState
 {
@@ -306,7 +310,7 @@ struct CameraStates
 };
 
 // RULE-EXCEPTION: R1, the other headers that declare this class bring a TESCamera of their own or leave that base out; none of them
-// builds on TESCamera_558c80.h.
+// builds on the merged camera header.
 class PlayerCamera : public TESCamera
 {
 public:

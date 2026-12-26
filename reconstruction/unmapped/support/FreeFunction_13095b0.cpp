@@ -1,11 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x1309750; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x1309750; JsonFieldExtractors1.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_1309750.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: AuthSchemeStringToEnum_13095b0, from AuthSchemeStringToEnum (reconstruction/unmapped/support/FreeFunction_1309750.cpp)
 // 0x13095b0 AuthSchemeStringToEnum_13095b0
 // CI hash: 0x13095b0 ?AuthSchemeStringToEnum_13095b0@@YA?AW4AuthScheme_1309750@@PEBD@Z
-// Labels: FreeFunction_13095b0.h.
 #include "FreeFunction_13095b0.h"
 
 #include "../wrappers/JsonFieldExtractors1.h"

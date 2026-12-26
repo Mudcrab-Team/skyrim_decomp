@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names, sibling-build symbol names and sibling sources through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, sibling-build symbol names and sibling sources through bhkRigidBody_10572a0.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the form, one ReadValue call for each field, follows hkWheelConstraintCinfo::LoadBinary (reconstruction/bshavok/hkWheelConstraintCinfo_10bb2b0.cpp)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x105b160 bhkRigidBodyCinfoUpto100::Load
 // CI hash: 0x105b160 ?Load@bhkRigidBodyCinfoUpto100@@QEAAXAEAVNiStream@@@Z
 // Adapted bodies: none

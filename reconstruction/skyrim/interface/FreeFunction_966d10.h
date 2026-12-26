@@ -1,12 +1,13 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names and sibling sources through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, sibling-build symbol names and sibling sources through Setting_69bc90.h, GFxValue.h and PlayerCharacter_761490.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // PlayerCharacter, GetEquippedWeaponsDamage, g_player3230778: from skyrim_shared/actors/PlayerCharacter_761490.h, labelled there
 // sSingleDragonSoulCount, sMultipleDragonSoulCount: OBSERVED; the names the two settings carry in the image
 // Function966d10, Function9924d0, Function118990, GetActorValueColor992510, a_playerInfo, a_value, a_buffer, a_size, a_format: GUESS(low)
 // kDamageMember, kArmorMember, kWarmthMember, kEncumbranceMember, kMaxEncumbranceMember, kGoldMember, kHealthMember, kMaxHealthMember, kHealthColorMember, kMagickaMember, kMaxMagickaMember, kMagickaColorMember, kStaminaMember, kMaxStaminaMember, kStaminaColorMember, kShoutPointsMember, kMaxShoutPointsMember, kDragonSoulTextMember: GUESS(low); each is named after the text it holds
 // Character, GetActorValueModifier, WornArmorChanged, Function6c9f00, GetWarmthRating, Function742970, GetGoldAmount: from skyrim_shared/actors/Actor_785fe0.h, labelled there
-// Setting, data, s: from bsmain/Setting_69bc90.h; GFxValue, SetNumber, SetMember, SetString: from bsscaleform/GFxValue.h; labelled there
+// Setting, data, s: from bsmain/Setting_69bc90.h; GFxValue: from bsscaleform/GFxValue.h, labelled there
+// GFxValue, SetMember, SetNumber, SetString: from bsscaleform/GFxValue.h, labelled there
 // ActorValue, GetActorValue, ACTOR_VALUE_MODIFIER, kDamage, kHealth, kMagicka, kStamina, kVoicePoints, GetPermanentActorValue, kDragonSouls: from skyrim_shared/actors/ActorState_785fe0.h, labelled there
 #pragma once
 

@@ -1,11 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x1309750; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x1309750; Language.h, Owner128c340.h, FreeFunction_128c1a0.h, FreeFunction_128c360.h, FreeFunction_128c380.h, Obj12d7c70.h and Obj12d7cb0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_1309750.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: PlatformStringToEnum_1309b80, from AuthSchemeStringToEnum (reconstruction/unmapped/support/FreeFunction_1309750.cpp)
 // 0x1309b80 PlatformStringToEnum_1309b80
 // CI hash: 0x1309b80 ?PlatformStringToEnum_1309b80@@YA?AW4Platform_1309b80@@PEBD@Z
-// Labels: FreeFunction_1309b80.h.
 #include "FreeFunction_1309b80.h"
 
 #include "../../bssystem/Owner128c340.h"

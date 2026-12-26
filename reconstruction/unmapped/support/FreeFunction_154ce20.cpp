@@ -2,10 +2,9 @@
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_124ff20.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: Function154ce20, from Function124ff20 (reconstruction/unmapped/support/FreeFunction_124ff20.cpp)
 // 0x154ce20 Function154ce20
 // CI hash: 0x154ce20 ?Function154ce20@@YAXAEAV?$HeapSortArray@I@@AEBUOrder124ff20@@II@Z
-// Labels: FreeFunction_154ce20.h.
 #include "FreeFunction_154ce20.h"
 
 // guess: sorts a range of numbers.

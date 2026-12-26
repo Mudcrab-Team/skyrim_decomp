@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x440ba0; FreeFunction_440ba0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_440ba0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // CompareFn_440ba0, PtrArray_440ba0: from unmapped/support/FreeFunction_440ba0.h, labelled there
