@@ -4,7 +4,7 @@
 // bhkRigidBodyCinfoUpto100, bhkRigidBodyCinfoUpto100::Load, bodyFilterInfo, bodyShape, bodyResponseType, bodyContactCallbackDelay, motionType: from bshavok/bhkRigidBody_10572a0.h, labelled there
 // Function105ba80, a_properties: GUESS(low) STANDIN; the name follows unmapped/support/FreeFunction_105ba80.h
 // ReadPointer, a_pointer, a_stream, value, gapByte, gapWord, properties, unk10: GUESS(low)
-// iStr, collisionFilterInfo, shape, responseType, contactPointCallbackDelay, localFrame, position, rotation, linearVelocity, angularVelocity, inertiaLocal, centerOfMass, mass, linearDamping, angularDamping, timeFactor, gravityFactor, friction, rollingFrictionMultiplier, restitution, maxLinearVelocity, maxAngularVelocity, allowedPenetrationDepth, enableDeactivation, solverSetting, collisionQuality, autoRemoveLevel, responseModifierFlags, numShapeKeysInContactPointProperties, forceCollideOntoPpu: from bshavok/bhkRigidBody.h, labelled there
+// NiStream, iStr, ReadValue, bhkCinfoArray, bhkCinfoProperty, collisionFilterInfo, shape, responseType, contactPointCallbackDelay, localFrame, position, rotation, linearVelocity, angularVelocity, inertiaLocal, centerOfMass, mass, linearDamping, angularDamping, timeFactor, gravityFactor, friction, rollingFrictionMultiplier, restitution, maxLinearVelocity, maxAngularVelocity, allowedPenetrationDepth, enableDeactivation, solverSetting, collisionQuality, autoRemoveLevel, responseModifierFlags, numShapeKeysInContactPointProperties, forceCollideOntoPpu: from bshavok/bhkRigidBody.h, labelled there
 #pragma once
 
 #include <cstdint>
