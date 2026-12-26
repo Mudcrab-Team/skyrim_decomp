@@ -364,6 +364,14 @@ class LintTests(unittest.TestCase):
                             source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
         self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
         self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
+        # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
+        (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
+        vs2005 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json\n#include', 1)
+        self.write(source=vs2005)
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        for outside in ('0xfff', '0x7870', '0x140001000'):
+            self.assert_problem('XAPOBase range', source=vs2005.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
+        self.assert_problem('XAPOBase range', source=vs2005 + '// CI hash: 0x9000 ?f@@YAXXZ\n')
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.
