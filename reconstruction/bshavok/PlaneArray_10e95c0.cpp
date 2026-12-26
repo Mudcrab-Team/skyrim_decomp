@@ -8,6 +8,7 @@
 #include "PlaneArray_10e95c0.h"
 
 // Rounds the normal of the plane to whole steps.
+// NOTE: original divides the distance in the fourth lane by the step as well, and does not scale it back.
 void PlaneArray::SnapPlane(hkVector4& a_plane, float a_step)
 {
     const float inverse = 1.0f / a_step;

@@ -32,7 +32,7 @@ public:
     // Writes one byte in front of the code.
     void Write(std::int32_t a_value)
     {
-        data[static_cast<std::int64_t>(capacity) - used - 1] = static_cast<std::uint8_t>(a_value);
+        *(data + capacity - used - 1) = static_cast<std::uint8_t>(a_value);
         used++;
         if (used >= capacity) {
             Grow();

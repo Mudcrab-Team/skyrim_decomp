@@ -23,5 +23,5 @@ template <class T>
 inline void RemoveAtAndCopy(hkArray<T>& a_array, std::int32_t a_index)
 {
     a_array._size--;
-    MoveDown(a_array._data + a_index, a_array._data + a_index + 1, (a_array._size - a_index) * 8);
+    MoveDown(a_array._data + a_index, a_array._data + a_index + 1, (a_array._size - a_index) * static_cast<std::int32_t>(sizeof(T)));
 }

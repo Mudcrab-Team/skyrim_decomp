@@ -16,6 +16,6 @@ void PointerBlock::Destroy()
         allocator->BlockFree(*pointer, elementSize);
         pointer++;
     }
-    const std::int32_t numBytes = static_cast<std::int32_t>(static_cast<std::int16_t>(numPointers) * sizeof(void*) + 0x20);
+    const std::int32_t numBytes = GetBlockSize(static_cast<std::int16_t>(numPointers));
     GetMemoryRouter().temporary->BlockFree(this, numBytes);
 }

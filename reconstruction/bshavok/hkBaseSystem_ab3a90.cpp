@@ -18,11 +18,11 @@ std::int32_t hkBaseSystem::Quit()
             g_needsNetworkQuit = false;
         }
         if (g_fileSystem) {
-            g_fileSystem->Release();
+            g_fileSystem->RemoveReferenceLockUnchecked();
         }
         g_fileSystem = nullptr;
         if (g_errorHandler) {
-            g_errorHandler->Release();
+            g_errorHandler->RemoveReferenceLockUnchecked();
         }
         g_errorHandler = nullptr;
         QuitMemory();

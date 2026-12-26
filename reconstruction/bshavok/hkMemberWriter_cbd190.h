@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// MemberType, kEnum, kFlags, unk00, enumeration, type, hkVariantDataUtil, StoreInteger, IntegerSource, AsInt, hkMemberWriter, WriteEnum: GUESS(low); offsets and sizes are from the listing
+// MemberType, kEnum, kFlags, unk00, hkVariantDataUtil, StoreInteger, IntegerSource, AsInt, hkMemberWriter, WriteEnum: GUESS(low); offsets and sizes are from the listing
+// hkClassMember::memberEnum, hkClassMember::type: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkClassMember: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -19,7 +20,7 @@ class hkClassMember
 {
 public:
     std::uint8_t unk00[0x10];  // 00
-    const void*  enumeration;  // 10
+    const void*  memberEnum;   // 10
     std::uint8_t type;         // 18, a MemberType
 };
 

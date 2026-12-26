@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CreateTracker, g_tracker, ReleaseTracker, SetTracker, Initialize, unk00, parent, unk38, parentCopy, unk50, tracker, unk60, unk90, unk98: GUESS(low); offsets and sizes are from the listing
+// CreateTracker, g_tracker, RemoveReferenceLockUnchecked, SetTracker, Initialize, unk00, parent, unk38, parentCopy, unk50, tracker, unk60, unk90, unk98: GUESS(low); offsets and sizes are from the listing
 // TrackingAllocator: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -12,12 +12,12 @@
 
 hkReferencedObject* CreateTracker();  // callee at 0xab2e80
 extern hkReferencedObject* g_tracker;
-void ReleaseTracker(hkReferencedObject* a_tracker);  // callee at 0xaa2890
+void RemoveReferenceLockUnchecked(hkReferencedObject* a_tracker);  // callee at 0xaa2890
 // Makes this the shared tracker.
 inline void SetTracker(hkReferencedObject* a_tracker)
 {
     if (g_tracker) {
-        ReleaseTracker(g_tracker);
+        RemoveReferenceLockUnchecked(g_tracker);
     }
     g_tracker = a_tracker;
 }

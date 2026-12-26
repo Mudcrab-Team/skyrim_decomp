@@ -10,7 +10,7 @@
 // Starts or stops listening to the contacts of the body.
 void hkpGunProjectile::SetListening(bool a_isListening)
 {
-    if (a_isListening != static_cast<bool>((flags >> 2) & 1)) {
+    if (a_isListening != ((flags & kListening) != 0)) {
         if (body && body->world) {
             if (a_isListening) {
                 body->AddContactListener(this);
