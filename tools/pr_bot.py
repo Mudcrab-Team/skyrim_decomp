@@ -9160,7 +9160,7 @@ class Bot:
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'regen', 'origin/main'], cwd=self.tree)
-            self.run(['git', 'clean', '-fdq', 'reconstruction', 'docs', 'data/target-hashes'], cwd=self.tree, check=False)
+            self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS, 'docs'], cwd=self.tree, check=False)
             for script in ('build_index.py', 'build_progress_svg.py'):
                 self.run([sys.executable, f'tools/{script}'], cwd=self.tree, timeout=1800)
             # Offers first: the manifest binds the offered inventory's digest.
@@ -9276,6 +9276,8 @@ class Bot:
         and `retry_records` goes on with it."""
         number, head = pr['number'], pr['headRefOid']
         for pause in RECORD_AT_ONCE:
+            if isinstance(error, subprocess.TimeoutExpired):
+                break  # each try would hold the turn at main for as long
             print(f'{stamp()} pr {number}: records not landed, next try in {pause} s: {type(error).__name__}: {error}',
                   file=sys.stderr, flush=True)
             time.sleep(pause)
@@ -9286,7 +9288,9 @@ class Bot:
                     self.record(pr, state, rvas)
                 return
             except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
-                error = exc
+                same, error = str(exc) == str(error), exc
+                if same and 'record step refused' in str(exc):
+                    break  # a finding about the records, not a race
         self.say_unrecorded(state, number, head, len(rvas), error)
         raise error
 
@@ -10524,6 +10528,8 @@ class Bot:
     def record(self, pr, state, rvas):
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
         self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'], cwd=self.tree)
+        # Files that a failed try left behind would pass for records on main below.
+        self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree)
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         # A retry after a partial record must not offer what this PR already recorded on main. A function
         # matched by an earlier PR whose record this PR's unit text outdated is recorded again.

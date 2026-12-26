@@ -942,14 +942,14 @@ class ProcessTests(unittest.TestCase):
         self.assertIn('0x20', body)
         self.assertNotIn('0x10:', body)
 
-    def failing_records(self, failures):
+    def failing_records(self, failures, error=lambda n: pr_bot.Stop(f'push {n} failed')):
         """A bot whose record step fails `failures` times after the merge; (bot, tries, pauses, errors said)."""
         bot, tries, pauses, said = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'pass'}), [], [], []
 
         def record(pr, state, rvas):
             tries.append((bot.land_lock.locked(), list(rvas)))
             if len(tries) <= failures:
-                raise pr_bot.Stop(f'push {len(tries)} failed')
+                raise error(len(tries))
             state.set('recorded', True)
         bot.record, bot.republish_rows = record, lambda rvas: self.assertFalse(bot.land_lock.locked())
         bot.say_unrecorded = lambda state, number, head, count, exc: said.append((number, count, str(exc)))
@@ -980,6 +980,49 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(said, [(PR['number'], 2, 'push 4 failed')])
         self.assertFalse(bot.land_lock.locked())
         self.assertEqual([row[0] for row in pr_bot.merged_unrecorded(self.work / 'state', time.time())], [PR['number']])
+
+    def test_a_record_step_that_timed_out_or_is_refused_alike_twice_is_not_tried_on_and_on(self):
+        for error, tried in ((lambda n: subprocess.TimeoutExpired('record.py', 1800), 1),
+                             (lambda n: pr_bot.Stop('record step refused 1 function(s) after the merge: 0x10: x'), 2)):
+            with self.subTest(tried=tried):
+                self.setUp()
+                bot, tries, _, said = self.failing_records(99, error)
+                with self.assertRaises((pr_bot.Stop, subprocess.TimeoutExpired)):
+                    bot.process(PR)
+                self.assertEqual((len(tries), len(said)), (tried, 1))
+
+    def test_files_of_a_failed_record_step_do_not_pass_for_records_on_main(self):
+        def git(*argv, cwd):
+            return subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@example.test', *argv], cwd=cwd, check=True,
+                                  capture_output=True, text=True).stdout
+        main = self.work / 'main'
+        for name, text in {
+                'builds/target.json': '{"build_id": "b"}', 'reports/b/keep.txt': 'x',
+                'data/progress.json': json.dumps({'functions': [{'rva': 0x10, 'build_id': 'b', 'status': 'matched'}]}),
+                'tools/record.py': "import json, pathlib, sys\n"
+                                   "task = sys.argv[sys.argv.index('--task-id') + 1]\n"
+                                   "calls = pathlib.Path('../calls')\n"
+                                   "first = not calls.exists()\n"
+                                   "calls.open('a').write('x')\n"
+                                   "pathlib.Path('reports/b/0x10.review.json').write_text(json.dumps({'review_task_id': task}))\n"
+                                   "sys.exit('failed before the commit' if first else 0)\n"}.items():
+            (main / name).parent.mkdir(parents=True, exist_ok=True)
+            (main / name).write_text(text)
+        git('init', '-q', '-b', 'main', cwd=main)
+        git('add', '.', cwd=main)
+        git('commit', '-qm', 'x', cwd=main)
+        git('clone', '-q', str(main), str(self.work / 'tree'), cwd=self.work)
+        bot, state = FakeBot(self.work), pr_bot.State(self.work / 'state', PR['number'], HEAD)
+        state.set('records', '/r')
+        bot.run, bot.record = (getattr(pr_bot.Bot, name).__get__(bot) for name in ('run', 'record'))
+        bot.rebind_unit_maps, bot.republish_rows = lambda *a: None, lambda rvas: []
+        bot.drafter_args = bot.credit_args = lambda *a: []
+        with self.assertRaises(pr_bot.Stop) as failed:
+            bot.record(PR, state, [0x10])
+        with mock.patch.object(pr_bot, 'RECORD_AT_ONCE', (0,)):
+            bot.record_at_once(PR, state, [0x10], failed.exception)
+        self.assertEqual((self.work / 'calls').read_text(), 'xx')
+        self.assertTrue(state.get('recorded'))
 
     def test_nothing_passing_does_not_merge(self):
         bot = FakeBot(self.work, review=json.dumps({'leak': 'no', 'functions': {}}))
