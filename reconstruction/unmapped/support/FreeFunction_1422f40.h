@@ -8,7 +8,7 @@
 // Composite1470920, callback, session: GUESS(low) STANDIN; declared in the included header
 // Function1303b60, operation: GUESS(low); declared in the included header
 // FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
-// bnet, Session, IsReady_12fce70, kNotReady, kNoSession, Service_12e8b90: from unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/Callback.h, labelled there
+// bnet, AsyncOperationProxy, client, Clone, Session, IsReady_12fce70, kNotReady, kNoSession, Service_12e8b90: from unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/Callback.h, labelled there
 #pragma once
 
 #include <cstdint>
