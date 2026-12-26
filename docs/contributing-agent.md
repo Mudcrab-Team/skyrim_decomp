@@ -183,7 +183,8 @@ recipe file and manifest entry.
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
 for no other code but the exception below (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
 Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. One exception: `msvc-19.00.23506-o2-fpfast*`
-is for the Havok quaternion packing functions at 0xc52cb0 to 0xc53b16, and the lint refuses it outside that range. Nothing tries them automatically. The steps
+is for the Havok functions at 0xc52cb0 to 0xc53b16 (guess: they pack quaternions), and the lint refuses it outside that range.
+`start --toolchain vs2015u1` writes the library recipe, so name this one in the unit's `Recipe:` line yourself. Nothing tries them automatically. The steps
 below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
 and the CI confirm workflow install it when a unit's recipe names it.
 

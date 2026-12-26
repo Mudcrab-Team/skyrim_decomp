@@ -17,7 +17,7 @@ import re
 
 # The one range of the image the VS 2005 compiler is admitted for (docs/authorizations.md).
 XAPOBASE_RANGE = range(0x1000, 0x7870)
-# The Havok quaternion packing functions built with VS 2015 Update 1 and /fp:fast (docs/authorizations.md).
+# The Havok functions (guess: quaternion packing) built with VS 2015 Update 1 and /fp:fast (docs/authorizations.md).
 UPDATE1_HAVOK_RANGE = range(0xc52cb0, 0xc53b16)
 UPDATE1_HAVOK_RECIPES = 'msvc-19.00.23506-o2-fpfast'  # how the names of its recipe files start
 ADDR = r'0x[0-9a-fA-F]+'
