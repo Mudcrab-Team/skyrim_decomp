@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e00a40.h"
 
+// Replaces the text and sets a flag. A length of -1 means that a_text ends with a zero.
 void Text_e00a40::SetText(const wchar_t* a_text, std::size_t a_length)
 {
     if (a_length == static_cast<std::size_t>(-1)) {
@@ -13,5 +14,5 @@ void Text_e00a40::SetText(const wchar_t* a_text, std::size_t a_length)
     }
     value.Clear();
     value.Append(a_text, a_length);
-    flags |= 0x100;
+    flags |= kTextSet;
 }

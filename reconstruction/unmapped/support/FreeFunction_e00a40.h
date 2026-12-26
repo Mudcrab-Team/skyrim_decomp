@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GString, GString::Clear: CRASHLOGGER_PDB(59818@2026.10.24)
 // GString::Append, GString::data, GString::heap, WideLength_cfc570: GUESS(low) STANDIN
-// Text_e00a40, Text_e00a40::SetText, unk00, value, unk28, flags, a_text, a_length: GUESS(low) STANDIN
+// Text_e00a40, Text_e00a40::SetText, unk00, value, unk28, flags, kTextSet, a_text, a_length: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,8 @@ class Text_e00a40
 public:
     // Replaces the text and sets a flag. A length of -1 means that a_text ends with a zero.
     void SetText(const wchar_t* a_text, std::size_t a_length);  // compared: 0xe00a40
+
+    static constexpr std::uint16_t kTextSet = 0x100;
 
     std::uint8_t  unk00[0x18];  // 00
     GString       value;        // 18

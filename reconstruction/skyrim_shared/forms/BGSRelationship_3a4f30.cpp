@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the image's run-time type information; sibling sources f3_decomp and f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -34,7 +34,6 @@ void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
         a_buf->SaveForm(assocType, false);
     }
     if (TestBit(a_buf->changeFlags, kLevelAndFlagsBit)) {
-        // The level, two unknown bytes and the flags are saved as one value of four bytes.
-        a_buf->SaveDataEndian(&level, 4, 4, 0);
+        a_buf->SaveDataEndian(&state, sizeof(state), sizeof(state), 0);
     }
 }

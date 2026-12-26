@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f4_decomp, cited for a resemblance only; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except BGSStoryEventManager::AddEvent, which is adapted from CommonLibSSE-NG; names as labelled below
+// Adapted bodies: BGSStoryEventManager::AddEvent
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -10,8 +11,9 @@
 // BGSKeyword, BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // BGSStoryEventManager, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim/papyrus/Keyword_a16010.h
 // BGSStoryEventManager::AddEvent, a_event, a_index: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the template wrapper and parameter names of RE/B/BGSStoryEventManager.h
-// KeywordStoryEvent, KeywordStoryEvent::GetIndex, KeywordStoryEvent::unk00, g_keywordStoryEventIndex20b3a6c, a_keyword, a_location, a_ref1, a_ref2, a_value1, a_value2: STANDIN GUESS(low); declared as in the merged unit skyrim/papyrus/Keyword_a16010.h
-// keyword, location, ref1, ref2, value1, value2, event: GUESS(low)
+// KeywordStoryEvent, KeywordStoryEvent::GetIndex, g_keywordStoryEventIndex20b3a6c, a_keyword, a_location, a_ref1, a_ref2, a_value1, a_value2: STANDIN GUESS(low); declared as in the merged unit skyrim/papyrus/Keyword_a16010.h, with the members its constructor sets
+// ObjectRefHandle, ObjectRefHandle::handle: STANDIN GUESS(low); a reference handle after the CommonLibSSE-NG alias of that name
+// keyword, location, ref1, ref2, value1, value2, event: GUESS(low); the members are named after the constructor argument each one keeps
 // Community source: BGSStoryEventManager::AddEvent adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (the template wrapper over AddEvent_Impl; MIT, licence notice as in the SPDX line above)
 #pragma once
 
@@ -25,6 +27,13 @@ class TESObjectREFR;
 class BGSKeyword;
 class BGSLocation;
 
+// A handle to a reference.
+class ObjectRefHandle
+{
+public:
+    std::uint32_t handle;  // 00
+};
+
 // The story event a keyword sends from script.
 class KeywordStoryEvent
 {
@@ -36,8 +45,15 @@ public:
     // The index the story manager knows this event type by.
     static std::uint32_t GetIndex();
 
-    std::uint8_t unk00[0x20];  // 00
+    BGSKeyword*     keyword;   // 00
+    BGSLocation*    location;  // 08
+    ObjectRefHandle ref1;      // 10
+    ObjectRefHandle ref2;      // 14
+    std::int32_t    value1;    // 18
+    std::int32_t    value2;    // 1C
 };
+static_assert(offsetof(KeywordStoryEvent, ref1) == 0x10, "KeywordStoryEvent::ref1 offset");
+static_assert(sizeof(KeywordStoryEvent) == 0x20, "KeywordStoryEvent size");
 
 class BGSStoryEventManager
 {

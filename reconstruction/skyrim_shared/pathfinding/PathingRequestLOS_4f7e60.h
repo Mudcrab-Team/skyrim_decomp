@@ -1,13 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; CrashLogger PDB names and layout; community declarations; sibling-build symbol names).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // PathingRequestLOS: EXE_RTTI STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f7e60. The CrashLogger PDB names the function after a CombatPathT instance, which that descriptor contradicts
-// BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the bases the type descriptors list. The constructor of PathingRequest is a callee here, while the merged unit PathingRequest_4e3100.h inlines it, so the class is declared again
-// PathingRequest::PathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingRequest, PathingRequest and their parts: from PathingRequestRotate_4f8e60.h, labelled there
 // BSTSmartPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kUnk120Default, unk08, unk100, unk108, unk120, unk124, unk128, unk12C, unk130, a_size: GUESS(low); the members are named by offset
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// kUnk120Default, unk100, unk108, unk120, unk124, unk128, unk12C, unk130: GUESS(low); the members are named by offset
 // BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
@@ -15,9 +12,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/MemoryManager.h"
 #include "../../bssystem/BSTDerivedCreator.h"
 #include "../../bscore/BSTArray_73c7e0.h"
+#include "PathingRequestRotate_4f8e60.h"
 
 // Holds one reference to a shared object.
 template <class T>
@@ -31,29 +28,6 @@ public:
     T* _ptr;  // 00
 };
 static_assert(sizeof(BSTSmartPointer<void>) == 0x8, "BSTSmartPointer size");
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // The engine heap.
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    std::uint8_t unk08[0xF8];  // 08
-};
-static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
-
-class PathingRequest : public BSPathingRequest
-{
-public:
-    PathingRequest();  // callee at 0x4e3260
-    ~PathingRequest() override;
-};
-static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
 // A request for a path to a place in line of sight.
 class PathingRequestLOS : public PathingRequest

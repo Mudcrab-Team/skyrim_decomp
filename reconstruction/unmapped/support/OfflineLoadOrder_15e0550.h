@@ -5,7 +5,7 @@
 // UI_element, UI_element::~UI_element: CRASHLOGGER_PDB(59818@2026.10.24)
 // OfflineLoadOrder::~OfflineLoadOrder: the CrashLogger PDB table calls this function a constructor; it is the destructor, as it restores the class's own table first and ends in the base destructor
 // Entry_15e0550, Entry_15e0550::Release, Array_15e0550, Array_15e0550::Clear, Array_15e0550::FreeEntries, Array_15e0550::ReleaseBlock: GUESS(low) STANDIN
-// Release_10bd30, Release_15e6ae0, unk00, object, data, capacity, size, count, i, unk08, unk58, unk60, entries: GUESS(low) STANDIN
+// Release_10bd30, Release_15e6ae0, unk00, object, data, capacity, size, count, i, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, entries: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -57,12 +57,22 @@ public:
 };
 static_assert(offsetof(Array_15e0550, size) == 0x10, "Array_15e0550::size offset");
 
+// The base of the screens. What its members hold is not known.
 class UI_element
 {
 public:
     virtual ~UI_element();
 
-    std::uint8_t unk08[0x50];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
 };
 static_assert(sizeof(UI_element) == 0x58, "UI_element size");
 

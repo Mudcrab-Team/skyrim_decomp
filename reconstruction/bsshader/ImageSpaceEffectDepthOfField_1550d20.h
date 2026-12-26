@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the image's run-time type information; sibling decompilations, cited for a resemblance only; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // Adapted bodies: none known. The origin check reports NiTPrimitiveArray::GetAt, NiTPrimitiveArray::SetAt as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b80000_o2.cpp:3433
@@ -14,7 +14,12 @@
 // NiTObjectArray: EXE_RTTI; the table the constructor stores for the textures
 // BSTArray: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only its size is read
 // ImageSpaceTexture, EffectInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only pointed to
-// g_memoryManager, g_memoryManagerState, GetAt, Size, DofShaderParams, constants, g_dofParams20d7410, kPassCount, kDofParamSize, kSlot0, kSlot1, kSlot2, kSlot3, kSlot4, kSlot5, kSlot6, unk00, unk08, unk10, unk18, unk20, unk24, unk28, helpers: GUESS(low)
+// g_memoryManager, g_memoryManagerState, GetAt, Size, DofShaderParams, constants, g_dofParams20d7410, kPassCount, kDofParamSize, unk00, unk08, unk10, unk18, unk20, unk24, unk28, helpers: GUESS(low)
+// ImageSpaceEffectEnum, Blur7, ISDepthOfField, ISDepthOfFieldFogged, ISDepthOfFieldMaskedFogged, ISHDRDownSample4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/ImageSpaceManager.h
+// NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, _refCount, shaderType, vertexShaders, pixelShaders, fxpFilename: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BSShader.h
+// kNearest, kBilinear, kAnisotropic: CRASHLOGGER_PDB(59818@2026.10.24)
+// Pass, kDownsample, kBlur, kDepthOfField, kDepthOfFieldFogged, kDepthOfFieldMaskedFogged, TextureIndex, kTargetTexture, kSourceTexture, kBlurredTexture, kMaskTexture: GUESS(low); named after the effect each pass uses and the passes that use each texture
+// ShaderTable, capacity, free, good, sentinel, entries: GUESS(low); a view of the community's hash table type without its template arguments
 #pragma once
 
 #include <cstdint>
@@ -105,7 +110,12 @@ class NiTexture;
 class ImageSpaceTexture;
 class EffectInput;
 class BSFixedString;
-enum class TextureFilterMode : std::int32_t;
+enum class TextureFilterMode : std::int32_t
+{
+    kNearest = 0,
+    kBilinear = 1,
+    kAnisotropic = 3
+};
 
 // The base of everything an effect can be given as its parameters.
 class ImageSpaceEffectParam
@@ -159,13 +169,55 @@ public:
     std::uint32_t size;      // 10
 };
 
-class BSShader
+class NiBoneMatrixSetterI
 {
 public:
-    virtual ~BSShader();
-
-    std::uint8_t unk08[0x88];  // 08
+    virtual ~NiBoneMatrixSetterI();  // 00
 };
+
+class BSReloadShaderI
+{
+public:
+    virtual void Unk_00() = 0;  // 00
+};
+
+// The shaders of one stage by their technique; only its size matters here.
+struct ShaderTable
+{
+    std::uint64_t unk00;     // 00
+    std::uint32_t unk08;     // 08
+    std::uint32_t capacity;  // 0C
+    std::uint32_t free;      // 10
+    std::uint32_t good;      // 14
+    const void*   sentinel;  // 18
+    std::uint64_t unk20;     // 20
+    void*         entries;   // 28
+};
+static_assert(sizeof(ShaderTable) == 0x30, "ShaderTable size");
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();  // 00
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+class BSShader :
+    public NiRefObject,          // 00
+    public NiBoneMatrixSetterI,  // 10
+    public BSReloadShaderI       // 18
+{
+public:
+    ~BSShader() override;
+
+    std::int32_t shaderType;     // 20
+    ShaderTable  vertexShaders;  // 28
+    ShaderTable  pixelShaders;   // 58
+    const char*  fxpFilename;    // 88
+};
+static_assert(offsetof(BSShader, vertexShaders) == 0x28, "BSShader::vertexShaders offset");
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
 class ImageSpaceEffect
@@ -200,6 +252,16 @@ static_assert(offsetof(BSImagespaceShader, psConstantNames) == 0x150, "psConstan
 
 struct ImageSpaceManager
 {
+    // The places in the list of effects that are used here.
+    enum ImageSpaceEffectEnum
+    {
+        Blur7 = 11,
+        ISDepthOfField = 45,
+        ISDepthOfFieldFogged = 46,
+        ISDepthOfFieldMaskedFogged = 47,
+        ISHDRDownSample4 = 58
+    };
+
     std::uint8_t unk00[0x20];
     NiTPrimitiveArray<ImageSpaceEffect*> effects;  // 20
 };
@@ -210,24 +272,42 @@ class ImageSpaceEffectDepthOfField : public ImageSpaceEffect
 public:
     enum : std::int32_t
     {
-        kPassCount = 5,
-        kDofParamSize = 0x40,
-        kSlot0 = 0,
-        kSlot1 = 1,
-        kSlot2 = 2,
-        kSlot3 = 3,
-        kSlot4 = 4,
-        kSlot5 = 5,
-        kSlot6 = 6
+        kDofParamSize = 0x40
+    };
+
+    // The passes in the order they are set up.
+    enum Pass : std::int32_t
+    {
+        kDownsample = 0,
+        kBlur = 1,
+        kDepthOfField = 2,
+        kDepthOfFieldFogged = 3,
+        kDepthOfFieldMaskedFogged = 4,
+        kPassCount = 5
+    };
+
+    // The effect's textures by what the passes use them for. What textures 3, 4 and 5 hold is not known.
+    enum TextureIndex : std::int32_t
+    {
+        kTargetTexture = 0,
+        kSourceTexture = 1,
+        kBlurredTexture = 2,
+        kMaskTexture = 6
     };
 
     void Setup(ImageSpaceManager* a_mgr, ImageSpaceEffectParam* a_param);  // compared: 0x1550d20
     void Function1553df0(std::int32_t a_count);                            // callee at 0x1553df0, not compared
-    void Function1554270(std::int32_t a_a, std::int32_t a_b, std::int32_t a_c);  // callee at 0x1554270, not compared
-    void Function1554310(std::int32_t a_a, std::int32_t a_b, std::int32_t a_c, std::int32_t a_d, std::int32_t a_e);  // callee at 0x1554310, not compared
-    void Function1554480(std::int32_t a_0, std::int32_t a_1, std::int32_t a_2, std::int32_t a_3, std::int32_t a_4,
-        std::int32_t a_5, std::int32_t a_6, std::int32_t a_7, std::int32_t a_8);  // callee at 0x1554480, not compared
-    void Function1554550(std::int32_t a_0, std::int32_t a_1, std::int32_t a_2, std::int32_t a_3, std::int32_t a_4,
-        std::int32_t a_5, std::int32_t a_6, std::int32_t a_7, std::int32_t a_8, std::int32_t a_9, std::int32_t a_10);  // callee at 0x1554550, not compared
-    void Function1554150(std::int32_t a_a, ImageSpaceEffect* a_effect, ImageSpaceShaderParam* a_p, std::int32_t a_d);  // callee at 0x1554150, not compared
+    // Sets the input textures of a pass and how each is filtered; callee at 0x1554270, not compared.
+    void Function1554270(std::int32_t a_pass, std::int32_t a_texture1,
+        TextureFilterMode a_mode1);
+    // Sets the input textures of a pass and how each is filtered; callee at 0x1554310, not compared.
+    void Function1554310(std::int32_t a_pass, std::int32_t a_texture1, std::int32_t a_texture2,
+        TextureFilterMode a_mode1, TextureFilterMode a_mode2);
+    // Sets the input textures of a pass and how each is filtered; callee at 0x1554480, not compared.
+    void Function1554480(std::int32_t a_pass, std::int32_t a_texture1, std::int32_t a_texture2, std::int32_t a_texture3, std::int32_t a_texture4,
+        TextureFilterMode a_mode1, TextureFilterMode a_mode2, TextureFilterMode a_mode3, TextureFilterMode a_mode4);
+    // Sets the input textures of a pass and how each is filtered; callee at 0x1554550, not compared.
+    void Function1554550(std::int32_t a_pass, std::int32_t a_texture1, std::int32_t a_texture2, std::int32_t a_texture3, std::int32_t a_texture4, std::int32_t a_texture5,
+        TextureFilterMode a_mode1, TextureFilterMode a_mode2, TextureFilterMode a_mode3, TextureFilterMode a_mode4, TextureFilterMode a_mode5);
+    void Function1554150(std::int32_t a_pass, ImageSpaceEffect* a_effect, ImageSpaceShaderParam* a_param, std::int32_t a_target);  // callee at 0x1554150, not compared
 };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; the declarations of the included header, labelled there; the sibling decompilation named in the .cpp).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations and CrashLogger PDB names, some through the included header; the sibling decompilation named in the .cpp).
 // Code origin: adapted from the sibling decompilation named in the .cpp; the class declaration is original, from the image's virtual tables.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkPhantom: EXE_RTTI

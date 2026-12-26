@@ -1,7 +1,6 @@
 // Source exposure: mixed (names from the CrashLogger PDB; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// 0x11a5390 Scaleform::HeapPT::Granulator::VisitMem
 // Granulator, Granulator::VisitMem: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemVisitor, MemVisitor::Category: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, pageTable, a_visitor, a_category1, a_category2: GUESS(low)

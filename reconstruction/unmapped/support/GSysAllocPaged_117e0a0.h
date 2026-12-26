@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GSysAllocPaged, GSysAllocPaged::initHeapEngine: CRASHLOGGER_PDB(59818@2026.10.24)
-// HeapRoot117e0a0, SysAllocWrapper117e0a0, Granulator117e0a0, Starter117e0a0, Lock117e0a0, CriticalSection117e0a0, ListNode117e0a0, InitStatics1190500, CreateRootHeap117cc60: GUESS(low) STANDIN; the layouts are read from the constructors at the noted addresses
+// HeapRoot117e0a0, SysAllocWrapper117e0a0, Granulator117e0a0, Starter117e0a0, MappedAlloc117e0a0, PageTable117e0a0, Lock117e0a0, CriticalSection117e0a0, ListNode117e0a0, InitStatics1190500, CreateRootHeap117cc60: GUESS(low) STANDIN; the layouts are read from the constructors at the noted addresses
 // g_granulator33408b0, g_heapRoot333fdf0, g_heapRootStorage333fe00: GUESS(low)
-// wrapper, granulator, starter, lock, unk8B0, unk8B8, source, current, granularity, minAlign, usedSpace, pageTable, sysAlloc, list, prev, next, unk000, unk008, unk00, unk20, unk650: GUESS(low)
+// wrapper, granulator, starter, lock, unk8B0, unk8B8, source, current, granularity, minAlign, usedSpace, pageTable, sysAlloc, list, prev, next, mapped, minSize, sizeShift, size, sizeMask, unk08, unk10, unk18, unk020, unk20, unk28, unk30, unk38, unk48, unk50, unk60, unk88, unk90, unk650: GUESS(low)
 // HeapRoot117e0a0 has the parts of the merged thirdparty/scaleform/HeapRoot_117be40.h, whose constructor does not name its argument.
 #pragma once
 
@@ -12,6 +12,22 @@
 #include <cstdint>
 
 class GSysAllocPaged;
+
+// The allocator of its own that the wrapper keeps for a source that works in larger pieces.
+class MappedAlloc117e0a0
+{
+public:
+    virtual void Slot00();
+
+    void*         unk08;        // 008
+    void*         unk10;        // 010
+    std::uint64_t unk18;        // 018
+    std::uint64_t unk20;        // 020
+    std::uint64_t unk28;        // 028
+    std::uint64_t unk30;        // 030
+    std::uint64_t unk38[0x20];  // 038
+};
+static_assert(sizeof(MappedAlloc117e0a0) == 0x138, "MappedAlloc117e0a0 size");
 
 // Passes requests on to the system's allocator, or to one of its own when that one works in larger pieces.
 class SysAllocWrapper117e0a0
@@ -21,14 +37,32 @@ public:
 
     virtual void Slot00();
 
-    std::uint8_t    unk008[0x138];  // 008, constructed by the callee at 0x1193050
-    GSysAllocPaged* source;         // 140
-    GSysAllocPaged* current;        // 148
-    std::size_t     granularity;    // 150
-    std::size_t     minAlign;       // 158
-    std::size_t     usedSpace;      // 160
+    MappedAlloc117e0a0 mapped;       // 008, constructed by the callee at 0x1193050
+    GSysAllocPaged*    source;       // 140
+    GSysAllocPaged*    current;      // 148
+    std::size_t        granularity;  // 150
+    std::size_t        minAlign;     // 158
+    std::size_t        usedSpace;    // 160
 };
 static_assert(sizeof(SysAllocWrapper117e0a0) == 0x168, "SysAllocWrapper117e0a0 size");
+
+struct ListNode117e0a0
+{
+    ListNode117e0a0* prev;  // 00
+    ListNode117e0a0* next;  // 08
+};
+
+// Finds what a page belongs to. Its constructor makes the size a power of two.
+struct PageTable117e0a0
+{
+    std::size_t sizeShift;  // 00
+    std::size_t size;       // 08
+    std::size_t sizeMask;   // 10
+    void*       unk18;      // 18
+    void*       unk20;      // 20
+    void*       unk28;      // 28
+};
+static_assert(sizeof(PageTable117e0a0) == 0x30, "PageTable117e0a0 size");
 
 // Cuts the system's memory into pages.
 class Granulator117e0a0
@@ -36,16 +70,23 @@ class Granulator117e0a0
 public:
     Granulator117e0a0(SysAllocWrapper117e0a0* a_sysAlloc, std::size_t a_minSize, std::size_t a_granularity);  // callee at 0x1190450
 
-    std::uint8_t unk00[0x98];      // 00
-    std::uint8_t pageTable[0x30];  // 98, what Granulator::VisitMem (0x11a5390) hands on
+    SysAllocWrapper117e0a0* sysAlloc;     // 00
+    std::size_t             minSize;      // 08
+    std::size_t             granularity;  // 10
+    std::size_t             unk18;        // 18, how many units of 64 bytes the granularity has, less one
+    std::size_t             unk20;        // 20
+    std::size_t             unk28;        // 28
+    bool                    unk30;        // 30
+    ListNode117e0a0         list;         // 38
+    std::uint64_t           unk48;        // 48
+    ListNode117e0a0         unk50;        // 50
+    std::uint64_t           unk60[5];     // 60
+    void*                   unk88;        // 88
+    void*                   unk90;        // 90
+    PageTable117e0a0        pageTable;    // 98, what Granulator::VisitMem (0x11a5390) hands on
 };
+static_assert(offsetof(Granulator117e0a0, pageTable) == 0x98, "Granulator117e0a0::pageTable offset");
 static_assert(sizeof(Granulator117e0a0) == 0xC8, "Granulator117e0a0 size");
-
-struct ListNode117e0a0
-{
-    ListNode117e0a0* prev;  // 00
-    ListNode117e0a0* next;  // 08
-};
 
 // Gives out the memory that the heaps keep their own records in.
 class Starter117e0a0

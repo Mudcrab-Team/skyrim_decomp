@@ -9,8 +9,9 @@
 // Reset the payload to the appropriate default when the tag changes.
 void Function4a3490(Variant4a3490* item, int type)
 {
-    if (type == item->tag)
+    if (type == item->tag) {
         return;
+    }
     item->tag = static_cast<signed char>(type);
     switch (item->tag) {
     case 0:
@@ -30,7 +31,7 @@ void Function4a3490(Variant4a3490* item, int type)
         break;
     case 8:
     case 9:
-        item->number = ~0u;
+        item->number = static_cast<unsigned>(-1);
         break;
     case 10:
         item->index = -1;

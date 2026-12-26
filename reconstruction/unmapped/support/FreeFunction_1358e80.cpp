@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1358e80.h"
 
+// Destroys the object in place, if there is one.
 void Destroy1358e80(Object1358e80* a_object)
 {
     if (a_object) {

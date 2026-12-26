@@ -2,29 +2,29 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x12f5d20 Function12f5d20
-// CI hash: 0x12f5d20 ?Function12f5d20@@YAPEBDH@Z
+// CI hash: 0x12f5d20 ?Function12f5d20@@YAPEBDW4Environment12f5d20@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_12f5d20.h"
 
-// Select a label for the requested kind, falling back for unknown values.
-const char* Function12f5d20(int kind)
+// Returns the name an environment is reported under. The last environment has none, and neither has an unknown one.
+const char* Function12f5d20(Environment12f5d20 environment)
 {
-    switch (kind) {
-    case 1:
-        return g_First_12f5d20;
-    case 2:
-    case 6:
-        return g_Second_12f5d20;
-    case 3:
-    case 7:
-        return g_Third_12f5d20;
-    case 4:
-        return g_Fourth_12f5d20;
-    case 5:
-        return g_Fifth_12f5d20;
-    case 8:
-        return g_Fallback_12f5d20;
+    switch (environment) {
+    case kEnvironmentDev:
+        return g_devName1ad2b30;
+    case kEnvironmentTest:
+    case kEnvironmentTest2:
+        return g_testName1844988;
+    case kEnvironmentInt:
+    case kEnvironmentInt2:
+        return g_intName1843680;
+    case kEnvironmentCert:
+        return g_certName1ad2b5c;
+    case kEnvironmentProd:
+        return g_prodName1ad2b64;
+    case kEnvironmentUnnamed:
+        return g_noName1b58020;
     default:
-        return g_Fallback_12f5d20;
+        return g_noName1b58020;
     }
 }

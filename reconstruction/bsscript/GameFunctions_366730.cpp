@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f4_decomp, cited for a resemblance only; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except BGSStoryEventManager::AddEvent in the header, which is adapted from CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x366730 GameFunctions::CreateEvent
 // CI hash: 0x366730 ?CreateEvent@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
-// Adapted bodies: none
+// Adapted bodies: BGSStoryEventManager::AddEvent, in the header; from the CommonLibSSE-NG file cited there
 #include "GameFunctions_366730.h"
 
 // Reads a keyword, a location, two references and two values and queues a keyword story event carrying them with the

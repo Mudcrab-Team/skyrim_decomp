@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names, the image's run-time type information).
 // BaseFormComponent, TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::InitializeData, ::AsReference2, ::SetAltered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other slot names 04 to 3A follow the NG header too and only the slot order matters here
-// TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk1B, ::unk1C, TESEnchantableForm::unk14, TESValueForm::unk0C, BGSLoadFormBuffer::unk34: GUESS(low); unknown storage named by offset
 // TESForm::RecordFlags, ::ChangeFlags, kAltered, kPersistent, kTemporary, kFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::InGameFormFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::IsPersistent, ::IsTemporaryFormID, ::GetEnchantment: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); NG declares IsPersistent only on TESObjectREFR
@@ -159,8 +160,8 @@ public:
     FormID           formID;           // 14
     std::uint16_t    inGameFormFlags;  // 18
     FormType         formType;         // 1A
-    std::uint8_t     pad1B;            // 1B
-    std::uint32_t    pad1C;            // 1C
+    std::uint8_t     unk1B;            // 1B
+    std::uint32_t    unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
@@ -168,13 +169,13 @@ class TESEnchantableForm : public BaseFormComponent {
 public:
     EnchantmentItem* formEnchanting;  // 08
     std::uint32_t    unk10;           // 10
-    std::uint32_t    pad14;           // 14
+    std::uint32_t    unk14;           // 14
 };
 
 class TESValueForm : public BaseFormComponent {
 public:
     std::int32_t  value;   // 08
-    std::uint32_t pad0C;   // 0C
+    std::uint32_t unk0C;   // 0C
 };
 
 class MagicItem : public TESForm {
@@ -230,7 +231,7 @@ public:
     FormID        formID;            // 28
     std::uint32_t size;              // 2C
     std::uint32_t uncompressedSize;  // 30
-    std::uint32_t pad34;             // 34
+    std::uint32_t unk34;             // 34
     TESForm*      form;              // 38
     std::uint32_t changeFlags;       // 40
     std::uint32_t oldChangeFlags;    // 44

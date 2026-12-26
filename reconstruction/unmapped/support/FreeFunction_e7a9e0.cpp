@@ -8,6 +8,7 @@
 
 #include <new>
 
+// Constructs a_count items in raw storage.
 inline void Array_e7a9e0::ConstructItems(Obje03a20* a_items, std::size_t a_count)
 {
     for (std::size_t left = a_count; left != 0; --left) {
@@ -16,6 +17,7 @@ inline void Array_e7a9e0::ConstructItems(Obje03a20* a_items, std::size_t a_count
     }
 }
 
+// Changes the number of items; new ones are default constructed.
 void Array_e7a9e0::Resize(std::size_t a_count)
 {
     const std::size_t oldCount = count;
