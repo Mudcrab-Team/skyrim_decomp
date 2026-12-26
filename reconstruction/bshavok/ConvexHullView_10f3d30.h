@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there; locations in FNV and FO3, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GetSupportVertex, g_signMask, hkSimdReal, GetBroadcast, GetReal, real, GetW, Dot3, PlaneDistance, GetOppositeSupport, GetSupport: GUESS(low); offsets and sizes are from the listing
 // ConvexHullView: GUESS(low) STANDIN; only what these functions need is declared
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:114 resembles Dot3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:173 resembles Dot3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
