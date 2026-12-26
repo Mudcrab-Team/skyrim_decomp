@@ -20,8 +20,9 @@
 // DisableRigidConstraints: GUESS; callee of UpdateRigidConstraints disable path, bound by hint to 0x105c290
 // a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); purpose unknown
 // BSFixedString: declared and labelled in the included bscore/BSFixedString.h
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer, assignment and conversion
-// operator T*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG spells it get()
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer, assignment, conversion and member access
+// operator T*: GUESS(low); a plain conversion to the held pointer
+// operator->: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pointer: GUESS(low); NG names the pointer differently
 // NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts from the image
 // operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound by hint to 0x3059a0
@@ -31,7 +32,6 @@
 // IsStreamable, IsCloneable: CRASHLOGGER_PDB(59818@2026.10.24); named there on the BSFaceGenModelExtraData overrides of slots 25 and 26
 // NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members up to the extra-data array
 // name, controllers, extra, extraDataSize, GetExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiObjectNET override of slot 1C
 // CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the NiObjectNET member copy at 0xeea3e0
 // maxExtraData, unk2C: GUESS(low); the second halfword and padding to sizeof 0x30
 // NiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 25 to 29 and sceneObject
@@ -127,6 +127,7 @@ public:
 	}
 
 	operator T*() const { return pointer; }
+	T* operator->() const { return pointer; }
 
 	T* pointer{ nullptr };  // 00
 };
@@ -195,7 +196,6 @@ static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 class NiObjectNET : public NiObject {
 public:
 	bool RegisterStreamables(NiStream& a_stream) override;       // 1A
-	bool IsEqual(NiObject* a_object) override;                    // 1C
 	void CopyMembers(NiObjectNET* a_dest, NiCloningProcess& a_cloning);
 	NiExtraData* GetExtraData(const BSFixedString& a_key) const;
 

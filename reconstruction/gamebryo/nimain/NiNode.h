@@ -5,7 +5,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PerformOpFunc, operator(), NiTObjectArray, _data, _capacity, _size, _freeIdx, _growthSize, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot25, Slot26, unk10: GUESS(low); placeholders
-// ItemsInList: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "NiAVObject.h"
@@ -19,8 +18,6 @@ public:
 	virtual void Slot25();
 	virtual void Slot26();
 	virtual void Update(NiUpdateData& a_data);  // 27
-
-	std::uint32_t ItemsInList() const;  // callee at 0xef86a0
 
 	std::uint8_t       unk10[0x30];  // 10
 	NiTimeController*  next;         // 40
