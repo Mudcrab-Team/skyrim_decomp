@@ -1,9 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing and names; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing and the names in it.
 // SPDX-License-Identifier: CC0-1.0
-// 0xcf670 g_value20bee58 (startup)
-// CI hash: 0xcf670 ??__Eg_value20bee58@@YAXXZ
+// 0xcf670 hkbEventInfoMembers (startup)
+// CI hash: 0xcf670 ??__EhkbEventInfoMembers@@YAXXZ
 // Adapted bodies: none.
 #include "FreeFunction_cf670.h"
 
-const hkClassEnum* g_value20bee58 = g_value20be1a8;
+hkClassMember hkbEventInfoMembers[] = {
+    { kMemberFlags, nullptr, hkbEventInfoFlagsEnum, hkClassMember::TYPE_FLAGS, hkClassMember::TYPE_UINT32, 0, hkClassMember::FLAGS_NONE, 0x0, nullptr },
+};
