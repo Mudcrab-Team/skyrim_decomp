@@ -4,9 +4,12 @@
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // InventoryChanges, IItemChangeVisitor, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryUtils, ItemFilter: declared and labelled in the included ItemFilter.h
 #pragma once
 
 #include <cstdint>
+
+#include "ItemFilter.h"
 
 // BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 template <class T>
@@ -93,16 +96,6 @@ public:
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class TESObjectREFR;
 
-// InventoryUtils InventoryUtils::ItemFilter: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class name is in the image's RTTI and in NG's RTTI and VTABLE offset lists (RTTI_InventoryUtils__ItemFilter, VTABLE_InventoryUtils__ItemFilter); NG declares no class
-// InventoryUtils::ItemFilter::~ItemFilter: GUESS(low); the function at RVA 0x22b710 only stores the vftable pointer and returns, as an out-of-line base-class destructor does
-// InventoryUtils::ItemFilter::Unk_01: GUESS; placeholder for the unknown second virtual slot
-namespace InventoryUtils {
-class ItemFilter {
-public:
-    virtual ~ItemFilter();
-    virtual void Unk_01() = 0;
-};
-}
 
 class InventoryChanges {
 public:

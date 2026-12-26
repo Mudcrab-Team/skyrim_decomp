@@ -6,12 +6,14 @@
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESForm, FormType, TESDataHandler, ExtraDataList, DoorTeleportData: declared and labelled in the included skyrim_shared/forms/TESForm.h
+// InventoryUtils, ItemFilter, InventoryEntryData: declared and labelled in the included skyrim_shared/inventory/ItemFilter.h
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 
 #include "../forms/TESForm.h"
+#include "../inventory/ItemFilter.h"
 
 class BGSLocation;
 class TESObjectREFR;
@@ -91,6 +93,9 @@ public:
 class InventoryChanges {
 public:
     bool HasQuestItem();
+
+    // InventoryChanges::Function239600, a_object, a_filter: GUESS(low); the callee at RVA 0x239600 counts an object in the inventory, keeping the entries the filter accepts.
+    std::int32_t Function239600(TESBoundObject* a_object, InventoryUtils::ItemFilter* a_filter);
 };
 
 // TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
