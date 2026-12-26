@@ -5,7 +5,7 @@
 // 0x1022a10 DirectX::SaveToDDSFile_1022a10
 // CI hash: 0x1022a10 ?SaveToDDSFile_1022a10@DirectX@@YAJPEBUImage_1022a10@1@_KAEBUTexMetadata_1022a10@1@KPEB_W@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_9_o2.cpp:180
-// Resemblance: handle_closer::operator() matches momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d38bd0.cpp (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d38bd0.cpp:1 resembles handle_closer::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: DirectX::SaveToDDSFile_1022a10.
 #include "FreeFunction_1022a10.h"
 
