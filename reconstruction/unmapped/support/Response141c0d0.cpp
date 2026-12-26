@@ -6,8 +6,8 @@
 // CI hash: 0x141c0d0 ?CloneOf@?$ReplyCallback@UResponse141c0d0@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@SA?AV?$UniquePtr@V?$ReplyCallback@UResponse141c0d0@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@2@AEBV12@@Z
 // 0x141e590 bnet::TextDataReplyCallback141c0d0::Clone
 // CI hash: 0x141e590 ?Clone@?$ReplyCallback@UResponse141c0d0@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@UEBA?AV?$UniquePtr@V?$ReplyCallback@UResponse141c0d0@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@2@XZ
-// Labels: ReplyCallback_141c0d0.h.
-#include "ReplyCallback_141c0d0.h"
+// Labels: Response141c0d0.h.
+#include "Response141c0d0.h"
 
 namespace bnet {
 
