@@ -172,7 +172,7 @@ void RegisterActorNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
     a_vm->BindNativeMethod(new NativeFunction1<Actor, void, Actor*>(kKillName_19993b4, Data_18410ac, reinterpret_cast<void*>(ActorKill_a012f0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<Actor, void, const BSFixedString&, float>(kModActorValueName_184cc40, Data_18410ac, reinterpret_cast<void*>(ActorModActorValue_a01320), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<Actor, void, TESFaction*, std::int32_t>(kModFactionRankName_184d6b8, Data_18410ac, reinterpret_cast<void*>(ActorModFactionRank_a013c0), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<Actor, bool>(kMoveToPackageLocationName_19993c0, Data_18410ac, reinterpret_cast<void*>(ActorMoveToPackageLocation_a01640), a_vm));
+    a_vm->BindNativeMethod(new NativeLatentFunction0<Actor, void>(kMoveToPackageLocationName_19993c0, Data_18410ac, reinterpret_cast<void*>(ActorMoveToPackageLocation_a01640), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, void, bool>(kOpenInventoryName_19993d8, Data_18410ac, reinterpret_cast<void*>(ActorOpenInventory_a017c0), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction2<Actor, bool, TESObjectREFR*, float>(kPathToReferenceName_19993e8, Data_18410ac, reinterpret_cast<void*>(Actor_a017f0::PathToReference), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, bool, TESIdleForm*>(kPlayIdleName_184f420, Data_18410ac, reinterpret_cast<void*>(papyrus::Actor::PlayIdle), a_vm));
@@ -184,7 +184,7 @@ void RegisterActorNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
     a_vm->BindNativeMethod(new NativeFunction1<Actor, bool, TESShout*>(kRemoveShoutName_18507e0, Data_18410ac, reinterpret_cast<void*>(ActorRemoveShout_a0d830), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, bool, SpellItem*>(kRemoveSpellName_184cd98, Data_18410ac, reinterpret_cast<void*>(ActorRemoveSpell_9ff820), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<Actor, void>(kResetHealthAndLimbsName_1999428, Data_18410ac, reinterpret_cast<void*>(ActorResetHealthAndLimbs_a0d840), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<Actor, bool>(kResurrectName_1999440, Data_18410ac, reinterpret_cast<void*>(ActorResurrect_a01c20), a_vm));
+    a_vm->BindNativeMethod(new NativeLatentFunction0<Actor, void>(kResurrectName_1999440, Data_18410ac, reinterpret_cast<void*>(ActorResurrect_a01c20), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<Actor, void, const BSFixedString&, float>(kRestoreActorValueName_184f178, Data_18410ac, reinterpret_cast<void*>(ActorRestoreActorValue_a01d60), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<Actor, void>(kSendAssaultAlarmName_184d298, Data_18410ac, reinterpret_cast<void*>(ActorSendAssaultAlarm_a01e10), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, void, bool>(kSendLycanthropyStateChangedName_1999450, Data_18410ac, reinterpret_cast<void*>(ActorSendLycanthropyStateChanged_a01e70), a_vm));
