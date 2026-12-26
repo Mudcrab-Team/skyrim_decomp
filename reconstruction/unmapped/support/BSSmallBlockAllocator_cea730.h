@@ -54,4 +54,6 @@ private:
 
     void* pMemoryStoreVtable;
     Pool PoolA[64];
+    std::uint8_t unk1208[0x8];
+    std::uint32_t uiTotalAllocated;
 };

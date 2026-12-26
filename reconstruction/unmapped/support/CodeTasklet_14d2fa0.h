@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // BSScript::Internal::CodeTasklet_14d2fa0::HandleCall, BSIntrusiveRefCounted, BSTSmartPointer, BSBitReader, StackFrame, IFuncCallQuery, VirtualMachine, AttemptFunctionCall, CompleteFunctionCall, SetupFromStack, GetBitPosition, SetBitPosition, IncRef, DecRef, uiRefCount, pPtr, uiBitOffset, uiIP, pStack, rkVM, rkErrorLogger, eResumeReason, pTopFrame, uiFrameMemoryPage, ubJumpBitCount, ubLocalVarBitCount, ubMemberVarBitCount, uiInstructionDataBitCount, pInstructionDataStart, kFunctionCallReady, kFunctionCallComplete, kFunctionCallWaiting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// BSScript, Internal, CodeTasklet_14d2fa0: GUESS(low); handles a script call instruction in a CodeTasklet
+// BSScript, Internal, CodeTasklet_14d2fa0, BSIntrusiveRefCounted_14d2fa0, BSTSmartPointer_14d2fa0, BSBitReader_14d2fa0, BSScriptStack_14d2fa0: GUESS(low); handles a script call instruction in a CodeTasklet
 #pragma once
 
 #include <cstdint>
@@ -74,13 +74,13 @@ public:
 
 namespace BSScript
 {
-class Stack_14d2fa0;
+class BSScriptStack_14d2fa0;
 class ErrorLogger_14d2fa0;
 
 class StackFrame_14d2fa0
 {
 public:
-    Stack_14d2fa0* pParent;
+    BSScriptStack_14d2fa0* pParent;
     StackFrame_14d2fa0* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -105,7 +105,7 @@ public:
         kFunctionCallWaiting
     };
 
-    FunctionCallStatus AttemptFunctionCall(Stack_14d2fa0* apStack, const BSTSmartPointer_14d2fa0<IFuncCallQuery_14d2fa0>& aspQuery, bool abFlag);  // external: 0x14ba380
+    FunctionCallStatus AttemptFunctionCall(BSScriptStack_14d2fa0* apStack, const BSTSmartPointer_14d2fa0<IFuncCallQuery_14d2fa0>& aspQuery, bool abFlag);  // external: 0x14ba380
 };
 
 class CodeTasklet_14d2fa0 : public IFuncCallQuery_14d2fa0
@@ -122,7 +122,7 @@ private:
     void CompleteFunctionCall(BSBitReader_14d2fa0& akArgStream);  // external: 0x14cfb10
     void SetupFromStack(BSBitReader_14d2fa0& akArgStream);  // external: 0x14d6330
 
-    Stack_14d2fa0* pStack;
+    BSScriptStack_14d2fa0* pStack;
     VirtualMachine_14d2fa0& rkVM;
     ErrorLogger_14d2fa0& rkErrorLogger;
     ResumeReason eResumeReason;
