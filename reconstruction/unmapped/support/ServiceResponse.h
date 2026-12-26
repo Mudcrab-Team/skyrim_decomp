@@ -4,7 +4,8 @@
 // Adapted bodies: none
 // bnet::UniquePtr: declared and labelled in the included header
 // bnet::HttpResponse: CRASHLOGGER_PDB(59818@2026.10.24)
-// inner, GetServiceError_133fbb0: GUESS(low) STANDIN
+// GetServiceError_133fbb0: GUESS(low) STANDIN
+// HttpResponse13e05f0, inner: from unmapped/support/FreeFunction_13e05f0.h, labelled there
 // ServiceResponse, callback, DeleteServiceResponse_1309e30: GUESS(low) STANDIN; its table carries no RTTI
 // kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: GUESS(low)
 // unkNN members: not identified
