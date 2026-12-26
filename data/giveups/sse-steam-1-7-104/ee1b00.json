@@ -33,8 +33,7 @@
       "harness": "claude-code",
       "lane": "contributor",
       "best_code": {
-        "kind": "local",
-        "ref": ".local/giveups/sse-steam-1-7-104/ee1b00/1"
+        "kind": "none"
       }
     }
   ]
