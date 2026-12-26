@@ -4,6 +4,8 @@
 // Adapted bodies: none
 // Composite1470920, Part1470920: GUESS(low) STANDIN; the original classes are unknown and the view is partial
 // a_context, a_type, a_callback: GUESS(low)
+// bnet::Callback, bnet::HttpResponseInfo, bnet_std::void_t: from unmapped/support/Callback.h, labelled there
+// SessionContext1303b60: from unmapped/support/FreeFunction_13199c0.h, labelled there
 // unk148, part, unk180, unk188, flag190, unk194, flag198, unk1A0: GUESS(low)
 // bnet::UniquePtr: declared and labelled in UniquePtr.h
 // BufferedComposite130a390, CompositeBase130a390, Node130a390, Slot03, Slot04, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low) STANDIN; declared in the included header Object130a390.h

@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // ResponseHandler13a2f20: GUESS(low) STANDIN; the tables of these requests carry no RTTI, and the class names in the logged texts are not used because requests share texts
-// Page13a2f20, DeletePage_13a25b0, ParsePage_14076c0, GetServiceError_13406c0: GUESS(low) STANDIN
+// Page13a2f20, DeletePage_13a25b0, ParsePage_14076c0: GUESS(low) STANDIN
+// Function13406c0: GUESS(low) STANDIN; the name of unmapped/support/ReplyRequest.h
 // kMissingResponse_1b02010: GUESS(low) STANDIN
 // ReadResponse, PageRequest, PageResponse, CopyStatus, bnet: from unmapped/support/ResponseHandler135d910.h, labelled there
 // ReplyList: from unmapped/support/ReplyList.h, labelled there
+// AsHttpResponse: from unmapped/support/ServiceResponse.h, labelled there
 // CopyStatus, FailWith, JsonCallbackExtractors, PageRequest, ReadResponse, ReplyList, ResponseHandler135d910, SetPage, SetResponseText, error, gLogChannel_20d5040, page, response, text: GUESS(low) STANDIN; declared in the included header
 // gGlobalAllocFn: GUESS(low); declared in the included header
 // a_error, a_http, a_httpStatus, a_message, a_node, a_page, a_platformCode, a_unk, unk00, unk50, unkC0, unkC8: GUESS(low)
@@ -39,7 +41,7 @@ void DeletePage_13a25b0(Page13a2f20* a_page);
 void ParsePage_14076c0(void* a_node, Page13a2f20* a_page, std::uint64_t* a_error, Text1331110* a_message);
 
 // Turns an HTTP status and a platform code into the error that the response reports.
-std::uint64_t GetServiceError_13406c0(std::int32_t a_httpStatus, std::int32_t a_platformCode, std::uint64_t a_unk);
+std::uint64_t Function13406c0(std::int32_t a_httpStatus, std::int32_t a_platformCode, std::uint64_t a_unk);
 
 // Asks the service for one page of a reply.
 class ResponseHandler13a2f20 : public PageRequest<Page13a2f20>

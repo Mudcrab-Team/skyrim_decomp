@@ -4,7 +4,8 @@
 // ResponseHandler13a3c30: GUESS(low) STANDIN; the tables of these requests carry no RTTI, and the class names in the logged texts are not used because requests share texts
 // kMissingResponse_1b021b0: GUESS(low) STANDIN
 // ReadResponse, PageRequest, PageResponse, CopyStatus: from unmapped/support/ResponseHandler135d910.h, labelled there
-// CopyStatus, DeletePage_13a25b0, FailWith, GetServiceError_13406c0, JsonCallbackExtractors, Page13a2f20, PageRequest, ParsePage_14076c0, ReadResponse, ResponseHandler13a2f20, SetPage, SetResponseText, error, gLogChannel_20d5040, page, response, text: GUESS(low) STANDIN; declared in the included header
+// CopyStatus, DeletePage_13a25b0, FailWith, Function13406c0, JsonCallbackExtractors, Page13a2f20, PageRequest, ParsePage_14076c0, ReadResponse, ResponseHandler13a2f20, SetPage, SetResponseText, error, gLogChannel_20d5040, page, response, text: GUESS(low) STANDIN; declared in the included header
+// AsHttpResponse: from unmapped/support/ServiceResponse.h, labelled there
 // gGlobalAllocFn: GUESS(low); declared in the included header
 // a_http: GUESS(low)
 // LogConsole_12d7c70, LogSink_12d7cb0: GUESS(low) STANDIN; declared in the included header

@@ -24,7 +24,7 @@ bnet::UniquePtr<ServiceResponse> ResponseHandler139d820::ReadResponse(bnet::Http
     }
 
     void* node;
-    if (JsonLookup_13e6bd0(HttpResponse_GetData(reinterpret_cast<HttpResponse13e05f0*>(a_http)), kPlatformResponse_1af2d60, &node) != 0) {
+    if (JsonLookup_13e6bd0(HttpResponse_GetData(a_http->AsHttpResponse()), kPlatformResponse_1af2d60, &node) != 0) {
         SetResponseText(kNodeNotFound_1af2d78);
         if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {
             if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= 1) {

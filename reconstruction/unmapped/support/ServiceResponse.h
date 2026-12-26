@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // bnet::UniquePtr: declared and labelled in the included header
 // bnet::HttpResponse: CRASHLOGGER_PDB(59818@2026.10.24)
+// AsHttpResponse: GUESS(low)
 // inner, GetServiceError_133fbb0: GUESS(low) STANDIN
 // ServiceResponse, callback, DeleteServiceResponse_1309e30: GUESS(low) STANDIN; its table carries no RTTI
 // kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: GUESS(low)
@@ -28,6 +29,13 @@ namespace bnet
     class HttpResponse : public Obj13e0e90
     {
     public:
+        // The same object as the merged partial view that HttpResponse_GetData takes. ReplyRequest.h gives the reply it
+        // declares an accessor of the same name.
+        HttpResponse13e05f0* AsHttpResponse()
+        {
+            return reinterpret_cast<HttpResponse13e05f0*>(this);
+        }
+
         std::uint8_t         unk0018[0x630];  // 0018
         ResponseInner13e05f0 inner;           // 0648, the parsed body is in it
         std::uint8_t         unk1DD9[0x57];   // 1DD9

@@ -18,13 +18,13 @@
 bnet::UniquePtr<ServiceResponse> ResponseHandler13a2f20::ReadResponse(bnet::HttpResponse* a_http)
 {
     CopyStatus(a_http);
-    const std::uint64_t serviceError = GetServiceError_13406c0(a_http->unk0C, a_http->unk10, a_http->unk1E30);
+    const std::uint64_t serviceError = Function13406c0(a_http->unk0C, a_http->unk10, a_http->unk1E30);
     if (a_http->Function13e0e90()) {
         return FailWith(serviceError);
     }
 
     void* node;
-    if (JsonLookup_13e6bd0(HttpResponse_GetData(reinterpret_cast<HttpResponse13e05f0*>(a_http)), kPlatformResponse_1af2d60, &node) != 0) {
+    if (JsonLookup_13e6bd0(HttpResponse_GetData(a_http->AsHttpResponse()), kPlatformResponse_1af2d60, &node) != 0) {
         SetResponseText(kNodeNotFound_1af2d78);
         if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {
             if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= 1) {

@@ -3,7 +3,7 @@
 // Adapted bodies: Function12e2ad0, from SendGetCuratedList in unmapped/support/FreeFunction_12e2510.cpp and Function1326060 in unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Function12e2ad0: GUESS(low)
-// Request13599a0: GUESS(low) STANDIN; the name is that of unmapped/support/Request13599a0.h
+// Request13599a0: GUESS(low) STANDIN; this unit's own view of the request that unmapped/support/Request13599a0.h declares, not that declaration
 // result, a_session, a_service, a_params, a_callback: GUESS(low)
 // CheckPlatforms_12e9ed0: GUESS(low)
 // FailRequest, DeleteRequest_12d7280, CuratedListCallback: GUESS(low); names of unmapped/support/FreeFunction_12e1aa0.h and FreeFunction_12e2510.h

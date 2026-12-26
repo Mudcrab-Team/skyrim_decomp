@@ -4,7 +4,7 @@
 // BalanceListRequest_139fb30: GUESS(low) STANDIN; after the name of its converter in the messages
 // BalanceList_139fb30, ReadList_139e130, BalanceConverter_139e130, Function139e510, Function139fec0, Text_1b01708: GUESS(low) STANDIN; original names are unknown
 // Balance139d820, ParseBalance_14073a0: from unmapped/support/ResponseHandler139d820.h, labelled there
-// AsHttpResponse, Balance139d820, Fail, FinishedResponse, Function13406c0, IsError, JsonMessage, JsonMessage::Get, JsonState, MakeOwned, ObjectOwner, ObjectOwner::data, ParseBalance_14073a0, Read, ReplyRequest, ReplyRequest::SetValue, ReplyRequest::TakeResponse, ResponseHandler139d820, ServiceReply, SetResponseText, Text_1af2d60, bodyLength, document, message, response, text, value: GUESS(low) STANDIN; declared in the included header
+// AsHttpResponse, Fail, FinishedResponse, Function13406c0, IsError, JsonMessage, JsonMessage::Get, JsonState, MakeOwned, ObjectOwner, ObjectOwner::data, Read, ReplyRequest, ReplyRequest::SetValue, ReplyRequest::TakeResponse, ResponseHandler139d820, ServiceReply, SetResponseText, Text_1af2d60, bodyLength, document, message, response, text, value: GUESS(low) STANDIN; declared in the included header
 // a_convert, a_list, a_path, a_quietErr, a_quietMissing, a_reader, a_reply, a_value: GUESS(low)
 // result, state, reader: GUESS(low)
 // a_error, a_json, a_message: GUESS(low) STANDIN; placeholder names

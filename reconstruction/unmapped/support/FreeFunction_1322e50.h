@@ -5,7 +5,8 @@
 // Response1322e50: GUESS(low) STANDIN; no type information names it, the number is that of the function that uses it
 // EmailCallback: GUESS(low); a short name for the callback type
 // FailRequest_131f630: GUESS(low)
-// EmailAddressRequest13bd280: GUESS(low) STANDIN; the name is that of bssystem/EmailAddressRequest13bd280.h
+// EmailAddressRequest13bd280: GUESS(low) STANDIN; this unit's own view of the request that bssystem/EmailAddressRequest13bd280.h declares, not that declaration
+// g_noSession_3358f98: from unmapped/support/FreeFunction_1320610.h, labelled there
 // Function1322e50, a_session, a_service, a_callback, a_result: GUESS(low)
 // ServiceRequest: from the included headers, labelled there
 // MakeRequest, callback, memory, session: GUESS(low); declared in the included header
