@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; what CopyableCallback1299450.h and its includes took from other sources, labelled there).
 // Code origin: original stand-in types from the pinned image listing; the callback is the template's in CopyableCallback1299450.h.
 // Obj141c0d0, Text141c0d0, Room, data, size, unk10, text, heap, length: GUESS(low) STANDIN; the program's own names are unknown
-// CopyableCallback1299450, CallbackInfo1299450, Params, MakeCopy, Clone: from unmapped/support/CopyableCallback1299450.h, labelled there
+// CopyableCallback1299450, CallbackInfo1299450, Type, Params, MakeCopy, Clone: from unmapped/support/CopyableCallback1299450.h, labelled there
 // bnet::CallbackParams: from unmapped/support/Callback.h, labelled there
 #pragma once
 #include <cstddef>

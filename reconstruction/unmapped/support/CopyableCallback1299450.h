@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; the classes are bnet::detail::CallbackImpl and bnet::Callback of the merged Callback.h, written again because those cannot be copied. The copying of the function follows the merged Obj13a7820.
 // SPDX-License-Identifier: CC0-1.0
-// CallbackFunction1299450, CallbackInfo1299450, CallbackState1299450, CopyableCallback1299450, CreatorCheck12bb630, Response, Params, Callable, callable, storage, function, params, isFilled, isVerified, NewCopy, MakeCopy, Release, Clone, MoveToHeap, a_other, a_source, a_callback: GUESS(low) STANDIN; guess: the third response is the image's bnet::Mods::VerifiedCreatorCheckResponse
+// CallbackFunction1299450, CallbackInfo1299450, Type, CallbackState1299450, CopyableCallback1299450, CreatorCheck12bb630, Response, Params, Callable, callable, storage, function, params, isFilled, isVerified, NewCopy, MakeCopy, Release, Clone, MoveToHeap, a_other, a_source, a_callback: GUESS(low) STANDIN; guess: the third response is the image's bnet::Mods::VerifiedCreatorCheckResponse
 // bnet::BaseCallback, bnet::CallbackParams, bnet::HttpResponseInfo, bnet_std::void_t, bnet::UniquePtr, FunctionImpl, ICopyableCallable, CopyTo, gGlobalAllocFn: declared and labelled in the included headers
 #pragma once
 
