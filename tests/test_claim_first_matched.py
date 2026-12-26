@@ -45,6 +45,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         bot = object.__new__(pr_bot.Bot)
         bot.root = root
         bot.tree = tree
+        bot.root_lock = threading.RLock()
         bot.maintainers = {'owner'}
         bot.gh_json = gh_json or (lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError('gh_json should not be called')))
         inv = {'functions': inv_functions}

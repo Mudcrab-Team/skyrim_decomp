@@ -5088,8 +5088,9 @@ class Bot:
         tree = self.tree if (self.tree / '.git').exists() else self.root
         if not (tree / '.git').exists():
             return set()  # a synthetic tree has no main to read
-        self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=tree)
-        blob = self.run(['git', 'rev-parse', 'origin/main:data/progress.json'], cwd=tree).stdout.decode().strip()
+        with self.root_lock:  # recheck slots share the checkout; two fetches at once lose a ref lock
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=tree)
+            blob = self.run(['git', 'rev-parse', 'origin/main:data/progress.json'], cwd=tree).stdout.decode().strip()
         seen = getattr(self, 'main_matched_seen', None)
         if not seen or seen[0] != (blob, build):
             inventory = progress_io.loads(self.run(['git', 'cat-file', 'blob', blob], cwd=tree).stdout)
