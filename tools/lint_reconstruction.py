@@ -1037,12 +1037,12 @@ def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COP
 
 def numbered_header_lines(header):
     """[(file line number, line)] of the header lines that count against HEADER_LIMIT: everything but
-    labels, sibling citations, compared-function, CI hash binding and `Cookbook:` rule lines and the SPDX line. `header` is a
+    labels, sibling citations, compared-function, CI hash binding, `Cookbook:` rule and `Update 1:` lines and the SPDX line. `header` is a
     `leading_comment`, which starts at line 1 of the file and keeps blank lines."""
     return [(n, ln) for n, ln in enumerate(header.split('\n'), 1) if ln.strip() and ln.strip() != '//'
             and not LABEL_WORD.search(ln) and 'Sibling source:' not in ln and not COMPARED_LINE.match(ln.strip())
             and not CI_HASH_BINDING.fullmatch(ln.strip()) and not COOKBOOK_HIT.fullmatch(ln.strip())
-            and 'SPDX-License-Identifier' not in ln]
+            and not UPDATE1_HAVOK_LINE.match(ln) and 'SPDX-License-Identifier' not in ln]
 
 
 def counted_header_lines(header):
@@ -1246,7 +1246,7 @@ def recipe_built_with(cpp):
 
 
 # The line a Havok unit built with VS 2015 Update 1 carries: why it is Havok code, and how Update 2 differed.
-UPDATE1_HAVOK_LINE = re.compile(r'^// Update 1: (?=.*\bHavok\b)(?!.*<what )\S.*; 19\.00\.23918 tried, \S', re.M)
+UPDATE1_HAVOK_LINE = re.compile(r'^// Update 1: (?!.*<what )Havok code, \S.*; 19\.00\.23918 tried, \S', re.M)
 
 
 def update1_problems(name, header, cpp):

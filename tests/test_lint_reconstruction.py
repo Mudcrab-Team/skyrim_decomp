@@ -372,7 +372,7 @@ class LintTests(unittest.TestCase):
             self.assert_problem('for Havok code that 19.00.23918', source=havok)
             self.write(source=havok.replace('#include', good + '#include', 1))
             self.assertEqual(self.problems(), [])
-        for bad in (good.replace('Havok', 'game'), good.replace('19.00.23918 tried', 'nothing tried'),
+        for bad in (good.replace('Havok', 'game'), good.replace('reader; ', 'reader '), good.replace(', called by a Havok quaternion reader', ''), good.replace('19.00.23918 tried', 'nothing tried'),
                     good.replace(' tried, its static guards differ', ''), good.replace('its static guards differ', ''),
                     good.replace('// Update 1:', '// Update 1'), good.replace('called by', '<what shows it>'),
 '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n'):
@@ -380,6 +380,8 @@ class LintTests(unittest.TestCase):
         # The line belongs to the header comment, and it does not open the library recipes.
         self.assert_problem('for Havok code that 19.00.23918', source=havok + good)
         self.assert_problem('recorded libraries only', source=update1.replace('#include', good + '#include', 1))
+        # It does not count against the header budget.
+        self.assertEqual(lint.counted_header_lines(good.strip()), [])
         # Windows opens the recipe under any spelling of its name.
         self.assert_problem('for Havok code that 19.00.23918', source=havok.replace('msvc-19', 'MSVC-19'))
         self.assert_problem('recorded libraries only', source=update1.replace('msvc-19', 'MSVC-19'))

@@ -183,7 +183,8 @@ recipe file and manifest entry.
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for two kinds of code (`docs/authorizations.md`):
 
 - Units of the libraries recorded in `PROVENANCE.md`: recipes `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`.
-- Havok code that Update 2 does not match: `msvc-19.00.23506-o2*`, `-o2-noeh*`, `-o2-fpfast*` and `-o2-fpfast-noeh*`.
+- Havok code that Update 2 does not match: `msvc-19.00.23506-o2`, `-o2-noeh`, `-o2-fpfast` and `-o2-fpfast-noeh`, each
+  also with `-reconstruction` or `-root-includes`.
   Try the Update 2 recipes first. The unit then says in its header comment why the code is Havok's and what differed,
   and the lint refuses it without that line:
 
