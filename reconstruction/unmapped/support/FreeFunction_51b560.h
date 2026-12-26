@@ -5,6 +5,7 @@
 // items, size, container, changed, i, item, current: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Container_51b560, Item_51b560, ItemCount_51b560: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the word is the sibling's, not known as a class of the engine
 // unk08, Unk_00 to Unk_04, flags: GUESS(low); unk and Unk_ names say the place
+// base: GUESS(low)
 // Unlockce0980, Functionce0980: from bscore/Unlockce0980.h, labelled there
 // TES, InitDistantTextureBlending: from bsmain/TES.h, labelled there
 // g_tes32303b8: GUESS(low); declared as in bsmain/TES_1a2520.h

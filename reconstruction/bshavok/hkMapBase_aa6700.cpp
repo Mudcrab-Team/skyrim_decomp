@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling bodies from momusdigital/fnv_decomp@2b07cb3e, in the included header; the pinned image listing and its reflection data; CrashLogger PDB names; a name also in the 2013 symbol map)
+// Source exposure: mixed (sibling bodies from momusdigital/fnv_decomp@2b07cb3e, in the included header; the pinned image listing and its reflection data; CrashLogger PDB names; a name also in the 2013 symbol map; declarations of bshavok/hkMapBase_b71400.h, labelled there)
 // Code origin: the map template of the included header, adapted there from the sibling decompilation; the .cpp instantiates three of its members.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json

@@ -5,6 +5,7 @@
 // m_elements, m_numRows, m_numCols, m_data, m_size, m_capacityAndFlags, m_quad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // hkMatrixfNm_bf7c80: STANDIN GUESS(low); the same matrix as hkMatrixfNm_bf6da0 (bshavok/hkMatrixfNm_bf6da0.h), whose elements are whole vectors here
 // Broadcast_bf7c80, a_vector, a_factor, a_other: GUESS(low); names chosen here, for what each value holds
+// numRows, numCols: GUESS(low)
 #pragma once
 
 #include <intrin.h>

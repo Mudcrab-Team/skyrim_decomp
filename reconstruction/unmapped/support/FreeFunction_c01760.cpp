@@ -9,7 +9,7 @@
 #include "FreeFunction_c01760.h"
 
 // Hands every member of a class, of its parents and of the classes of its members to a function.
-// Labels: FreeFunction_c01760.h.
+// Labels: in the header of this unit.
 void Functionc01760(const hkClass* a_class, hkClassFlagMap* a_visited, std::uint32_t a_flag, void (*a_visit)(const hkClassMember*))
 {
     int flags = static_cast<int>(a_visited->getWithDefault(a_class, 0));

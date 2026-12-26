@@ -4,7 +4,8 @@
 // Functionc01760: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // a_class, a_visited, a_flag, a_visit, flags, member, memberClass, i: GUESS(low)
 // hkClass, hkClassMember, getDeclaredMember, getNumDeclaredMembers, getParent, getStructClass: from bshavok/hkClass_ab1660.h, labelled there
-// hkClassFlagMap, getWithDefault, insert, hkContainerHeapAllocator, getAllocator: from bshavok/hkClass_c01580.h, labelled there
+// hkClassFlagMap, getWithDefault, insert: from bshavok/hkClass_c01580.h, labelled there
+// hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
 #pragma once
 
 #include <cstdint>

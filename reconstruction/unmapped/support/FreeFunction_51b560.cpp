@@ -9,7 +9,7 @@
 #include "FreeFunction_51b560.h"
 
 // Drops the entries that are finished and, when one of them asked for it, restarts the blending of distant textures.
-// Labels: FreeFunction_51b560.h.
+// Labels: in the header of this unit.
 void Function51b560(Container_51b560* container)
 {
     bool changed = false;

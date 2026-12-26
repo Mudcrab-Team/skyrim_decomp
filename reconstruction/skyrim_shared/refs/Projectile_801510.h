@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and layout from the sibling decompilation and CommonLibSSE-NG, labelled there; the pinned image listing).
+// Source exposure: mixed (names and layout from the sibling decompilation and CommonLibSSE-NG, labelled there; the pinned image listing; declarations of skyrim/controls/TESDataHandler_1c3680.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from 0x140fd5210 (src/f4staging/f4blk_140fd0000_5_o2.cpp), with CommonLibSSE-NG (MIT) declarations.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_o2.cpp:17
@@ -7,6 +7,9 @@
 // Projectile, Projectile::AddInitialVelocity: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // Projectile::TestFlag, velocity: GUESS(low)
 // NiAVObject, NiAVObject::UpdateWorldData, TESObjectREFR::Get3D2, NiMatrix3, NiTransform, NiUpdateData, NiPoint3, AddChange, flags, formID, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// entry, rotate, translate, scale, time, unk08, unk18, a_x, a_y, a_z, a_other, a_data, a_bit, a_top, a_setting, a_includeChildren, a_force, a_velocity, a_flag, a_changeFlags, object, updateData, speed: GUESS(low)
+// TESDataHandler, IsTemporaryFormID: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
+// NiAVObject, NiPoint3, NiMatrix3, NiTransform, NiUpdateData, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the body uses is declared
 // Projectile::Function7fbfa0, NiAVObject::Function104ccb0, NiAVObject::Function404e40, g_dataHandler219ded8, Slot00-Slot6F: GUESS(low); as in the merged units that declare them
 // Adapted bodies: Projectile::AddInitialVelocity, from src/f4staging/f4blk_140fd0000_5_o2.cpp (0x140fd5210) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Adapted bodies: Projectile::TestFlag, from src/f4staging/f4blk_140fc0000_c_f2.cpp:314 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
@@ -230,7 +233,7 @@ public:
     virtual void Slot6F();
     virtual NiAVObject* Get3D2() const;  // 70
 
-    // Gives the loaded 3D of a projectile with a created form its starting velocity.
+    // Moves the projectile's 3D along its own Y axis at the speed the projectile reports and marks the change.
     void AddInitialVelocity();
     float Function7fbfa0();  // callee at 0x7fbfa0, declared only
 

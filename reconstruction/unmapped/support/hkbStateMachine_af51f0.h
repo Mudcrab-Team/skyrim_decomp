@@ -5,6 +5,7 @@
 // canTransition, getWithDefault, TransitionInfoReference, TransitionInfo, TransitionInfoArray, StateInfo, ActiveTransitionInfo, DelayedTransitionInfo, rootBehavior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // m_fromStateIndex, m_transitionIndex, m_stateMachineId, m_eventId, m_flags, m_transitions, m_transitionInfoReference, m_delayedTransition, m_states, m_wildcardTransitions, m_activeTransitions, m_delayedTransitions, m_globalTransitionData, m_stateMachineIdToTemplateMap, m_map, m_data, m_size, m_capacityAndFlags, m_elem, m_numElems, m_hashMod: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // m_stateIdToIndexMap, m_transitionFlags, m_wildcardTransitionFlags, defaultValue, key, index: GUESS(low)
+// unk00, unk06, unk08, unk16, unk18, unk44: GUESS(low); unk names say the place
 // hkMapBase_af51f0, hkArray_af51f0, hkPointerMap_af51f0: STANDIN GUESS(low); partial views of hkMapBase, hkArray and hkPointerMap with the index and lookup calls that main's headers of these classes do not declare
 // hkbStateMachine_af51f0, hkbBehaviorGraph_af51f0, hkbBehaviorGraphGlobalTransitionData_af51f0: STANDIN GUESS(low); partial views of classes of those names; main's headers declare none of the members used here; an address at the end of a name is added here
 #pragma once
