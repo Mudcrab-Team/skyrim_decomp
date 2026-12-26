@@ -5,7 +5,7 @@
 // 0xa7a870 std::_Insert_string
 // CI hash: 0xa7a870 ??$_Insert_string@DU?$char_traits@D@std@@_K@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@QEBD_K@Z
 // Adapted bodies: none
-#include "StdOstream_a7a870.h"
+#include "FreeFunction_a7a870.h"
 
 // Instantiates standard ostream string insertion.
 template std::basic_ostream<char, std::char_traits<char>>& std::_Insert_string<char, std::char_traits<char>, std::size_t>(

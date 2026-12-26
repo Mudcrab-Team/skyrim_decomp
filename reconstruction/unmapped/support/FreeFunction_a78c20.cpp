@@ -5,7 +5,7 @@
 // 0xa78c20 std::operator+
 // CI hash: 0xa78c20 ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@QEBD$$QEAV10@@Z
 // Adapted bodies: none
-#include "StdString_a78c20.h"
+#include "FreeFunction_a78c20.h"
 
 // Instantiates concatenation of a C string and a moved std::string.
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> std::operator+<char, std::char_traits<char>, std::allocator<char>>(

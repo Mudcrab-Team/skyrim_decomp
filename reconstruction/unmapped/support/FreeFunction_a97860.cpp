@@ -10,8 +10,6 @@
 
 #include <cstring>
 
-#define zmemcpy std::memcpy
-
 // Updates the inflate sliding window with the latest output bytes.
 int updatewindow(z_streamp strm, unsigned out)
 {
@@ -35,17 +33,17 @@ int updatewindow(z_streamp strm, unsigned out)
 
     copy = out - strm->avail_out;
     if (copy >= state->wsize) {
-        zmemcpy(state->window, strm->next_out - state->wsize, state->wsize);
+        std::memcpy(state->window, strm->next_out - state->wsize, state->wsize);
         state->wnext = 0;
         state->whave = state->wsize;
     }
     else {
         dist = state->wsize - state->wnext;
         if (dist > copy) dist = copy;
-        zmemcpy(state->window + state->wnext, strm->next_out - copy, dist);
+        std::memcpy(state->window + state->wnext, strm->next_out - copy, dist);
         copy -= dist;
         if (copy) {
-            zmemcpy(state->window, strm->next_out - copy, copy);
+            std::memcpy(state->window, strm->next_out - copy, copy);
             state->wnext = copy;
             state->whave = state->wsize;
         }

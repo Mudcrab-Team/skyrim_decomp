@@ -9,11 +9,11 @@
 #include "ObjectListStorage_4529c0.h"
 
 // Copies aP0 into aiCount slots starting at aiStartIndex using placement new.
-void ObjectListStorage_4529c0::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, const ObjectListItem& aP0)
+void ObjectListStorage_4529c0::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, const ObjectListItem_4529c0& aP0)
 {
-    ObjectListItem* p = data + aiStartIndex;
+    ObjectListItem_4529c0* p = data + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        ::new (p) ObjectListItem(aP0);
+        ::new (p) ObjectListItem_4529c0(aP0);
         ++p;
     }
 }
