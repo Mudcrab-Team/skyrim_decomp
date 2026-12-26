@@ -581,6 +581,9 @@ class ReplayBot(pr_bot.Bot):
     def refresh_rendering(self):
         pass
 
+    def sweep_unfixed(self):
+        return []
+
     def build_records(self, tag, units, rvas, state):
         records = self.work / 'records' / tag.replace('/', '-')
         records.mkdir(parents=True, exist_ok=True)
