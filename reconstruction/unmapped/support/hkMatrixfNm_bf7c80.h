@@ -1,0 +1,51 @@
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
+// hkMatrixfNm_bf7c80, hkVector4f_bf7c80, hkArray_bf7c80, setMul, setSize, setZero, addMul, begin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// m_elements, m_numRows, m_numCols, m_data, m_size, m_capacityAndFlags, m_quad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// hkMatrixfNm_bf7c80: STANDIN GUESS(low); the same matrix as hkMatrixfNm_bf6da0 (bshavok/hkMatrixfNm_bf6da0.h), whose elements are whole vectors here
+// Broadcast_bf7c80, a_vector, a_factor, a_other: GUESS(low); names chosen here, for what each value holds
+#pragma once
+
+#include <intrin.h>
+
+// Four numbers that the processor adds and multiplies at once.
+struct hkVector4f_bf7c80
+{
+    void operator=(const hkVector4f_bf7c80& a_other) { m_quad = a_other.m_quad; }
+    void setZero() { m_quad = _mm_setzero_ps(); }  // clears four numbers at once
+    void addMul(const __m128 a_factor, const hkVector4f_bf7c80& a_other) { m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a_factor, a_other.m_quad)); }  // works on four numbers at once
+
+    __m128 m_quad;  // 00
+};
+
+// The array that holds the numbers of a matrix, column by column.
+template <typename T>
+struct hkArray_bf7c80
+{
+    T* begin() { return m_data; }
+    const T* begin() const { return m_data; }
+
+    T*  m_data;              // 00
+    int m_size;              // 08
+    int m_capacityAndFlags;  // 0C
+};
+
+// A matrix of any size; each column is padded to whole vectors.
+struct hkMatrixfNm_bf7c80
+{
+    void setSize(int numRows, int numCols);  // callee at 0xbf6b10, declared only
+    void setMul(const hkMatrixfNm_bf7c80& a, const hkMatrixfNm_bf7c80& b);  // compared: 0xbf7c80
+
+    hkArray_bf7c80<hkVector4f_bf7c80> m_elements;  // 00
+    int                               m_numRows;   // 10
+    int                               m_numCols;   // 14
+};
+static_assert(sizeof(hkMatrixfNm_bf7c80) == 0x18, "hkMatrixfNm_bf7c80 size");
+
+// One number of a vector in all four places.
+template <int I>
+inline __m128 Broadcast_bf7c80(const hkVector4f_bf7c80& a_vector)
+{
+    return _mm_shuffle_ps(a_vector.m_quad, a_vector.m_quad, _MM_SHUFFLE(I, I, I, I));  // copies one number into all places
+}
