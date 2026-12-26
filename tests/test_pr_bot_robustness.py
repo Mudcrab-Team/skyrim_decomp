@@ -190,12 +190,17 @@ class PrecheckTests(WorkDir):
                 self.run_precheck(kept)
 
     def test_main_changes_since_the_base_leave_out_the_prs_own_files(self):
+        calls = []
+
         def run(argv, **kw):
+            calls.append((argv, kw))
             return subprocess.CompletedProcess(argv, 0, b'reconstruction/a/B.cpp\0reconstruction/a/C.h\0')
         self.bot.run = run
         files = [{'filename': 'reconstruction/a/B.cpp'}]
         self.assertEqual(self.bot.changed_on_main(files, 'base'), {'reconstruction/a/C.h'})
         self.assertEqual(self.bot.changed_on_main(files, None), set())
+        [(argv, kw)] = calls
+        self.assertEqual((argv[-2:], kw['cwd']), (['base', 'HEAD'], self.bot.tree))
 
     def test_a_second_host_digest_that_differs_is_reported(self):
         evidence = self.evidence()
