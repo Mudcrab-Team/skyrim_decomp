@@ -277,6 +277,32 @@ class Discovery(Fixture):
             row = self.recorded_with_claim(unit.coff())
         self.assertEqual(row['result'], 'mismatch')
 
+    def test_a_record_the_unit_no_longer_defines_is_not_searched_for_by_hash(self):
+        rows = [dict(unit=UNIT, rva=0x1010, symbol='?Gone@@YAXXZ', recipe=RECIPE, claim='Policy<Hide>::Load')]
+        with patch.object(ci.bind, 'matches_claim', return_value=False):
+            row = self.rows(fx.coff_object(), rows, [target_row()])[0]
+        self.assertEqual(row['result'], 'mismatch')
+
+    def destructor_claim(self, plain, deleting):
+        """A record of a deleting destructor under a header line that names `plain` only."""
+        unit = fx.Unit()
+        for symbol, code in ((plain, fx.CODE[:-1] + bytes([0x90])), (deleting, fx.CODE)):
+            section = unit.section('.text$mn', code, 0x60001020)
+            unit.define(symbol, section, storage=fx.STORAGE_EXTERNAL, function=True)
+        refs = [dict(unit=UNIT, rva=0x1010, symbol=deleting, recipe=RECIPE, claim='Policy<Hide>::~Policy')]
+        with patch.object(ci.bind, 'matches_claim', side_effect=lambda name, claim, names: name == plain):
+            return self.rows(unit.coff(), refs, [target_row(relocs=(), unwind=False)])[0]
+
+    def test_a_destructor_claim_leaves_the_recorded_deleting_destructor(self):
+        for kind in 'GE':
+            deleting = f'??_{kind}?$Policy@H@@UEAAPEAXI@Z'
+            row = self.destructor_claim('??1?$Policy@H@@UEAA@XZ', deleting)
+            self.assertEqual((row['result'], row['symbols']), ('hash-match', [deleting]))
+
+    def test_the_destructor_of_another_class_is_not_replaced_by_the_record(self):
+        row = self.destructor_claim('??1?$Policy@M@@UEAA@XZ', '??_G?$Policy@H@@UEAAPEAXI@Z')
+        self.assertEqual(row['result'], 'mismatch')
+
 
 class CompileFailures(Fixture):
     def test_rows_get_a_bounded_error_tail_from_the_failed_compile(self):
