@@ -11,7 +11,7 @@
 
 #include "bhkRigidBody_10572a0.h"
 
-// The accepted unit unmapped/support/FreeFunction_105ba80 types the second argument with a placeholder, and its header
+// The accepted unit of 0x105ba80 types the second argument with a placeholder, and its header
 // cannot be included beside the record's. This caller hands over the array of properties, which the function leaves alone.
 void Function105ba80(NiStream& a_stream, bhkCinfoArray<bhkCinfoProperty>& a_properties);  // callee at 0x105ba80, declared only
 
