@@ -25,7 +25,7 @@
       "tried": [
         "stream write helpers of bssystem/NiStream.h; index count spellings"
       ],
-      "still_differs": "the stream pointer copy is scheduled early, the index byte count is an add instead of an lea, the last count load order",
+      "still_differs": "the stream pointer copy is scheduled early, the index byte count is computed in a different form, and the last count is loaded in another order",
       "suspected_cause": "the original index count expression; BSTriShape needs a model deriving from the shared BSGeometry",
       "best_similarity": 89.2,
       "similarity_basis": "628 of 704 bytes without cancelling arithmetic (655 with it, refused)",
