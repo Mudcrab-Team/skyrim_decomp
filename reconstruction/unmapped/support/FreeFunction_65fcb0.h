@@ -21,6 +21,7 @@ static_assert(sizeof(Entry65fcb0) == 0x8, "Entry65fcb0 size");
 // Orders two entries by their keys, largest first.
 struct Compare65fcb0
 {
+    // Whether the first entry does not come after the second.
     bool operator()(const Entry65fcb0& a_lhs, const Entry65fcb0& a_rhs) const { return a_lhs.key >= a_rhs.key; }
 };
 

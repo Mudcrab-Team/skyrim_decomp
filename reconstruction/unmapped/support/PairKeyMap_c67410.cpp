@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing) and public symbol names.
+// Source exposure: mixed (the pinned image listing; public symbol names, SYMBOLS(tesv-2013-map)).
 // Code origin: adapted from 0xc6c060 (reconstruction/unmapped/support/PairKeyMap_c6c060.cpp) and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing) and public symbol names.
+// Source exposure: mixed (the pinned image listing; public symbol names, SYMBOLS(tesv-2013-map)).
 // Code origin: adapted from 0xc6c060 (reconstruction/unmapped/support/PairKeyMap_c6c060.cpp) and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkMemoryAllocator: SYMBOLS(tesv-2013-map)
@@ -26,8 +26,11 @@ public:
         std::uint64_t words[3];  // 00
     };
 
+    // The slot a key starts its probe at.
     static std::uint32_t Hash(const Key& a_key, int a_mod) { return (static_cast<std::uint32_t>(a_key.first >> 4) * 0x9E3779B1u) & a_mod; }
+    // Whether the slot with this key is taken.
     static bool IsValid(const Key& a_key) { return a_key.first != ~std::uint64_t(0); }
+    // Whether two keys are the same pair.
     static bool Equal(const Key& a_lhs, const Key& a_rhs) { return a_lhs.first == a_rhs.first && a_lhs.second == a_rhs.second; }
 
     struct Element

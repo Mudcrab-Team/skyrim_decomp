@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_d085d0, Table: STANDIN GUESS(low)
 // GHashSetBase, GHashsetEntry, GlobalHashAllocator, PointerHash, Clear, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// a_memAddr, a_key, a_hashValue, a_newSize: GUESS(low)
 // GFxResource: GUESS(low) STANDIN; the key is taken to be a resource pointer because the matched clear function called here (0xd07a40) holds such a set
 #pragma once
 
