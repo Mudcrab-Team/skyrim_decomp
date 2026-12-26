@@ -7,3 +7,6 @@
 #include <cstddef>
 #include <ostream>
 #include <string>
+
+extern template std::basic_ostream<char, std::char_traits<char>>& std::_Insert_string<char, std::char_traits<char>, std::size_t>(
+    std::basic_ostream<char, std::char_traits<char>>&, const char* const, std::size_t);  // compared: 0xa7a870

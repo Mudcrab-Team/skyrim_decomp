@@ -5,3 +5,6 @@
 #pragma once
 
 #include <string>
+
+extern template std::basic_string<char, std::char_traits<char>, std::allocator<char>> std::operator+<char, std::char_traits<char>, std::allocator<char>>(
+    const char* const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>&&);  // compared: 0xa78c20
