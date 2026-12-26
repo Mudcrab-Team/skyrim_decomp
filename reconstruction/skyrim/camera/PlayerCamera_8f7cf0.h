@@ -1,5 +1,5 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations, CrashLogger PDB names and sibling sources through BSSoundHandle_164a40.h, AutoMemContext.h, BSTSmartPointer_194880.h, NiMatrix3_edd880.h, NiNode_1745e80.h, NiPSysMeshUpdateModifier_fa2290.h, TESCamera_558c80.h and ThirdPersonState_8fd210.h, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; members of the VATS, tween and dragon states as in the accepted headers VATSCameraState_8ffa20.h, TweenMenuCameraState_8ff2a0.h and DragonCameraState.h beside this one
+// Source exposure: mixed (the executable's run-time type information; community declarations, CrashLogger PDB names and sibling sources through BSSoundHandle_164a40.h, AutoMemContext.h, BSTSmartPointer_194880.h, NiMatrix3_edd880.h, NiNode_1745e80.h, NiPointer.h, NiPSysMeshUpdateModifier_fa2290.h, TESCamera_558c80.h and ThirdPersonState_8fd210.h, labelled there; the pinned image listing).
+// Code origin: written from the pinned image listing; members of the VATS, tween and dragon states as in the accepted headers VATSCameraState_8ffa20.h, TweenMenuCameraState_8ff2a0.h and DragonCameraState.h beside this one
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_4_f4.cpp:56 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // PlayerCamera, FirstPersonState, AutoVanityState, VATSCameraState, FreeCameraState, IronSightsState, FurnitureCameraState, PlayerCameraTransitionState, TweenMenuCameraState, HorseCameraState, BleedoutCameraState, DragonCameraState: EXE_RTTI STANDIN; each class says why it is declared here
@@ -9,6 +9,7 @@
 // translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, transitionFrom, transitionTo, horseRefHandle, horseCurrentDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState, applyOffsets, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458, Acquire, Release, NiAVObject, NiNode, NiMatrix3, TESCamera, SetState, BSTPoint2, BSTPoint3, x, y, g_zeroPoint2, BSTSmartPointer, get, _ptr, a_rhs, BSSoundHandle, AutoMemContext: from ThirdPersonState_8fd210.h, bscore/BSTSmartPointer_194880.h, gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h, gamebryo/nimain/NiNode_1745e80.h, gamebryo/nimain/NiMatrix3_edd880.h, TESCamera_558c80.h, bsaudio/BSSoundHandle_164a40.h and bscore/AutoMemContext.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // furnitureYaw, savedAutoVanityMode, togglePressed: GUESS(low); named as in the accepted FurnitureCameraState_8f6630.h and FirstPersonState_8f54b0.h beside this one
 // AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, old, a_camera, a_id, g_identityMatrix20ced98: GUESS(low)
 // unk6C, unk70, unk7C, unk80, unk84, unk88, unk89, unk8A, unk8B, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk3D, unk44, unk48, unk4C, unkF0, unkEC, unkF1, unkF4, unkF8, unkFC, unk104, unk10C, a_rhs: GUESS(low); offset, size and starting value observed in the constructor
@@ -23,6 +24,7 @@
 #include "../../bscore/BSTSmartPointer_194880.h"
 #include "../../gamebryo/nimain/NiMatrix3_edd880.h"
 #include "../../gamebryo/nimain/NiNode_1745e80.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../../gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h"
 #include "TESCamera_558c80.h"
 #include "ThirdPersonState_8fd210.h"
@@ -31,7 +33,7 @@ extern const NiMatrix3 g_identityMatrix20ced98;  // rva: 0x20ced98
 
 // Takes a share of another object; the share of the old one is dropped afterwards.
 template <class T, template <class> class RefManager>
-BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(T* a_rhs)
+inline BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(T* a_rhs)
 {
     if (a_rhs != _ptr) {
         T* const old = _ptr;
@@ -41,7 +43,7 @@ BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(T* a_r
     return *this;
 }
 
-// The view from the eyes. It starts with a position no real one can equal.
+// Presumably the view from the eyes. The first position is set to FLT_MAX in each component.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class FirstPersonState : public TESCameraState, public PlayerInputHandler
 {
@@ -89,7 +91,7 @@ public:
 };
 static_assert(sizeof(FirstPersonState) == 0x90, "FirstPersonState size");
 
-// Turns around the player when nothing is pressed for a while.
+// Presumably turns around the player when nothing is pressed for a while.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class AutoVanityState : public TESCameraState
 {
@@ -116,7 +118,7 @@ public:
 };
 static_assert(sizeof(VATSCameraState) == 0x38, "VATSCameraState size");
 
-// The free flying camera of the console.
+// Presumably the free flying camera of the console.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class FreeCameraState : public TESCameraState, public PlayerInputHandler
 {
@@ -151,7 +153,7 @@ public:
 };
 static_assert(sizeof(IronSightsState) == 0x28, "IronSightsState size");
 
-// Used while the player sits or works at a piece of furniture.
+// Presumably used while the player sits or works at a piece of furniture.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class FurnitureCameraState : public TESCameraState
 {
@@ -180,7 +182,7 @@ public:
 };
 static_assert(sizeof(FurnitureCameraState) == 0x40, "FurnitureCameraState size");
 
-// Leads from one state over to another.
+// Presumably leads from one state over to another.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class PlayerCameraTransitionState : public TESCameraState
 {
@@ -236,7 +238,7 @@ public:
 };
 static_assert(sizeof(HorseCameraState) == 0xF8, "HorseCameraState size");
 
-// Circles around the fallen player.
+// Presumably circles around the fallen player.
 // RULE-EXCEPTION: R1, no other header that declares this class has its constructor.
 class BleedoutCameraState : public ThirdPersonState
 {

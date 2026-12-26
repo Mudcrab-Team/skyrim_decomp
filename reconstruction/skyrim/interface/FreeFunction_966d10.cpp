@@ -10,7 +10,8 @@
 
 namespace
 {
-// Rounds to the nearest whole number; a half goes up.
+// Cuts off the fraction and adds one if it is at least a half. From zero upwards this rounds to the nearest whole
+// number; a negative value is only cut off towards zero.
 inline float RoundToWhole(float a_value)
 {
     const std::int32_t whole = static_cast<std::int32_t>(a_value);

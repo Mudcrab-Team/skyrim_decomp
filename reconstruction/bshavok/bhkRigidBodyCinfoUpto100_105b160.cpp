@@ -22,8 +22,7 @@ void bhkRigidBodyCinfoUpto100::Load(NiStream& a_stream)
     a_stream.iStr->ReadValue(gapByte);
     a_stream.iStr->ReadValue(gapByte);
     // the reader leaves the array alone; its accepted declaration has a placeholder type for it
-    // Function105ba80 is accepted with a placeholder for the type of the property array
-    Function105ba80(a_stream, reinterpret_cast<Properties105ba80&>(properties));
+    Function105ba80(a_stream, properties);
 
     // what every entity adds
     // NOTE: original reads the delay directly after the response type and the gap of one byte after it, although the

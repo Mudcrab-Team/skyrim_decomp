@@ -302,7 +302,7 @@ public:
     std::int32_t Function6af250();                                    // callee at 0x6af250; guess: a state query, 0 when nothing is under way
     void         ConstructorInitialize(bool abAddToProcessList);      // callee at 0x6af650
     float        GetActorValueModifier(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_value) const;  // callee at 0x6c5440
-    float        Function6c9f00();                                    // callee at 0x6c9f00; the damage resistance
+    float        Function6c9f00();                                    // callee at 0x6c9f00; presumably the damage resistance
     // guess: hands out the mount when the actor is on one; ten merged headers call it GetMount, which is the name of 0x6d32c0.
     bool         Function6d3890(NiPointer<Actor>& a_outMount);        // callee at 0x6d3890
     bool         HasCastableSpell(MagicSystem::CastingSource a_source);  // callee at 0x6d6d00; HasSelectedSpell in the merged unit of that address

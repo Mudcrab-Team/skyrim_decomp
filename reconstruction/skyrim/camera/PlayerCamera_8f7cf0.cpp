@@ -1,5 +1,5 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations, CrashLogger PDB names and sibling sources through BSSoundHandle_164a40.h, AutoMemContext.h, BSTSmartPointer_194880.h, NiMatrix3_edd880.h, NiNode_1745e80.h, NiPSysMeshUpdateModifier_fa2290.h, TESCamera_558c80.h and ThirdPersonState_8fd210.h, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (the executable's run-time type information; community declarations, CrashLogger PDB names and sibling sources through BSSoundHandle_164a40.h, AutoMemContext.h, BSTSmartPointer_194880.h, NiMatrix3_edd880.h, NiNode_1745e80.h, NiPointer.h, NiPSysMeshUpdateModifier_fa2290.h, TESCamera_558c80.h and ThirdPersonState_8fd210.h, labelled there; the pinned image listing).
+// Code origin: written from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8f7cf0 PlayerCamera::SetCameraRoot
 // CI hash: 0x8f7cf0 ?SetCameraRoot@PlayerCamera@@UEAAXPEAVNiNode@@@Z

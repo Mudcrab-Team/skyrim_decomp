@@ -37,7 +37,7 @@ extern const char kShoutPointsMember[];         // rva: 0x197dfe8
 extern const char kMaxShoutPointsMember[];      // rva: 0x197dff8
 extern const char kDragonSoulTextMember[];      // rva: 0x197e008
 
-// Whether the warmth of the player is shown.
+// Presumably says whether the warmth of the player is shown.
 bool Function9924d0();  // callee at 0x9924d0
 
 // The colour for a value, as a text: red when it is below its base with the damage counted in, green when it is above,
