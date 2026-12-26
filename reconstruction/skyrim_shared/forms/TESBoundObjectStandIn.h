@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm: declared and labelled in the included TESForm.h
 // TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object a reference points at and an inventory entry holds
-// Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41: GUESS(low); placeholders that keep IsMarker at its slot
+// Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placeholder name NG gives that slot
+// Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41: GUESS(low); placeholders that keep IsMarker at its slot
 // IsMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it on TESObject at slot 0x42
 #pragma once
 
-#include "TESForm.h"
+#include "../forms/TESForm.h"
 
 // This stand-in and the TESBoundObject of skyrim_shared/forms/TESBoundObject.h are still two models of one class:
 // that header declares its own TESObjectREFR and Actor stubs and other slots, so the two cannot be included together yet.

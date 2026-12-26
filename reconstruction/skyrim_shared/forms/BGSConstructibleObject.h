@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "TESForm.h"
-#include "TESContainer.h"
+#include "../forms/TESContainer.h"
 
 // BGSResetList: GUESS(low); embedded at 0x38; ResetList is tail-called by ClearData
 class BGSResetList

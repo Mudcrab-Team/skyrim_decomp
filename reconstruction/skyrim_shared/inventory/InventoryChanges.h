@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
@@ -95,6 +95,11 @@ public:
 
     // Function239600, a_item, a_filter: GUESS(low); the callee at RVA 0x239600 counts an object in the inventory, keeping the entries the filter accepts.
     std::int32_t Function239600(TESBoundObject* a_item, InventoryUtils::ItemFilter* a_filter);
+
+    // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); a_object: GUESS(low); the callee at RVA 0x2395c0, the count of an object in
+    // the inventory. Its callers use the whole 32-bit result; the unit inventory/InventoryChanges_2395c0.h, which defines it on
+    // its own copy of the class, declares a 16-bit one.
+    std::int32_t GetItemCount(TESBoundObject* a_object);
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 0x00
     TESObjectREFR*                     owner;      // 0x08

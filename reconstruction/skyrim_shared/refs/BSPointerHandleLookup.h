@@ -21,7 +21,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "BSHandleRefObject.h"
+#include "../refs/BSHandleRefObject.h"
 
 struct HandleEntry
 {

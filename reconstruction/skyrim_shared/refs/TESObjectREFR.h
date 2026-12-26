@@ -22,7 +22,7 @@
 #include "../forms/TESForm.h"
 #include "../forms/TESBoundObjectStandIn.h"
 #include "../forms/TESContainer.h"
-#include "BSHandleRefObject.h"
+#include "../refs/BSHandleRefObject.h"
 
 class BGSLocation;
 class TESObjectREFR;
@@ -302,11 +302,18 @@ public:
     // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the world space of the parent cell, null for interiors.
     TESWorldSpace* GetWorldSpace() const;
 
+    // Function2f3d30: GUESS(low); the callee at RVA 0x2f3d30, named as the merged unit refs/TESObjectREFR_2f3d30 names it; guess: the
+    // world space of an exterior reference, otherwise its cell.
+    TESForm* Function2f3d30() const;
+
     // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; the callee at RVA 0x22b2c0 (id 16039). NG
     // declares its own GetInventoryChanges without this parameter: HasQuestObject leaves the base
     // object's form type in the second argument register, and the allocation only matches when it
     // is passed, so it is declared as a parameter.
     InventoryChanges* GetInventoryChanges(FormType a_baseType) const;
+    // TESObjectREFR::GetInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same callee at RVA 0x22b2c0, declared
+    // as NG declares it, without parameters, for the callers that pass nothing in the second argument register.
+    InventoryChanges* GetInventoryChanges() const;
 
     // GetAllowPromoteToPersistent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RVA 0x2e4f80. Not virtual here: no vtable slot is known for it, and a new virtual would move the slots after it.
     bool GetAllowPromoteToPersistent() const;
