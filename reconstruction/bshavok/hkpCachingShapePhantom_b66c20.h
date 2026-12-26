@@ -6,7 +6,7 @@
 // hkpCollidable::shape, hkpCollidable::shapeKey, hkpCollidable::motion, hkpCollidable::parent, hkpCollidable::ownerOffset, hkpCollidable::type, hkpCollidable::collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollisionInput, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCachingShapePhantom::world, hkpCachingShapePhantom::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk18, unk21, unk50, details: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, unk10, unk18, unk21, unk50, details: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCachingShapePhantom (hkpShapePhantom, hkpPhantom, hkpWorldObject)
 #pragma once
 
@@ -61,6 +61,18 @@ public:
 class hkpCachingShapePhantom : public hkReferencedObject
 {
 public:
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
     virtual void UpdateShapeCollectionFilter();
 
     hkpWorld*                world;         // 010

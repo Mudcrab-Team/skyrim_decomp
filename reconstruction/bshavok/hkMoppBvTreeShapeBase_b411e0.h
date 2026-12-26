@@ -4,7 +4,7 @@
 // hkpMoppCode: EXE_RTTI
 // hkMoppBvTreeShapeBase: EXE_RTTI STANDIN; only what these functions need is declared
 // hkMoppBvTreeShapeBase::QueryAabb, hkMoppBvTreeShapeBase::code: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, hkpMoppObbVirtualMachine, out, unk08, unk10, unk18, high, unk2C, low, unk3C, code, unk48, unk4C, Unk01, unk20, unk30, codeInfo: GUESS(low); offsets and sizes are from the listing
+// unk00, hkpMoppObbVirtualMachine, out, unk08, unk10, unk18, high, unk2C, low, unk3C, code, unk48, unk4C, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, unk20, unk30, codeInfo: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpMoppCode (hkReferencedObject); hkMoppBvTreeShapeBase (hkpBvTreeShape)
 #pragma once
 
@@ -40,6 +40,15 @@ class hkMoppBvTreeShapeBase : public hkpShape
 {
 public:
     virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
     virtual void QueryAabb(const hkAabb& a_aabb, hkArray<std::uint32_t>& a_out) const;
 
     std::uint8_t       unk20[0x8];   // 20

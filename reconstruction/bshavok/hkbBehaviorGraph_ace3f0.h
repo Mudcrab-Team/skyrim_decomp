@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
-// GetInstance, RemoveClone, unk10, nodeToClone, cloneToNode, nodeToObject: GUESS(low); offsets and sizes are from the listing
+// RemoveClone, unk10, nodeToClone, cloneToNode, listenerToClone: GUESS(low); offsets and sizes are from the listing
 // CloneNode: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
@@ -22,5 +22,5 @@ public:
     std::uint8_t  unk10[0xD0];   // 10
     hkPointerMap* nodeToClone;   // E0
     hkPointerMap* cloneToNode;   // E8
-    hkPointerMap* nodeToObject;  // F0
+    hkPointerMap* listenerToClone;  // F0
 };
