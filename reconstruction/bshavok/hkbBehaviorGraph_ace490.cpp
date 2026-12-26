@@ -2,28 +2,28 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// 0xace490 hkbBehaviorGraph::GetInstance
-// CI hash: 0xace490 ?GetInstance@hkbBehaviorGraph@@QEAAPEAVhkReferencedObject@@PEAVhkbNode@@@Z
+// 0xace490 hkbBehaviorGraph::GetListener
+// CI hash: 0xace490 ?GetListener@hkbBehaviorGraph@@QEAAPEAVhkbStateListener@@PEAV2@@Z
 // Adapted bodies: none
 #include "hkbBehaviorGraph_ace490.h"
 
-// The object that a node keeps in this graph; it is made when it is asked for the first time. The caller becomes an owner.
-hkReferencedObject* hkbBehaviorGraph::GetInstance(hkbNode* a_node)
+// The copy of a state listener that belongs to this graph; it is made when it is asked for the first time. The caller becomes an owner.
+hkbStateListener* hkbBehaviorGraph::GetListener(hkbStateListener* a_listener)
 {
-    hkReferencedObject* object = nullptr;
-    if (nodeToObject) {
-        object = reinterpret_cast<hkReferencedObject*>(nodeToObject->GetWithDefault(KeyOf(a_node), 0));
+    hkbStateListener* clone = nullptr;
+    if (listenerToClone) {
+        clone = reinterpret_cast<hkbStateListener*>(listenerToClone->GetWithDefault(KeyOf(a_listener), 0));
     }
-    if (!object) {
-        object = a_node->Unk06();
-        if (!object) {
+    if (!clone) {
+        clone = a_listener->Clone();
+        if (!clone) {
             return nullptr;
         }
-        if (!nodeToObject) {
-            nodeToObject = new hkPointerMap();
+        if (!listenerToClone) {
+            listenerToClone = new hkPointerMap();
         }
-        nodeToObject->Insert(g_containerHeapAllocator, KeyOf(a_node), KeyOf(object));
+        listenerToClone->Insert(g_containerHeapAllocator, KeyOf(a_listener), KeyOf(clone));
     }
-    object->AddReference();
-    return object;
+    clone->AddReference();
+    return clone;
 }

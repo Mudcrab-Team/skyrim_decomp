@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkTempDetectAllocator: EXE_RTTI
-// hkCriticalSection, hkFixedMemoryAllocator, SmallAllocator, g_detectBuffer, g_detectSmallBuffer, lock, unk30, unk38, unk48, unk50, unk58, buffer, smallBuffer, unk80, unk90, unk98, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, table, count, mask: GUESS(low); offsets and sizes are from the listing
+// hkCriticalSection, hkFixedMemoryAllocator, SmallAllocator, g_detectBuffer, g_detectSmallBuffer, lock, unk30, unk38, unk48, unk50, unk58, buffer, smallBuffer, unk80, unk90, unk98, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, unk08, unk0C: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -29,9 +29,9 @@ class hkFixedMemoryAllocator
 public:
     hkFixedMemoryAllocator(void* a_memory, std::int32_t a_numBytes);  // callee at 0xc77b00
 
-    void*        table;  // 00
-    std::int32_t count;  // 08
-    std::int32_t mask;   // 0C
+    void*        unk00;  // 00
+    std::int32_t unk08;  // 08
+    std::int32_t unk0C;  // 0C
 };
 
 // Uses memory from outside.
@@ -40,9 +40,9 @@ class SmallAllocator
 public:
     SmallAllocator(void* a_memory, std::int32_t a_numBytes);  // callee at 0xc77a90
 
-    void*        table;  // 00
-    std::int32_t count;  // 08
-    std::int32_t mask;   // 0C
+    void*        unk00;  // 00
+    std::int32_t unk08;  // 08
+    std::int32_t unk0C;  // 0C
 };
 
 extern std::uint8_t g_detectBuffer[0x600];

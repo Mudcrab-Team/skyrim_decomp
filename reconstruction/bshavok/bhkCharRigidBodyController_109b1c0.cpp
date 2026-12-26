@@ -7,11 +7,10 @@
 // Adapted bodies: none
 #include "bhkCharRigidBodyController_109b1c0.h"
 
-// The world of the body is locked in the meantime.
+// The world of the body is locked in the meantime. As in the original, a missing character is only noticed after its body was used.
 void bhkCharRigidBodyController::SetLinearVelocityImpl(const hkVector4& a_velocity)
 {
-    hkpRigidBody*       body = character ? character->GetRigidBody() : nullptr;
-    WorldWriteLockGuard guard(body->world);
+    WorldWriteLockGuard guard(GetRigidBody()->world);
     if (character) {
         character->SetLinearVelocity(a_velocity, deltaTime);
     }

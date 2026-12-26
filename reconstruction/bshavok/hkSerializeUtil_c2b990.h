@@ -18,9 +18,10 @@ public:
     virtual hkBool IsOk() const;
 };
 
+// One value in a type of its own, like the other enumerations of the library.
 struct TagfileFormat
 {
-    TagfileFormat();
+    TagfileFormat() {}
 
     std::int32_t value;  // 0
 };

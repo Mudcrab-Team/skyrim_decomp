@@ -82,7 +82,8 @@ struct hkArray
         _size(0),
         _capacityAndFlags(kDontDeallocate)
     {}
-    // __forceinline: guess: a hot, small destructor that the library wants without a call
+    // __forceinline: the library takes its arrays apart in place in every destructor seen here, even with a loop over
+    // the elements (0xaf9970, 0xb3da40).
     __forceinline ~hkArray()
     {
         DestroyElements(_data, _size);
@@ -124,7 +125,7 @@ public:
         referenceCount(1)
     {}
 
-    // A counted object remembers the size of its block.
+    // Notes the size of the block in the object. The constructor then puts its own first value there.
     static void* operator new(std::size_t a_size)
     {
         auto* object = static_cast<hkReferencedObject*>(GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)));

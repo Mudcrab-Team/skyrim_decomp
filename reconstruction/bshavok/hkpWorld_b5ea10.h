@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintInstance::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FireConstraintRemoved, RemoveConstraintFromIsland: GUESS(low); offsets and sizes are from the listing
+// FireConstraintRemoved, RemoveConstraintFromIsland, RemoveAndTell: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -21,3 +21,15 @@ public:
 void FireConstraintRemoved(hkpWorld* a_world, hkpConstraintInstance* a_constraint);  // callee at 0xb6ab00
 void FireConstraintRemoved(hkpConstraintInstance* a_constraint);                     // callee at 0xb822b0
 void RemoveConstraintFromIsland(hkpConstraintInstance* a_constraint);                   // callee at 0xb82cc0
+
+// Tells the listeners, if that is wanted, then takes the constraint out.
+inline void RemoveAndTell(hkpWorld* a_world, hkpConstraintInstance* a_constraint, std::int32_t a_fireCallbacks)
+{
+    if (a_fireCallbacks) {
+        if (a_world->numConstraintListeners) {
+            FireConstraintRemoved(a_world, a_constraint);
+        }
+        FireConstraintRemoved(a_constraint);
+    }
+    RemoveConstraintFromIsland(a_constraint);
+}

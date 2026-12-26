@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpPhantom, hkpCharacterProxy, bhkCharacterController, bhkCharProxyController: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpCharacterObjectInteractionEvent, GetPhantom, FindTarget, Function1066f50, InteractionListener, OnInteraction, g_interactionListener, characterInteractionCallback, unk08, controller: GUESS(low); offsets and sizes are from the listing
+// hkpCharacterObjectInteractionEvent, GetPhantom, FindTarget, Function1066f50, InteractionListener, OnInteraction, Unk01, Unk02, Unk03, g_interactionListener, characterInteractionCallback, unk08, controller: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCharacterProxy (hkReferencedObject, hkpEntityListener, hkpPhantomListener); bhkCharacterController (NiRefObject, BSTEventSource<...>); bhkCharProxyController (hkpCharacterProxyListener, bhkCharacterController)
 #pragma once
 
@@ -38,6 +38,10 @@ extern InteractionListener* g_interactionListener;
 class bhkCharProxyController
 {
 public:
+    virtual ~bhkCharProxyController();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
     virtual void characterInteractionCallback(hkpCharacterProxy* a_proxy, hkpCharacterProxy* a_other, const hkpCharacterObjectInteractionEvent& a_event);
 
     std::uint8_t           unk08[0x8];  // 08

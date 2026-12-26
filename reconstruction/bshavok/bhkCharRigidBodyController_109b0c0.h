@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bhkWorld_109b0c0.h, hkpCharacterRigidBody_109aa20.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bhkWorld_109b0c0.h, hkpCharacterRigidBody_109aa20.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // hkpRigidBody, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
-// SetTransform, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, OwnerWriteLockGuard, world, isWrite, GetWorld, unk008, character: GUESS(low); offsets and sizes are from the listing
+// SetTransform, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, OwnerWriteLockGuard, world, isWrite, GetWorld, unk008, GetRigidBody, character: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpRigidBody (hkpEntity); bhkCharRigidBodyController (bhkCharacterController, hkpCharacterRigidBodyListener)
 #pragma once
 
@@ -67,6 +67,9 @@ public:
     virtual void Unk0E();
     virtual bhkWorld* GetWorld() const;
     void SetTransform(const void* a_transform);
+
+    // The body of the character, if there is one.
+    hkpRigidBody* GetRigidBody() const { return character ? character->GetRigidBody() : nullptr; }
 
     std::uint8_t           unk008[0x348];  // 008
     hkpCharacterRigidBody* character;      // 350

@@ -14,8 +14,9 @@ std::int32_t hkpExtendedMeshShape::CalcSizeForSpu(const CalcSizeForSpuInput& a_i
         const ShapesSubpart& subpart = shapesSubparts._data[i];
         for (std::int32_t j = 0; j < subpart.numChildShapes; j++) {
             const std::int32_t  size = subpart.childShapes[j]->CalcSizeForSpu(a_input, 0x100);
-            const std::uint32_t kind = subpart.unk5C & 0xC0FFFFFF;
-            const std::int32_t  limit = kind == 0 ? 0x200 : kind == 1 ? 0x1B0 : 0x180;
+            const std::uint32_t kind = subpart.offsetKind & ShapesSubpart::kOffsetMask;
+            // What a child may take depends on how it is placed.
+            const std::int32_t  limit = kind == ShapesSubpart::kOffsetNone ? 0x200 : kind == ShapesSubpart::kOffsetTranslation ? 0x1B0 : 0x180;
             if (size < 0 || size > limit) {
                 return -1;
             }

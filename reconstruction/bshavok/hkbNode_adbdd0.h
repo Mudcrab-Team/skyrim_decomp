@@ -1,32 +1,17 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there; locations in FO4, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbNode_ace3f0.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkTypeInfoRegistry, hkVtableClassRegistry, hkBuiltinTypeRegistry, hkbNode: EXE_RTTI STANDIN; only what these functions need is declared
-// hkbNode::name, hkbNode::cloneState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// hkbNode::variableBindingSet: CRASHLOGGER_PDB(59818@2026.10.24)
-// stringAndFlag, GetName, GetObjectSize, Unk01, Unk02, Unk03, FinishLoadedObject, GetClassFromVirtualInstance, GetLoadedObjectRegistry, Unk04, GetVtableClassRegistry, g_builtinTypeRegistry, MemCpy, unk18, unk40: GUESS(low); offsets and sizes are from the listing
+// SPDX-License-Identifier: CC0-1.0
+// hkTypeInfoRegistry, hkVtableClassRegistry, hkBuiltinTypeRegistry: EXE_RTTI STANDIN; only what these functions need is declared
+// GetName, GetObjectSize, Unk01, Unk02, Unk03, FinishLoadedObject, GetClassFromVirtualInstance, GetLoadedObjectRegistry, Unk04, GetVtableClassRegistry, g_builtinTypeRegistry, MemCpy: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
-// CloneNode: GUESS(low); offsets and sizes are from the listing
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:72536 resembles hkStringPtr::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Bases left out: hkTypeInfoRegistry (hkSingleton<...>); hkVtableClassRegistry (hkSingleton<...>); hkBuiltinTypeRegistry (hkSingleton<...>); hkbNode (hkbBindable)
+// Bases left out: hkTypeInfoRegistry (hkSingleton<...>); hkVtableClassRegistry (hkSingleton<...>); hkBuiltinTypeRegistry (hkSingleton<...>)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkbNode_ace3f0.h"
 #include "hkpCdBody_b3fce0.h"
-
-class hkStringPtr
-{
-public:
-    static void* operator new(std::size_t, void* a_place) { return a_place; }
-
-    hkStringPtr();                                     // callee at 0xaa76c0
-    hkStringPtr& operator=(const hkStringPtr& a_rhs);  // callee at 0xaa7820
-
-    const char* stringAndFlag;  // 0
-};
 
 class hkClass
 {
@@ -66,15 +51,3 @@ public:
 extern hkBuiltinTypeRegistry* g_builtinTypeRegistry;
 
 void MemCpy(void* a_to, const void* a_from, std::int32_t a_numBytes);  // callee at 0xaa5f70
-
-class hkbNode : public hkReferencedObject
-{
-public:
-    hkbNode* CloneNode();
-
-    hkReferencedObject* variableBindingSet;  // 10
-    std::uint8_t        unk18[0x20];         // 18
-    hkStringPtr         name;                // 38
-    std::uint8_t        unk40[0x2];          // 40
-    std::int8_t         cloneState;          // 42
-};

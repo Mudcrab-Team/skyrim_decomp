@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpExtendedMeshShape: EXE_RTTI STANDIN; only what these functions need is declared
-// CalcSizeForSpuInput, Unk01, Unk02, Unk03, Unk04, Unk05, CalcSizeForSpu, ShapesSubpart, unk00, childShapes, numChildShapes, unk34, unk5C, unk020, shapesSubparts: GUESS(low); offsets and sizes are from the listing
+// CalcSizeForSpuInput, Unk01, Unk02, Unk03, Unk04, Unk05, CalcSizeForSpu, ShapesSubpart, unk00, childShapes, numChildShapes, Offset, unk34, offsetKind, unk020, shapesSubparts: GUESS(low); offsets and sizes are from the listing
 // Shape: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpExtendedMeshShape (hkpShapeCollection)
 #pragma once
@@ -27,11 +27,18 @@ public:
 
 struct ShapesSubpart
 {
+    enum Offset : std::uint32_t
+    {
+        kOffsetNone = 0,
+        kOffsetTranslation = 1,
+        kOffsetMask = 0xC0FFFFFF
+    };
+
     std::uint8_t  unk00[0x28];     // 00
     Shape**       childShapes;     // 28
     std::int32_t  numChildShapes;  // 30
     std::uint8_t  unk34[0x28];     // 34
-    std::uint32_t unk5C;           // 5C
+    std::uint32_t offsetKind;      // 5C
 };
 
 class hkpExtendedMeshShape : public hkpShape

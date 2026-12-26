@@ -21,6 +21,8 @@ struct hkpCollisionInput;
 class hkpConstraintOwner : public hkReferencedObject
 {
 public:
+    virtual void Unk01();
+    virtual void Unk02();
     virtual void AddConstraint();
 
     void* unk10;  // 10

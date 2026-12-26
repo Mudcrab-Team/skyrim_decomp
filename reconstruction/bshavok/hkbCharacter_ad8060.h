@@ -3,13 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaSkeleton, hkbCharacterSetup, hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbCharacterSetup::animationSkeleton, hkbCharacter::setup, hkbCharacter::poseLocal, hkbCharacter::numPoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, bones, numBones, referencePose, numReferences, CopyMemoryBlock, AllocatePose, unk58, unk9C, ownsPose: GUESS(low); offsets and sizes are from the listing
+// hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk10, bones, numBones, referencePose, numReferences, MemCpy, AllocatePose, unk58, unk9C, ownsPose: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkReferencedObject_aac9a0.h"
+
+struct hkQsTransform
+{
+    float translation[4];  // 00
+    float rotation[4];     // 10
+    float scale[4];        // 20
+};
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -28,7 +37,7 @@ public:
     hkaSkeleton* animationSkeleton;  // 20
 };
 
-void CopyMemoryBlock(void* a_to, const void* a_from, std::int32_t a_numBytes);  // callee at 0xaa5f70
+void MemCpy(void* a_to, const void* a_from, std::int32_t a_numBytes);  // callee at 0xaa5f70
 
 class hkbCharacter : public hkReferencedObject
 {

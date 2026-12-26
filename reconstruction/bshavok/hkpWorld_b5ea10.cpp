@@ -7,28 +7,16 @@
 // Adapted bodies: none
 #include "hkpWorld_b5ea10.h"
 
-// The island may fall apart without the constraint. Tells the listeners, then takes the constraint out.
+// The island may fall apart without the constraint. Other operations are held back in the meantime.
 void hkpWorld::RemoveConstraintNow(hkpConstraintInstance* a_constraint, std::int32_t a_fireCallbacks)
 {
     hkpSimulationIsland* island = a_constraint->owner;
     island->splitCheckRequested = 1;
     if (criticalOperationsLockCount) {
-        if (a_fireCallbacks) {
-            if (numConstraintListeners) {
-                FireConstraintRemoved(this, a_constraint);
-            }
-            FireConstraintRemoved(a_constraint);
-        }
-        RemoveConstraintFromIsland(a_constraint);
+        RemoveAndTell(this, a_constraint, a_fireCallbacks);
     } else {
         criticalOperationsLockCount++;
-        if (a_fireCallbacks) {
-            if (numConstraintListeners) {
-                FireConstraintRemoved(this, a_constraint);
-            }
-            FireConstraintRemoved(a_constraint);
-        }
-        RemoveConstraintFromIsland(a_constraint);
+        RemoveAndTell(this, a_constraint, a_fireCallbacks);
         UnlockCriticalOperations();
     }
 }

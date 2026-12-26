@@ -15,7 +15,7 @@ struct AgentFunctions
 {
     using Function = void();
 
-    // No functions yet.
+    // NOTE: original quirk, only some of the pointers start out as null; the caller fills in the others.
     AgentFunctions() :
         unk70(false),
         unk71(false),

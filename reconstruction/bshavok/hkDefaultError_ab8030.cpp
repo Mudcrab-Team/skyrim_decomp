@@ -16,6 +16,7 @@ std::int32_t hkDefaultError::Message(MessageKind a_kind, std::int32_t a_id, cons
     if (!IsEnabled(a_id)) {
         return 0;
     }
+    // literal: OBSERVED; empty string
     const char* kind = "";
     hkBool      stackTrace(false);
     switch (a_kind) {

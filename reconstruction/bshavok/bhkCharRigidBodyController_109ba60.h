@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayBase, BSScrapArrayAllocator, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
-// BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::_size, hkpCollidable::collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArrayAllocatorFunctorBase, Allocate, Reallocate, Deallocate, Reserve, Free, heap, allocator, unk00, collisionFilterInfo, Function10687b0, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Function1098fa0, Function109ba60: GUESS(low); offsets and sizes are from the listing
+// BSTArrayAllocatorFunctorBase, Allocate, Reallocate, Deallocate, Reserve, Free, heap, allocator, unk00, Function10687b0, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Function1098fa0, Function109ba60: GUESS(low); offsets and sizes are from the listing
 // BSTArrayAllocatorFunctor, BSScrapArray: GUESS(low) STANDIN; only what these functions need is declared
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33 resembles BSScrapArray::BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkaAnimationControl_bf5d80.h, hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkaAnimationControl_bf5d80.h, hkaDefaultAnimationControlMapperData_bf6700.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
@@ -22,5 +22,6 @@ hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaDefaultAnimation
     unk98 = a_other.unk98;
     unk9C = a_other.unk9C;
     unkA0 = a_other.unkA0;
+    // NOTE: original quirk, the member mapper has no value yet, although SetMapper gives back the one it finds.
     SetMapper(a_other.GetMapper());
 }

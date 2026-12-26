@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xb658d0 hkpRagdollConstraintData::IsValid
-// CI hash: 0xb658d0 ?IsValid@hkpRagdollConstraintData@@QEBA?AUhkBool@@XZ
+// CI hash: 0xb658d0 ?IsValid@hkpRagdollConstraintData@@UEBA?AUhkBool@@XZ
 // Adapted bodies: none
 #include "hkpRagdollConstraintData_b658d0.h"
 

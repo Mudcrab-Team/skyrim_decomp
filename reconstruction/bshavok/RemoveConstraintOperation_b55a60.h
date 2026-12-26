@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpEntity, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, SetOwner, unk10, unk80, RemoveConstraintOperation, constraint: GUESS(low); offsets and sizes are from the listing
+// Type, type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, SetOwner, unk10, unk80, RemoveConstraintOperation, constraint: GUESS(low); offsets and sizes are from the listing
 // WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
@@ -15,9 +15,13 @@
 
 struct WorldOperation
 {
+    enum Type : std::uint8_t
+    {
+        kRemoveConstraint = 10
+    };
+
     std::uint8_t type;  // 00
 };
-
 
 class hkpEntity : public hkReferencedObject
 {

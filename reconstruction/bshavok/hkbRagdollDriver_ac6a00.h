@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_aac9a0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, hkbRagdollDriver: EXE_RTTI STANDIN; only what these functions need is declared
+// hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearAndDeallocate, FinishDestruction, elements, numElements, hashModulus, SetWorld, unk10, unk58, unk68, unk70, unk80, unkA0, lastPose, numLastPoseBones: GUESS(low); offsets and sizes are from the listing
 // PointerMap: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
@@ -10,6 +12,13 @@
 #include <cstdint>
 
 #include "hkReferencedObject_aac9a0.h"
+
+struct hkQsTransform
+{
+    float translation[4];  // 00
+    float rotation[4];     // 10
+    float scale[4];        // 20
+};
 
 class PointerMap
 {
