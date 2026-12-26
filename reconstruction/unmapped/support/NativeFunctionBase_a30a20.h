@@ -7,7 +7,10 @@
 // NativeFunctionBase_a30a20, ScriptType_a30a20, ScriptParameter_a30a20, ParameterTable_a30a20: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
-// ScriptRegistryContext, NativeMemoryContext, NativeMemoryContext::Slot, NativeMemoryContext::Current, NativeMemoryContext::Set, NativeMemoryContext::Leave, NativeMemoryContext::previous, Memory, SetReturnType: GUESS(low); the numbers are those the image stores, how the constructors are divided into such helpers is not visible in it
+// ScriptRegistryContext: GUESS(low); the number is the one the image stores
+// NativeMemoryContext, NativeMemoryContext::Slot, NativeMemoryContext::Current, NativeMemoryContext::Set, NativeMemoryContext::Leave, NativeMemoryContext::previous: GUESS(low); names chosen here
+// NativeFunctionBase_a30a20::Memory: GUESS(low); name chosen here
+// NativeFunctionBase_a30a20::SetReturnType: GUESS(low); name chosen here
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
 // Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
 // What the lists of native script commands share: the function classes with their constructors and the script types of their arguments.
@@ -88,10 +91,14 @@ namespace BSScript
 
         ~NativeMemoryContext() { Leave(); }
 
-        // Where the thread keeps its memory context, and the two ways to use that place.
+        // The place where the thread keeps its memory context.
         static std::uint32_t& Slot() { return g_memoryContext_tls_0x768; }
-        static std::uint32_t  Current() { return Slot(); }
-        static void           Set(std::uint32_t a_context) { Slot() = a_context; }
+
+        // The context that is in use now.
+        static std::uint32_t Current() { return Slot(); }
+
+        // Makes a_context the one in use.
+        static void Set(std::uint32_t a_context) { Slot() = a_context; }
 
         // Puts the former context back.
         void Leave() { Set(previous); }

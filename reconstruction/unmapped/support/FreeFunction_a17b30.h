@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a18b40.h, FreeFunction_a18b60.h, FreeFunction_a18b80.h, VPtrDispatch1.h, FreeFunction_a17ad0.h, FreeFunction_a18b50.h: labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
-// BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
+// BSScript::IVirtualMachine, BSTSmartPointer: from bsscript/IVirtualMachine.h, labelled there
 // Functiona18b40, Functiona18b60, Functiona18b80, Functiona17ad0, BGSKeyword, BGSLocation, BGSLocationRefType, NativeFunction0, NativeFunction1, NativeFunction2, kNativeRegistrationContext, Functiona18b50, AutoMemContext, context: from bsscript/FreeFunction_a18b40.h, bsscript/FreeFunction_a18b60.h, bsscript/FreeFunction_a18b80.h, unmapped/support/FreeFunction_a17ad0.h, unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a18b50.h, labelled there
 // RegisterLocationNatives: GUESS(low); named here after the script class whose functions it binds
 // a_vm, kGetKeywordDataName_199b458, kGetRefTypeAliveCountName_1850830, kGetRefTypeDeadCountName_1850818, kHasCommonParentName_199b468, kHasRefTypeName_1850558, kIsChildName_184ef70, kIsClearedName_199b478, kIsLoadedName_199b488, kSetClearedName_199b498, kSetKeywordDataName_199b4a8: GUESS(low); after the script class and function names the registration passes

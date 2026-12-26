@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, the CrashLogger PDB name of one native function and CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a300b0.h, FreeFunction_a300c0.h, FreeFunction_a300f0.h, VPtrDispatch1.h, FreeFunction_a2f5d0.h, FreeFunction_a300d0.h: labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
-// BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
+// BSScript::IVirtualMachine, BSTSmartPointer: from bsscript/IVirtualMachine.h, labelled there
 // Functiona300b0, Functiona300c0, Functiona300f0, Functiona300d0, mem_FormList_GetSize, BGSListForm, NativeFunction0, NativeFunction1, TESForm, kNativeRegistrationContext, AutoMemContext, context: from bsscript/FreeFunction_a300b0.h, bsscript/FreeFunction_a300c0.h, bsscript/FreeFunction_a300f0.h, unmapped/support/FreeFunction_a2f5d0.h, unmapped/support/FreeFunction_a300d0.h, unmapped/support/NativeFunctionBase_a30a20.h, labelled there
 // RegisterFormListNatives, a_vm, kAddFormName_19a2500, kFindName_18c8868, kGetAtName_19a2508, kGetSizeName_19a2510, kHasFormName_19a2518, kRemoveAddedFormName_19a2520, kRevertName_19a2530: GUESS(low); after the script class and function names the registration passes
 // FormListFind_a2f580, FormListRevert_a30100: GUESS(low); after the script class and function name each is registered under
