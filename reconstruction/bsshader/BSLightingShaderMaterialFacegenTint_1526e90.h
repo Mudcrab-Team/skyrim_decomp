@@ -33,7 +33,7 @@ SOFTWARE.
 class BSLightingShaderMaterialFacegenTint : public BSLightingShaderMaterialBase
 {
 public:
-    BSLightingShaderMaterialFacegenTint();
+    BSLightingShaderMaterialFacegenTint() : tint{} {}
     ~BSLightingShaderMaterialFacegenTint() override;
     BSShaderMaterial* Create() override;
     void CopyMembers(BSShaderMaterial*) override;

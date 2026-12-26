@@ -33,7 +33,7 @@ SOFTWARE.
 class BSLightingShaderMaterialHairTint : public BSLightingShaderMaterialBase
 {
 public:
-    BSLightingShaderMaterialHairTint();
+    BSLightingShaderMaterialHairTint() : tint(hairTintDefaults) {}
     ~BSLightingShaderMaterialHairTint() override;
     BSShaderMaterial* Create() override;
     void CopyMembers(BSShaderMaterial*) override;

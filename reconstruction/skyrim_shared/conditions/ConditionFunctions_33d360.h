@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except NiPoint3::Length, which follows CommonLibSSE-NG (Adapted bodies line); names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (found by the origin check after the unit was written; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetPathingTargetSpeed: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix

@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image, project slot layout, and CommonLibSSE-NG).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: partial layout follows the project TESObjectREFR header and the cited declarations.
+// Changed after the first version: Function2e6a70 takes an AliasFunctor, and its null check is in the helper ForEachAlias
 // TESObjectREFR: EXE_RTTI
 // TESForm, TESBoundObject, FormType, OBJ_REFR, NiPoint3, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges, BGSDecalGroup, BipedAnim, NiAVObject, BSFaceGenNiNode, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,6 +13,7 @@
 // Function166af0, Function16c9c0, Function16c9f0, Function16cb90, Function16a8a0, Function1675c0: GUESS(low)
 // Function2df5b0, Function2e3a80, Function2e3bf0, Function2e4950, Function2e4a20, Function2e4b10: GUESS(low)
 // Function2e6600, Function2e6a70, Function2e7b40, Function2ebcb0, Function2f39c0: GUESS(low)
+// AliasFunctor, a_functor: STANDIN GUESS(low); as in the merged ExtraDataList_172b80.h
 // Function2f6280, Function2ffa40, Function300250, Function3002f0, Function300310, Function300ed0: GUESS(low)
 // Function300ee0, Function301940, Function301bc0, Function302060: GUESS(low)
 
@@ -19,6 +21,7 @@
 
 #include <cstdint>
 
+class AliasFunctor;
 class BGSDecalGroup;
 class BipedAnim;
 class BSFaceGenNiNode;
@@ -59,7 +62,7 @@ class ExtraDataList
 {
 public:
     InventoryChanges* Function15eb00(TESObjectREFR* reference);
-    void Function172b80();
+    void Function172b80(AliasFunctor& a_functor) const;
     TESObjectREFR* Function170b50() const;
     BGSDecalGroup* Function166af0();
     float Function16c9c0() const;
@@ -231,7 +234,7 @@ public:
     bool Function2e4a20() const;
     bool Function2e4b10() const;
     bool Function2e6600() const;
-    void Function2e6a70();
+    void Function2e6a70(AliasFunctor& a_functor);
     TESObjectREFR* Function2e7b40() const;
     TESWorldSpace* Function2ebcb0() const;
     TESObjectREFR* Function2f39c0();

@@ -31,8 +31,8 @@ SOFTWARE.
 */
 #include "BSLightingShaderMaterialHairTint_15270a0.h"
 
-BSLightingShaderMaterialHairTint::BSLightingShaderMaterialHairTint() : tint(hairTintDefaults) {}
-
+// Makes a new material of this class with its default tint. The community header of this game declares Create
+// without const, while a Fallout 4 reconstruction has it const; the image does not show which one applies here.
 BSShaderMaterial* BSLightingShaderMaterialHairTint::Create()
 {
     return new BSLightingShaderMaterialHairTint;

@@ -10,7 +10,7 @@
 // 0x2e4b10 TESObjectREFR::Function2e4b10
 // 0x2e6600 TESObjectREFR::Function2e6600
 // 0x2e6a70 TESObjectREFR::Function2e6a70
-// CI hash: 0x2e6a70 ?Function2e6a70@TESObjectREFR@@QEAAXXZ
+// CI hash: 0x2e6a70 ?Function2e6a70@TESObjectREFR@@QEAAXAEAVAliasFunctor@@@Z
 // 0x2e7b40 TESObjectREFR::Function2e7b40
 // 0x2f39c0 TESObjectREFR::Function2f39c0
 // 0x2f9f50 TESObjectREFR::GetBiped
@@ -71,12 +71,19 @@ bool TESObjectREFR::Function2e6600() const
     return actor == nullptr;
 }
 
-void TESObjectREFR::Function2e6a70()
+// ForEachAlias: GUESS(low)
+// Runs the functor over the alias instances of a list, when there is a list.
+static inline void ForEachAlias(const ExtraDataList* a_list, AliasFunctor& a_functor)
 {
-    auto* list = &extraList;
-    if (list) {
-        return list->Function172b80();
+    if (a_list) {
+        a_list->Function172b80(a_functor);
     }
+}
+
+// Runs the functor over the alias instances of this reference.
+void TESObjectREFR::Function2e6a70(AliasFunctor& a_functor)
+{
+    ForEachAlias(&extraList, a_functor);
 }
 
 TESObjectREFR* TESObjectREFR::Function2e7b40() const
