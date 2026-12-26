@@ -10,42 +10,42 @@
 // The packer of the shouts that GetEquippedShout returns: the instance that is matched at 0xa0ad90. It is compared in its own unit, not here.
 template BSScript::Variable BSScript::PackObject<TESShout>(TESShout* a_src, BSScript::IVirtualMachine& a_vm);
 
-// Whether the actor is down and bleeding out. It is compared in its own unit, not here.
+// Whether the actor is down and bleeding out, as an essential actor or not. It is compared in its own unit, not here.
 bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
 {
-    const std::uint32_t state = a_self->actorState.actorState1.lifeState;
-    return state == 8 || state == 7;
+    const ACTOR_LIFE_STATE state = static_cast<ACTOR_LIFE_STATE>(a_self->actorState.actorState1.lifeState);
+    return state == kBleedout || state == kEssentialDown;
 }
 
 // How far the actor is with sitting down or standing up. It is compared in its own unit, not here.
-std::uint32_t ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+SitState ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
 {
-    switch (a_self->actorState.actorState1.sitSleepState) {
-    case 1:
-    case 2:
-        return 2;
-    case 3:
-        return 3;
-    case 4:
-        return 4;
+    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
+    case kWantToSit:
+    case kWaitingForSitAnim:
+        return SitState::kPending;
+    case kIsSitting:
+        return SitState::kYes;
+    case kWantToStand:
+        return SitState::kLeaving;
     default:
-        return 0;
+        return SitState::kNo;
     }
 }
 
 // How far the actor is with going to sleep or waking up. It is compared in its own unit, not here.
-std::uint32_t ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+SleepState ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
 {
-    switch (a_self->actorState.actorState1.sitSleepState) {
-    case 5:
-    case 6:
-        return 2;
-    case 7:
-        return 3;
-    case 8:
-        return 4;
+    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
+    case kWantToSleep:
+    case kWaitingForSleepAnim:
+        return SleepState::kPending;
+    case kIsSleeping:
+        return SleepState::kYes;
+    case kWantToWake:
+        return SleepState::kLeaving;
     default:
-        return 0;
+        return SleepState::kNo;
     }
 }
 

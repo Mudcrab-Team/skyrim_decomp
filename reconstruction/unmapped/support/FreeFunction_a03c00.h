@@ -37,6 +37,44 @@
 #include "unmapped/wrappers/FreeFunction_a0d8e0.h"
 #include "unmapped/wrappers/FreeFunction_a0d900.h"
 
+// What the life bits of a character say; only the two ways of lying down are named here.
+enum ACTOR_LIFE_STATE
+{
+    kEssentialDown = 7,
+    kBleedout = 8
+};
+
+// How far a character is with sitting or sleeping.
+enum SIT_SLEEP_STATE
+{
+    kWantToSit = 1,
+    kWaitingForSitAnim = 2,
+    kIsSitting = 3,
+    kWantToStand = 4,
+    kWantToSleep = 5,
+    kWaitingForSleepAnim = 6,
+    kIsSleeping = 7,
+    kWantToWake = 8
+};
+
+// What a script is told about sitting.
+enum class SitState : std::uint32_t
+{
+    kNo = 0,
+    kPending = 2,
+    kYes = 3,
+    kLeaving = 4
+};
+
+// What a script is told about sleeping.
+enum class SleepState : std::uint32_t
+{
+    kNo = 0,
+    kPending = 2,
+    kYes = 3,
+    kLeaving = 4
+};
+
 // The names scripts know the class and its functions by.
 extern const char kAddPerkName_184f040[];
 extern const char kAddShoutName_18507d0[];
@@ -258,8 +296,8 @@ void ActorGetLightLevel_a0d550();
 void ActorGetLowestRelationshipRank_a00bd0();
 void ActorGetPlayerControls_a00c10();
 void ActorGetRelationshipRank_a01190();
-std::uint32_t ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
-std::uint32_t ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
+SitState ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
+SleepState ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
 void ActorGetVoiceRecoveryTime_a0d580();
 void ActorGetWarmthRating_a00c50();
 void ActorHasAssociation_a00c60();
