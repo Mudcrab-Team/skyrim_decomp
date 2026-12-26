@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PackageCreator: EXE_RTTI; derives from IFormFactory
 // PackageCreator::CreateImpl: CRASHLOGGER_PDB(59818@2026.10.24); slot 1 of IFormFactory, which has the same name in the community header
+// IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots PackageCreator overrides
 // TESPackage, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk1B, unk20, a_size, kPackageFormType, UnregisterFormFactory: GUESS(low)
+// unk08, unk1B, unk20, a_size, kPackageFormType, RegisterFormFactory, UnregisterFormFactory: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -47,6 +47,8 @@ class PackageCreator : public IFormFactory
 public:
     static constexpr unsigned char kPackageFormType = 79;
 
+    // Enters the factory in the table of form factories.
+    PackageCreator() { RegisterFormFactory(kPackageFormType, this); }
     // Takes this factory out of the table of form factories.
     ~PackageCreator() override { UnregisterFormFactory(kPackageFormType); }  // 00
     TESForm* CreateImpl() override;                                          // 01

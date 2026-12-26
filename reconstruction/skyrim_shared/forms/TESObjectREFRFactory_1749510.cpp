@@ -3,10 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // g_referenceFactory, g_actorValueFactory, g_packageCreator: GUESS(low)
+// 0x1ba20 g_referenceFactory
+// CI hash: 0x1ba20 ??__Eg_referenceFactory@@YAXXZ
 // 0x1749510 g_referenceFactory (teardown)
 // CI hash: 0x1749510 ??__Fg_referenceFactory@@YAXXZ
+// 0x818c0 g_actorValueFactory
+// CI hash: 0x818c0 ??__Eg_actorValueFactory@@YAXXZ
 // 0x178adc0 g_actorValueFactory (teardown)
 // CI hash: 0x178adc0 ??__Fg_actorValueFactory@@YAXXZ
+// 0x87130 g_packageCreator
+// CI hash: 0x87130 ??__Eg_packageCreator@@YAXXZ
 // 0x178ce70 g_packageCreator (teardown)
 // CI hash: 0x178ce70 ??__Fg_packageCreator@@YAXXZ
 #include "TESObjectREFRFactory_1749510.h"
