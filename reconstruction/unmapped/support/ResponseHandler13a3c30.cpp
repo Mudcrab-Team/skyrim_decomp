@@ -1,6 +1,6 @@
-// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it).
-// Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
+// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; labelled there: unmapped/support/ResponseHandler135d910.h, unmapped/support/ResponseHandler13a2f20.h).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: ResponseHandler13a3c30::ReadResponse, from 0x135d910 (ResponseHandler135d910::ReadResponse).
 // 0x13a3c30 ResponseHandler13a3c30::ReadResponse

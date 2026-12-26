@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers, labelled there).
-// Code origin: reconstruction written from the pinned image listing, adapted from 0x13cfe50 (unmapped/support/CombinedEntitlementsListRequest_13cfe50.cpp).
+// Source exposure: mixed (the pinned image listing; the declarations of the included headers, labelled there: unmapped/support/ReplyRequest.h, unmapped/support/ResponseHandler139d820.h).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: reconstruction written from the pinned image listing, adapted from 0x13cfe50 (unmapped/support/CombinedEntitlementsListRequest_13cfe50.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x139fb30 BalanceListRequest_139fb30::Read
 // CI hash: 0x139fb30 ?Read@BalanceListRequest_139fb30@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z

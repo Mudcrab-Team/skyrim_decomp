@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers, labelled there).
-// Code origin: reconstruction written from the pinned image listing, adapted from 0x13cfe50 (unmapped/support/CombinedEntitlementsListRequest_13cfe50.cpp).
+// Source exposure: mixed (the pinned image listing; the declarations of the included headers, labelled there: unmapped/support/ReplyRequest.h, unmapped/support/ResponseHandler139d820.h).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: reconstruction written from the pinned image listing, adapted from 0x13cfe50 (unmapped/support/CombinedEntitlementsListRequest_13cfe50.cpp).
 // BalanceListRequest_139fb30: GUESS(low) STANDIN; after the name of its converter in the messages
 // BalanceList_139fb30, ReadList_139e130, BalanceConverter_139e130, Function139e510, Function139fec0, Text_1b01708: GUESS(low) STANDIN; original names are unknown
 // Balance139d820, ParseBalance_14073a0: from unmapped/support/ResponseHandler139d820.h, labelled there
