@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc2f990 GskAgentUtil::Destroy
-// CI hash: 0xc2f990 ?Destroy@GskAgentUtil@@SAPEAXPEAUAgentEntry@@PEAUGskAgentData@@PEBX2@Z
+// CI hash: 0xc2f990 ?Destroy@GskAgentUtil@@SAPEAXPEAUAgentEntry@@PEAUGskAgentData@@PEAX2@Z
 // Adapted bodies: none
 #include "GskAgentUtil_c2f990.h"
 
