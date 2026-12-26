@@ -8,7 +8,7 @@
 // 0x18f8 StringLengthWorkerWide
 // 0x1930 StringLengthWorkerNarrow
 // 0x1968 StringLengthWide
-// 0x228c StringLengthNarrow
+// 0x228c CheckTextBuffer
 // 0x22e0 StringCbPrintfA
 #include "FreeFunction_1884.h"
 
@@ -96,7 +96,7 @@ long StringLengthWide(const wchar_t* a_text, std::size_t a_max, std::size_t* a_l
 }
 
 // Checks the size of a buffer against a_limit and, if the caller wants it, measures the text in it.
-long StringLengthNarrow(const char* a_text, std::size_t a_size, std::size_t* a_length, std::size_t a_limit)
+long CheckTextBuffer(const char* a_text, std::size_t a_size, std::size_t* a_length, std::size_t a_limit)
 {
     long result = 0;
     if (a_size == 0 || a_size > a_limit) {

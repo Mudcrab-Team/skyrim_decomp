@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // XAPOBaseWaveHlpNameSpace and its IsValidExtensibleWaveFormat, IsValidXWMAWaveFormat, IsValidXmaWaveFormat, IsValidPcmWaveFormat, CompareMemoryOffset, TagFromWaveFormat, WaveFormatInitialize: CRASHLOGGER_PDB(59818@2026.10.24)
 // GUID, tWAVEFORMATEX, WAVEFORMATEXTENSIBLE and their members: CRASHLOGGER_PDB(59818@2026.10.24)
-// CountBits32, CountBits16, CountChannels, DefaultChannelMask, WaveFormatSize, SubformatFromWaveFormat, the ADPCM and XMA types with their members, the enumerators and data names: GUESS(medium)
+// CountBits32, CountBits16, CountChannels, DefaultChannelMask, WaveFormatSize, SubformatFromWaveFormat, FormatIdFromTag, FormatTag and its enumerators, AdpcmCoefficients, AdpcmWaveFormat and their members, the data names: GUESS(medium)
+// XmaStream, XmaWaveFormat and their members: GUESS(low)
 // This compiler is C++03, so the layouts are checked with array types instead of static_assert.
 #pragma once
 
@@ -64,24 +65,25 @@ struct AdpcmWaveFormat {
 };
 #pragma pack(pop)
 
+// One stream of an XMA format. Only the named members are read here; their names are guesses from the checks.
 struct XmaStream {
-    unsigned int bytesPerSecond;
-    unsigned int sampleRate;
-    unsigned int loopStart;
-    unsigned int loopEnd;
-    unsigned char subframeData;
+    unsigned int unk00;
+    unsigned int sampleRate;  // not zero, and the same in every stream
+    unsigned int unk08;
+    unsigned int unk0C;
+    unsigned char packedSettings;  // two 4-bit values, each checked against a limit
     unsigned char channels;
     unsigned short channelMask;
 };
 
-// The XMA format has its own header; only the tag is shared with WaveFormat.
+// The XMA format has its own header; only the tag is shared with tWAVEFORMATEX.
 struct XmaWaveFormat {
     unsigned short tag;
     unsigned short bitsPerSample;
-    unsigned short options;
-    unsigned short largestSkip;
+    unsigned short unk04;
+    unsigned short unk06;
     unsigned short streamCount;
-    unsigned char loopCount;
+    unsigned char unk0A;
     unsigned char version;
     XmaStream streams[1];  // streamCount entries
 };

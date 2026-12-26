@@ -113,10 +113,10 @@ int IsValidXmaWaveFormat(const tWAVEFORMATEX* a_format)
             if (stream.sampleRate != sampleRate) {
                 valid = 0;
             }
-            if ((stream.subframeData & 0x0F) > 4) {
+            if ((stream.packedSettings & 0x0F) > 4) {
                 valid = 0;
             }
-            if ((stream.subframeData & 0xF0) > 0x30) {
+            if ((stream.packedSettings & 0xF0) > 0x30) {
                 valid = 0;
             }
             if (stream.channels != 1 && stream.channels != 2) {

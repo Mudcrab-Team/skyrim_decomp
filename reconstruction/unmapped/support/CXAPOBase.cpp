@@ -7,7 +7,7 @@
 #include "CXAPOBase.h"
 
 // Starts unlocked, without mix coefficients, and with one reference. The merged function at 0x1258 resets the mix
-// fields to the same values.
+// fields to the same values. Format type 7 is the one LockForProcess at 0x2cf0 stores for a source that is not PCM.
 CXAPOBase::CXAPOBase(const XAPO_REGISTRATION_PROPERTIES* a_registrationProperties)
     : registrationProperties(a_registrationProperties)
     , fnMatrixMixFunction(NULL)
