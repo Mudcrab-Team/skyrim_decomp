@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkPoseArray: EXE_RTTI
-// a_stream, a_string, BoneTransform, translation, rotation, scale, SaveBoneTransform, a_transform, BonePose, transforms, capacity, unk0C, boneCount, unk14, bones, poseCount, unk24, poses, BonePose::count: GUESS(low)
+// SaveFixedString, a_stream, a_string, BoneTransform, translation, rotation, scale, SaveBoneTransform, a_transform, BonePose, transforms, capacity, unk0C, boneCount, unk14, bones, poseCount, unk24, poses, BonePose::count: GUESS(low)
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"
 
-// Writes the name of a bone to the stream.
+// Writes the name of a bone to the stream. The accepted NiStream_ee4a50.cpp has the callee as a member that writes a link; other code shares its address.
 void SaveFixedString(NiStream& a_stream, const BSFixedString& a_string);  // callee at 0xee4a50
 
 struct BoneTransform

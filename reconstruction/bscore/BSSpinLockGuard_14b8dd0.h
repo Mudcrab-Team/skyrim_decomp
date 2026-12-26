@@ -51,6 +51,7 @@ public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
     ~BSSpinLockGuard()
     {
+        // NOTE: original tests the pointer although it always has one.
         if (lock) {
             lock->Unlock();
         }

@@ -4,7 +4,7 @@
 // BSTask, IOTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, IOManager: EXE_RTTI
 // BSResource, IEntryDB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessStateMachine, refCount, pendingCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk18, unk40, kInactive, kQueued, kUnk2, kClaimed, kLoading, kCancelled, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, key, TryChangeState, a_state, a_from, a_to, changed, _InterlockedCompareExchange, DoOnNotify, DoOnFinalize, IsCancelled, OnTaskFinished, a_task, g_ioManager: GUESS(low)
+// unk18, unk40, kInactive, kQueued, kUnk2, kClaimed, kLoading, kCancelled, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, key, TryChangeState, a_state, a_from, a_to, changed, _InterlockedCompareExchange, DoOnNotify, DoOnFinalize, Functionfc7a50, OnTaskFinished, a_task, g_ioManager: GUESS(low)
 // threadDepthMarker, parent, children, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)
 // State, kFinished, state, unk1C, unk30, unk34: GUESS(low)
 #pragma once
@@ -102,7 +102,7 @@ class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEn
 public:
     bool DoOnNotify() override;  // 01 of the second table, compared: 0xfc8540
 
-    bool IsCancelled() const;  // callee at 0xfc7a50
+    bool Functionfc7a50() const;  // callee at 0xfc7a50; true when unk30 is 1
 
     std::uint8_t  unk40[0x10];  // 40
     std::uint32_t pendingCount;  // 50
@@ -114,7 +114,8 @@ static_assert(offsetof(BSQueuedResourceCollectionBase, pendingCount) == 0x50, "B
 class IOManager
 {
 public:
-    void OnTaskFinished(BSTask* a_task);  // callee at 0xfc2d40
+    // The accepted IOManager_fc2d40.cpp declares the argument as an entry that holds the task; here the task itself is handed over.
+    bool OnTaskFinished(BSTask* a_task);  // callee at 0xfc2d40; true when the task was taken out
 };
 
 extern IOManager* g_ioManager;

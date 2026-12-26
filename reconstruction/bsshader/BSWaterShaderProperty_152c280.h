@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling decompilation code, names from a sibling symbol file through NiStream_ee3980.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScrapHeap, a_size, a_alignment, a_mem, BSShaderMaterial, BSWaterShaderMaterial, BSShaderProperty, a_stream, a_material, material, BSWaterShaderProperty, waterFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScrapHeap, Allocate, Deallocate, a_size, a_alignment, a_mem, BSShaderMaterial, BSWaterShaderMaterial, BSShaderProperty, a_stream, a_material, material, BSWaterShaderProperty, waterFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk80, a_manager, a_unk, a_heap, LoadMaterialBinary, LinkMaterial, a_makeOwn, unk10, operator new, operator delete: GUESS(low)
 // NiSourceTexture, refCount, texCoordOffset, texCoordScale, staticReflectionTexture, normalTexture1, normalTexture2, normalTexture3, normalTexture4, shallowWaterColor, sunSparklePower, deepWaterColor, reflectionColor, sunSpecularPower, reflectionAmount, alpha, refractionMagnitude, specularPower, noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, depthProperties, uvScaleA, amplitudeA, displacementDampener, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

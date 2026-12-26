@@ -6,6 +6,9 @@
 
 #include "bssystem/NiStream_ee3980.h"
 
+// The accepted units BSStream_ee5310.cpp and BSStream_ee4af0.cpp have the two callees as members of a partial stream class;
+// here they take the NiStream that the other units of this area use.
+
 // Reads a link id from the input stream and gives the loaded object it stands for.
 NiObject* ResolveLinkID(NiStream& a_stream);  // callee at 0xee5310
 

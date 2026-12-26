@@ -51,6 +51,7 @@ namespace BGSWaterCollisionManager
         std::uint64_t                    unk30;          // 30
         std::uint64_t                    unk38;          // 38
     };
+    // CrashLogger has one more pointer at 0x40; the allocation of bshkAutoWater in the image leaves no room for it.
     static_assert(sizeof(BGSWaterUpdateI) == 0x40, "BGSWaterUpdateI size");
 
     // A box in which things float on water.

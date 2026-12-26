@@ -14,7 +14,7 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
 {
     const std::uint32_t before = state;
     bool                keep = false;
-    if (!IsCancelled() && before <= kQueued && TryChangeState(state, before, kClaimed)) {
+    if (!Functionfc7a50() && before <= kQueued && TryChangeState(state, before, kClaimed)) {
         _mm_mfence();  // full fence before the resources are read
         std::uint32_t after;
         const std::int32_t waiting = Slot11();

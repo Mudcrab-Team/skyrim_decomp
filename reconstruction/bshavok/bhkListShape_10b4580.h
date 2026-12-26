@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, ChildInfo::shape, collisionFilterInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LinkShape, a_shape, AdjustShapeRefCount, Retain, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
+// LinkShape, a_shape, AdjustShapeRefCount, Retain, Release, count, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
 #pragma once
 
 #include "bhkShapeCinfo.h"
 
+// The two functions below have placeholder owners in the accepted units that hold them (LeafForward1082d50, FreeFunction_1082f90).
 // The part of a shape's link step that all shape wrappers share.
 void LinkShape(bhkShape& a_shape, NiStream& a_stream);  // callee at 0x1082d50
 

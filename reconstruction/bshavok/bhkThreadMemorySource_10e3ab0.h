@@ -38,6 +38,7 @@ public:
     explicit CriticalSectionGuard(CriticalSection& a_section) : section(&a_section) { EnterCriticalSection(section); }
     ~CriticalSectionGuard()
     {
+        // NOTE: original tests the pointer although it always has one.
         if (section) {
             LeaveCriticalSection(section);
         }
@@ -74,7 +75,7 @@ private:
     void FreeToRow(Row* a_row, void* a_block) noexcept;  // callee at 0x10e3910; noexcept: no unwind state covers its calls
     void FreeLargeBlock(void* a_block);              // callee at 0x10e3850
 
-    // The place of a block size in each of the two index tables.
+    // The place of a block size in each of the two index tables. NOTE: original rounds up here although Free has already done so.
     static std::int32_t SmallSizeUnits(std::uint64_t a_size) { return static_cast<std::int32_t>((a_size + kAlignment - 1) / kAlignment); }
     static std::int32_t LargeSizeUnits(std::uint64_t a_size) { return static_cast<std::int32_t>((a_size - 1) / 1024); }
 

@@ -23,6 +23,7 @@ inline float NiASin(float a_value)
 {
     constexpr float kHalfPi = 1.57079632679f;
     if (a_value > -1.0f) {
+        // NOTE: original has the negated test; a_value < 1.0f gives another branch.
         if (!(a_value >= 1.0f)) {
             return std::asin(a_value);
         }

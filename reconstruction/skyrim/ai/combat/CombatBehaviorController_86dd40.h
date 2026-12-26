@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_b_f4.cpp:341 (similar body: BSTArray::RemoveAt, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // CombatBehaviorController, CombatController, BSTArrayBase, a_data, a_count, capacity, BSTArray, combatController, size, data, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatBehaviorThread, currentNode, controller, defaultThread, activeThreads, queued, nextThreadID, Abort, UpdateThread: CRASHLOGGER_PDB(59818@2026.10.24)
-// Flags, flags, Update, unk140, unk28, kWaiting, kUnk1, unk000, unk151, unk160, g_currentThread_tls_0x6a0, MoveItems, a_to, a_from, a_itemSize, BSTArrayStorage, kNoIndex, Push, a_element, Pop, element, Find, index, current, RemoveAt, a_index, elements, a_thread: GUESS(low)
+// Flags, flags, Update, unk140, unk28, kWaiting, kUnk1, unk000, unk154, unk160, g_currentThread_tls_0x6a0, MoveItems, a_to, a_from, a_itemSize, BSTArrayStorage, kNoIndex, Push, a_element, Pop, element, Find, index, current, RemoveAt, a_index, elements, a_thread: GUESS(low)
 // CombatBehaviorThread::~CombatBehaviorThread: CrashLogger has the callee as the constructor; the caller frees the object right after it
 #pragma once
 
@@ -18,7 +18,7 @@ class CombatController;
 class CombatBehaviorThread
 {
 public:
-    enum Flags : std::uint8_t
+    enum Flags : std::uint32_t
     {
         kWaiting = 1 << 0,
         kUnk1 = 1 << 1
@@ -32,8 +32,8 @@ public:
     std::uint8_t              unk000[0x138];  // 000
     void*                     currentNode;    // 138
     std::uint8_t              unk140[0x10];   // 140
-    std::uint8_t              flags;          // 150
-    std::uint8_t              unk151[0x7];    // 151
+    std::uint32_t             flags;          // 150
+    std::uint32_t             unk154;         // 154
     CombatBehaviorController* controller;     // 158
     std::uint8_t              unk160[0x38];   // 160
 };

@@ -4,7 +4,7 @@
 // bhkWorld, hkpWorld, ahkpWorld, hkpCharacterProxy, bhkRefObject, SetReferencedObject, a_object, AdjustRefCount, a_increment, referencedObject, bhkSerializable, GetWorld1, GetWorld2, a_world, GetPosition, a_position, oldDisplacement, bhkCharacterProxy, position, hkpShapePhantom, bhkShapePhantom, bhkCharacterController, GetPositionImpl, a_applyCenterOffset, SetPositionImpl, a_forceWarp, hkpCharacterProxyListener, bhkCharProxyController, proxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // userData, size: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWorld: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// g_zeroVector, cinfo, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, unk000, WorldLockMode, kRead, kWrite, a_mode, WorldLock, mode, world, ProxyManifold, capacityAndFlags, SetPosition, GetManifold, unk00, character, lock, unk20, rotation, GetShapePhantom, unk010, centerOffset, unk0D0, unk08, phantom: GUESS(low)
+// ProxyManifold::data, g_zeroVector, cinfo, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, unk000, WorldLockMode, kRead, kWrite, a_mode, WorldLock, mode, world, ProxyManifold, capacityAndFlags, SetPosition, GetManifold, unk00, character, lock, unk20, rotation, GetShapePhantom, unk010, centerOffset, unk0D0, unk08, phantom: GUESS(low)
 #pragma once
 
 #include "bshavok/hkVector4.h"

@@ -37,9 +37,9 @@ class hkBufferedStreamReader : public hkStreamReader
 public:
     std::int32_t read(void* a_buffer, std::int32_t a_numBytes) override;  // 04
     std::int32_t skip(std::int32_t a_numBytes) override;                  // 05
-    virtual std::int32_t FillBuffer(std::int32_t a_wanted);               // 0C, returns non-zero when no more data came
+    virtual std::int32_t FillBuffer(std::int32_t a_wanted);               // 0C, returns 1 when the stream is not good or gave nothing of what was asked, else 0
 
-    void Functionaac6b0();  // callee at 0xaac6b0
+    void Functionaac6b0();  // callee at 0xaac6b0, called before the buffer is filled
 
     hkStreamReader* m_stream;   // 10
     char*           m_buffer;   // 18
