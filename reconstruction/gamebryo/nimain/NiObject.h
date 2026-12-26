@@ -8,6 +8,7 @@
 // Adapted code: the inline bodies of AsNode through AsBhkLimitedHingeConstraint (slots 03 to 16, each returning nullptr) are taken from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiObject.h under its MIT licence. The body of NiObject::IsEqual in NiObject.cpp is adapted from NG b93280e src/RE/N/NiObject.cpp under the same licence, with NiRTTI's name read through its member instead of NG's GetName(). The NiRefObject constructor follows the logic of NG src/RE/N/NiRefObject.cpp, written here with a compiler intrinsic and a counter named by guess. CreateClone, StreamCanSkip and GetGroup are single-statement bodies (return this, false, nullptr) that necessarily coincide with NG's inline declarations.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice is the SPDX line below, with its full text in licenses/CommonLibSSE-NG.txt.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // NiObject, NiRefObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
 
