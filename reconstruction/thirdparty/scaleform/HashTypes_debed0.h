@@ -10,8 +10,7 @@
 #include "GHashSetBase.h"
 #include "Key_de78e0.h"
 
-// The hash of this key is instantiated in Key_de78e0.cpp; this table calls that copy.
-// noinline: the target calls this instance out of line (0xde78e0).
+// The hash of this key is instantiated in Key_de78e0.cpp; this table calls that copy (0xde78e0).
 extern template UPInt GFixedSizeHash<Key_de78e0>::operator()(const Key_de78e0&) const;
 
 // A map from a sixteen-byte key to sixteen bytes of data.

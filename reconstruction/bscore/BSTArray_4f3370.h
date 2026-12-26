@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations, sibling names and sibling resemblances through the included header).
 // Code origin: original reconstruction from the pinned image listing; the copy is the template's in BSTArray_ce0a20.h, the task adapted from this project's reconstruction of 0xa77660 (unmapped/support/FreeFunction_a77660.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Element_4f3370, Element_11e7a20, Element_1574b70, Element_12c1b50, unk00, unk04, unk08, unk10, unk18, unk20, unk28: GUESS(low); stand-ins, the element types are not known
+// Element_11e7a20, Element_1574b70, Element_12c1b50, unk000, unk00, unk04, unk08, unk10, unk18, unk20, unk28: GUESS(low); stand-ins, the element types are not known
+// Element_4f3370: STANDIN GUESS(low); its assignment at 0x11b6ae0 is the one main declares as BSPathingLocation::operator= in skyrim/ai/combat/CombatPath.h. That header declares its own BSTArray and cannot be included beside BSTArray_ce0a20.h
 // a_other, a_size, a_item: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, CopyTo, SetSize, Add: from the included header, labelled there
 #pragma once
@@ -11,7 +12,7 @@
 
 #include "BSTArray_ce0a20.h"
 
-// An element of 48 bytes; only its size and its assignment is seen here.
+// An element of 48 bytes, presumably a BSPathingLocation; only its size and its assignment are seen here.
 struct Element_4f3370
 {
     Element_4f3370& operator=(const Element_4f3370& a_other);  // callee at 0x11b6ae0, declared only
@@ -66,34 +67,26 @@ struct Element_12c1b50
 {
     Element_12c1b50& operator=(const Element_12c1b50& a_other);  // callee at 0x125f640, declared only
 
-    std::uint64_t unk00[0x55];  // 00
+    std::uint8_t unk000[0x2A8];  // 000, only the size is known
 };
 static_assert(sizeof(Element_12c1b50) == 0x2A8, "Element_12c1b50 size");
 
-// noinline: the target calls this instance out of line
 template <>
 bool BSTArray<Element_4f3370, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // callee at 0x4f3df0, declared only
-// noinline: the target calls this instance out of line
 template <>
 std::uint32_t BSTArray<Element_4f3370, BSTArrayHeapAllocator>::Add(const Element_4f3370& a_item);  // callee at 0x4f3910, declared only
 
-// noinline: the target calls this instance out of line
 template <>
 bool BSTArray<Element_11e7a20, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // callee at 0x4c0e10, declared only
-// noinline: the target calls this instance out of line
 template <>
 std::uint32_t BSTArray<Element_11e7a20, BSTArrayHeapAllocator>::Add(const Element_11e7a20& a_item);  // callee at 0x4c0480, declared only
 
-// noinline: the target calls this instance out of line
 template <>
 bool BSTArray<Element_1574b70, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // callee at 0x4f88d0, declared only
-// noinline: the target calls this instance out of line
 template <>
 std::uint32_t BSTArray<Element_1574b70, BSTArrayHeapAllocator>::Add(const Element_1574b70& a_item);  // callee at 0x8cef80, declared only
 
-// noinline: the target calls this instance out of line
 template <>
 bool BSTArray<Element_12c1b50, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // callee at 0x12c2580, declared only
-// noinline: the target calls this instance out of line
 template <>
 std::uint32_t BSTArray<Element_12c1b50, BSTArrayHeapAllocator>::Add(const Element_12c1b50& a_item);  // callee at 0x585a50, declared only

@@ -1,24 +1,26 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included header).
 // Code origin: adapted from 0xd874f0 (reconstruction/thirdparty/scaleform/GASLoadVarsProto_d874f0.cpp), the constructor of another prototype object; the members come from the pinned image listing. No Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
-// GASTextFormatProto, TextFormatObjectdc8610, CharacterSettingsdc8610, ParagraphSettingsdc8610, ColorValuedc8610: GUESS(low) STANDIN
-// refCount, unk08, unk18, unk28, unk30, color, unk3c, unk40, unk42, unk10, value, g_functions1a37168, a_context, a_prototype, a_constructor, a_heap: GUESS(low)
+// GASTextFormatProto, TextFormatObjectdc8610, CharacterSettingsdc8610, ParagraphSettingsdc8610, OpaqueColordc8610: GUESS(low) STANDIN
+// GColor, colorData, raw: from GFxPlaceObjectUnpackedData_dde680.h, labelled there
+// refCount, unk08, unk18, unk28, unk30, color, unk3c, unk40, unk42, unk10, g_functions1a37168, a_context, a_prototype, a_constructor, a_heap: GUESS(low)
 // StringDHcfcc30: from unmapped/support/StringDHcfcc30.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "GFxPlaceObjectUnpackedData_dde680.h"
 #include "ScriptClassSetup.h"
 #include "unmapped/support/StringDHcfcc30.h"
 
 // The functions of the prototype object.
 extern const NameFunction g_functions1a37168[];
 
-// A color, black and opaque until it is set (presumably; the top byte is taken to be the alpha).
-struct ColorValuedc8610
+// main's GColor with a start value: black and opaque (presumably; the top byte is the alpha channel).
+struct OpaqueColordc8610 : GColor
 {
-    std::uint32_t value = 0xFF000000;  // 00
+    OpaqueColordc8610() { colorData.raw = 0xFF000000; }
 };
 
 // The settings of a run of characters. It starts with one reference, empty texts and an opaque black color.
@@ -35,7 +37,7 @@ struct CharacterSettingsdc8610
     StringDHcfcc30 unk18;           // 18
     std::uint64_t  unk28 = 0;       // 28
     std::uint64_t  unk30 = 0;       // 30
-    ColorValuedc8610 color;          // 38
+    OpaqueColordc8610 color;        // 38
     std::uint32_t  unk3c = 0;       // 3C
     std::uint8_t   unk40 = 0;       // 40
     std::uint16_t  unk42 = 0;       // 42
