@@ -45,16 +45,16 @@ LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims 
                   'Reopen or claim again to continue.')
 # The claims policy as one text, for claim issues and the claim command (docs/go.md, "Claims").
 CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
-               'anyone may then take it over. Functions in an open pull request stay claimed until it is merged or '
-               'closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
+               'anyone may then take it over. Functions in an open pull request that is not a draft stay claimed '
+               'until it is merged or closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
                'finding, a rejection, a missing self-review or claim link, a conflict) it ends with a "Fix deadline" '
                'line, and the author has 24 hours to do what it asks. Otherwise the bot closes the PR and its '
                'functions become free to claim again. A status that says the bot is at fault never counts. A draft '
                'pull request with no activity for 24 hours holds nothing, and the bot closes it once every claim it '
                'links has closed.')
 IDLE_DRAFT_COMMENT = ('Closed: this draft had no activity for 24 hours and every claim it links has closed (claims '
-                      'policy in docs/go.md). Your branch is untouched; claim the functions again and reopen to '
-                      'continue.')
+                      'policy in docs/go.md). Your branch is untouched; to continue, claim the functions again and '
+                      'open a new pull request.')
 # A linked claim issue the bot could not read (perhaps a GitHub failure on its side): the PR bot's fix deadline
 # never runs on a hold that names one.
 UNREAD_CLAIM = 'could not be read as a claim issue'
@@ -131,14 +131,16 @@ def effective_min_age(function_count, min_age=CLAIM_MIN_AGE):
     return timedelta(0) if function_count == 1 else min_age
 
 
-def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None):
+def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None,
+                         taken=()):
     """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
 
     `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
     linked claim must be an issue (not a PR) titled `claim:` that was open when the PR was opened (it may have
     closed since), opened by (or assigned to) the PR author,
     before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
-    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`.
+    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`. A claim that has closed
+    does not cover what `taken`, the open claims of other authors, now holds.
     """
     numbers = linked_claims(body)
     if not numbers:
@@ -151,7 +153,7 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
     need_age = effective_min_age(count, min_age)
     opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
     author_key = (author or '').casefold()
-    problems, covered = [], []
+    problems, covered, lapsed_cover = [], [], []
     for number in numbers:
         raw = issues.get(number)
         if raw is None:
@@ -176,9 +178,16 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
         elif item['build_id'] not in (None, build):
             problems.append(f'#{number} claims build {item["build_id"]}, not {build}')
         else:
-            covered += item['entries']
+            (lapsed_cover if raw.get('state') == 'closed' else covered).extend(item['entries'])
     if requested_intervals.entries and not problems:
-        have = ClaimIntervals(covered)
+        others = ClaimIntervals(taken)
+        lost = [a for a, b in requested_intervals.entries
+                if others.overlaps(a, b) and not ClaimIntervals(covered).covers(a, b)
+                and ClaimIntervals(lapsed_cover).overlaps(a, b)]
+        if lost:
+            shown = ', '.join(f'0x{a:x}' for a in lost[:8]) + (f' and {len(lost) - 8} more' if len(lost) > 8 else '')
+            problems.append(f'your claim on {shown} has closed and another contributor has claimed it since')
+        have = ClaimIntervals(covered + lapsed_cover)
         missing = [f'0x{start:x}' if end == start + 1 else f'0x{start:x}-0x{end:x}'
                    for start, end in requested_intervals.entries if not have.covers(start, end)]
         if missing:
@@ -827,13 +836,25 @@ def close_idle_drafts(gh, dry_run=False, now=None):
         drafts += [p for p in rows if idle_draft(p.get('draft'), p.get('updated_at'), now)]
         if len(rows) < 100:
             break
+    def closed_claim(number):
+        issue = gh.api(f'repos/{REPO}/issues/{number}')
+        return (issue.get('state') == 'closed' and 'pull_request' not in issue
+                and (issue.get('title') or '').startswith('claim:'))
+
     closed = []
     for pull in drafts:
         linked = linked_claims(pull.get('body'))
-        if linked and all(gh.api(f'repos/{REPO}/issues/{n}').get('state') == 'closed' for n in linked):
+        if not linked or len(linked) > MAX_LINKED_CLAIMS:
+            continue
+        try:
+            if not all(closed_claim(n) for n in linked):
+                continue
             if not dry_run:
                 gh.run('pr', 'close', pull['number'], '--repo', REPO, '--comment', IDLE_DRAFT_COMMENT)
-            closed.append(pull['number'])
+        except Exception as exc:  # one unreadable number or failed close must not stop the others
+            print(f'warning: idle draft #{pull["number"]} left open ({exc})', file=sys.stderr, flush=True)
+            continue
+        closed.append(pull['number'])
     return closed
 
 

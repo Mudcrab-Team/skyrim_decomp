@@ -5064,10 +5064,17 @@ class Bot:
                 issues[linked] = issue
         entries = None if effective_functions else held['entries']
 
+        author = (raw.get('user') or {}).get('login')
+        taken = []
+        if any(issue.get('state') == 'closed' for issue in issues.values()):
+            # A closed claim no longer keeps others off its functions (an idle draft holds nothing).
+            taken = [entry for claim in self.github_issues().open_claims()
+                     if (claim['author'] or '').casefold() != (author or '').casefold() for entry in claim['entries']]
+
         def judge(wanted):
             return batch_claims.prior_claim_problems(
-                wanted, build, (raw.get('user') or {}).get('login'), held['body'], issues,
-                opened_at=raw.get('created_at'), entries=entries)
+                wanted, build, author, held['body'], issues,
+                opened_at=raw.get('created_at'), entries=entries, taken=taken)
         problems = judge(rvas)
         if problems and rvas and hasattr(self, 'inherited_functions'):
             own = sorted(set(rvas) - self.inherited_functions(pr))

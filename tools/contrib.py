@@ -1498,7 +1498,8 @@ def claim_state(items, me, now=None):
             mine.append(it)
             continue
         if it.get('pull_request'):
-            fresh.append(it)
+            if batch_claims.live(it, now):  # an idle draft holds nothing
+                fresh.append(it)
             continue
         try:
             updated = datetime.fromisoformat(str(it.get('updated_at')).replace('Z', '+00:00'))

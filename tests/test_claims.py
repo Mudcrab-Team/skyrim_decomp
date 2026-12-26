@@ -148,13 +148,46 @@ class ClaimsTests(unittest.TestCase):
 
         class Gh:
             def api(self, path):
-                return pulls if '/pulls?' in path else {'state': states[path.rsplit('/', 1)[1]]}
+                return pulls if '/pulls?' in path else {'state': states[path.rsplit('/', 1)[1]], 'title': 'claim: x'}
 
             def run(self, *args):
                 calls.append(args[:3])
 
         self.assertEqual(claims.close_idle_drafts(Gh()), [11])
         self.assertEqual(calls, [('pr', 'close', 11)])
+
+    def test_a_closed_claim_does_not_cover_what_another_author_has_claimed_since(self):
+        claim = dict(raw(1), state='closed', closed_at=NOW)
+        login = claim['assignees'][0]['login'] if claim['assignees'] else claim['user']['login']
+        claim['title'] = 'claim: ' + claim['title'].split(' ', 1)[-1]
+        claim['created_at'] = raw(old=True)['updated_at']
+        build = claims.parse_issue(claim)['build_id']
+        start = claims.parse_issue(claim)['entries'][0][0]
+
+        def check(taken):
+            return claims.prior_claim_problems([start], build, login, 'Claim: #1', {1: claim},
+                                               opened_at=claim['created_at'].replace('+00:00', '+00:00'),
+                                               min_age=timedelta(0), taken=taken)
+        claim['created_at'] = (datetime.now(timezone.utc) - timedelta(hours=40)).isoformat()
+        self.assertEqual(check([]), [])
+        self.assertIn('another contributor has claimed', check([(start, start + 1)])[0])
+
+    def test_one_unreadable_claim_does_not_stop_the_idle_draft_pass(self):
+        old = raw(old=True)['updated_at']
+        pulls = [dict(number=n, draft=True, updated_at=old, body=f'Claim: #{n}') for n in (11, 12)]
+
+        class Gh:
+            def api(self, path):
+                if '/pulls?' in path:
+                    return pulls
+                if path.endswith('/11'):
+                    raise RuntimeError('not found')
+                return {'state': 'closed', 'title': 'claim: x'}
+
+            def run(self, *args):
+                pass
+
+        self.assertEqual(claims.close_idle_drafts(Gh()), [12])
 
     def test_open_pull_request_never_lapses(self):
         issue = claims.parse_issue(raw(old=True))
