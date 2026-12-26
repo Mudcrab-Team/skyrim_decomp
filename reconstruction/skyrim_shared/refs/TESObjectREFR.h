@@ -1,13 +1,16 @@
 // Code origin: original; the listing and community declarations only
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers; two short helpers resemble Fallout 3 and Fallout 4 sibling bodies that the origin check found, see the Sibling source lines).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESForm, FormType, TESDataHandler, ExtraDataList, DoorTeleportData: declared and labelled in the included skyrim_shared/forms/TESForm.h
 // TESContainer, ContainerObject: declared and labelled in the included skyrim_shared/forms/TESContainer.h
-// InventoryUtils, ItemFilter, InventoryEntryData: declared and labelled in the included skyrim_shared/inventory/ItemFilter.h
+// TESBoundObject, IsMarker: declared and labelled in the included skyrim_shared/forms/TESBoundObjectStandIn.h
+// BSHandleRefObject: declared and labelled in the included BSHandleRefObject.h
+// InventoryChanges: only declared here, in the included skyrim_shared/forms/TESForm.h; its model is skyrim_shared/inventory/InventoryChanges.h
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check when this header was merged; the body predates the merge and is unchanged; nothing was adapted from it here; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check when this header was merged; the body predates the merge and is unchanged; nothing was adapted from it here; CC0-1.0)
@@ -17,8 +20,9 @@
 #include <cstdint>
 
 #include "../forms/TESForm.h"
+#include "../forms/TESBoundObjectStandIn.h"
 #include "../forms/TESContainer.h"
-#include "../inventory/ItemFilter.h"
+#include "BSHandleRefObject.h"
 
 class BGSLocation;
 class TESObjectREFR;
@@ -41,21 +45,6 @@ struct NiTransform {
     NiMatrix3 rotate;     // 00
     NiPoint3  translate;  // 24
     float     scale;      // 30
-};
-
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object a
-// reference points at.
-class TESBoundObject : public TESForm {
-public:
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
-    virtual void Unk_40();
-    virtual void Unk_41();
-    // IsMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it on TESObject at slot 0x42.
-    virtual bool IsMarker();
 };
 
 // TESBoundAnimObject, TESActorBaseData, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
@@ -86,16 +75,6 @@ class TESNPC :
 public:
     // TESNPC::GetScale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x3c65c0 (id 24763), declared as the TESNPC unit declares it
     float GetScale();
-};
-
-// InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::HasQuestItem: GUESS(medium); the callee at RVA 0x234c20 answers for the whole inventory.
-class InventoryChanges {
-public:
-    bool HasQuestItem();
-
-    // InventoryChanges::Function239600, a_item, a_filter: GUESS(low); the callee at RVA 0x239600 counts an object in the inventory, keeping the entries the filter accepts.
-    std::int32_t Function239600(TESBoundObject* a_item, InventoryUtils::ItemFilter* a_filter);
 };
 
 // TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -137,15 +116,8 @@ public:
     std::uint16_t GetLevel() const;
 };
 
-// BSHandleRefObject, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases of TESObjectREFR, only their sizes matter here.
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base of TESObjectREFR, only its size matters here.
 // BSAnimationGraphEventSink: STANDIN GUESS; stands in for NG's BSTEventSink<BSAnimationGraphEvent> base at 0x30, only its size matters.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
 class BSAnimationGraphEventSink {
 public:
     virtual ~BSAnimationGraphEventSink();

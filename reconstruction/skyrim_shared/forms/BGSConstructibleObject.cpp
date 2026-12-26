@@ -7,6 +7,6 @@
 // ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 void BGSConstructibleObject::ClearData()
 {
-    sub20.Slot02();
+    requiredItems.ClearDataComponent();
     list38.ResetList();
 }

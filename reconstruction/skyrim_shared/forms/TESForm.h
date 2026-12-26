@@ -16,9 +16,10 @@
 // TESDataHandler::singleton: GUESS(low); the global pointer at RVA 0x219ded8, which NG reads through GetSingleton
 // ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraDataList::GetTeleportData, ExtraDataList::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callees at RVA 0x1644b0 (id 11688) and 0x164c20 (id 11717)
+// ExtraDataList::IsWorn, a_eitherHand, a_noLeft: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 11696, the callee at RVA 0x164630 takes two flags and decides whether the list marks the item as worn; the parameter names are not from the community
 // ExtraDataList::GetExtraLocation, ExtraDataList::Unk15eb00, ExtraDataList::Unk166af0, ExtraDataList::Function16c9f0, ExtraDataList::Function16cb90, ExtraDataList::unk00: GUESS(low); the callees at RVA 0x16a1f0, 0x15eb00, 0x166af0, 0x16c9f0 and 0x16cb90
 // DoorTeleportData, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here
-// FormType::Container, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::NPC, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
+// FormType::Armor, FormType::Container, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::Weapon, FormType::Ammo, FormType::NPC, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
 // TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
 // EnchantmentItem, TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; the names of the type descriptors the casts use, read from the image RTTI
@@ -33,6 +34,7 @@
 
 enum class FormType : std::uint8_t {
     None             = 0,
+    Armor            = 0x1A,
     Container        = 0x1C,
     Light            = 0x1F,
     Static           = 0x22,
@@ -40,6 +42,8 @@ enum class FormType : std::uint8_t {
     Tree             = 0x26,
     Flora            = 0x27,
     Furniture        = 0x28,
+    Weapon           = 0x29,
+    Ammo             = 0x2A,
     NPC              = 0x2B,
     ActorCharacter   = 0x3E,
 };
@@ -91,6 +95,9 @@ public:
     // per-light extra data
     void Function16c9f0();
     bool Function16cb90() const;
+
+    // whether the list marks its item as worn
+    bool IsWorn(bool a_eitherHand, bool a_noLeft);
 
     std::uint8_t unk00[0x28];
 };
