@@ -1,5 +1,8 @@
 // Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the included bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectWEAP_289310.h, unmapped/support/ChunkReader_1462a0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33 resembles BSScrapArray::BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_d_f4.cpp:248 resembles BSScrapArray::data (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoScrapBuffer, ByteOrder, Swap, ChunkReader, TESFile, TESForm, TESObjectWEAP and the members of the form classes: from the included headers, labelled there
 // BSScrapArray, BSScrapArrayAllocator, Deallocate, _allocator, _data, _capacity, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bscore/BSScrapArray.h declares its own BSTArrayBase and BSTArray and cannot be included beside skyrim_shared/forms/TESForm_2636c0.h
