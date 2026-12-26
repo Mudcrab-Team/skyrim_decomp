@@ -49,7 +49,12 @@ CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an
                'closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
                'finding, a rejection, a missing self-review or claim link, a conflict) it ends with a "Fix deadline" '
                'line, and the author has 24 hours to do what it asks. Otherwise the bot closes the PR and its '
-               'functions become free to claim again. A status that says the bot is at fault never counts.')
+               'functions become free to claim again. A status that says the bot is at fault never counts. A draft '
+               'pull request with no activity for 24 hours holds nothing, and the bot closes it once every claim it '
+               'links has closed.')
+IDLE_DRAFT_COMMENT = ('Closed: this draft had no activity for 24 hours and every claim it links has closed (claims '
+                      'policy in docs/go.md). Your branch is untouched; claim the functions again and reopen to '
+                      'continue.')
 # A linked claim issue the bot could not read (perhaps a GitHub failure on its side): the PR bot's fix deadline
 # never runs on a hold that names one.
 UNREAD_CLAIM = 'could not be read as a claim issue'
@@ -68,11 +73,17 @@ def stamp(value):
         return datetime.now(timezone.utc)
 
 
+def idle_draft(draft, updated_at, now=None):
+    """True for a draft pull request that nothing has touched for CLAIM_LAPSE."""
+    return bool(draft) and (now or datetime.now(timezone.utc)) - stamp(updated_at) >= CLAIM_LAPSE
+
+
 def live(item, now=None):
     # An open pull request is the work itself; it holds its functions until it is merged or closed. The PR bot
-    # closes one that waits on its author for 24 hours after its status (pr_bot.close_overdue_prs).
+    # closes one that waits on its author for 24 hours after its status (pr_bot.close_overdue_prs). A draft
+    # waits on nobody, so an idle one holds nothing.
     if item.get('pull_request'):
-        return True
+        return not idle_draft(item.get('draft'), item.get('updated_at'), now)
     return (now or datetime.now(timezone.utc)) - stamp(item.get('updated_at')) < CLAIM_LAPSE
 
 
@@ -102,7 +113,7 @@ def parse_issue(issue):
     author = assignees[0] if assignees else (issue.get('user') or {}).get('login')
     return dict(number=issue['number'], title=title, body=body, build_id=build, entries=entries,
                 author=author, assignees=assignees, updated_at=issue.get('updated_at'),
-                url=issue.get('html_url'), pull_request='pull_request' in issue,
+                url=issue.get('html_url'), pull_request='pull_request' in issue, draft=bool(issue.get('draft')),
                 created_at=issue.get('created_at'), claim_base_updated_at=issue.get('claim_base_updated_at'),
                 claim_renewals=issue.get('claim_renewals', []))
 
@@ -247,7 +258,7 @@ def held_by_others(index, me=None):
 def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
     if item.get('pull_request'):
-        return item['entries']
+        return item['entries'] if live(item, now) else []
     now = now or datetime.now(timezone.utc)
     base = item.get('claim_base_updated_at') or item.get('updated_at')
     if now - stamp(base) < CLAIM_LAPSE:
@@ -279,7 +290,8 @@ def holds_claim(pull, raw):
     """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
     owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
     login = ((pull.get('user') or {}).get('login') or '').casefold()
-    return ('pull_request' in pull and pull.get('state') == 'open' and bool(login)
+    # A draft counts only through its own update time, like any other activity.
+    return ('pull_request' in pull and pull.get('state') == 'open' and not pull.get('draft') and bool(login)
             and login in {(owner.get('login') or '').casefold() for owner in owners}
             and raw.get('number') in linked_claims(pull.get('body')))
 
@@ -804,6 +816,27 @@ def sweep(gh, public, dry_run=False, now=None):
     return done, stale
 
 
+def close_idle_drafts(gh, dry_run=False, now=None):
+    """Close every idle draft whose linked claim issues have all closed. Returns the numbers.
+
+    A draft that links no claim stays: nothing says which functions it was for.
+    """
+    drafts = []
+    for page in range(1, 101):
+        rows = gh.api(f'repos/{REPO}/pulls?state=open&per_page=100&page={page}')
+        drafts += [p for p in rows if idle_draft(p.get('draft'), p.get('updated_at'), now)]
+        if len(rows) < 100:
+            break
+    closed = []
+    for pull in drafts:
+        linked = linked_claims(pull.get('body'))
+        if linked and all(gh.api(f'repos/{REPO}/issues/{n}').get('state') == 'closed' for n in linked):
+            if not dry_run:
+                gh.run('pr', 'close', pull['number'], '--repo', REPO, '--comment', IDLE_DRAFT_COMMENT)
+            closed.append(pull['number'])
+    return closed
+
+
 def sync_safe(root):
     try:
         sync(root)
@@ -839,7 +872,8 @@ def main(argv=None):
         elif a.cmd == 'sweep':
             done, stale = sweep(gh, git_json(a.root, 'origin/main'), a.dry_run)
             verb = 'would close' if a.dry_run else 'closed'
-            for label, numbers in (('matched', done), ('lapsed', stale)):
+            drafts = close_idle_drafts(gh, a.dry_run)
+            for label, numbers in (('matched', done), ('lapsed', stale), ('idle drafts', drafts)):
                 print(f'{verb} ({label}): ' + (', '.join(f'#{n}' for n in numbers) or 'none'))
         else:
             index, _ = cached(a.root, a.refresh, gh, a.cache_dir)
