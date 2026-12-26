@@ -1,4 +1,4 @@
-// Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, also through FreeFunction_15d8600.h, labelled there; the FO4 sibling's body of this function, which an earlier draft adapted; CrashLogger names; the pinned image listing).
+// Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, also through FreeFunction_15d8600.h, labelled there; the FO4 sibling's body of this function, which an earlier draft adapted; community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h, its allocation and free replaced by the game's memory manager.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -10,14 +10,6 @@
 
 namespace StbImageB
 {
-// The game's memory manager, set up on first use.
-static inline MemoryManager& GetMemoryManager()
-{
-    if (g_memoryManagerState != 2)
-        g_memoryManager.EnsureInit(&g_memoryManagerState);
-    return g_memoryManager;
-}
-
 // Points the output at the caller's buffer and inflates into it.
 static inline int stbi__do_zlib(stbi__zbuf* a, char* obuf, int olen, int exp, int parse_header)
 {
@@ -32,7 +24,7 @@ static inline int stbi__do_zlib(stbi__zbuf* a, char* obuf, int olen, int exp, in
 char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, int initial_size, int* outlen, int parse_header)
 {
     stbi__zbuf a;
-    char* p = static_cast<char*>(GetMemoryManager().Allocate(initial_size, 0, false));
+    char* p = static_cast<char*>(MemoryManager::Instance().Allocate(initial_size, 0, false));
     if (p == nullptr)
         return nullptr;
     a.zbuffer = reinterpret_cast<stbi_uc*>(const_cast<char*>(buffer));
@@ -43,7 +35,7 @@ char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, 
             *outlen = static_cast<int>(a.zout - a.zout_start);
         return a.zout_start;
     }
-    GetMemoryManager().Deallocate(a.zout_start, false);
+    MemoryManager::Instance().Deallocate(a.zout_start, false);
     return nullptr;
 }
 }  // namespace StbImageB

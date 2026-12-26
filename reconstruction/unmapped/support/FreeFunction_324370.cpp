@@ -1,14 +1,12 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names, declarations and the body from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation, its jumps rewritten as a loop; adapted bodies: Function324370.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x324370 Function324370
 // CI hash: 0x324370 ?Function324370@@YA_NPEBD@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_5_o2.cpp:320
-// Adapted bodies: Function324370.
 #include "FreeFunction_324370.h"
 
-#include <cctype>
 #include <cstdint>
 
 namespace
@@ -25,8 +23,8 @@ enum class FormatState : std::uint32_t
 };
 }  // namespace
 
-// Returns true when apText has at most 10 conversions, each a finished %f (flags, width and .precision allowed,
-// '*' and %.f not) or %%. A null apText is accepted.
+// Returns true when every conversion in apText is a finished %f (flags, width and .precision allowed, '*' and %.f
+// not) or %%, and there are at most 10 %f. A null apText is accepted.
 bool Function324370(const char* apText)
 {
     std::uint32_t count = 0;
