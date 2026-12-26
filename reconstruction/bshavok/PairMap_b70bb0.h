@@ -11,7 +11,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-struct alignas(16) PairKey  // GUESS(low): aligned so that a map can copy the whole key in one piece
+struct alignas(16) PairKey  // probably aligned so that a map can copy the whole key in one piece
 {
     // The smaller of the two always comes first.
     PairKey(std::uint64_t a_first, std::uint64_t a_second)
