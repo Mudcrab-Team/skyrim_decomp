@@ -8,6 +8,7 @@
 // Adapted bodies: Function324370.
 #include "FreeFunction_324370.h"
 
+#include <cctype>
 #include <cstdint>
 
 namespace
@@ -24,7 +25,8 @@ enum class FormatState : std::uint32_t
 };
 }  // namespace
 
-// Returns true when every conversion in apText is %f without '*' width or precision, and there are at most 10.
+// Returns true when apText has at most 10 conversions, each a finished %f (flags, width and .precision allowed,
+// '*' and %.f not) or %%. A null apText is accepted.
 bool Function324370(const char* apText)
 {
     std::uint32_t count = 0;
@@ -67,10 +69,9 @@ bool Function324370(const char* apText)
                 continue;
             }
             if (ch == '*')
-            {
-                return false;
-            }
-            state = FormatState::Conversion;
+                valid = false;
+            else
+                state = FormatState::Conversion;
         }
         if (valid && (state == FormatState::Point || state == FormatState::Precision))
         {

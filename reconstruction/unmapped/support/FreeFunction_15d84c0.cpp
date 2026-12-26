@@ -18,6 +18,7 @@ static inline MemoryManager& GetMemoryManager()
     return g_memoryManager;
 }
 
+// Points the output at the caller's buffer and inflates into it.
 static inline int stbi__do_zlib(stbi__zbuf* a, char* obuf, int olen, int exp, int parse_header)
 {
     a->zout_start = obuf;

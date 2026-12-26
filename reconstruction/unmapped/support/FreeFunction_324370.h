@@ -5,6 +5,4 @@
 // Function324370, FormatState: GUESS(low); validates printf-style format strings containing at most 10 float (%f) specifiers
 #pragma once
 
-extern "C" __declspec(dllimport) int __cdecl isdigit(int c);
-
 bool Function324370(const char* apText);

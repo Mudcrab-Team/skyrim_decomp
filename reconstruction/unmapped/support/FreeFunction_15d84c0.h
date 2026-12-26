@@ -3,7 +3,7 @@
 // Code origin: adapted from stb_image.h, its allocation and free replaced by the game's memory manager.
 // Labels: v2
 // StbImageB::stbi_zlib_decode_malloc_guesssize_headerflag, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
-// buffer, len, initial_size, outlen, parse_header, obuf, olen, exp, z, a, p: COMMUNITY(nothings/stb@21866938, MIT)
+// buffer, len, initial_size, outlen, parse_header, obuf, olen, exp, a, p: COMMUNITY(nothings/stb@21866938, MIT)
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::Deallocate, g_memoryManager, g_memoryManagerState, GetMemoryManager: GUESS(low); the heap object, its init flag and its free
 #pragma once
