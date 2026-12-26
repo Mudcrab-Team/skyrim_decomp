@@ -51,6 +51,7 @@ public:
 // NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares it volatile, which makes this recipe order the constructor's stores differently from the image, so it is declared without volatile here
 // _pad0C, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ms_totalObjects: GUESS(low); NG reaches the counter through GetTotalObjectCount()
 class NiRefObject
 {
@@ -60,6 +61,9 @@ public:
 	NiRefObject() { _InterlockedIncrement(&ms_totalObjects); }
 	virtual ~NiRefObject();  // 00
 	virtual void DeleteThis();  // 01
+
+	// hot path: reference counts are bumped atomically
+	void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount)); }
 
 	static volatile long ms_totalObjects;
 
@@ -73,6 +77,7 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 // GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
 // AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
 // PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
+// CopyMembers: GUESS(low); the base member copy at 0xedc750; CrashLogger names the NiObjectNET override at 0xeea3e0 CopyMembers
 class NiObject : public NiRefObject
 {
 public:
@@ -115,5 +120,6 @@ public:
 	virtual NiControllerManager* AsNiControllerManager();  // 24
 
 	NiObject* Clone(NiCloningProcess& a_cloning);
+	void CopyMembers(NiObject* a_dest, NiCloningProcess& a_cloning);  // callee at 0xedc750
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
