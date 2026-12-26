@@ -32,7 +32,7 @@ std::int32_t hkBufferedStreamReader::FillBuffer(std::int32_t a_wanted)
         if ((wanted & (kReadBlock - 1)) != 0) {
             wanted -= wanted & (kReadBlock - 1);
         }
-        // The call above leaves the current position at the end of the held bytes.
+        // The new bytes go to the current position, which the call above has moved for them.
         const std::int32_t got = m_stream->read(m_buffer + m_current, wanted);
         m_end += got;
         total += got;

@@ -23,6 +23,8 @@ public:
     virtual std::uint32_t Type() const = 0;        // 03
     virtual std::uint32_t WhichObjectIntersect() const = 0;  // 04
     virtual void Slot05(NiBoundingVolume* a_other, void* a_extra);  // 05; as in the merged NiUnionBV_f3d830.h
+    // The two functions compared here settle the order of the next two slots: the one in 06 makes an empty volume, the one
+    // in 07 a copy. The merged NiBoundingVolume_f3a140.h names them the other way round.
     virtual NiBoundingVolume* Create() const = 0;  // 06
     virtual NiBoundingVolume* Clone() const = 0;   // 07
     virtual void Copy(const NiBoundingVolume& a_other) = 0;           // 08

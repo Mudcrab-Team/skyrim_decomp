@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSWaterUpdateI, bshkAutoWater, bhkAutoWater: EXE_RTTI
 // BGSWaterCollisionManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, next, unk38, entry, first, found, ClearTrackedRefs, trackedBodies, a_cinfo, unk30, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
+// flags, trackedBodies, next, waterType: CRASHLOGGER_PDB(59818@2026.10.24); these and the three names below as in the merged skyrim_shared/world/BGSWaterCollisionManager_525280.h
+// RefInWater, ActionArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// currents: GUESS(low)
+// BSCurrent, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// entry, first, found, ClearTrackedRefs, a_cinfo, BGSWaterUpdateI::Unk_01, BGSWaterUpdateI::Unk_06, bshkAutoWater::Unk_01: GUESS(low)
 // Update: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/world/BGSWaterCollisionManager_526290.h
 // ShouldUpdate, OnUpdateCamera, a_deltaTime: GUESS(low); the first two are named as in the merged skyrim_shared/forms/BGSWaterUpdateI_525200.h
 #pragma once
@@ -11,16 +15,23 @@
 #include "../bscore/BSTArray_ce0cb0.h"
 #include "bhkAabbPhantom_1083610.h"
 
-class hkpWorldObject;
+class TESWaterForm;
+
+namespace BSCurrent
+{
+    class ActionArray;
+}
 
 namespace BGSWaterCollisionManager
 {
+    struct RefInWater;
+
     // Something in water that the game updates; all of them are in one list.
     class BGSWaterUpdateI
     {
     public:
         // Adds the object to the front of the list unless the list has it already.
-        BGSWaterUpdateI() : unk08(0), next(nullptr), unk30(0), unk38(0)
+        BGSWaterUpdateI() : flags(0), next(nullptr), waterType(nullptr), currents(nullptr)
         {
             BGSWaterUpdateI* entry = first;
             bool             found = false;
@@ -45,13 +56,13 @@ namespace BGSWaterCollisionManager
         virtual void ClearTrackedRefs();         // 05
         virtual bool Unk_06();                   // 06
 
-        static BGSWaterUpdateI* first;
+        static BGSWaterUpdateI* first;  // data at 0x3203ff8
 
-        std::uint32_t                    unk08;          // 08
-        BSTArray_ce0cb0<hkpWorldObject*> trackedBodies;  // 10
-        BGSWaterUpdateI*                 next;           // 28
-        std::uint64_t                    unk30;          // 30
-        std::uint64_t                    unk38;          // 38
+        std::uint32_t                flags;          // 08
+        BSTArray_ce0cb0<RefInWater*> trackedBodies;  // 10
+        BGSWaterUpdateI*             next;           // 28
+        TESWaterForm*                waterType;      // 30
+        BSCurrent::ActionArray*      currents;       // 38
     };
     // CrashLogger has one more pointer at 0x40; the allocation of bshkAutoWater in the image leaves no room for it.
     static_assert(sizeof(BGSWaterUpdateI) == 0x40, "BGSWaterUpdateI size");

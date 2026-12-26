@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_b_f4.cpp:341 (similar body: BSTArray::RemoveAt, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// CombatBehaviorController, CombatController, BSTArrayBase, a_data, a_count, capacity, BSTArray, combatController, size, data, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatBehaviorThread, currentNode, controller, defaultThread, activeThreads, queued, nextThreadID, Abort, UpdateThread: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorController, CombatController, BSTArrayBase, a_data, a_count, capacity, BSTArray, size, data, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatBehaviorThread, combatController, currentNode, controller, defaultThread, activeThreads, queued, nextThreadID, Abort, UpdateThread: CRASHLOGGER_PDB(59818@2026.10.24)
 // Flags, flags, Update, unk140, unk28, kWaiting, kUnk1, unk000, unk154, unk160, g_currentThread_tls_0x6a0, MoveItems, a_to, a_from, a_itemSize, BSTArrayStorage, kNoIndex, Push, a_element, Pop, element, Find, index, current, RemoveAt, a_index, elements, a_thread: GUESS(low)
 // CombatBehaviorThread::~CombatBehaviorThread: CrashLogger has the callee as the constructor; the caller frees the object right after it
 #pragma once

@@ -78,5 +78,5 @@ public:
 };
 static_assert(offsetof(ScriptEventSourceHolder, trackedStats) == 0xF20, "ScriptEventSourceHolder trackedStats offset");
 
-extern PlayerCharacter* g_player;
-extern const char       g_levelIncreasesStat[];
+extern PlayerCharacter* g_player;                // data at 0x31df300
+extern const char       g_levelIncreasesStat[];  // data at 0x1915770

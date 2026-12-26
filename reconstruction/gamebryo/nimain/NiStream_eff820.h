@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts, sibling decompilation code, names from a sibling symbol file through NiStream_ee3980.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ResolveLinkID, a_stream, LoadCStringAsFixedString, a_string: GUESS(low)
+// ResolveLinkID, LoadCStringAsFixedString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_stream, a_string: GUESS(low)
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"
