@@ -408,6 +408,43 @@ class LandWithRecordsTests(WorkDir):
                 self.assertTrue(self.land())
                 self.assertEqual(len(ran), 2)
 
+    def moved_main(self, stale):
+        """Main moves after the compare; the scan of the squash on it then finds `stale`."""
+        self.state.set('compared_main', self.base)
+        self.state.set('decision', {'verdicts': {'4096': 'matched'}})
+        self.state.set('stale', [0x1000])
+        self.state.set('host1-c', {})
+        (self.root / 'reconstruction/W.cpp').write_text('// another PR\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'another PR')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.affected_accepted = mock.Mock(return_value=({}, stale))
+        self.bot.merge_newer_main = mock.Mock(return_value=False)
+
+    def test_a_function_recorded_since_the_compare_is_never_landed_stale(self):
+        self.moved_main([0x1000, 0x2000])
+        main = git(self.origin, 'rev-parse', 'main')
+        with self.assertRaisesRegex(pr_bot.Stop, 'compared again') as caught:
+            self.land()
+        # Not a Waiting: the error breaker must count it, so a main that keeps moving cannot loop a head for ever.
+        self.assertNotIsInstance(caught.exception, pr_bot.Waiting)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), main)
+        self.bot.merge_newer_main.assert_called_once()
+        for key in ('compared_main', 'decision', 'stale', 'host1-c', 'records'):
+            self.assertIsNone(self.state.get(key), key)
+
+    def test_a_merge_of_main_into_the_branch_starts_the_new_head_instead(self):
+        self.moved_main([0x2000])
+        self.bot.merge_newer_main.side_effect = pr_bot.HeadMoved('main merged')
+        with self.assertRaises(pr_bot.HeadMoved):
+            self.land()
+
+    def test_a_moved_main_with_nothing_new_to_go_stale_lands(self):
+        self.moved_main([0x1000])
+        self.assertTrue(self.land())
+        self.bot.affected_accepted.assert_called_once()
+        self.bot.merge_newer_main.assert_not_called()
+
     def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
         """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
         unit = self.root / 'reconstruction/V.cpp'
