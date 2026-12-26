@@ -17,7 +17,8 @@
 // kFormContext: GUESS(low); the memory context number the form code selects while it frees its data
 // context: GUESS(low)
 // TESObjectWEAP::Unk1B8::unk00, TESObjectWEAP::Unk1B8::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectWEAP::RangedData::unk00, TESObjectWEAP::CriticalData::unk00, TESObjectWEAP::Data::unk08, unk0A, unk0C, unk14, unk21C: GUESS(low); members and bytes whose use is not needed here
+// unk0A, unk0C, unk14, unk21C: GUESS(low); members and bytes whose use is not needed here
+// GetNumProjectiles, RangedData::sightFOV, unk04, firingRumbleLeftMotorStrength, firingRumbleRightMotorStrength, firingRumbleDuration, unk14, numProjectiles, Data and CriticalData members, Unk1B8::Unk1B8, Load, Function28c040, Record28dff0, Record288c30 and their members, Function28dff0, Function28dba0, the default values: GUESS(low); names as in the units of this directory for 0x288a60 and 0x28dff0 where those have them
 #pragma once
 
 #include <cstddef>
@@ -31,10 +32,20 @@ class BGSEquipSlot;
 class BGSImpactDataSet;
 class BGSMaterialType;
 class EnchantmentItem;
+class SpellItem;
+class TESFile;
 class TESEffectShader;
 class TESObjectSTAT;
 
 constexpr std::uint32_t kFormContext = 0x65;
+
+extern float g_default31a56a0;
+extern float g_default207b160;
+extern float g_default207b164;
+extern float g_default207b168;
+extern float g_default207b16c;
+extern float g_default31a56a4;
+extern std::int8_t g_default207b170;
 
 // Presumably gives the shared empty string.
 class ClassTypeLeaf17eed0
@@ -187,7 +198,19 @@ class TESObjectWEAP :
 public:
     struct RangedData
     {
-        std::uint8_t unk00[0x1C];  // 00
+        // The record lives on the engine heap.
+        static void* operator new(std::size_t a_size)
+        {
+            return MemoryManager::Instance().Allocate(a_size, 0, false);
+        }
+
+        float sightFOV;                        // 00
+        float unk04;                           // 04
+        float firingRumbleLeftMotorStrength;   // 08
+        float firingRumbleRightMotorStrength;  // 0C
+        float firingRumbleDuration;            // 10
+        float unk14;                           // 14
+        std::int8_t numProjectiles;            // 18
     };
     static_assert(sizeof(RangedData) == 0x1C, "RangedData size");
 
@@ -201,19 +224,47 @@ public:
             rangedData = nullptr;
         }
 
-        RangedData* rangedData;    // 00
-        std::uint8_t unk08[0x30];  // 08
+        // Gives the number of projectiles, the default one when the weapon has no data of its own for them.
+        std::int8_t GetNumProjectiles() const { return rangedData ? rangedData->numProjectiles : g_default207b170; }
+
+        RangedData* rangedData;            // 00
+        float speed;                       // 08
+        float reach;                       // 0C
+        float minRange;                    // 10
+        float maxRange;                    // 14
+        float animationAttackMult;         // 18
+        float unk1C;                       // 1C
+        float staggerValue;                // 20
+        std::uint32_t hitBehavior;         // 24
+        std::int32_t skill;                // 28
+        std::int32_t resistance;           // 2C
+        std::uint16_t flags2;              // 30
+        std::uint8_t baseVATSToHitChance;  // 32
+        std::uint8_t attackAnimation;      // 33
+        std::uint8_t embeddedWeaponAV;     // 34
+        std::int8_t animationType;         // 35
+        std::uint8_t flags;                // 36
+        std::uint8_t unk37;                // 37
     };
     static_assert(sizeof(Data) == 0x38, "Data size");
 
     struct CriticalData
     {
-        std::uint8_t unk00[0x18];  // 00
+        float prcntMult;       // 00
+        SpellItem* effect;     // 08
+        std::uint16_t damage;  // 10
+        std::uint8_t flags;    // 12
     };
     static_assert(sizeof(CriticalData) == 0x18, "CriticalData size");
 
     struct Unk1B8
     {
+        // The path is empty and no shader is set.
+        Unk1B8();  // callee at 0x28d970
+
+        // The record lives on the engine heap.
+        static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
+
         TESModel unk00;          // 00
         TESEffectShader* unk28;  // 28
     };
@@ -233,6 +284,137 @@ public:
         embeddedNode.Copy(ClassTypeLeaf17eed0::QClassType());
     }
     void Slot04() override;
+
+    // Reads the record of a weapon from the current part of a file.
+    bool Load(TESFile* a_file) override;  // 06, compared: 0x289810
+
+    // Takes over a number that a record gives for the weapon.
+    void Function28c040(std::uint32_t a_number);  // callee at 0x28c040
+
+    // The data of a weapon as an older file holds it, with the number of a form where the form's pointer goes.
+    struct Record28dff0
+    {
+        std::uint8_t animationType;            // 00
+        std::uint8_t unk01[3];                 // 01
+        float speed;                           // 04
+        float reach;                           // 08
+        std::uint8_t flags;                    // 0C
+        std::uint8_t unk0D;                    // 0D
+        std::uint8_t unk0E;                    // 0E
+        std::uint8_t unk0F;                    // 0F
+        float unk10;                           // 10
+        float unk14;                           // 14
+        float unk18;                           // 18
+        float sightFOV;                        // 1C
+        std::uint8_t dataUnk37;                // 20
+        std::uint8_t unk21[7];                 // 21
+        void* unk28;                           // 28
+        std::uint8_t baseVATSToHitChance;      // 30
+        std::uint8_t attackAnimation;          // 31
+        std::int8_t numProjectiles;            // 32
+        std::uint8_t embeddedWeaponAV;         // 33
+        float minRange;                        // 34
+        float maxRange;                        // 38
+        std::uint32_t hitBehavior;             // 3C
+        std::uint32_t flags2;                  // 40
+        float animationAttackMult;             // 44
+        float rangedUnk04;                     // 48
+        float unk4C;                           // 4C
+        float firingRumbleLeftMotorStrength;   // 50
+        float firingRumbleRightMotorStrength;  // 54
+        float firingRumbleDuration;            // 58
+        float dataUnk1C;                       // 5C
+        float rangedUnk14;                     // 60
+        float unk64;                           // 64
+        float unk68;                           // 68
+        float unk6C;                           // 6C
+        std::uint32_t skill;                   // 70
+        std::uint32_t unk74;                   // 74
+        float unk78;                           // 78
+        float unk7C;                           // 7C
+        std::uint32_t resistance;              // 80
+        float unk84;                           // 84
+        float unk88;                           // 88
+        float unk8C;                           // 8C
+    };
+    static_assert(offsetof(Record28dff0, unk28) == 0x28, "Record28dff0::unk28 offset");
+    static_assert(offsetof(Record28dff0, resistance) == 0x80, "Record28dff0::resistance offset");
+    static_assert(sizeof(Record28dff0) == 0x90, "Record28dff0 size");
+
+    // The data of a weapon as the current file version holds it; a record starts out with the default settings.
+    struct Record288c30
+    {
+        Record288c30() :
+            animationType(0),
+            speed(0.0f),
+            reach(0.0f),
+            flags(0),
+            dataUnk37(0),
+            sightFOV(g_default31a56a0),
+            unk18(nullptr),
+            baseVATSToHitChance(5),
+            attackAnimation(0xFF),
+            numProjectiles(0),
+            embeddedWeaponAV(0),
+            minRange(500.0f),
+            maxRange(2000.0f),
+            hitBehavior(0),
+            flags2(0),
+            animationAttackMult(0.0f),
+            rangedUnk04(g_default207b160),
+            firingRumbleLeftMotorStrength(g_default207b164),
+            firingRumbleRightMotorStrength(g_default207b168),
+            firingRumbleDuration(g_default207b16c),
+            dataUnk1C(1.0f),
+            rangedUnk14(g_default31a56a4),
+            unk50(0),
+            skill(0xFFFFFFFF),
+            unk58(0),
+            unk5C(0.0f),
+            resistance(0xFFFFFFFF),
+            unk64(0),
+            staggerValue(1.0f)
+        {
+        }
+
+        std::uint8_t animationType;            // 00
+        std::uint8_t unk01[3];                 // 01
+        float speed;                           // 04
+        float reach;                           // 08
+        std::uint8_t flags;                    // 0C
+        std::uint8_t dataUnk37;                // 0D
+        std::uint8_t unk0E[2];                 // 0E
+        float sightFOV;                        // 10
+        void* unk18;                           // 18
+        std::uint8_t baseVATSToHitChance;      // 20
+        std::uint8_t attackAnimation;          // 21
+        std::int8_t numProjectiles;            // 22
+        std::uint8_t embeddedWeaponAV;         // 23
+        float minRange;                        // 24
+        float maxRange;                        // 28
+        std::uint32_t hitBehavior;             // 2C
+        std::uint32_t flags2;                  // 30
+        float animationAttackMult;             // 34
+        float rangedUnk04;                     // 38
+        float firingRumbleLeftMotorStrength;   // 3C
+        float firingRumbleRightMotorStrength;  // 40
+        float firingRumbleDuration;            // 44
+        float dataUnk1C;                       // 48
+        float rangedUnk14;                     // 4C
+        float unk50;                           // 50
+        std::uint32_t skill;                   // 54
+        std::uint32_t unk58;                   // 58
+        float unk5C;                           // 5C
+        std::uint32_t resistance;              // 60
+        float unk64;                           // 64
+        float staggerValue;                    // 68
+    };
+    static_assert(offsetof(Record288c30, unk18) == 0x18, "Record288c30::unk18 offset");
+    static_assert(offsetof(Record288c30, staggerValue) == 0x68, "Record288c30::staggerValue offset");
+    static_assert(sizeof(Record288c30) == 0x70, "Record288c30 size");
+
+    static void Function28dff0(TESFile* a_file, Data& a_data, const Record28dff0* a_record);  // callee at 0x28dff0
+    static void Function28dba0(TESFile* a_file, Data& a_data, const Record288c30* a_record);  // callee at 0x28dba0
 
     Data weaponData;                          // 168
     CriticalData criticalData;                // 1A0

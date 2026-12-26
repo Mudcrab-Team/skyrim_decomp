@@ -33,6 +33,7 @@ public:
     std::int32_t  GetCurrentSubRecordType();                    // callee at 0x1cdc10
     bool          SeekNextSubrecord();                          // callee at 0x1cdc60
     bool          ReadData(void* a_buf, std::uint32_t a_size);  // callee at 0x1cdd10
+    void          Function1cdf30(void* a_buf);                  // callee at 0x1cdf30
 
     // Gives the number of bytes of the current subrecord.
     std::uint32_t GetChunkSize() const { return actualChunkSize; }

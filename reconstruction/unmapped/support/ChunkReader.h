@@ -12,6 +12,7 @@
 #include <cstring>
 
 class NiPoint3;
+class TESFile;
 
 // Contents that are read value by value.
 // guess: they are one part of a data file.
@@ -20,11 +21,25 @@ class ChunkReader
 public:
     // Starts at the first of the given bytes.
     ChunkReader(const void* a_data, std::size_t a_size);  // callee at 0x1ceb70
-    ~ChunkReader();                                       // callee at 0x1cec10
+    // Takes over the current part of a file.
+    explicit ChunkReader(TESFile* a_file);  // callee at 0x1ceac0
+    ~ChunkReader();                         // callee at 0x1cec10
 
     // Reads one value. It stays as it was when too few bytes are left.
     template <class T>
     void Read(T& a_value);
+
+    // Reads one floating-point number where it lies. It stays as it was when too few bytes are left.
+    void ReadFloat(float& a_value)
+    {
+        if (Has(sizeof(float))) {
+            a_value = *reinterpret_cast<const float*>(next);
+            if (swapBytes) {
+                ByteOrder::Swap(a_value);
+            }
+            next += sizeof(float);
+        }
+    }
 
     // Reads three numbers at once. They stay as they were when too few bytes are left.
     void ReadPoint(NiPoint3& a_value);

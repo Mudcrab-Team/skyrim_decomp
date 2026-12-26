@@ -52,7 +52,11 @@
 #include "ConcreteFormFactory.h"
 
 class BGSKeyword;
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class TESFile;
+struct FORM;
+struct FORM_GROUP;
 class TESObjectREFR;
 struct DestructibleObjectData;
 struct TESConditionItem;
@@ -112,6 +116,52 @@ public:
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     virtual void InitializeData();                          // 04
     virtual void ClearData();                               // 05
+    virtual bool Load(TESFile* a_file);  // 06
+    virtual bool LoadPartial(TESFile* a_file);  // 07
+    virtual bool LoadEdit(TESFile* a_file);  // 08
+    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_formMap);  // 09
+    virtual bool AddChange(std::uint32_t a_changeFlags);  // 0A
+    virtual void RemoveChange(std::uint32_t a_changeFlags);  // 0B
+    virtual bool FindInFileFast(TESFile* a_file);  // 0C
+    virtual bool CheckSaveGame(BGSSaveFormBuffer* a_buffer);  // 0D
+    virtual void SaveGame(BGSSaveFormBuffer* a_buffer);  // 0E
+    virtual void LoadGame(BGSLoadFormBuffer* a_buffer);  // 0F
+    virtual void InitLoadGame(BGSLoadFormBuffer* a_buffer);  // 10
+    virtual void FinishLoadGame(BGSLoadFormBuffer* a_buffer);  // 11
+    virtual void Revert(BGSLoadFormBuffer* a_buffer);  // 12
+    virtual void InitItemImpl();  // 13
+    virtual TESFile* GetDescriptionOwnerFile() const;  // 14
+    virtual FormType GetSavedFormType() const;  // 15
+    virtual void GetFormDetailedString(char* a_buffer, std::uint32_t a_size);  // 16
+    virtual bool GetKnown() const;  // 17
+    virtual bool GetRandomAnim() const;  // 18
+    virtual bool GetPlayable() const;  // 19
+    virtual bool IsHeadingMarker() const;  // 1A
+    virtual bool GetDangerous() const;  // 1B
+    virtual bool QHasCurrents() const;  // 1C
+    virtual bool GetObstacle() const;  // 1D
+    virtual bool QIsLODLandObject() const;  // 1E
+    virtual bool GetOnLocalMap() const;  // 1F
+    virtual bool GetMustUpdate() const;  // 20
+    virtual void SetOnLocalMap(bool a_set);  // 21
+    virtual bool GetIgnoredBySandbox() const;  // 22
+    virtual void SetDelete(bool a_set);  // 23
+    virtual void SetAltered(bool a_set);  // 24
+    virtual void SaveObjectBound();  // 25
+    virtual void LoadObjectBound(TESFile* a_file);  // 26
+    virtual bool IsBoundObject() const;  // 27
+    virtual bool IsObject() const;  // 28
+    virtual bool IsMagicItem() const;  // 29
+    virtual bool IsWater() const;  // 2A
+    virtual TESObjectREFR* AsReference1();  // 2B
+    virtual const TESObjectREFR* AsReference2() const;  // 2C
+    virtual std::uint32_t GetRefCount() const;  // 2D
+    virtual const char* GetTextForParsedSubTag(const BSFixedString& a_tag) const;  // 2E
+    virtual void Copy(TESForm* a_source);  // 2F
+    virtual bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);  // 30
+    virtual void CreateGroupData(FORM* a_form, FORM_GROUP* a_group);  // 31
+    virtual const char* GetFormEditorID() const;  // 32
+    virtual bool SetFormEditorID(const char* a_text);  // 33
 
     // Forms live on the engine heap.
     static void* operator new(std::size_t a_size)
@@ -341,6 +391,9 @@ public:
     void CopyComponent(BaseFormComponent* a_rhs) override;         // 03
     virtual bool HasKeyword(const BGSKeyword* a_keyword) const;    // 04
     virtual BGSKeyword* GetDefaultKeyword() const;                 // 05
+
+    // Reads the list of keywords from the current part of a file.
+    void LoadKeywords(TESFile* a_file);  // callee at 0x1d87b0
 
     BGSKeyword** keywords;      // 08
     std::uint32_t numKeywords;  // 10
