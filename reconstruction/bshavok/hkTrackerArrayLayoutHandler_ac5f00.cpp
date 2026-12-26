@@ -10,7 +10,7 @@
 #include "../unmapped/support/FreeFunction_abce30.h"
 
 // The storage of an array is one block of its elements. When the tracker does not know the storage, only the one array type
-// with room inside itself is reported, and only while its storage begins right behind the array.
+// with room inside itself is reported, and only while its storage begins at most one array size behind the array.
 void hkTrackerArrayLayoutHandler::AppendBlocks(const hkTrackerTypeLayout& a_layout, hkTrackerLayoutCalculator& a_calculator, void* a_tracker, const void* a_object, hkTrackerArray<hkTrackerBlock>& a_blocks)
 {
     const hkArray<void>* const array = static_cast<const hkArray<void>*>(a_object);

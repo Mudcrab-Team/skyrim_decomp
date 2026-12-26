@@ -27,7 +27,7 @@ bool BSXAudio2GameSound_cd9220::SyncOpen()
 {
     AutoMemContext memoryContext(kAudioMemory);
     bool           opened = false;
-    flags |= kOpened;
+    flags |= kOpening;
     src = new BSXAudio2DataSrc_cd9220;
     if (src->Open(resourceID)) {
         opened = true;
@@ -52,7 +52,7 @@ bool BSXAudio2GameSound_cd9220::HandleExternalOpen()
         if (error == BSExternalAudioIO::ExternalIOInterface::kErrorNone) {
             src = new BSXAudio2DataSrc_cd9220;
             if (src->InitWithExternalData(load)) {
-                flags &= ~(kOpened | kAsyncOpening);
+                flags &= ~(kOpening | kAsyncOpening);
                 opened = true;
                 unk7C = src->audioBytes;
             }

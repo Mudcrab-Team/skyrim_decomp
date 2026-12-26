@@ -10,7 +10,7 @@
 // ExternalIOInterface, ExternalLoad, Request, BSExternalAudioIO: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // resourceID, soundType, flags, unk7C, src, audioBytes, audioData, stream, BSResource, ID, BSAudioManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // Slot00, Slot02, Slot03, Slot04, Slot05, Open, GetName, DataSourcePointer, WarnAbout, externalAudio, GetSingleton, Function1c9850, SoundName: GUESS(low)
-// kStreamingShift, kStreamed, kOpened, kAsyncOpening, kErrorNone, kErrorBusy, kAudioWarning, g_audioWarnings, earlier, ptr, data: GUESS(low)
+// kStreamingShift, kStreamed, kOpening, kAsyncOpening, kErrorNone, kErrorBusy, kAudioWarning, g_audioWarnings, earlier, ptr, data: GUESS(low)
 // unk000, unk008, unk018, unk04C, unk054, unk060, unk080, unk0B4, a_size, a_source, a_id, a_load, a_opened, a_channel, a_format: GUESS(low)
 // AddRef, Release, refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: BSXAudio2DataSrc_cd9220::operator new, AddRef, Release, IsStreaming; DataSourcePointer::operator=
@@ -153,7 +153,7 @@ public:
     // Bits of flags.
     enum : std::uint32_t
     {
-        kOpened = 0x1000,                // guess: an attempt to open the sound was made
+        kOpening = 0x1000,                // guess: the sound is being opened
         kAsyncOpening = 0x40000          // guess: the sound is still being opened
     };
 
@@ -167,7 +167,7 @@ public:
     std::uint32_t            unk054[2];     // 54
     std::uint32_t            flags;         // 5C
     std::uint8_t             unk060[0x1C];  // 60
-    std::uint32_t            unk7C;         // 7C, the number of bytes of the source
+    std::uint32_t            unk7C;         // 7C, the number of bytes of the source; duration in the merged BSXAudio2GameSound_cd9510.h
     std::uint8_t             unk080[0x50];  // 80
     DataSourcePointer        src;           // D0
 

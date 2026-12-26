@@ -15,7 +15,7 @@ void hkbSenseHandleModifier::Update(const hkbContext& a_context, float a_timeste
         hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
         const hkbSenseHandleModifierRange& range = ranges._data[rangeIndexForEventToSendNextUpdate];
         hkbEventQueue* const queue = a_context.GetEventQueue();
-        queue->Enqueue(range.event, graph->Functionace660(this));
+        queue->Enqueue(range.event, graph->GetNodeClone(this));
         rangeIndexForEventToSendNextUpdate = -1;
     }
 }

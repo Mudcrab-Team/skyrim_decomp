@@ -5,10 +5,10 @@
 // DoGetInfo1, DoGetInfo2, prefix, minimumAsyncPacketSize, asyncSupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathPrefix_ed4da0, Length: STANDIN GUESS(low); the pooled string of the community header; its length query is the merged Unlockeb1380::Functioneb1380
 // Info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the two times are single numbers here
-// LooseFile_ed4da0, IsGood, GetInfo, DoGetInfo, LoosePath_ed4da0, SplitPathed7070: GUESS(low); the opening, query and closing calls are the merged Functionebfd70, GetOpenFileInfo and Objebfdc0
+// LooseFile_ed4da0, IsGood, GetInfo, DoGetInfo, LoosePath_ed4da0, CopyPath_ed7070: GUESS(low); the opening, query and closing calls are the merged Functionebfd70, GetOpenFileInfo and Objebfdc0
 // FileInfo_ed4da0, accessTime, modifyTime, createTime, fileSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; BSSystemFile::Info there
-// path, dirName, fileName, kMaxPath, kStateBits, data: GUESS(low)
-// a_path, a_mode, a_access, a_create, a_sharing, a_info, a_location, a_prefix, a_buffer, a_dirName, a_fileName, result, error, found, file: GUESS(low)
+// path, nameStart, nameEnd, kMaxPath, kStateBits, data: GUESS(low)
+// a_path, a_mode, a_access, a_create, a_sharing, a_info, a_location, a_prefix, a_buffer, a_nameStart, a_nameEnd, result, error, found, file: GUESS(low)
 // BSSystemFile, BSSystemFile_ed62b0, ErrorCode_ed62b0, ToErrorCode: from LooseFileStream_ed62b0.h, labelled there
 // Location, ErrorCode: from LocationTree_ed13b0.h, labelled there
 #pragma once
@@ -67,8 +67,9 @@ namespace BSResource
         std::uint32_t DoGetInfo(FileInfo_ed4da0& a_info);  // callee at 0xec08f0
     };
 
-    // Appends a_path to a_buffer and finds where its directory and its file name start there. Callee at 0xed7070, declared only.
-    void SplitPathed7070(const char* a_path, char* a_buffer, const char** a_dirName, const char** a_fileName);
+    // Copies a_path to a_buffer and finds where the last part of a_path starts and ends. Callee at 0xed7070, declared only; the merged
+    // unmapped/support/FreeFunction_ed7070.h has it as CopyPath_ed7070.
+    void CopyPath_ed7070(const char* a_path, char* a_buffer, const char** a_nameStart, const char** a_nameEnd);
 
     // The pooled string a location puts in front of every path.
     class PathPrefix_ed4da0
@@ -79,22 +80,22 @@ namespace BSResource
         const char* data;  // 00
     };
 
-    // A whole path in a buffer of its own, with its two parts.
+    // A whole path in a buffer of its own, and where the last part of the given path starts and ends.
     struct LoosePath_ed4da0
     {
         static constexpr std::size_t kMaxPath = 260;
 
         LoosePath_ed4da0(PathPrefix_ed4da0& a_prefix, const char* a_path) :
-            dirName(a_path),
-            fileName(a_path)
+            nameStart(a_path),
+            nameEnd(a_path)
         {
             strcpy_s(path, kMaxPath, a_prefix.data);
-            SplitPathed7070(a_path, path + a_prefix.Length(), &dirName, &fileName);
+            CopyPath_ed7070(a_path, path + a_prefix.Length(), &nameStart, &nameEnd);
         }
 
         char        path[kMaxPath];  // 000
-        const char* dirName;         // 108
-        const char* fileName;        // 110
+        const char* nameStart;         // 108
+        const char* nameEnd;        // 110
     };
 
     // A location backed by loose files.

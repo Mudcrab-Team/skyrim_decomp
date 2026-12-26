@@ -18,10 +18,10 @@ extern const char g_stateIdToIndexMapName[];
 // Reports the state machine, its running transitions and the map from states to their places.
 void hkbStateMachine_af4e40::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass*) const
 {
-    Functionaa89f0(this, &g_stateMachineClass, a_collector);
+    CalcStatisticsFromClass(this, &g_stateMachineClass, a_collector);
     a_collector->AddArray(g_activeTransitionsName, activeTransitions);
     for (std::int32_t i = 0; i < activeTransitions._size; ++i) {
-        Functionab05c0(a_collector, g_activeTransitionName, &activeTransitions._data[i], sizeof(ActiveTransitionInfo), 0);
+        AddClassObject(a_collector, g_activeTransitionName, &activeTransitions._data[i], sizeof(ActiveTransitionInfo), 0);
     }
     AddMapMemory(a_collector, g_stateIdToIndexMapName, *stateIdToIndexMap);
     hkReferencedObject::CalcContentStatistics(a_collector, &g_referencedObjectClass);

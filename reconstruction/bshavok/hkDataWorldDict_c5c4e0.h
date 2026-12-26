@@ -4,7 +4,7 @@
 // hkDataWorldDict: EXE_RTTI STANDIN; the merged headers of this class show other members, the names of the tracker follow hkDataWorldDict_c5cee0.h
 // hkDataWorldDict::sub_140B80440: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkDataWorldDict__ObjectTracker, m_tracker: SYMBOLS(fo4-pdb)
-// hkDataClassHandle, GetName, NamePoolc5c4e0, Intern, Find, Insert, DuplicateStringaa5e80, names, FindObjects, unk00, unk08: GUESS(low) STANDIN
+// hkDataClassHandle, GetName, NamePoolc5c4e0, Intern, Find, Insert, DuplicateString, names, FindObjects, unk00, unk08: GUESS(low) STANDIN
 // a_class, a_result, a_name, a_text, a_key, a_value, a_default, known, name, text: GUESS(low)
 // Merged units declare the callees under placeholders: Objc5b400::Functionc5b400, Objab5ab0::Functionab5ab0, Objaa5e80::Functionaa5e80, Calleeab5b10.
 #pragma once
@@ -20,7 +20,7 @@ public:
 };
 
 // A copy of a_text that stays. Callee at 0xaa5e80, declared only.
-const char* DuplicateStringaa5e80(const char* a_text);
+const char* DuplicateString(const char* a_text);
 
 // Finds the one kept copy of a text.
 class NamePoolc5c4e0
@@ -38,7 +38,7 @@ public:
     {
         const char* known = names.Find(a_text, nullptr);
         if (!known) {
-            known = DuplicateStringaa5e80(a_text);
+            known = DuplicateString(a_text);
             names.Insert(known, known);
         }
         return known;

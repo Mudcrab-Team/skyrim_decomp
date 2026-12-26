@@ -26,7 +26,7 @@
 
 // Writes pathing objects. The number writers are pure here; the object writers follow them.
 // The merged BGSProcedureDialogueActivateExecState_4632c0.h and _4634d0.h call the slots for a request Write and Read, which are guesses;
-// the names here are the sibling's.
+// the names here are the sibling's. PathingRequestFlyLand_4f7010.h calls the last slot of the reader GetStreamVersion, also a guess.
 class BSPathingStreamWrite
 {
 public:

@@ -17,7 +17,6 @@ void BSDirectAtModifier::Update(const hkbContext& a_context, float a_timestep)
     }
     if (const hkaSkeleton* const skeleton = a_context.character->setup->animationSkeleton) {
         boneChainIndices._size = 0;
-        hkResult result;
-        Functionbf2560(&result, skeleton, startBoneIndex, endBoneIndex, &boneChainIndices);
+        GetBoneChain(skeleton, startBoneIndex, endBoneIndex, boneChainIndices);
     }
 }

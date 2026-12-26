@@ -6,8 +6,8 @@
 // directAtTarget, sourceBoneIndex, startBoneIndex, endBoneIndex, limitHeadingDegrees, limitPitchDegrees, offsetHeadingDegrees, offsetPitchDegrees, onGain, offGain, targetLocation, userInfo, directAtCamera, directAtCameraX, directAtCameraY, directAtCameraZ, active, currentHeadingOffset, currentPitchOffset, timeStep, pSkeletonMemory, hasTarget, directAtTargetLocation, boneChainIndices: OBSERVED; member names, types and offsets in the image's reflection data
 // BSDirectAtModifierInterface: CRASHLOGGER_PDB(59818@2026.10.24); an opaque type there
 // FindTarget, a_hasTarget, a_targetLocation, a_userInfo, g_directAtModifierInterface3267360: GUESS(low); the object at 0x3267360 that Update asks
-// Functionbf2560, a_result, a_skeleton, a_startBone, a_endBone, a_bones: GUESS(low); the callee fills the bone chain
-// hkResult: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetBoneChain, a_skeleton, a_startBone, a_endBone, a_chainOut: GUESS(low); as in the merged hkbTwistModifier_b194d0.h
+// hkBool: from hkBool.h, labelled there
 // Update, a_context, a_timestep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5 of hkbNode
 // hkbContext: from hkbEventQueue.h, labelled there
 // BSDirectAtModifier::BSDirectAtModifier (copy constructor): GUESS(low); not reconstructed here
@@ -15,11 +15,10 @@
 
 #include "hkbModifier.h"
 #include "hkArray.h"
+#include "hkBool.h"
 #include "hkbEventQueue.h"
 #include "hkVector4.h"
 #include <cstddef>
-
-enum class hkResult : std::int32_t;
 
 // Asks the game where a character should look.
 class BSDirectAtModifierInterface
@@ -32,7 +31,7 @@ public:
 extern BSDirectAtModifierInterface* g_directAtModifierInterface3267360;
 
 // Lists the bones from one bone of a skeleton down to another. Callee at 0xbf2560, declared only.
-void Functionbf2560(hkResult* a_result, const hkaSkeleton* a_skeleton, std::int16_t a_startBone, std::int16_t a_endBone, hkArray<std::int16_t>* a_bones);
+hkBool GetBoneChain(const hkaSkeleton* a_skeleton, std::int16_t a_startBone, std::int16_t a_endBone, hkArray<std::int16_t>& a_chainOut);
 
 class BSDirectAtModifier : public hkbModifier
 {

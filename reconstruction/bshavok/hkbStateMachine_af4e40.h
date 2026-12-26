@@ -8,8 +8,9 @@
 // ActiveTransitionInfo, transitionEffect, transitionEffectInternalStateInfo, transitionInfoReference, transitionInfoReferenceForTE, fromStateId, toStateId, isReturnToPreviousState: OBSERVED; reflection data
 // TransitionInfoReference, fromStateIndex, transitionIndex, stateMachineId: OBSERVED; reflection data
 // CalcContentStatistics: CRASHLOGGER_PDB(59818@2026.10.24)
-// AddMapMemory, unk10, Functionaa89f0, Functionab05c0, a_name, a_object, a_flags, a_class, a_collector, a_size: GUESS(low)
+// AddMapMemory, unk10, a_name, a_object, a_flags, a_class, a_collector, a_size: GUESS(low)
 // used, allocated, a_map: GUESS(low)
+// CalcStatisticsFromClass, AddClassObject: GUESS(low); as in the merged hkbAttachmentModifier_b05680.h and hkClass_b05680.h, where the second is a method
 // hkArray, hkReferencedObject, hkClass, hkStatisticsCollector, AddMemory, kObjectMemory, Objaa68c0, Functionab0710: from the included headers, labelled there
 #pragma once
 
@@ -23,7 +24,7 @@
 #include "hkStatisticsCollector.h"
 
 // guess: reports what an object of a_size bytes inside an array points to. Callee at 0xab05c0.
-void Functionab05c0(hkStatisticsCollector* a_collector, const char* a_name, const void* a_object, std::int32_t a_size, std::int32_t a_flags);
+void AddClassObject(hkStatisticsCollector* a_collector, const char* a_name, const void* a_object, std::int32_t a_size, std::int32_t a_flags);
 
 // Reports the memory of a map.
 inline void AddMapMemory(hkStatisticsCollector* a_collector, const char* a_name, const Objaa68c0& a_map)
@@ -34,7 +35,7 @@ inline void AddMapMemory(hkStatisticsCollector* a_collector, const char* a_name,
 }
 
 // guess: reports the object itself, under its class. Callee at 0xaa89f0.
-void Functionaa89f0(const hkReferencedObject* a_object, const hkClass* a_class, hkStatisticsCollector* a_collector);
+void CalcStatisticsFromClass(const hkReferencedObject* a_object, const hkClass* a_class, hkStatisticsCollector* a_collector);
 
 class hkbStateMachine_af4e40 : public hkReferencedObject
 {

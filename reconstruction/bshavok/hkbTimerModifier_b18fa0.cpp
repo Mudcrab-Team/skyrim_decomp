@@ -16,7 +16,7 @@ void hkbTimerModifier::Update(const hkbContext& a_context, float a_timestep)
     if (alarmTimeSeconds >= before && !(alarmTimeSeconds >= now) && alarmEvent.id != -1) {
         hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
         hkbEventQueue* const queue = a_context.GetEventQueue();
-        queue->Enqueue(alarmEvent, graph->Functionace660(this));
+        queue->Enqueue(alarmEvent, graph->GetNodeClone(this));
     }
     secondsElapsed = now;
 }

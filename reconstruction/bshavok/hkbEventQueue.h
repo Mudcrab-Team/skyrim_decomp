@@ -13,7 +13,7 @@
 // hkbSymbolIdMap, ToShared, ToLocal: from hkbSymbolIdMap.h, labelled there
 // symbolIdMap, takesLocalIds, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)
-// Functionace660: GUESS(low); the merged unmapped/support/Objace660.h declares the callee at 0xace660 as Objace660::Functionace660
+// GetNodeClone: GUESS(low); as in the merged hkbNode_ae7260.h; the merged Objace660::Functionace660 holds the callee at 0xace660
 // a_event, a_sender, a_id, a_capacity, a_node, newEvent: GUESS(low)
 // events: GUESS(low); as in the merged hkbEventSequencedData_b1ade0.h
 // unk00, unk08, unk60: GUESS(low); placeholders for what is not used here
@@ -126,7 +126,7 @@ class hkbBehaviorGraph
 {
 public:
     // The template a cloned node was made from, or the node itself. Callee at 0xace660, declared only.
-    const hkbNode* Functionace660(const hkbNode* a_node) const;
+    const hkbNode* GetNodeClone(const hkbNode* a_node) const;
 
     std::uint8_t             unk00[0x78];            // 00
     hkPseudoRandomGenerator* pseudoRandomGenerator;  // 78
