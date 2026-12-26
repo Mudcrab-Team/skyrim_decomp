@@ -11,11 +11,7 @@
 void hkpWorldAttachment::SetObject(const hkReferencedObject* a_object)
 {
     if (object) {
-        if (world) {
-            world->Detach(this, object);
-        }
-        object->RemoveReference();
-        object = nullptr;
+        ReleaseObject();
     }
     object = a_object;
     object->AddReference();

@@ -11,7 +11,7 @@
 void hkpMoppCodeWriter::Grow()
 {
     std::uint8_t* grown = static_cast<std::uint8_t*>(AllocateBytes(capacity * 2));
-    FillBytes(grown, 0xCD, capacity);
+    SetMemory(grown, 0xCD, capacity);
     CopyBytes(grown + capacity, data, capacity);
     capacity *= 2;
     FreeBytes(data);

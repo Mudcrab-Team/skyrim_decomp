@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "TransitionList_afc0d0.h"
 
-// The members and bases give back what they hold.
+// Takes every transition out, the last one first; then the members clean up after themselves.
 TransitionList::~TransitionList()
 {
     for (std::int32_t i = transitions._size - 1; i >= 0; i--) {

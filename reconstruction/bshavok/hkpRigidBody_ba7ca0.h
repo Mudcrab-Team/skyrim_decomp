@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody, hkpGravityGun: EXE_RTTI STANDIN; only what these functions need is declared
-// SimdFloat, value, GetGravityFactor, SetGravityFactor, unk10, gravityFactor, GrabObject, ReleaseObject, unk00, grabbedBodies: GUESS(low); offsets and sizes are from the listing
+// hkSimdReal, real, GetReal, GetSimdAt, GetMassInv, SetMassInv, unk10, GrabObject, ReleaseObject, unk00, grabbedBodies: GUESS(low); offsets and sizes are from the listing
+// inertiaAndMassInv: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of the motion, which lies at 0x150 in the body
 // Adapted bodies: none
 // Bases left out: hkpRigidBody (hkpEntity, hkpWorldObject); hkpGravityGun (hkpFirstPersonGun)
 #pragma once
@@ -12,26 +13,34 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-// A float that is read through a register, as the vector types of the library read their lanes.
-struct SimdFloat
+// A number of the library's vector unit; the first lane holds it.
+struct hkSimdReal
 {
-    operator float() const
+    float GetReal() const
     {
         float result;
-        _mm_store_ss(&result, _mm_load_ss(&value));  // only the first lane
+        _mm_store_ss(&result, real);
         return result;
     }
 
-    float value;  // 00
+    __m128 real;  // 00
 };
+
+// One lane of a vector.
+inline hkSimdReal GetSimdAt(const hkVector4& a_vector, int a_index)
+{
+    hkSimdReal result;
+    result.real = _mm_load_ss(&a_vector(a_index));
+    return result;
+}
 
 class hkpRigidBody : public hkReferencedObject
 {
 public:
-    float GetGravityFactor() const { return gravityFactor; }
-    void SetGravityFactor(float a_factor);  // callee at 0xb4cdf0
-    std::uint8_t unk10[0x21C];   // 010
-    SimdFloat    gravityFactor;  // 22C
+    float GetMassInv() const { return GetSimdAt(inertiaAndMassInv, 3).GetReal(); }
+    void  SetMassInv(float a_massInv);  // callee at 0xb4cdf0
+    std::uint8_t unk10[0x210];       // 010
+    hkVector4    inertiaAndMassInv;  // 220
 };
 class hkpGravityGun
 {

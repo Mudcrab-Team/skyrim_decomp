@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FillBytes, CopyBytes, AllocateBuffer, FreeBuffer, AllocateBytes, FreeBytes, Grow, WriteTwo, Write, unk00, capacity, used, data: GUESS(low); offsets and sizes are from the listing
+// SetMemory, CopyBytes, AllocateBuffer, FreeBuffer, AllocateBytes, FreeBytes, Grow, WriteTwo, Write, unk00, capacity, used, data: GUESS(low); offsets and sizes are from the listing
 // hkpMoppCodeWriter: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -10,7 +10,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-void FillBytes(void* a_to, std::int32_t a_value, std::int32_t a_numBytes);        // callee at 0xaa5f90
+void SetMemory(void* a_to, std::int32_t a_value, std::int32_t a_numBytes);        // callee at 0xaa5f90
 void CopyBytes(void* a_to, const void* a_from, std::int32_t a_numBytes);          // callee at 0xaa5f70
 void* AllocateBuffer(void* a_allocator, std::int32_t a_numBytes);                   // callee at 0xaa3a10
 void  FreeBuffer(void* a_allocator, void* a_buffer);                                // callee at 0xaa3a70

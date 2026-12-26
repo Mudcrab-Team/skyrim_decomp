@@ -7,10 +7,10 @@
 // Adapted bodies: none
 #include "hkpGravityGun_ba7ca0.h"
 
-// Holds a body; its gravity grows a hundredfold.
+// Holds a body and makes it a hundred times lighter.
 void hkpGravityGun::GrabObject(hkpRigidBody* a_body)
 {
     a_body->AddReference();
     grabbedBodies.PushBack(g_containerHeapAllocator, a_body);
-    a_body->SetGravityFactor(a_body->GetGravityFactor() * 100.0f);
+    a_body->SetMassInv(a_body->GetMassInv() * 100.0f);
 }

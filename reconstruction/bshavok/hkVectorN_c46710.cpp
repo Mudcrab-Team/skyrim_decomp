@@ -12,9 +12,9 @@ hkVectorN::hkVectorN(const float* a_values, std::int32_t a_size) :
     size(a_size),
     flags(0)
 {
+    // NOTE: original leaves data unset for a size of zero or less
     if (a_size > 0) {
-        hkVector4* quads = AllocateElements<hkVector4>(NumQuads());
-        data = quads;
+        data = AllocateElements<hkVector4>(NumQuads());
         CopyFloats(data, a_values, a_size);
         flags = kOwnsData;
     }

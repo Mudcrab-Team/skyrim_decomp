@@ -4,7 +4,7 @@
 // hkaSkeleton: EXE_RTTI STANDIN; only what these functions need is declared
 // hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// CopyMemory48, unk00, numBones, referencePose, BlendPose, hkbPoseUtil, ExpandPose: GUESS(low); offsets and sizes are from the listing
+// CopyBytes, unk00, numBones, referencePose, BlendPose, hkbPoseUtil, ExpandPose: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkaSkeleton (hkReferencedObject)
 #pragma once
 
@@ -13,7 +13,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-void CopyMemory48(void* a_to, const void* a_from, std::int32_t a_numBytes);  // callee at 0xaa5f70
+void CopyBytes(void* a_to, const void* a_from, std::int32_t a_numBytes);  // callee at 0xaa5f70
 struct hkQsTransform
 {
     hkVector4 translation;  // 00

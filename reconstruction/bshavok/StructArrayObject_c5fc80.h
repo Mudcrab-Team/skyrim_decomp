@@ -24,7 +24,7 @@ void         SetMember(void* a_member, std::int32_t a_index, const MemberValue& 
 class StructArrayObject
 {
 public:
-    void SetByName(const char* a_name, const __m128& a_value);
+    void SetByName(const char* a_name, const float* a_value);
     std::uint8_t unk00[0x10];  // 00
     MemberTable* table;        // 10
     std::int32_t index;        // 18

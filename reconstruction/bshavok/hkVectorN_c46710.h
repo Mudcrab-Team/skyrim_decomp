@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SetReference, MakeOwner, SetSize, SetSub, SetAdd, SetMul, SetSizeUninitialized, IsOk, NumQuads, data, size, flags, AllocateElements, FreeElements, CopyFloats: GUESS(low); offsets and sizes are from the listing
+// SetReference, MakeOwner, SetSize, SetSub, SetAdd, SetMul, SetSizeUninitialized, IsOk, NumQuads, kOwnsData, data, size, flags, AllocateElements, FreeElements, CopyFloats: GUESS(low); offsets and sizes are from the listing
 // hkVectorN: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 

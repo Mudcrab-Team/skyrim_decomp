@@ -13,7 +13,7 @@ void Extend(hkAabb& a_box, const hkTransform& a_transform, const float* a_vertex
     hkVector4 point;
     point.quad = _mm_setr_ps(a_vertex[0] * a_scale[0], a_vertex[1] * a_scale[1], a_vertex[2] * a_scale[2], 0.0f);  // the four lanes in their order
     hkVector4 moved;
-    TransformInto(moved, &a_transform, point);
+    SetTransformedPosition(moved, a_transform, point);
     a_box.min.quad = _mm_min_ps(a_box.min.quad, moved.quad);  // the smaller of each lane
     a_box.max.quad = _mm_max_ps(a_box.max.quad, moved.quad);  // the larger of each lane
 }

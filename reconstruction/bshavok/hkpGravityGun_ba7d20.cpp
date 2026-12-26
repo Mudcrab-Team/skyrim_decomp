@@ -7,12 +7,12 @@
 // Adapted bodies: none
 #include "hkpGravityGun_ba7d20.h"
 
-// Lets a body go and undoes the change of its gravity.
+// Lets a body go and gives it its mass back.
 hkpRigidBody* hkpGravityGun::ReleaseObject(std::int32_t a_index)
 {
     hkpRigidBody* body = grabbedBodies._data[a_index];
     RemoveAtAndCopy(grabbedBodies, a_index);
-    body->SetGravityFactor(body->GetGravityFactor() * 0.01f);
-    body->RemoveReference();  // as in the original, before the body is handed out
+    body->SetMassInv(body->GetMassInv() * 0.01f);
+    body->RemoveReference();  // NOTE: original gives up its reference before it hands the body out
     return body;
 }

@@ -8,10 +8,10 @@
 #include "StructArrayObject_c5fc80.h"
 
 // Sets a member of the current element.
-void StructArrayObject::SetByName(const char* a_name, const __m128& a_value)
+void StructArrayObject::SetByName(const char* a_name, const float* a_value)
 {
     const std::int32_t member = FindMember(table, a_name);
     MemberValue        value;
-    value.data = _mm_loadu_ps(reinterpret_cast<const float*>(&a_value));  // the source need not be aligned
+    value.data = _mm_loadu_ps(a_value);  // the source need not be aligned
     SetMember(table->entries[member][1], index, value);
 }

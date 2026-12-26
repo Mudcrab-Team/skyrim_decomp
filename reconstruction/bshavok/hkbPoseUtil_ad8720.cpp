@@ -10,12 +10,12 @@
 // Copies the given bones and fills the rest from the reference pose.
 void hkbPoseUtil::ExpandPose(const hkQsTransform* a_pose, std::int32_t a_numPoses, const hkaSkeleton& a_skeleton, const void* a_weights, hkQsTransform* a_out)
 {
-    CopyMemory48(a_out, a_pose, a_numPoses * static_cast<std::int32_t>(sizeof(hkQsTransform)));
+    CopyBytes(a_out, a_pose, a_numPoses * static_cast<std::int32_t>(sizeof(hkQsTransform)));
     if (a_weights) {
         BlendPose(a_numPoses, a_out, a_weights, a_skeleton.referencePose);
     }
     const std::int32_t rest = a_skeleton.numBones - a_numPoses;
     if (rest > 0) {
-        CopyMemory48(a_out + a_numPoses, a_skeleton.referencePose + a_numPoses, rest * static_cast<std::int32_t>(sizeof(hkQsTransform)));
+        CopyBytes(a_out + a_numPoses, a_skeleton.referencePose + a_numPoses, rest * static_cast<std::int32_t>(sizeof(hkQsTransform)));
     }
 }

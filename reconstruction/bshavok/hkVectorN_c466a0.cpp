@@ -12,6 +12,7 @@ hkVectorN::hkVectorN(std::int32_t a_size) :
     size(a_size),
     flags(0)
 {
+    // NOTE: original leaves data unset for a size of zero or less
     if (a_size > 0) {
         const std::int32_t numQuads = (a_size + 3) >> 2;
         data = AllocateElements<hkVector4>(numQuads);

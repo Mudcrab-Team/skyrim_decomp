@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkBaseSystem, Quit, SystemObject, Release, g_isInitialized, g_needsNetworkQuit, g_fileSystem, g_errorHandler, SetLockPointer, QuitSingletons, QuitMemory: GUESS(low); offsets and sizes are from the listing
+// hkBaseSystem, Quit, SystemObject, Release, g_isInitialized, g_needsNetworkQuit, g_networkQuit, g_fileSystem, g_errorHandler, SetLockPointer, QuitSingletons, QuitMemory: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>

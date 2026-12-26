@@ -14,6 +14,6 @@ void hkpConstraintInstance::GetPivotsInWorld(hkVector4& a_pivotA, hkVector4& a_p
     const hkVector4    pivotB = GetPivotB(data);
     const hkTransform* transformA = entityA->transform;
     const hkTransform* transformB = entityB->transform;
-    TransformPoint(a_pivotA, *transformA, pivotA);
-    TransformPoint(a_pivotB, *transformB, pivotB);
+    SetTransformedPosition(a_pivotA, *transformA, pivotA);
+    SetTransformedPosition(a_pivotB, *transformB, pivotB);
 }
