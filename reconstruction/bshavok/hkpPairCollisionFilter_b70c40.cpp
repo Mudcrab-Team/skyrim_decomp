@@ -16,7 +16,7 @@ hkBool hkpPairCollisionFilter::IsEnabled(std::uint64_t a_first, std::uint64_t a_
         if (pairs.FindKey(key) <= pairs.hashMod) {
             return false;
         }
-        return true;
+        return true;  // NOTE: original leaves here as well
     }
     return true;
 }

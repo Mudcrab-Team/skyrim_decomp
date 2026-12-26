@@ -29,12 +29,14 @@ public:
 class hkbRaiseEventCommand : public hkReferencedObject
 {
 public:
+    // Sets every part.
     hkbRaiseEventCommand(void* a_character, bool a_isGlobal, std::int32_t a_eventId)
     {
         character = a_character;
         eventId = a_eventId;
         isGlobal = a_isGlobal;
     }
+    // Nothing of its own to give back.
     ~hkbRaiseEventCommand() override {}
     void*        character;  // 10
     bool         isGlobal;   // 18
@@ -43,7 +45,9 @@ public:
 class hkbSetWordVariableCommand : public hkReferencedObject
 {
 public:
+    // The parts are set by the caller.
     hkbSetWordVariableCommand() {}
+    // Nothing of its own to give back.
     ~hkbSetWordVariableCommand() override {}
     __m128       quad;       // 10
     void*        character;  // 20

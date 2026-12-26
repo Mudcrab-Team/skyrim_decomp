@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CreateTracker, g_tracker, RemoveReferenceLockUnchecked, SetTracker, Initialize, unk00, parent, unk38, parentCopy, unk50, tracker, unk60, unk90, unk98: GUESS(low); offsets and sizes are from the listing
+// CreateTracker, g_tracker, RemoveReferenceLockUnchecked, SetTracker, Initialize, TraceTree, Add, unk00, allocator, unk18, AllocationRecord, time, trace, size, AllocationMap, Insert, Record, parent, traces, tracker, blocks, unk90, unk98: GUESS(low); offsets and sizes are from the listing
 // TrackingAllocator: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -21,17 +21,42 @@ inline void SetTracker(hkReferencedObject* a_tracker)
     }
     g_tracker = a_tracker;
 }
+// The traces that blocks were made with.
+struct TraceTree
+{
+    std::int32_t Add(hkReferencedObject* a_tracker);  // callee at 0xab2850
+
+    std::uint8_t unk00[0x10];  // 00
+    void*        allocator;    // 10
+    std::uint8_t unk18[0x8];   // 18
+};
+
+// What is known about one block.
+struct alignas(16) AllocationRecord  // NOTE: original keeps it on a sixteen-byte boundary
+{
+    std::uint64_t time;   // 00
+    std::int32_t  trace;  // 08
+    std::int32_t  size;   // 0C
+};
+
+struct AllocationMap
+{
+    void Insert(void* a_allocator, const void* a_block, AllocationRecord a_record);  // callee at 0xc786c0
+
+    std::uint8_t unk00[0x30];  // 00
+};
+
 class TrackingAllocator
 {
 public:
-    void Initialize(void* a_parent, void* a_unk2, void* a_unk3);
+    void        Initialize(void* a_parent, void* a_unk2, void* a_unk3);
+    const void* Record(const void* a_block, std::int32_t a_size);
+
     std::uint8_t        unk00[0x30];  // 00
     void*               parent;       // 30
-    std::uint8_t        unk38[0x10];  // 38
-    void*               parentCopy;   // 48
-    std::uint8_t        unk50[0x8];   // 50
+    TraceTree           traces;       // 38
     hkReferencedObject* tracker;      // 58
-    std::uint8_t        unk60[0x30];  // 60
+    AllocationMap       blocks;       // 60
     void*               unk90;        // 90
     void*               unk98;        // 98
 };

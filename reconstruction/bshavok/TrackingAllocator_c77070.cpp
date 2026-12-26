@@ -11,7 +11,7 @@
 void TrackingAllocator::Initialize(void* a_parent, void* a_unk2, void* a_unk3)
 {
     parent = a_parent;
-    parentCopy = a_parent;
+    traces.allocator = a_parent;
     unk90 = a_unk2;
     unk98 = a_unk3;
     tracker = g_tracker;

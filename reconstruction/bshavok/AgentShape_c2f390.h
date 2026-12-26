@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // unk00, type, shape, AgentInput, bodyA, bodyB, unk10, transform, AgentEntry, size, GskCache, Reset, GetSize, AlignUp16, Cleanup, End, numVerticesA, numVerticesB, numPoints, unk3, GskAgentData, flags, cache, Init, InitTriangle, GskAgentUtil, Create, Destroy, CreateTyped: GUESS(low); offsets and sizes are from the listing
@@ -8,6 +8,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "hkpCdBody_b3fce0.h"
 
 struct AgentShape
 {
@@ -25,7 +27,7 @@ struct AgentInput
     const AgentBody* bodyA;         // 00
     const AgentBody* bodyB;         // 08
     std::uint8_t     unk10[0x20];   // 10
-    std::uint8_t     transform[1];  // 30
+    hkTransform      transform;     // 30
 };
 
 struct AgentEntry
@@ -49,9 +51,10 @@ struct GskCache
 };
 
 // The next multiple of sixteen.
-inline std::size_t AlignUp16(std::size_t a_size)
+template <class T>
+inline T AlignUp16(T a_size)
 {
-    return (a_size + 15) & ~static_cast<std::size_t>(15);
+    return (a_size + 15) & ~static_cast<T>(15);
 }
 
 struct GskAgentData
@@ -61,11 +64,11 @@ struct GskAgentData
     GskCache     cache;       // 0C
 
     // The place after the last byte, where the next data starts.
-    void* End() { return reinterpret_cast<std::uint8_t*>(this) + ((static_cast<std::int32_t>(offsetof(GskAgentData, cache)) + cache.GetSize() + 15) & ~15); }
+    void* End() { return reinterpret_cast<std::uint8_t*>(this) + AlignUp16(static_cast<std::int32_t>(offsetof(GskAgentData, cache)) + cache.GetSize()); }
 };
 
-void Init(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const void* a_transform);          // callee at 0xc95760
-void InitTriangle(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const void* a_transform);     // callee at 0xc95900
+void Init(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const hkTransform& a_transform);          // callee at 0xc95760
+void InitTriangle(GskAgentData* a_data, const AgentShape* a_shapeA, const AgentShape* a_shapeB, const hkTransform& a_transform);     // callee at 0xc95900
 
 struct GskAgentUtil
 {

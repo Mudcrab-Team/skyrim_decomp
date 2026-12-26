@@ -17,6 +17,7 @@ public:
     ~hkStringPtr();  // callee at 0xaa77d0
     const char* _data;  // 00
 };
+// NOTE: original gives it back through memory, so it has constructors of its own.
 struct FormatType
 {
     FormatType() {}

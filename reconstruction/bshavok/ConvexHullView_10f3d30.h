@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there; locations in FNV and FO3, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GetSupportVertex, g_signMask, hkSimdReal, GetBroadcast, GetReal, real, GetW, Dot3, PlaneDistance, GetOppositeSupport, GetSupport: GUESS(low); offsets and sizes are from the listing
+// GetSupportVertex, g_signMask, hkSimdReal, GetBroadcast, GetReal, real, GetW, Dot3, PlaneDistance, GetWidth, GetOppositeSupport, GetSupport: GUESS(low); offsets and sizes are from the listing
 // ConvexHullView: GUESS(low) STANDIN; only what these functions need is declared
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:114 resembles Dot3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:173 resembles Dot3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,7 +12,6 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-void GetSupportVertex(void* a_hull, const hkVector4& a_direction, hkVector4& a_out);  // callee at 0x10f3e00
 extern const __m128 g_signMask;
 // A number of the library's vector unit; its first lane is what counts.
 struct hkSimdReal
@@ -59,6 +58,8 @@ inline float PlaneDistance(const hkVector4& a_plane, const hkVector4& a_point)
 class ConvexHullView
 {
 public:
-    static float GetOppositeSupport(void* a_hull, const hkVector4& a_direction);
-    static float GetSupport(void* a_hull, const hkVector4& a_direction);
+    float GetWidth(const float* a_direction) const;
+    float GetSupport(const hkVector4& a_direction) const;
+    float GetOppositeSupport(const hkVector4& a_direction) const;
+    void  GetSupportVertex(const hkVector4& a_direction, hkVector4& a_out) const;  // callee at 0x10f3e00
 };

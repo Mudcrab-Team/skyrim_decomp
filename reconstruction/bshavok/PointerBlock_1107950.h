@@ -12,7 +12,7 @@
 struct PointerBlock
 {
     void Destroy();
-    // The number of bytes of a block with this many pointers; the library passes short numbers here.
+    // The number of bytes of a block with this many pointers; that the number is a short is a guess from how it is used.
     static std::int32_t GetBlockSize(std::int16_t a_numPointers) { return static_cast<std::int32_t>(offsetof(PointerBlock, pointers) + a_numPointers * sizeof(void*)); }
     std::int32_t numPointers;  // 00
     std::int32_t unk04;        // 04

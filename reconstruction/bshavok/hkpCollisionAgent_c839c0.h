@@ -17,6 +17,7 @@ class hkpContactMgr;
 class hkpCollisionAgent : public hkReferencedObject
 {
 public:
+    // Keeps the manager.
     explicit hkpCollisionAgent(hkpContactMgr* a_manager) : contactManager(a_manager) {}
     virtual ~hkpCollisionAgent();
     hkpContactMgr* contactManager;  // 10

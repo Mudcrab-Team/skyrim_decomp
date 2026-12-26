@@ -11,7 +11,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-struct alignas(16) PairKey
+struct alignas(16) PairKey  // NOTE: original keeps it on a sixteen-byte boundary
 {
     // The smaller of the two always comes first.
     PairKey(std::uint64_t a_first, std::uint64_t a_second)

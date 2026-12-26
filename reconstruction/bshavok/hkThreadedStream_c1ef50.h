@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through hkMultiThreadCheck_aa9870.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkMultiThreadCheck, enableChecks, threadId, markCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkCriticalSection: GUESS(low) STANDIN; only what these functions need is declared
-// unk00, unk04, hkThreadedStream, CreateSection, threadCheck, section, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low); offsets and sizes are from the listing
+// unk00, hkThreadedStream, CreateSection, threadCheck, section, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkMultiThreadCheck_aa9870.h"
 #include "hkpCdBody_b3fce0.h"
 
 struct hkCriticalSection
@@ -23,15 +23,6 @@ struct hkCriticalSection
     void*         owningThread;    // 10
     void*         lockSemaphore;   // 18
     std::uint64_t spinCount;       // 20
-};
-class hkMultiThreadCheck
-{
-public:
-    std::uint32_t enableChecks();  // callee at 0xaa96a0
-
-    std::uint32_t threadId;   // 00
-    std::uint32_t unk04;      // 04
-    std::uint16_t markCount;  // 08
 };
 class hkThreadedStream
 {

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkgpMesh: EXE_RTTI STANDIN; only what these functions need is declared
-// ProcessLeaf, RayCaster, from, direction, triangle, fraction, RayTree, CastRay, unk00, tree: GUESS(low); offsets and sizes are from the listing
+// ProcessLeaf, RayCaster, from, direction, triangle, fraction, hkgpMeshTree, CastRay, unk00, tree: GUESS(low); offsets and sizes are from the listing
 // MeshVisitor: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkgpMesh (hkgpAbstractMesh<...>)
 #pragma once
@@ -33,7 +33,7 @@ public:
     const void* triangle;   // 30
     float       fraction;   // 38
 };
-class RayTree
+class hkgpMeshTree
 {
 public:
     void CastRay(const hkVector4& a_from, const hkVector4& a_to, RayCaster* a_visitor, float a_fraction) const;  // callee at 0x113aa90
@@ -43,5 +43,5 @@ class hkgpMesh
 public:
     float CastRay(const hkVector4& a_from, const hkVector4& a_to, const void** a_triangle) const;
     std::uint8_t unk00[0x50];  // 00
-    RayTree      tree;         // 50
+    hkgpMeshTree      tree;         // 50
 };
