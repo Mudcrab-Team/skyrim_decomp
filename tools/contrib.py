@@ -4158,14 +4158,24 @@ def refused_headers(root, names):
 def refused_source(root, names, header_lines=()):
     """The findings of the source screen that `submit` applies to these files.
 
-    A file that `header_lines` (from refused_headers) already names gets no second line for its include: the screen's
-    advice there is for a path that leaves reconstruction/.
+    An include that `header_lines` (from refused_headers) already names gets no second line: the screen's advice
+    there is for a path that leaves reconstruction/. Other includes of the same file are still reported.
     """
     from contrib_validation import screen_diagnostics
-    named = {line.split(':', 1)[0] for line in header_lines}
-    return [line for name in names if (Path(root) / name).is_file()
-            for line in screen_diagnostics((Path(root) / name).read_bytes(), name)
-            if not (name in named and 'deterministic screen: include-outside-roots;' in line)]
+    include, out = 'deterministic screen: include-outside-roots;', []
+    for name in names:
+        if not (Path(root) / name).is_file():
+            continue
+        blob = (Path(root) / name).read_bytes()
+        lines, rest = screen_diagnostics(blob, name), blob
+        for header in header_lines:
+            if m := re.match(re.escape(name) + r': <([^>]+)>', header):
+                rest = re.sub(rb'(?m)^[ \t]*#[ \t]*include[ \t]*<' + re.escape(m[1].encode()) + rb'>', b'', rest)
+        if rest != blob:  # the screen gives one line per code, so ask again without the named includes
+            lines = ([line for line in lines if include not in line]
+                     + [line for line in screen_diagnostics(rest, name) if include in line])
+        out += lines
+    return out
 
 
 def stale_ci_hashes(root, task, candidate):

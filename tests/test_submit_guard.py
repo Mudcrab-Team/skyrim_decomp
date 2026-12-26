@@ -425,7 +425,8 @@ class SubmitGuardTests(unittest.TestCase):
         earlier = [('A', 'reconstruction/test/Toy1.cpp')]
         with patch('contrib.changed_files', side_effect=lambda _ctx, base, head='HEAD', **_kw:
                    earlier if base == 'origin/main' else []), \
-                patch('contrib.git_blob', return_value=b'// 0x1 Toy::One\n'), \
+                patch('contrib.git_blob', side_effect=lambda _c, _r, name:
+                      b'// 0x1 Toy::One\n' if name.endswith('Toy1.cpp') else None), \
                 self.assertRaisesRegex(contrib.Stop, r'repeat --task .*: 0x1$'):
             self.submit('toy-2', '--base', 'HEAD~1')
         self.assertFalse(self.writes())
