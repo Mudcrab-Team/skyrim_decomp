@@ -364,6 +364,16 @@ class LintTests(unittest.TestCase):
                             source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
         self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
         self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
+        # With /fp:fast it is admitted for the Havok quaternion packing range only, and needs no library label there.
+        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-fpfast.json').write_text('{}\n')
+        fpfast = update1.replace('-o2-gs.json', '-o2-fpfast.json')
+        self.assert_problem('Havok quaternion packing range', source=fpfast)
+        for inside in ('0xc52cb0', '0xc53b15'):
+            self.write(source=fpfast.replace('0x1000 Widget::Get', f'{inside} Widget::Get'))
+            self.assertFalse(any('23506' in p for p in self.problems()))
+        for outside in ('0xc52caf', '0xc53b16'):
+            self.assert_problem('Havok quaternion packing range',
+                                source=fpfast.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
         # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
         (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
         vs2005 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json\n#include', 1)

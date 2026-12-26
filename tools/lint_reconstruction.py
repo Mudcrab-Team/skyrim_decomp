@@ -94,7 +94,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
-from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
+from rva_headers import UPDATE1_HAVOK_RANGE, XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -1219,8 +1219,13 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
-def vs2005_range_problems(root, name, area, cls, cpp_text=None):
-    """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
+# Recipes admitted for one range of the image only: the start of their file names, the range and what it is.
+RANGE_RECIPES = (('msvc-14.00.50727-', XAPOBASE_RANGE, 'XAPOBase'),
+                 ('msvc-19.00.23506-o2-fpfast', UPDATE1_HAVOK_RANGE, 'Havok quaternion packing'))
+
+
+def recipe_range_problems(root, name, area, cls, cpp_text=None):
+    """The finding when the unit of `name` uses a recipe of RANGE_RECIPES and claims anything outside its range.
     Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
     header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
     # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
@@ -1229,14 +1234,16 @@ def vs2005_range_problems(root, name, area, cls, cpp_text=None):
         return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
     cpp = read(files[0]) if cpp_text is None else cpp_text
     built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
-    if not built_with or '/msvc-14.00.50727-' not in built_with[0]:
+    rule = next((r for r in RANGE_RECIPES if built_with and f'/{r[0]}' in built_with[0]), None)
+    if rule is None:
         return []
+    recipes, admitted, what = rule
     pair = [cpp, read(files[1])]
     rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
-    if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
+    if rvas and all(rva in admitted for rva in rvas):
         return []
-    return [f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
-            f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md']
+    return [f'{name}: the {recipes.rstrip("-")} recipes are for functions of the {what} range only '
+            f'(0x{admitted.start:x} to 0x{admitted.stop:x}); see docs/authorizations.md']
 
 
 def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_files=None):
@@ -1319,7 +1326,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
-    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
+    problems += recipe_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '
@@ -1336,8 +1343,9 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
         built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
         if (built_with and '/msvc-19.00.23506-' in built_with[0]
+                and '/msvc-19.00.23506-o2-fpfast' not in built_with[0]
                 and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
-            problems.append(f'{name}: the msvc-19.00.23506 recipes are for units of recorded libraries only; '
+            problems.append(f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
                             'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
