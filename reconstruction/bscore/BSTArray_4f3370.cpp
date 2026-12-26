@@ -1,0 +1,36 @@
+// Source exposure: mixed (the pinned image listing; community declarations, sibling names and sibling resemblances through the included header).
+// Code origin: original reconstruction from the pinned image listing; the copy is the template's in BSTArray_ce0a20.h, the task adapted from this project's reconstruction of 0xa77660 (unmapped/support/FreeFunction_a77660.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Labels: BSTArray_4f3370.h.
+// Adapted bodies: none; the body is BSTArray::CopyTo of the included header.
+// 0x4f3370 BSTArray<Element_4f3370, BSTArrayHeapAllocator>::CopyTo
+// 0x4f3240 BSTArray<Element_4f3370, BSScrapArrayAllocator>::CopyTo
+// 0x11e7a20 BSTArray<Element_11e7a20, BSScrapArrayAllocator>::CopyTo
+// 0x1574b70 BSTArray<Element_1574b70, BSScrapArrayAllocator>::CopyTo
+// 0x12c1b50 BSTArray<Element_12c1b50, BSTArrayHeapAllocator>::CopyTo
+// CI hash: 0x4f3370 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z
+// CI hash: 0x4f3240 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_4f3370@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@@Z
+// CI hash: 0x11e7a20 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_11e7a20@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_11e7a20@@VBSTArrayHeapAllocator@@@@@Z
+// CI hash: 0x1574b70 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_1574b70@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_1574b70@@VBSTArrayHeapAllocator@@@@@Z
+// CI hash: 0x12c1b50 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_12c1b50@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z
+#include "BSTArray_4f3370.h"
+
+// 0x4f3370
+// Copies an array of 0x30-byte elements into another.
+template bool BSTArray<Element_4f3370, BSTArrayHeapAllocator>::CopyTo(BSTArray<Element_4f3370, BSTArrayHeapAllocator>&) const;
+
+// 0x4f3240
+// The same, from an array on the scratch heap.
+template bool BSTArray<Element_4f3370, BSScrapArrayAllocator>::CopyTo(BSTArray<Element_4f3370, BSTArrayHeapAllocator>&) const;
+
+// 0x11e7a20
+// Copies an array of 12-byte elements on the scratch heap into one on the engine heap.
+template bool BSTArray<Element_11e7a20, BSScrapArrayAllocator>::CopyTo(BSTArray<Element_11e7a20, BSTArrayHeapAllocator>&) const;
+
+// 0x1574b70
+// Copies an array of a second kind of 12-byte element on the scratch heap into one on the engine heap.
+template bool BSTArray<Element_1574b70, BSScrapArrayAllocator>::CopyTo(BSTArray<Element_1574b70, BSTArrayHeapAllocator>&) const;
+
+// 0x12c1b50
+// Copies an array of large elements into another.
+template bool BSTArray<Element_12c1b50, BSTArrayHeapAllocator>::CopyTo(BSTArray<Element_12c1b50, BSTArrayHeapAllocator>&) const;
