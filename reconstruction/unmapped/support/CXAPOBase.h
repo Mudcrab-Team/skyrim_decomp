@@ -2,7 +2,7 @@
 // Code origin: the class declaration follows powerof3/CommonLibSSE include/RE/C/CXAPOBase.h.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none
-// CXAPOBase, IXAPO, all virtual functions, registrationProperties, fnMatrixMixFunction, matrixCoefficients, srcFormatType, isScalarMatrix, isLocked, referenceCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// CXAPOBase, QueryInterface, AddRef, Release, GetRegistrationProperties, IsInputFormatSupported, IsOutputFormatSupported, Initialize, Reset, LockForProcess, UnlockForProcess, Process, CalcInputFrames, CalcOutputFrames, ValidateFormatDefault, registrationProperties, fnMatrixMixFunction, matrixCoefficients, srcFormatType, isScalarMatrix, isLocked, referenceCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // CXAPOBase::CXAPOBase, XAPO_REGISTRATION_PROPERTIES, tWAVEFORMATEX: CRASHLOGGER_PDB(59818@2026.10.24)
 // The merged bsaudio/BSAudio_cd7470.h has the same class, but needs C++11, which this unit's compiler does not know.
 #pragma once
@@ -14,9 +14,11 @@ struct XAPO_PROCESS_BUFFER_PARAMETERS;
 struct XAPO_REGISTRATION_PROPERTIES;
 struct tWAVEFORMATEX;
 
-// The base class of an effect that the audio library runs. It is never the final class, so it leaves the table of
-// virtual functions to the class derived from it.
-class __declspec(novtable) CXAPOBase
+// It is never the final class, so it leaves storing the table of virtual functions to the class derived from it.
+class __declspec(novtable) CXAPOBase;
+
+// The base class of an effect that the audio library runs.
+class CXAPOBase
 {
 public:
     explicit CXAPOBase(const XAPO_REGISTRATION_PROPERTIES* a_registrationProperties);
