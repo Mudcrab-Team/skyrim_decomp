@@ -18,12 +18,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from duplicate_rva import MARKER  # noqa: E402
 from lint_reconstruction import COMMUNITY_LABEL, LIBRARY_NOTICES  # noqa: E402
+from rva_headers import claimed_rvas  # noqa: E402
 
 MAX_LENGTH, MAX_DISTINCT, MAX_TOTAL = 32, 8, 128
-# Distinct texts for single functions (docs/authorizations.md, #5173), by RVA. It holds only in a unit whose marker
-# block claims that function and no other; the other limits stay.
+# Distinct texts for single functions (docs/authorizations.md, #5173), by RVA. It holds only in a unit that claims that
+# function and no other (rva_headers, as the bot reads claims); the other limits stay.
 APPROVED_DISTINCT = {0x3803a0: 9, 0x9cfa60: 9}
 REASONS = ('length folded', 'compared inline', 'copied inline', 'empty string')
 FORMS = tuple(f'// literal: OBSERVED; {r}' for r in REASONS) + ('// literal: LIBRARY',)
@@ -154,7 +154,7 @@ def check_text(path, text, added=None, partner=''):
     new = (lambda n: True) if added is None else added.__contains__
     out = [(n, message) for n, message in problems if new(n)]
     library_file = cites_library(text + '\n' + partner)
-    claimed = {int(rva, 16) for rva in MARKER.findall(text + '\n' + partner)}
+    claimed = claimed_rvas([text, partner])
     most = APPROVED_DISTINCT.get(min(claimed), MAX_DISTINCT) if len(claimed) == 1 else MAX_DISTINCT
     counted = {}
     for line, spelling, function in strings:
