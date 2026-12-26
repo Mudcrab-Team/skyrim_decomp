@@ -327,20 +327,6 @@ class MatchGateTests(GateFixture, unittest.TestCase):
         with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end - 1)):
             self.assertGateRejects('XAPOBase range only')
 
-    def test_update1_fpfast_record_outside_the_havok_range_rejected(self):
-        # The recipe decides, not the pin: the library recipes of Update 1 share the pin and have no range.
-        end = self.fn['rva'] + self.fn['size']
-        with mock.patch.object(check, 'UPDATE1_HAVOK_RANGE', range(0x2000, 0x3000)):
-            self.check()
-            with mock.patch.object(check, 'UPDATE1_HAVOK_RECIPES', Path(RECIPE).name.lower()):
-                self.assertGateRejects('Havok quaternion packing range only')
-        with mock.patch.object(check, 'UPDATE1_HAVOK_RECIPES', Path(RECIPE).name.lower()):
-            with mock.patch.object(check, 'UPDATE1_HAVOK_RANGE', range(0x1000, end)):
-                self.check()
-            # the start is inside and the last byte is not
-            with mock.patch.object(check, 'UPDATE1_HAVOK_RANGE', range(0x1000, end - 1)):
-                self.assertGateRejects('Havok quaternion packing range only')
-
     def test_stale_toolchain_pin_rejected(self):
         self.write(PIN, (self.root / PIN).read_text() + f'{"d" * 64}  link.exe\n')
         self.assertGateRejects('toolchain pin is stale')

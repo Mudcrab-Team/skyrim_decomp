@@ -94,7 +94,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
-from rva_headers import UPDATE1_HAVOK_RANGE, UPDATE1_HAVOK_RECIPES, XAPOBASE_RANGE, claimed_rvas  # noqa: E402
+from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -1219,13 +1219,8 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
-# Recipes admitted for one range of the image only: the start of their file names, the range and what it is.
-RANGE_RECIPES = (('msvc-14.00.50727-', XAPOBASE_RANGE, 'XAPOBase'),
-                 (UPDATE1_HAVOK_RECIPES, UPDATE1_HAVOK_RANGE, 'Havok quaternion packing'))
-
-
-def recipe_range_problems(root, name, area, cls, cpp_text=None):
-    """The finding when the unit of `name` uses a recipe of RANGE_RECIPES and claims anything outside its range.
+def vs2005_range_problems(root, name, area, cls, cpp_text=None):
+    """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
     Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
     header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
     # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
@@ -1233,18 +1228,42 @@ def recipe_range_problems(root, name, area, cls, cpp_text=None):
     def read(f):
         return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
     cpp = read(files[0]) if cpp_text is None else cpp_text
-    built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
-    # In lower case: Windows opens the recipe under any spelling of its name.
-    rule = next((r for r in RANGE_RECIPES if built_with and f'/{r[0]}' in built_with[0].lower()), None)
-    if rule is None:
+    if '/msvc-14.00.50727-' not in recipe_built_with(cpp):
         return []
-    recipes, admitted, what = rule
     pair = [cpp, read(files[1])]
     rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
-    if rvas and all(rva in admitted for rva in rvas):
+    if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
         return []
-    return [f'{name}: the {recipes.rstrip("-")} recipes are for functions of the {what} range only '
-            f'(0x{admitted.start:x} to 0x{admitted.stop:x}); see docs/authorizations.md']
+    return [f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
+            f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md']
+
+
+def recipe_built_with(cpp):
+    """The recipe a .cpp is compiled with, or ''. The compile takes the first recipe path anywhere in the unit
+    (ci_target_hash_check.unit_recipe). In lower case: Windows opens the file under any spelling of its name."""
+    hit = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
+    return hit[0].lower() if hit else ''
+
+
+# The line a Havok unit built with VS 2015 Update 1 carries: why it is Havok code, and how Update 2 differed.
+UPDATE1_HAVOK_LINE = re.compile(r'^// Update 1: (?=.*\bHavok\b)(?!.*<what )\S.*; 19\.00\.23918 tried, \S', re.M)
+
+
+def update1_problems(name, header, cpp):
+    """The finding when a .cpp uses VS 2015 Update 1 without what its recipe asks for (docs/authorizations.md):
+    the -o2-gs recipes are for recorded libraries, all others for Havok code that Update 2 does not match."""
+    recipe = recipe_built_with(cpp)
+    if '/msvc-19.00.23506-' not in recipe:
+        return []
+    if '/msvc-19.00.23506-o2-gs' in recipe:
+        if any(f'COMMUNITY({repository}@' in cpp for repository in LIBRARY_NOTICES):
+            return []
+        return [f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
+                'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"']
+    if UPDATE1_HAVOK_LINE.search(header):
+        return []
+    return [f'{name}: this msvc-19.00.23506 recipe is for Havok code that 19.00.23918 does not match; add the line '
+            '"// Update 1: Havok code, <what shows it>; 19.00.23918 tried, <what differed>"']
 
 
 def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_files=None):
@@ -1327,7 +1346,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
-    problems += recipe_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
+    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '
@@ -1341,13 +1360,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
-        # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
-        built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
-        if (built_with and '/msvc-19.00.23506-' in built_with[0].lower()
-                and f'/{UPDATE1_HAVOK_RECIPES}' not in built_with[0].lower()
-                and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
-            problems.append(f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
-                            'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
+        problems += update1_problems(name, header, text)
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():

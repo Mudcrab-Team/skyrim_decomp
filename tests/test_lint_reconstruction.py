@@ -356,7 +356,7 @@ class LintTests(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assert_problem('evidence', source=SOURCE.replace('#include', '// Evidence: findings/none.md\n#include'))
         self.assert_problem('Recipe:', source=SOURCE.replace('#include', '// Recipe: reconstruction/recipes/none.json\n#include'))
-        # The Update 1 compiler is admitted for library code only.
+        # The -o2-gs recipes of the Update 1 compiler are admitted for library code only.
         (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
         update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
         self.assert_problem('recorded libraries only', source=update1)
@@ -364,20 +364,24 @@ class LintTests(unittest.TestCase):
                             source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
         self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
         self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
-        # With /fp:fast it is admitted for the Havok quaternion packing range only, and needs no library label there.
-        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-fpfast.json').write_text('{}\n')
-        fpfast = update1.replace('-o2-gs.json', '-o2-fpfast.json')
-        self.assert_problem('Havok quaternion packing range', source=fpfast)
-        for inside in ('0xc52cb0', '0xc53b15'):
-            self.write(source=fpfast.replace('0x1000 Widget::Get', f'{inside} Widget::Get'))
-            self.assertFalse(any('23506' in p for p in self.problems()))
-        for outside in ('0xc52caf', '0xc53b16'):
-            self.assert_problem('Havok quaternion packing range',
-                                source=fpfast.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
-        inside = fpfast.replace('0x1000 Widget::Get', '0xc52cb0 Widget::Get')
-        self.assert_problem('Havok quaternion packing range', source=inside + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        # Its other recipes are for Havok code, and the unit says why and that Update 2 was tried.
+        good = '// Update 1: Havok code, called by a Havok quaternion reader; 19.00.23918 tried, its static guards differ\n'
+        for shape in ('o2', 'o2-noeh', 'o2-fpfast', 'o2-fpfast-noeh-reconstruction'):
+            (self.root / f'reconstruction/recipes/msvc-19.00.23506-{shape}.json').write_text('{}\n')
+            havok = update1.replace('-o2-gs.json', f'-{shape}.json')
+            self.assert_problem('for Havok code that 19.00.23918', source=havok)
+            self.write(source=havok.replace('#include', good + '#include', 1))
+            self.assertEqual(self.problems(), [])
+        for bad in (good.replace('Havok', 'game'), good.replace('19.00.23918 tried', 'nothing tried'),
+                    good.replace(' tried, its static guards differ', ''), good.replace('its static guards differ', ''),
+                    good.replace('// Update 1:', '// Update 1'), good.replace('called by', '<what shows it>'),
+'// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n'):
+            self.assert_problem('for Havok code that 19.00.23918', source=havok.replace('#include', bad + '#include', 1))
+        # The line belongs to the header comment, and it does not open the library recipes.
+        self.assert_problem('for Havok code that 19.00.23918', source=havok + good)
+        self.assert_problem('recorded libraries only', source=update1.replace('#include', good + '#include', 1))
         # Windows opens the recipe under any spelling of its name.
-        self.assert_problem('Havok quaternion packing range', source=fpfast.replace('msvc-19', 'MSVC-19'))
+        self.assert_problem('for Havok code that 19.00.23918', source=havok.replace('msvc-19', 'MSVC-19'))
         self.assert_problem('recorded libraries only', source=update1.replace('msvc-19', 'MSVC-19'))
         # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
         (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
@@ -387,6 +391,7 @@ class LintTests(unittest.TestCase):
         for outside in ('0xfff', '0x7870', '0x140001000'):
             self.assert_problem('XAPOBase range', source=vs2005.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
         self.assert_problem('XAPOBase range', source=vs2005 + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        self.assert_problem('XAPOBase range', source=vs2005.replace('msvc-14', 'MSVC-14').replace('0x1000', '0x9000'))
         # Every spelling the CI hash job reads as a claim is held to the range too.
         for claim in ('// compared at RVA 0x1000, 0x9000', '// Compared at RVAs 0x9000',
                       '// RVA  0x9000, 40 bytes', '  // 0x9000 Widget::Other'):
