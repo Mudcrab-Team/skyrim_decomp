@@ -97,7 +97,7 @@ public:
         }
     }
 
-    ~ImageSpaceShaderParam_152b590() override;  // compared through the deleting destructor: 0x152b590
+    ~ImageSpaceShaderParam_152b590() override;  // compared: 0x152aeb0, and through the deleting destructor 0x152b590
 
     std::uint32_t unk08;                    // 08
     bool          SLIMode;                  // 0C
