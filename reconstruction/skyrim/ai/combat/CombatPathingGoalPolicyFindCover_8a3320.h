@@ -2,7 +2,8 @@
 // Code origin: adapted from this project's reconstruction of 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover: EXE_RTTI
-// pSearch, kGoalState, GetGoalPosition, Finish, a_position, GetClassType, GetHeuristic, IsGoal, a_location, a_search: GUESS(low)
+// pSearch, kGoalState, a_position: GUESS(low)
+// GetGoalPosition, Finish, GetClassType, GetHeuristic, IsGoal, a_location, a_search: from the included headers, labelled there
 #pragma once
 
 #include "CombatNavmeshSearchT.h"
