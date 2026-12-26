@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
@@ -11,10 +11,18 @@
 // SingleActorArgument, SinglePackageArgument: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations, ScriptEventName, ReportMissingEventName, PackageEventString: GUESS(low)
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_1_f4.cpp:37 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+
+// g_text_1845b68, g_text_1845b88, g_text_1845be0: GUESS(low) STANDIN; the names of the start, end and change events
+extern const char g_text_1845b68[];
+extern const char g_text_1845b88[];
+extern const char g_text_1845be0[];
 
 using VMHandle = std::uint64_t;
 
@@ -32,7 +40,7 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. A null name is reported; the compiler drops that check here, because each name is a fixed array.
 class ScriptEventName :
     public BSFixedString
 {
@@ -92,6 +100,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // NOTE: original stores the pointer before it takes the reference and again after it.
     NiPointer(const NiPointer& a_other) : pointer(a_other.pointer)
     {
         pointer = Retain(a_other.pointer);
