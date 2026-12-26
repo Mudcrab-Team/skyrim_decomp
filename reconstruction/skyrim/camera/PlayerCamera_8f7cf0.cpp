@@ -31,7 +31,7 @@ void PlayerCamera::SetCameraRoot(NiNode* a_root)
     cameraStates[CameraStates::kPCTransition] = new PlayerCameraTransitionState(this, CameraStates::kPCTransition);
     cameraStates[CameraStates::kTween] = new TweenMenuCameraState(this, CameraStates::kTween);
 
-    // an animation that moves the camera gives the whole position, so the offsets of the settings stay out of it
+    // the state for animations that move the camera does not apply the offsets
     cameraStates[CameraStates::kAnimated] = new ThirdPersonState(this, CameraStates::kAnimated);
     static_cast<ThirdPersonState*>(cameraStates[CameraStates::kAnimated].get())->applyOffsets = false;
 
