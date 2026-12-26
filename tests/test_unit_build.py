@@ -37,7 +37,7 @@ echo "$(basename "$src")"
 case "${FAKE_MODE:-ok}" in
   ok)       echo "Note: including file: $here/reconstruction/synth/Synth.h";;
   relative) echo 'Note: including file: reconstruction\synth\Synth.h';;
-  lowered)  echo "Note: including file: $(echo "$here/reconstruction/synth/Synth.h" | tr A-Z a-z)";;
+  lowered)  echo "Note: including file: $(echo "$here/reconstruction/synth" | tr A-Z a-z)/Synth.h";;
   escape)   echo 'Note: including file: ../escape.h';;
   relative_extra) echo 'Note: including file: reconstruction/synth/Synth.h'
             echo 'Note: including file: reconstruction/synth/Other.h';;
@@ -301,7 +301,8 @@ class StableSource(unittest.TestCase):
 @unittest.skipIf(sys.platform == 'win32', 'the fake msvc-wine compiler is a bash script, which the native Windows host path cannot run')
 class HostRun(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp()).resolve()
+        # The upper-case letter keeps the `lowered` path outside the repository until it is folded.
+        self.tmp = Path(tempfile.mkdtemp(prefix='Host-')).resolve()
         self.repo, self.msvc, self.work = self.tmp / 'repo', self.tmp / 'msvc', self.tmp / 'work'
         self.log = self.tmp / 'log'
         self.log.mkdir()
