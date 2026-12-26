@@ -1,18 +1,21 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the save-game half of the maps and their class names from the Fallout 4 sibling (f4_decomp); through the included headers, community declarations, sibling game code and names from the 2013 linker map).
-// Code origin: original, from the pinned image listing; the class names, the order of the maps and the forwarding methods follow the opened Fallout 4 sibling.
+// Code origin: the class names, the order of the maps, the forwarding methods and the steps of the maps' Write and Read follow the opened Fallout 4 sibling; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_0_o2.cpp:286 PathingStreamSaveGame::DoWritePathingSolution (the maps' names and types and the forwarding call; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_o2.cpp:1172 PathingStreamLoadGame::DoReadPathingRequest (the forwarding call; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_o2.cpp:1255 PathingStreamLoadGame::DoReadPlayIdleResult (the forwarding call; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_1_f4.cpp:638 BSTPathingSmartPointerMap::Write (the steps of the map's Write; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_1_f4.cpp:154 BSTPathingSmartPointerMap::Read (the steps of the map's Read; CC0-1.0)
 // BSPathingStreamWrite, BSPathingStreamRead, PathingStreamSaveGame, PathingStreamLoadGame: EXE_RTTI STANDIN; partial views
 // GetDynamicDataVersionNumber: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, Write, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, playIdleMap, Write, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DoWritePathingRequest, DoWritePathingSolution, DoWritePlayIdleResult, DoReadPathingRequest, DoReadPathingSolution, DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the four that the sibling does not define are named after the ones it does
-// WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, playIdleMap, key, value: GUESS(low)
+// WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, key, value: GUESS(low)
 // PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot00 to Slot12: GUESS(low)
 // a_stream, a_object, a_key, a_value, a_found, stored, loaded, known, narrowKey, object, GetKey, typeID, count, found, index, i: GUESS(low)
 // PathingObjectPointer, its aliases, BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: from PathingObjectPointer.h, labelled there
 // List6b7650, kNoIndex6b7650: from unmapped/support/List6b7650.h, labelled there
+// Adapted bodies: BSTPathingSmartPointerMap::Write, BSTPathingSmartPointerMap::Read
 #pragma once
 
 #include <cstddef>

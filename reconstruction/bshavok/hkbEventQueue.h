@@ -8,7 +8,7 @@
 // id, payload, setup, animationSkeleton: OBSERVED; member names and offsets in the image's reflection data
 // behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaSkeleton: OBSERVED STANDIN; class names in the image's reflection data
-// hkQueue, hkQueue::Enqueue, Grow, _data, _capacity, _head, _tail, _elementsInUse: GUESS(low) STANDIN; members as in the merged hkpBallGun_ba7490.h; a ring buffer that doubles when it is full
+// hkQueue, hkQueue::Enqueue, SetCapacity, _data, _capacity, _head, _tail, _elementsInUse: GUESS(low) STANDIN; members as in the merged hkpBallGun_ba7490.h; a ring buffer that doubles when it is full
 // hkbSymbolIdMap, ToShared, ToLocal: from hkbSymbolIdMap.h, labelled there
 // symbolIdMap, takesLocalIds, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)
@@ -66,9 +66,9 @@ public:
     {
         if (_elementsInUse >= _capacity) {
             if (_capacity == 0) {
-                Grow(8);
+                SetCapacity(8);
             } else {
-                Grow(_capacity * 2);
+                SetCapacity(_capacity * 2);
             }
         }
         if (_tail == _capacity) {
@@ -86,7 +86,7 @@ public:
     std::int32_t _elementsInUse;  // 14
 
 private:
-    void Grow(std::int32_t a_capacity);  // callee at 0xacb130 for hkbEvent, declared only
+    void SetCapacity(std::int32_t a_capacity);  // callee at 0xacb130 for hkbEvent, declared only
 };
 static_assert(sizeof(hkQueue<hkbEvent>) == 0x18, "hkQueue size");
 

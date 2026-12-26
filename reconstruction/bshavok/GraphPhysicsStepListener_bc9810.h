@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GraphPhysicsStepListener_bc9810, bhkIWorldStepListener, BShkbAnimationGraph: EXE_RTTI STANDIN; the first is a view of GraphPhysicsStepListener with its graphs typed, which the merged header GraphPhysicsStepListener_bc9690.h leaves as plain words
 // StepGraphs, FinishGraphs, Functionbca840, Functionbcab40, GraphPointer, GraphArray, Clear, reset, get: GUESS(low)
-// kFixedGraphs, lock, graphCount, unk14, fixedGraphs, moreGraphs, data, unk08, size, ptr, refCount, kScratchBytes, kScratchAlignment, ScratchBuffer, Get, bytes: GUESS(low)
+// kFixedGraphs, lock, graphCount, unk14, unk120, fixedGraphs, moreGraphs, data, unk08, size, ptr, refCount, kScratchBytes, kScratchAlignment, ScratchBuffer, Get, bytes: GUESS(low)
 // a_unk1, a_unk2, a_buffer, graph, count, held, i: GUESS(low)
 // Release, FreeStorage: GUESS(low)
 #pragma once
@@ -125,6 +125,8 @@ public:
     std::uint32_t   unk14;                      // 014
     GraphPointer    fixedGraphs[kFixedGraphs];  // 018
     GraphArray      moreGraphs;                 // 108
+    std::uint64_t   unk120;                     // 120
 };
 static_assert(offsetof(GraphPhysicsStepListener_bc9810, fixedGraphs) == 0x18, "fixedGraphs offset");
 static_assert(offsetof(GraphPhysicsStepListener_bc9810, moreGraphs) == 0x108, "moreGraphs offset");
+static_assert(sizeof(GraphPhysicsStepListener_bc9810) == 0x128, "GraphPhysicsStepListener size, as in the merged header");

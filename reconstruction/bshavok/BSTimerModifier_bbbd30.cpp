@@ -12,6 +12,7 @@ void BSTimerModifier::Update(const hkbContext& a_context, float a_timestep)
 {
     const float before = secondsElapsed;
     float now = before + a_timestep;
+    // Negated, so that the alarm also goes off when the new time is not a number.
     if (alarmTimeSeconds >= before && !(alarmTimeSeconds >= now)) {
         if (alarmEvent.id != -1) {
             a_context.GetEventQueue()->Enqueue(alarmEvent, this);

@@ -12,6 +12,7 @@ void hkbTimerModifier::Update(const hkbContext& a_context, float a_timestep)
 {
     const float before = secondsElapsed;
     const float now = before + a_timestep;
+    // Negated, so that the alarm also goes off when the new time is not a number.
     if (alarmTimeSeconds >= before && !(alarmTimeSeconds >= now) && alarmEvent.id != -1) {
         hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
         hkbEventQueue* const queue = a_context.GetEventQueue();
