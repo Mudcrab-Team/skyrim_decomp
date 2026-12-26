@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // DirectX::SaveToDDSFile_1022a10, SaveToDDSFile, TexMetadata, Image, TEX_DIMENSION, TEX_DIMENSION_TEXTURE1D, TEX_DIMENSION_TEXTURE2D, TEX_DIMENSION_TEXTURE3D, _EncodeDDSHeader, handle_closer, safe_handle, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// handle_closer::operator(): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); resembles src/f4global/f4g_141d38bd0.cpp
 // DirectX, SaveToDDSFile_1022a10: GUESS(low); writes DDS header and image slices to a Win32 file
 #pragma once
 

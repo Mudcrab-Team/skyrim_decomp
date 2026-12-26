@@ -16,6 +16,7 @@ static constexpr long kPointer = static_cast<long>(0x80004003u);
 static constexpr long kInvalidArg = static_cast<long>(0x80070057u);
 static constexpr long kNotSupported = static_cast<long>(0x80070032u);
 
+// Returns true when fmt is a block-compressed (BC1-BC7) DXGI format.
 static inline bool IsCompressedFormat(DXGI_FORMAT_1031b10 fmt)
 {
     switch (fmt)
@@ -47,11 +48,13 @@ static inline bool IsCompressedFormat(DXGI_FORMAT_1031b10 fmt)
     }
 }
 
+// Returns true when x is a non-zero power of two.
 static inline bool IsPow2(std::size_t x)
 {
     return ((x != 0) && !(x & (x - 1)));
 }
 
+// Generates 3D mipmap levels using the selected box or point filter.
 long GenerateMipMaps3D_1031b10(const Image_1031b10* baseImages, std::size_t depth, unsigned long filter, std::size_t levels, ScratchImage_1031b10& mipChain)
 {
     if (!baseImages || !depth)

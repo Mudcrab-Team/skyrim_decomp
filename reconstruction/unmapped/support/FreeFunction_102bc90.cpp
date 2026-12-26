@@ -14,11 +14,13 @@ static constexpr long kPointer = static_cast<long>(0x80004003u);
 static constexpr long kInvalidArg = static_cast<long>(0x80070057u);
 static constexpr long kNotSupported = static_cast<long>(0x80070032u);
 
+// Returns true when fmt is within the supported DXGI format range (1..99).
 static inline bool IsValidFormat(DXGI_FORMAT_102bc90 fmt)
 {
     return (static_cast<std::size_t>(fmt) >= 1 && static_cast<std::size_t>(fmt) <= 99);
 }
 
+// Returns true when fmt is a block-compressed (BC1-BC7) DXGI format.
 static inline bool IsCompressedFormat(DXGI_FORMAT_102bc90 fmt)
 {
     switch (fmt)
@@ -50,6 +52,7 @@ static inline bool IsCompressedFormat(DXGI_FORMAT_102bc90 fmt)
     }
 }
 
+// Converts a single image to the target DXGI format via WIC or direct conversion.
 long Convert_102bc90(const Image_102bc90& srcImage, DXGI_FORMAT_102bc90 format, unsigned long filter, float threshold, ScratchImage_102bc90& image)
 {
     if ((srcImage.format == format) || !IsValidFormat(format))

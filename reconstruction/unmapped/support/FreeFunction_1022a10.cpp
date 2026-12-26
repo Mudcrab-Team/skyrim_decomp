@@ -5,6 +5,7 @@
 // 0x1022a10 DirectX::SaveToDDSFile_1022a10
 // CI hash: 0x1022a10 ?SaveToDDSFile_1022a10@DirectX@@YAJPEBUImage_1022a10@1@_KAEBUTexMetadata_1022a10@1@KPEB_W@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_9_o2.cpp:180
+// Resemblance: handle_closer::operator() matches momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d38bd0.cpp (CC0-1.0).
 // Adapted bodies: DirectX::SaveToDDSFile_1022a10.
 #include "FreeFunction_1022a10.h"
 
@@ -17,6 +18,7 @@ static constexpr long kInvalidArg = static_cast<long>(0x80070057u);
 static constexpr unsigned long kGenericWrite = 0x40000000u;
 static constexpr unsigned long kCreateAlways = 2u;
 
+// Converts a Win32 error code into an HRESULT value.
 static inline long HResultFromWin32(unsigned long x)
 {
     return static_cast<long>(x) <= 0 ? static_cast<long>(x) : static_cast<long>((x & 0x0000FFFFu) | (7u << 16) | 0x80000000u);
@@ -33,11 +35,13 @@ struct handle_closer
 
 using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
+// Normalizes INVALID_HANDLE_VALUE to nullptr for ScopedHandle ownership.
 static inline void* safe_handle(void* h)
 {
     return (h == reinterpret_cast<void*>(static_cast<std::intptr_t>(-1))) ? nullptr : h;
 }
 
+// Encodes the DDS header and writes the header and image slices to a file.
 long SaveToDDSFile_1022a10(const Image_1022a10* images, std::size_t nimages, const TexMetadata_1022a10& metadata, unsigned long flags, const wchar_t* szFile)
 {
     if (!szFile)

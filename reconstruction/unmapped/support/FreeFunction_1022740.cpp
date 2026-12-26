@@ -15,6 +15,7 @@ static constexpr long kFail = static_cast<long>(0x80004005u);
 static constexpr long kPointer = static_cast<long>(0x80004003u);
 static constexpr long kInvalidArg = static_cast<long>(0x80070057u);
 
+// Writes the DDS header and each image slice into the destination blob.
 long SaveToDDSMemory_1022740(const Image_1022740* images, std::size_t nimages, const TexMetadata_1022740& metadata, unsigned long flags, Blob_1022740& blob)
 {
     if (!images || (nimages == 0))

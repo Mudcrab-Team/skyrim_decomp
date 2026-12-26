@@ -16,6 +16,7 @@ static constexpr long kInvalidArg = static_cast<long>(0x80070057u);
 static constexpr long kOutOfMemory = static_cast<long>(0x8007000eu);
 static constexpr long kNotSupported = static_cast<long>(0x80070032u);
 
+// Validates metadata and initializes image descriptors and aligned pixel storage.
 long ScratchImage_1020b60::Initialize(const TexMetadata_1020b60& mdata)
 {
     if (!IsValidFormat(mdata.format))
