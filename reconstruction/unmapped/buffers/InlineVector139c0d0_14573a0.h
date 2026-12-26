@@ -4,9 +4,8 @@
 // Adapted bodies: the instantiation of InlineVector139c0d0::Add, from unmapped/buffers/InlineVector139c0d0.cpp (this project, CC0-1.0).
 // push_back: GUESS(low)
 // HookAllocator12655f0: from the included headers, labelled there
-// Add, Item1455f70: GUESS(low) STANDIN; declared in the included header
-// HookAllocator139b460: GUESS(low); declared in the included header
-// InlineVector139c0d0: from unmapped/buffers/InlineVector139c0d0.h, labelled there
+// HookAllocator139b460, Item1455f70: from unmapped/support/HookAllocator139b460.h, labelled there
+// InlineVector139c0d0, Add: from unmapped/buffers/InlineVector139c0d0.h, labelled there
 #pragma once
 
 #include "InlineVector139c0d0.h"
