@@ -24,7 +24,7 @@ public:
         if (bits & 0xFFFF)
         {
             return (bits & 0xFF)
-                ? LastFreeBlock[bits & 0xFF] + 0
+                ? LastFreeBlock[bits & 0xFF]
                 : LastFreeBlock[(bits >> 8) & 0xFF] + 8;
         }
         return (bits & 0xFF0000)
