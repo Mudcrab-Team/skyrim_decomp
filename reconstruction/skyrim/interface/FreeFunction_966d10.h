@@ -1,10 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names and sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view, only the one function that is called here
-// PlayerCharacter::GetEquippedWeaponsDamage: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter, GetEquippedWeaponsDamage, g_player3230778: from skyrim_shared/actors/PlayerCharacter_761490.h, labelled there
 // sSingleDragonSoulCount, sMultipleDragonSoulCount: OBSERVED; the names the two settings carry in the image
-// Function966d10, Function9924d0, Function118990, GetActorValueColor992510, g_player3230778, a_playerInfo, a_value, a_buffer, a_size, a_format: GUESS(low)
+// Function966d10, Function9924d0, Function118990, GetActorValueColor992510, a_playerInfo, a_value, a_buffer, a_size, a_format: GUESS(low)
 // kDamageMember, kArmorMember, kWarmthMember, kEncumbranceMember, kMaxEncumbranceMember, kGoldMember, kHealthMember, kMaxHealthMember, kHealthColorMember, kMagickaMember, kMaxMagickaMember, kMagickaColorMember, kStaminaMember, kMaxStaminaMember, kStaminaColorMember, kShoutPointsMember, kMaxShoutPointsMember, kDragonSoulTextMember: GUESS(low); each is named after the text it holds
 // Character, GetActorValueModifier, WornArmorChanged, Function6c9f00, GetWarmthRating, Function742970, GetGoldAmount: from skyrim_shared/actors/Actor_785fe0.h, labelled there
 // Setting, data, s: from bsmain/Setting_69bc90.h, labelled there
@@ -17,16 +16,7 @@
 
 #include "../../bsmain/Setting_69bc90.h"
 #include "../../bsscaleform/GFxValue.h"
-#include "../../skyrim_shared/actors/Actor_785fe0.h"
-
-// The player, with the function that is called here; the others belong to Actor.
-class PlayerCharacter : public Character
-{
-public:
-    float GetEquippedWeaponsDamage();  // callee at 0x7397e0
-};
-
-extern PlayerCharacter* g_player3230778;  // rva: 0x3230778
+#include "../../skyrim_shared/actors/PlayerCharacter_761490.h"
 
 extern Setting sSingleDragonSoulCount;    // rva: 0x20af030
 extern Setting sMultipleDragonSoulCount;  // rva: 0x20af048

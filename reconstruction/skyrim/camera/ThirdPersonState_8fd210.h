@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ThirdPersonState, TESCameraState, PlayerInputHandler, BSIntrusiveRefCounted: EXE_RTTI
-// NiPoint2, NiPoint3, NiQuaternion, BSIntrusiveRefCounted::refCount, TESCameraState::camera, TESCameraState::id, PlayerInputHandler::inputEventHandlingEnabled, thirdPersonCameraObj, thirdPersonFOVControl, translation, rotation, posOffsetExpected, posOffsetActual, targetZoomOffset, currentZoomOffset, targetYaw, currentYaw, savedZoomOffset, pitchZoomOffset, unk8C, collisionPos, collisionPosValid, animatedBoneName, animationRotation, freeRotation, freeRotationEnabled, toggleAnimCam, applyOffsets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2, NiPoint3, NiQuaternion, BSIntrusiveRefCounted::_refCount, TESCameraState::camera, TESCameraState::id, PlayerInputHandler::inputEventHandlingEnabled, thirdPersonCameraObj, thirdPersonFOVControl, translation, rotation, posOffsetExpected, posOffsetActual, targetZoomOffset, currentZoomOffset, targetYaw, currentYaw, savedZoomOffset, pitchZoomOffset, unk8C, collisionPos, collisionPosValid, animatedBoneName, animationRotation, freeRotation, freeRotationEnabled, toggleAnimCam, applyOffsets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState::ThirdPersonState, animatedBone, unkC0, unkCC, unkD0, unkE2, BonePointer8fd210, BonePointer8fd210::ptr, BoneName8fd210, BoneName8fd210::text, g_zeroPoint331c458, g_zeroPoint331c658, g_identity20cf010, g_overShoulderPosX20ba600, g_overShoulderPosZ20ba618, a_camera, a_id, the numbered slots: GUESS(low)
 // BSIntrusiveRefCounted::operator new: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class gets it from TES_HEAP_REDEFINE_NEW
 // MemoryManager: declared in bscore/MemoryManager.h
@@ -63,12 +63,12 @@ class TESCamera;
 class BSIntrusiveRefCounted
 {
 public:
-    BSIntrusiveRefCounted() : refCount(0) {}
+    BSIntrusiveRefCounted() : _refCount(0) {}
 
     // Counted objects live in the game's own heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::uint32_t refCount;  // 00
+    std::uint32_t _refCount;  // 00
 };
 
 class TESCameraStateTable
