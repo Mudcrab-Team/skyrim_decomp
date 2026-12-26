@@ -1,17 +1,17 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSScript::Stack_14a04e0::CalculateVariablePosition.
+// Code origin: adapted from the sibling decompilation; adapted bodies: BSScript::BSScriptStack_14a04e0::CalculateVariablePosition.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x14a04e0 BSScript::Stack_14a04e0::CalculateVariablePosition
-// CI hash: 0x14a04e0 ?CalculateVariablePosition@Stack_14a04e0@BSScript@@QEBAXPEBVStackFrame_14a04e0@2@IAEAI1@Z
+// 0x14a04e0 BSScript::BSScriptStack_14a04e0::CalculateVariablePosition
+// CI hash: 0x14a04e0 ?CalculateVariablePosition@BSScriptStack_14a04e0@BSScript@@QEBAXPEBVStackFrame_14a04e0@2@IAEAI1@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_5_o2.cpp:37
-// Adapted bodies: BSScript::Stack_14a04e0::CalculateVariablePosition.
-#include "Stack_14a04e0.h"
+// Adapted bodies: BSScript::BSScriptStack_14a04e0::CalculateVariablePosition.
+#include "BSScriptStack_14a04e0.h"
 
 namespace BSScript
 {
 // Computes the memory page index and byte offset for variable auiIndex in apFrame.
-void Stack_14a04e0::CalculateVariablePosition(
+void BSScriptStack_14a04e0::CalculateVariablePosition(
     const StackFrame_14a04e0* apFrame,
     unsigned int auiIndex,
     unsigned int& aruiPageIndex,

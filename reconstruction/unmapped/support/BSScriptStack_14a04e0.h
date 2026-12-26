@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// BSScript::Stack_14a04e0::CalculateVariablePosition, Variable, MemoryPage, MemoryPageData, StackFrame, GetPageForFrame, IsInRange, uiType, uiValue, uiPageSize, cData, uiCapacity, bLocal, aLocal, pHeap, pPage, uiAvailableMemoryInBytes, uiRefCount, pPolicy, pProfilePolicy, kPages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// BSScript, Stack_14a04e0: GUESS(low); resolves the memory page index and byte offset of a stack frame variable
+// BSScript::BSScriptStack_14a04e0::CalculateVariablePosition, Variable, MemoryPage, MemoryPageData, StackFrame, GetPageForFrame, IsInRange, uiType, uiValue, uiPageSize, cData, uiCapacity, bLocal, aLocal, pHeap, pPage, uiAvailableMemoryInBytes, uiRefCount, pPolicy, pProfilePolicy, kPages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// BSScript, BSScriptStack_14a04e0: GUESS(low); resolves the memory page index and byte offset of a stack frame variable
 #pragma once
 
 #include <cstdint>
@@ -71,7 +71,7 @@ public:
     std::uint16_t usUnk3E;
 };
 
-class Stack_14a04e0
+class BSScriptStack_14a04e0
 {
 public:
     struct MemoryPageData

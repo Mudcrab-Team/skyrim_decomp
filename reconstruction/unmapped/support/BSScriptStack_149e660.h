@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// BSScript::Stack_149e660::PushFrame, BSTSmartPointer, BSScrapArray, TypeInfo, Variable, IFunction, IProfilePolicy, MemoryPageData, MemoryPages, StackFrame, PushResult, PR_OK, PR_FAILED, PushBlankFrame, PopFrame, InitFrame, GetStackFrameSize, StackFramePushed, GetObjectTypeName, GetStateName, GetName, pPtr, uiRawType, VarType, uiValue, pPage, uiPageSize, uiBufferSize, pHeapBuffer, kLocal, uiSize, uiRefCount, pPolicy, pProfilePolicy, kPages, uiFrames, pTop, eState, eFreezeState, kReturnValue, uiStackID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// BSScript, Stack_149e660: GUESS(low); pushes a new script stack frame onto a VM stack
+// BSScript::BSScriptStack_149e660::PushFrame, BSTSmartPointer, BSScrapArray, TypeInfo, Variable, IFunction, IProfilePolicy, MemoryPageData, MemoryPages, StackFrame, PushResult, PR_OK, PR_FAILED, PushBlankFrame, PopFrame, InitFrame, GetStackFrameSize, StackFramePushed, GetObjectTypeName, GetStateName, GetName, pPtr, uiRawType, VarType, uiValue, pPage, uiPageSize, uiBufferSize, pHeapBuffer, kLocal, uiSize, uiRefCount, pPolicy, pProfilePolicy, kPages, uiFrames, pTop, eState, eFreezeState, kReturnValue, uiStackID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// BSScript, BSScriptStack_149e660: GUESS(low); pushes a new script stack frame onto a VM stack
 #pragma once
 
 #include <cstdint>
@@ -91,7 +91,7 @@ public:
     bool InitFrame(const BSTSmartPointer_149e660<IFunction_149e660>& apFunc, const BSTSmartPointer_149e660<ObjectTypeInfo_149e660>& apObjType, const Variable_149e660& akSelf, const BSScrapArray_149e660<Variable_149e660>& akArguments);  // external: 0x14a0620
 };
 
-class Stack_149e660
+class BSScriptStack_149e660
 {
 public:
     enum PushResult

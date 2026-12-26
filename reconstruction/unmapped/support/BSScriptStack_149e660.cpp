@@ -1,17 +1,17 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSScript::Stack_149e660::PushFrame.
+// Code origin: adapted from the sibling decompilation; adapted bodies: BSScript::BSScriptStack_149e660::PushFrame.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x149e660 BSScript::Stack_149e660::PushFrame
-// CI hash: 0x149e660 ?PushFrame@Stack_149e660@BSScript@@QEAA?AW4PushResult@12@AEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z
+// 0x149e660 BSScript::BSScriptStack_149e660::PushFrame
+// CI hash: 0x149e660 ?PushFrame@BSScriptStack_149e660@BSScript@@QEAA?AW4PushResult@12@AEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_3_o2.cpp:415
-// Adapted bodies: BSScript::Stack_149e660::PushFrame.
-#include "Stack_149e660.h"
+// Adapted bodies: BSScript::BSScriptStack_149e660::PushFrame.
+#include "BSScriptStack_149e660.h"
 
 namespace BSScript
 {
 // Allocates and initializes a new stack frame for apFunc and notifies the profile policy if present.
-Stack_149e660::PushResult Stack_149e660::PushFrame(
+BSScriptStack_149e660::PushResult BSScriptStack_149e660::PushFrame(
     const BSTSmartPointer_149e660<IFunction_149e660>& apFunc,
     const BSTSmartPointer_149e660<ObjectTypeInfo_149e660>& apObjType,
     const Variable_149e660& akSelf,
