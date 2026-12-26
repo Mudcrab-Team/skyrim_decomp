@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; layout names from the community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenNiNode, BSFaceGenNiNode::~BSFaceGenNiNode, BSFaceGenNiNode::GetRTTI, BSFaceGenNiNode::CreateClone, BSFaceGenNiNode::UpdateDownwardPass, BSFaceGenNiNode::FixSkinInstances, baseRotation, unk14C, animationData, lastTime, unk15C, flags, unk162, unk164: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFaceGenNiNode::BSFaceGenNiNode, BSFaceGenNiNode::CopyMembers, a_dest, a_cloning, a_size, operator new, kNullHandle, g_faceGenFlag20b07e8, g_identityMatrix: GUESS(low)
+// BSFaceGenNiNode::BSFaceGenNiNode, a_cloning, a_size, operator new, kNullHandle, g_faceGenFlag20b07e8, g_identityMatrix: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -22,9 +22,6 @@ public:
     virtual void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // 2C
     virtual void FixSkinInstances(NiNode* a_skeleton, bool a_arg2);               // 3E
     BSFaceGenNiNode();  // compared: 0x439500
-
-    // Copies the node and its face members into a clone.
-    void CopyMembers(BSFaceGenNiNode* a_dest, NiCloningProcess& a_cloning);
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 

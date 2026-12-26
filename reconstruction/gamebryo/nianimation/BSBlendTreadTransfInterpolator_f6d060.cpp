@@ -29,7 +29,7 @@ inline bool BSBlendTreadTransfInterpolator::StoreSingleValue(float a_time, NiObj
         } else if (fCurrLerp < 0.0f) {
             fCurrLerp += 1.0f;
         }
-        if (a_value.rotate.x != -FLT_MAX) {
+        if (a_value.rotate.x != kInvalidFloat_f63410) {
             NiQuaternion rotate = a_value.rotate;
             const float  inverseLength = 1.0f / std::sqrt(rotate.x * rotate.x + rotate.w * rotate.w + rotate.y * rotate.y + rotate.z * rotate.z);
             rotate.w *= inverseLength;
