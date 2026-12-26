@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from the community PDB table; the pinned image listing).
+// Source exposure: mixed (sibling source f4_decomp, cited for a resemblance only; names from the community PDB table; the pinned image listing).
 // Code origin: original; written from the listing and the community PDB names.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json

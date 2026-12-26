@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from the community PDB table; the pinned image listing).
+// Source exposure: mixed (sibling source f4_decomp, cited for a resemblance only; names from the community PDB table; the pinned image listing).
 // Code origin: original; written from the listing and the community PDB names.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json
@@ -56,42 +56,42 @@ unsigned int CountChannels(unsigned int a_channelMask)
 }
 
 // An extensible format needs its 22 extra bytes, and a channel mask, if given, must name every channel.
-int IsValidExtensibleWaveFormat(const ExtensibleWaveFormat* a_format)
+int IsValidExtensibleWaveFormat(const WAVEFORMATEXTENSIBLE* a_format)
 {
     int valid = 1;
-    if (a_format->common.extraSize < sizeof(ExtensibleWaveFormat) - sizeof(WaveFormat)) {
+    if (a_format->Format.cbSize < sizeof(WAVEFORMATEXTENSIBLE) - sizeof(tWAVEFORMATEX)) {
         valid = 0;
-    } else if (a_format->channelMask != 0 && CountBits32(a_format->channelMask) != a_format->common.channels) {
+    } else if (a_format->dwChannelMask != 0 && CountBits32(a_format->dwChannelMask) != a_format->Format.nChannels) {
         valid = 0;
     }
     return valid;
 }
 
 // An xWMA format has 16-bit samples and states its block size and data rate.
-int IsValidXWMAWaveFormat(const ExtensibleWaveFormat* a_format)
+int IsValidXWMAWaveFormat(const WAVEFORMATEXTENSIBLE* a_format)
 {
     int valid = 1;
-    if (a_format->common.bitsPerSample != 16) {
+    if (a_format->Format.wBitsPerSample != 16) {
         valid = 0;
     }
-    if (a_format->common.tag == kTagExtensible && a_format->validBitsPerSample != 16) {
+    if (a_format->Format.wFormatTag == kTagExtensible && a_format->Samples != 16) {
         valid = 0;
     }
-    if (a_format->common.blockAlign == 0) {
+    if (a_format->Format.nBlockAlign == 0) {
         valid = 0;
     }
-    if (a_format->common.bytesPerSecond == 0) {
+    if (a_format->Format.nAvgBytesPerSec == 0) {
         valid = 0;
     }
     return valid;
 }
 
 // Checks the XMA header and every stream: the same sample rate, one or two channels and a matching channel mask.
-// The size test reads extraSize of the common header, although an XMA header keeps a stream field at that place.
-int IsValidXmaWaveFormat(const WaveFormat* a_format)
+// The size test reads cbSize of the common header, although an XMA header keeps a stream field at that place.
+int IsValidXmaWaveFormat(const tWAVEFORMATEX* a_format)
 {
     int valid = 1;
-    if (a_format->extraSize < 0x20) {
+    if (a_format->cbSize < 0x20) {
         valid = 0;
     } else {
         const XmaWaveFormat* xma = reinterpret_cast<const XmaWaveFormat*>(a_format);
@@ -131,28 +131,28 @@ int IsValidXmaWaveFormat(const WaveFormat* a_format)
 }
 
 // Integer samples of 8, 16, 24 or 32 bits; the block size and the data rate must follow from the other fields.
-int IsValidPcmWaveFormat(const ExtensibleWaveFormat* a_format)
+int IsValidPcmWaveFormat(const WAVEFORMATEXTENSIBLE* a_format)
 {
-    const WaveFormat& common = a_format->common;
+    const tWAVEFORMATEX& common = a_format->Format;
     int valid = 1;
-    if (common.bitsPerSample != 8 && common.bitsPerSample != 16 && common.bitsPerSample != 24
-        && common.bitsPerSample != 32) {
+    if (common.wBitsPerSample != 8 && common.wBitsPerSample != 16 && common.wBitsPerSample != 24
+        && common.wBitsPerSample != 32) {
         valid = 0;
     }
-    if (common.tag == kTagExtensible) {
-        const unsigned short validBits = a_format->validBitsPerSample;
+    if (common.wFormatTag == kTagExtensible) {
+        const unsigned short validBits = a_format->Samples;
         if (validBits != 0 && validBits != 8 && validBits != 16 && validBits != 20 && validBits != 24
             && validBits != 32) {
             valid = 0;
         }
-        if (validBits > common.bitsPerSample) {
+        if (validBits > common.wBitsPerSample) {
             valid = 0;
         }
     }
-    if (common.blockAlign != common.channels * common.bitsPerSample / 8) {
+    if (common.nBlockAlign != common.nChannels * common.wBitsPerSample / 8) {
         valid = 0;
     }
-    if (common.bytesPerSecond != common.blockAlign * common.samplesPerSecond) {
+    if (common.nAvgBytesPerSec != common.nBlockAlign * common.nSamplesPerSec) {
         valid = 0;
     }
     return valid;
@@ -168,16 +168,16 @@ unsigned int DefaultChannelMask(unsigned int a_channels)
     return mask;
 }
 
-// The bytes a format takes. A PCM format may leave out extraSize, so the caller says whether it is there.
-std::size_t WaveFormatSize(const WaveFormat* a_format, int a_withExtraSize)
+// The bytes a format takes. A PCM format may leave out cbSize, so the caller says whether it is there.
+std::size_t WaveFormatSize(const tWAVEFORMATEX* a_format, int a_withExtraSize)
 {
-    if (a_format->tag == kTagXma) {
+    if (a_format->wFormatTag == kTagXma) {
         return sizeof(XmaWaveFormat);
     }
-    if (a_format->tag == kTagPcm) {
-        return a_withExtraSize ? sizeof(WaveFormat) : offsetof(WaveFormat, extraSize);
+    if (a_format->wFormatTag == kTagPcm) {
+        return a_withExtraSize ? sizeof(tWAVEFORMATEX) : offsetof(tWAVEFORMATEX, cbSize);
     }
-    return sizeof(WaveFormat) + a_format->extraSize;
+    return sizeof(tWAVEFORMATEX) + a_format->cbSize;
 }
 
 // Compares two blocks of a_size bytes from a_offset on; returns 1 when they are equal.
@@ -189,31 +189,31 @@ int CompareMemoryOffset(const void* a_left, const void* a_right, std::size_t a_s
 }
 
 // The sample format identifier: the stored one of an extensible format, or one made from the tag.
-FormatId SubformatFromWaveFormat(const ExtensibleWaveFormat* a_format)
+GUID SubformatFromWaveFormat(const WAVEFORMATEXTENSIBLE* a_format)
 {
-    if (a_format->common.tag == kTagExtensible) {
-        return a_format->subformat;
+    if (a_format->Format.wFormatTag == kTagExtensible) {
+        return a_format->SubFormat;
     }
-    return FormatIdFromTag(a_format->common.tag);
+    return FormatIdFromTag(a_format->Format.wFormatTag);
 }
 
 // The format tag. For an extensible format it is taken from the identifier, or 0 if that is not a tag identifier.
-unsigned short TagFromWaveFormat(const ExtensibleWaveFormat* a_format)
+unsigned short TagFromWaveFormat(const WAVEFORMATEXTENSIBLE* a_format)
 {
-    if (a_format->common.tag != kTagExtensible) {
-        return a_format->common.tag;
+    if (a_format->Format.wFormatTag != kTagExtensible) {
+        return a_format->Format.wFormatTag;
     }
-    if (std::memcmp(&a_format->subformat.data2, &g_waveFormatBase.data2,
-            sizeof(FormatId) - offsetof(FormatId, data2))
+    if (std::memcmp(&a_format->SubFormat.data2, &g_waveFormatBase.data2,
+            sizeof(GUID) - offsetof(GUID, data2))
         == 0) {
-        return static_cast<unsigned short>(a_format->subformat.data1);
+        return static_cast<unsigned short>(a_format->SubFormat.data1);
     }
     return 0;
 }
 
 // Fills in a format of a_size bytes. With the size of an extensible format, the tag goes into its identifier.
 // A sample size of 0 means the usual one for float and ADPCM; a channel mask of all ones means the default mask.
-void WaveFormatInitialize(WaveFormat* a_format, std::size_t a_size, unsigned short a_tag, unsigned short a_channels,
+void WaveFormatInitialize(tWAVEFORMATEX* a_format, std::size_t a_size, unsigned short a_tag, unsigned short a_channels,
     unsigned int a_samplesPerSecond, unsigned short a_bitsPerSample, unsigned short a_validBitsPerSample,
     unsigned int a_channelMask, unsigned short a_samplesPerBlock)
 {
@@ -224,20 +224,20 @@ void WaveFormatInitialize(WaveFormat* a_format, std::size_t a_size, unsigned sho
     if (a_bitsPerSample != 0) {
         bits = a_bitsPerSample;
     }
-    a_format->extraSize = static_cast<unsigned short>(a_size - sizeof(WaveFormat));
-    a_format->bitsPerSample = bits;
-    a_format->channels = a_channels;
-    a_format->samplesPerSecond = a_samplesPerSecond;
+    a_format->cbSize = static_cast<unsigned short>(a_size - sizeof(tWAVEFORMATEX));
+    a_format->wBitsPerSample = bits;
+    a_format->nChannels = a_channels;
+    a_format->nSamplesPerSec = a_samplesPerSecond;
 
     if (a_tag != kTagAdpcm) {
-        a_format->blockAlign = static_cast<unsigned short>(a_channels * bits / 8);
-        a_format->bytesPerSecond = a_format->blockAlign * a_samplesPerSecond;
+        a_format->nBlockAlign = static_cast<unsigned short>(a_channels * bits / 8);
+        a_format->nAvgBytesPerSec = a_format->nBlockAlign * a_samplesPerSecond;
     } else {
         // A block has a 7-byte header per channel, which holds two samples, and 4 bits for every other sample.
         AdpcmWaveFormat* adpcm = reinterpret_cast<AdpcmWaveFormat*>(a_format);
-        a_format->blockAlign =
+        a_format->nBlockAlign =
             static_cast<unsigned short>(7 * a_channels + (a_samplesPerBlock - 2) * a_channels * 4 / 8);
-        a_format->bytesPerSecond = a_format->blockAlign * a_samplesPerSecond / a_samplesPerBlock;
+        a_format->nAvgBytesPerSec = a_format->nBlockAlign * a_samplesPerSecond / a_samplesPerBlock;
         adpcm->samplesPerBlock = a_samplesPerBlock;
         adpcm->coefficientCount = 7;
         for (int i = 0; i < 7; ++i) {
@@ -246,17 +246,17 @@ void WaveFormatInitialize(WaveFormat* a_format, std::size_t a_size, unsigned sho
         }
     }
 
-    if (a_size != sizeof(ExtensibleWaveFormat)) {
-        a_format->tag = a_tag;
+    if (a_size != sizeof(WAVEFORMATEXTENSIBLE)) {
+        a_format->wFormatTag = a_tag;
     } else {
-        ExtensibleWaveFormat* extensible = reinterpret_cast<ExtensibleWaveFormat*>(a_format);
-        a_format->tag = kTagExtensible;
-        extensible->subformat = FormatIdFromTag(a_tag);
-        extensible->validBitsPerSample = a_validBitsPerSample != 0 ? a_validBitsPerSample : bits;
+        WAVEFORMATEXTENSIBLE* extensible = reinterpret_cast<WAVEFORMATEXTENSIBLE*>(a_format);
+        a_format->wFormatTag = kTagExtensible;
+        extensible->SubFormat = FormatIdFromTag(a_tag);
+        extensible->Samples = a_validBitsPerSample != 0 ? a_validBitsPerSample : bits;
         if (a_channelMask == 0xFFFFFFFF) {
-            extensible->channelMask = DefaultChannelMask(a_channels);
+            extensible->dwChannelMask = DefaultChannelMask(a_channels);
         } else {
-            extensible->channelMask = a_channelMask;
+            extensible->dwChannelMask = a_channelMask;
         }
     }
 }
