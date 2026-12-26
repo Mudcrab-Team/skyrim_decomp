@@ -1,30 +1,16 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
-// slot order and sizes are claimed.
+// BaseFormComponent: declared and labelled in the included TESForm.h
+// TESContainer, ContainerObject: only class names, base chain, slot order and sizes are claimed.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
-// sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
-class BaseFormComponent
-{
-public:
-	// BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0, target 0x146610
-	virtual ~BaseFormComponent() {}  // 00
-	// BaseFormComponent::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 1, target 0x15a97c8
-	virtual void InitializeDataComponent();  // 01
-	// BaseFormComponent::ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 2, target 0x15a97c8
-	virtual void ClearDataComponent();  // 02
-	// BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3, target 0x145470
-	virtual void CopyComponent();  // 03
-};
-static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
+#include "TESForm.h"
 
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only compared by pointer
-class TESBoundObject;
+
+// TESBoundObject: declared in the included TESForm.h; opaque here, only compared by pointer
 
 // ContainerObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only count and obj are read
 struct ContainerObject
@@ -52,7 +38,7 @@ public:
 	// TESContainer::ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 2, target 0x1e0050, inherited name
 	void ClearDataComponent() override;  // 02
 	// TESContainer::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3, target 0x1e0060, inherited name
-	void CopyComponent() override;  // 03
+	void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
 	// GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); signature derived from the listing
 	std::int32_t GetItemCount(TESBoundObject* a_object) const;

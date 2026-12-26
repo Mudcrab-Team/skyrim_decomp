@@ -6,6 +6,7 @@
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESForm, FormType, TESDataHandler, ExtraDataList, DoorTeleportData: declared and labelled in the included skyrim_shared/forms/TESForm.h
+// TESContainer, ContainerObject: declared and labelled in the included skyrim_shared/forms/TESContainer.h
 // InventoryUtils, ItemFilter, InventoryEntryData: declared and labelled in the included skyrim_shared/inventory/ItemFilter.h
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -13,6 +14,7 @@
 #include <cstdint>
 
 #include "../forms/TESForm.h"
+#include "../forms/TESContainer.h"
 #include "../inventory/ItemFilter.h"
 
 class BGSLocation;
@@ -53,7 +55,7 @@ public:
     virtual bool IsMarker();
 };
 
-// TESBoundAnimObject, TESActorBaseData, TESContainer, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
+// TESBoundAnimObject, TESActorBaseData, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
 // the base-class order and sizes that put TESContainer at 0x30 in a container and 0x88 in an NPC.
 class TESBoundAnimObject : public TESBoundObject {
 public:
@@ -64,11 +66,6 @@ class TESActorBaseData {
 public:
     virtual ~TESActorBaseData();
     std::uint8_t unk08[0x50];  // 08
-};
-
-class TESContainer {
-public:
-    virtual ~TESContainer();
 };
 
 class TESObjectCONT :
