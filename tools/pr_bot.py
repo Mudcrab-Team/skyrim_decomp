@@ -722,7 +722,8 @@ def toolchain_text(toolsets_):
 
 
 def lacking_toolchains(wanted):
-    """The compilers of `wanted` that no host of the runners config has; none when there is no config to judge by."""
+    """The compilers of `wanted` that no host of the runners config can compile with; none when there is no
+    config to judge by. As in `runners.for_toolset`, the `ci-hash` host does not count: it only checks hashes."""
     from verifier import runners
     try:
         config = runners.load()
@@ -730,7 +731,8 @@ def lacking_toolchains(wanted):
         return set()  # a broken config is told by the compare itself
     if not config:
         return set()
-    return {tid for tid in wanted if not any(runners.supports(h, tid) for h in config['hosts'].values())}
+    return {tid for tid in wanted if not any(h['backend'] in ('local', 'ssh') and runners.supports(h, tid)
+                                             for h in config['hosts'].values())}
 
 
 def awaits_toolchain(state):
@@ -11159,8 +11161,9 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
     again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
-    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
-    pass and backs the bot off.
+    is given back too, so another bot host can try it, as is one left for a compiler this bot lacks (the release
+    `leave_for_toolchain` tried may have failed). Returns the released PR numbers; a gh failure stops the pass and
+    backs the bot off.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
@@ -11173,7 +11176,8 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
         if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
+                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)
+                                       or awaits_toolchain(state)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):

@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import check  # noqa: E402
 import pr_bot  # noqa: E402
+import pr_bot_service  # noqa: E402
+from verifier import runners  # noqa: E402
 import self_review  # noqa: E402
 
 LEGACY_LOGIN = next(iter(pr_bot.repo_slug.LEGACY_MAINTAINERS))
@@ -861,7 +863,9 @@ class ProcessTests(unittest.TestCase):
         bot.base_text = lambda _head, _name: f'// Recipe: {recipe}\n'
         state = pr_bot.State(self.work / 'state', 7, HEAD)
         state.set('failure', {'signature': 'HostFailure: x', 'count': 3})
-        with mock.patch.object(pr_bot, 'lacking_toolchains', lambda wanted: set(wanted)):
+        # What `pr_bot_service init` writes: a local host without the compiler, and the ci-hash host.
+        config = pr_bot_service.runners_template('win32')
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
             out = bot.process(PR)
             saved = pr_bot.State(self.work / 'state', 7, HEAD)
             self.assertTrue(pr_bot.awaits_toolchain(saved))
@@ -871,7 +875,8 @@ class ProcessTests(unittest.TestCase):
         for stage in ('mac', 'review'):
             self.assertEqual(bot.seen(stage), [])
         self.assertEqual(bot.seen('gh', 'pr', 'comment'), [])
-        with mock.patch.object(pr_bot, 'lacking_toolchains', lambda _wanted: set()):
+        config['hosts']['local']['toolchains'] = {'14.00.50727': '.local/toolchains/msvc-14.00.50727'}
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
             self.assertFalse(pr_bot.awaits_toolchain(saved))  # installed since
             self.assertIsNone(bot.process(PR)['blocked'])
 
