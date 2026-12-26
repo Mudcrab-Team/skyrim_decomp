@@ -22,6 +22,7 @@ struct Stop_10778d0
 };
 
 // What the code uses of a constraint: its type, its unwrapping and two calls that take a bone and a flag.
+// Type is the twelfth virtual (the call goes through that slot), so the eleven before it are declared too.
 struct Constraint_10778d0
 {
     virtual void Slot00();

@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionffaa40.
 // Functionffaa40: GUESS(low); the name is our own, the body is adapted from the file named in the .cpp
 // path, buf, len, dir, drive, dirLen, parent, r: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Functionec0d80: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// Functionec0d80: GUESS(low); own name with the callee's address; its parameter and int result are read from the two calls here
 #pragma once
 
 #include <cstddef>

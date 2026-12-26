@@ -10,7 +10,7 @@
 // first, uiPoint, uiNext: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // aAlignment, aLine, aSize, apHull, apMem, apuiSet, auiFreeHull, auiPt0, auiPt1, auiSetCount, distance, farthest, firstHull, firstX, firstY, index, lastHull, lastIndex, lastX, lastY, line, maxDistance, newHull, normalX, normalY, point, setA, setB, uisetCountA: GUESS(low) STANDIN; placeholder names
 // klineA, klineB, uisetCountB: GUESS(low)
-// kNoPoint: GUESS(low); own name
+// kNoPoint, Clear: GUESS(low); own names
 #pragma once
 
 #include <cmath>
@@ -56,8 +56,13 @@ class BSTPoint3_fde930
 // One link of the hull: a point index and the next link.
 struct QuickHullList_fde930
 {
+    static constexpr std::uint32_t kNoPoint = 0xffff;
+
     std::uint32_t uiPoint;
     std::uint32_t uiNext;
+
+    // Makes the link an empty one, which has no point yet.
+    void Clear() { uiPoint = kNoPoint; }
 };
 
 // Returns the signed distance of the point from the line, scaled by the line's normal.

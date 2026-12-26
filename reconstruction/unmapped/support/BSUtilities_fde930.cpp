@@ -21,7 +21,8 @@ void BSUtilities_fde930::GenerateConvexHull2D(ScrapHeap_fde930* apScrapHeap, std
         return;
     }
     QuickHullList_fde930* freehull = static_cast<QuickHullList_fde930*>(apScrapHeap->Allocate(auiInCount * sizeof(QuickHullList_fde930), 8));
-    constexpr std::uint32_t kNoPoint = 0xffff;
+    // The heap gives raw memory: links 0 and 1 take the points with the smallest and the largest x,
+    // and every further link starts empty until QuickHull2D_fde930 takes it.
     freehull[0].uiPoint = 0;
     freehull[1].uiPoint = 0;
     for (std::uint32_t i = 1; i < auiInCount; ++i) {
@@ -32,8 +33,7 @@ void BSUtilities_fde930::GenerateConvexHull2D(ScrapHeap_fde930* apScrapHeap, std
             freehull[1].uiPoint = i;
         }
         if (i > 1) {
-            // NOTE: original also marks every later entry as having no point, although the hull is filled in afterwards.
-            freehull[i].uiPoint = kNoPoint;
+            freehull[i].Clear();
         }
     }
     freehull[0].uiNext = 1;
