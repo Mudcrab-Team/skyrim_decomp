@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x917a90",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "refs/TESObjectREFR.h with the TESForm copies merged into forms/TESForm.h, a shared ItemFilter.h, TESContainer.h and the ce0a20 array"
+      ],
+      "still_differs": "matches, but only by declaring the counting callee on the InventoryChanges stand-in in refs/TESObjectREFR.h, a second model of the class",
+      "suspected_cause": "needs inventory/InventoryChanges.h made includable with forms/TESForm.h (own TESForm, BSTArray, ExtraDataList, weapon pads); source is likely BGSConstructibleObject",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes; a local pass that cannot ship",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/917a90/1"
+      }
+    }
+  ]
+}
