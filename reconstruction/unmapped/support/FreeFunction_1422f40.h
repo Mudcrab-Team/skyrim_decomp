@@ -17,8 +17,8 @@
 #include "Composite1470920.h"
 #include "FreeFunction_13199c0.h"
 
-// The empty result of the session lookup: one source file's copy of the header constant noSession, at 0x335a1c0.
-extern std::shared_ptr<Session> g_noSession_335a1c0;
+// The session lookup is compared with it: when both are equal, the caller gets the error for a missing session.
+extern std::shared_ptr<Session> g_noSession_335a1c0;  // external: 0x335a1c0
 
 // Destroys an operation and frees it. A merged header declares it for a stand-in class; MakeUnique needs a deleter that
 // takes the object's own type.
