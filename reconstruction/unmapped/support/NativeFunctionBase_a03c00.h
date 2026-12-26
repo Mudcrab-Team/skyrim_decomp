@@ -1,30 +1,34 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); FreeFunction_a135b0.h, NativeFunctionBase_a0b3b0.h, IVirtualMachine.h, NativeFunctionBase_a30a20.h.
-// Code origin: written from the pinned image listing; the constructors follow this project's bsscript/NativeFunctionBase_a0b3b0.h, the lookup of a script class follows bsscript/IVirtualMachine.h; the function classes, the script types and their numbers repeat unmapped/support/NativeFunctionBase_a30a20.h, with other helpers in the constructors.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); FreeFunction_a135b0.h, NativeFunctionBase_a0b3b0.h, NativeFunction0.h, NativeFunctionValues.h, IVirtualMachine.h, NativeFunctionBase_a30a20.h.
+// Code origin: written from the pinned image listing; the constructors follow this project's bsscript/NativeFunctionBase_a0b3b0.h, the dispatchers of NativeFunction0 follow bsscript/NativeFunction0.h, the lookup of a script class follows bsscript/IVirtualMachine.h; the function classes, the script types and their numbers repeat unmapped/support/NativeFunctionBase_a30a20.h, with other helpers in the constructors.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::NativeFunction0, BSScript::NativeFunction1, BSScript::NativeFunction2, BSScript::NativeFunction3, BSScript::NativeFunction4, BSScript::NativeFunction5, BSScript::NativeFunction6, BSScript::NativeFunction8, BSScript::NativeFunction9, BSScript::NativeFunction10, BSScript::NativeFunction11, BSScript::NativeLatentFunction0, BSScript::NativeLatentFunction1, BSScript::NativeLatentFunction2, BSScript::NativeLatentFunction3, BSScript::NativeLatentFunction4, BSScript::NativeLatentFunction5, BSScript::NativeLatentFunction9, BSScript::NativeLatentFunction10, BSScript::StaticFunctionTag: EXE_RTTI; the class names of the tables the registrations store
 // ActiveEffect, Actor, BGSAssociationType, BGSBaseAlias, BGSEncounterZone, BGSImpactDataSet, BGSKeyword, BGSListForm, BGSLocation, BGSLocationRefType, BGSMessage, BGSOutfit, BGSPerk, BGSScene, BGSTextureSet, BGSVoiceType, EffectSetting, SpellItem, TESClass, TESFaction, TESForm, TESGlobal, TESIdleForm, TESImageSpaceModifier, TESKey, TESNPC, TESObjectARMO, TESObjectCELL, TESObjectREFR, TESObjectWEAP, TESPackage, TESQuest, TESRace, TESShout, TESTopic, TESWeather, TESWordOfPower, TESWorldSpace: EXE_RTTI; the template arguments of those classes
-// BSScript::IVirtualMachine, GetScriptObjectType2, ObjectTypeInfo, BSTSmartPointer, BSFixedString: from bsscript/IVirtualMachine.h; IFunction: from bsscript/IFunction.h; TypeInfo: from bsscript/NativeFunctionBase.h, labelled there
+// BSScript::IVirtualMachine, GetScriptObjectType2, ObjectTypeInfo, BSTSmartPointer, BSFixedString, VMTypeIDOf, UnpackObject: from bsscript/IVirtualMachine.h; IFunction: from bsscript/IFunction.h; TypeInfo, Variable, Stack, StackFrame, parent, GetPageForFrame, NoneVariable: from bsscript/NativeFunctionBase.h; PackObject: from bsscript/IVirtualMachine.h and bsscript/NativeFunctionValues.h, labelled there
 // NativeFunctionBase_a03c00, ScriptType_a03c00, ScriptParameter_a03c00, ParameterTable_a03c00: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; bsscript/NativeFunctionBase_a0b3b0.h has these classes but declares a TypeInfo of its own beside the one bsscript/IVirtualMachine.h brings in, so the two cannot be included together
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
+// NativeFunctionBase::MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here on the view NativeFunctionBase_a03c00
+// Stub, stub, stack, base, success, result, a_base, a_baseValue, a_stackID, a_resultValue, a_frame: GUESS(low); names as in bsscript/NativeFunction0.h
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
 // ScriptRegistryContext: GUESS(low); the number is the one the image stores
 // NativeMemoryContext, NativeMemoryContext::Slot, NativeMemoryContext::Current, NativeMemoryContext::Set, NativeMemoryContext::Leave, NativeMemoryContext::previous: GUESS(low); names chosen here
 // NativeFunctionBase_a03c00::Memory: GUESS(low); name chosen here
 // NativeFunctionBase_a03c00::SetReturnType: GUESS(low); name chosen here
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
-// Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
-// What the registration of the native functions of a script class needs: the function classes with their constructors and the script types of their arguments. The function classes stand a second time in NativeFunctionBase_a30a20.h: the helpers there do not give this function, and the helpers here did not suit the registration behind that header (both were tried).
+// Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, the two forms of NativeFunction0::MarshallAndDispatch follow reconstruction/bsscript/NativeFunction0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
+// What the registration of the native functions of a script class needs: the function classes with their constructors, the dispatchers of the functions without parameters, and the script types of the arguments. The function classes stand a second time in NativeFunctionBase_a30a20.h: the helpers there do not give this function, and the helpers here did not suit the registration behind that header (both were tried).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include <type_traits>
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "bsscript/IFunction.h"
 #include "bsscript/IVirtualMachine.h"
 #include "bsscript/NativeFunctionBase.h"
+#include "bsscript/NativeFunctionValues.h"
 
 class ActiveEffect;
 class Actor;
@@ -341,6 +345,11 @@ namespace BSScript
         static constexpr std::uint32_t value = 0x47;
     };
 
+    // PackObject and UnpackObject of bsscript/IVirtualMachine.h find the numbers in the same table.
+    template <class T>
+    struct VMTypeIDOf<T, std::enable_if_t<(ScriptTypeID<T*>::value != 0)>> : ScriptTypeID<T*>
+    {};
+
     // The script type of a native type: for a pointer to a form the script class of that form, or a plain object
     // when the machine knows none.
     template <class T>
@@ -435,8 +444,11 @@ namespace BSScript
 
         // Names the function and makes room for a_paramCount parameters.
         NativeFunctionBase_a03c00(const char* a_name, const char* a_className, bool a_isStatic, std::uint32_t a_paramCount);  // callee at 0x14aa0f0
-        // This destructor and those of the function classes below are declared only; they are not reconstructed here.
+        // This destructor and those of the function classes below are declared only, and so are the dispatchers of the classes with parameters; they are not reconstructed here.
         ~NativeFunctionBase_a03c00() override;
+
+        // Runs the function for the script: a_baseValue is the object it was called on, a_resultValue takes the result.
+        virtual bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const = 0;
 
         // The manager that function objects take their memory from.
         static MemoryManager& Memory() { return MemoryManager::Instance(); }
@@ -464,6 +476,8 @@ namespace BSScript
     class NativeFunction0 : public NativeFunctionBase_a03c00
     {
     public:
+        using Stub = R (*)(IVirtualMachine* a_vm, std::uint32_t a_stackID, Base* a_base);
+
         // Records the callback, the script type of the result.
         NativeFunction0(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunctionBase_a03c00(a_name, a_className, IsStatic<Base>::value, 0),
@@ -474,6 +488,63 @@ namespace BSScript
         }
 
         ~NativeFunction0() override;
+
+        // Runs the callback on the script's object and gives the script its result; without such an object the call fails.
+        // The class's table of virtual functions holds it. Each instance is compared in its own unit, as in bsscript/NativeFunction0_a0ed90.cpp.
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override
+        {
+            const Stack* stack = a_frame.parent;
+            stack->GetPageForFrame(&a_frame);
+            Stub stub = reinterpret_cast<Stub>(callback);
+            Base* base = UnpackObject<Base>(a_baseValue, a_vm);
+            if (!base) {
+                return false;
+            }
+            R value = stub(&a_vm, a_stackID, base);
+            Variable result = PackObject(value, a_vm);
+            a_resultValue = result;
+            return true;
+        }
+
+        void* callback;  // 50
+    };
+
+    // A native function with no parameters and no result.
+    template <class Base>
+    class NativeFunction0<Base, void> : public NativeFunctionBase_a03c00
+    {
+    public:
+        using Stub = void (*)(IVirtualMachine* a_vm, std::uint32_t a_stackID, Base* a_base);
+
+        // Records the callback, the script type of the result.
+        NativeFunction0(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
+            NativeFunctionBase_a03c00(a_name, a_className, IsStatic<Base>::value, 0),
+            callback(a_callback)
+        {
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<void>::Get(a_vm.get()));
+        }
+
+        ~NativeFunction0() override;
+
+        // Runs the callback on the script's object; the script gets no value. Without such an object the call fails.
+        // It is compared in its own unit, bsscript/NativeFunction0_a0ee30.cpp.
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override
+        {
+            const Stack* stack = a_frame.parent;
+            stack->GetPageForFrame(&a_frame);
+            Stub stub = reinterpret_cast<Stub>(callback);
+            bool success = true;
+            Base* base = UnpackObject<Base>(a_baseValue, a_vm);
+            if (base) {
+                stub(&a_vm, a_stackID, base);
+            } else {
+                success = false;
+            }
+            Variable result(NoneVariable());
+            a_resultValue = result;
+            return success;
+        }
 
         void* callback;  // 50
     };
@@ -510,6 +581,7 @@ namespace BSScript
         }
 
         ~NativeFunction1() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -547,6 +619,7 @@ namespace BSScript
         }
 
         ~NativeFunction2() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -585,6 +658,7 @@ namespace BSScript
         }
 
         ~NativeFunction3() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -624,6 +698,7 @@ namespace BSScript
         }
 
         ~NativeFunction4() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -664,6 +739,7 @@ namespace BSScript
         }
 
         ~NativeFunction5() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -705,6 +781,7 @@ namespace BSScript
         }
 
         ~NativeFunction6() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -732,6 +809,7 @@ namespace BSScript
         }
 
         ~NativeFunction8() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -760,6 +838,7 @@ namespace BSScript
         }
 
         ~NativeFunction9() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };

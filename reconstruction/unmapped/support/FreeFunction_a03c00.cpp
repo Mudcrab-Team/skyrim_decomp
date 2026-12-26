@@ -1,65 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, Actor_a017f0.h, Actor_a01ab0.h, Actor_a02410.h, Actor_a02640.h, Actor_a02960.h, FreeFunction_a0d4b0.h, FreeFunction_a0d500.h, FreeFunction_a0d560.h, FreeFunction_a0d570.h, TESShout_a0ad90.h, VPtrDispatch1.h, Actor_6740b0.h, Actor_a012c0.h, FreeFunction_9ffb30.h, FreeFunction_a003e0.h, FreeFunction_a00bb0.h, FreeFunction_a03ba0.h, FreeFunction_a0d440.h, FreeFunction_a0d490.h, FreeFunction_a0d4a0.h, FreeFunction_a0d510.h, FreeFunction_a0d6e0.h, FreeFunction_a0d8e0.h, FreeFunction_a0d900.h: labelled there.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, Actor_a017f0.h, Actor_a01ab0.h, Actor_a02410.h, Actor_a02640.h, Actor_a02960.h, FreeFunction_a0d4b0.h, FreeFunction_a0d500.h, FreeFunction_a0d560.h, FreeFunction_a0d570.h, VPtrDispatch1.h, Actor_6740b0.h, Actor_a012c0.h, FreeFunction_9ffb30.h, FreeFunction_a003e0.h, FreeFunction_a00bb0.h, FreeFunction_a03ba0.h, FreeFunction_a0d440.h, FreeFunction_a0d490.h, FreeFunction_a0d4a0.h, FreeFunction_a0d510.h, FreeFunction_a0d6e0.h, FreeFunction_a0d8e0.h, FreeFunction_a0d900.h: labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
+// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; five small natives in the header are adapted from other units of this project.
 // 0xa03c00 RegisterActorNatives
 // CI hash: 0xa03c00 ?RegisterActorNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
-// Adapted bodies: none; ActorIsBleedingOut_a00ea0, ActorGetSitState_a01200, ActorGetSleepState_a01260, Functiona0d510 and Functiona0d560 repeat the bodies of this project's skyrim/papyrus/Actor_a00ea0.cpp, Actor_a01200.cpp, Actor_a01260.cpp, unmapped/wrappers/FreeFunction_a0d510.cpp and bsscript/FreeFunction_a0d560.cpp.
+// Adapted bodies: ActorIsBleedingOut_a00ea0, ActorGetSitState_a01200, ActorGetSleepState_a01260, Functiona0d510 and Functiona0d560, each from its compared unit in this project: skyrim/papyrus/Actor_a00ea0.cpp, skyrim/papyrus/Actor_a01200.cpp, skyrim/papyrus/Actor_a01260.cpp, unmapped/wrappers/FreeFunction_a0d510.cpp and bsscript/FreeFunction_a0d560.cpp. They stand in FreeFunction_a03c00.h; RegisterActorNatives is not adapted.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a03c00.h"
-
-// The packer of the shouts that GetEquippedShout returns: the instance that is matched at 0xa0ad90. It is compared in its own unit, not here.
-template BSScript::Variable BSScript::PackObject<TESShout>(TESShout* a_src, BSScript::IVirtualMachine& a_vm);
-
-// Whether the actor is down and bleeding out, as an essential actor or not. It is compared in its own unit, not here.
-bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
-{
-    const ACTOR_LIFE_STATE state = static_cast<ACTOR_LIFE_STATE>(a_self->actorState.actorState1.lifeState);
-    return state == kBleedout || state == kEssentialDown;
-}
-
-// How far the actor is with sitting down or standing up. It is compared in its own unit, not here.
-SitState ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
-{
-    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
-    case kWantToSit:
-    case kWaitingForSitAnim:
-        return SitState::kPending;
-    case kIsSitting:
-        return SitState::kYes;
-    case kWantToStand:
-        return SitState::kLeaving;
-    default:
-        return SitState::kNo;
-    }
-}
-
-// How far the actor is with going to sleep or waking up. It is compared in its own unit, not here.
-SleepState ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
-{
-    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
-    case kWantToSleep:
-    case kWaitingForSleepAnim:
-        return SleepState::kPending;
-    case kIsSleeping:
-        return SleepState::kYes;
-    case kWantToWake:
-        return SleepState::kLeaving;
-    default:
-        return SleepState::kNo;
-    }
-}
-
-// How the actor flies. It is compared in its own unit, not here.
-std::uint32_t Functiona0d510(void*, void*, const Hosta0d510* a_host)
-{
-    return (a_host->flagsc8 >> 18u) & 7u;
-}
-
-// Whether the actor cannot get up again after bleeding out. It is compared in its own unit, not here.
-bool Functiona0d560(NativeVMa0d560*, std::uint32_t, const NativeTargeta0d560* a_target)
-{
-    return ((a_target->flags204 >> 5u) & 1u) != 0;
-}
 
 // Binds 174 native functions.
 void RegisterActorNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)

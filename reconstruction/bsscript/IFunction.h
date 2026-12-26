@@ -1,21 +1,22 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; moved here from this project's bsscript/NativeFunctionBase_14aa340.h, which now includes it.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
 // BSScript::IFunction: EXE_RTTI; class name as the image's type descriptors give it; its other virtual functions are not declared
-// IFunction::unk08: GUESS(low); offset from the image, purpose unknown
+// IFunction::unk08: GUESS(low); the constructor of the native functions sets this 32-bit word to zero, purpose unknown
 #pragma once
 
 #include <cstdint>
 
 namespace BSScript
 {
-    // What the script machine binds: any function a script can call.
+    // guess: a function that scripts can call; the class of a native function derives from it.
     class IFunction
     {
     public:
-        // Virtual, so that a function object can be destroyed through this base.
+        // Has nothing of its own to release.
         virtual ~IFunction() {}
 
-        std::uint8_t unk08[0x8];  // 08
+        std::uint32_t unk08;  // 08
     };
+    static_assert(sizeof(IFunction) == 0x10, "the members of a derived class follow at 10");
 }

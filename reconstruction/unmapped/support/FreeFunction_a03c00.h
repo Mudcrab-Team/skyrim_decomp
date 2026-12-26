@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, Actor_a017f0.h, Actor_a01ab0.h, Actor_a02410.h, Actor_a02640.h, Actor_a02960.h, FreeFunction_a0d4b0.h, FreeFunction_a0d500.h, FreeFunction_a0d560.h, FreeFunction_a0d570.h, TESShout_a0ad90.h, VPtrDispatch1.h, Actor_6740b0.h, Actor_a012c0.h, FreeFunction_9ffb30.h, FreeFunction_a003e0.h, FreeFunction_a00bb0.h, FreeFunction_a03ba0.h, FreeFunction_a0d440.h, FreeFunction_a0d490.h, FreeFunction_a0d4a0.h, FreeFunction_a0d510.h, FreeFunction_a0d6e0.h, FreeFunction_a0d8e0.h, FreeFunction_a0d900.h: labelled there.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, Actor_a017f0.h, Actor_a01ab0.h, Actor_a02410.h, Actor_a02640.h, Actor_a02960.h, FreeFunction_a0d4b0.h, FreeFunction_a0d500.h, FreeFunction_a0d560.h, FreeFunction_a0d570.h, VPtrDispatch1.h, Actor_6740b0.h, Actor_a012c0.h, FreeFunction_9ffb30.h, FreeFunction_a003e0.h, FreeFunction_a00bb0.h, FreeFunction_a03ba0.h, FreeFunction_a0d440.h, FreeFunction_a0d490.h, FreeFunction_a0d4a0.h, FreeFunction_a0d510.h, FreeFunction_a0d6e0.h, FreeFunction_a0d8e0.h, FreeFunction_a0d900.h: labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
+// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; five small natives are adapted from other units of this project.
+// Adapted bodies: ActorIsBleedingOut_a00ea0, ActorGetSitState_a01200, ActorGetSleepState_a01260, Functiona0d510 and Functiona0d560, each from its compared unit in this project: skyrim/papyrus/Actor_a00ea0.cpp, skyrim/papyrus/Actor_a01200.cpp, skyrim/papyrus/Actor_a01260.cpp, unmapped/wrappers/FreeFunction_a0d510.cpp and bsscript/FreeFunction_a0d560.cpp.
 // BSScript::IVirtualMachine, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bsscript/IVirtualMachine.h
-// Actor_a017f0::PathToReference, Actor_a01ab0::RemoveFromAllFactions, Actor_a02410::SetEyeTexture, Actor_a02640::SetLookAt, Actor_a02960::Functiona02960, Functiona0d4b0, Functiona0d500, Functiona0d560, Functiona0d570, NativeTargeta0d560, NativeVMa0d560, flags204: from bsscript/Actor_a017f0.h, bsscript/Actor_a01ab0.h, bsscript/Actor_a02410.h, bsscript/Actor_a02640.h, bsscript/Actor_a02960.h, bsscript/FreeFunction_a0d4b0.h, bsscript/FreeFunction_a0d500.h, bsscript/FreeFunction_a0d560.h, bsscript/FreeFunction_a0d570.h, labelled there
+// Actor_a017f0::PathToReference, Actor_a01ab0::RemoveFromAllFactions, Actor_a02410::SetEyeTexture, Actor_a02640::SetLookAt, Actor_a02960::Functiona02960, Functiona0d4b0, Functiona0d500, Functiona0d560, Functiona0d570, NativeTargeta0d560, NativeVMa0d560, flags204: from bsscript/Actor_a017f0.h, bsscript/Actor_a01ab0.h, bsscript/Actor_a02410.h, bsscript/Actor_a02640.h, bsscript/Actor_a02960.h, bsscript/FreeFunction_a0d4b0.h, bsscript/FreeFunction_a0d500.h, bsscript/FreeFunction_a0d560.h, bsscript/FreeFunction_a0d570.h; Actor, ActorState, ActorState1, actorState, actorState1, lifeState, sitSleepState, papyrus, PlayIdle, PlayIdleWithTarget, papyrus::Actor::PlayIdle, papyrus::Actor::PlayIdleWithTarget: from skyrim_shared/actors/Actor_6740b0.h, skyrim_shared/actors/Actor_a012c0.h, labelled there
 // Function9ffb30, Functiona003e0, Functiona00bb0, Functiona03ba0, Functiona0d440, Functiona0d490, Functiona0d4a0, Functiona0d510, Functiona0d6e0, Functiona0d8e0, Functiona0d900, Hosta0d510, flagsc8: from unmapped/wrappers/FreeFunction_9ffb30.h, FreeFunction_a003e0.h, FreeFunction_a00bb0.h, FreeFunction_a03ba0.h, FreeFunction_a0d440.h, FreeFunction_a0d490.h, FreeFunction_a0d4a0.h, FreeFunction_a0d510.h, FreeFunction_a0d6e0.h, FreeFunction_a0d8e0.h, FreeFunction_a0d900.h beside it, labelled there
 // NativeFunction0, NativeFunction1, NativeFunction2, NativeFunction3, NativeFunction9, NativeLatentFunction0, NativeLatentFunction2, NativeLatentFunction4, kNativeRegistrationContext, NativeMemoryContext, BGSAssociationType, BGSKeyword, BGSListForm, BGSOutfit, BGSPerk, BGSTextureSet, EffectSetting, SpellItem, TESFaction, TESForm, TESIdleForm, TESNPC, TESObjectARMO, TESObjectREFR, TESObjectWEAP, TESPackage, TESRace, TESShout: from unmapped/support/NativeFunctionBase_a03c00.h, labelled there
-// Actor, ActorState, ActorState1, actorState, actorState1, lifeState, sitSleepState, papyrus, PlayIdle, PlayIdleWithTarget, papyrus::Actor::PlayIdle, papyrus::Actor::PlayIdleWithTarget, PackObject, Variable: from skyrim_shared/actors/Actor_6740b0.h, skyrim_shared/actors/Actor_a012c0.h, bsscript/IVirtualMachine.h, bsscript/TESShout_a0ad90.h, labelled there
 // a_host, a_target: GUESS(low)
-// a_src, context: GUESS(low)
+// context: GUESS(low)
 // ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kEssentialDown, ACTOR_LIFE_STATE::kBleedout, SIT_SLEEP_STATE, SIT_SLEEP_STATE::kWantToSit, SIT_SLEEP_STATE::kWaitingForSitAnim, SIT_SLEEP_STATE::kIsSitting, SIT_SLEEP_STATE::kWantToStand, SIT_SLEEP_STATE::kWantToSleep, SIT_SLEEP_STATE::kWaitingForSleepAnim, SIT_SLEEP_STATE::kIsSleeping, SIT_SLEEP_STATE::kWantToWake: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SitState, SitState::kNo, SitState::kPending, SitState::kYes, SitState::kLeaving, SleepState, SleepState::kNo, SleepState::kPending, SleepState::kYes, SleepState::kLeaving, a_stackId, a_self, state: GUESS(low); the numbers a script gets
 // ActorKeepOffsetFromActor_a010d0: GUESS(low); after the script class and function name it is registered under; declared without its parameters
@@ -35,7 +35,6 @@
 #include "bsscript/FreeFunction_a0d500.h"
 #include "bsscript/FreeFunction_a0d560.h"
 #include "bsscript/FreeFunction_a0d570.h"
-#include "bsscript/TESShout_a0ad90.h"
 #include "leaves/VPtrDispatch1.h"
 #include "skyrim_shared/actors/Actor_6740b0.h"
 #include "skyrim_shared/actors/Actor_a012c0.h"
@@ -310,8 +309,6 @@ void ActorGetLightLevel_a0d550();
 void ActorGetLowestRelationshipRank_a00bd0();
 void ActorGetPlayerControls_a00c10();
 void ActorGetRelationshipRank_a01190();
-SitState ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
-SleepState ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
 void ActorGetVoiceRecoveryTime_a0d580();
 void ActorGetWarmthRating_a00c50();
 void ActorHasAssociation_a00c60();
@@ -328,7 +325,6 @@ void ActorIsAllowedToFly_a00e60();
 void ActorIsArrested_a00e70();
 void ActorIsArrestingTarget_a0d5a0();
 void ActorIsBeingRidden_a0d5b0();
-bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
 void ActorIsBribed_a0d630();
 void ActorIsChild_a0d640();
 void ActorIsCommandedActor_a0d650();
@@ -427,6 +423,59 @@ namespace BSScript
     {
         static constexpr std::uint32_t value = ScriptTypeID<SpellItem*>::value;
     };
+}
+
+// Five small natives of the same script class that the registration, 0xa03c00, binds. Each is compared in a unit of its own; the bodies repeat those units.
+
+// Whether the actor is down and bleeding out, as an essential actor or not. Used by 0xa03c00; compared in skyrim/papyrus/Actor_a00ea0.cpp.
+inline bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    const ACTOR_LIFE_STATE state = static_cast<ACTOR_LIFE_STATE>(a_self->actorState.actorState1.lifeState);
+    return state == kBleedout || state == kEssentialDown;
+}
+
+// How far the actor is with sitting down or standing up. Used by 0xa03c00; compared in skyrim/papyrus/Actor_a01200.cpp.
+inline SitState ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
+    case kWantToSit:
+    case kWaitingForSitAnim:
+        return SitState::kPending;
+    case kIsSitting:
+        return SitState::kYes;
+    case kWantToStand:
+        return SitState::kLeaving;
+    default:
+        return SitState::kNo;
+    }
+}
+
+// How far the actor is with going to sleep or waking up. Used by 0xa03c00; compared in skyrim/papyrus/Actor_a01260.cpp.
+inline SleepState ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    switch (static_cast<SIT_SLEEP_STATE>(a_self->actorState.actorState1.sitSleepState)) {
+    case kWantToSleep:
+    case kWaitingForSleepAnim:
+        return SleepState::kPending;
+    case kIsSleeping:
+        return SleepState::kYes;
+    case kWantToWake:
+        return SleepState::kLeaving;
+    default:
+        return SleepState::kNo;
+    }
+}
+
+// How the actor flies. Used by 0xa03c00; compared in unmapped/wrappers/FreeFunction_a0d510.cpp.
+inline std::uint32_t Functiona0d510(void*, void*, const Hosta0d510* a_host)
+{
+    return (a_host->flagsc8 >> 18u) & 7u;
+}
+
+// Whether the actor cannot get up again after bleeding out. Used by 0xa03c00; compared in bsscript/FreeFunction_a0d560.cpp.
+inline bool Functiona0d560(NativeVMa0d560*, std::uint32_t, const NativeTargeta0d560* a_target)
+{
+    return ((a_target->flags204 >> 5u) & 1u) != 0;
 }
 
 // Gives the script machine the native functions of the actor script class.
