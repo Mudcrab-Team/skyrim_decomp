@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // HttpResponse_GetData: CRASHLOGGER_PDB(59818@2026.10.24); bnet::HttpResponse::GetData
 // ResponseInner13e05f0, HttpResponse13e05f0: STANDIN GUESS(low)
-// unk00, unk0018, data, inner: GUESS(low)
+// ResponseInner13e05f0::unk00, unk0018, data, inner: GUESS(low)
 // Obj13e0e90: from unmapped/support/Obj13e0e90.h, labelled there
 // Adapted bodies: none
 #pragma once

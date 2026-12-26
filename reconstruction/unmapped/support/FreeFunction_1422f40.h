@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing; declarations from the included Composite1470920.h and FreeFunction_13199c0.h).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing; declarations from the included Callback.h, Composite1470920.h, FreeFunction_13199c0.h and FreeFunction_1320610.h).
 // Code origin: adapted from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1422f40 and Function1423130, from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
@@ -9,13 +9,17 @@
 // Function1303b60, operation: GUESS(low); declared in the included header
 // FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
 // bnet: from unmapped/support/FreeFunction_13199c0.h, labelled there
+// Session, IsReady_12fce70, kNotReady, kNoSession: from unmapped/support/FreeFunction_1320610.h, labelled there
+// Service_12e8b90: from unmapped/support/Callback.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <memory>
 
+#include "Callback.h"
 #include "Composite1470920.h"
 #include "FreeFunction_13199c0.h"
+#include "FreeFunction_1320610.h"
 
 // The session lookup is compared with it: when both are equal, the caller gets the error for a missing session.
 extern std::shared_ptr<Session> g_noSession_335a1c0;  // external: 0x335a1c0

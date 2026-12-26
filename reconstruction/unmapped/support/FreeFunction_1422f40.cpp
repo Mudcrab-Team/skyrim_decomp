@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing; declarations from the included Composite1470920.h and FreeFunction_13199c0.h).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing; declarations from the included Callback.h, Composite1470920.h, FreeFunction_13199c0.h and FreeFunction_1320610.h).
 // Code origin: adapted from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1422f40 and Function1423130, from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0

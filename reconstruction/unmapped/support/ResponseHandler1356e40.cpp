@@ -1,4 +1,4 @@
-// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing and its strings; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; declarations from the included IdReply.h, ResponseHandler135d910.h, FreeFunction_14261c0.h and JsonCallbackExtractors.h).
+// Source exposure: mixed (class names from the executable's RTTI, only in the included headers; the pinned image listing and its strings; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; declarations from the included IdReply.h, ResponseHandler135d910.h, FreeFunction_14261c0.h and JsonCallbackExtractors.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json

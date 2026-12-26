@@ -1,4 +1,4 @@
-// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing and its strings; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; declarations from the included WebRequest_1353b50.h, ResponseHandler135d910.h, FreeFunction_14261c0.h and JsonCallbackExtractors.h).
+// Source exposure: mixed (class names from the executable's RTTI, only in the included headers; the pinned image listing and its strings; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; declarations from the included WebRequest_1353b50.h, ResponseHandler135d910.h, FreeFunction_14261c0.h and JsonCallbackExtractors.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // Adapted bodies: ResponseHandler139d820::ReadResponse, from 0x135d910 (ResponseHandler135d910::ReadResponse).
@@ -7,9 +7,7 @@
 // currencyID, currencyExternalID, balance, totalSpent: GUESS(low); the members are named after the JSON members that the parser reads into them
 // Function13406c0: GUESS(low) STANDIN; the name of unmapped/support/ReplyRequest.h
 // a_balance, a_node, a_error, a_message, a_httpStatus, a_platformCode, a_unk: GUESS(low)
-// FixedString: from bssystem/WebRequest_1353b50.h, labelled there
-// ReadResponse, PageRequest, CopyStatus, FailWith, SetResponseText, SetPage, response, error, page: from unmapped/support/ResponseHandler135d910.h, labelled there
-// bnet::HttpResponse, ServiceResponse, DeleteServiceResponse_1309e30, kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: from unmapped/support/ServiceResponse.h, labelled there
+// FixedString, ReadResponse, PageRequest, CopyStatus, FailWith, SetResponseText, SetPage, response, error, page, bnet::HttpResponse, ServiceResponse, DeleteServiceResponse_1309e30, kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember, Function13e0e90, HttpResponse_GetData, bnet::UniquePtr: from bssystem/WebRequest_1353b50.h, unmapped/support/ResponseHandler135d910.h, unmapped/support/ServiceResponse.h, unmapped/support/Obj13e0e90.h, unmapped/support/FreeFunction_13e05f0.h, unmapped/support/UniquePtr.h, labelled there
 // Text1331110, text, JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: GUESS(low) STANDIN; declared in the included headers
 // gGlobalAllocFn: GUESS(low); declared in the included FreeFunction_14261c0.h
 // a_http, serviceError, node, message: GUESS(low)

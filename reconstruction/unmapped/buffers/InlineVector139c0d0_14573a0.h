@@ -11,4 +11,5 @@
 #include "InlineVector139c0d0.h"
 #include "../support/HookAllocator139b460.h"
 
+// noinline: the game has this member of the standard library out of line at 0x14575e0, and Add calls it there.
 extern template void std::vector<Item1455f70, HookAllocator12655f0<Item1455f70>>::push_back(Item1455f70&&);  // callee at 0x14575e0
