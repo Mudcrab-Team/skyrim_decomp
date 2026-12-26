@@ -11,6 +11,7 @@
 #include "hkMatrixfNm_bf7c80.h"
 
 // Makes this matrix the product a times b, four rows at a time.
+// Sets the matrix to the product of two others, four numbers at a time.
 void hkMatrixfNm_bf7c80::setMul(const hkMatrixfNm_bf7c80& a, const hkMatrixfNm_bf7c80& b)
 {
     setSize(a.m_numRows, b.m_numCols);
