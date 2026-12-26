@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// PushBack, IndexOf, _data, _size, _capacityAndFlags: GUESS(low); offsets and sizes are from the listing
+// GrowSmallArray, PushBack, IndexOf, _data, _size, _capacityAndFlags: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -10,6 +10,8 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+void GrowSmallArray(void* a_array, std::int32_t a_elementSize);  // callee at 0xc02080
 
 // An array with 16 bits for the count and for the capacity. The top bits of the capacity hold flags.
 template <class T>
