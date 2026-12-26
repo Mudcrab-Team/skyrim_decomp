@@ -8,7 +8,8 @@
 // id, payload, setup, animationSkeleton: OBSERVED; member names and offsets in the image's reflection data
 // behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaSkeleton: OBSERVED STANDIN; class names in the image's reflection data
-// hkQueue, hkQueue::Enqueue, SetCapacity, _data, _capacity, _head, _tail, _elementsInUse: GUESS(low) STANDIN; members as in the merged hkpBallGun_ba7490.h; a ring buffer that doubles when it is full
+// hkQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged hkpBallGun_ba7490.h has the name too
+// hkQueue::Enqueue, SetCapacity, _data, _capacity, _head, _tail, _elementsInUse: GUESS(low) STANDIN; members as in the merged hkpBallGun_ba7490.h; a ring buffer that doubles when it is full
 // hkbSymbolIdMap, ToShared, ToLocal: from hkbSymbolIdMap.h, labelled there
 // symbolIdMap, takesLocalIds, Translate, hkbEventQueue::Enqueue, GetEventQueue: GUESS(low); what the compared code does
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_2_f4.cpp:158 hkbEventQueue::enqueueWithExternalId (the __forceinline on Enqueue only; the bodies here were written before it was opened; CC0-1.0)

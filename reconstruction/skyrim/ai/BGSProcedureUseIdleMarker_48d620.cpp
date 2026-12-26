@@ -2,6 +2,7 @@
 // Code origin: the switch over the process level follows the opened Fallout 4 sibling body; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_9_o2.cpp:856 BGSProcedureUseIdleMarkerExecState::Process (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_9_o2.cpp:534 resembles IsHandleValid, and the function at line 576 there Process (both seen only after the draft; CC0-1.0)
 // 0x48d620 BGSProcedureUseIdleMarker::Process
 // CI hash: 0x48d620 ?Process@BGSProcedureUseIdleMarker@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: BGSProcedureUseIdleMarkerExecState::Process, which the image has inside the compared function

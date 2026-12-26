@@ -42,7 +42,7 @@ using PlayIdleResultPointer = PathingObjectPointer<IMovementPlayIdleResult, Play
 class BSPathingRequest : public CountedObject
 {
 public:
-    virtual std::uint32_t GetType();                      // 01
+    virtual std::uint32_t GetType();                      // 01; GetTypeId in the merged CombatPathingGoalPolicy.h
     virtual void CopyTo(BSPathingRequest* a_other);       // 02
     virtual void Write(BSPathingStreamWrite* a_stream);   // 03
 };

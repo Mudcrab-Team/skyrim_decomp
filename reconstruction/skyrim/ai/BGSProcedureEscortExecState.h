@@ -4,8 +4,8 @@
 // BGSProcedureEscortExecState: EXE_RTTI STANDIN; the template argument of the image's creator, a partial view whose constructor is out of line and most of whose members are unknown
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_0_o2.cpp:981 the search of the handle array that InitLoadGame uses (CC0-1.0)
 // unk08, unk28, unk30, unk38: GUESS(low)
-// EscortedActorsA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorHandleArray, kNotFound, Find, data, capacity, unk0C, unk14, size, a_handle, found, count, i, a_buffer: GUESS(low)
+// EscortedActorsA, Find: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorHandleArray, kNotFound, data, capacity, unk0C, unk14, size, a_handle, found, count, i, a_buffer: GUESS(low)
 // Adapted bodies: ActorHandleArray::Find
 #pragma once
 

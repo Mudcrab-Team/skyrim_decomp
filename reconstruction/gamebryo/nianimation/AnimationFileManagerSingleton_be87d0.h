@@ -55,8 +55,8 @@ public:
     virtual std::int32_t Queue(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) = 0;      // 01
     virtual bool         Load(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) = 0;       // 02
     virtual std::int32_t Unload(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) = 0;     // 03
-    virtual void         Unk_04() = 0;                                                                         // 04
-    virtual void         Unk_05() = 0;                                                                         // 05
+    virtual void         Unk_04(const hkbContext& a_context, std::int16_t a_animationBindingIndex) = 0;                      // 04
+    virtual void         Unk_05(const hkbContext& a_context, std::int16_t a_animationBindingIndex) = 0;                      // 05
 };
 
 // Loads the animation files that clips play, and shares them between the graphs that play them.
@@ -79,7 +79,7 @@ public:
         }
 
         std::uint32_t crc32Filename;  // 00
-        std::uint32_t extension;      // 04, four characters
+        std::uint32_t extension;      // 04, four characters, compared here as one number
         std::uint32_t crc32Path;      // 08
     };
     static_assert(sizeof(AnimationFileInfo) == 0xC, "AnimationFileInfo size");
@@ -95,8 +95,8 @@ public:
     std::int32_t Queue(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) override;   // 01, compared: 0xbe8630
     bool         Load(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) override;    // 02, compared: 0xbe87d0
     std::int32_t Unload(const hkbContext& a_context, hkbClipGenerator* a_clip, void* a_owner) override;  // 03
-    void         Unk_04() override;                                                                      // 04
-    void         Unk_05() override;                                                                      // 05
+    void         Unk_04(const hkbContext& a_context, std::int16_t a_animationBindingIndex) override;                      // 04
+    void         Unk_05(const hkbContext& a_context, std::int16_t a_animationBindingIndex) override;                      // 05
 
     std::uint32_t   unk08;             // 08
     BSSpinLock      lockA;             // 0C, not used by the functions here

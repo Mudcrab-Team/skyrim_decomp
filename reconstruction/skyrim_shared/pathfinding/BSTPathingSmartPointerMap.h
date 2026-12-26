@@ -8,9 +8,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_1_f4.cpp:154 BSTPathingSmartPointerMap::Read (the steps of the map's Read, and its GetAt, for FindKey and Find; CC0-1.0)
 // BSPathingStreamWrite, BSPathingStreamRead, PathingStreamSaveGame, PathingStreamLoadGame: EXE_RTTI STANDIN; partial views
 // GetDynamicDataVersionNumber: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, playIdleMap, Write, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTPathingSmartPointerMap, BSTSmartPointerPathingFactoryManager, IMovementPlayIdleResultDummyFactory, pathingSolutionMap, playIdleMap, Write, Read, WriteUInt32, ReadUInt32: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DoWritePathingRequest, DoWritePathingSolution, DoWritePlayIdleResult, DoReadPathingRequest, DoReadPathingSolution, DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the four that the sibling does not define are named after the ones it does
-// WriteUInt64, WriteUInt32, ReadUInt64, ReadUInt32, Set, Find, FindKey, ReadKey, pathingRequestMap, key, value: GUESS(low)
+// WriteUInt64, ReadUInt64, Set, Find, FindKey, ReadKey, pathingRequestMap, key, value: GUESS(low)
 // PathingObjectMaps, g_pathingObjectMaps, GetCurrent, PathingMapEntry, kWideKeyVersion, kNoType, Slot00 to Slot12: GUESS(low)
 // a_stream, a_object, a_key, a_value, a_found, stored, loaded, known, narrowKey, object, GetKey, typeID, count, found, index, i: GUESS(low)
 // PathingObjectPointer, its aliases, BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: from PathingObjectPointer.h, labelled there

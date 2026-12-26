@@ -31,7 +31,7 @@ inline void BGSProcedureUseMagic::ProcessLow(BGSProcessContext& a_context)
     }
 }
 
-// Casts the spell when the actor is near the player; anywhere else the actor only walks to where it is to be cast.
+// Casts the spell when the actor is near the player; anywhere else the actor only walks to the place for the spell.
 void BGSProcedureUseMagic::Process(BGSProcessContext& a_context)
 {
     if (!a_context.GetActor()->currentProcess) {

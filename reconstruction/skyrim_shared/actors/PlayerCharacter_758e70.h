@@ -107,6 +107,8 @@ public:
     void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);  // B5, compared: 0x758e70
     void ClearAllCrimeGold(TESFaction* a_faction);                                         // 12D, compared: 0x759aa0
 
+    // The map begins at 3F0, as in the merged PlayerCharacter_7591a0.h; the table class used here leaves out its first eight bytes.
+    // The community header has the map at 3E8.
     std::uint8_t   unk000[0x3F8];  // 000
     CrimeGoldTable crimeGoldMap;   // 3F8
 };

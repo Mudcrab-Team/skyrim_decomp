@@ -28,11 +28,11 @@ public:
     }
 
     virtual ~MovementArbiter();                                                // 00
-    virtual void GetPipelineStage();                                           // 01
-    virtual void GetArbiterType();                                             // 02
-    virtual void GetArbiterSaveType();                                         // 03
+    virtual std::uint32_t GetPipelineStage();                                  // 01
+    virtual std::uint32_t GetArbiterType();                                    // 02
+    virtual std::uint8_t GetArbiterSaveType();                                 // 03
     virtual void RegisterWithController(void* a_controller);                   // 04
-    virtual void GetDebugRenderingInterface();                                 // 05
+    virtual void* GetDebugRenderingInterface();                                // 05
     virtual void Activate(void* a_data);                                       // 06
     virtual void Init(void* a_data);                                           // 07
     virtual void UpdateSmallDelta(void* a_data);                               // 08
