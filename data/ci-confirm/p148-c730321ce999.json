@@ -1,0 +1,1494 @@
+{
+  "schema": 1,
+  "base_sha": "1e0e7f9643e01dbc0fe30b4ae5d2ffe4805d799f",
+  "build_id": "sse-steam-1-7-104",
+  "files": {
+    "reconstruction/bshavok/ArrayOwner_c662c0.cpp": "d7f103e8d96dc03b39713c084355edb9ab41a4d862c6dcf212d0beebbaa258c0",
+    "reconstruction/bshavok/ArrayOwner_c662c0.h": "5a47e782d8adfa2908117b52ef6350b462f5fe87d375896d1e87d08218d60400",
+    "reconstruction/bshavok/hkArray.h": "6cb2317ba46d33524092235afbed6796ec03e6e372410b47b12a5909a9aeaac0",
+    "reconstruction/bshavok/hkHeapArray_b96a60.h": "d8323b5a89a836967851e8f1b04550855608a15cee650ba1df8dbfd0c1c48801",
+    "reconstruction/bshavok/hkReferencedObject_aa26b0.h": "3802656cfededd1a396c739e0591396c3c3e7c365b749de58b927bb9f3eca9ff",
+    "reconstruction/unmapped/support/Global20bce08.h": "db32f2b9d6fe40fa91c18e3b7364019c32a306b92bebd7d050e5b44a006d51ae",
+    "reconstruction/bshavok/Ownerafe680_afe680.cpp": "3b9776481e074cb1f61438da7ab8fa1a1f6f2287a69f85c5955a9be045c98369",
+    "reconstruction/bshavok/Ownerafe680_afe680.h": "a9b51da6bde6da34d875655c871a64caab5817d8898c45ee1debc8b6944c06a4",
+    "reconstruction/bshavok/hkArrayUtil.h": "2b5e0470cf09e852682c76a5417631c8cf29fb18a1d6aac6162d772713fc15eb",
+    "reconstruction/bshavok/hkBool.h": "4a413f40e5bcd3a35acbfde259e3419954400ca5ee16ebc3fd7b8f1622ec33eb",
+    "reconstruction/bshavok/hkContainerHeapAllocator.h": "9aeeb1380f858eea9a07ad27f85cddd0a9405b6770a70dfc6313aa975ae4e2d2",
+    "reconstruction/bshavok/hkMemoryAllocator_aaa830.h": "00194c086526082778e88af1daeffb08f50fcc83f766436b657b6132822a72c8",
+    "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.h": "0f245a0f72d11c11b871a94aa332a8df3d9e7141372e94e30b44a4a4a25878e7",
+    "reconstruction/bshavok/hkbModifierGenerator_b03a80.h": "7a503d94ebe6888b156e402843d1d93de3337618efdb68db2e0632f2f495718c",
+    "reconstruction/unmapped/support/Objaa6680.h": "81c938c9f8d776c68b8bac9de6628d13df9bb08fd1e2f920c7356b7e640372b2",
+    "reconstruction/unmapped/support/Owneraff070_aff070.h": "96c52505384ac841cddab4183a6970771461b8e6a79e2c9941917ff74bedfd74",
+    "reconstruction/unmapped/support/hkbWorld_ad98a0.h": "130b9dcce52c9e1c66fb8a33a1e022f8244b0eb6c89d79d3e684d17f0d463dd3",
+    "reconstruction/bshavok/Ownerb8b0d0_b8c520.cpp": "2432058e6e37501d86fc0f3db1d60109a4b9a37fcf1098bdedf00795f464f774",
+    "reconstruction/bshavok/Ownerb8b0d0_b8c520.h": "dcddd43f2542d0dce1e45399aa7b31defda2a7e108d57c7e6df62f162254268e",
+    "reconstruction/bshavok/SpliceArray_ac1ed0.h": "4caaa02eac67401a1d34488c9dd7d388de57489af3d10a74960490327bb85ea8",
+    "reconstruction/bshavok/SpliceArray_b39cd0.cpp": "5500bfd56efa5206717901e20883c85a77b651df954c74bdd164d555f3a1eaeb",
+    "reconstruction/bshavok/SpliceArray_b39cd0.h": "01506be74b5ac1b60deb47a35236e2535b809a2f2cee7c6596af0071b8ae7a8d",
+    "reconstruction/bscore/AutoMemContext.h": "7f61c96d7d0261c6c1e7034d67516a963c9c8239b94d0e08e93c00c5eec57ac6",
+    "reconstruction/bscore/BSTArray.h": "dab875302666404bca74aaae10427ae9040a2f2768621756262bfaf0e8e1cd36",
+    "reconstruction/bscore/MemoryManager.h": "9a530402832e82132f66cdc076115f58a5fc999ab9a26eb2da0d729c9b856e35",
+    "reconstruction/bshavok/BhkConvexShape_1083d00.h": "7e0cf3cff73fed5a14266b3b43d26952a79e6b506d1f7e8f7d9c8565cab8c3d7",
+    "reconstruction/bshavok/CinfoTransform.h": "0e59f1e7a00ac264bdd52809c8faee59dc43ba05645260db7a991cbfa5343f24",
+    "reconstruction/bshavok/Unlock1082fb0.h": "0c189cacc9a5215490cf64c0a4f8be79d64c1a754c1ede8ea4b3a904529bb460",
+    "reconstruction/bshavok/bhkCapsuleShape_1088490.h": "9f7aa763d257bdf8be3e7dcd17f7b877c32c92c834f28169c646c4d2d0763d8e",
+    "reconstruction/bshavok/bhkCharControllerShape_10c8c10.cpp": "d21509fae026c4c8e9da0c9d686a6850648d17a01d1b0e9c2b4483dff9d29c62",
+    "reconstruction/bshavok/bhkCharControllerShape_10c8c10.h": "997f086b80893be0b7d8b51b1090aeab4413d785a8f6b08b4a65066f2f239f90",
+    "reconstruction/bshavok/bhkConvexVerticesShape_10ae460.h": "4a466a9ce0af67c4ec4ad2f718252ddf8fc3f51fba6b21ac35df3a851623df3e",
+    "reconstruction/bshavok/bhkRigidBody.h": "dcc21648a312e3e59c9e3b74d3bc904c5eaf4db78dfa9503e2e7aa3376431c86",
+    "reconstruction/bshavok/bhkRigidBody_10568d0.h": "a357f13411818ebb8c76a2b33b599507b85d2480fb3f85f63525a3215e02a7a8",
+    "reconstruction/bshavok/bhkShapeCinfo.h": "82fcee4f7689a16c8910be67655a301c5dcc5504abea2226577711388a9451c2",
+    "reconstruction/bshavok/hkAabb.h": "b26cc88f15e0534f659523b32aa064cc8165e3778f60b166eb0ea297d08119d1",
+    "reconstruction/bshavok/hkReferencedObject.h": "b6a265b8e05bddad1fe37f3b5cf6c5ee1091f626d5d58a57552ec8bb21aed00e",
+    "reconstruction/bshavok/hkVector4.h": "43086b6c0197ae1ff31c0b2644b33b99a19926ac9f81cf2fce591223cf2be0c6",
+    "reconstruction/bshavok/hkpWorldObject_b5dc00.h": "f25dac3c90bdda56969b77face200abeba602ac6f637841314b0939693a33f25",
+    "reconstruction/gamebryo/nimain/NiObject.h": "3d5f8f39a2b4ceace0ac099d81ff544b8138ab3cb140652ca997291ecf293035",
+    "reconstruction/leaves/VectorTransforms.h": "a48ec5ba8dd5288aea7016127e36c29186876e4357d55b4859a00e622af2827b",
+    "reconstruction/unmapped/support/NiPointer.h": "340ab4c3a45be2d02e34506fa20a9edee25621a3d0039eea44eee4fb9f7530d8",
+    "reconstruction/bshavok/bhkCharacterRigidBody_10df370.h": "a2f7df98f3967a3cb5ccc217acf0f4d8e07bdc8e6eb17cce46c479d551c78a80",
+    "reconstruction/bshavok/bhkCharacterRigidBody_10df430.cpp": "7490e29b08a76ceee5fb4ab8105d653ef6bcdc44cb3047683a19018409d3d93f",
+    "reconstruction/bshavok/bhkCharacterRigidBody_10df430.h": "f10e397a36ada785bba855d1903476f1d7845c95a879764e6e43338570a398b6",
+    "reconstruction/bshavok/hkpCharacterRigidBody_b99860.h": "1cd70e4972cb441ad469d01749dea9635c956d440fc0688dc29bf1754e57fe3d",
+    "reconstruction/bshavok/bhkConvexVerticesShape_10af440.cpp": "9e57affb884d235970d6864ef797c27a7d09f77b6031b6f080bb64e5a29ce435",
+    "reconstruction/bshavok/bhkConvexVerticesShape_10af440.h": "09390c51a1315806a0e05e12c5a3ba1aeb15ede6c3fbe86100b6922ccfd47186",
+    "reconstruction/bshavok/bhkNiTriStripsShape_108ad80.cpp": "979a537481de332f5aae2f009ac7408bb517a500c73a8a5744f64f8ba4a80e69",
+    "reconstruction/bshavok/bhkNiTriStripsShape_108ad80.h": "3a18e3e4919395a2c43743a65668864b2c258d875fd78e8f459032cd0ad52f60",
+    "reconstruction/bshavok/bhkActionCinfo.h": "14fda55994eeb01f2ddf52c90b490f762a5f29317b8d4411498db02517f12bf2",
+    "reconstruction/bshavok/bhkOrientHingedBodyAction_10c00b0.cpp": "464540854cf26aa2b6ecc164340f3e7cbb64e04ac1dbb1422c8a6b75eb599201",
+    "reconstruction/bshavok/bhkOrientHingedBodyAction_10c00b0.h": "432408827468dc27566bd4cc8e2770eeb56a4eefbebbc947b3d143c0865b4bcd",
+    "reconstruction/bshavok/bhkOrientHingedBodyAction_10c0430.h": "c973edba58cebd610fc5e56c511cbe39aeca419bbb9f4173d49216dfa2ee34ff",
+    "reconstruction/bshavok/bhkMoppBvTreeShape_10b2b60.h": "4d3003d14c1590734b9a6f94a0070c79f504523e541cb1eb31de9cd0f5fb40bb",
+    "reconstruction/bshavok/bhkPlaneShape_10b1450.h": "27fa5f2e360fa6efc348ca967703346242a7614df9a3eed57c5aa23f19ad33d9",
+    "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.cpp": "de53ab34d6103ae8d15efa75df3ccc612219c237e10e3549eb8599a4735f4d2b",
+    "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.h": "601b4c36f0bb9314fb46ab4f4f465c23e74b2c5674f46e370d20aefc51ee4729",
+    "reconstruction/bshavok/hkpSingleShapeContainer.h": "ea01807d743e61f3cd83f763e5cf5e15cae8a27774c0dc10247107bb7304b884",
+    "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.cpp": "76c46bf175c8fc8d08e7816de339a711f5ebe61687ff6d0d691a3c6b63a6234b",
+    "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.h": "990cc9e4bfc743c1ddff213442c6896a9295ee154928127361e9b2449144d00d",
+    "reconstruction/bshavok/hkOArchive_ab7b90.h": "8878681e4d0324dfcacf047263852203378590703bbdc9cdb2a1f99cca6f443f",
+    "reconstruction/bshavok/hkOArchive_b31ce0.cpp": "db4b0af44697201c26532905cb88cd8d77c3d3be07a0479ef70760d38ddd018e",
+    "reconstruction/bshavok/hkOArchive_b31ce0.h": "1b7ca67ef97fd9ba3e3dec7dd388b351da0926afa356749829b95d189ead085b",
+    "reconstruction/bshavok/hkgpConvexHull_10f36d0.h": "5d031e0599dfc4b71097901e3fbb24ee90a9a1380d5444b622f51c1f2ab4cd9f",
+    "reconstruction/bshavok/hkPackfileData_cbf960.cpp": "61a983733a27e0559e2a0de6ff93f50c2fe763d21c592863282770be1eb68438",
+    "reconstruction/bshavok/hkPackfileData_cbf960.h": "2006fd81152fc81a1ba2a69413d8955d029227d88c58d052302b6993466ef206",
+    "reconstruction/bshavok/hkRefPtr.h": "cbcf8fb741b2d809a194c600f2ac1c506169403fe11a41e4472a603826789e09",
+    "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp": "11885d5df6a4da4def3607f9cf45c5a664ad18c0b8c5e8f53d09880a82f552fd",
+    "reconstruction/bshavok/hkbBehaviorClient_1105bd0.h": "e22ed1bfa49605b6310731ec8aa983d99e9da35e75a028235598c454508b19d9",
+    "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.cpp": "10b631fe489633a9393102f32479409b379efd26ea4937928a37cc8aacc8224a",
+    "reconstruction/bshavok/hkbBehaviorGraph_accb40.cpp": "67432b4235b0b36951e126967e9886e5b49b8f141510345ef6b8a9d4de547974",
+    "reconstruction/bshavok/hkbBehaviorGraph_accb40.h": "2b069657898cbe0dc20094024223f6e7a7ec23add38b01397664a9872bca796c",
+    "reconstruction/unmapped/support/StringPtraa7820.h": "83522fe6d169035a129e3546e48140468f5e3bf219ab6e39d225aebf76b2e1b8",
+    "reconstruction/bshavok/hkReferencedObjectInlineView.h": "6cc934b30a5cf6ad624b3b60e6c5334af344903a054dea3b36de93102ef835ee",
+    "reconstruction/bshavok/hkbCharacterData_b00bd0.cpp": "5446e2a24d875449154214befb9610a2acc24c441676923020e3543c5592fbcb",
+    "reconstruction/bshavok/hkbCharacterData_b00bd0.h": "b9eec385a8ee2df1908db39a9f666a3ce3d19a41d2cc58efb98b7d82efe0c1d6",
+    "reconstruction/bshavok/hkpBreakableConstraintData_b76080.h": "0b0578d1347bde2dc10994ccb0bab938ffd874d6defb80777c7576a2d4527433",
+    "reconstruction/bshavok/hkbGenerator_aef940.cpp": "cfdea7b84877c243f654a39750935553d3c611430b11ac247a6243eebd169f8f",
+    "reconstruction/bshavok/hkbGenerator_aef940.h": "540805c4d07ad237543e141a3fbcb6005d6e6083367b1b330da1ab18ec945491",
+    "reconstruction/bshavok/Owneraa5f70.h": "7c282a8474f4ab38b34bbd9cc96a6a1ea4f45fd33e766ab2dce9393755065e91",
+    "reconstruction/bshavok/hkLifoAllocator_aaaa30.h": "4fa0b5e0db03998baed7125f710ed694f6b4a192fc710368165dfe7e943f8d9e",
+    "reconstruction/bshavok/hkbSenseHandleModifier_b17580.cpp": "6beb0760b97dde06e6645a5ead1c0c5ecf490db3f59ee9e35bdf52ac8eeea4df",
+    "reconstruction/bshavok/hkbSenseHandleModifier_b17580.h": "43ed1377dbc5022588d08102b3aaaae208c9eae87ccbdb34bf0685806280a00b",
+    "reconstruction/bshavok/hkbStateMachine_af4600.cpp": "1add2e8b579b3a5f913b67a56e5a739f72729e02fb38cbafa6b4cef5d9b31530",
+    "reconstruction/bshavok/hkbStateMachine_af4600.h": "7ad902173c4327bcbac42f1e9e1d8e368093a480147232b048d319f879f26f1b",
+    "reconstruction/bshavok/hkpCharacterProxy_b9cb80.cpp": "a08ccc19c9715cc472b77fae3feaf3e4e2c22c616d9739f243d3f41ed4ce4237",
+    "reconstruction/bshavok/hkpCharacterProxy_b9cb80.h": "afe61531c62c236461cb406c5fe95fcec6e6544ac0ee0c7629024401ef440734",
+    "reconstruction/bshavok/hkpEntity_b4aca0.h": "8629215ec95bfb1492a919280100a6aee3dda09670048f164b35361e7ed7058d",
+    "reconstruction/bshavok/hkpEntity_b4ae50.h": "0beb1570f5e67e2f9f8dfa3a157d9aa879360d9b4d660e18c98a4d4afe2e7607",
+    "reconstruction/bshavok/hkpEntity_b4af40.h": "daa9f8dd09670f82a55b57a95ac75878809f4bb822fc6661601fc832f34de4cc",
+    "reconstruction/bshavok/hkpWorldObject_b5d770.h": "2ce7d8698eee0934b8afbe0e3cddd25d30eb6c4c266ecfa69d5efd78b6a68fe3",
+    "reconstruction/bshavok/hkConstraintCinfo.h": "ff6bd8cc2f24cd29fa6574dd783f0474aca3502aec89b774dcbf4289975b9e9f",
+    "reconstruction/bshavok/hkLimitedHingeConstraintCinfo_108f5e0.h": "c6b8256577216dc7a162e1737072a361d4ce7d31837815c5af09c49470441d44",
+    "reconstruction/bshavok/hkRagdollConstraintCinfo_10b8d40.h": "bb44e1bb2eb1dbde816a86bcf4f42e0166872595d460ea547ef4c642e1c4a829",
+    "reconstruction/bshavok/hkpConstraintInstance_bac890.cpp": "ff94516c69eb22e8192bb8b4fc323a35abcd3a2438a849c39e8ba6a9e3128cb8",
+    "reconstruction/bshavok/hkpConstraintInstance_bac890.h": "610ac16b6c0cd87a8702d3e02b314b3d94ca9b8a6a2203968d9692884f7bea38",
+    "reconstruction/bshavok/hkpContinuousSimulation_10d59b0.cpp": "849fb414a8b3204e1c03643b59d9ddfddfa75a4e94d589618658874426675967",
+    "reconstruction/bshavok/hkpContinuousSimulation_10d59b0.h": "9793d8144e6065549ac9646a8a16187ba4e1a2a3eecc2efd091f15ae6624163a",
+    "reconstruction/bshavok/hkpSimulation_b6dcb0.h": "b4eb7b0406f57d194cc08a3d8c2d706890e69ce7a38b63025d6c6baa97c7591e",
+    "reconstruction/unmapped/support/Ownerb6b7c0_b6b7c0.h": "4d3742633d93e1fc284ad30f74c6af0bc13d924c5b1c267f1ae3a7553a4ee6bc",
+    "reconstruction/bshavok/hkpContinuousSimulation_10d5be0.cpp": "8b051e0edc61ce1b339c5f7d85e6ca6cdf0ff0db2f6e42766fffadd90642590e",
+    "reconstruction/bshavok/hkpContinuousSimulation_10d5be0.h": "d57a7e071630b7980ff57540907f97ad3116b704c4b35651a782815b888dac49",
+    "reconstruction/bscore/BSSmallBlockAllocator_cea540.h": "878a1680ca520eb8b65a7c629c8fe94a0a1158a95ed557396b610f8aaec5624c",
+    "reconstruction/bshavok/hkpMultiThreadedSimulation_10dbcb0.cpp": "5ac8ed6bda21a6268377ca746fd2cd91ba2f950b2cdbe8f86957d040bda6b076",
+    "reconstruction/bshavok/hkpMultiThreadedSimulation_10dbcb0.h": "6aa401d261718b15ebba5cfad23f89ccaea072da96e6aa8c92f9f1d14c95a31b",
+    "reconstruction/bshavok/hkpSimulation_b6cee0.cpp": "a43f1abced9c772a6371e886e07856b25bd14d8443625071357dae396201a247",
+    "reconstruction/bshavok/hkpSimulation_b6cee0.h": "626e81782738cbd7c508d23c83a390a618f7c493f835f9107aa691f266030533",
+    "reconstruction/bshavok/hkpSimulation_b6dcb0.cpp": "4aa9200e7bcf6bcfc48759e79c05b72d331dea10d2f3d812866a562cee0b347f",
+    "reconstruction/bscore/BSThread_ce3fe0.h": "27cca7645230452f11f1e7ad95d445aa5a620bdb34cb69f909e438c96438a44b",
+    "reconstruction/bssystem/Owner128c340.h": "d3f71d85c146ac36446fd6f3837dab2e95bd9b4c9b9cac2f28b6c096ca0561a3",
+    "reconstruction/bssystem/Win32FileType_6141c0.h": "124ab72e8ce39313cfdd8729e62789a91f537aa23a386fe1519019c3fc1afdb1",
+    "reconstruction/leaves/RecordUpdates.h": "d26757f129c8500ce109cad36a7ddbc42012203f7e376ff5c3b404db55f42172",
+    "reconstruction/unmapped/support/CountedObject1307f30.cpp": "dc346d3e7b467d770b20e436019657ce1f2d6be1a0d02fb8d42640bf46495c56",
+    "reconstruction/unmapped/support/CountedObject1307f30.h": "0e3c630ebd7e9c96e54f7f3ac02c82ac6bb30dc44fc7c7ff3f6c53cb0e075a7b",
+    "reconstruction/unmapped/support/FixedVector1281c90.h": "5713af31d45816f863bde041c487c55247a018dc21fb2b56934cb818585f6b8b",
+    "reconstruction/unmapped/support/FreeFunction_128c1a0.h": "181cc0bd67def85f5e8907789dce3cdbba36f07f98b15bd0fe1fcb2259834843",
+    "reconstruction/unmapped/support/FreeFunction_128c360.h": "687ad541e4cc0378d2b84172b76d8dfb2b3d140d6338cc1e1ce251277b5f7eb7",
+    "reconstruction/unmapped/support/FreeFunction_128c380.h": "5e6075b514719e582744b4a59e6ea9055957a327292d463276ec724b1c35ffca",
+    "reconstruction/unmapped/support/FreeFunction_1305930.h": "50149e2f9c1fa7612dbc770722d99012e6f9395e7c49b68250afc613cf4278b7",
+    "reconstruction/unmapped/support/FreeFunction_13128e0.h": "b1fa0ab61f37a2d1bb229af636f996b6a1acec2ff70f187f266976fcd8e3618f",
+    "reconstruction/unmapped/support/FreeFunction_14261c0.h": "d3ce11c46e028b02aef0a4394326b3e7126d00c975b786bc4b2cce2105474429",
+    "reconstruction/unmapped/support/Obj12d7c70.h": "e5306868cb70909eab396aa69f443db622df7a2562ebdd0ef238100264d7531a",
+    "reconstruction/unmapped/support/Obj12d7cb0.h": "20526dc7d62847da8c7d8779789f14259465611381b1f02ce92ee71017ee932e",
+    "reconstruction/unmapped/support/Obj13109a0.h": "c78937a6495d117b3a94fa02a74e507ac3589520a138ffd529ec198f13de61d8",
+    "reconstruction/unmapped/support/OperationHandle1309010.h": "d5eb7c2f6c4745a53b9a3879a12ef946ac87d7c3a348decb2f77e574208dcd4b",
+    "reconstruction/unmapped/support/Owner130ae00_130ae00.h": "4d32c40992aa9cbb19462d39442965303c1859581af1d9996cfa1b57ec8a669f",
+    "reconstruction/unmapped/support/ServiceRequest.h": "c7221fcf7c71c93be832af42d8f41880720b3e2a2912747e6bfa0aae8d0f494d",
+    "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h": "95f30ad1db1acbd54dc5aa99b8a34d62051ec8dc8405a4c75cbc39d43872e7d6",
+    "reconstruction/bssystem/BSStream_ee5310.h": "28a75451d3a6e1ed5a9218ec938034d35850c21a7c5adca370bf0f54f3598b54",
+    "reconstruction/unmapped/support/FreeFunction_10aa910.h": "1f1eb2bbe1b80319b844c3d0e52c114b9e22c3dc35f9edd5b8c66e809af5148d",
+    "reconstruction/unmapped/support/FreeFunction_10aab80.cpp": "bc82cdef0bcc849492daf262a8432f92785aa56d85aab76d9aee5436039882ee",
+    "reconstruction/unmapped/support/FreeFunction_10aab80.h": "e7e4c055eab6d5dc9f2ecd468051477b09487b05d9069953b76b14a71893616b",
+    "reconstruction/unmapped/support/FreeFunction_507c50.h": "daa8d078a6d9882938c9b51754cf77dbe75bbf00981abf14e3e157a1b2d94b49",
+    "reconstruction/unmapped/support/FreeFunction_5095b0.cpp": "5e339c605fb644ee610de39e4abc2681744d4bfb21cddcb478c605229a7e4dcd",
+    "reconstruction/unmapped/support/FreeFunction_5095b0.h": "94929a4143994036611c79f4b443b98f9bbf0beb7d0bc15ef24f5acaa8a84575",
+    "reconstruction/unmapped/support/FreeFunction_50e210.h": "082e80fe785347d9eef741d0a6704b020efc8cdb655c48232fa58282750cade0",
+    "reconstruction/unmapped/support/FreeFunction_50ee90.h": "427cb762b352dc8062e08f2ee815289c137508ba0480986082f1cf38a2215d0f",
+    "reconstruction/unmapped/support/Obj509820.h": "819fe783074eedcdd116b508b13db87edb2439942623828e23667238ab193bcb",
+    "reconstruction/unmapped/support/FreeFunction_513730.h": "e01c6fbd459a3575a547a1ff03cf62f5ec3ee68f9ab29247d14ed1ca7331b470",
+    "reconstruction/unmapped/support/FreeFunction_514a30.cpp": "3d7f91cf29c30fd8511b98e94161efdd54eee06122b0e1afbc7ba1d0f73c481d",
+    "reconstruction/unmapped/support/FreeFunction_514a30.h": "3907977eb93b7147261504404974904631ffc973989a41d669f6158260a03fa9",
+    "reconstruction/unmapped/support/Obj514ca0.h": "cc4d5f0995eafa37d1c12460775b887f474c8363b902da2c97bad3bb25500472",
+    "reconstruction/unmapped/support/FreeFunction_1176010.h": "44e39824805b4ec218558bbd7353616981607f0043a8bda7b771b312b74ec2b5",
+    "reconstruction/unmapped/support/FreeFunction_245d60.h": "83ccc8d7feb6ff66c72b444782724ff5938cdf247c69d00865ef74dc5ef574b1",
+    "reconstruction/unmapped/support/LipSynchAnimDB_246c20.h": "0f860510c96cf441e83a3cd3909a5ec12bfd603d52e0da60fc5d5bb82bf93d22",
+    "reconstruction/unmapped/support/Obj1177120.h": "c5dfb394975fe887ee2973540f634c176cdac36ae068745507706c5e5d741fac",
+    "reconstruction/unmapped/support/Owner1176eb0.cpp": "b7a7bb215226652cf0dfe192e8957a8a2051c7d913f493f170f1baabdd370524",
+    "reconstruction/unmapped/support/Owner1176eb0.h": "f82c2664e362712435944591f4495b6c22120e7feac3b99dec1147e4f40e7b48",
+    "reconstruction/unmapped/support/FreeFunction_51eea0.h": "ac507427c2b3ff31d47362a35321771f0a58eb084c61c14a33c18136914898d7",
+    "reconstruction/unmapped/support/Owner51fc10.cpp": "0449dfa8f954ef746779c76eb25efae87b0352b167d1adb41dec7f65d0ac56a5",
+    "reconstruction/unmapped/support/Owner51fc10.h": "f244406c90634d8213aecc64a76569e1d8d97b41118fa300ede75ebd1d8e9fdc",
+    "reconstruction/unmapped/support/QueueSet51fe80.h": "1252c4d6ecf8d5651d1f19b91676a1c12b88389c1a9289bb0a00b879d709ebbe",
+    "reconstruction/unmapped/support/FreeFunction_fd47d0.h": "05d66e147a02d7fc4cedf8070c85600e2b2717cc3ee937cf8eb58bb166f84217",
+    "reconstruction/unmapped/support/Ownerfd4e50.cpp": "7963150057a93e44de673ed1ce414e01cfab5e7baf92511986814fb5d9df772d",
+    "reconstruction/unmapped/support/Ownerfd4e50.h": "891c09085057a2bfd2625edc515d2e9364b225a737e48da2c556f6016abc513f",
+    "reconstruction/unmapped/support/Obj12586a0.h": "b29b1f57979ce8dc644ab68010494e0da404cc498e0d2a7193674edbc13833e9",
+    "reconstruction/unmapped/support/Obj12586e0.h": "eb18259be925b137704eeaf22dd072eb24b01e73ec98e6c67178d2942001809b",
+    "reconstruction/unmapped/wrappers/DownloadDataBinder_127f6b0.cpp": "0db921adfd37eee3e73522d3b006efa738d7f930a67a8e83347ec1fe709e3076",
+    "reconstruction/unmapped/wrappers/DownloadDataBinder_127f6b0.h": "42e6f18de5fc8461818df42d8b48a23f40373f6b25cb6742fb948cc0a89c92f1"
+  },
+  "units": [
+    {
+      "task_id": "repro-bshavok-arrayowner-c662c0",
+      "unit": "reconstruction/bshavok/ArrayOwner_c662c0.cpp",
+      "closure": [
+        "reconstruction/bshavok/ArrayOwner_c662c0.cpp",
+        "reconstruction/bshavok/ArrayOwner_c662c0.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkHeapArray_b96a60.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/unmapped/support/Global20bce08.h"
+      ],
+      "source_sha256": "bbe4323f8347c6747676b7445af020ad121daf8cd1c65d6f4c099d0788fcab48",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 13001408,
+          "size": 312,
+          "symbol": "??1ArrayOwner_c662c0@@QEAA@XZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "39a4ad980a13ac608efe0c726aadfe1b8e3ae85cb4ea4ad43538cb469e09f01f",
+      "first_content_sha256": "931c4d83558182523b0899bcaab6f45ebb13c1c1c76e64fceaf6acd6db39bd70"
+    },
+    {
+      "task_id": "repro-bshavok-ownerafe680-afe680",
+      "unit": "reconstruction/bshavok/Ownerafe680_afe680.cpp",
+      "closure": [
+        "reconstruction/bshavok/Ownerafe680_afe680.cpp",
+        "reconstruction/bshavok/Ownerafe680_afe680.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/unmapped/support/Objaa6680.h",
+        "reconstruction/unmapped/support/Owneraff070_aff070.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "8e37a29857d92a872a1a1a1bbb31032fb2dec0dfacec0c6cbf76bd22188e527e",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11527808,
+          "size": 430,
+          "symbol": "?Functionafe680@Ownerafe680@@QEAAXPEAPEAVItemaff070@@HM@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "5cf5e0133f7b1c99e95f533461b7c4baa58aeafbb1dfe7f92749983aa8d306a8",
+      "first_content_sha256": "92e380c53a92f6a64abd2d5419debdb150f042464883c752c505236c1f71610f"
+    },
+    {
+      "task_id": "repro-bshavok-ownerb8b0d0-b8c520",
+      "unit": "reconstruction/bshavok/Ownerb8b0d0_b8c520.cpp",
+      "closure": [
+        "reconstruction/bshavok/Ownerb8b0d0_b8c520.cpp",
+        "reconstruction/bshavok/Ownerb8b0d0_b8c520.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h"
+      ],
+      "source_sha256": "413dc166ea81807f452e4c65b58e90b214deda70df45336430a895f693da0112",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2.json",
+      "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
+      "functions": [
+        {
+          "rva": 12109088,
+          "size": 173,
+          "symbol": "?Functionb8c520@Ownerb8b0d0@@QEAAHM@Z"
+        },
+        {
+          "rva": 12109360,
+          "size": 214,
+          "symbol": "?Functionb8c630@Ownerb8b0d0@@QEAAXPEAXH@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "45125c65a203902427de095fec7c8875541a634eb0b9b83939d2f5a1e0aa711e",
+      "first_content_sha256": "950ddc7bb01eda93ef14170fefe7fd86f385303b7f5088ea91b816e18653cfbd"
+    },
+    {
+      "task_id": "repro-bshavok-splicearray-b39cd0",
+      "unit": "reconstruction/bshavok/SpliceArray_b39cd0.cpp",
+      "closure": [
+        "reconstruction/bshavok/SpliceArray_ac1ed0.h",
+        "reconstruction/bshavok/SpliceArray_b39cd0.cpp",
+        "reconstruction/bshavok/SpliceArray_b39cd0.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h"
+      ],
+      "source_sha256": "92f2dcef8d7c5ca0c7b6388e7eb03cbd8de0b09992e619e288b0423831755a62",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2.json",
+      "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
+      "functions": [
+        {
+          "rva": 11771088,
+          "size": 226,
+          "symbol": "?Functionb39cd0@SpliceArray_b39cd0@@QEAAXAEAVhkMemoryAllocator@@HHPEBUElement_b39cd0@@H@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "394c2b307ac94e496ee3b97a40bedd490df332b0ec546320424cd5d4719c5576",
+      "first_content_sha256": "3898edc5a6525f66fc42ca128e3a5a157ba07076520280d4b8dc6aa210492147"
+    },
+    {
+      "task_id": "repro-bshavok-bhkcharcontrolle-2dd452c316de",
+      "unit": "reconstruction/bshavok/bhkCharControllerShape_10c8c10.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/BhkConvexShape_1083d00.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/Unlock1082fb0.h",
+        "reconstruction/bshavok/bhkCapsuleShape_1088490.h",
+        "reconstruction/bshavok/bhkCharControllerShape_10c8c10.cpp",
+        "reconstruction/bshavok/bhkCharControllerShape_10c8c10.h",
+        "reconstruction/bshavok/bhkConvexVerticesShape_10ae460.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/bhkShapeCinfo.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "87f6d73e07911c989ba3e0090afbb2267d40e0c9881537fd27545810deaa15ea",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17599504,
+          "size": 257,
+          "symbol": "?Unk_2E@bhkCharControllerShape@@UEAAXPEAUbhkCinfo@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "4b1f69f5d1cf3948330bca62e718fcaedd4138cd4379286c4296d708b846981e",
+      "first_content_sha256": "cb5a15c0d72374e4c527f2bd113a426ee92f64eb0d08afca2c3a351a5095a4bb"
+    },
+    {
+      "task_id": "repro-bshavok-bhkcharacterrigidbody-10df430",
+      "unit": "reconstruction/bshavok/bhkCharacterRigidBody_10df430.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/bhkCharacterRigidBody_10df370.h",
+        "reconstruction/bshavok/bhkCharacterRigidBody_10df430.cpp",
+        "reconstruction/bshavok/bhkCharacterRigidBody_10df430.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpCharacterRigidBody_b99860.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "f2636522db4836b74f6fd7bfe25439d25fb2343f714ef7c73f7a61d596776aae",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+      "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+      "functions": [
+        {
+          "rva": 17691696,
+          "size": 262,
+          "symbol": "?Unk_2E@bhkCharacterRigidBody_10df430@@UEAAXPEAUbhkCinfo@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "6327cb6895eddb48c84cbb0f224cc3fea3aaf979b850266e12242d66ed50e329",
+      "first_content_sha256": "d19697760388fd68e921696ce1256cc1f06808c84c29e2dcad73aaf4ad6ecccb"
+    },
+    {
+      "task_id": "repro-bshavok-bhkconvexvertice-564016d9165c",
+      "unit": "reconstruction/bshavok/bhkConvexVerticesShape_10af440.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/BhkConvexShape_1083d00.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/Unlock1082fb0.h",
+        "reconstruction/bshavok/bhkCapsuleShape_1088490.h",
+        "reconstruction/bshavok/bhkConvexVerticesShape_10ae460.h",
+        "reconstruction/bshavok/bhkConvexVerticesShape_10af440.cpp",
+        "reconstruction/bshavok/bhkConvexVerticesShape_10af440.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/bhkShapeCinfo.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "c4356b242b0ffba2d736d571a75f063699d7fea52d32989fef8cc7311817f14d",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17495104,
+          "size": 316,
+          "symbol": "??0bhkConvexVerticesShape_10af440@@QEAA@PEAUbhkConvexVerticesShapeCinfo@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "933d3bcaa479e4b812b07eb3b6cbf7fc9f6a0942bed0ab5bad3cb45bd1a14b30",
+      "first_content_sha256": "24ecd478ece3d1a8c624d663bad654b8e7ddb05f30ed654c35b684173d06ba9e"
+    },
+    {
+      "task_id": "repro-bshavok-bhknitristripsshape-108ad80",
+      "unit": "reconstruction/bshavok/bhkNiTriStripsShape_108ad80.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/BhkConvexShape_1083d00.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/Unlock1082fb0.h",
+        "reconstruction/bshavok/bhkCapsuleShape_1088490.h",
+        "reconstruction/bshavok/bhkNiTriStripsShape_108ad80.cpp",
+        "reconstruction/bshavok/bhkNiTriStripsShape_108ad80.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/bhkShapeCinfo.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "3019ed25998a4bb0a9b62987f85f676f7fce0c278733d72150cd8574ee8df5d0",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17345920,
+          "size": 328,
+          "symbol": "?Unk_2F@bhkNiTriStripsShape@@UEAAPEAUbhkCinfo@@AEA_N@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "cfaf668a204c8364b7b0a293978880e393d3155b852bcef429ddcafd954c254f",
+      "first_content_sha256": "5f4cbba44b3239cafbdab5ecaaaa0e3d02e1e883f98017bb726246e7879cc53d"
+    },
+    {
+      "task_id": "repro-bshavok-bhkorienthingedb-104c6f19b82d",
+      "unit": "reconstruction/bshavok/bhkOrientHingedBodyAction_10c00b0.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/bhkActionCinfo.h",
+        "reconstruction/bshavok/bhkOrientHingedBodyAction_10c00b0.cpp",
+        "reconstruction/bshavok/bhkOrientHingedBodyAction_10c00b0.h",
+        "reconstruction/bshavok/bhkOrientHingedBodyAction_10c0430.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "ff62da67ae7b59015fd01e98ca1fc32fc9f7e14615cddc7f413fdc5a69e51d8b",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17563824,
+          "size": 306,
+          "symbol": "??0bhkOrientHingedBodyAction_10c00b0@@QEAA@PEAUbhkOrientHingedBodyActionCinfo@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "91a81c477d1d9f9d0235c4c0cc3d4eebafd10805388fbe222c892dad1fc02022",
+      "first_content_sha256": "c2a47f7290dd320d72dd4b599deede5ec2c7688ce93faa76cf3b2a166aed8867"
+    },
+    {
+      "task_id": "repro-bshavok-bhktrisampledhei-19178dd92bf3",
+      "unit": "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/BhkConvexShape_1083d00.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/Unlock1082fb0.h",
+        "reconstruction/bshavok/bhkCapsuleShape_1088490.h",
+        "reconstruction/bshavok/bhkMoppBvTreeShape_10b2b60.h",
+        "reconstruction/bshavok/bhkPlaneShape_10b1450.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/bhkShapeCinfo.h",
+        "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.cpp",
+        "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpSingleShapeContainer.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "96a30f3d9e1ef40e9cf14024036e73ace10df848de98c3bc405044e3f02d4d25",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17380816,
+          "size": 359,
+          "symbol": "?Unk_2F@bhkTriSampledHeightFieldBvTreeShape@@UEAAPEAUbhkCinfo@@AEA_N@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "7c5541585632f45664100727c6b32c8c143d512604ad51666afbd8c6daa7fe0e",
+      "first_content_sha256": "2dafe7f3bda1b46c25167d505c7a1f2d52cfe2bbe3df195de500140544f2f65e"
+    },
+    {
+      "task_id": "repro-bshavok-bhktrisampledhei-111459d851ca",
+      "unit": "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/BhkConvexShape_1083d00.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/Unlock1082fb0.h",
+        "reconstruction/bshavok/bhkCapsuleShape_1088490.h",
+        "reconstruction/bshavok/bhkMoppBvTreeShape_10b2b60.h",
+        "reconstruction/bshavok/bhkPlaneShape_10b1450.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/bhkShapeCinfo.h",
+        "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.cpp",
+        "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "64e823e3f065f5a35a740f19610150346092805e310e069f5f641469d68c463d",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+      "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+      "functions": [
+        {
+          "rva": 17381360,
+          "size": 476,
+          "symbol": "?Unk_2E@bhkTriSampledHeightFieldBvTreeShape@@UEAAXPEAUbhkCinfo@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "2860dc2ccff9ff1f811fb7aa637cc828f97498a29a74444de83f2d56d28488a4",
+      "first_content_sha256": "525b4c22b24d15158d4cdfa7b53b6f985b3ad90eb3a96ac053ddacd91008c1d4"
+    },
+    {
+      "task_id": "repro-bshavok-hkoarchive-b31ce0",
+      "unit": "reconstruction/bshavok/hkOArchive_b31ce0.cpp",
+      "closure": [
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkOArchive_ab7b90.h",
+        "reconstruction/bshavok/hkOArchive_b31ce0.cpp",
+        "reconstruction/bshavok/hkOArchive_b31ce0.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkgpConvexHull_10f36d0.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "d674bd451f980e95bbaa1df3471f359d0cf2bec073095da34a8ad75524045e36",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+      "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+      "functions": [
+        {
+          "rva": 11738336,
+          "size": 244,
+          "symbol": "?Functionb31ce0@hkOArchive_b31ce0@@QEAAXW4MemberType_b31ce0@@HHPEAX@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "cd9f54861142656b1666dbbe7812a16b08a5792144db38a0015d3f708244984d",
+      "first_content_sha256": "d4f81933603ae176b39ea10c59359ff964d2838a09ba80ca78cb441f4f27aa5d"
+    },
+    {
+      "task_id": "repro-bshavok-hkpackfiledata-cbf960",
+      "unit": "reconstruction/bshavok/hkPackfileData_cbf960.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkPackfileData_cbf960.cpp",
+        "reconstruction/bshavok/hkPackfileData_cbf960.h"
+      ],
+      "source_sha256": "8647ca11aa3affcf616206295f586118cc40b6dc306072d86e72f862d8daad8d",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+      "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+      "functions": [
+        {
+          "rva": 13367648,
+          "size": 390,
+          "symbol": "?Functioncbf960@hkPackfileData@@QEBAXAEAU?$AssignableArray_cbf960@UEntry88_cbf960@@@@AEAU?$AssignableArray_cbf960@UEntry78_cbf960@@@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "69afbc229101aa4f6edf52be43ef6b0c08bf4d9d8f8b2bcd24616d523627e4c7",
+      "first_content_sha256": "6b66d19349c019f31dd658e909969007469b26f9903b7ad69ca20e1dfc7f430e"
+    },
+    {
+      "task_id": "repro-bshavok-hkbbehaviorclient-1105bd0",
+      "unit": "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
+      "closure": [
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkRefPtr.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
+        "reconstruction/bshavok/hkbBehaviorClient_1105bd0.h",
+        "reconstruction/bshavok/hkgpConvexHull_10f36d0.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h",
+        "reconstruction/unmapped/support/Objaa6680.h"
+      ],
+      "source_sha256": "a399d0f772ba851da2a52a51bc3ba03c7882083bd51354c50979cfcf163ba14e",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+      "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+      "functions": [
+        {
+          "rva": 17849296,
+          "size": 456,
+          "symbol": "?Function1105bd0@hkbBehaviorClient_1105bd0@@QEAAXPEBVhkbBehaviorInfo_1105bd0@@@Z"
+        },
+        {
+          "rva": 17853296,
+          "size": 401,
+          "symbol": "?Function1106b70@hkbBehaviorClient_1105bd0@@QEAAXPEBVhkbBehaviorEventsInfo_1105bd0@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "051dad63d168d387159fd1cd79d39853eb2427a39321698075293d06005de01b",
+      "first_content_sha256": "3188e1da5735fa85c61c352927204df7e18adf9ffa1f83f7c2c48489436a0f0e"
+    },
+    {
+      "task_id": "repro-bshavok-hkbbehaviorgraph-acc7e0",
+      "unit": "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.cpp",
+        "reconstruction/bshavok/hkbBehaviorGraph_acc7e0.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/unmapped/support/Objaa6680.h"
+      ],
+      "source_sha256": "128ec619968b5d27ed4cce9b0437e3a998c5c9e3ffec279e2fe6e4def961bb3a",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11323360,
+          "size": 691,
+          "symbol": "??1GlobalTransitionData@hkbBehaviorGraph_acc7e0@@UEAA@XZ"
+        },
+        {
+          "rva": 11342944,
+          "size": 497,
+          "symbol": "?Functionad1460@hkbBehaviorGraph_acc7e0@@QEAAXXZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "84a32d23c78fe343ac1c2e0136c1f3b0c3982fe0c9a43331643f48fb15063e7e",
+      "first_content_sha256": "a6bba71ab8b85c7733beca29f9a8eb480584af9afd23e3a3d36fbcd12d841840"
+    },
+    {
+      "task_id": "repro-bshavok-hkbbehaviorgraph-accb40",
+      "unit": "reconstruction/bshavok/hkbBehaviorGraph_accb40.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbBehaviorGraph_accb40.cpp",
+        "reconstruction/bshavok/hkbBehaviorGraph_accb40.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/unmapped/support/Objaa6680.h",
+        "reconstruction/unmapped/support/StringPtraa7820.h"
+      ],
+      "source_sha256": "48f65f27881236f22bdd51092c629c8376863e866c5e18789a4f235e42f8767c",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11324224,
+          "size": 377,
+          "symbol": "?Functionaccb40@hkbBehaviorGraph_accb40@@QEAAPEAV1@PEAVhkReferencedObject@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "693fb4e16f8aa14d91985e8d86421a3fdbec2ecc71c58eaa384ec05edbfe435d",
+      "first_content_sha256": "b58e253516ec48fa0b1258a648a3bd68ee5c2ea56e9e627c847a47a1f55cbc9a"
+    },
+    {
+      "task_id": "repro-bshavok-hkbcharacterdata-b00bd0",
+      "unit": "reconstruction/bshavok/hkbCharacterData_b00bd0.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkHeapArray_b96a60.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+        "reconstruction/bshavok/hkbCharacterData_b00bd0.cpp",
+        "reconstruction/bshavok/hkbCharacterData_b00bd0.h",
+        "reconstruction/bshavok/hkpBreakableConstraintData_b76080.h",
+        "reconstruction/unmapped/support/Global20bce08.h"
+      ],
+      "source_sha256": "fc82c478f3d7a5c148230cbab60ce0f3c1f568e4a5b1d7e5c48c8509df5e4c2d",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11537360,
+          "size": 165,
+          "symbol": "??0hkbCharacterData@@QEAA@XZ"
+        },
+        {
+          "rva": 11537728,
+          "size": 283,
+          "symbol": "??1hkbCharacterData@@UEAA@XZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "9f3fcf2610bc06527e9a905213b9b45483893258aa0b3aabb71c63d45afce107",
+      "first_content_sha256": "7286eceb936560d76addef62dba305dc3deee36ec59de50a56eb8ea567624cf5"
+    },
+    {
+      "task_id": "repro-bshavok-hkbgenerator-aef940",
+      "unit": "reconstruction/bshavok/hkbGenerator_aef940.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbBehaviorGraph_accb40.h",
+        "reconstruction/bshavok/hkbGenerator_aef940.cpp",
+        "reconstruction/bshavok/hkbGenerator_aef940.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/unmapped/support/Objaa6680.h",
+        "reconstruction/unmapped/support/StringPtraa7820.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "bb3905a7063aa47c223792d5bab9e5ad65d909533c4a2fba3f6ee443124edfd8",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11467072,
+          "size": 581,
+          "symbol": "?collectActiveNodesLeafFirst@hkbGenerator_aef940@@QEAAXPEAVhkbBehaviorGraph_accb40@@_NAEAU?$hkArray@UhkbNodeInfo_accb40@@@@PEAVObjaa6680@@PEAU?$hkArray@H@@PEAXAEAV4@AEAUhkbContext_accb40@@15@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "87bef093f80df4e057792beccebe2d2f043d0970db12533c876a557bcf92f89c",
+      "first_content_sha256": "70d05da6dd7a2860054a2b177d972c8eb96a5ca7f1f196ab189f7885653a4f18"
+    },
+    {
+      "task_id": "repro-bshavok-hkbsensehandlemodifier-b17580",
+      "unit": "reconstruction/bshavok/hkbSenseHandleModifier_b17580.cpp",
+      "closure": [
+        "reconstruction/bshavok/Owneraa5f70.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkLifoAllocator_aaaa30.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/bshavok/hkbSenseHandleModifier_b17580.cpp",
+        "reconstruction/bshavok/hkbSenseHandleModifier_b17580.h"
+      ],
+      "source_sha256": "1faec6e8e40c899d9bdd611621c09e1f14cc50c6f365b0d0e4a4905b632954c2",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11629952,
+          "size": 661,
+          "symbol": "??0hkbSenseHandleModifier_b17580@@QEAA@AEBV0@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "57ec81cbed3429dc033d80e740cf2f131c7a523e04a916d8b375bdcba58ab953",
+      "first_content_sha256": "e3405cd18ae230ec42d3159a8da7bd80667244e796bd5808d730a9b9ceb837a9"
+    },
+    {
+      "task_id": "repro-bshavok-hkbstatemachine-af4600",
+      "unit": "reconstruction/bshavok/hkbStateMachine_af4600.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkHeapArray_b96a60.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+        "reconstruction/bshavok/hkbBehaviorGraph_accb40.h",
+        "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+        "reconstruction/bshavok/hkbStateMachine_af4600.cpp",
+        "reconstruction/bshavok/hkbStateMachine_af4600.h",
+        "reconstruction/unmapped/support/Global20bce08.h",
+        "reconstruction/unmapped/support/Objaa6680.h",
+        "reconstruction/unmapped/support/StringPtraa7820.h"
+      ],
+      "source_sha256": "a8ea7631a0e46928f8445a7db7236c81f6ab70b1b648fe21b79543a311e2aa91",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 11486720,
+          "size": 449,
+          "symbol": "?Functionaf4600@hkbStateMachine_af4600@@QEAAXHAEAUhkbContext_accb40@@_N11@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "a6897ccb4e513e99fbc2e1135cd268c4cfd80efe6b715fcee274f19bf1ae23ef",
+      "first_content_sha256": "8e41a6e9e3e0702936adcd96c47393a3ff2e9e1b1f21f7509f74f06a2d42f041"
+    },
+    {
+      "task_id": "repro-bshavok-hkpcharacterproxy-b9cb80",
+      "unit": "reconstruction/bshavok/hkpCharacterProxy_b9cb80.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkHeapArray_b96a60.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+        "reconstruction/bshavok/hkpCharacterProxy_b9cb80.cpp",
+        "reconstruction/bshavok/hkpCharacterProxy_b9cb80.h",
+        "reconstruction/bshavok/hkpEntity_b4aca0.h",
+        "reconstruction/bshavok/hkpEntity_b4ae50.h",
+        "reconstruction/bshavok/hkpEntity_b4af40.h",
+        "reconstruction/bshavok/hkpWorldObject_b5d770.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/unmapped/support/Global20bce08.h"
+      ],
+      "source_sha256": "28454369b1e97272fabff4934c5c67bd7d515e5ed68f79eedb551045892fdebd",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 12176256,
+          "size": 587,
+          "symbol": "??1hkpCharacterProxy@@UEAA@XZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "1613b0c1c55bda878c7054f159343a15cf3a75e3e6f5e88b370284fbb1bbbb08",
+      "first_content_sha256": "fe85da702f9ce7232f47de108f3845c66ded3c8ec67ba2534c82b425dbf0633b"
+    },
+    {
+      "task_id": "repro-bshavok-hkpconstraintinstance-bac890",
+      "unit": "reconstruction/bshavok/hkpConstraintInstance_bac890.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/CinfoTransform.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/bhkRigidBody_10568d0.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkConstraintCinfo.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkLimitedHingeConstraintCinfo_108f5e0.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkRagdollConstraintCinfo_10b8d40.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkgpConvexHull_10f36d0.h",
+        "reconstruction/bshavok/hkpConstraintInstance_bac890.cpp",
+        "reconstruction/bshavok/hkpConstraintInstance_bac890.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "dc287752a99d3fe775992f0c78b23945259aa2c9f88a979634ebe34c03f9fbae",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 12241040,
+          "size": 621,
+          "symbol": "?Functionbac890@hkpConstraintInstance@@QEBAPEAV1@PEAVhkpConstraintMotor@@UhkBool@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "bf3f8faaecabd0b5cae3127e9ff36a18867e6a9cb6bed614c024e9cc287c9d52",
+      "first_content_sha256": "a1701df44ed2f890e762025b01c5c62649037a74a149d90d19621c867ab07d0a"
+    },
+    {
+      "task_id": "repro-bshavok-hkpcontinuoussim-763bcea74f17",
+      "unit": "reconstruction/bshavok/hkpContinuousSimulation_10d59b0.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkpContinuousSimulation_10d59b0.cpp",
+        "reconstruction/bshavok/hkpContinuousSimulation_10d59b0.h",
+        "reconstruction/bshavok/hkpSimulation_b6dcb0.h",
+        "reconstruction/unmapped/support/Ownerb6b7c0_b6b7c0.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "4df73492fe9624593a5c7aab1674a84a33992388af3de9490938510467516d4e",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 17652144,
+          "size": 546,
+          "symbol": "?Function10d59b0@hkpContinuousSimulation@@QEAAIXZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "020bc734670fbb041cfb0808eb6a0968fd9cd68c8821a888f6d7937d004386a7",
+      "first_content_sha256": "2ebeaf0ab332744cbb6d7046166d2e567a92fb10adfa660ebff4f903b4a37a98"
+    },
+    {
+      "task_id": "repro-bshavok-hkpcontinuoussim-97715889a9ef",
+      "unit": "reconstruction/bshavok/hkpContinuousSimulation_10d5be0.cpp",
+      "closure": [
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkgpConvexHull_10f36d0.h",
+        "reconstruction/bshavok/hkpContinuousSimulation_10d5be0.cpp",
+        "reconstruction/bshavok/hkpContinuousSimulation_10d5be0.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h"
+      ],
+      "source_sha256": "505a1ec9c36cf40f14a6b4720339d327b9286c4206cb1a3fb990bef3cc042c46",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+      "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+      "functions": [
+        {
+          "rva": 17652704,
+          "size": 458,
+          "symbol": "?Function10d5be0@hkpContinuousSimulation@@QEAAXAEBUhkpProcessCollisionData_10d5be0@@AEBUhkpAgentNnEntry_10d5be0@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "95a1ab2a7b48c1172cfe3fa9d837d87dab3fc39d4985e9e25243c93962355cda",
+      "first_content_sha256": "cd88918d5fd4554d2942f6472c19cfb46aa6c9483db6a5a249a27872c41bded6"
+    },
+    {
+      "task_id": "repro-bshavok-hkpmultithreaded-203b1a9fa242",
+      "unit": "reconstruction/bshavok/hkpMultiThreadedSimulation_10dbcb0.cpp",
+      "closure": [
+        "reconstruction/bscore/BSSmallBlockAllocator_cea540.h",
+        "reconstruction/bscore/BSTArray.h",
+        "reconstruction/bscore/MemoryManager.h",
+        "reconstruction/bshavok/bhkRigidBody.h",
+        "reconstruction/bshavok/hkAabb.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkBool.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkVector4.h",
+        "reconstruction/bshavok/hkgpConvexHull_10f36d0.h",
+        "reconstruction/bshavok/hkpMultiThreadedSimulation_10dbcb0.cpp",
+        "reconstruction/bshavok/hkpMultiThreadedSimulation_10dbcb0.h",
+        "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
+        "reconstruction/gamebryo/nimain/NiObject.h",
+        "reconstruction/leaves/VectorTransforms.h",
+        "reconstruction/unmapped/support/NiPointer.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "268a6a1199ed6116c223aba6bcae8cf0039820b110ce8525e023559dea31d7b3",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+      "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+      "functions": [
+        {
+          "rva": 17677488,
+          "size": 631,
+          "symbol": "?Function10dbcb0@hkpMultiThreadedSimulation@@QEAAXAEBUhkpProcessCollisionData_10dbcb0@@AEBUhkpAgentNnEntry_10dbcb0@@PEAUhkCriticalSection@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "92340b3a01be2d00693c36fad26e950a4f9077fff62897e3fdc3c7e342332792",
+      "first_content_sha256": "ac3dc70b37fe198a3d36b979f2c8791a146634b8068e18ad265d0caba198092c"
+    },
+    {
+      "task_id": "repro-bshavok-hkpsimulation-b6cee0",
+      "unit": "reconstruction/bshavok/hkpSimulation_b6cee0.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkpSimulation_b6cee0.cpp",
+        "reconstruction/bshavok/hkpSimulation_b6cee0.h",
+        "reconstruction/unmapped/support/Ownerb6b7c0_b6b7c0.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "dca5425037d340dd23d5151dd3741aaabec74949cf3f7881031efe6774471d77",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json",
+      "recipe_sha256": "0e4054715207288e8ffb97a910cdec934ce029715d9ad13362945a76b993d5d1",
+      "functions": [
+        {
+          "rva": 11980512,
+          "size": 428,
+          "symbol": "?Collide@hkpSimulation@@UEAAIXZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "2fb7c94b29c2727ab49fff576ccafe24d1a8f494be770c8485fecb78553a58f6",
+      "first_content_sha256": "8dffa7eb449fafdc0ad6bbc637e711b3d0cdbbf42c2f27e4d1efe4bcda7b5b63"
+    },
+    {
+      "task_id": "repro-bshavok-hkpsimulation-b6dcb0",
+      "unit": "reconstruction/bshavok/hkpSimulation_b6dcb0.cpp",
+      "closure": [
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkReferencedObject.h",
+        "reconstruction/bshavok/hkpSimulation_b6dcb0.cpp",
+        "reconstruction/bshavok/hkpSimulation_b6dcb0.h",
+        "reconstruction/unmapped/support/Ownerb6b7c0_b6b7c0.h",
+        "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
+      ],
+      "source_sha256": "88db78caec72be7a1aca74c91505e8ccba9315b71f94a7232bd9d0bdc9e3b554",
+      "recipe": "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json",
+      "recipe_sha256": "0e4054715207288e8ffb97a910cdec934ce029715d9ad13362945a76b993d5d1",
+      "functions": [
+        {
+          "rva": 11984048,
+          "size": 374,
+          "symbol": "?Functionb6dcb0@hkpSimulation@@QEAAIXZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "b58c0c8c38089af66aae482fa4c011e5337c4a79b673e8898392581357e3351b",
+      "first_content_sha256": "3eee31047c76caf4a7e946e4abf49cdf6e8a06fdea6b34c5e299b8c8811f7076"
+    },
+    {
+      "task_id": "repro-unmapped-support-countedobject1307f30",
+      "unit": "reconstruction/unmapped/support/CountedObject1307f30.cpp",
+      "closure": [
+        "reconstruction/bscore/BSThread_ce3fe0.h",
+        "reconstruction/bssystem/Owner128c340.h",
+        "reconstruction/bssystem/Win32FileType_6141c0.h",
+        "reconstruction/leaves/RecordUpdates.h",
+        "reconstruction/unmapped/support/CountedObject1307f30.cpp",
+        "reconstruction/unmapped/support/CountedObject1307f30.h",
+        "reconstruction/unmapped/support/FixedVector1281c90.h",
+        "reconstruction/unmapped/support/FreeFunction_128c1a0.h",
+        "reconstruction/unmapped/support/FreeFunction_128c360.h",
+        "reconstruction/unmapped/support/FreeFunction_128c380.h",
+        "reconstruction/unmapped/support/FreeFunction_1305930.h",
+        "reconstruction/unmapped/support/FreeFunction_13128e0.h",
+        "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+        "reconstruction/unmapped/support/Obj12d7c70.h",
+        "reconstruction/unmapped/support/Obj12d7cb0.h",
+        "reconstruction/unmapped/support/Obj13109a0.h",
+        "reconstruction/unmapped/support/OperationHandle1309010.h",
+        "reconstruction/unmapped/support/Owner130ae00_130ae00.h",
+        "reconstruction/unmapped/support/ServiceRequest.h",
+        "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
+      ],
+      "source_sha256": "e6fe2f60b451772412196d26eea32bcb738657e1c39288f1951eb573dc83f3de",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 19955504,
+          "size": 368,
+          "symbol": "??1CountedObject1307f30@@UEAA@XZ"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "716d4772c170e06b42bb2c5d010993370ca60c25f6fbb1b49bab86aabef853e9",
+      "first_content_sha256": "3637ab433345c331a0c776012d9f7a045d60683405588768e12993c8e568782a"
+    },
+    {
+      "task_id": "repro-unmapped-support-freefunction-10aab80",
+      "unit": "reconstruction/unmapped/support/FreeFunction_10aab80.cpp",
+      "closure": [
+        "reconstruction/bscore/AutoMemContext.h",
+        "reconstruction/bshavok/hkArray.h",
+        "reconstruction/bshavok/hkArrayUtil.h",
+        "reconstruction/bshavok/hkContainerHeapAllocator.h",
+        "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+        "reconstruction/bssystem/BSStream_ee5310.h",
+        "reconstruction/unmapped/support/FreeFunction_10aa910.h",
+        "reconstruction/unmapped/support/FreeFunction_10aab80.cpp",
+        "reconstruction/unmapped/support/FreeFunction_10aab80.h"
+      ],
+      "source_sha256": "1cd69e7821f2e104e48040eacfe0c067dda50b5833905a48f106353352186c58",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 17476480,
+          "size": 318,
+          "symbol": "??$LoadArray_10aa910@I@@YAHAEAVBSStream@@AEAU?$hkArray@I@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "a7c5fd143f6b11669d40f9a49b36779cd1c825ecf860ac159a1b82656e36bfa0",
+      "first_content_sha256": "fb28806a35a00181e05feb1ad5dcdab5af18ced224cac2ee8cd5f22fc551e146"
+    },
+    {
+      "task_id": "repro-unmapped-support-freefunction-5095b0",
+      "unit": "reconstruction/unmapped/support/FreeFunction_5095b0.cpp",
+      "closure": [
+        "reconstruction/unmapped/support/FreeFunction_507c50.h",
+        "reconstruction/unmapped/support/FreeFunction_5095b0.cpp",
+        "reconstruction/unmapped/support/FreeFunction_5095b0.h",
+        "reconstruction/unmapped/support/FreeFunction_50e210.h",
+        "reconstruction/unmapped/support/FreeFunction_50ee90.h",
+        "reconstruction/unmapped/support/Obj509820.h"
+      ],
+      "source_sha256": "2920dba42ef3c77c75af8bf5e2481ad18ca1e861d99f050599f0b1a3f3a8d11b",
+      "recipe": "reconstruction/recipes/o2-fpfast-root-includes.json",
+      "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+      "functions": [
+        {
+          "rva": 5281200,
+          "size": 581,
+          "symbol": "?Function5095b0@@YAXPEAUEntryDB5095b0@@PEAUResourceEntry50ee90@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "5b03b7c4d18ba577ab4ca21d6e2a09c90f567dba0a1dfd0130391aad14c1b51e",
+      "first_content_sha256": "7620996187f20160d3282e9addcd932ce0468fb4168cc3aa26907d23d326bc07"
+    },
+    {
+      "task_id": "repro-unmapped-support-freefunction-514a30",
+      "unit": "reconstruction/unmapped/support/FreeFunction_514a30.cpp",
+      "closure": [
+        "reconstruction/unmapped/support/FreeFunction_50e210.h",
+        "reconstruction/unmapped/support/FreeFunction_50ee90.h",
+        "reconstruction/unmapped/support/FreeFunction_513730.h",
+        "reconstruction/unmapped/support/FreeFunction_514a30.cpp",
+        "reconstruction/unmapped/support/FreeFunction_514a30.h",
+        "reconstruction/unmapped/support/Obj514ca0.h"
+      ],
+      "source_sha256": "ef509fa7919fcc753d772709cc5c2b63be6371a667baceced211d83e3476c4d4",
+      "recipe": "reconstruction/recipes/o2-fpfast-root-includes.json",
+      "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+      "functions": [
+        {
+          "rva": 5327408,
+          "size": 581,
+          "symbol": "?Function514a30@@YAXPEAUEntryDB514a30@@PEAUResourceEntry50ee90@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "86508767a06db871374d9493fc06d9d74c527ec46e3a061f50f13ce1546cca26",
+      "first_content_sha256": "33a82999e89d8695c9e516732ec28d673013da3e06153650b0443bac83d02cfb"
+    },
+    {
+      "task_id": "repro-unmapped-support-owner1176eb0",
+      "unit": "reconstruction/unmapped/support/Owner1176eb0.cpp",
+      "closure": [
+        "reconstruction/unmapped/support/FreeFunction_1176010.h",
+        "reconstruction/unmapped/support/FreeFunction_245d60.h",
+        "reconstruction/unmapped/support/LipSynchAnimDB_246c20.h",
+        "reconstruction/unmapped/support/Obj1177120.h",
+        "reconstruction/unmapped/support/Owner1176eb0.cpp",
+        "reconstruction/unmapped/support/Owner1176eb0.h"
+      ],
+      "source_sha256": "45eb65c6b92b4e567e20bcd646e8a2e1cf809c215d4a94d8ba9214215e1d63ab",
+      "recipe": "reconstruction/recipes/o2-fpfast-root-includes.json",
+      "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+      "functions": [
+        {
+          "rva": 18312880,
+          "size": 581,
+          "symbol": "?Function1176eb0@Owner1176eb0@@QEAAXPEAUResourceEntry246c20@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "58d0dad5ee9e2d9fdbfcf6bd567f8d3fa1225a442671775381516b9814b0a2d5",
+      "first_content_sha256": "3394e57194148d8823d4aab0346ac4a3a2eb697a632b0bafe356b54a3175b74a"
+    },
+    {
+      "task_id": "repro-unmapped-support-owner51fc10",
+      "unit": "reconstruction/unmapped/support/Owner51fc10.cpp",
+      "closure": [
+        "reconstruction/unmapped/support/FreeFunction_245d60.h",
+        "reconstruction/unmapped/support/FreeFunction_51eea0.h",
+        "reconstruction/unmapped/support/LipSynchAnimDB_246c20.h",
+        "reconstruction/unmapped/support/Owner51fc10.cpp",
+        "reconstruction/unmapped/support/Owner51fc10.h",
+        "reconstruction/unmapped/support/QueueSet51fe80.h"
+      ],
+      "source_sha256": "fed2a51e1b003782625f903094a32d2b13ab48a4dd66f70789ad7864ed2bceb4",
+      "recipe": "reconstruction/recipes/o2-fpfast-root-includes.json",
+      "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+      "functions": [
+        {
+          "rva": 5372944,
+          "size": 581,
+          "symbol": "?Function51fc10@Owner51fc10@@QEAAXPEAUResourceEntry246c20@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "e773242356f9f181f022a0cd4f878e4441bd3dc0590de0af5225bf1e8322b65e",
+      "first_content_sha256": "4398ad5f9a4adef377d1a0aba7d534dff00b9e1be3529aed2e3db65923d5d3da"
+    },
+    {
+      "task_id": "repro-unmapped-support-ownerfd4e50",
+      "unit": "reconstruction/unmapped/support/Ownerfd4e50.cpp",
+      "closure": [
+        "reconstruction/unmapped/support/FreeFunction_245d60.h",
+        "reconstruction/unmapped/support/FreeFunction_fd47d0.h",
+        "reconstruction/unmapped/support/LipSynchAnimDB_246c20.h",
+        "reconstruction/unmapped/support/Ownerfd4e50.cpp",
+        "reconstruction/unmapped/support/Ownerfd4e50.h",
+        "reconstruction/unmapped/support/QueueSet51fe80.h"
+      ],
+      "source_sha256": "cf97d1f0ce537eb2180ed467aa1b240cd7664bf792906d382aeeeb739db87646",
+      "recipe": "reconstruction/recipes/o2-fpfast-root-includes.json",
+      "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+      "functions": [
+        {
+          "rva": 16600656,
+          "size": 581,
+          "symbol": "?Functionfd4e50@Ownerfd4e50@@QEAAXPEAUResourceEntry246c20@@@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "665e38720d1bb17f2bf45401226b5b3e13aee8ca6f03389d28543120c24afcbb",
+      "first_content_sha256": "32457e078df381ce659d0af096347ce152ee8d2b77b9247a83911780eda1ec51"
+    },
+    {
+      "task_id": "repro-unmapped-wrappers-downlo-b33d2cd3532e",
+      "unit": "reconstruction/unmapped/wrappers/DownloadDataBinder_127f6b0.cpp",
+      "closure": [
+        "reconstruction/bssystem/Owner128c340.h",
+        "reconstruction/bssystem/Win32FileType_6141c0.h",
+        "reconstruction/leaves/RecordUpdates.h",
+        "reconstruction/unmapped/support/FreeFunction_128c1a0.h",
+        "reconstruction/unmapped/support/FreeFunction_128c360.h",
+        "reconstruction/unmapped/support/FreeFunction_128c380.h",
+        "reconstruction/unmapped/support/FreeFunction_13128e0.h",
+        "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+        "reconstruction/unmapped/support/Obj12586a0.h",
+        "reconstruction/unmapped/support/Obj12586e0.h",
+        "reconstruction/unmapped/support/Obj13109a0.h",
+        "reconstruction/unmapped/support/ServiceRequest.h",
+        "reconstruction/unmapped/wrappers/DownloadDataBinder_127f6b0.cpp",
+        "reconstruction/unmapped/wrappers/DownloadDataBinder_127f6b0.h",
+        "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
+      ],
+      "source_sha256": "e5ff91539095d45c8247bb468bb0ee51af6cb0deeca72121b601c7d23930ac17",
+      "recipe": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+      "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+      "functions": [
+        {
+          "rva": 19396272,
+          "size": 334,
+          "symbol": "?Bind@DownloadDataBinder@@SA?AV?$ReleasingPtr@VDownloadCallable127f6b0@@@@$$QEAUDownloadDataClosure127f6b0@@PEAX_K@Z"
+        }
+      ],
+      "first_host": {
+        "host_id": "mac-wine",
+        "machine": "maintainer-mac",
+        "loader": "wine",
+        "os": "macos"
+      },
+      "first_object_sha256": "d1060618feb5fe321a60a15571250fe1592ed5539abd52435cfd17935e377417",
+      "first_content_sha256": "e75ce51c3aec112ebcc9a8c399b83a829d7a1b0532ee4e18b961b39875f9c370"
+    }
+  ]
+}
