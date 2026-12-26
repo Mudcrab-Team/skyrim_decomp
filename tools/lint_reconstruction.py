@@ -1219,15 +1219,19 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
-def vs2005_range_problems(root, name, area, cls):
+def vs2005_range_problems(root, name, area, cls, cpp_text=None):
     """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
-    Linting either file reads both, so a change to the header alone is held too."""
+    Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
+    header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
     # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
     files = [root / f'reconstruction/{area}/{cls}.{ext}' for ext in ('cpp', 'h')]
-    pair = [f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else '' for f in files]
-    built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', pair[0])
+    def read(f):
+        return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
+    cpp = read(files[0]) if cpp_text is None else cpp_text
+    built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
     if not built_with or '/msvc-14.00.50727-' not in built_with[0]:
         return []
+    pair = [cpp, read(files[1])]
     rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
     if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
         return []
@@ -1315,7 +1319,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
-    problems += vs2005_range_problems(root, name, area, cls)
+    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '

@@ -1788,7 +1788,7 @@ def include_rejection(exc, files):
     if not (any(name in str(exc) for name in names)
             or target and any(Path(name).name == Path(target).name for name in gone)):
         return None
-    if '#include' in str(exc):
+    if target:
         what = 'a unit\'s includes do not resolve'
         fix = 'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
     else:

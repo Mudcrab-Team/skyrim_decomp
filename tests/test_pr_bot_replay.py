@@ -1450,6 +1450,12 @@ class BrokenIncludeTests(Replay):
         said = pr_bot.include_rejection(refused, includer)
         self.assertIn('source cannot be read', said)
         self.assertNotIn('include', said)
+        # The digest's refusal of a comment that names #include quotes the word; nothing there is unresolved.
+        with self.assertRaises(ValueError) as caught:
+            pr_bot.check_source_digest.quoted_includes(b'// see #include order\n', 'reconstruction/a/Main.h')
+        said = pr_bot.include_rejection(caught.exception, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertIn('Change the file the message names', said)
 
 
 class RejectedHeadTests(Replay):
