@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_f4.cpp:11
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_o2.cpp:567
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_o2.cpp:593
-// Adapted bodies: NiSwitchStringExtraData::CreateClone, both NiSwitchStringExtraData::NiSwitchStringExtraData, NiSwitchStringExtraData::SetValue
+// Adapted bodies: NiSwitchStringExtraData::CreateClone, both NiSwitchStringExtraData::NiSwitchStringExtraData, NiSwitchStringExtraData::SetValue, NiSwitchStringExtraData::CopyMembers (its copy loop is that of SetValue; the merged 0xf16820 has the same form)
 #include "NiSwitchStringExtraData_f16660.h"
 
 #include <cstring>

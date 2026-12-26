@@ -6,6 +6,7 @@
 // a_size, a_data, a_index, a_cloning, a_dest, operator new: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_5_f4.cpp:11
 // Adapted bodies: NiSwitchStringExtraData::NiSwitchStringExtraData
+// Partial declaration for this unit: the units of 0xf16820, 0xf16b00 and 0xf16fb0 still keep their own, and the one of 0xf16820 declares CopyMembers without the cloning parameter (open R1 work).
 #pragma once
 
 #include "gamebryo/nimain/NiBooleanExtraData_f0fd60.h"
@@ -28,7 +29,7 @@ public:
         m_iIndex = -1;
     }
 
-    // Takes copies of the strings; the CrashLogger prototype lists no parameters, but the body uses all three.
+    // Takes copies of the strings.
     NiSwitchStringExtraData(std::uint32_t a_size, const char** a_data, std::int32_t a_index);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;
