@@ -13,6 +13,7 @@ namespace BSScript
     class IFunction
     {
     public:
+        // Virtual, so that a function object can be destroyed through this base.
         virtual ~IFunction() {}
 
         std::uint8_t unk08[0x8];  // 08

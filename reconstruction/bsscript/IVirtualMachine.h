@@ -1,8 +1,14 @@
-// Source exposure: mixed (pinned image listing and its RTTI; community declarations).
+// Source exposure: mixed (pinned image listing and its RTTI; community declarations; momusdigital/f4_decomp is cited as a resemblance only and was not opened).
 // Code origin: reconstruction written from the pinned image listing; declarations and the steps of the helper bodies from CommonLibSSE-NG.
-// Adapted bodies: PackObject, BindID and UnpackObject follow PackHandle, BindID and UnpackHandle in CommonLibSSE-NG@b93280e src/RE/P/PackUnpack.cpp, and Object::Resolve in src/RE/O/Object.cpp (MIT), rearranged to match the listing.
-// UnpackArgument is not adapted: its own steps (the index test and the frame read) are written from the pinned image listing; the UnpackObject body it calls is the adapted one above.
+// Adapted bodies: PackObject, BindID and UnpackObject follow PackHandle, BindID and UnpackHandle in CommonLibSSE-NG@b93280e src/RE/P/PackUnpack.cpp, and Object::Resolve in src/RE/O/Object.cpp (MIT), rearranged to match the listing; the destructor of BSTSmartPointer follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:108 (MIT). UnpackArgument is not adapted: its own steps (the index test and the frame read) are written from the pinned image listing; the UnpackObject body it calls is the adapted one above. The origin check reports the following as similar to files of momusdigital/f4_decomp@ac7151ed (CC0-1.0), none of which was opened and from which nothing was adapted: BSTSmartPointer::BSTSmartPointer to src/f4staging/f4blk_1424d0000_9_f4_mbsscraparray-bstarrayheap-bstarray.cpp:38; BSTSmartPointer::BSTSmartPointer to src/f4global/f4g_141349f00.cpp:43; BSTSmartPointer::operator= to src/f4global/f4g_142742870.cpp:54; BSTSmartPointer::~BSTSmartPointer to src/f4global/f4g_1404cbbc0.cpp:51; BSTSmartPointer::Release to src/f4global/f4g_1405416b0.cpp:34; ObjectTypeInfo::IncRef and, at line 482, ObjectTypeInfo::DecRef to src/f4staging/f4blk_140530000_3_o2.cpp:481; Object::operator delete to src/f4global/f4g_1404da9a0.cpp:77.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424d0000_9_f4_mbsscraparray-bstarrayheap-bstarray.cpp:38 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141349f00.cpp:43 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142742870.cpp:54 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404cbbc0.cpp:51 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 resembles BSTSmartPointer::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140530000_3_o2.cpp:481 resembles ObjectTypeInfo::IncRef and, at line 482, ObjectTypeInfo::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 resembles Object::operator delete (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSScript, BSScript::ObjectBindPolicy: EXE_RTTI
 // IVirtualMachine, GetScriptObjectType2, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, ObjectBindPolicy, BindObject, BindID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -41,10 +47,12 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Holds nothing.
     BSTSmartPointer() :
         ptr(nullptr)
     {}
 
+    // Takes a reference to a_ptr when there is one.
     explicit BSTSmartPointer(T* a_ptr)
     {
         ptr = nullptr;
@@ -54,6 +62,7 @@ public:
         }
     }
 
+    // Holds what a_rhs holds.
     BSTSmartPointer(const BSTSmartPointer& a_rhs) :
         BSTSmartPointer()
     {
@@ -76,6 +85,7 @@ public:
         return *this;
     }
 
+    // Lets go of the object at the end of the pointer.
     ~BSTSmartPointer() { TryDetach(); }
 
     // Lets go of the object that is held.
@@ -89,6 +99,7 @@ public:
         }
     }
 
+    // The object that is held, and whether there is one.
     T* get() const { return ptr; }
     T* operator->() const { return ptr; }
     explicit operator bool() const { return ptr != nullptr; }
@@ -121,6 +132,7 @@ namespace BSScript
     public:
         ~Object();
 
+        // Gives the memory back to the game's memory manager.
         static void operator delete(void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 
         std::uint32_t DecRef();
@@ -149,7 +161,7 @@ namespace BSScript
         void BindObject(BSTSmartPointer<Object>& a_objectPtr, VMHandle a_handle);
     };
 
-    // Slots this packer does not call keep their community names; their parameters are left out.
+    // Slots keep their community names; parameters are given only for the slots that the code using this header calls.
     class IVirtualMachine
     {
     public:

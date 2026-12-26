@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; the F4 sibling is cited only as a resemblance note and was not opened); FreeFunction_a135b0.h, NativeFunctionBase_a0b3b0.h, IVirtualMachine.h, NativeFunctionBase_a30a20.h.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); FreeFunction_a135b0.h, NativeFunctionBase_a0b3b0.h, IVirtualMachine.h, NativeFunctionBase_a30a20.h.
 // Code origin: written from the pinned image listing; the constructors follow this project's bsscript/NativeFunctionBase_a0b3b0.h, the lookup of a script class follows bsscript/IVirtualMachine.h; the function classes, the script types and their numbers repeat unmapped/support/NativeFunctionBase_a30a20.h, with other helpers in the constructors.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::NativeFunction0, BSScript::NativeFunction1, BSScript::NativeFunction2, BSScript::NativeFunction3, BSScript::NativeFunction4, BSScript::NativeFunction5, BSScript::NativeFunction6, BSScript::NativeFunction8, BSScript::NativeFunction9, BSScript::NativeFunction10, BSScript::NativeFunction11, BSScript::NativeLatentFunction0, BSScript::NativeLatentFunction1, BSScript::NativeLatentFunction2, BSScript::NativeLatentFunction3, BSScript::NativeLatentFunction4, BSScript::NativeLatentFunction5, BSScript::NativeLatentFunction9, BSScript::NativeLatentFunction10, BSScript::StaticFunctionTag: EXE_RTTI; the class names of the tables the registrations store
 // ActiveEffect, Actor, BGSAssociationType, BGSBaseAlias, BGSEncounterZone, BGSImpactDataSet, BGSKeyword, BGSListForm, BGSLocation, BGSLocationRefType, BGSMessage, BGSOutfit, BGSPerk, BGSScene, BGSTextureSet, BGSVoiceType, EffectSetting, SpellItem, TESClass, TESFaction, TESForm, TESGlobal, TESIdleForm, TESImageSpaceModifier, TESKey, TESNPC, TESObjectARMO, TESObjectCELL, TESObjectREFR, TESObjectWEAP, TESPackage, TESQuest, TESRace, TESShout, TESTopic, TESWeather, TESWordOfPower, TESWorldSpace: EXE_RTTI; the template arguments of those classes
 // BSScript::IVirtualMachine, GetScriptObjectType2, ObjectTypeInfo, BSTSmartPointer, BSFixedString: from bsscript/IVirtualMachine.h; IFunction: from bsscript/IFunction.h; TypeInfo: from bsscript/NativeFunctionBase.h, labelled there
-// NativeFunctionBase_a03c00, ScriptType_a03c00, ScriptParameter_a03c00, ParameterTable_a03c00: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
+// NativeFunctionBase_a03c00, ScriptType_a03c00, ScriptParameter_a03c00, ParameterTable_a03c00: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; bsscript/NativeFunctionBase_a0b3b0.h has these classes but declares a TypeInfo of its own beside the one bsscript/IVirtualMachine.h brings in, so the two cannot be included together
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
 // ScriptRegistryContext: GUESS(low); the number is the one the image stores
@@ -13,7 +13,7 @@
 // NativeFunctionBase_a03c00::SetReturnType: GUESS(low); name chosen here
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
 // Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
-// What the registration of the native functions of a script class needs: the function classes with their constructors and the script types of their arguments.
+// What the registration of the native functions of a script class needs: the function classes with their constructors and the script types of their arguments. The function classes stand a second time in NativeFunctionBase_a30a20.h: the helpers there do not give this function, and the helpers here did not suit the registration behind that header (both were tried).
 #pragma once
 
 #include <cstddef>
@@ -106,7 +106,7 @@ namespace BSScript
         std::uint32_t previous;  // 00
     };
 
-    // A script type that is copied as a whole. The merged TypeInfo does not declare its assignment.
+    // A script type that is copied as a whole. The TypeInfo of bsscript/NativeFunctionBase.h does not declare its assignment.
     class ScriptType_a03c00 : public TypeInfo
     {
     public:
