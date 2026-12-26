@@ -10,6 +10,7 @@
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
+#include "bsscript/IFunction.h"
 
 // A member destroyed out of line; only its first word is declared.
 class Part14dd0d0
@@ -19,17 +20,6 @@ public:
 
     std::uint64_t unk00;  // 00
 };
-
-namespace BSScript
-{
-    class IFunction
-    {
-    public:
-        virtual ~IFunction() {}
-
-        std::uint8_t unk08[0x8];  // 08
-    };
-}
 
 namespace BSScript
 {

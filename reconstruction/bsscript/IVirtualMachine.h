@@ -68,18 +68,21 @@ public:
                 p->IncRef();
             }
             ptr = p;
-            if (old && old->DecRef() == 0) {
-                delete old;
-            }
+            Release(old);
         }
         return *this;
     }
 
-    ~BSTSmartPointer()
+    ~BSTSmartPointer() { TryDetach(); }
+
+    // Lets go of the object that is held.
+    void TryDetach() { Release(ptr); }
+
+    // Gives back one reference; the last holder deletes the object.
+    static void Release(T* a_held)
     {
-        T* old = ptr;
-        if (old && old->DecRef() == 0) {
-            delete old;
+        if (a_held && a_held->DecRef() == 0) {
+            delete a_held;
         }
     }
 
@@ -92,6 +95,8 @@ public:
 
 namespace BSScript
 {
+    class IFunction;
+
     class ObjectTypeInfo
     {
     public:
@@ -169,9 +174,9 @@ namespace BSScript
         virtual bool CreateObject2(const BSFixedString& a_className, BSTSmartPointer<Object>& a_result) = 0;  // 15
         virtual void CreateArray1() = 0;                                                                 // 16
         virtual void CreateArray2() = 0;                                                                 // 17
-        virtual void BindNativeMethod() = 0;                                                             // 18
+        virtual bool BindNativeMethod(IFunction* a_function) = 0;                                        // 18
         virtual void SetCallableFromTasklets1() = 0;                                                     // 19
-        virtual void SetCallableFromTasklets2() = 0;                                                     // 1A
+        virtual void SetCallableFromTasklets2(const char* a_className, const char* a_functionName, bool a_callable) = 0;  // 1A
         virtual void ForEachBoundObject() = 0;                                                           // 1B
         virtual bool FindBoundObject(VMHandle a_handle, const char* a_className, BSTSmartPointer<Object>& a_result) const = 0;  // 1C
         virtual void MoveBoundObjects() = 0;                                                             // 1D

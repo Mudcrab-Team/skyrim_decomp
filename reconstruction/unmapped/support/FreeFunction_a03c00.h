@@ -12,7 +12,6 @@
 #include <cstdint>
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"
-#include "bsscript/Actor_a010d0.h"
 #include "bsscript/Actor_a017f0.h"
 #include "bsscript/Actor_a01ab0.h"
 #include "bsscript/Actor_a02410.h"
@@ -22,7 +21,9 @@
 #include "bsscript/FreeFunction_a0d500.h"
 #include "bsscript/FreeFunction_a0d560.h"
 #include "bsscript/FreeFunction_a0d570.h"
+#include "bsscript/TESShout_a0ad90.h"
 #include "leaves/VPtrDispatch1.h"
+#include "skyrim_shared/actors/Actor_6740b0.h"
 #include "skyrim_shared/actors/Actor_a012c0.h"
 #include "unmapped/wrappers/FreeFunction_9ffb30.h"
 #include "unmapped/wrappers/FreeFunction_a003e0.h"
@@ -213,6 +214,7 @@ extern const char kStartSneakingName_19996b0[];
 extern const char kDrawWeaponName_19996c0[];
 
 // Not reconstructed here: the natives behind the script functions, declared only.
+void ActorKeepOffsetFromActor_a010d0();
 void ActorAddPerk_9ff750();
 void ActorAddShout_9ff970();
 void ActorAddSpell_9ff9b0();
@@ -256,8 +258,8 @@ void ActorGetLightLevel_a0d550();
 void ActorGetLowestRelationshipRank_a00bd0();
 void ActorGetPlayerControls_a00c10();
 void ActorGetRelationshipRank_a01190();
-void ActorGetSitState_a01200();
-void ActorGetSleepState_a01260();
+std::uint32_t ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
+std::uint32_t ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
 void ActorGetVoiceRecoveryTime_a0d580();
 void ActorGetWarmthRating_a00c50();
 void ActorHasAssociation_a00c60();
@@ -274,7 +276,7 @@ void ActorIsAllowedToFly_a00e60();
 void ActorIsArrested_a00e70();
 void ActorIsArrestingTarget_a0d5a0();
 void ActorIsBeingRidden_a0d5b0();
-void ActorIsBleedingOut_a00ea0();
+bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
 void ActorIsBribed_a0d630();
 void ActorIsChild_a0d640();
 void ActorIsCommandedActor_a0d650();

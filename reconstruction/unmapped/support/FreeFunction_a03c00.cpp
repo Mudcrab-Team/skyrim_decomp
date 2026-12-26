@@ -6,9 +6,60 @@
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a03c00.h"
-#include "bsscript/Actor_a01c20.cpp"
-#include "bsscript/FreeFunction_a0d560.cpp"
-#include "unmapped/wrappers/FreeFunction_a0d510.cpp"
+
+// The packer of the shouts that GetEquippedShout returns: the instance that is matched at 0xa0ad90. It is compared in its own unit, not here.
+template BSScript::Variable BSScript::PackObject<TESShout>(TESShout* a_src, BSScript::IVirtualMachine& a_vm);
+
+// Whether the actor is down and bleeding out. It is compared in its own unit, not here.
+bool ActorIsBleedingOut_a00ea0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    const std::uint32_t state = a_self->actorState.actorState1.lifeState;
+    return state == 8 || state == 7;
+}
+
+// How far the actor is with sitting down or standing up. It is compared in its own unit, not here.
+std::uint32_t ActorGetSitState_a01200(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    switch (a_self->actorState.actorState1.sitSleepState) {
+    case 1:
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    default:
+        return 0;
+    }
+}
+
+// How far the actor is with going to sleep or waking up. It is compared in its own unit, not here.
+std::uint32_t ActorGetSleepState_a01260(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self)
+{
+    switch (a_self->actorState.actorState1.sitSleepState) {
+    case 5:
+    case 6:
+        return 2;
+    case 7:
+        return 3;
+    case 8:
+        return 4;
+    default:
+        return 0;
+    }
+}
+
+// How the actor flies. It is compared in its own unit, not here.
+std::uint32_t Functiona0d510(void*, void*, const Hosta0d510* a_host)
+{
+    return (a_host->flagsc8 >> 18u) & 7u;
+}
+
+// Whether the actor cannot get up again after bleeding out. It is compared in its own unit, not here.
+bool Functiona0d560(NativeVMa0d560*, std::uint32_t, const NativeTargeta0d560* a_target)
+{
+    return ((a_target->flags204 >> 5u) & 1u) != 0;
+}
 
 // Binds 174 native functions.
 void RegisterActorNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
@@ -116,7 +167,7 @@ void RegisterActorNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
     a_vm->BindNativeMethod(new NativeFunction0<Actor, bool>(kIsTrespassingName_184d758, Data_18410ac, reinterpret_cast<void*>(ActorIsTrespassing_a0d7d0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<Actor, bool>(kIsUnconsciousName_1999370, Data_18410ac, reinterpret_cast<void*>(ActorIsUnconscious_a0d7e0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<Actor, bool>(kIsWeaponDrawnName_1999380, Data_18410ac, reinterpret_cast<void*>(ActorIsWeaponDrawn_a0d800), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction9<Actor, void, Actor*, float, float, float, float, float, float, float, float>(kKeepOffsetFromActorName_1999390, Data_18410ac, reinterpret_cast<void*>(Actor::Functiona010d0), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction9<Actor, void, Actor*, float, float, float, float, float, float, float, float>(kKeepOffsetFromActorName_1999390, Data_18410ac, reinterpret_cast<void*>(ActorKeepOffsetFromActor_a010d0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, void, Actor*>(kKillSilentName_19993a8, Data_18410ac, reinterpret_cast<void*>(ActorKillSilent_a012c0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<Actor, void, Actor*>(kKillName_19993b4, Data_18410ac, reinterpret_cast<void*>(ActorKill_a012f0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<Actor, void, const BSFixedString&, float>(kModActorValueName_184cc40, Data_18410ac, reinterpret_cast<void*>(ActorModActorValue_a01320), a_vm));

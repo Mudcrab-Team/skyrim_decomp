@@ -17,11 +17,11 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSTSmartPointer.h"
+#include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "bsscript/IFunction.h"
+#include "bsscript/IVirtualMachine.h"
 #include "bsscript/NativeFunctionBase.h"
-#include "bsscript/NativeFunctionBase_14aa340.h"
-#include "bsscript/SkyrimVM_9d8e40.h"
 
 class ActiveEffect;
 class Actor;
@@ -65,46 +65,14 @@ class TESWorldSpace;
 // The allocation context the registration of script functions runs in.
 constexpr std::uint32_t kNativeRegistrationContext = 25;
 
+// The allocation context the description of a script function is made in.
+constexpr std::uint32_t ScriptRegistryContext = 20;
+
 namespace BSScript
 {
     // Stands in for the script object in functions that are called on none.
     struct StaticFunctionTag;
-
-    // The script class of a native type, shared by count.
-    class ObjectTypeInfo
-    {
-    public:
-        ~ObjectTypeInfo();  // callee at 0x1491e00
-
-        // Gives back one reference and reports how many are left; interlocked: other threads share the class.
-        std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
-
-        // volatile: changed by other threads with the interlocked decrement above
-        volatile long refCount;     // 00
-        std::uint32_t unk04;        // 04
-        std::uint8_t  unk08[0x30];  // 08
-    };
-    static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
 }
-
-// Holds a script class; lets go of it in steps, as the game does (Release stands alone at 0xa13500).
-template <>
-class BSTSmartPointer<BSScript::ObjectTypeInfo>
-{
-public:
-    ~BSTSmartPointer() { TryDetach(); }
-
-    void TryDetach() { Release(ptr); }
-
-    static void Release(BSScript::ObjectTypeInfo* a_held)
-    {
-        if (a_held && a_held->DecRef() == 0) {
-            delete a_held;
-        }
-    }
-
-    BSScript::ObjectTypeInfo* ptr;  // 00
-};
 
 namespace BSScript
 {
@@ -373,7 +341,7 @@ namespace BSScript
         // Asks a_vm for the script class of the form type T.
         static ScriptType_a30a20 Get(IVirtualMachine* a_vm)
         {
-            BSTSmartPointer<ObjectTypeInfo> scriptClass = { nullptr };
+            BSTSmartPointer<ObjectTypeInfo> scriptClass;
             return a_vm->GetScriptObjectType2(ScriptTypeID<T>::value, scriptClass) ? ScriptType_a30a20(scriptClass.ptr) : ScriptType_a30a20(TypeInfo::kObject);
         }
     };
