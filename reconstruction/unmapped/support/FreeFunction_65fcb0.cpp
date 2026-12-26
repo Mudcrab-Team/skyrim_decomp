@@ -12,9 +12,8 @@
 static inline void SwapElements65fcb0(BSTArray<Entry65fcb0>* a_arr, std::uint32_t a_lhs, std::uint32_t a_rhs)
 {
     // An entry moves as one eight-byte word, as the merged sort does with its four-byte elements.
-    Entry65fcb0* const data = static_cast<Entry65fcb0*>(a_arr->data);
-    auto& lhs = reinterpret_cast<std::uint64_t&>(data[a_lhs]);
-    auto& rhs = reinterpret_cast<std::uint64_t&>(data[a_rhs]);
+    auto& lhs = reinterpret_cast<std::uint64_t&>(static_cast<Entry65fcb0*>(a_arr->data)[a_lhs]);
+    auto& rhs = reinterpret_cast<std::uint64_t&>(static_cast<Entry65fcb0*>(a_arr->data)[a_rhs]);
     const std::uint64_t temp = lhs;
     lhs = rhs;
     rhs = temp;
