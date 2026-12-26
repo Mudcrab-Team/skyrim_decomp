@@ -11,12 +11,12 @@
 void hkbNameRegistry::Add(const char* a_name)
 {
     if (Find(a_name) < numUnk) {
-        hkStringPtr    name(a_name);
+        hkStringPtrView name(a_name);
         NameArray* array = names;
         if (array->_size == (array->_capacityAndFlags & 0x3FFFFFFF)) {
-            ReserveOneMore(g_containerHeapAllocator, array, sizeof(hkStringPtr));
+            ReserveOneMore(g_containerHeapAllocator, array, sizeof(hkStringPtrView));
         }
-        new (&array->_data[array->_size]) hkStringPtr(name);
+        new (&array->_data[array->_size]) hkStringPtrView(name);
         array->_size++;
     }
 }

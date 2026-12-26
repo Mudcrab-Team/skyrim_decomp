@@ -1,8 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// text, NameArray, _data, _size, _capacityAndFlags, hkbNameRegistry, Add, Find, names, numUnk: GUESS(low); offsets and sizes are from the listing
-// hkStringPtr: GUESS(low) STANDIN; only what these functions need is declared
+// NameArray, _data, _size, _capacityAndFlags, hkbNameRegistry, Add, Find, names, numUnk: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -11,16 +10,16 @@
 
 #include "hkReferencedObject_aac9a0.h"
 
-struct hkStringPtr
+struct hkStringPtrView
 {
-    explicit hkStringPtr(const char* a_text);  // callee at 0xaa76e0
-    hkStringPtr(const hkStringPtr& a_rhs);         // callee at 0xaa7740
-    ~hkStringPtr();                            // callee at 0xaa77d0
+    explicit hkStringPtrView(const char* a_text);  // callee at 0xaa76e0
+    hkStringPtrView(const hkStringPtrView& a_rhs);         // callee at 0xaa7740
+    ~hkStringPtrView();                            // callee at 0xaa77d0
     const char* text;  // 00
 };
 struct NameArray
 {
-    hkStringPtr*     _data;              // 00
+    hkStringPtrView*     _data;              // 00
     std::int32_t _size;              // 08
     std::int32_t _capacityAndFlags;  // 0C
 };
