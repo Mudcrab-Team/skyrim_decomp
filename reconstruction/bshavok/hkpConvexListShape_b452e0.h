@@ -10,7 +10,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <cfloat>
 
 #include "hkpCdBody_b3fce0.h"
 

@@ -27,7 +27,7 @@ hkBool hkpWorld::RemoveConstraint(hkpConstraintInstance* a_constraint)
     }
     a_constraint->AddReference();
     RemoveConstraintNow(a_constraint, 1);
-    a_constraint->SetOwner(this);
+    a_constraint->Functionb643b0(this);
     a_constraint->RemoveReference();
     UnlockCriticalOperations();
     return true;

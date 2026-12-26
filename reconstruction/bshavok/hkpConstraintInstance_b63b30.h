@@ -3,15 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintListener, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintInstance::listeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GrowSmallArray, AddConstraintListener, unk10: GUESS(low); offsets and sizes are from the listing
+// AddConstraintListener, unk10: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkSmallArray_b4abb0.h"
-
-void GrowSmallArray(void* a_array, std::int32_t a_elementSize);  // callee at 0xc02080
 
 class hkpConstraintListener;
 

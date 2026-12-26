@@ -82,9 +82,7 @@ struct hkArray
         _size(0),
         _capacityAndFlags(kDontDeallocate)
     {}
-    // __forceinline: the library takes its arrays apart in place in every destructor seen here, even with a loop over
-    // the elements (0xaf9970, 0xb3da40).
-    __forceinline ~hkArray()
+    ~hkArray()
     {
         DestroyElements(_data, _size);
         _size = 0;

@@ -5,7 +5,7 @@
 // hkpEntityListener, hkpEntity: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::extendedListeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtendedListeners::activationListeners, ExtendedListeners::entityListeners: CRASHLOGGER_PDB(59818@2026.10.24)
-// GrowSmallArray, AddEntityListener, AddEntityActivationListener, unk010: GUESS(low); offsets and sizes are from the listing
+// AddEntityListener, AddEntityActivationListener, unk010: GUESS(low); offsets and sizes are from the listing
 // ExtendedListeners: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 // Bases left out: hkpEntity (hkpWorldObject)
@@ -16,7 +16,6 @@
 
 #include "hkSmallArray_b4abb0.h"
 
-void GrowSmallArray(void* a_array, std::int32_t a_elementSize);  // callee at 0xc02080
 
 class hkpEntityListener;
 class hkpEntityActivationListener;

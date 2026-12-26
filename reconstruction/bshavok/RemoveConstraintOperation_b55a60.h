@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpEntity, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// Type, type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, SetOwner, unk10, unk80, RemoveConstraintOperation, constraint: GUESS(low); offsets and sizes are from the listing
+// Type, type, Unk01, Unk02, Unk03, Unk04, Unk05, GetType, Functionb643b0, unk10, unk80, RemoveConstraintOperation, constraint: GUESS(low); offsets and sizes are from the listing
 // WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
@@ -39,7 +39,7 @@ public:
     virtual void         Unk05();
     virtual std::int32_t GetType() const;
 
-    void SetOwner(hkpWorld* a_world);  // callee at 0xb643b0
+    void Functionb643b0(hkpWorld* a_world);  // callee at 0xb643b0
 
     std::uint8_t unk10[0x70];  // 10
     hkpEntity*   unk80;        // 80
