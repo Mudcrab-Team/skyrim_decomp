@@ -6,8 +6,7 @@
 
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiStream_f06bd0.h"
-
+class NiStream;
 struct Properties105ba80;
 
 void Function105ba80(NiStream& a_stream, Properties105ba80& a_properties);  // compared: 0x105ba80

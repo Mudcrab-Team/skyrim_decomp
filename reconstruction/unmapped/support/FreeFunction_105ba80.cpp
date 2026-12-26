@@ -6,6 +6,8 @@
 // Adapted bodies: none.
 #include "FreeFunction_105ba80.h"
 
+#include "../../gamebryo/nimain/NiStream_f06bd0.h"
+
 // Reads past three four-byte values that are stored in the file but not kept.
 void Function105ba80(NiStream& a_stream, Properties105ba80&)
 {
