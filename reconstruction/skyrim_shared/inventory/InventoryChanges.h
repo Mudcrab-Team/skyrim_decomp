@@ -4,13 +4,13 @@
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // InventoryChanges, IItemChangeVisitor, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryUtils, ItemFilter, TESForm, FormType, ExtraDataList, ExtraDataList::IsWorn, TESBoundObject, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included ItemFilter.h, forms/TESForm.h, forms/TESBoundObjectStandIn.h and bscore/BSTArray_ce0a20.h
+// InventoryUtils, ItemFilter, TESForm, FormType, ExtraDataList, ExtraDataList::IsWorn, TESBoundObject, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included ItemFilter.h, forms/TESForm.h, forms/TESContainer.h and bscore/BSTArray_ce0a20.h
 #pragma once
 
 #include <cstdint>
 
 #include "../../bscore/BSTArray_ce0a20.h"
-#include "../forms/TESBoundObjectStandIn.h"
+#include "../forms/TESContainer.h"
 #include "../forms/TESForm.h"
 #include "ItemFilter.h"
 
@@ -93,8 +93,9 @@ public:
     // Function239600, a_item, a_filter: GUESS(low); the callee at RVA 0x239600 counts an object in the inventory, keeping the entries the filter accepts.
     std::int32_t Function239600(TESBoundObject* a_item, InventoryUtils::ItemFilter* a_filter);
 
-    // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); a_object: GUESS(low); the callee at RVA 0x2395c0, the count of an object in
-    // the inventory. The CrashLogger prototype and the unit inventory/InventoryChanges_2395c0.h (which defines it on its own copy of
+    // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); the callee at RVA 0x2395c0, the count of an object in the inventory
+    // a_object: GUESS(low); its parameter
+    // The CrashLogger prototype and the unit inventory/InventoryChanges_2395c0.h (which defines it on its own copy of
     // the class) give a 16-bit result; it is declared 32-bit here because its callers use the whole result register.
     std::int32_t GetItemCount(TESBoundObject* a_object);
 
