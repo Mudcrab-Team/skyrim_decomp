@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; Owner14585a0_14585a0.h and HookAllocator126c120.h, labelled there).
+// Source exposure: mixed (the pinned image listing; through the merged headers unmapped/support/Owner14585a0_14585a0.h and unmapped/support/HookAllocator126c120.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x14585a0 (reconstruction/unmapped/support/Owner14585a0_14585a0.h).
 // Owner14586a0, Member14586a0, Function1458b60, heapItems, inlineCount, items, a_other: GUESS(low) STANDIN; the program's own names are unknown
