@@ -16,7 +16,8 @@
 // guess: what a failed session lookup is compared with, the copy of another source file than g_noSession_3358f98.
 extern std::shared_ptr<Session> g_noSession_335a1c0;
 
-// Destroys an operation and frees it. The merged ConditionalVirtualCall.h declares it for an unnamed stand-in class.
+// Destroys an operation and frees it. The merged ConditionalVirtualCall.h declares it as ConditionalCallAt1422b50 for a
+// stand-in class; MakeUnique needs a deleter that takes the object's own type.
 void DeleteOperation_1422b50(Composite1470920* a_operation);  // callee at 0x1422b50
 
 bnet::AsyncOperationProxy Function1422f40(Service_12e8b90* a_service, const VoidCallback& a_callback);                       // compared: 0x1422f40

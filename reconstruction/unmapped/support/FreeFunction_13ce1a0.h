@@ -8,20 +8,13 @@
 #include <cstddef>
 #include <cstdint>
 #include <vector>
-#include "Obj13d06f0.h"
+#include "Owner13ced80_13ced80.h"
 #include "ServiceRequest.h"
 #include "../buffers/HookedText_1268750.h"
 #include "../../std/StdAllocator13d09b0.h"
 #include "../wrappers/JsonFieldExtractors1.h"
 
-// A tree node and a short list, both defined with the reader of the list (FixedVector_139e5c0.h, whose includes
-// declare the error formatter a second time and so cannot be included beside the JSON reader types).
-struct ConfigNode;
-template <class T, std::size_t N>
-class FixedVector;
-
-// Collects the children of the list node at a path. Returns 0 on success, else an error code.
-int Function139e5c0(const ConfigNode* a_root, const char* a_path, FixedVector<const ConfigNode*, 1>& a_out);  // callee at 0x139e5c0, defined in FreeFunction_139e5c0.cpp
+struct ConfigNode;  // a tree node; FixedVector_139e5c0.h
 
 // The heap block of a JSON array's items; it gives its memory back through the program's memory hooks.
 struct HeapItems13ce1a0
@@ -53,6 +46,11 @@ struct Items13ce1a0 : HeapItems13ce1a0
 static_assert(offsetof(Items13ce1a0, size) == 0x18, "Items13ce1a0 size");
 static_assert(offsetof(Items13ce1a0, local) == 0x20, "Items13ce1a0 local");
 
+// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. A view of the
+// merged Function139e5c0, which takes FixedVector<const ConfigNode*, 1>; its header includes JsonCallbackExtractors.h,
+// which cannot stand beside JsonFieldExtractors1.h.
+int Function139e5c0(const ConfigNode* a_root, const char* a_path, Items13ce1a0& a_out);  // callee at 0x139e5c0
+
 // The converted records: one in place, more in the heap block.
 struct Records13ce1a0
 {
@@ -69,6 +67,10 @@ using Convert13ce1a0 = void (*)(std::uint64_t a_item, Element13ced80* a_out, Jso
 
 // Adds an empty record at the end.
 void Append_13d0740(Records13ce1a0* a_records);  // callee at 0x13d0740, declared only
+
+// Gives the last record. The merged Obj13d06f0.h has this function as a member of a stand-in array with an element
+// class of its own.
+Element13ced80* Back_13d06f0(Records13ce1a0* a_records);  // callee at 0x13d06f0, declared only
 
 // Reads a named array and converts each item into a new record.
 bool Function13ce1a0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key, Convert13ce1a0 a_convert, Records13ce1a0* a_out, bool a_quietMissing, bool a_quietType);  // compared: 0x13ce1a0

@@ -21,5 +21,5 @@ bnet::AsyncOperationProxy Function1322e50(Service_12e8b90* a_service, const Emai
         return FailRequest_131f630(kNoSession, std::move(callback));
     }
 
-    return GetContext_12fc5f0()->client->Submit_13485b0(MakeRequest<EmailRequest13bd280>(session, std::move(callback)));
+    return GetContext_12fc5f0()->client->Submit_13485b0(MakeRequest<EmailAddressRequest13bd280>(session, std::move(callback)));
 }

@@ -5,7 +5,7 @@
 // Response1322e50: GUESS(low) STANDIN; no type information names it, the number is that of the function that uses it
 // EmailCallback: GUESS(low); a short name for the callback type
 // FailRequest_131f630: GUESS(low)
-// EmailRequest13bd280: GUESS(low) STANDIN; the name is a guess from what the constructor sends
+// EmailAddressRequest13bd280: GUESS(low) STANDIN; the name is that of bssystem/EmailAddressRequest13bd280.h
 // Function1322e50, callback, session, a_session, a_service, a_callback, a_result: GUESS(low)
 // MakeRequest, ServiceRequest, Response13bdb80: from the included headers, labelled there
 #pragma once
@@ -25,16 +25,17 @@ static_assert(offsetof(EmailCallback::Params, service) == 0x448, "EmailCallback:
 // caller, has a pointer in place of the result and types of its own.
 bnet::AsyncOperationProxy FailRequest_131f630(std::uint64_t a_result, bnet::UniquePtr<EmailCallback>&& a_callback);  // callee at 0x131f630
 
-// guess: the request for the address of the account. The merged bssystem/EmailAddressRequest13bd280.h and
-// FreeFunction_131ed40.h declare the class with other types for the session and for the callback.
-class EmailRequest13bd280 : public ServiceRequest<Response13bdb80>
+// guess: the request for the address of the account, seen as this caller uses it. The class of
+// bssystem/EmailAddressRequest13bd280.h derives from WebRequest, not from ServiceRequestBase, and takes another callback
+// type, so Submit_13485b0 could not take it; Request_13bd280 of FreeFunction_131ed40.h takes other stand-in types.
+class EmailAddressRequest13bd280 : public ServiceRequest<Response13bdb80>
 {
 public:
-    EmailRequest13bd280(std::shared_ptr<Session> a_session, bnet::UniquePtr<EmailCallback>&& a_callback);  // callee at 0x13bd280
-    ~EmailRequest13bd280() override;  // 00
+    EmailAddressRequest13bd280(std::shared_ptr<Session> a_session, bnet::UniquePtr<EmailCallback>&& a_callback);  // callee at 0x13bd280
+    ~EmailAddressRequest13bd280() override;  // 00
     void Unk_03() override;           // 03
     void Unk_04() override;           // 04
 };
-static_assert(sizeof(EmailRequest13bd280) == 0x23040, "EmailRequest13bd280 size");
+static_assert(sizeof(EmailAddressRequest13bd280) == 0x23040, "EmailAddressRequest13bd280 size");
 
 bnet::AsyncOperationProxy Function1322e50(Service_12e8b90* a_service, const EmailCallback& a_callback);  // compared: 0x1322e50

@@ -18,7 +18,7 @@
 bnet::UniquePtr<ServiceResponse> ResponseHandler139d820::ReadResponse(bnet::HttpResponse* a_http)
 {
     CopyStatus(a_http);
-    const std::uint64_t serviceError = GetServiceError_13406c0(a_http->unk0C, a_http->unk10, a_http->unk1E30);
+    const std::uint64_t serviceError = Function13406c0(a_http->unk0C, a_http->unk10, a_http->unk1E30);
     if (a_http->Function13e0e90()) {
         return FailWith(serviceError);
     }

@@ -17,15 +17,14 @@ bool Function13ce1a0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key
                      Records13ce1a0* a_out, bool a_quietMissing, bool a_quietType)
 {
     Items13ce1a0 items;
-    const int result = Function139e5c0(static_cast<const ConfigNode*>(a_reader->doc), a_key,
-                                       reinterpret_cast<FixedVector<const ConfigNode*, 1>&>(items));
+    const int result = Function139e5c0(static_cast<const ConfigNode*>(a_reader->doc), a_key, items);
     if (result == 0) {
         if (items.size > a_out->Capacity()) {
             a_out->heap.reserve(items.size);
         }
         for (const std::uint64_t& item : items) {
             Append_13d0740(a_out);
-            a_convert(item, reinterpret_cast<Element13ced80*>(reinterpret_cast<Obj13d06f0*>(a_out)->Function13d06f0()), a_reader->errState, a_reader->errBuf);
+            a_convert(item, Back_13d06f0(a_out), a_reader->errState, a_reader->errBuf);
             if (a_reader->errState->code != 0) {
                 return false;
             }

@@ -14,20 +14,20 @@
 bnet::AsyncOperationProxy Function12e2ad0(Service_12e8b90* a_service, const CuratedListInfo& a_params, const CuratedListCallback& a_callback)
 {
     if (!IsReady_12fce70()) {
-        return FailRequest_12da8c0(kNotReady, a_callback.Clone());
+        return FailRequest(kNotReady, a_callback.Clone());
     }
 
     bnet::UniquePtr<CuratedListCallback> callback = CloneForService(a_callback, a_service);
     const std::shared_ptr<Session> session = FindSession_13050d0(a_service);
     if (!Function1305bc0(session)) {
-        return FailRequest_12da8c0(kNoSession, std::move(callback));
+        return FailRequest(kNoSession, std::move(callback));
     }
 
     const std::uint64_t result = CheckPlatforms_12e9ed0(a_params.ids);
     if (result != 0) {
-        return FailRequest_12da8c0(result, std::move(callback));
+        return FailRequest(result, std::move(callback));
     }
 
     return GetContext_12fc5f0()->client->Submit_13485b0(
-        MakeUnique<CuratedListRequest13599a0>(&DeleteRequest_12d7280, session, a_params, std::move(callback)));
+        MakeUnique<Request13599a0>(&DeleteRequest_12d7280, session, a_params, std::move(callback)));
 }
