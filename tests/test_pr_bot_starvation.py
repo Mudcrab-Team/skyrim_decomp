@@ -73,9 +73,33 @@ class FifoQueueTests(unittest.TestCase):
         self.assertEqual([pr_bot.pr_file_limit({'max_pr_files': v}, 2) for v in ('50', '0', '', 'many', None)],
                          [50, None, 300, 300, 300])
 
-    def taken(self, rows):
+    def test_a_priority_pr_a_maintainer_labelled_takes_its_own_slot_at_the_claim_limit(self):
+        def labelled(number, login):
+            return _pr(number, login) | {'labels': [{'name': pr_bot.PRIORITY_LABEL}]}
+        rows = [_pr(1, 'alice'), _pr(2, 'bob'), _pr(3, 'carol'), labelled(9, 'owner')]
+        self.assertEqual(self.taken(rows, {9: ['owner']}, full=True), ([9], 0))
+        # a contributor's label, or one a contributor put back, changes nothing; nor does it make an owner PR pollable
+        for by in (['alice'], ['owner', 'alice']):
+            self.assertEqual(self.taken(rows, {9: by}), ([1, 2], 2))
+        rows[-1] = labelled(9, 'dave')
+        self.assertEqual(self.taken(rows, {9: ['owner']}), ([1, 2, 9], 1))
+        rows[-1] = labelled(9, 'bot')  # the operator's own PR is left to other bots
+        self.assertEqual(self.taken(rows, {9: ['owner']}), ([1, 2], 1))
+
+    def taken(self, rows, labelled=None, full=False):
         """The PRs one poll round starts, and how many it found no slot for."""
         release, calls = threading.Event(), []
+
+        def take(number, over_cap=False):
+            if full and not over_cap:  # the operator holds as many claims as allowed
+                raise pr_bot.pr_claims.ClaimLimit('limit')
+
+        def gh_json(*args, **_kw):
+            if args[0] != 'api':
+                return [dict(row) for row in rows]
+            number = int(args[3].split('/issues/')[1].split('/')[0])
+            return [[{'event': 'labeled', 'label': {'name': pr_bot.PRIORITY_LABEL}, 'actor': {'login': who}}
+                     for who in labelled[number]]]
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             (work / 'state').mkdir()
@@ -88,8 +112,8 @@ class FifoQueueTests(unittest.TestCase):
                 leak_policy='p',
                 demand=[0],
                 config={'compare_timeout': 60, 'model_timeout': 60, 'max_functions': 10},
-                pr_claims=SimpleNamespace(take=lambda _n: None),
-                gh_json=lambda *_a, **_kw: list(rows),
+                pr_claims=SimpleNamespace(take=take),
+                gh_json=gh_json,
                 notice_repair=lambda _pr, _state: None,
                 forget_other_heads=lambda _prs: None,
                 already_rejected=lambda _pr: False,

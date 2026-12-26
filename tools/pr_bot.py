@@ -120,6 +120,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = repo_slug.current_slug()
 # A maintainer PR outside the automatic lanes needs this label.
 OPT_IN_LABEL = 'bot-process'
+PRIORITY_LABEL = 'bot-priority'  # counts only when a maintainer added it (`mark_priority`)
 SHA = re.compile(r'[0-9a-f]{40}')
 SCOPE_PREFIX = 'reconstruction/'
 NOTES_DIR = cookbook_notes.NOTES_DIR
@@ -10833,10 +10834,32 @@ def pollable(prs, maintainers, *, include_inactive=False):
         if pr['isDraft'] or pr['baseRefName'] != 'main':
             return include_inactive
         return (not is_maintainer(pr, maintainers)
+                or is_priority(pr)
                 or any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
 
     return [pr for pr in prs if eligible(pr)]
+
+
+def is_priority(pr):
+    return bool(pr.get('priority')) and any(label.get('name') == PRIORITY_LABEL for label in pr.get('labels') or [])
+
+
+def mark_priority(bot, prs, known):
+    """Tag the open PRs whose PRIORITY_LABEL was last added by a maintainer. Anyone with triage access can add a
+    label, so its presence alone says nothing. The events are read again only after the PR changed."""
+    for pr in prs:
+        if (pr['baseRefName'] != 'main' or pr['isDraft']
+                or not any(label.get('name') == PRIORITY_LABEL for label in pr.get('labels') or [])):
+            continue
+        key = (pr['number'], pr.get('updatedAt'))
+        if key not in known:
+            pages = bot.gh_json('api', '--paginate', '--slurp',
+                                f'repos/{REPOSITORY}/issues/{pr["number"]}/events?per_page=100', timeout=30)
+            by = [pr_claims.login(row.get('actor')) for page in pages for row in page
+                  if row['event'] == 'labeled' and row['label']['name'] == PRIORITY_LABEL]
+            known[key] = bool(by) and by[-1] in bot.maintainers
+        pr['priority'] = known[key]
 
 
 def own_pr(bot, pr):
@@ -12007,6 +12030,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     early_slot = bot.for_slot('early')
     early_slot.early_only = True
     early_slots.put(early_slot)
+    # A priority PR waits for no compile slot: it has one of its own.
+    priority_slots = queue.Queue()
+    priority_slots.put(bot.for_slot('priority'))
+    priority_known = {}  # (number, updatedAt) -> whether a maintainer added PRIORITY_LABEL
     refilled = None
     retried = None
     swept = None
@@ -12028,8 +12055,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
     )
-    pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool, early_pool = executors
+    (pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool, early_pool,
+     priority_pool) = executors
     forced_restart = False
     ending = 'its loop finished'  # for the board: why this process ends
     dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
@@ -12160,6 +12189,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 continue
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
+                mark_priority(bot, prs, priority_known)
                 candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
                 candidates = [pr for pr in candidates if not own_pr(bot, pr)]
                 leak_policy = bot.leak_policy
@@ -12216,6 +12246,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 candidates.sort(key=lambda pr: (pr['number'] not in faults, pr['number'] not in waiting_prs,
                                                 pr['number'] not in late,
                                                 last_turn.get((pr['number'], pr['headRefOid']), 0)))
+            candidates.sort(key=lambda pr: not is_priority(pr))
 
             def held_by_fault(number):
                 """True while a PR on a fault waits for its next try. One whose retry runs leaves the free places
@@ -12274,23 +12305,26 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 fast_lanes[number] = recheck_pool
                                 rechecks += 1
                             continue
-                        if at_once is not None:
+                        # A priority PR passes the fault hold, the PR and claim limits and the size limit.
+                        priority = is_priority(pr)
+                        if at_once is not None and not priority:
                             if held_by_fault(number):
                                 held_up.append(number)
                                 continue
-                            running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool)}
+                            running = {n for n in inflight
+                                       if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool, priority_pool)}
                             if (number not in waiting_prs | set(faults)
                                     and len(running | waiting_prs) >= at_once + WAITING_PRS
                                     and not merge_ready(state, pr, bot.maintainers)):
                                 queued.append(pr)
                                 continue
-                        if at_claim_limit and not holds_claim(bot, pr):
+                        if at_claim_limit and not priority and not holds_claim(bot, pr):
                             waiting_for_claim.append(number)
                             continue
                         # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
-                        if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        if not priority and not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
                             continue
-                        if (at_once is not None and len(running) >= at_once
+                        if (at_once is not None and not priority and len(running) >= at_once
                                 and not merge_ready(state, pr, bot.maintainers)):
                             queued.append(pr)
                             if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
@@ -12300,6 +12334,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             executor, lane = conflict_pool, conflict_slots
                         elif merge_ready(state, pr, bot.maintainers):
                             executor, lane = merge_pool, merge_slots
+                        elif priority:
+                            executor, lane = priority_pool, priority_slots
                         elif slot_free(len(on_pool), workers):
                             executor, lane = pool, slots
                         else:
@@ -12329,6 +12365,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             continue
                         if refill and (now_fn() >= cutoff or not can_start(refill)):
                             break
+                        over = {'over_cap': True} if priority else {}
                         if bot.pr_claims is None:
                             acquired = None
                             if refill:
@@ -12338,9 +12375,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 pr = dict(live, listed_at=time.time())
                         elif refill:
                             check = functools.partial(check_queued, bot, pr)
-                            acquired = bot.pr_claims.take(number, check_pull=check)
+                            acquired = bot.pr_claims.take(number, check_pull=check, **over)
                         else:
-                            acquired = bot.pr_claims.take(number)
+                            acquired = bot.pr_claims.take(number, **over)
                         if not can_start(refill):
                             break
                         inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
