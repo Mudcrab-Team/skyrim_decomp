@@ -1825,6 +1825,28 @@ class FollowUpTests(Base):
             self.assertEqual(contrib.fold_case_includes([exact], root, ['reconstruction/forms/X.h'], []), [exact])
         self.assertFalse(contrib.same_file(exact, other / 'X.h'))
 
+    def test_case_folded_include_on_linux_accepts_nonexistent_lower_case_closure_path(self):
+        root = self.tmp / 'Projects' / 'repo'
+        (root / 'reconstruction/forms').mkdir(parents=True)
+        (root / 'reconstruction/forms/X.h').write_text('// closure file\n')
+        lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/X.h')
+        if os.path.lexists(lowered):
+            self.skipTest('case-insensitive file system: lowered path exists')
+        repo_files = []
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            rest = contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], repo_files)
+        self.assertEqual(rest, [])
+        self.assertEqual(repo_files, ['reconstruction/forms/X.h'])
+        # Still rejected on darwin when samefile fails, and when the closure file itself is missing.
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'darwin'):
+            self.assertEqual(contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], []), [lowered])
+        missing_lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/Missing.h')
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            self.assertEqual(
+                contrib.fold_case_includes([missing_lowered], root, ['reconstruction/forms/Missing.h'], []),
+                [missing_lowered],
+            )
+
     def test_manifest_hash_mismatch_stops_before_any_licence_or_download(self):
         pins = contrib.recipe_constants(ROOT)
         work = self.private / 'toolchain-work' / 'msvc-wine' / '.git'

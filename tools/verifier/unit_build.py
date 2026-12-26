@@ -706,7 +706,7 @@ def run(args):
     else:
         toolchain = Path(wrapper['BASE'][2:].replace('\\', '/'))
         repo_files, tool_count, outside = classify_includes(opened, source_dir, toolchain)
-        if outside and sys.platform == 'darwin':
+        if outside and sys.platform in ('darwin', 'linux'):
             repo_files, outside = fold_case_includes(outside, source_dir, closure, repo_files)
             folded, outside = fold_case_toolchain(outside, source_dir, toolchain)
             tool_count += folded
