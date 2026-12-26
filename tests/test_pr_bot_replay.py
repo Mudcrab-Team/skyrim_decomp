@@ -1444,6 +1444,11 @@ class BrokenIncludeTests(Replay):
             self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
         self.assertIsNone(pr_bot.include_rejection(fault, other))
         self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+        self.assertIn('includes do not resolve', pr_bot.include_rejection(fault, includer))
+        refused = ValueError('reconstruction/a/Main.h: __COUNTER__; the translation unit cannot be derived')
+        said = pr_bot.include_rejection(refused, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertNotIn('include', said)
 
 
 class RejectedHeadTests(Replay):

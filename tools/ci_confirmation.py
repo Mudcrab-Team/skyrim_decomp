@@ -26,7 +26,8 @@ CI_HOST = dict(host_id='github-windows-native', machine='github-hosted-windows',
 TOOLS = (WORKFLOW, 'tools/ci_confirm_batch.py', 'tools/ci_confirmation.py',
          'tools/ci_toolchain.py', 'tools/ci_hash_check.py', 'tools/lint_reconstruction.py',
          'tools/target_hashes.py', 'tools/pecoff.py', 'tools/contrib.py', 'tools/source_digest.py',
-         'tools/verifier/unit_build.py', 'tools/compare_internal.py', 'tools/compare_runtime.py')
+         'tools/verifier/unit_build.py', 'tools/compare_internal.py', 'tools/compare_runtime.py',
+         'tools/rva_headers.py')
 
 
 def sha(blob):
