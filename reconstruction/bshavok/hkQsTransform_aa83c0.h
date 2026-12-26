@@ -4,7 +4,7 @@
 // hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hasScale, hasSkew, unk32, DecomposeMatrix, Set: GUESS(low); offsets and sizes are from the listing
-// MatrixParts: GUESS(low) STANDIN; only what these functions need is declared
+// hkMatrix4, MatrixParts: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>

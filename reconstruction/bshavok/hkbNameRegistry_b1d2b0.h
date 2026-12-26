@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NameArray, _data, _size, _capacityAndFlags, hkbNameRegistry, Add, Find, names, numUnk: GUESS(low); offsets and sizes are from the listing
+// hkStringPtrView: GUESS(low) STANDIN; hkStringPtr with the constructors that its declaration in hkReferencedObject_aac9a0.h leaves out
+// text, NameArray, _data, _size, _capacityAndFlags, hkbNameRegistry, Add, Find, names, numUnk: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
