@@ -12,6 +12,7 @@
 
 #include "bshavok/OwnedHeapArray_b8d9d0.h"
 
+// The class ArrayOwner_b8d9d0 is an object that owns three arrays.
 class __declspec(novtable) ArrayOwner_b8d9d0 : public hkReferencedObjectInlineView
 {
 public:
