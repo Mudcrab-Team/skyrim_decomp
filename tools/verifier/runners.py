@@ -992,7 +992,8 @@ def for_toolset(config, host, toolset, probe_fn=None):
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
     raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
-                      f'(runners.json "toolchains" on a local or ssh host; tools/verifier/setup_toolchain_u2.sh)')
+                      f'(install it with tools/contrib.py setup --toolchain {toolset} and name its folder in "toolchains" '
+                      'of a local or ssh host in runners.json; docs/pr-bot-service.md)')
 
 
 def for_attempt(config=None, report=None, toolset=None):

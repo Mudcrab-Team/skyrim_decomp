@@ -694,6 +694,51 @@ class ClaimHold(SelfReviewHold):
         self.text = text
 
 
+class NoToolchain(Exception):
+    """A unit of the PR names a compiler that no runner host of this bot has: the PR is left to other bots.
+
+    Not a `Stop`: it is no fault of the bot, the PR or its author, so it is never counted or said on the PR."""
+
+    def __init__(self, toolsets_):
+        self.toolsets = sorted(toolsets_)
+        super().__init__(toolchain_text(self.toolsets))
+
+
+# The wording of `runners.for_toolset`'s refusal, as an attempt's error carries it.
+NO_TOOLCHAIN = re.compile(r'no configured runner host has a toolchain for compiler (\d+(?:\.\d+)+)')
+
+
+def toolchain_text(toolsets_):
+    """What the operator of a bot without these compilers installs to take their PRs."""
+    import contrib
+    steps = []
+    for tid in toolsets_:
+        info = contrib.SECOND_TOOLCHAINS.get(tid)
+        if info:
+            steps.append(f'`tools/contrib.py setup --toolchain {info["alias"]} {info["flag"]}`')
+    how = f' Run {" and ".join(steps)}, after a person has read the licence, then name' if steps else ' Name'
+    return (f'no runner host here has a toolchain for compiler {", ".join(toolsets_)}.{how} the folder under '
+            '"toolchains" in the runners config (docs/pr-bot-service.md)')
+
+
+def lacking_toolchains(wanted):
+    """The compilers of `wanted` that no host of the runners config has; none when there is no config to judge by."""
+    from verifier import runners
+    try:
+        config = runners.load()
+    except runners.RunnerError:
+        return set()  # a broken config is told by the compare itself
+    if not config:
+        return set()
+    return {tid for tid in wanted if not any(runners.supports(h, tid) for h in config['hosts'].values())}
+
+
+def awaits_toolchain(state):
+    """True while this bot leaves the head alone for a compiler that is still not installed."""
+    wanted = state.get('no_toolchain')
+    return bool(wanted and lacking_toolchains(wanted))
+
+
 def claim_first_hold_text(problems):
     """The sticky for a PR that did not claim first."""
     lines = '\n'.join(f'- {p}' for p in problems)
@@ -7836,6 +7881,43 @@ class Bot:
             raise
         except SelfReviewHold as exc:
             return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
+        except NoToolchain as exc:
+            return self.leave_for_toolchain(pr, exc)
+        except HostFailure as exc:
+            # A compile that `check_toolchains` did not see coming (a unit on main, a conflict merge).
+            lacking = lacking_toolchains(set(NO_TOOLCHAIN.findall(str(exc))))
+            if not lacking:
+                raise
+            return self.leave_for_toolchain(pr, NoToolchain(lacking))
+
+    def leave_for_toolchain(self, pr, exc):
+        """Give up a head this machine cannot compile: no comment, no failure count, no hold on other PRs."""
+        number, head = pr['number'], pr['headRefOid']
+        state = State(self.state_dir, number, head)
+        summary = dict(pr=number, head=head, blocked='no-toolchain', error=str(exc), merge=False, verdicts={})
+        state.set('no_toolchain', exc.toolsets)
+        state.set('summary', summary)
+        # An earlier try may have counted the missing compiler as a fault.
+        state.drop('failure')
+        state.drop('bot_error')
+        print(f'{stamp()} pr {number}: left to other bots: {exc}', flush=True)
+        if self.pr_claims is not None and not self.dry_run:
+            self.pr_claims.release(number, missing_ok=True)
+        return summary
+
+    def check_toolchains(self, head, units):
+        """Raise NoToolchain before the compare when a unit's recipe names a compiler no runner host has."""
+        from verifier import toolsets
+        lacking = lacking_toolchains({path.stem for path in (self.tree / toolsets.PIN_DIR).glob('*.sha256')})
+        if not lacking:
+            return
+        found = set()
+        for cpp in units:
+            recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
+            if recipe:
+                found.add(toolsets.toolset_of_recipe(self.tree, recipe))
+        if found & lacking:
+            raise NoToolchain(found & lacking)
 
     def early_probe(self, pr):
         """Why this head cannot be accepted as it is, from the checks that need no compile and no review; None when
@@ -8255,6 +8337,8 @@ class Bot:
             return self.finish(pr, state, decision, started, leak_codes=grep[1])
 
         tag = f'{number}-{head[:8]}'
+        if not self.dry_run and state.get('host2' + sfx) is None:
+            self.check_toolchains(head, check_units)
 
         mac_done = threading.Event()
 
@@ -11754,7 +11838,7 @@ def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads
         # Next in line, but holding nothing: a new head that cannot start must not stop the others.
         overdue = not held and state.get('blocked') != 'bot-error' and (
             pushed or bool((state.get('failure') or {}).get('waiting')))
-        if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state)
+        if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state) or awaits_toolchain(state)
                 or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer) or bot.already_rejected(pr)
                 or any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
                        for who in pr.get('assignees') or [])):
@@ -12541,7 +12625,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         is_newer = getattr(bot, 'code_is_newer', None)
                         number = pr['number']
                         if (number in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
+                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr) or awaits_toolchain(state)):
                             continue
                         if ledger.get('next', 0) > now and not bot.answered(pr, ledger):
                             # A begun retry that comes due during the rest still goes first.
