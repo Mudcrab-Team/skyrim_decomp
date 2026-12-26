@@ -4,8 +4,8 @@
     python3 tools/pr_bot.py pr NUMBER [--dry-run] [--head SHA] [--base SHA] [--host1 check-run|assume-pass]
     python3 tools/pr_bot.py --poll [--interval 60]     # launchd entry point
 
-The poll skips PRs opened under the owner's account unless they carry the `bot-process` label, change only
-reconstruction/, or change reconstruction/ plus the match records they carry (the carried-records lane).
+The poll skips PRs opened under the owner's account unless they carry the `bot-process` label, carry
+`bot-priority` (added by a maintainer), change only reconstruction/, or change reconstruction/ plus the match records they carry (the carried-records lane).
 
 A function is `matched` only if host 1 (the PR's `hash` check run) and host 2 (the Mac Wine
 compare of the changed units) both byte-match and the single review approves it. A leakgrep hit,
@@ -5949,7 +5949,7 @@ class Bot:
         A retry takes whichever slot is free. Dropping the cached verdict because the report files are in another
         slot's tree repeated a compare of hundreds of units that had already finished.
         """
-        for index in (*range(MAX_POOL_SIZE), 'merge', 'maint', 'conflict'):
+        for index in (*TASK_TREES, 'maint', 'conflict'):
             donor = self.for_slot(index)
             if donor.tree == self.tree or not donor.reports_present(tag, verdicts):
                 continue
@@ -9524,7 +9524,7 @@ class Bot:
         """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
         that broke off has fewer of them and is left out."""
         found = {}
-        for index in (*range(MAX_POOL_SIZE), 'merge'):
+        for index in TASK_TREES:
             slot = self.for_slot(index)
             found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
         return [slot for slot, count in found.items() if count and count == max(found.values())]
@@ -11126,6 +11126,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 POOL_SIZE = 3
 MAX_POOL_SIZE = 6  # the most that SR_PRS_AT_ONCE may ask for; trees of slots up to here are searched for finished work
+TASK_TREES = (*range(MAX_POOL_SIZE), 'merge', 'priority')  # the slots whose trees can hold a PR's comparator tasks
 # How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
 # The bot holds a claim on each, so this also bounds its claims.
 WAITING_PRS = 2
@@ -12032,7 +12033,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     early_slots.put(early_slot)
     # A priority PR waits for no compile slot: it has one of its own.
     priority_slots = queue.Queue()
-    priority_slots.put(bot.for_slot('priority'))
+    priority_slot = bot.for_slot('priority')
+    priority_slot.demand = [0]  # nobody waits for this slot, so its PR does not yield it
+    priority_slots.put(priority_slot)
     priority_known = {}  # (number, updatedAt) -> whether a maintainer added PRIORITY_LABEL
     refilled = None
     retried = None
@@ -12305,7 +12308,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 fast_lanes[number] = recheck_pool
                                 rechecks += 1
                             continue
-                        # A priority PR passes the fault hold, the PR and claim limits and the size limit.
+                        # A priority PR passes the fault hold, the PR bound and the size limit, and takes its claim over the cap.
                         priority = is_priority(pr)
                         if at_once is not None and not priority:
                             if held_by_fault(number):
@@ -12318,7 +12321,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                     and not merge_ready(state, pr, bot.maintainers)):
                                 queued.append(pr)
                                 continue
-                        if at_claim_limit and not priority and not holds_claim(bot, pr):
+                        if at_claim_limit and not holds_claim(bot, pr):  # priority PRs sort first, before any refusal
                             waiting_for_claim.append(number)
                             continue
                         # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
@@ -12334,7 +12337,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             executor, lane = conflict_pool, conflict_slots
                         elif merge_ready(state, pr, bot.maintainers):
                             executor, lane = merge_pool, merge_slots
-                        elif priority:
+                        elif priority and priority_pool not in fast_lanes.values():
                             executor, lane = priority_pool, priority_slots
                         elif slot_free(len(on_pool), workers):
                             executor, lane = pool, slots
