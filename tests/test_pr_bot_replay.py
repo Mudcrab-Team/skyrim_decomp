@@ -2057,6 +2057,71 @@ class OldBaseTests(Replay):
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
 
+    def main_got_a_companion(self, seen=(0x1000,), **ci):
+        """Main accepted 0x2000 after the branch, in a unit the PR's change reaches; CI's run has rows for `seen`."""
+        self.w.move_main({unit_path(0x2000): unit(0x2000)})
+        self.bot.precheck = lambda *args, **kw: {}
+        self.bot.affected_accepted = lambda units, files, functions: ({unit_path(0x2000): [0x2000]}, [0x2000])
+
+        def host1(number, head, functions, state, *rest):
+            state.set('ci', {'map': {str(r): 'pass' for r in seen}, 'rows': {}, **ci})
+            return {r: 'pass' if r in seen else 'fail' for r in functions}
+        self.bot.host1 = host1
+
+    def test_a_function_main_got_after_the_branch_is_no_mismatch(self):
+        self.main_got_a_companion()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([], []))
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+
+    def test_a_ci_run_that_ends_during_the_compare_is_looked_at_before_the_review(self):
+        self.main_got_a_companion()
+        self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
+        finished, compared = self.bot.host1, threading.Event()
+        compare = self.bot.mac_compare
+
+        def host1(*args):
+            self.assertTrue(compared.wait(30))
+            return finished(*args)
+
+        def mac_compare(*args):
+            try:
+                return compare(*args)
+            finally:
+                compared.set()
+        self.bot.host1, self.bot.mac_compare = host1, mac_compare
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([(7, self.old[:8])], []))
+
+    def test_the_author_is_told_to_merge_main_when_the_bot_cannot(self):
+        self.main_got_a_companion()
+        with mock.patch.object(self.bot, 'merge_newer_main', return_value=None):
+            self.run_pr()
+        decision = self.w.state(self.bot, 7).get('decision')
+        self.assertEqual((decision['blocked'], self.branch(), self.merged(7)), ('companion', self.old, False))
+        said = self.w.sticky(7)[-1]
+        self.assertIn('0x2000: The CI hash check of this head has no result for it, which is no mismatch', said)
+        self.assertNotIn('did not byte-match on', said)
+        self.assertIn('| `needs_review` | 0x2000 |', said)
+
+    def test_only_a_missing_row_of_a_unit_the_branch_lacks_counts(self):
+        def unseen(units, head=self.old, **state):
+            self.w.state(self.bot, 7).set('ci', state)
+            return self.bot.units_ci_never_saw(head, self.w.state(self.bot, 7), units)
+        self.main_got_a_companion()
+        with contextlib.suppress(pr_bot.HeadMoved), mock.patch.object(self.bot, 'merge_newer_main'):
+            self.run_pr()  # leaves the bot's tree with the PR on top of today's main
+        new, own = {unit_path(0x2000): [0x2000]}, {unit_path(0x1000): [0x1000]}
+        self.assertEqual(unseen({**new, **own}, map={'1': 'pass'}), [unit_path(0x2000)])
+        self.assertEqual(unseen(own, map={'1': 'pass'}), [], 'the branch has it: the run left it out for another reason')
+        self.assertEqual(unseen(new, map={'8192': 'fail'}), [], 'a mismatch the run did find')
+        self.assertEqual(unseen(new, map={}), [], 'no result at all')
+        self.assertEqual(unseen(new, map={'1': 'pass'}, skipped=True), [], 'the run compiled nothing on purpose')
+        self.assertEqual(unseen(new, head='0' * 40, map={'1': 'pass'}), [], 'the head cannot be read')
+
     def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
         self.ci_compiled()
         self.run_pr()
