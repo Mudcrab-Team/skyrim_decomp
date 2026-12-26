@@ -6,4 +6,4 @@
 // Adapted bodies: none.
 #include "FreeFunction_cc920.h"
 
-void* g_value20c07e8 = g_value20be210;
+const hkClassEnum* g_value20c07e8 = g_value20be210;
