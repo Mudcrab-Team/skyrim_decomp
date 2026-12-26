@@ -884,6 +884,7 @@ namespace BSScript
         }
 
         ~NativeFunction10() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
@@ -930,6 +931,7 @@ namespace BSScript
         }
 
         ~NativeFunction11() override;
+        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const override;
 
         void* callback;  // 50
     };
