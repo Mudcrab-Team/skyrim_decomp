@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x4529c0 ObjectListStorage_4529c0::ConstructItems
-// CI hash: 0x4529c0 ?ConstructItems@ObjectListStorage_4529c0@@QEAAXIIAEBVObjectListItem@@@Z
+// CI hash: 0x4529c0 ?ConstructItems@ObjectListStorage_4529c0@@QEAAXIIAEBVObjectListItem_4529c0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_f_o2.cpp:884
 // Adapted bodies: ObjectListStorage_4529c0::ConstructItems.
 #include "ObjectListStorage_4529c0.h"
