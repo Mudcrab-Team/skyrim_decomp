@@ -1,7 +1,9 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through GHashSetBase.h and HeapString.h, labelled there; the pinned image listing).
 // Code origin: adapted from 0xd83840 (reconstruction/thirdparty/scaleform/HashTypes_d83840.cpp): original stand-in types from the pinned image listing; the tables themselves are adapted in GHashSetBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_e573a0, Table: STANDIN GUESS(low); the game's own names for these types are not known
+// AutoHashAllocator, GFixedSizeHash, GHash, ValueType: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// HeapString: from thirdparty/scaleform/HeapString.h, labelled there
 #pragma once
 
 #include <cstdint>

@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations, sibling names and sibling resemblances through the included header).
-// Code origin: original reconstruction from the pinned image listing; the copy is the template's in BSTArray_ce0a20.h, the task adapted from this project's reconstruction of 0xa77660 (unmapped/support/FreeFunction_a77660.cpp).
+// Source exposure: mixed (the pinned image listing; community declarations, sibling names and sibling resemblances through BSTArray_ce0a20.h, labelled there).
+// Code origin: original stand-in element types from the pinned image listing; the copy is the template's in BSTArray_ce0a20.h, adapted following this project's reconstruction of 0xa77660 (unmapped/support/FreeFunction_a77660.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Element_11e7a20, Element_1574b70, Element_12c1b50, unk000, unk00, unk04, unk08, unk10, unk18, unk20, unk28: GUESS(low); stand-ins, the element types are not known
-// Element_4f3370: STANDIN GUESS(low); its assignment at 0x11b6ae0 is the one main declares as BSPathingLocation::operator= in skyrim/ai/combat/CombatPath.h. That header declares its own BSTArray and cannot be included beside BSTArray_ce0a20.h
+// Element_4f3370: STANDIN GUESS(low); its assignment at 0x11b6ae0 is the one main declares as BSPathingLocation::operator= in skyrim/ai/combat/CombatPath.h. That header brings in another declaration of BSTArray (through CombatController.h) and cannot be included beside BSTArray_ce0a20.h
 // a_other, a_size, a_item: GUESS(low)
-// BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, CopyTo, SetSize, Add: from the included header, labelled there
+// BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, CopyTo, SetSize, Add: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,7 @@
 
 #include "BSTArray_ce0a20.h"
 
-// An element of 48 bytes, presumably a BSPathingLocation; only its size and its assignment are seen here.
+// An element that is presumably a BSPathingLocation; only its size and its assignment are seen here.
 struct Element_4f3370
 {
     Element_4f3370& operator=(const Element_4f3370& a_other);  // callee at 0x11b6ae0, declared only
@@ -26,7 +26,7 @@ struct Element_4f3370
 };
 static_assert(sizeof(Element_4f3370) == 0x30, "Element_4f3370 size");
 
-// An element of 12 bytes: two numbers of four bytes and one of two.
+// An element of two 32-bit numbers and one 16-bit number.
 struct Element_11e7a20
 {
     // Copies the members one by one.
@@ -62,7 +62,7 @@ struct Element_1574b70
 };
 static_assert(sizeof(Element_1574b70) == 0xC, "Element_1574b70 size");
 
-// An element of 680 bytes; only its size and its assignment is seen here.
+// A large element; only its size and its assignment are seen here.
 struct Element_12c1b50
 {
     Element_12c1b50& operator=(const Element_12c1b50& a_other);  // callee at 0x125f640, declared only

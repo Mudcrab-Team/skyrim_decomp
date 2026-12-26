@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included header).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers GFxPlaceObjectUnpackedData_dde680.h, GASPrototypeBase.h and StringDHcfcc30.h, labelled there).
 // Code origin: adapted from 0xd874f0 (reconstruction/thirdparty/scaleform/GASLoadVarsProto_d874f0.cpp), the constructor of another prototype object; the members come from the pinned image listing. No Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
-// GASTextFormatProto, TextFormatObjectdc8610, CharacterSettingsdc8610, ParagraphSettingsdc8610, OpaqueColordc8610: GUESS(low) STANDIN
+// GASTextFormatProto: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// TextFormatObjectdc8610, CharacterSettingsdc8610, ParagraphSettingsdc8610, OpaqueColordc8610: GUESS(low) STANDIN
 // GColor, colorData, raw: from GFxPlaceObjectUnpackedData_dde680.h, labelled there
-// refCount, unk08, unk18, unk28, unk30, color, unk3c, unk40, unk42, unk10, g_functions1a37168, a_context, a_prototype, a_constructor, a_heap: GUESS(low)
+// refCount, unk08, unk18, unk28, unk30, color, unk3c, unk40, unk42, unk10, g_functions1a37168, a_context, a_prototype, a_constructor, a_heap, unk68, unkB0: GUESS(low)
+// GASObject, GASObjectInterface, Set__proto__, GASStringContext, globalContext, heap, GMemoryHeap, FunctionRef, NameFunction, MemberFlags, kReadOnly, ScriptPrototype, AddFunctionsd13360: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
 // StringDHcfcc30: from unmapped/support/StringDHcfcc30.h, labelled there
 #pragma once
 
@@ -11,7 +13,7 @@
 #include <cstdint>
 
 #include "GFxPlaceObjectUnpackedData_dde680.h"
-#include "ScriptClassSetup.h"
+#include "GASPrototypeBase.h"
 #include "unmapped/support/StringDHcfcc30.h"
 
 // The functions of the prototype object.
@@ -20,6 +22,7 @@ extern const NameFunction g_functions1a37168[];
 // main's GColor with a start value: black and opaque (presumably; the top byte is the alpha channel).
 struct OpaqueColordc8610 : GColor
 {
+    // Sets the start value.
     OpaqueColordc8610() { colorData.raw = 0xFF000000; }
 };
 

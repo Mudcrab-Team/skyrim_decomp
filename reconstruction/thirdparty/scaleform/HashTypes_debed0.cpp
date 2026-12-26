@@ -7,12 +7,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_debed0.h"
 
-// Emission helper, not compared: it makes the compiler write the grow function of this table, which gives the table
-// room for a number of entries and moves every value over.
+// Emission helper, not compared: it makes the compiler write the compared function of this table.
 template void HashTypes_debed0::Table::Container::BaseType::Add(
     void*, const HashTypes_debed0::Table::Container::ValueType::NodeRef&, UPInt);
 
 // Emission helper, not compared: this second caller makes the compiler write the base set's Clear as a function of its
-// own, which the compared grow function calls. In the image the grow function calls 0xde8370 there
-// (GHashSetBase_de8370.cpp).
+// own, which the compared grow function calls. In the image the grow function calls 0xde8370 there (not compared here).
 template void HashTypes_debed0::Table::Clear();
