@@ -8,7 +8,8 @@
 // lastPosition, lastFrameSpringVelocity, dampeningOffset, firstPersonCameraObj, firstPersonFOVControl, sittingRotation, currentPitchOffset, targetPitchOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, transitionFrom, transitionTo, horseRefHandle, horseCurrentDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading, BSTSmartPointer, get, NiMatrix3, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declarations
-// BSTPoint2, BSTPoint3, x, y, z: GUESS(low) STANDIN; plain forms of the community templates in BSTPoint.h
+// BSTPoint2, BSTPoint3: GUESS(low) STANDIN; plain forms of the community templates in BSTPoint.h
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::SetState: CRASHLOGGER_PDB(59818@2026.10.24)
 // ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458: from ThirdPersonState_8fd210.h, labelled there
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h; BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
