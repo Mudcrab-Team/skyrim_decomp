@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingGoalPolicyFindCover, CombatCoverSearch, coverSearch, GetGoalPosition, Finish: from skyrim/ai/combat/CombatPathingGoalPolicyFindCover.h, labelled there
 // CombatPathingGoalPolicyFindHideCover: from skyrim/ai/combat/CombatPathingGoalPolicyRetreat.h, labelled there
-// CombatNavmeshSearchT: from skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there
 // CombatPathingSearchPolicyStandard, NiPoint3, NiPointer: from skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there
 // Owner8141b0, Function8141b0, unk70, unk74, unk78, unk7C: from gamebryo/nimain/Owner8141b0.h, labelled there
 // SearchOf, a_search, a_position, search, kGoalState: GUESS(low)

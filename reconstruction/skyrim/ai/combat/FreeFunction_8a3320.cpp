@@ -2,6 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: FreeFunction_8a3320.h.
+// CombatNavmeshSearchT: from skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there
 // Adapted bodies: adapted from this project's reconstruction of 0x88c3c0; the body is the template's in CombatNavmeshSearchT.h.
 // 0x8a3320 CombatNavmeshSearchT<CombatPathingGoalPolicyFindHideCover, CombatPathingSearchPolicyStandard>::Finish
 // 0x8d2530 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>::Finish
