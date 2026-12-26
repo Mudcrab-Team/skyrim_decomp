@@ -1,16 +1,17 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent: declared and labelled in the included TESForm.h
-// TESContainer, ContainerObject: only class names, base chain, slot order and sizes are claimed.
+// BaseFormComponent: declared and labelled in the included BaseFormComponent.h
+// TESContainer, ContainerObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain, slot order and sizes are claimed.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "TESForm.h"
+#include "../forms/BaseFormComponent.h"
 
 
-// TESBoundObject: declared in the included TESForm.h; opaque here, only compared by pointer
+// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only compared by pointer
+class TESBoundObject;
 
 // ContainerObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only count and obj are read
 struct ContainerObject

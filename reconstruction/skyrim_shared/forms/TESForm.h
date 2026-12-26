@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
-// BaseFormComponent, TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: declared and labelled in the included BaseFormComponent.h
+// TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::InitializeData, ::AsReference2, ::SetAltered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other slot names 04 to 3A follow the NG header too and only the slot order matters here
 // TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::RecordFlags, ::ChangeFlags, kAltered, kPersistent, kTemporary, kFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -27,6 +28,8 @@
 #pragma once
 
 #include <cstdint>
+
+#include "../forms/BaseFormComponent.h"
 
 enum class FormType : std::uint8_t {
     None             = 0,
@@ -55,13 +58,6 @@ class BGSLocation;
 class InventoryChanges;
 struct DoorTeleportData;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();                            // 00
-    virtual void InitializeDataComponent() = 0;              // 01
-    virtual void ClearDataComponent() = 0;                   // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);    // 03
-};
 
 
 class Actor;
