@@ -10,10 +10,8 @@
 // FixedString: from bssystem/WebRequest_1353b50.h, labelled there
 // ReadResponse, PageRequest, CopyStatus, FailWith, SetResponseText, SetPage, response, error, page: from unmapped/support/ResponseHandler135d910.h, labelled there
 // bnet::HttpResponse, ServiceResponse, DeleteServiceResponse_1309e30, kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: from unmapped/support/ServiceResponse.h, labelled there
-// HttpResponse_GetData: from unmapped/support/FreeFunction_13e05f0.h, labelled there
-// Text1331110, text: from unmapped/support/Obj1331110.h, labelled there
-// gGlobalAllocFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: from unmapped/wrappers/JsonCallbackExtractors.h, labelled there
+// Text1331110, text, JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: GUESS(low) STANDIN; declared in the included headers
+// gGlobalAllocFn: GUESS(low); declared in the included FreeFunction_14261c0.h
 // a_http, serviceError, node, message: GUESS(low)
 // parseError: GUESS(low) STANDIN; a placeholder name
 #pragma once

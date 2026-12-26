@@ -37,7 +37,7 @@ bnet::UniquePtr<ServiceResponse> ResponseHandler1356e40::ReadResponse(bnet::Http
         return FailWith(kMissingMember);
     }
 
-    bnet::UniquePtr<IdReply> page(new (gGlobalAllocFn(sizeof(IdReply))) IdReply(), &DeleteIdReply_13568c0);
+    bnet::UniquePtr<ContentIdReply> page(new (gGlobalAllocFn(sizeof(ContentIdReply))) ContentIdReply(), &DeleteIdReply_13568c0);
     Text1331110             message;
     std::uint64_t           parseError;
     ParseIdReply_13ffa10(node, page.Get(), &parseError, &message);

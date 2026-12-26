@@ -3,13 +3,11 @@
 // Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // Adapted bodies: ResponseHandler1356e40::ReadResponse, from 0x135d910 (ResponseHandler135d910::ReadResponse).
 // ResponseHandler1356e40: GUESS(low) STANDIN; the tables of these requests carry no RTTI, and the class names in the logged texts are not used because requests share texts
-// IdReply, DeleteIdReply_13568c0, ParseIdReply_13ffa10, kMissingResponse_1af4440: from unmapped/support/IdReply.h, labelled there
+// ContentIdReply, DeleteIdReply_13568c0, ParseIdReply_13ffa10, kMissingResponse_1af4440: from unmapped/support/IdReply.h, labelled there
 // ReadResponse, PageRequest, CopyStatus, FailWith, SetResponseText, SetPage, response, error, page: from unmapped/support/ResponseHandler135d910.h, labelled there
 // bnet::HttpResponse, ServiceResponse, DeleteServiceResponse_1309e30, GetServiceError_133fbb0, kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: from unmapped/support/ServiceResponse.h, labelled there
-// HttpResponse_GetData: from unmapped/support/FreeFunction_13e05f0.h, labelled there
-// Text1331110, text: from unmapped/support/Obj1331110.h, labelled there
-// gGlobalAllocFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: from unmapped/wrappers/JsonCallbackExtractors.h, labelled there
+// Text1331110, text, JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: GUESS(low) STANDIN; declared in the included headers
+// gGlobalAllocFn: GUESS(low); declared in the included FreeFunction_14261c0.h
 // a_http, serviceError, node, message: GUESS(low)
 // parseError: GUESS(low) STANDIN; a placeholder name
 #pragma once
@@ -18,7 +16,7 @@
 #include "ResponseHandler135d910.h"
 
 // guess: asks the service for the id of a content.
-class ResponseHandler1356e40 : public PageRequest<IdReply>
+class ResponseHandler1356e40 : public PageRequest<ContentIdReply>
 {
 public:
     bnet::UniquePtr<ServiceResponse> ReadResponse(bnet::HttpResponse* a_http) override;  // compared: 0x1356e40

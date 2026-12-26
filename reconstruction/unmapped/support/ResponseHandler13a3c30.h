@@ -5,13 +5,11 @@
 // ResponseHandler13a3c30: GUESS(low) STANDIN; the tables of these requests carry no RTTI, and the class names in the logged texts are not used because requests share texts
 // kMissingResponse_1b021b0: GUESS(low) STANDIN
 // TransactionResult13a2f20, DeleteTransactionResult_13a25b0, ParseTransactionResult_14076c0: from unmapped/support/ResponseHandler13a2f20.h, labelled there
-// Function13406c0: from unmapped/support/ResponseHandler139d820.h, labelled there
+// Function13406c0: GUESS(low) STANDIN; declared in the included ResponseHandler139d820.h
 // ReadResponse, PageRequest, CopyStatus, FailWith, SetResponseText, SetPage, response, error, page: from unmapped/support/ResponseHandler135d910.h, labelled there
 // bnet::HttpResponse, ServiceResponse, DeleteServiceResponse_1309e30, kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: from unmapped/support/ServiceResponse.h, labelled there
-// HttpResponse_GetData: from unmapped/support/FreeFunction_13e05f0.h, labelled there
-// Text1331110, text: from unmapped/support/Obj1331110.h, labelled there
-// gGlobalAllocFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: from unmapped/wrappers/JsonCallbackExtractors.h, labelled there
+// Text1331110, text, JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, LogConsole_12d7c70, LogSink_12d7cb0, gLogChannel_20d5040: GUESS(low) STANDIN; declared in the included headers
+// gGlobalAllocFn: GUESS(low); declared in the included FreeFunction_14261c0.h
 // a_http, serviceError, node, message: GUESS(low)
 // parseError: GUESS(low) STANDIN; a placeholder name
 #pragma once
