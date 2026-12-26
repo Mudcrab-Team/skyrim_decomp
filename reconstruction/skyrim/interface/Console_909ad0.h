@@ -96,11 +96,18 @@ public:
 class MessageBoxMenu : public IMenu
 {
 public:
+    // defined beside the creator, which is the only place that constructs the menu
+    MessageBoxMenu();
+    static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
+    static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
     void Accept(CallbackProcessor* a_processor) override;  // 01
 
     static void ButtonPress(const FxDelegateArgs& a_params);  // callee at 0x962f50
     static void PlayMenuSound(const FxDelegateArgs& a_params);  // callee at 0x991e00
+
+    bool unk30 = false;  // 30
 };
+static_assert(sizeof(MessageBoxMenu) == 0x38, "the size its creator allocates");
 
 class StatsMenu : public IMenu
 {

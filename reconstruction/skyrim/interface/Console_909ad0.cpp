@@ -14,6 +14,8 @@
 // CI hash: 0x9508e0 ??$CreateMenu@VLockpickingMenu@@@@YAPEAVLockpickingMenu@@XZ
 // 0x962e80 MessageBoxMenu::Accept
 // CI hash: 0x962e80 ?Accept@MessageBoxMenu@@UEAAXPEAVCallbackProcessor@@@Z
+// 0x964260 CreateMenu<MessageBoxMenu>
+// CI hash: 0x964260 ??$CreateMenu@VMessageBoxMenu@@@@YAPEAVMessageBoxMenu@@XZ
 // 0x966c50 CreateMenu<MistMenu>
 // CI hash: 0x966c50 ??$CreateMenu@VMistMenu@@@@YAPEAVMistMenu@@XZ
 // 0x973750 CreateMenu<RaceSexMenu>
@@ -29,7 +31,27 @@
 // 0x99fa50 CreateMenu<MapMenu>
 // CI hash: 0x99fa50 ??$CreateMenu@VMapMenu@@@@YAPEAVMapMenu@@XZ
 // Adapted bodies: none.
+// BSInputDeviceManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functioncf97b0, g_inputDeviceManager3204b30, g_messageBoxMenu32583f8, g_messageBoxMovieName197c478: GUESS(low)
+// kPausesGame975, kUsesCursor975, kUpdateUsesCursor975, kMenuMode975: GUESS(low); meaning of the stored flag values is a guess
+// BSScaleformManager, ScaleModeType, g_scaleformManager369b060: from skyrim/interface/SafeZoneMenu_974b60.h, labelled there
 #include "Console_909ad0.h"
+#include "SafeZoneMenu_974b60.h"
+
+class BSInputDeviceManager
+{
+public:
+    bool Functioncf97b0();  // callee at 0xcf97b0
+};
+
+extern BSInputDeviceManager* g_inputDeviceManager3204b30;       // data at 0x3204b30
+extern MessageBoxMenu*       g_messageBoxMenu32583f8;           // data at 0x32583f8
+extern const char            g_messageBoxMovieName197c478[];    // data at 0x197c478
+
+constexpr std::uint32_t    kPausesGame975 = 0x1;
+constexpr std::uint32_t    kUsesCursor975 = 0x10;
+constexpr std::uint32_t    kUpdateUsesCursor975 = 0x404;
+constexpr INPUT_CONTEXT_ID kMenuMode975 = static_cast<INPUT_CONTEXT_ID>(1);
 
 // Registers the functions the movie of this menu calls.
 void Console::Accept(CallbackProcessor* a_processor)
@@ -81,3 +103,20 @@ template MistMenu* CreateMenu<MistMenu>();
 template RaceSexMenu* CreateMenu<RaceSexMenu>();
 template StatsMenu* CreateMenu<StatsMenu>();
 template MapMenu* CreateMenu<MapMenu>();
+
+// 0x964260
+// Loads the box's movie; without a gamepad it also asks for the cursor to be updated, and it records the new menu.
+inline MessageBoxMenu::MessageBoxMenu()
+{
+    g_scaleformManager369b060->LoadMovie(this, uiMovie, g_messageBoxMovieName197c478, ScaleModeType::kExactFit, 0.0f);
+    depthPriority = 10;
+    menuFlags = kPausesGame975 | kUsesCursor975;
+    inputContext = kMenuMode975;
+    if (!g_inputDeviceManager3204b30->Functioncf97b0()) {
+        menuFlags |= kUpdateUsesCursor975;
+    }
+    g_messageBoxMenu32583f8 = this;
+}
+
+// The function the interface makes the menu with.
+template MessageBoxMenu* CreateMenu<MessageBoxMenu>();
