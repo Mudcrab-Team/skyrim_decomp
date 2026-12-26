@@ -5,10 +5,8 @@
 // g_noSession_335a1c0, DeleteOperation_1422b50, Function1422f40, Function1423130: GUESS(low)
 // a_service, a_type, a_callback, a_operation: GUESS(low)
 // VoidCallback, FailRequest_12da290, MakeUnique, CloneForService, SessionContext1303b60: from the included headers, labelled there
-// Composite1470920, callback, session: GUESS(low) STANDIN; declared in the included header
-// Function1303b60, operation: GUESS(low); declared in the included header
-// FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
-// bnet, AsyncOperationProxy, client, Clone, Session, IsReady_12fce70, kNotReady, kNoSession, Service_12e8b90: from unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/Callback.h, labelled there
+// Composite1470920: from unmapped/support/Composite1470920.h, labelled there
+// bnet, AsyncOperationProxy, client, Clone, Session, IsReady_12fce70, kNotReady, kNoSession, Service_12e8b90, callback, session, Function1303b60, operation, FindSession_13050d0, GetContext_12fc5f0: from unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/Callback.h, labelled there
 #pragma once
 
 #include <cstdint>
