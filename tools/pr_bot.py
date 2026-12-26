@@ -369,6 +369,9 @@ A table that a function fills (#5173): entries that are only references (`extern
 declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
 length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
 table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
+A code from the program's own enum (a result or kind number the code computes or tests, not a form ID or other
+identifier taken from the game's data) is an enumerator value, not a code of the game's data; a default-object slot
+number the code looks up at run time is an enumerator value.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -7595,7 +7598,7 @@ class Bot:
                 print(f'{stamp()} {Path(dest).name}: first-host confirmation failed '
                       f'(exit {done.returncode}): {stderr_tail(done.stderr or b"") or "no message"}',
                       file=sys.stderr, flush=True)
-            raise Stop('record build did not complete')
+            raise Stop(f'record build did not complete (first-host confirmation exit {done.returncode})')
 
         def together(group):
             try:
@@ -7759,7 +7762,8 @@ class Bot:
                 again = self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
                                  check=False, timeout=self.config['compare_timeout'])
                 if again.returncode not in (0, 1):
-                    raise Stop('record build did not complete')  # infrastructure, retried on the next tick
+                    # infrastructure, retried on the next tick
+                    raise Stop(f'record build did not complete (first-host confirmation exit {again.returncode})')
                 built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
                 print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
@@ -8493,6 +8497,13 @@ class Bot:
                for f in files if f.get('status') != 'added'} if base else {}
         return now, {name: text for name, text in old.items() if text is not None}
 
+    def changed_on_main(self, files, base):
+        """The files main changed between the PR's base and the main under this tree, without the PR's own."""
+        if not base:
+            return set()
+        out = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'], cwd=self.tree).stdout
+        return set(out.decode(errors='replace').split('\0')) - {''} - {f['filename'] for f in files}
+
     def base_text(self, base, name):
         """`name` as the commit `base` has it, or None."""
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
@@ -8531,6 +8542,7 @@ class Bot:
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
+        moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -8543,6 +8555,10 @@ class Bot:
                     continue
                 facts, _report = self.binding_facts(cpp, digest, evidence.get(rva, {}))
                 mine, theirs = prereview.binding_split(facts)
+                # A compare kept from an earlier try binds the unit as main then was; main has changed it since. That
+                # is an old base, which merging main cures, not a fault of the bot (#5300: it held every other PR).
+                if theirs and set(theirs) <= set(prereview.DIGEST_FACTS) and moved().intersection(closure):
+                    mine, theirs = [prereview.DIGEST_FACTS[1]], []
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
                 lines = ([] if rva in unchanged else list(unit_lines)) + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]
@@ -9858,10 +9874,13 @@ class Bot:
                     checked_main = self.refuse_repeats_from_main(number, head)
                     self.refuse_unreviewed(number, head, state.get('delta'))
                     self.refuse_orphans(state.get('delta'), decision)
-                    if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
-                                              subject, body, checked_main):
+                    landed = self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
+                                                    subject, body, checked_main)
+                    if landed:
                         state.set('merged', True)
                         state.set('recorded', True)
+                    elif landed is None:
+                        refused = True
                     else:
                         self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
@@ -10606,6 +10625,8 @@ class Bot:
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.
 
+        A PR with records to refresh that conflicts with main returns None, for `merge_refused` to answer.
+
         GitHub's own squash can only carry the PR's tree, so a record written afterwards leaves main
         briefly holding units whose accepted records are stale (check.py is red for that window). Here the
         bot builds the same squash locally, applies the records on top of it and pushes one commit, then
@@ -10657,6 +10678,9 @@ class Bot:
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             merged = git('merge-tree', '--write-tree', '--no-messages', main, head, check=False)
+            if merged.returncode == 1 and refresh:  # conflicts with main: the author's to fix, not a bot fault
+                abandon(prepared=True)
+                return None
             if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
                                         check=False).returncode:
                 return abandon()
@@ -11277,16 +11301,19 @@ TASK_TREES = (*range(MAX_POOL_SIZE), 'merge', 'priority')  # the slots whose tre
 WAITING_PRS = 2
 # How long such a wait counts towards that number (`in_hand`).
 AT_ONCE_WAIT = 3600
+# How long a PR on a fault keeps other PRs from starting (`fault_holders`).
+FAULT_HOLD = 1800
 # Seconds until a waiting PR is looked at again; doubles up to FAILURE_BACKOFF_FIRST, so a finished job is soon seen.
 WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
 FAULT_ISSUE_TITLE = 'PR bot stuck: no other PR starts'
-FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR, except while it retries that one.
+FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}. For 30 minutes from the first fault at this head it starts no
+other PR, except while it retries that one; after that the others go on.
 
 - Reason: `{error}`{also}
 - Failed {count} times in a row at head `{head}`, on bot revision `{code}`
-- Waiting behind it: {held} PR(s) ({named}{more})
+- Other PRs ready to start: {held} ({named}{more})
 
 The hold ends when a retry works, new bot code gets past the fault, the author pushes to the PR, the PR closes or
 another maintainer takes it. Its operator finds the full error in the bot's log. Please close this issue once that is done."""
@@ -11570,6 +11597,41 @@ def in_hand(state, now):
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
 
 
+def load_fault_holds(bot):
+    """{"number head": time of its first fault} as `fault_holders` kept it; empty when there is none to read."""
+    try:
+        return json.loads((bot.work / 'fault-holds.json').read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def fault_holders(bot, faults, prs, now, since, directory, inflight):
+    """The numbers of `faults` that still keep other PRs from starting: each head for FAULT_HOLD from its first fault.
+
+    A fault that outlasts it is more likely that PR's than the bot's (a compiler this machine lacks, a unit no
+    retry gets past), and must not stop the others for good. `since` (`load_fault_holds`) is updated in place and
+    kept on disk, so a restart or a new bot revision does not start the 30 minutes again. A head that is gone or
+    got past its fault is forgotten, so a later fault holds again. While the file cannot be written, `since` still
+    counts the time."""
+    heads = {f'{pr["number"]} {pr["headRefOid"]}': pr for pr in prs}
+    keys = {pr['number']: key for key, pr in heads.items()}
+    before = dict(since)
+    for key in before:
+        pr = heads.get(key)
+        if pr is None or (pr['number'] not in faults and pr['number'] not in inflight
+                          and not on_fault(State(directory, pr['number'], pr['headRefOid']))):
+            del since[key]
+    for number in faults:
+        if number in keys:
+            since.setdefault(keys[number], now)
+    if since != before and not bot.dry_run:
+        try:
+            write_json_atomic(bot.work / 'fault-holds.json', since)
+        except OSError as exc:
+            print(f'{stamp()} poll: fault hold times not saved: {error_signature(exc)}', file=sys.stderr, flush=True)
+    return {number for number in faults if now - since.get(keys.get(number), now) < FAULT_HOLD}
+
+
 def fault_key(fault):
     """A short label of `fault` that is the same for every PR and head: numbers, hashes, paths and the pointer to
     the log are left out."""
@@ -11603,7 +11665,7 @@ def open_fault_issue(bot, url):
 
 
 def announce_fault(bot, pr, state, fault, held):
-    """Put a fault that retries did not clear on an issue while `held` ([number]) wait behind the PR; True when done.
+    """Put a fault that retries did not clear on an issue while `held` ([number]) are ready to start besides the PR; True when done.
 
     An unattended bot otherwise says so only in its own log. One issue per fault and bot machine (`fault-issues.json`
     in its work folder): a later PR stuck the same way is added to it, and a closed one is reopened. Where this
@@ -12206,6 +12268,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     last_heads = {}  # number -> the head it last started, with `at_once`
     peer_recheck = {}  # PR number -> when to retry a take refused by a live claim
     said_faults = {}
+    held_since, was_holding = load_fault_holds(bot), set()
     issue_retry = {}  # number -> when a failed `announce_fault` may be tried again
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
@@ -12386,7 +12449,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
             bot.forget_other_heads(prs)
-            faults, waiting_prs, late, held_up = {}, set(), set(), []
+            faults, waiting_prs, late, held_up, holding = {}, set(), set(), [], set()
             if at_once is not None:
                 try:
                     faults, waiting_prs, late = open_work(bot, candidates, directory, inflight, leak_policy, now,
@@ -12397,11 +12460,20 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 # A retry in flight has not got past its fault yet, also when there is room for a second PR.
                 faults = {n: fault for n, fault in said_faults.items() if n in inflight} | faults
+                holding = fault_holders(bot, faults, prs, now, held_since, directory, inflight)
+                for number in sorted(was_holding - holding):
+                    if number in faults and said_faults.get(number) == faults[number]:
+                        print(f'{stamp()} poll: PR #{number} still fails after {FAULT_HOLD // 60} minutes; other PRs '
+                              'start again', file=sys.stderr, flush=True)
+                was_holding = holding
                 if faults != said_faults:
                     for number, fault in faults.items():
                         if said_faults.get(number) != fault:
-                            print(f'{stamp()} poll: PR #{number} failed: {fault}; no other PR starts until it is '
-                                  'retried or gets past this', file=sys.stderr, flush=True)
+                            effect = (f'no other PR starts until it is retried or gets past this, for '
+                                      f'{FAULT_HOLD // 60} minutes at most' if number in holding else
+                                      f'its {FAULT_HOLD // 60} minutes of holding other PRs are over, so they still start')
+                            print(f'{stamp()} poll: PR #{number} failed: {fault}; {effect}', file=sys.stderr,
+                                  flush=True)
                     said_faults = faults
                 # Begun work first, also when its hour is over, or new PRs would pass it for ever. After it the PR
                 # that ran longest ago, so one that ends unfinished without a failure cannot take the only place
@@ -12411,10 +12483,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                                 last_turn.get((pr['number'], pr['headRefOid']), 0)))
             candidates.sort(key=lambda pr: not is_priority(pr))
 
-            def held_by_fault(number):
-                """True while a PR on a fault waits for its next try. One whose retry runs leaves the free places
-                to others: if the bot itself is broken they fail too, and then every place holds a fault."""
-                return number not in faults and any(n not in inflight or inflight[n].done() for n in faults)
+            def behind(number, on):
+                """True while a PR of `on` waits for its next try and `number` has no fault of its own. One whose
+                retry runs leaves the free places to others: if the bot itself is broken they fail too, and then
+                every place holds a fault."""
+                return number not in faults and any(n not in inflight or inflight[n].done() for n in on)
 
             def can_start(refill):
                 if gh.remaining() or board is not None and board.restart:
@@ -12471,8 +12544,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         # A priority PR passes the fault hold, the PR bound and the size limit, and takes its claim over the cap.
                         priority = is_priority(pr)
                         if at_once is not None and not priority:
-                            if held_by_fault(number):
+                            # Ready beside a fault, for its issue; only one that still holds keeps it from starting.
+                            if behind(number, faults):
                                 held_up.append(number)
+                            if behind(number, holding):
                                 continue
                             running = {n for n in inflight
                                        if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool, priority_pool)}
@@ -12583,9 +12658,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         issue_retry[number] = now + FAULT_ISSUE_RETRY
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
-            # Not during a fault either: it may be the bot that is broken, and then its findings are wrong too.
+            # Not while a fault holds either: it may be the bot that is broken, and then its findings are wrong too.
             if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and can_start(refill=False)
-                    and not faults and early_pool not in fast_lanes.values()):
+                    and not holding and early_pool not in fast_lanes.values()):
                 for pr in candidates:
                     number = pr['number']
                     try:
@@ -12602,7 +12677,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                               flush=True)
             # Only completions of this turn's original workers can wake us. Even instant failures
             # cannot run through the backlog. Claim time comes out of the rest, never a new interval.
-            if not queued or not on_pool or faults or at_claim_limit or interval <= REFILL_TICK:
+            if not queued or not on_pool or holding or at_claim_limit or interval <= REFILL_TICK:
                 sleep(interval)
                 continue
             watching = on_pool.copy()
@@ -12627,7 +12702,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     except Exception as exc:
                         print(f'{stamp()} poll: begun PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
                         break
-                    if faults:
+                    holding = fault_holders(bot, faults, prs, now, held_since, directory, inflight)
+                    if holding:
                         break
                 rows, queued = queued, []
                 bot.demand[0] = 0
