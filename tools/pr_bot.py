@@ -1299,8 +1299,12 @@ def old_base_only(refused):
 
 def bot_side_verdicts(decision):
     """The verdicts of `decision` that the bot may still change by itself. A precheck that only needs main in the
-    author's branch is not one once the bot found that it cannot merge it (`author_must_merge`)."""
-    found = BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values())
+    author's branch is not one once the bot found that it cannot merge it (`author_must_merge`). Accepted functions
+    that failed before the PR too are nothing its author can repair, so a hold for them alone is the bot's."""
+    verdicts = set((decision.get('verdicts') or {}).values())
+    found = BOT_SIDE_VERDICTS & verdicts
+    if decision.get('blocked') in ('companion', 'stale') and verdicts <= {'debt', 'matched'}:
+        found |= {'debt'} & verdicts
     return found - {'fail:precheck'} if decision.get('author_must_merge') else found
 
 
@@ -7181,7 +7185,7 @@ class Bot:
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
-    def merge_main_if_ci_is_older(self, pr, state, ci, units):
+    def merge_main_if_ci_is_older(self, pr, state, ci, units, accepted=()):
         """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
 
         `precheck` refuses such a function after the compare, and the merge then throws the compare away. `ci` is the
@@ -7198,7 +7202,8 @@ class Bot:
             return
         from check_source_digest import fresh_closure
         from digest_v2 import tu_digest
-        if self.units_ci_never_saw(pr['headRefOid'], state, units):
+        if (self.units_ci_never_saw(pr['headRefOid'], state, units)
+                or self.old_rules_failed(pr, state, verdicts, accepted)):
             self.merge_newer_main(pr, state)
             return
         rows = (state.get('ci') or {}).get('rows') or {}
@@ -7208,6 +7213,15 @@ class Bot:
             if compiled and compiled != {tu_digest(self.tree, fresh_closure(self.tree, cpp))}:
                 self.merge_newer_main(pr, state)
                 return
+
+    def old_rules_failed(self, pr, state, verdicts, accepted):
+        """True when CI fails an `accepted` function at base and head alike, by tools that main has changed since.
+
+        The run takes its tools from the main the branch has, so a repaired check reaches it only with a newer main.
+        Once per PR: a function that still fails then has another cause."""
+        return (not self.dry_run and not state.get('old_base_merges')
+                and any(verdicts.get(str(r)) == 'preexisting-fail' for r in accepted)
+                and self.rules_moved(pr['number'], pr['headRefOid']))
 
     def units_ci_never_saw(self, head, state, units):
         """The units with a function that the finished CI run has no row for, because main got the unit after the branch.
@@ -8261,7 +8275,7 @@ class Bot:
             f_ci = pool.submit(ci)
             if not self.dry_run and state.get('host2' + sfx) is None:
                 # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
-                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units)
+                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units, {*extra, *stale})
             f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
@@ -8296,7 +8310,9 @@ class Bot:
                                                             state, unchanged=unchanged).items()}).items()}
             passed = [r for r in passed if r not in refused]
         behind = old_base_only(refused)
-        if 'regressed' not in host1.values() and self.units_ci_never_saw(head, state, check_units):
+        if 'regressed' not in host1.values() and (
+                self.units_ci_never_saw(head, state, check_units)
+                or self.old_rules_failed(pr, state, state.get('host1' + sfx) or {}, {*extra, *stale})):
             self.merge_newer_main(pr, state)  # the CI run was not finished at the look before the compare
         # Before the review: the new head is compared and reviewed as a whole.
         author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None

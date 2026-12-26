@@ -2107,6 +2107,40 @@ class OldBaseTests(Replay):
         self.assertNotIn('did not byte-match on', said)
         self.assertIn('| `needs_review` | 0x2000 |', said)
 
+    def main_repaired_the_check(self, moved=True):
+        """CI fails the accepted 0x1000 at base and head; main has (`moved`) other tools than the branch."""
+        self.bot.precheck = lambda *args, **kw: {}
+        self.bot.rules_moved = lambda number, head: moved
+        self.w.stale = [0x1000]
+        self.bot.settle_ci_debt = lambda host1: host1
+        self.ci_compiled(verdict='preexisting-fail')
+
+    def test_an_accepted_function_that_older_tools_fail_gets_a_run_with_todays(self):
+        self.main_repaired_the_check()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([], []))
+
+    def test_a_function_that_todays_tools_fail_too_holds_the_pr_and_is_the_bots_to_retry(self):
+        for moved, merges in ((False, []), (True, [time.time()])):
+            with self.subTest(moved=moved, merges=merges):
+                self.setUp()
+                self.main_repaired_the_check(moved)
+                self.w.state(self.bot, 7).set('old_base_merges', merges)
+                self.run_pr()
+                state = self.w.state(self.bot, 7)
+                decision = state.get('decision')
+                self.assertEqual((decision['blocked'], self.branch(), self.merged(7)), ('stale', self.old, False))
+                self.assertFalse(self.waits(decision))
+                self.assertEqual(pr_bot.decision_meta(self.old, decision)['retry'], '1')
+                self.assertFalse(pr_bot.stale_bot_failure(state, 'f' * 40), 'answered a moment ago')
+                state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+                self.assertTrue(pr_bot.stale_bot_failure(state, 'f' * 40))
+
+    def test_debt_beside_a_fault_of_the_author_stays_the_authors(self):
+        self.assertTrue(self.waits({'blocked': 'companion', 'merge': False,
+                                    'verdicts': {0x10: 'debt', 0x20: 'fail:review', 0x30: 'matched'}}))
+
     def test_only_a_missing_row_of_a_unit_the_branch_lacks_counts(self):
         def unseen(units, head=self.old, **state):
             self.w.state(self.bot, 7).set('ci', state)
