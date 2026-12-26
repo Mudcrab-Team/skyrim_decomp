@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpContactListener, hkpEntity, hkpWorld, hkpGunProjectile: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpEntity::world, hkpContactPointEvent, hkpCollisionEvent, contactPointCallback, collisionAddedCallback, collisionRemovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddContactListener, RemoveContactListener, removeEntity, SetListening, DestroyThis, Destroy, kListening, flags, body: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject)
 #pragma once
@@ -20,10 +20,17 @@ public:
     hkBool removeEntity(hkpEntity* a_entity);  // callee at 0xb54d10
 };
 
+struct hkpContactPointEvent;
+struct hkpCollisionEvent;
+
+// Only the first functions of its table.
 class hkpContactListener
 {
 public:
-    virtual ~hkpContactListener();
+    virtual void contactPointCallback(const hkpContactPointEvent& a_event);   // 00
+    virtual void collisionAddedCallback(const hkpCollisionEvent& a_event);    // 01
+    virtual void collisionRemovedCallback(const hkpCollisionEvent& a_event);  // 02
+    virtual ~hkpContactListener();                                            // 03
 };
 
 class hkpEntity : public hkReferencedObject
