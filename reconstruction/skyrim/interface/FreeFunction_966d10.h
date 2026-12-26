@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // PlayerCharacter, GetEquippedWeaponsDamage, g_player3230778, Character, GetActorValueModifier, WornArmorChanged, Function6c9f00, GetWarmthRating, Function742970, GetGoldAmount, Setting, data, s, GFxValue, SetMember, SetNumber, SetString, ActorValue, GetActorValue, ACTOR_VALUE_MODIFIER, kDamage, kHealth, kMagicka, kStamina, kVoicePoints, GetPermanentActorValue, kDragonSouls: from skyrim_shared/actors/PlayerCharacter_761490.h, skyrim_shared/actors/Actor_785fe0.h, bsmain/Setting_69bc90.h, bsscaleform/GFxValue.h and skyrim_shared/actors/ActorState_785fe0.h, labelled there
-// sSingleDragonSoulCount, sMultipleDragonSoulCount: OBSERVED; the names the two settings carry in the image
-// Function966d10, Function9924d0, Function118990, GetActorValueColor992510, a_playerInfo, a_value, a_buffer, a_size, a_format: GUESS(low)
+// sSingleDragonSoulCount, sMultipleDragonSoulCount, Function966d10, Function9924d0, Function118990, GetActorValueColor992510, a_playerInfo, a_value, a_buffer, a_size, a_format: GUESS(low)
 // kDamageMember, kArmorMember, kWarmthMember, kEncumbranceMember, kMaxEncumbranceMember, kGoldMember, kHealthMember, kMaxHealthMember, kHealthColorMember, kMagickaMember, kMaxMagickaMember, kMagickaColorMember, kStaminaMember, kMaxStaminaMember, kStaminaColorMember, kShoutPointsMember, kMaxShoutPointsMember, kDragonSoulTextMember: GUESS(low); each is named after the text it holds
 #pragma once
 
@@ -40,8 +39,7 @@ extern const char kDragonSoulTextMember[];      // rva: 0x197e008
 // Presumably says whether the warmth of the player is shown.
 bool Function9924d0();  // callee at 0x9924d0
 
-// The colour for a value, as a text: red when it is below its base with the damage counted in, green when it is above,
-// white otherwise. A wound alone does not change the colour.
+// Presumably gives the text of the colour in which the menu shows a value.
 const char* GetActorValueColor992510(ActorValue a_value);  // callee at 0x992510
 
 // Formats a text into a buffer of the given size.

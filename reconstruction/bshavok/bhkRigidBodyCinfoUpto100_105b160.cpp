@@ -25,8 +25,8 @@ void bhkRigidBodyCinfoUpto100::Load(NiStream& a_stream)
     Function105ba80(a_stream, properties);
 
     // what every entity adds
-    // NOTE: original reads the delay directly after the response type and the gap of one byte after it, although the
-    // gap lies before the delay in the record; the body's own delay below is read the same way
+    // NOTE: original reads the delay directly after the response type and the gap of one byte after it, although
+    // bhkRigidBody_10572a0.h declares the gap before the delay; the body's own delay below is read the same way
     a_stream.iStr->ReadValue(responseType);
     a_stream.iStr->ReadValue(contactPointCallbackDelay);
     a_stream.iStr->ReadValue(gapByte);

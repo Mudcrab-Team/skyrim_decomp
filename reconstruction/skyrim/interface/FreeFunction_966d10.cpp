@@ -29,7 +29,7 @@ inline float GetUndamagedValue(PlayerCharacter* a_player, ActorValue a_value)
 // health, magicka and stamina with their full values and colours, the shout points and the dragon souls.
 void Function966d10(GFxValue& a_playerInfo)
 {
-    // tells the player that the worn armour may have changed; no single item is named
+    // presumably has the armour worked out afresh; no single item is named
     g_player3230778->WornArmorChanged(nullptr);
 
     GFxValue value;
