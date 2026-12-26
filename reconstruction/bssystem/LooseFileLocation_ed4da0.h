@@ -4,9 +4,10 @@
 // LooseFileLocation_ed4da0: EXE_RTTI STANDIN; a view of BSResource::LooseFileLocation with the prefix that can tell its length
 // DoGetInfo1, DoGetInfo2, prefix, minimumAsyncPacketSize, asyncSupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathPrefix_ed4da0, Length: STANDIN GUESS(low); the pooled string of the community header; its length query is the merged Unlockeb1380::Functioneb1380
-// Info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the name; the members are guesses from what is copied into them
-// LooseFile_ed4da0, FileInfo_ed4da0, IsGood, GetInfo, DoGetInfo, LoosePath_ed4da0, SplitPathed7070: GUESS(low); the opening, query and closing calls are the merged Functionebfd70, GetOpenFileInfo and Objebfdc0
-// accessTime, modifyTime, createTime, fileSize, path, dirName, fileName, kMaxPath, kStateBits, data: GUESS(low)
+// Info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the two times are single numbers here
+// LooseFile_ed4da0, IsGood, GetInfo, DoGetInfo, LoosePath_ed4da0, SplitPathed7070: GUESS(low); the opening, query and closing calls are the merged Functionebfd70, GetOpenFileInfo and Objebfdc0
+// FileInfo_ed4da0, accessTime, modifyTime, createTime, fileSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; BSSystemFile::Info there
+// path, dirName, fileName, kMaxPath, kStateBits, data: GUESS(low)
 // a_path, a_mode, a_access, a_create, a_sharing, a_info, a_location, a_prefix, a_buffer, a_dirName, a_fileName, result, error, found, file: GUESS(low)
 // BSSystemFile, BSSystemFile_ed62b0, ErrorCode_ed62b0, ToErrorCode: from LooseFileStream_ed62b0.h, labelled there
 // Location, ErrorCode: from LocationTree_ed13b0.h, labelled there

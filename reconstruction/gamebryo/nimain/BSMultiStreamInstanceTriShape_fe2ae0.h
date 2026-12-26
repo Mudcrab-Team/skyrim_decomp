@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; the group header and the members' names from the Fallout 4 sibling (f4_decomp); through the included headers, community declarations, 2013 map names and sibling names).
-// Code origin: original, from the pinned image listing; declarations follow the CrashLogger layout and the opened Fallout 4 sibling.
+// Code origin: declarations follow the CrashLogger layout and the opened Fallout 4 sibling, and GroupPointerArray::Find follows that sibling; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_3_f4.cpp:493 BSMultiStreamInstanceTriShape::AddGroup (the group header, the constructor's parameters and the members; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_3_f4.cpp:387 BSTArray::Find (the search; CC0-1.0)
 // BSMultiStreamInstanceTriShape_fe2ae0, InstanceGroup_fe2ae0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of BSMultiStreamInstanceTriShape and its InstanceGroup, whose merged headers leave out what is used here
 // instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddGroup: CrashLogger names the function at this address AddGroupGIDBuffer; the name here is the one of the same body in the sibling
@@ -11,6 +12,7 @@
 // a_size, a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance, a_group, a_index, a_header, count, found, i: GUESS(low)
 // GroupLockGuard, g_groupLock332e210: from BSMultiStreamInstanceTriShape_fe37a0.h, labelled there
 // bound, vertexBuffer, unk48: GUESS(low)
+// Adapted bodies: GroupPointerArray::Find
 #pragma once
 
 #include <cstddef>

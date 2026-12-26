@@ -43,6 +43,7 @@ struct VATSCommandList
 {
     void RemoveAll()
     {
+        // NOTE: original test; the loop would not run for an empty list either
         if (size != 0) {
             VATSCommandPointer* const last = data + size;
             for (VATSCommandPointer* it = data; it != last; ++it) {

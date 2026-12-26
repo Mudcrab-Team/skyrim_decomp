@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; names from the Fallout 4 sibling (f4_decomp) bodies named below; CrashLogger PDB names; through the included headers, community declarations and sibling symbol-file names).
-// Code origin: original, from the pinned image listing; Create and MoveTo follow the factory and the travel step of the opened Fallout 4 sibling bodies.
+// Code origin: Create and MoveTo follow the factory and the travel step of the opened Fallout 4 sibling bodies; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_c_o2.cpp:134 BGSProcedureUseMagic::ProcessLow (MoveTo; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_1_o2.cpp:571 BGSProcedureUseWeapon::ProcessLow (MoveTo; CC0-1.0)
@@ -14,6 +14,7 @@
 // ProcessLevel, kHigh, kMiddleHigh, kMiddleLow, kLow, MovementControllerPointer, GetMovementController, a_other, held, ptr, refCount, IExecStateCreator, GetSingleton, Find, GetActor, GetPackageData, MoveTo, ExecState, Function687080, Function2bf630, pPackageData, g_travelStateName, unk*, Slot*: GUESS(low)
 // a_context, a_location, a_state, a_actor, a_ref, a_name, a_enabled, a_markerID, a_mount, a_unk, creator, state: GUESS(low)
 // Slot01 to Slot17, unk08, unk30, unk68: GUESS(low); placeholders for what is not used here
+// Adapted bodies: BGSProcedureTreeExecStateFactory::Create, MoveTo
 #pragma once
 
 #include <cstddef>
@@ -216,6 +217,7 @@ inline void MoveTo(BGSProcessContext& a_context, ExecState& a_state, IAIWorldLoc
         a_state.pTravelExecState = static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(g_travelStateName));
         a_state.pTravelExecState->Init(a_location);
     }
+    // NOTE: original second test; it only fails when no travel state could be made, and then Init has already used it
     if (a_state.pTravelExecState) {
         a_state.pTravelExecState->Process(a_context, false);
     }

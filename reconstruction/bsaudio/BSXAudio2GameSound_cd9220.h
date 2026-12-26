@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; names and bodies of the same functions in the Fallout 4 sibling (f4_decomp); community declarations through the included header; sibling symbol-file names through the included headers).
-// Code origin: original, from the pinned image listing; the class and function names follow the opened Fallout 4 sibling.
+// Code origin: the class and function names and DataSourcePointer::operator= follow the opened Fallout 4 sibling; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:61 BSXAudio2GameSound::StartAsyncOpen (the functions' names and the source's; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:61 BSXAudio2GameSound::StartAsyncOpen (the functions' names, the source's, and how one source replaces another; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_7_f4.cpp:479 LipAudioInterface::Request (the interface of external audio; CC0-1.0)
 // BSXAudio2GameSound_cd9220, BSXAudio2DataSrc_cd9220: EXE_RTTI STANDIN; views of BSXAudio2GameSound and BSXAudio2DataSrc, whose merged headers leave out what is used here
 // SyncOpen, StartAsyncOpen, TestAsyncOpenReady, FinishAsyncOpen, HandleExternalOpen, OpenResult, DoStartAsyncOpen, InitWithExternalData, IsStreaming: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -11,6 +11,7 @@
 // kStreamingShift, kStreamed, kOpened, kAsyncOpening, kErrorNone, kErrorBusy, kAudioWarning, g_audioWarnings, earlier, ptr, data: GUESS(low)
 // refCount, unk000, unk008, unk018, unk04C, unk054, unk060, unk080, unk0B4, a_size, a_source, a_id, a_load, a_opened, a_channel, a_format: GUESS(low)
 // AddRef, Release: GUESS(low); the usual names of a reference count's two methods
+// Adapted bodies: DataSourcePointer::operator=
 #pragma once
 
 #include <cstddef>
