@@ -60,6 +60,9 @@ public:
         }
     }
 
+    T* get() const { return ptr; }
+    T* operator->() const { return ptr; }
+
     T* ptr;  // 00
 };
 static_assert(sizeof(BSTSmartPointer<CountedObject>) == 0x8, "BSTSmartPointer size");

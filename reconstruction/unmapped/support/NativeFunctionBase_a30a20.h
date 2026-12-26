@@ -85,6 +85,50 @@ namespace BSScript
         std::uint8_t  unk08[0x30];  // 08
     };
     static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
+}
+
+// Holds a script class; lets go of it in steps, as the game does (Release stands alone at 0xa13500).
+template <>
+class BSTSmartPointer<BSScript::ObjectTypeInfo>
+{
+public:
+    ~BSTSmartPointer() { TryDetach(); }
+
+    void TryDetach() { Release(ptr); }
+
+    static void Release(BSScript::ObjectTypeInfo* a_held)
+    {
+        if (a_held && a_held->DecRef() == 0) {
+            delete a_held;
+        }
+    }
+
+    BSScript::ObjectTypeInfo* ptr;  // 00
+};
+
+namespace BSScript
+{
+    // Switches the memory context of the thread and puts the former one back at the end of the scope.
+    class NativeMemoryContext
+    {
+    public:
+        explicit NativeMemoryContext(std::uint32_t a_context)
+        {
+            previous = Current();
+            Set(a_context);
+        }
+
+        ~NativeMemoryContext() { Leave(); }
+
+        static std::uint32_t& Slot() { return g_memoryContext_tls_0x768; }
+        static std::uint32_t  Current() { return Slot(); }
+        static void           Set(std::uint32_t a_context) { Slot() = a_context; }
+
+        void Leave() { Set(previous); }
+
+        std::uint32_t previous;  // 00
+    };
+
 
     // A script type that is copied as a whole. The merged TypeInfo does not declare its assignment.
     class ScriptType_a30a20 : public TypeInfo
@@ -384,6 +428,13 @@ namespace BSScript
         static constexpr bool value = true;
     };
 
+    // Whether the functions of a script class are called without an object.
+    template <class Base>
+    inline bool IsStaticOf()
+    {
+        return IsStatic<Base>::value;
+    }
+
     // A described parameter: its name and its script type.
     struct ScriptParameter_a30a20
     {
@@ -410,13 +461,17 @@ namespace BSScript
         // Takes the memory for a function object from the game's memory manager.
         static void* operator new(std::size_t a_size)
         {
-            return MemoryManager::Instance().Allocate(a_size, 0, false);
+            return Memory().Allocate(a_size, 0, false);
         }
 
         // Names the function and makes room for a_paramCount parameters.
         NativeFunctionBase_a30a20(const char* a_name, const char* a_className, bool a_isStatic, std::uint32_t a_paramCount);  // callee at 0x14aa0f0
         // This destructor and those of the function classes below are declared only; they are not reconstructed here.
         ~NativeFunctionBase_a30a20() override;
+
+        static MemoryManager& Memory() { return MemoryManager::Instance(); }
+
+        void SetReturnType(ScriptType_a30a20 a_type) { returnType = a_type; }
 
         const char*           name;                    // 10
         const char*           objectName;              // 18
@@ -440,11 +495,11 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result.
         NativeFunction0(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 0),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 0),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
         }
 
         ~NativeFunction0() override;
@@ -461,7 +516,7 @@ namespace BSScript
         NativeLatentFunction0(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction0<Base, bool>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -475,12 +530,12 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and that of the parameter.
         NativeFunction1(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 1),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 1),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
         }
 
         ~NativeFunction1() override;
@@ -497,7 +552,7 @@ namespace BSScript
         NativeLatentFunction1(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction1<Base, bool, A0>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -511,13 +566,13 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction2(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 2),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 2),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
         }
 
         ~NativeFunction2() override;
@@ -534,7 +589,7 @@ namespace BSScript
         NativeLatentFunction2(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction2<Base, bool, A0, A1>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -548,14 +603,14 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction3(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 3),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 3),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
         }
 
         ~NativeFunction3() override;
@@ -572,7 +627,7 @@ namespace BSScript
         NativeLatentFunction3(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction3<Base, bool, A0, A1, A2>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -586,15 +641,15 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction4(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 4),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 4),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
         }
 
         ~NativeFunction4() override;
@@ -611,7 +666,7 @@ namespace BSScript
         NativeLatentFunction4(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction4<Base, bool, A0, A1, A2, A3>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -625,16 +680,16 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction5(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 5),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 5),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
         }
 
         ~NativeFunction5() override;
@@ -651,7 +706,7 @@ namespace BSScript
         NativeLatentFunction5(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction5<Base, bool, A0, A1, A2, A3, A4>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -665,17 +720,17 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction6(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 6),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 6),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
-            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
+            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.get());
         }
 
         ~NativeFunction6() override;
@@ -690,19 +745,19 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction8(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 8),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 8),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
-            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
-            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.ptr);
-            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
+            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.get());
+            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.get());
+            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.get());
         }
 
         ~NativeFunction8() override;
@@ -717,20 +772,20 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction9(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 9),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 9),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
-            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
-            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.ptr);
-            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
-            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
+            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.get());
+            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.get());
+            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.get());
+            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.get());
         }
 
         ~NativeFunction9() override;
@@ -747,7 +802,7 @@ namespace BSScript
         NativeLatentFunction9(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction9<Base, bool, A0, A1, A2, A3, A4, A5, A6, A7, A8>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -761,21 +816,21 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction10(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 10),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 10),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
-            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
-            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.ptr);
-            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
-            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.ptr);
-            parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
+            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.get());
+            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.get());
+            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.get());
+            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.get());
+            parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.get());
         }
 
         ~NativeFunction10() override;
@@ -792,7 +847,7 @@ namespace BSScript
         NativeLatentFunction10(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction10<Base, bool, A0, A1, A2, A3, A4, A5, A6, A7, A8, A9>(a_name, a_className, a_callback, a_vm)
         {
-            this->returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
             this->isLatent = true;
         }
 
@@ -806,22 +861,22 @@ namespace BSScript
     public:
         // Records the callback, the script type of the result and those of the parameters.
         NativeFunction11(const char* a_name, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
-            NativeFunctionBase_a30a20(a_name, a_className, IsStatic<Base>::value, 11),
+            NativeFunctionBase_a30a20(a_name, a_className, IsStaticOf<Base>(), 11),
             callback(a_callback)
         {
-            AutoMemContext context(ScriptRegistryContext);
-            returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
-            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
-            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
-            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
-            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
-            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
-            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
-            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.ptr);
-            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
-            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.ptr);
-            parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.ptr);
-            parameters.Entry(10).type = ScriptTypeOf<A10>::Get(a_vm.ptr);
+            NativeMemoryContext context(ScriptRegistryContext);
+            this->SetReturnType(ScriptTypeOf<R>::Get(a_vm.get()));
+            parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.get());
+            parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.get());
+            parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.get());
+            parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.get());
+            parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.get());
+            parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.get());
+            parameters.Entry(6).type = ScriptTypeOf<A6>::Get(a_vm.get());
+            parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.get());
+            parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.get());
+            parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.get());
+            parameters.Entry(10).type = ScriptTypeOf<A10>::Get(a_vm.get());
         }
 
         ~NativeFunction11() override;
