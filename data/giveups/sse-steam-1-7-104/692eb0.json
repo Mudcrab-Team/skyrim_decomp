@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x692eb0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "structural clamp draft; manual handle release; compiler folded the degree constants"
+      ],
+      "still_differs": "352B vs 405B; target has a -2 marker and cleanup funclet from a destructor-bearing local",
+      "suspected_cause": "the handle is a local with a destructor in the original, not a manual release",
+      "best_similarity": 30.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6713e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "structural draft: body-part resolution, race refresh, process and graph steps, NiAVObject tail"
+      ],
+      "still_differs": "385B vs 489B; the target interlocked handle/vtable sequence and EH differ",
+      "suspected_cause": "the loaded-object handle and virtual dispatch are not modeled at source level",
+      "best_similarity": 41.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

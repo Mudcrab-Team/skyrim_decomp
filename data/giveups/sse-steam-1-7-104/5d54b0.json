@@ -22,6 +22,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/5d54b0.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Placed the near-miss draft (85.82%, 230/268); ran 481 permute.py rewrites (no gain); explicit hkBody null branch instead of ternary (no change)"
+      ],
+      "still_differs": "The target keeps a redundant je after the cmove and a second je to the same target (77 instructions, 268 bytes); every reconstruction folds the provably-true hkBody check into a single branch (76 instructions, 266 bytes)",
+      "suspected_cause": "Source-level double null-check unreachable while non-nullness is provable from the preceding dereference; the gap is compiler folding, not source shape",
+      "best_similarity": 85.82,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

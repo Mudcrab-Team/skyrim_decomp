@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Decoded the 160-byte listing: three calls to one release callee gated by flag bits, rbx/rdi frame spills, returns the out-parameter"
+      ],
+      "still_differs": "Not drafted; no measured comparison",
+      "suspected_cause": "Scoped destructors with EH frames; the flag dance is compiler-generated and needs exact unwind-info reconstruction",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
