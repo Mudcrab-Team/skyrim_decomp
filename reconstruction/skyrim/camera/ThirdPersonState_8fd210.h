@@ -13,6 +13,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
+
 struct NiPoint2
 {
     NiPoint2(const NiPoint2& a_rhs) : x(a_rhs.x), y(a_rhs.y) {}
@@ -60,6 +62,9 @@ class BSIntrusiveRefCounted
 {
 public:
     BSIntrusiveRefCounted() : refCount(0) {}
+
+    // Counted objects live in the game's own heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     std::uint32_t refCount;  // 00
 };
