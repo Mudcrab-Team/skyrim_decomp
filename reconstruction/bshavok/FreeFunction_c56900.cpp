@@ -5,7 +5,7 @@
 // 0xc56900 Extend
 // CI hash: 0xc56900 ?Extend@@YAXAEAUhkAabb@@AEBUhkTransform@@PEBM2@Z
 // Adapted bodies: none
-#include "hkpScaledBox_c56900.h"
+#include "FreeFunction_c56900.h"
 
 // Grows the box to hold a scaled vertex.
 void Extend(hkAabb& a_box, const hkTransform& a_transform, const float* a_vertex, const float* a_scale)

@@ -5,7 +5,7 @@
 // 0xc5fc80 StructArrayImplementation::Object::SetByName
 // CI hash: 0xc5fc80 ?SetByName@Object@StructArrayImplementation@@UEAAXPEBDPEBM@Z
 // Adapted bodies: none
-#include "StructArrayObject_c5fc80.h"
+#include "StructArrayImplementation_c5fc80.h"
 
 // Sets a member of this structure to four numbers.
 void StructArrayImplementation::Object::SetByName(const char* a_name, const float* a_value)
