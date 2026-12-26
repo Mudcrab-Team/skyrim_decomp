@@ -268,6 +268,8 @@ The bot's one sticky comment on your PR ends with a table that names a verdict p
 accepted, so you can see whose move it is. Accepted functions and ones that already failed before your PR are
 not named. A strike is recorded only by a maintainer, from a completed CI hash comparison that contradicts a
 function your PR explicitly claims; three active strikes stop automatic intake (`tools/contributor_standing.py`).
+An accepted function that your PR does not name, in a unit or header your PR changes, is different: it has to match
+on both hosts with your version, and holds the PR when it does not, even if it already failed before.
 The table below is generated from `tools/verdicts.py`.
 
 <!-- verdicts:start -->

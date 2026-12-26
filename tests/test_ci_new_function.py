@@ -254,6 +254,29 @@ class Discovery(Fixture):
                            [target_row()])
         self.assertEqual((row['result'], row['reason']), ('mismatch', 'no-matching-function'))
 
+    def recorded_with_claim(self, blob):
+        """A record's binding that also carries the display name of a header line."""
+        return self.rows(blob, [dict(unit=UNIT, rva=0x1010, symbol=fx.FUNCTION, recipe=RECIPE,
+                                     claim='Policy<Hide>::Load')], [target_row()])[0]
+
+    def test_a_display_claim_that_names_nothing_leaves_the_recorded_symbol(self):
+        # The header writes Policy<Hide> where the unit's classes are Policy_1010<Hide_1010> (#5265).
+        with patch.object(ci.bind, 'matches_claim', return_value=False):
+            row = self.recorded_with_claim(fx.coff_object())
+            self.assertEqual((row['result'], row['symbols']), ('hash-match', [fx.FUNCTION]))
+            row = self.recorded_with_claim(fx.coff_object(code=fx.CODE[:-1] + bytes([0x90])))
+            self.assertEqual(row['result'], 'mismatch')
+
+    def test_a_display_claim_that_names_another_definition_is_not_replaced_by_the_record(self):
+        other = '?Load@Policy@@QEAAXXZ'
+        unit = fx.Unit()
+        for symbol, code in ((fx.FUNCTION, fx.CODE), (other, fx.CODE[:-1] + bytes([0x90]))):
+            section = unit.section('.text$mn', code, 0x60001020)
+            unit.define(symbol, section, storage=fx.STORAGE_EXTERNAL, function=True)
+        with patch.object(ci.bind, 'matches_claim', side_effect=lambda name, claim, names: name == other):
+            row = self.recorded_with_claim(unit.coff())
+        self.assertEqual(row['result'], 'mismatch')
+
 
 class CompileFailures(Fixture):
     def test_rows_get_a_bounded_error_tail_from_the_failed_compile(self):

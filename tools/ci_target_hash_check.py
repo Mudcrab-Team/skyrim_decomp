@@ -554,6 +554,14 @@ def matching_symbols(blob, target, claim=None):
     return found
 
 
+def names_claim(blob, claim):
+    """Whether any definition in the object, matching or not, carries the name `claim` declares."""
+    names = sorted(s.name for s in CoffObject(blob).symbols.values() if s.section > 0)
+    demangler = bind.Names(bind.find_undname())
+    demangler.load(names)
+    return any(bind.matches_claim(name, claim, demangler) for name in names)
+
+
 def defines(blob, name):
     """Whether the object defines `name` in one of its sections."""
     try:
@@ -682,6 +690,11 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 # its own definition when other definitions have the same hash.
                 claim = ref.get('claim')
                 symbol = ref['symbol']
+                # A header line may write a name without the suffixes that the unit's stand-in classes carry.
+                # Such a claim names nothing here and selects nothing: the record's symbol is compared (#5265).
+                if claim and symbol and claim != symbol and not claim.startswith('?') \
+                        and defines(built[key], symbol) and not names_claim(built[key], claim):
+                    claim = None
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
                         row['result'] = candidate(built[key], claim, target)
