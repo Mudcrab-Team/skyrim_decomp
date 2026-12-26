@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
-// hkMatrixfNm_bf7c80, hkVector4f_bf7c80, hkArray_bf7c80, setMul, setSize, setZero, addMul, begin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// hkVector4f_bf7c80, hkArray_bf7c80, setMul, setSize, setZero, addMul, begin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // m_elements, m_numRows, m_numCols, m_data, m_size, m_capacityAndFlags, m_quad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // hkMatrixfNm_bf7c80: STANDIN GUESS(low); the same matrix as hkMatrixfNm_bf6da0 (bshavok/hkMatrixfNm_bf6da0.h), whose elements are whole vectors here
 // Broadcast_bf7c80, a_vector, a_factor, a_other: GUESS(low); names chosen here, for what each value holds
@@ -14,7 +14,9 @@
 struct hkVector4f_bf7c80
 {
     void operator=(const hkVector4f_bf7c80& a_other) { m_quad = a_other.m_quad; }
+    // Sets the four numbers to zero.
     void setZero() { m_quad = _mm_setzero_ps(); }  // clears four numbers at once
+    // Adds the product of a factor and another vector.
     void addMul(const __m128 a_factor, const hkVector4f_bf7c80& a_other) { m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a_factor, a_other.m_quad)); }  // works on four numbers at once
 
     __m128 m_quad;  // 00
@@ -24,7 +26,9 @@ struct hkVector4f_bf7c80
 template <typename T>
 struct hkArray_bf7c80
 {
+    // Gives the first element.
     T* begin() { return m_data; }
+    // Gives the first element of a constant array.
     const T* begin() const { return m_data; }
 
     T*  m_data;              // 00

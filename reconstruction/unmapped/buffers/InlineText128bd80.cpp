@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h and the included headers); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
 // Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
 // Adapted bodies: InlineText128bd80::Append and AppendText, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0

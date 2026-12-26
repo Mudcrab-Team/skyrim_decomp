@@ -9,7 +9,7 @@
 // NiAVObject, NiAVObject::UpdateWorldData, TESObjectREFR::Get3D2, NiMatrix3, NiTransform, NiUpdateData, NiPoint3, AddChange, flags, formID, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // entry, rotate, translate, scale, time, unk08, unk18, a_x, a_y, a_z, a_other, a_data, a_bit, a_top, a_setting, a_includeChildren, a_force, a_velocity, a_flag, a_changeFlags, object, updateData, speed: GUESS(low)
 // TESDataHandler, IsTemporaryFormID: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
-// NiAVObject, NiPoint3, NiMatrix3, NiTransform, NiUpdateData, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the body uses is declared
+// kChangeFlag: GUESS(low)
 // Projectile::Function7fbfa0, NiAVObject::Function104ccb0, NiAVObject::Function404e40, g_dataHandler219ded8, Slot00-Slot6F: GUESS(low); as in the merged units that declare them
 // Adapted bodies: Projectile::AddInitialVelocity, from src/f4staging/f4blk_140fd0000_5_o2.cpp (0x140fd5210) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Adapted bodies: Projectile::TestFlag, from src/f4staging/f4blk_140fc0000_c_f2.cpp:314 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
@@ -237,6 +237,7 @@ public:
     void AddInitialVelocity();
     float Function7fbfa0();  // callee at 0x7fbfa0, declared only
 
+    // Says whether one bit of the form flags is set.
     bool TestFlag(std::uint32_t a_bit) const
     {
         return ((flags >> a_bit) & 1) != 0;
