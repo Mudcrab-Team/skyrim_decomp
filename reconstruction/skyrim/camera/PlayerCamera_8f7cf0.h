@@ -11,7 +11,7 @@
 // ThirdPersonState, applyOffsets, TESCameraState, PlayerInputHandler, NiPoint2, NiPoint3, NiQuaternion, g_zeroPoint331c458, Acquire, Release, NiAVObject, NiNode, NiMatrix3, TESCamera, SetState, BSTPoint2, BSTPoint3, x, y, g_zeroPoint2, BSTSmartPointer, get, _ptr, a_rhs, BSSoundHandle, AutoMemContext: from ThirdPersonState_8fd210.h, bscore/BSTSmartPointer_194880.h, gamebryo/niparticle/NiPSysMeshUpdateModifier_fa2290.h, gamebryo/nimain/NiNode_1745e80.h, gamebryo/nimain/NiMatrix3_edd880.h, TESCamera_558c80.h, bsaudio/BSSoundHandle_164a40.h and bscore/AutoMemContext.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // furnitureYaw, savedAutoVanityMode, togglePressed: GUESS(low); named as in the accepted FurnitureCameraState_8f6630.h and FirstPersonState_8f54b0.h beside this one
-// AutoVanityState::rotation, cameraHandle, initialRotation, currentRotation, targetRotation, old, a_camera, a_id, g_identityMatrix20ced98: GUESS(low)
+// vanityRotation, cameraHandle, initialRotation, currentRotation, targetRotation, old, a_camera, a_id, g_identityMatrix20ced98: GUESS(low)
 // unk6C, unk70, unk7C, unk80, unk84, unk88, unk89, unk8A, unk8B, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk3D, unk44, unk48, unk4C, unkF0, unkEC, unkF1, unkF4, unkF8, unkFC, unk104, unk10C, a_rhs: GUESS(low); offset, size and starting value observed in the constructor
 #pragma once
 
@@ -96,9 +96,9 @@ static_assert(sizeof(FirstPersonState) == 0x90, "FirstPersonState size");
 class AutoVanityState : public TESCameraState
 {
 public:
-    AutoVanityState(TESCamera* a_camera, std::uint32_t a_id) : TESCameraState(a_camera, a_id), rotation(0.0f) {}
+    AutoVanityState(TESCamera* a_camera, std::uint32_t a_id) : TESCameraState(a_camera, a_id), vanityRotation(0.0f) {}
 
-    float rotation;  // 20
+    float vanityRotation;  // 20
 };
 static_assert(sizeof(AutoVanityState) == 0x28, "AutoVanityState size");
 
