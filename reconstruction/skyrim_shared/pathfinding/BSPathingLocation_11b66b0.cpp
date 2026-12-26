@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; the FNV and Fallout 3 siblings, named by the origin check only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; the FNV and Fallout 3 siblings, named by the origin check only; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11b66b0 BSPathingLocation::BSPathingLocation
@@ -39,10 +39,10 @@ BSPathingLocation::BSPathingLocation(const NavMeshTrianglePoint11b66b0& a_source
 // Construct a location on a navmesh triangle, taking the cell from the navmesh info.
 BSPathingLocation::BSPathingLocation(const NavMeshTrianglePoint11b6760& a_source) :
     location(a_source.point),
-    navMeshInfo(a_source.navMesh ? static_cast<BSNavmeshInfo*>(a_source.navMesh->Function11deea0()) : nullptr),
+    navMeshInfo(a_source.part.mesh.navMesh ? static_cast<BSNavmeshInfo*>(a_source.part.mesh.navMesh->Function11deea0()) : nullptr),
     navMeshInfoArray(nullptr),
     pathingCell(),
-    triangle(a_source.triangle),
+    triangle(a_source.part.mesh.triangle),
     flags(kHasNavMeshInfo),
     clientData(0)
 {
