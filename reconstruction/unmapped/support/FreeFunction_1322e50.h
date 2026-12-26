@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header).
+// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
 // Code origin: adapted from unmapped/support/FreeFunction_1322c70.h and .cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1322e50, from Function1322c70 in unmapped/support/FreeFunction_1322c70.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
@@ -6,10 +6,16 @@
 // EmailCallback: GUESS(low); a short name for the callback type
 // FailRequest_131f630: GUESS(low)
 // EmailAddressRequest13bd280: GUESS(low) STANDIN; the name is that of bssystem/EmailAddressRequest13bd280.h
-// Function1322e50, callback, session, a_session, a_service, a_callback, a_result: GUESS(low)
-// MakeRequest, ServiceRequest, Response13bdb80: from the included headers, labelled there
+// Function1322e50, a_session, a_service, a_callback, a_result: GUESS(low)
+// ServiceRequest: from the included headers, labelled there
+// MakeRequest, callback, memory, session: GUESS(low); declared in the included header
+// Response13bdb80: GUESS(low) STANDIN; declared in the included header
+// Unk_03, Unk_04: GUESS(low)
+// CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
+// bnet: from unmapped/support/FreeFunction_1322c70.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <memory>
 
 #include "FreeFunction_1322c70.h"
@@ -21,13 +27,13 @@ struct Response1322e50;  // guess: the address of an account
 using EmailCallback = bnet::Callback<bnet::UniquePtr<Response1322e50>, bnet::HttpResponseInfo>;
 static_assert(offsetof(EmailCallback::Params, service) == 0x448, "EmailCallback::Params::service offset");
 
-// Hands a_result to the callback and returns a proxy for the failed request. The merged Obj131f630.h, which knows no
-// caller, has a pointer in place of the result and types of its own.
+// Hands a_result to the callback and returns a proxy for the failed request. A merged header that knows no caller has a
+// pointer in place of the result and types of its own.
 bnet::AsyncOperationProxy FailRequest_131f630(std::uint64_t a_result, bnet::UniquePtr<EmailCallback>&& a_callback);  // callee at 0x131f630
 
 // guess: the request for the address of the account, seen as this caller uses it. The class of
 // bssystem/EmailAddressRequest13bd280.h derives from WebRequest, not from ServiceRequestBase, and takes another callback
-// type, so Submit_13485b0 could not take it; Request_13bd280 of FreeFunction_131ed40.h takes other stand-in types.
+// type, so Submit_13485b0 could not take it; a second merged declaration takes other stand-in types.
 class EmailAddressRequest13bd280 : public ServiceRequest<Response13bdb80>
 {
 public:

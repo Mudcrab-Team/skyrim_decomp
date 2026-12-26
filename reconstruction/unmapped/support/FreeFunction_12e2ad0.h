@@ -1,16 +1,22 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing and its strings).
+// Source exposure: mixed (class names from the executable's RTTI; CrashLogger PDB names, only in an included header; the pinned image listing and its strings; declarations from the included CuratedListInfo.h and FreeFunction_1305bc0.h and FreeFunction_1320610.h and ServiceRequest_13cd230.h).
 // Code origin: adapted from unmapped/support/FreeFunction_12e2510.h and .cpp (this project, CC0-1.0); the session part follows unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // Adapted bodies: Function12e2ad0, from SendGetCuratedList in unmapped/support/FreeFunction_12e2510.cpp and Function1326060 in unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Function12e2ad0: GUESS(low)
 // Request13599a0: GUESS(low) STANDIN; the name is that of unmapped/support/Request13599a0.h
-// callback, session, result, a_session, a_service, a_params, a_callback: GUESS(low)
+// result, a_session, a_service, a_params, a_callback: GUESS(low)
 // CheckPlatforms_12e9ed0: GUESS(low)
 // FailRequest, DeleteRequest_12d7280, CuratedListCallback: GUESS(low); names of unmapped/support/FreeFunction_12e1aa0.h and FreeFunction_12e2510.h
 // bnet::Mods::GetCuratedListResponse: EXE_RTTI
-// CuratedListInfo, CloneForService, FindSession_13050d0, MakeUnique, ServiceRequest, Response13cd230: from the included headers, labelled there
+// ServiceRequest: from the included headers, labelled there
+// CloneForService, CuratedListInfo, FindSession_13050d0, Function1305bc0, GetContext_12fc5f0, IsReady_12fce70, MakeUnique, Session, ids, kNoSession, kNotReady, memory, session: GUESS(low); declared in the included header
+// bnet::AsyncOperationProxy: EXE_RTTI STANDIN; declared in the included header
+// Response13cd230, Submit_13485b0, callback, client: GUESS(low) STANDIN; declared in the included header
+// Callback, Unk_03, Unk_04, a_request, a_result: GUESS(low)
+// a_platforms: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 
@@ -23,14 +29,13 @@ namespace bnet { namespace Mods {
 class GetCuratedListResponse;
 }}  // namespace bnet::Mods
 
-// The type that FreeFunction_12e2510.h gives this name. That header cannot be included beside FreeFunction_1320610.h:
-// through ModsRequest.h it reaches FreeFunction_12e1aa0.h, which defines bnet::UniquePtr, bnet::Callback and
-// bnet::AsyncOperationProxy again.
+// The type that a merged header gives this name. That header cannot be included here: it reaches a second set of
+// definitions of bnet::UniquePtr, bnet::Callback and bnet::AsyncOperationProxy.
 using CuratedListCallback = bnet::Callback<bnet::UniquePtr<bnet::Mods::GetCuratedListResponse>, bnet::HttpResponseInfo>;
 static_assert(offsetof(CuratedListCallback::Params, service) == 0x448, "CuratedListCallback::Params::service offset");
 
-// Hands a_result to the callback and returns a proxy for the failed request. The template of FreeFunction_12e1aa0.h,
-// declared again for the reason above.
+// Hands a_result to the callback and returns a proxy for the failed request. A template of a merged header, declared
+// again for the reason above.
 template <class Callback>
 bnet::AsyncOperationProxy FailRequest(std::uint64_t a_result, bnet::UniquePtr<Callback>&& a_callback);  // callee at 0x12da8c0 for CuratedListCallback
 
@@ -50,8 +55,8 @@ public:
 };
 static_assert(sizeof(Request13599a0) == 0x23040, "Request13599a0 size");
 
-// Destroys the request and frees it. FreeFunction_12e2510.h declares it with a void pointer and ConditionalVirtualCall.h
-// as ConditionalCallAt12d7280 for a stand-in class; MakeUnique needs a deleter that takes the object's own type.
+// Destroys the request and frees it. Merged headers declare it with a void pointer and for a stand-in class; MakeUnique
+// needs a deleter that takes the object's own type.
 void DeleteRequest_12d7280(Request13599a0* a_request);  // callee at 0x12d7280
 
 bnet::AsyncOperationProxy Function12e2ad0(Service_12e8b90* a_service, const CuratedListInfo& a_params, const CuratedListCallback& a_callback);  // compared: 0x12e2ad0

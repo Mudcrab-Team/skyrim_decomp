@@ -1,12 +1,19 @@
-// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; labelled there: unmapped/support/ReplyList.h, unmapped/support/ResponseHandler135d910.h).
+// Source exposure: mixed (class names from the executable's RTTI; the pinned image listing; the included headers took function boundaries and the name of HttpResponse::GetData from CrashLogger's PDB, no name declared here comes from it; labelled there: unmapped/support/ReplyList.h, unmapped/support/ResponseHandler135d910.h; declarations from the included FreeFunction_14261c0.h and JsonCallbackExtractors.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: reconstruction written from the pinned image listing, adapted from 0x135d910 (unmapped/support/ResponseHandler135d910.cpp).
 // ResponseHandler1356e40: GUESS(low) STANDIN; the tables of these requests carry no RTTI, and the class names in the logged texts are not used because requests share texts
 // Page1356e40, DeletePage_13568c0, ParsePage_13ffa10: GUESS(low) STANDIN
 // kMissingResponse_1af4440: GUESS(low) STANDIN
-// ReadResponse, PageRequest, PageResponse, CopyStatus: from unmapped/support/ResponseHandler135d910.h, labelled there
+// ReadResponse, PageRequest, PageResponse, CopyStatus, bnet: from unmapped/support/ResponseHandler135d910.h, labelled there
 // ReplyList: from unmapped/support/ReplyList.h, labelled there
+// CopyStatus, FailWith, JsonCallbackExtractors, PageRequest, ReadResponse, ReplyList, ResponseHandler135d910, SetPage, SetResponseText, error, gLogChannel_20d5040, page, response, text: GUESS(low) STANDIN; declared in the included header
+// gGlobalAllocFn: GUESS(low); declared in the included header
+// a_error, a_http, a_message, a_node, a_page, items: GUESS(low)
+// GetServiceError_133fbb0, LogConsole_12d7c70, LogSink_12d7cb0: GUESS(low) STANDIN; declared in the included header
+// serviceError, node, message: GUESS(low)
+// JsonLookup_13e6bd0, LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340: from unmapped/wrappers/JsonCallbackExtractors.h, labelled there
 // unkNN members: not identified
+// parseError: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
@@ -22,12 +29,11 @@ public:
 };
 static_assert(sizeof(Page1356e40) == 0x48, "Page1356e40 size");
 
-// Destroys the lists and frees the page.
-// The merged Obj13568c0.h declares the same function with another parameter type.
+// Destroys the lists and frees the page. A merged header declares the same function with another parameter type.
 void DeletePage_13568c0(Page1356e40* a_page);
 
 // Reads the page at a_node into a_page. a_error is 0 afterwards, or tells what went wrong, with the text in a_message.
-// The merged Obj13ffa10.h declares the same function as a member of another class.
+// A merged header declares the same function as a member of another class.
 void ParsePage_13ffa10(void* a_node, Page1356e40* a_page, std::uint64_t* a_error, Text1331110* a_message);
 
 // Asks the service for one page of a reply.

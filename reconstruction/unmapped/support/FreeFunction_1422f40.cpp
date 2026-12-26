@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing; declarations from the included Composite1470920.h and FreeFunction_13199c0.h).
 // Code origin: adapted from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1422f40 and Function1423130, from Function1323400 in unmapped/support/FreeFunction_13199c0.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
@@ -6,7 +6,7 @@
 // 0x1423130 Function1423130
 // CI hash: 0x1422f40 ?Function1422f40@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z
 // CI hash: 0x1423130 ?Function1423130@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@HAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z
-// Labels: FreeFunction_1422f40.h.
+// Labels: the header of this file.
 #include "FreeFunction_1422f40.h"
 
 #include <utility>

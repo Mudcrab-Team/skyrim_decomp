@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header).
+// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
 // Code origin: adapted from unmapped/support/FreeFunction_1322c70.h and .cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1322e50, from Function1322c70 in unmapped/support/FreeFunction_1322c70.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // 0x1322e50 Function1322e50
 // CI hash: 0x1322e50 ?Function1322e50@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@AEBV?$Callback@V?$UniquePtr@UResponse1322e50@@@bnet@@VHttpResponseInfo@2@@2@@Z
-// Labels: FreeFunction_1322e50.h.
+// Labels: the header of this file.
 #include "FreeFunction_1322e50.h"
 
 // 0x1322e50: asks for the address of the account that is logged in (a guess from what the request sends). Returns the

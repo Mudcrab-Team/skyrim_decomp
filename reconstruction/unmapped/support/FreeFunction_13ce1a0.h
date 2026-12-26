@@ -1,9 +1,15 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations from the included Owner13ced80_13ced80.h and ServiceRequest.h and HookedText_1268750.h and StdAllocator13d09b0.h and JsonFieldExtractors1.h).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.h, FreeFunction_13e8b80.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// Function13ce1a0, HeapItems13ce1a0, Items13ce1a0, Records13ce1a0, Convert13ce1a0, heap, size, local, begin, end, Capacity, Append_13d0740: GUESS(low)
+// Function13ce1a0, HeapItems13ce1a0, Items13ce1a0, Records13ce1a0, Convert13ce1a0, heap, size, local, Capacity, Append_13d0740: GUESS(low)
 // a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType, a_records, a_item, a_state, a_message: GUESS(low)
+// Element13ced80, HookAllocator1268750, JsonFieldExtractors1, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, ServiceRequest, StdAllocator13d09b0, begin, end, gLogChannel_20d5040, text: GUESS(low) STANDIN; declared in the included header
+// Back_13d06f0, ConfigNode, Function139e5c0, a_path, a_root, clear: GUESS(low)
+// JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, reserve: GUESS(low) STANDIN; declared in the included header
+// items, item: GUESS(low)
+// LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, name: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// result: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -14,7 +20,7 @@
 #include "../../std/StdAllocator13d09b0.h"
 #include "../wrappers/JsonFieldExtractors1.h"
 
-struct ConfigNode;  // a tree node; FixedVector_139e5c0.h
+struct ConfigNode;  // a tree node
 
 // The heap block of a JSON array's items; it gives its memory back through the program's memory hooks.
 struct HeapItems13ce1a0
@@ -46,9 +52,9 @@ struct Items13ce1a0 : HeapItems13ce1a0
 static_assert(offsetof(Items13ce1a0, size) == 0x18, "Items13ce1a0 size");
 static_assert(offsetof(Items13ce1a0, local) == 0x20, "Items13ce1a0 local");
 
-// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. A view of the
-// merged Function139e5c0, which takes FixedVector<const ConfigNode*, 1>; its header includes JsonCallbackExtractors.h,
-// which cannot stand beside JsonFieldExtractors1.h.
+// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. A merged header
+// declares it with its own list type and includes a declaration of the error formatter that cannot stand beside the
+// JSON reader types; Items13ce1a0 is a view of that list.
 int Function139e5c0(const ConfigNode* a_root, const char* a_path, Items13ce1a0& a_out);  // callee at 0x139e5c0
 
 // The converted records: one in place, more in the heap block.
@@ -68,8 +74,7 @@ using Convert13ce1a0 = void (*)(std::uint64_t a_item, Element13ced80* a_out, Jso
 // Adds an empty record at the end.
 void Append_13d0740(Records13ce1a0* a_records);  // callee at 0x13d0740, declared only
 
-// Gives the last record. The merged Obj13d06f0.h has this function as a member of a stand-in array with an element
-// class of its own.
+// Gives the last record. A merged header has this function as a member of a stand-in array with an element class of its own.
 Element13ced80* Back_13d06f0(Records13ce1a0* a_records);  // callee at 0x13d06f0, declared only
 
 // Reads a named array and converts each item into a new record.

@@ -1,10 +1,10 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in an included header; the pinned image listing and its strings).
+// Source exposure: mixed (class names from the executable's RTTI; CrashLogger PDB names, only in an included header; the pinned image listing and its strings; declarations from the included CuratedListInfo.h and FreeFunction_1305bc0.h and FreeFunction_1320610.h and ServiceRequest_13cd230.h).
 // Code origin: adapted from unmapped/support/FreeFunction_12e2510.h and .cpp (this project, CC0-1.0); the session part follows unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // Adapted bodies: Function12e2ad0, from SendGetCuratedList in unmapped/support/FreeFunction_12e2510.cpp and Function1326060 in unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // 0x12e2ad0 Function12e2ad0
 // CI hash: 0x12e2ad0 ?Function12e2ad0@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@AEBUCuratedListInfo@@AEBV?$Callback@V?$UniquePtr@VGetCuratedListResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z
-// Labels: FreeFunction_12e2ad0.h.
+// Labels: the header of this file.
 #include "FreeFunction_12e2ad0.h"
 
 #include <utility>

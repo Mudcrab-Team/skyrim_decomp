@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations from the included Owner13ced80_13ced80.h and ServiceRequest.h and HookedText_1268750.h and StdAllocator13d09b0.h and JsonFieldExtractors1.h).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.h, FreeFunction_13e8b80.cpp).
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
