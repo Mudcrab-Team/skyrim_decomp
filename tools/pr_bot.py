@@ -5068,8 +5068,20 @@ class Bot:
         taken = []
         if any(issue.get('state') == 'closed' for issue in issues.values()):
             # A closed claim no longer keeps others off its functions (an idle draft holds nothing).
-            taken = [entry for claim in self.github_issues().open_claims()
-                     if (claim['author'] or '').casefold() != (author or '').casefold() for entry in claim['entries']]
+            wanted = batch_claims.ClaimIntervals(held['entries'] if rvas is None else [(r, r + 1) for r in rvas])
+            me = (author or '').casefold()
+
+            def rival(claim):
+                owners = {login.casefold() for login in claim['assignees'] or [claim['author']] if login}
+                return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
+            try:
+                # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
+                others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
+            except Stop:
+                raise
+            except RuntimeError as exc:
+                raise GhFailure(f'could not list the open claims: {exc}') from exc
+            taken = [entry for claim in others for entry in batch_claims.live_entries(claim)]
 
         def judge(wanted):
             return batch_claims.prior_claim_problems(
