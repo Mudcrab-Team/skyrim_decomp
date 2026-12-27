@@ -8,7 +8,7 @@
 // TESGlobal::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_data, a_useFaction, result, faction, unk00, unk20, unk3C: GUESS(low)
 // ActorLockData, pActorBase: from skyrim_shared/actors/ActorLockData_268420.h, labelled there
-// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
+// TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there
 // TESFaction, TESActorBase, GetFactionRank, kFaction: from bsscript/Script_3323e0.h, labelled there
 #pragma once
 

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
 // BarrierProjectile::~BarrierProjectile: EXE_RTTI
+// Predestroy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArraySize: from bscore/BSTArrayIterator_1daec0.h, labelled there
+// collisionData, OnLeaveBarrier: from BarrierProjectile_7dfa20.h, labelled there
 #pragma once
 
 #include "BarrierProjectile_7dfa20.h"
