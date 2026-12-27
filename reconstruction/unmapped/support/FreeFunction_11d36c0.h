@@ -4,6 +4,7 @@
 // Function11d36c0, holder: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body is adapted from the file named in the .cpp, the names say the place
 // Listener_11d36c0, Factory_11d36c0, FactoryHolder_11d36c0, Manager_11d36c0, listeners, factory, state, lock, Create, GetArg, OnState2, OnStateOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // a_object, unk00, unk08, unk10, unk18, unk20, unk28, unk40, unk4C, unk50, unk58, unk60: GUESS(low); names chosen here: the places
+// arg1, arg2, arg: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>

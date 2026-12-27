@@ -7,7 +7,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_7_o2.cpp:63
 // Adapted bodies: ObjectTypeInfo::FindUnlinkedFunction, from src/f4staging/f4blk_1426f0000_7_o2.cpp (0x1426f7970) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // result, node, f: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSScript, ObjectTypeInfo, IFunction, GetName, GetStateName, GetIsStatic: from bsscript/ObjectTypeInfo_1492e00.h, labelled there
+// BSScript: EXE_RTTI
+// ObjectTypeInfo, IFunction, GetName, GetStateName, GetIsStatic: from bsscript/ObjectTypeInfo_1492e00.h, labelled there
+// a_static, a_state, a_name: GUESS(low); names chosen here
 #include "bsscript/ObjectTypeInfo_1492e00.h"
 
 namespace BSScript

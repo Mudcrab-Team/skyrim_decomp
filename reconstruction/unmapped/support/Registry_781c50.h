@@ -7,6 +7,7 @@
 // Registry_781c50::lists: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // g_3230774: GUESS(low); as skyrim_shared/actors/PlayerCharacter_749de0.h names it
 // kLastSlot, unk00, unk08: GUESS(low); names chosen here
+// item: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>

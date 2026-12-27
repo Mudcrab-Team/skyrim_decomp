@@ -7,6 +7,7 @@
 // Labels: TES_1aabb0.h; cell, location, formID, x, y, message, land, minimum: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
 // Adapted bodies: TES::AttachCell
+// gridX, gridY, cellX, cellY: GUESS(low); names chosen here
 #include "TES_1aabb0.h"
 
 #include "bscore/Unlock118990.h"

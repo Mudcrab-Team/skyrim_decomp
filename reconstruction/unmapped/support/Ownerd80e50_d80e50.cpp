@@ -5,6 +5,7 @@
 // Adapted bodies: <GetResource>, from src/f4staging/f4blk_1420a0000_b_f4.cpp (0x1420ab940) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xd80e50 Ownerd80e50::Functiond80e50
 // CI hash: 0xd80e50 ?Functiond80e50@Ownerd80e50@@QEBAPEAUResourceBase@@PEAVResourceBinding@@@Z
+// index: GUESS(low); names chosen here
 #include "Ownerd80e50_d80e50.h"
 
 // guess: returns the pointer itself for type zero, otherwise the bound entry at the index;

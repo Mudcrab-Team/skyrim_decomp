@@ -5,6 +5,7 @@
 // Labels: FreeFunction_f3e560.h.
 // 0xf383a0 NiBoxBV::Create
 // CI hash: 0xf383a0 ?Create@NiBoxBV@@UEBAPEAVNiBoundingVolume@@XZ
+// a_extent, a_center, a_axisX, a_axisY, a_axisZ: GUESS(low); names chosen here
 #include "gamebryo/nimain/FreeFunction_f3e560.h"
 
 // The box with the given half lengths, center and axes.

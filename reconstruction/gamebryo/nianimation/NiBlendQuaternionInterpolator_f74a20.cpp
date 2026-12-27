@@ -7,6 +7,7 @@
 // Labels: NiBlendQuaternionInterpolator_f74a20.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_3_f2.cpp:8
 // Adapted bodies: BlendValues
+// scaled, inverseLength, valid, totalWeight, i, interpolator, updateTime, rotation, negated: GUESS(low); names chosen here
 #include "NiBlendQuaternionInterpolator_f74a20.h"
 
 #include <cmath>

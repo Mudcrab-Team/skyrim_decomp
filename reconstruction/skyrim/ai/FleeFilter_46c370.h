@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names and declarations through skyrim/ai/FleePackage_7bafd0.h, labelled there).
-// Code origin: declarations chosen here; offsets come from the pinned image listing.
+// Code origin: adapted from the merged unit skyrim/ai/FleePackage_7bafd0.cpp; what differs follows the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FleeFilter46c370, fleeing, skipDead, IsGuardOrFriend46c370, a_ref, a_filter, IsGuard46c370, a_actor, g_guardOrFriend31ec7b8: GUESS(low); names chosen here
 // SwimActor7bafd0, TESObjectREFR: declared and labelled in the included skyrim/ai/FleePackage_7bafd0.h

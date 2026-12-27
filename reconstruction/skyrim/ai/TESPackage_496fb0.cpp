@@ -7,6 +7,7 @@
 // Labels: TESPackage_49c240.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_7_o2.cpp:879
 // Adapted bodies: TESPackage::CopyOptions, from src/f4staging/f4blk_140710000_7_o2.cpp (0x1407179d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// a_source: GUESS(low); names chosen here
 #include "TESPackage_49c240.h"
 
 // Copies the behavior flags, most option flags, the combat style and the speed from another package.

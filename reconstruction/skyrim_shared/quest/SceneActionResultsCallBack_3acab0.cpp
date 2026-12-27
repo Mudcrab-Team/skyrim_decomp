@@ -6,6 +6,7 @@
 // CI hash: 0x3acab0 ?Save@SceneActionResultsCallBack@@UEAA_NAEAVBSStorage@@@Z
 // Labels: SceneActionResultsCallBack_3acab0.h.
 // Adapted bodies: none
+// a_storage: GUESS(low); names chosen here
 #include "SceneActionResultsCallBack_3acab0.h"
 
 // Writes the id of the scene in its three byte form and the id of the action, after the part every callback saves; true when all of it was written.

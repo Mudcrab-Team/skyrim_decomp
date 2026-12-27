@@ -4,6 +4,7 @@
 // hkpShape, hkpCdBody, hkTransform, hkVector4, HkpObj_c980d0, KeyCache_c980d0: from the included headers, labelled there
 // hkpConvexShape: EXE_RTTI
 // ConvertKeysToVertices, radius, CollisionInput_c2f850, bodyA, bodyB, transform, FindSeparatingNormalc2f850, a_input, a_entry, a_cache, a_result, unk10, Unk_: GUESS(low)
+// a_keys, a_count, a_vertices: GUESS(low); names chosen here
 #pragma once
 
 #include "HkpObj_c980d0.h"
