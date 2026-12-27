@@ -1,0 +1,33 @@
+// Source exposure: mixed (the pinned image listing; community headers).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x191dc0 DoorTeleportData::ResolveLink
+// Labels: DoorTeleportData_191dc0.h.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Adapted bodies: none
+#include "DoorTeleportData_191dc0.h"
+
+#include <float.h>
+
+// 0x191dc0
+// Looks up the linked door, resets coordinates that are no numbers and keeps the door's handle.
+bool DoorTeleportData::ResolveLink(TESForm* a_mod)
+{
+    std::uint32_t formID = linkedDoor.value;
+    linkedDoor.value = g_emptyHandle219e55c;
+    TESForm::AddCompileIndex(formID, a_mod->GetFile(-1));
+    TESObjectREFR* const door = dynamic_cast<TESObjectREFR*>(TESForm::LookupByID(formID));
+    if (!door || !door->objectReference || door->objectReference->formType != FormType::Door) {
+        return false;
+    }
+    if (!_finite(position.x) || !_finite(position.y) || !_finite(position.z) || _isnan(position.x) || _isnan(position.y) ||
+        _isnan(position.z)) {
+        position = g_zeroPoint331c458;
+    }
+    if (!_finite(rotation.x) || !_finite(rotation.y) || !_finite(rotation.z) || _isnan(rotation.x) || _isnan(rotation.y) ||
+        _isnan(rotation.z)) {
+        rotation = g_zeroPoint331c458;
+    }
+    linkedDoor = door->CreateRefHandle();
+    return true;
+}
