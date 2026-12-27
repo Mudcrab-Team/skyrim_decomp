@@ -1,0 +1,9 @@
+// Source exposure: mixed (the pinned image listing; the included skyrim/ai/ProcessLists_787c50.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
+// ProcessLists_787c50, GetActors787d30, a_center, a_radius, a_actors, a_filter, a_flag: from skyrim/ai/ProcessLists_787c50.h, labelled there
+// Adapted bodies: none.
+#pragma once
+
+// Declares ProcessLists_787c50::GetActors787d30, compared: 0x787d30.
+#include "ProcessLists_787c50.h"

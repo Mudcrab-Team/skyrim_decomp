@@ -5,6 +5,8 @@
 // Function4bc4b0: GUESS(low); provisional member name
 // 0x4bc4b0 NavMesh::Function4bc4b0
 // CI hash: 0x4bc4b0 ?Function4bc4b0@NavMesh@@QEAAXPEAUTransform4bc4b0@@@Z
+#include "NavMesh_4bc4b0.h"
+
 #include "FreeFunction_eded80.h"
 
 // Guess: Transform all navigation vertices and refresh dependent data.
