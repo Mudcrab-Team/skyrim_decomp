@@ -6,7 +6,6 @@
 // a_position, context, empty: GUESS(low)
 // TESObjectREFR, TESObjectCELL, NiPoint3, location, parentCell, data: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 // Adapted bodies: none known.
-// worldSpace: GUESS(low)
 #pragma once
 
 #include <cstddef>
