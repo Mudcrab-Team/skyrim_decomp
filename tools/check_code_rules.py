@@ -82,7 +82,7 @@ SKIPPED_ROOTS = ('reconstruction/generated/',)
 MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40', 'R41')
 ADVISORY_RULES = ('R7', 'R25', 'R33', 'R35', 'R37', 'F')
 # Finding codes of a [match] rule that are only advisory.
-ADVISORY_CODES = frozenset((('R1', 'type-duplicated'), ('R39', 'decompiler-name')))
+ADVISORY_CODES = frozenset((('R1', 'type-duplicated'),))
 
 
 def is_match(rule, code):
@@ -437,7 +437,15 @@ BARRIER = re.compile(r'(?<![A-Za-z0-9_])_ReadWriteBarrier(?![A-Za-z0-9_])')
 NOINLINE = re.compile(r'(?<![A-Za-z0-9_])noinline(?![A-Za-z0-9_])')
 NOINLINE_NOTE = re.compile(r'//\s*noinline:\s*\S')
 DECOMPILER_TYPE = re.compile(r'(?<![A-Za-z0-9_])(?:undefined[1248]?|(?:CONCAT|SUB|ZEXT|SEXT)\d\d|(?:CARRY|SBORROW)\d)(?![A-Za-z0-9_])')
-DECOMPILER_NAME = re.compile(r'(?<![A-Za-z0-9_])(?:param_\d+|[uiplcb]Var\d+|local_[0-9a-f]+|in_\w+|extraout_\w+|unaff_\w+)(?![A-Za-z0-9_])')
+# Ghidra placeholder names. `in_` is restricted to uppercase register names (in_RAX, in_ECX, in_XMM0, ...)
+# and `in_stack_<hex>` so ordinary C++ parameter names like `in_value` or `in_size` are not flagged.
+DECOMPILER_NAME = re.compile(
+    r'(?<![A-Za-z0-9_])(?:param_\d+|[uiplcb]Var\d+|local_[0-9a-f]+'
+    r'|in_(?:[A-Z][A-Z0-9_]+|stack_[0-9a-fA-F]+)|extraout_\w+|unaff_\w+)(?![A-Za-z0-9_])')
+# Renamed-decompiler sequential placeholder locals inside a function body.
+PLACEHOLDER_LOCAL_LONG = re.compile(r'(?<![A-Za-z0-9_])(?:var|tmp|val|ptr|reg|arg)\d+(?![A-Za-z0-9_])')
+PLACEHOLDER_LOCAL_SHORT = re.compile(r'(?<![A-Za-z0-9_])(?:v|r|n)\d+(?![A-Za-z0-9_])')
+RAW_PTR_CAST = re.compile(r'reinterpret_cast\s*<[^;{}()]*\*\s*(?:const\s*)?>|\(\s*(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|BYTE|byte|std::byte|void|u?int\d+_t|int|long|short|float|double)\s*\*\s*\)')
 # Label and paperwork lines of the project's own grammar (tools/lint_reconstruction.py); they are
 # removed from a comment before the R40 words are looked for, so a label never trips the rule and
 # a model name beside one still does.
@@ -473,6 +481,17 @@ def refusal_rows(unit, comments=None):
                                                       'write the real type or expression')
     for m in DECOMPILER_NAME.finditer(code):
         unit.add(m.start(), 'R39', 'decompiler-name', f'`{m.group()}` is a decompiler-style name; name what it holds')
+    for fn in unit.functions:
+        body = code[fn.head_start:fn.end]
+        long_names = sorted(set(PLACEHOLDER_LOCAL_LONG.findall(body)))
+        short_names = sorted(set(PLACEHOLDER_LOCAL_SHORT.findall(body)))
+        all_names = sorted(set(long_names) | set(short_names))
+        has_raw_cast = bool(RAW_PTR_CAST.search(body))
+        if len(long_names) >= 3 or len(all_names) >= 5 or (len(all_names) >= 3 and has_raw_cast):
+            sample = ', '.join(all_names[:4])
+            unit.add(fn.head_start, 'R39', 'renamed-decompiler',
+                     f'sequential placeholder locals ({sample}) in `{fn.name}` look like a renamed decompiler dump; '
+                     'use meaningful local names and typed expressions')
     for line, parts in (unit.comments if comments is None else comments).items():
         for part in parts:
             text = COMMENT_EXEMPT.sub(' ', part)
@@ -747,22 +766,100 @@ def slot_refusals(name, text, base_text, root):
     return [f'{name}:{line}: R13 vtable-slot: {message}' for line, message in rows]
 
 
+BASE_EXCUSED_REFUSAL_RULES = frozenset(('R2', 'R4', 'R13', 'R17', 'R18'))
+BASE_EXCUSED_REFUSAL_CODES = frozenset((('R39', 'decompiler-name'), ('R39', 'renamed-decompiler')))
+
+
+def single_file_refusal_rows(name, text):
+    """(line, rule, code, message) for per-file match rules beyond R38/R39-type/R40/R41."""
+    unit = Unit(name, text)
+    offset_cast_rows(unit)
+    fake_code_rows(unit)
+    refusal_rows(unit)
+    declaration_rows(unit)
+    rows = []
+    for line, rule, code, message, _fn in sorted(unit.findings, key=lambda f: f[:3]):
+        if (rule in BASE_EXCUSED_REFUSAL_RULES or (rule, code) in BASE_EXCUSED_REFUSAL_CODES) and is_match(rule, code):
+            rows.append((line, f'{rule} {code}: {message}'))
+    return rows
+
+
+def include_type_refusals(name, text, base_text, root):
+    """R1 diagnostics for top-level types in `name` that redefine a type already defined in its quoted include closure."""
+    def own_types(source):
+        unit = Unit(name, source)
+        types, _forwards, _externs = declaration_rows(unit)
+        return [(unit.line(pos), qualified, digest) for qualified, _kw, digest, pos, anonymous in types if not anonymous]
+
+    ours = own_types(text)
+    if not ours:
+        return []
+    direct = []
+    for target in INCLUDE.findall(text):
+        for candidate in (posixpath.normpath(posixpath.join(posixpath.dirname(name), target)),
+                          posixpath.normpath(target), posixpath.normpath(posixpath.join(SOURCE_ROOT, target))):
+            if candidate != name and is_source(root, candidate):
+                direct.append(candidate)
+                break
+    included = [n for n in expand_includes(root, direct) if n != name]
+    if not included:
+        return []
+    header_types = {}
+    for inc in included:
+        try:
+            inc_text = (Path(root) / inc).read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            continue
+        inc_unit = Unit(inc, inc_text)
+        types, _forwards, _externs = declaration_rows(inc_unit)
+        for qualified, _kw, digest, _pos, anonymous in types:
+            if not anonymous:
+                header_types.setdefault(qualified, []).append((inc, digest))
+
+    def found(types_list):
+        rows = []
+        for line, qualified, digest in types_list:
+            others = header_types.get(qualified)
+            if not others:
+                continue
+            inc, other_digest = others[0]
+            if any(d != digest for _, d in others):
+                rows.append((line, f'R1 type-redefined: `{qualified}` is already defined differently in `{inc}`; '
+                                   'use the shared header definition instead of redefining it locally'))
+            else:
+                rows.append((line, f'R1 type-duplicated: `{qualified}` is already defined in `{inc}`; '
+                                   'include and use that definition instead of duplicating it'))
+        return rows
+
+    now = found(ours)
+    base = found(own_types(base_text)) if base_text is not None else ()
+    return [f'{name}:{line}: {msg}' for line, msg in beyond_base(now, base)]
+
+
 def refusals(name, text, base_text=None, root=None):
-    """Diagnostics for the [match] rows R38-R41 in one file, for the PR gate. Each names the rule,
+    """Diagnostics for the refused [match] rows in one file, for the PR gate. Each names the rule,
     file, line, offending text and the fix. Generated trees are not reconstructed units.
 
-    `base_text` is the file at the PR's base, or None for a new file. A comment that is already there
-    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused.
-    An iterator test (R41) is treated the same way.
+    `base_text` is the file at the PR's base, or None for a new file. Pre-existing R40 comments,
+    R41 iterator tests, R13 vtable slots, R1 include-closure type duplicates, and
+    R2/R4/R13/R17/R18/R39-name/renamed-decompiler debt already present in `base_text` are not blamed
+    on edits to an existing file; new occurrences are refused.
 
-    With `root`, the checkout holding the CrashLogger vtable types, wrong vtable slots (R13) are refused too."""
+    With `root`, the checkout holding the CrashLogger vtable types and included headers, wrong vtable slots (R13)
+    and locally redefined included types (R1) are refused too."""
     if name.startswith(SKIPPED_ROOTS) or not name.endswith(('.h', '.cpp')):
         return []
     unit = Unit(name, text)
     refusal_rows(unit, added_comments(unit, base_text))
+    always = [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
+        unit.findings, key=lambda f: f[:3])
+        if ((rule in ('R38', 'R40')) or (rule == 'R39' and code == 'decompiler-type')) and is_match(rule, code)]
+    extra_now = single_file_refusal_rows(name, text)
+    extra_base = single_file_refusal_rows(name, base_text) if base_text is not None else ()
+    extra = [f'{name}:{line}: {msg}' for line, msg in beyond_base(extra_now, extra_base)]
     slots = slot_refusals(name, text, base_text, root) if root is not None else []
-    return [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
-        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)] + iterator_refusals(name, text, base_text) + slots
+    inc_types = include_type_refusals(name, text, base_text, root) if root is not None else []
+    return always + extra + iterator_refusals(name, text, base_text) + slots + inc_types
 
 
 def members_of(unit, scope):
