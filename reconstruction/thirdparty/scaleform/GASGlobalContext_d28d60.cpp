@@ -2,8 +2,6 @@
 // Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h, GASPrototypeBase.h and the headers of the classes that the unit names. No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// 0xd6a930 GASArrayCtorFunction::GASArrayCtorFunction
-// CI hash: 0xd6a930 ??0GASArrayCtorFunction@@QEAA@PEAVGASStringContext@@@Z
 // 0xd28d60 GASGlobalContext::PopulateGlobals
 // CI hash: 0xd28d60 ?PopulateGlobals@GASGlobalContext@@QEAAXPEAVGFxMovieRoot@@@Z
 // AddClass, Maker, ClassReference, a_classes, a_package, objectConstructor, functionConstructor, objectPrototype, functionPrototype, movieClipConstructor, keyConstructor, keyPrototype, movieClipPrototype, hider: GUESS(low)
