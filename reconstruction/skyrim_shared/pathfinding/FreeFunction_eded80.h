@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; skyrim_shared/pathfinding/NavMesh_4bc4b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
+// Adapted bodies: none
 // TransformPoints_eded80, rotation, translation, pointCount, in, out, i: GUESS(low); names chosen here
 // Matrix4bc4b0, Point4bc4b0, entry, x, y, z: from skyrim_shared/pathfinding/NavMesh_4bc4b0.h, labelled there
 #pragma once
