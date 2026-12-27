@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x6cef50 Actor::Function6cef50
 // CI hash: 0x6cef50 ?Function6cef50@Actor@@QEAA_NPEAV1@M@Z
-// Labels: Actor_6cef50.h.
 // Adapted bodies: none.
 #include "Actor_6cef50.h"
 
