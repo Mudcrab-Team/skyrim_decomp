@@ -5,8 +5,8 @@
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
 // CombatBehaviorTreeHeapNode, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
-// BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h; BSFixedString: from bscore/BSFixedString.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
-// RandomNode, a_chance, kRandomNodeFormat_18ed420: GUESS(low); Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
+// Function4270d0: from unmapped/support/FreeFunction_4270d0.h; BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h; BSFixedString: from bscore/BSFixedString.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
+// RandomNode, a_chance, kRandomNodeFormat_18ed420: GUESS(low)
 #pragma once
 
 #include <cstddef>

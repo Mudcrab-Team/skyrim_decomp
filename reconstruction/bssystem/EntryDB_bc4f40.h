@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BShkbHkxDB, DBTraits: EXE_RTTI; the database is BSResource::EntryDB<BShkbHkxDB::DBTraits>
 // Functionbc4f40, kReleaseQueues, DBPoolItem, g_storage32678f0, g_extension32678bc, g_extension32678cc: GUESS(low) STANDIN
-// BSResource, EntryDB, EntryPool, Location, RegisterDatabase, GetLocation_ece4c0, GetSingleton, singleton, rootLocation: from bssystem/EntryDB_242720.h, labelled there
+// BSResource, EntryDB, EntryPool, RegisterDatabase, GetSingleton, singleton, rootLocation: from bssystem/EntryDB_242720.h; GetLocation_ece4c0: from bssystem/FreeFunction_ece4c0.h; Location: from bssystem/LocationTree_ed13b0.h, labelled there
 // Database, location, i, unk00, kCapacity, items, freeItems, freeCount: GUESS(low)
 #pragma once
 
