@@ -1,0 +1,64 @@
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing).
+// Code origin: adapted from the sibling body cited below; the declarations follow the merged headers and the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x1aabb0 TES::AttachCell
+// CI hash: 0x1aabb0 ?AttachCell@TES@@QEAAXHHHH@Z
+// Labels: TES_1aabb0.h; cell, location, formID, x, y, message, land, minimum: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
+// Adapted bodies: TES::AttachCell
+#include "TES_1aabb0.h"
+
+#include "bscore/Unlock118990.h"
+
+// A cell that does not exist yet is made first. When the place of the grid is attached already, the cell only goes into
+// the buffer; otherwise it is put into the grid and its land is loaded.
+void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX, std::int32_t cellY)
+{
+    if (!worldSpace) {
+        return;
+    }
+
+    TESObjectCELL* cell = worldSpace->GetOrCreateCell(cellX, cellY);
+    if (!cell) {
+        cell = g_dataHandler219ded8->CreateCellAt(static_cast<std::int16_t>(cellX), static_cast<std::int16_t>(cellY), worldSpace, true);
+        worldSpace->Function310930(cell);
+        cell->Function2c5c70(true);
+        if (BGSLocation* location = cell->GetLocation()) {
+            location->LoadLocation();
+        }
+        worldSpace->largeRefData.Function291560(cell);
+    }
+
+    if (gridCells->IsCellAttached(gridX, gridY)) {
+        BufferCell(cell);
+        return;
+    }
+
+    const std::uint32_t formID = cell->formID;
+    const std::int32_t  y = cell->GetCellY();
+    const std::int32_t  x = cell->GetCellX();
+    char                message[260];
+    Unlock118990::Function118990(message, sizeof(message), kText_17f40d0, g_emptyText1b58020, x, y, formID);
+
+    gridCells->Set(gridX, gridY, cell);
+    gridCells->sub_1401D5440(unk080, gridX, gridY);
+
+    TESObjectLAND* land = cell->GetLand();
+    land->LoadLand(true, true);
+
+    float minimum;
+    cell->GetLand()->GetMinimumHeight(&minimum);
+    if (!(minimum >= cell->GetExteriorWaterHeight())) {
+        cell->cellFlags |= TESObjectCELL::kHasWater;
+    } else {
+        cell->cellFlags &= ~TESObjectCELL::kHasWater;
+    }
+
+    if (g_autoWaterEnabled20b3730 && cell->HasWater() && !cell->autoWaterLoaded) {
+        g_autoWater21a05e0->Function5210d0(cell, false);
+        cell->autoWaterLoaded = true;
+    }
+
+    land->Function2ac260(unk12C, nullptr);
+}
