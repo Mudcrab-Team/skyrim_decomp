@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x857130 CombatState::SaveGame
 // CI hash: 0x857130 ?SaveGame@CombatState@@QEAAXPEAVBGSSaveGameBuffer@@@Z
-// Adapted bodies: the array loops, from BGSProcedureTreeRandomExecState::sub_14042A950 in the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
+// Adapted bodies: the array loops, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
 #include "CombatState_857130.h"
 
 // Writes the three components of a point. CombatCoverSearch_814330.cpp has the same helper; the two units share no header of their own,
