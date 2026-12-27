@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information through the included header; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information through the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, header; CrashLogger PDB names; the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit BGSProcedureTreeRandomExecState_48c8c0 (unmapped/support).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatState: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN

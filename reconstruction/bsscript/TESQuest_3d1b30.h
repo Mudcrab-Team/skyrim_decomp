@@ -18,7 +18,7 @@
 // AliasReferenceTable::ForEachImpl: SYMBOLS(tesv-2013-map); as the merged header skyrim_shared/quest/AliasReferenceTable_3dc880.h names it
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kQuestFlagsBit, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit, kQuestStagesBit: GUESS(low); bit positions as the NG change flags place them
-// size, value, unk18, form, unk00, unk08, unk0C, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard: GUESS(low)
+// size, value, unk18, form, unk00, unk08, unk0C, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard: GUESS(low)
 // BSTArray, _size, BSSimpleList, m_item, m_pkNext, BSReadWriteLock, BSReadLockGuard, TESForm, TESForm::SaveGame, ARRAY_SIZE_OR_ZERO: from bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, bscore/BSSimpleList_183cb0.h, bscore/BSReadWriteLock.h and bsscript/Actor_6c5220.h, labelled there
 #pragma once
 

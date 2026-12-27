@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing; the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h and skyrim/ai/combat/CombatAreaReference_80ef80.h, labelled there).
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit BGSProcedureTreeRandomExecState_48c8c0 (unmapped/support).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x814330 CombatCoverSearch::SaveGame

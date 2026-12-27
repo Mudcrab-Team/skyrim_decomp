@@ -22,6 +22,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* a_buf)
         a_buf->SaveDataEndian(&data.questDelayTime, 4, 4, 0);
     }
 
+    // NOTE: original tests this flag with a mask, the others by their number
     if ((a_buf->GetChangedFlags() & (1u << kQuestStagesBit)) != 0) {
         std::uint32_t saved = 0;
         const std::uint32_t countSlot = a_buf->BeginBlock();
@@ -78,6 +79,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* a_buf)
             });
         }
 
+        // NOTE: original writes the flag in each of the two branches
         bool hasStartEvent = false;
         if (startEventData) {
             hasStartEvent = true;

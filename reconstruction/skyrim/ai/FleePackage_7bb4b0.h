@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; permitted sibling game code through an included header; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; permitted sibling game code through an included header; the pinned image listing; the included bscore/BSTArray_79b410.h, skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h and skyrim/ai/DialoguePackage_7b8f70.h, labelled there).
 // Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0, and the resize unmapped/support/FreeFunction_1b5890.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FleePackage: EXE_RTTI STANDIN; the two functions are in slots 0x0E and 0x0F of its table, declared here as plain members like the merged DialoguePackage::WriteToSaveGame

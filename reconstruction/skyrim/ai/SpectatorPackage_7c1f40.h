@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the included bscore/BSTArray_79b410.h and skyrim/ai/DialoguePackage_7b8f70.h, labelled there).
 // Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, and the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0; the member layout is that of the merged load function in unmapped/support/SpectatorPackage_7c2210.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpectatorPackage: EXE_RTTI STANDIN; declared again because the class in the merged header SpectatorPackage_7c2210.h has no TESPackage base, no save function and no array size

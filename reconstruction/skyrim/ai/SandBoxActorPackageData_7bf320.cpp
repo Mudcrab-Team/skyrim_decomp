@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the included bscore/BSTArray_79b410.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
 // Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, and the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0; the member layout is that of the merged header skyrim/ai/SandBoxActorPackageData_7bd510.h; the base class follows skyrim/ai/GuardActorPackageData_7bbbf0.h of the merged pull request 4210 (commit ba18474b9a, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7bf320 SandBoxActorPackageData::SaveGame

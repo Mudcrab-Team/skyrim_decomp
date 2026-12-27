@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names, through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names, through the included skyrim_shared/saveload/HandleManager18ff80_442be0.h, skyrim/ai/combat/CombatCoverSearchData_813d70.h, header; the pinned image listing).
 // Code origin: written from the pinned image listing; the array loops follow CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT), the writing of an actor follows the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x85a0f0 CombatTargetLocationSearch::SaveGame

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information, through the included header; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information, through the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, header; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing).
 // Code origin: written from the pinned image listing; the class, SavePoint and the buffer functions are taken from skyrim/ai/combat/CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT), whose function has the body of 0x813d70 inlined.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x813d70 CombatCoverSearchData::SaveGame
