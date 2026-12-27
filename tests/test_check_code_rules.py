@@ -255,9 +255,9 @@ class RefusalRowTest(unittest.TestCase):
         for word in ('undefined4', 'undefined', 'CONCAT44(a, b)', 'SUB41(a)', 'ZEXT48(a)', 'SEXT48(a)', 'CARRY4(a, b)',
                      'SBORROW4(a, b)'):
             self.assertIn('R39 decompiler-type', codes(in_function(f'    x = {word};')), word)
-        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0; int in_DIL = 0;'))
+        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0; int in_DIL = 0; int in_R8D = 0;'))
         self.assertIn('R39 decompiler-name', found)
-        self.assertEqual(found.count('R39 decompiler-name'), 5)
+        self.assertEqual(found.count('R39 decompiler-name'), 6)
         self.assertNotIn('R39 decompiler-type', found)
         self.assertTrue(rules.is_match('R39', 'decompiler-name'))
         self.assertTrue(rules.is_match('R39', 'decompiler-type'))
@@ -268,7 +268,9 @@ class RefusalRowTest(unittest.TestCase):
 
     def test_renamed_decompiler_dumps_are_refused(self):
         self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = var1 + var2;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = 2; int var10 = var1 + var2 + var3;')))
         self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = v1 + v2 + v3 + v4;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = 4; int v12 = v1 + v5;')))
         self.assertIn('R42 renamed-decompiler', codes(in_function('    auto v1 = reinterpret_cast<int*>(this); int v2 = *v1; int v3 = v2 + 1;')))
         # Ordinary 3D/SIMD vector math (v0..v3 without raw pointer casts) passes.
         self.assertNotIn('R42 renamed-decompiler', codes(in_function('    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float v3 = v0 + v1 + v2;')))
@@ -328,7 +330,9 @@ class RefusalRowTest(unittest.TestCase):
             ('R4 offset-cast', in_function('    int x = *(int*)((char*)this + 0x10);')),
             ('R13 pad-virtual', 'class Base { virtual void Pad0(); };\n'),
             ('R17 volatile-local', in_function('    volatile int x = 1;')),
+            ('R17 volatile', 'volatile int gFlag;\n'),
             ('R17 padding-member', 'struct S { int pad04; };\n'),
+            ('R18 assembly', in_function('    __as' 'm { nop }')),
             ('R42 renamed-decompiler', in_function('    int tmp1 = 1; int tmp2 = 2; int tmp3 = tmp1 + tmp2;')),
         )
         for expected, snippet in cases:

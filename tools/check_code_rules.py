@@ -443,7 +443,7 @@ DECOMPILER_TYPE = re.compile(r'(?<![A-Za-z0-9_])(?:undefined[1248]?|(?:CONCAT|SU
 # Ghidra placeholder names: `in_` enumerates x86/x64 registers and `in_stack_<hex>` so ordinary C++ names
 # like `in_near`, `in_far`, `in_ID`, `in_AABB` pass; `local_` requires at least one digit so `local_a`,
 # `local_face`, `local_fade` pass.
-_GHIDRA_REG = (r'R(?:AX|BX|CX|DX|SI|DI|BP|SP|(?:[89]|1[0-5])[dwb]?)|E(?:AX|BX|CX|DX|SI|DI|BP|SP)'
+_GHIDRA_REG = (r'R(?:AX|BX|CX|DX|SI|DI|BP|SP|(?:[89]|1[0-5])[dwbDWB]?)|E(?:AX|BX|CX|DX|SI|DI|BP|SP)'
                r'|[ABCD][XLH]|[SD]IL|BPL|SPL|[XYZ]MM\d+|ST\d+|CS|DS|ES|FS|GS|SS|FS_OFFSET|GS_OFFSET|[CZSOPAD]F')
 DECOMPILER_NAME = re.compile(
     rf'(?<![A-Za-z0-9_])(?:param_\d+|[uiplcb]Var\d+|local_(?=[0-9a-f]*\d)[0-9a-f]+'
@@ -471,16 +471,24 @@ def has_raw_pointer_cast(body):
             before = body[max(0, m.start() - 16):m.start()]
             if SIZEOF_OR_ALIGNOF.search(before):
                 continue
-            # Require a cast operand after `)`, not a parameter list, assignment, or template arg.
+            # Require a cast operand after `)`, not a parameter list, assignment, template arg, or member qualifier.
             after = body[m.end():m.end() + 20].lstrip()
-            if after and after[0] not in ',);{=<>':
+            if after and after[0] not in ',);{=<>' and not re.match(r'(?:const\b|noexcept\b|->)', after):
                 return True
     return False
 
 
-def _is_dense_sequence(nums):
-    """True when `nums` is a dense small sequence starting near 0..2 (not sparse struct offsets like 18, 28, 30)."""
-    return bool(nums) and min(nums) <= 2 and (max(nums) - min(nums)) <= len(nums)
+def _dense_prefix(nums):
+    """Longest dense small sequence starting near 0..2 (ignores sparse struct offsets like 18, 28, 30
+    or 0, 4, 8, 12, while still catching Hex-Rays dumps with one higher local like 1, 2, 3, 10)."""
+    ordered = sorted(nums)
+    if not ordered or ordered[0] > 2:
+        return []
+    best = []
+    for k in range(1, len(ordered) + 1):
+        if ordered[k - 1] - ordered[0] <= k:
+            best = ordered[:k]
+    return best
 # Label and paperwork lines of the project's own grammar (tools/lint_reconstruction.py); they are
 # removed from a comment before the R40 words are looked for, so a label never trips the rule and
 # a model name beside one still does.
@@ -500,7 +508,8 @@ COMMENT_REFUSED = (
 
 
 def refusal_rows(unit, comments=None):
-    """R38-R40: codegen steering, decompiler leftovers and non-clean comments (`comments`, or all)."""
+    """R38-R40 and R42: codegen steering, decompiler leftovers, non-clean comments (`comments`, or all),
+    and renamed-decompiler sequential placeholder locals."""
     code = unit.code
     for m in PRAGMA_STEERING.finditer(unit.with_directives):
         unit.add(m.start(), 'R38', 'pragma', f'`#pragma {m.group(1)}` steers code generation; remove it')
@@ -527,19 +536,20 @@ def refusal_rows(unit, comments=None):
         hit_names = []
         raw_cast = None
         for prefix, nums in sorted(by_prefix.items()):
-            if not _is_dense_sequence(nums):
+            dense = _dense_prefix(nums)
+            if not dense:
                 continue
-            if prefix in PLACEHOLDER_LONG_PREFIXES and len(nums) >= 3:
-                hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+            if prefix in PLACEHOLDER_LONG_PREFIXES and len(dense) >= 3:
+                hit_names = [f'{prefix}{n}' for n in dense]
                 break
-            if len(nums) >= 5:
-                hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+            if len(dense) >= 5:
+                hit_names = [f'{prefix}{n}' for n in dense]
                 break
-            if len(nums) >= 3:
+            if len(dense) >= 3:
                 if raw_cast is None:
                     raw_cast = has_raw_pointer_cast(body)
                 if raw_cast:
-                    hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+                    hit_names = [f'{prefix}{n}' for n in dense]
                     break
         if hit_names:
             sample = ', '.join(hit_names[:4])
@@ -905,6 +915,8 @@ def include_type_refusals(unit, base_unit, types, base_types, root):
         return rows
 
     now = found(unit, ours)
+    if not now:
+        return []
     base_ours = ([(base_unit.line(pos), qualified, digest) for qualified, _kw, digest, pos, anonymous in base_types if not anonymous]
                  if base_unit is not None else ())
     base = found(base_unit, base_ours) if base_unit is not None else ()
