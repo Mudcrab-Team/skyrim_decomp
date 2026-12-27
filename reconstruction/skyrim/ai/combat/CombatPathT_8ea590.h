@@ -96,7 +96,7 @@ public:
     bool Slot10(CombatPath* a_path) { return g_combatPathingManager->AddPath(a_path, pathingRequest); }
 
     void Slot11();
-    T* Slot12();
+    void Slot12();
 
     BSTSmartPointer<T> pathingRequest;  // 00
 };
