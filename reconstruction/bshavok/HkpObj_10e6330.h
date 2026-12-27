@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through PackedVertices10e6910.h, the sources named there; also bshavok/HkpObj_10e6440.h, unmapped/support/FreeFunction_aa7bb0.h, bshavok/hkReferencedObject_af3a50.h, unmapped/support/FreeFunction_10c7640.h).
-// Code origin: original reconstruction from the pinned image listing; the shape follows bshavok/HkpObj_10e6440.h.
+// Source exposure: mixed (the pinned image listing; through PackedVertices10e6910.h, the sources named there; also unmapped/support/FreeFunction_10c7640.h).
+// Code origin: declarations written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_10e6330, Section10e6330, vertices, unk20, sharedVerticesIndex, transformIndex, unk58, unk00, unk80, unkB0, unkCC, domainTransforms, sharedSections, radius, scale, a_section, a_aabb, a_points, a_count, a_result: GUESS(low); offsets and sizes are inferred
-// ComputeSectionAabb, LargePart10e6910: GUESS(low); the first as in bshavok/HkpObj_10e6440.h
-// hkAabb, ComputeAabbaa7bb0: from unmapped/support/FreeFunction_aa7bb0.h, labelled there
-// g_vector19ba510: from bshavok/hkReferencedObject_af3a50.h, labelled there; g_identityScale_1829440: from unmapped/support/FreeFunction_10c7640.h, labelled there
+// domain, shared, transform, HkpObj_10e6330, Section10e6330, vertices, unk20, sharedVerticesIndex, transformIndex, unk58, unk00, unk80, unkB0, unkCC, domainTransforms, sharedSections, radius, scale, a_section, a_aabb, a_points, a_count, a_result: GUESS(low); offsets and sizes are inferred
+// ComputeSectionAabb, LargePart10e6910, hkAabb, ComputeAabbaa7bb0, g_vector19ba510: GUESS(low); the names the project already uses for them
+// PackedVertices10e6910, Unpack: from bshavok/PackedVertices10e6910.h, labelled there
+// g_identityScale_1829440, rotation, translation: from unmapped/support/FreeFunction_10c7640.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,8 +18,8 @@ extern const hkVector4 g_vector19ba510;  // data at 0x19ba510
 
 struct hkAabb;
 
-// Declared again: the header that declares it, unmapped/support/FreeFunction_aa7bb0.h, defines hkVector4 and hkArray a
-// second time, so it cannot be included here.
+// Declared again: the header of the project that declares it defines hkVector4 and hkArray a second time, so it cannot
+// be included here.
 void ComputeAabbaa7bb0(const hkVector4* a_points, std::int32_t a_count, hkAabb& a_result);  // callee at 0xaa7bb0
 
 class LargePart10e6910;
@@ -38,7 +38,7 @@ static_assert(sizeof(Section10e6330) == 0x60, "Section10e6330 size");
 
 struct HkpObj_10e6330
 {
-    // Unpacks the placed vertices of a piece and finds the box around them.
+    // Unpacks the vertices of a piece, placed by its transform if it has one, and finds the box around them.
     void ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb);  // compared: 0x10e6330
 
     std::uint8_t          unk00[0x78];       // 00

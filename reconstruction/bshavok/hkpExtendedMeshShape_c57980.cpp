@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkpExtendedMeshShape_c56dc0.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing; the shape follows bshavok/hkpMeshShape_c55ff0.cpp.
+// Code origin: body adapted from bshavok/hkpMeshShape_c55ff0.cpp, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc57980 hkpExtendedMeshShape::SetWeldingType

@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; through HkpObj_10e6330.h, the sources named there; also bshavok/HkpObj_10e6440.cpp, unmapped/support/FreeFunction_aa7bb0.h, bshavok/hkReferencedObject_af3a50.h, unmapped/support/FreeFunction_10c7640.h).
-// Code origin: original reconstruction from the pinned image listing; the shape follows bshavok/HkpObj_10e6440.cpp.
+// Source exposure: mixed (the pinned image listing; through HkpObj_10e6330.h, the sources named there; also bshavok/HkpObj_10e6440.cpp, unmapped/support/FreeFunction_10c7640.h).
+// Code origin: body adapted from bshavok/HkpObj_10e6440.cpp, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x10e6330 HkpObj_10e6330::ComputeSectionAabb
@@ -8,7 +8,7 @@
 // Adapted bodies: HkpObj_10e6330::ComputeSectionAabb, from HkpObj_10e6440::ComputeSectionAabb in bshavok/HkpObj_10e6440.cpp.
 #include "HkpObj_10e6330.h"
 
-// Takes the transform of the piece or none, unpacks its vertices and finds the box around them.
+// Unpacks the vertices of a piece, placed by its transform if it has one, and finds the box around them.
 void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb)
 {
     hkQsTransform transform;
