@@ -92,7 +92,7 @@ public:
 
     void recalculateAabbExtents();  // callee at 0xc58460
 
-    // Makes room for one welding entry per triangle, or for none when welding is off.
+    // Makes room for one welding entry per triangle, or for none when a_type is 6.
     void SetWeldingType(std::int32_t a_type);  // compared: 0xc57980
 
     TrianglesSubpart          embeddedTrianglesSubpart;    // 30

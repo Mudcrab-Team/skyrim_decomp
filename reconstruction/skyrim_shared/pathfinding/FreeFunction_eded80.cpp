@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_eded80.h"
 
+// Turns and moves every point of in; the results go to out.
 void TransformPoints_eded80(const Matrix4bc4b0& rotation, const Point4bc4b0& translation, unsigned int pointCount,
     const Point4bc4b0* in, Point4bc4b0* out)
 {
