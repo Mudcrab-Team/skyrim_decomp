@@ -4,8 +4,8 @@
 // Adapted bodies: none
 // 0x153e4a0 ImageBasedLensFlarePass::ImageBasedLensFlarePass
 // CI hash: 0x153e4a0 ??0ImageBasedLensFlarePass@@QEAA@PEAVBSImagespaceShader@@00000@Z
-// Labels: ImageSpaceManager_153e4a0.h.
-#include "ImageSpaceManager_153e4a0.h"
+// Labels: ImageBasedLensFlarePass_153e4a0.h.
+#include "ImageBasedLensFlarePass_153e4a0.h"
 
 // 0x153e4a0
 // Keeps the six shaders and takes the flag and the parameters from the settings.
