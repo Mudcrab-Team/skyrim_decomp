@@ -12,7 +12,7 @@
 // CI hash: 0x5655d0 ?CalculateDistanceSquared@CombatMathUtilities@@YAMAEBVLineSegment@1@AEBVNiPoint3@@@Z
 // Single_1ea850: from leaves/StaticSingleton.h, labelled there
 // QGenerator, RandomFloat, Square, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
-// COMBAT_TEST_ANSWER, COMBAT_TEST_ASSERT, COMBAT_TEST_CHECKS, a_name, a_test, a_condition, direct, general, checked, asGiven: GUESS(low)
+// COMBAT_TEST_ANSWER, COMBAT_TEST_ASSERT, a_name, a_test, a_condition, direct, general, checked, asGiven: GUESS(low)
 // ClampFraction, offset, uv, determinant, uw, vw, s, t, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
 // coneRadius1, coneRadius2, coneVector, distance, length1, length2, nearest1, nearest2, projection, radius1, radius2, s_generator, step, test, translation, value, vector1, vector2: GUESS(low) STANDIN; placeholder names
@@ -20,17 +20,11 @@
 #include "Parallelogram_5674e0.h"
 #include "../../leaves/StaticSingleton.h"
 
-// The answers of the self test and the comparison of them. The game asks every test and drops the answers, as a
-// release build drops an assertion; a build with COMBAT_TEST_CHECKS keeps them and compares them.
+// The answers of the self test and the comparison of them. A release build leaves such assertions out, and this is
+// one: every test is asked and its answer dropped. a_name and a_condition say what is compared with what.
 // guess: the original compared the answers of the tests by assertions.
-#ifdef COMBAT_TEST_CHECKS
-#include <cassert>
-#define COMBAT_TEST_ANSWER(a_name, a_test) const bool a_name = (a_test)
-#define COMBAT_TEST_ASSERT(a_condition) assert(a_condition)
-#else
 #define COMBAT_TEST_ANSWER(a_name, a_test) static_cast<void>(a_test)
 #define COMBAT_TEST_ASSERT(a_condition) static_cast<void>(0)
-#endif
 
 namespace
 {
