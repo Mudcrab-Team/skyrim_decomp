@@ -6,7 +6,6 @@
 // Adapted bodies: Functionea5f40, from src/f4staging/f4blk_141b30000_7_o2.cpp (0x141b37ca0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xea5f40 Functionea5f40
 // CI hash: 0xea5f40 ?Functionea5f40@@YAHHPEAG@Z
-// Labels: FreeFunction_ea5f40.h.
 // path, deviceId, unk28, productId: from unmapped/support/FreeFunction_ea8850.h, labelled there
 // found, foundPath, entry: GUESS(low); names of locals chosen here
 #include "FreeFunction_ea5f40.h"

@@ -6,7 +6,6 @@
 // Adapted bodies: GetAsNearestDetailDDSFile_43c2b0, from src/f4staging/f4blk_140680000_9_o2.cpp (0x140689110) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0x43c2b0 GetAsNearestDetailDDSFile_43c2b0
 // CI hash: 0x43c2b0 ?GetAsNearestDetailDDSFile_43c2b0@@YAPEBDPEADW4SEX_43c2b0@@IPEBD@Z
-// Labels: FreeFunction_43c2b0.h.
 // id, result, baseName, extension, sexChar, nearestAge: GUESS(low); names of locals chosen here
 #include "FreeFunction_43c2b0.h"
 

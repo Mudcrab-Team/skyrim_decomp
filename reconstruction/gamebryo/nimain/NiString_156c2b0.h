@@ -5,7 +5,8 @@
 // Adapted bodies: NiString::Replace and its inline helpers, from src/f4staging/f4blk_142970000_2_o2.cpp (0x142972f90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // GetHeader_156c2b0, GetLength_156c2b0, GetRefCount_156c2b0, Find_156c2b0, FreeText_156c2b0, DropReference_156c2b0, CopyOnWrite_156c2b0, UpdateLength_156c2b0, kNoPosition_156c2b0: GUESS(low)
 // a_string, a_text, a_start, header, found, position, oldText: GUESS(low)
-// NiString, NiString::Resize, Unlockeaca30, a_what, a_with: from gamebryo/nimain/NiString_156e5e0.h, labelled there
+// NiString::Replace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiString, NiString::Resize, Unlockeaca30, Functioneaca30, a_what, a_with: from gamebryo/nimain/NiString_156e5e0.h, labelled there
 // StringHeader_156e570, Function156e570: from unmapped/support/FreeFunction_156e570.h, labelled there
 #pragma once
 

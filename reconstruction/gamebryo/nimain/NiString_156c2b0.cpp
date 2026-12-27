@@ -6,7 +6,6 @@
 // Adapted bodies: NiString::Replace and its inline helpers, from src/f4staging/f4blk_142970000_2_o2.cpp (0x142972f90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0x156c2b0 NiString::Replace
 // CI hash: 0x156c2b0 ?Replace@NiString@@QEAAXPEBD0@Z
-// Labels: NiString_156c2b0.h.
 // m_kHandle: from gamebryo/nimain/NiString_156e5e0.h, labelled there
 // whatLength, withLength, count, oldLength, start, newLength, rest: GUESS(low); names of locals chosen here
 #include "NiString_156c2b0.h"
