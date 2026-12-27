@@ -25,5 +25,3 @@ void Function1236e00(void* a_self, void* a_target);  // compared: 0x1236e00
 void Function6f2750(void* a_self);  // compared: 0x6f2750
 void Function702520(void* a_self);  // compared: 0x702520
 void Function7286d0(void* a_self);  // compared: 0x7286d0
-void Function7286f0(void* a_self);  // compared: 0x7286f0
-void Function728710(void* a_self);  // compared: 0x728710

@@ -20,8 +20,6 @@
 // 0x6f2750 Function6f2750
 // 0x702520 Function702520
 // 0x7286d0 Function7286d0
-// 0x7286f0 Function7286f0
-// 0x728710 Function728710
 #include "CleanBatch5928_03.h"
 
 namespace
@@ -150,15 +148,5 @@ void Function7286d0(void* a_self)
     if (p) *reinterpret_cast<float*>(p + 0x2d8) = g_flt_20a6f98;
 }
 
-void Function7286f0(void* a_self)
-{
-    auto* p = *reinterpret_cast<std::uint8_t**>(static_cast<std::uint8_t*>(a_self) + 0x8);
-    if (p) *reinterpret_cast<float*>(p + 0x2dc) = g_flt_20a6fb0;
-}
 
-void Function728710(void* a_self)
-{
-    auto* p = *reinterpret_cast<std::uint8_t**>(static_cast<std::uint8_t*>(a_self) + 0x8);
-    if (p) *reinterpret_cast<float*>(p + 0x204) = g_flt_20b7128;
-}
 
