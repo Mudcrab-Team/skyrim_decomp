@@ -6,7 +6,7 @@
 // NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // LocalMapCullingProcess, LocalMapCamera: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // owner, unkFlag, accumulator, camera, layers, layer, culled, descriptor, cell3D, child, length, cell, i, x, y: GUESS(low)
-// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
+// NiPointer, NiRefObject, BSContainer, ForEachResult, kStop, kContinue: from gamebryo/nimain/NiPointer.h and bscore/ForEachResult.h, labelled there
 // CellState, GetCell3D, GridCellArray, TESObjectCELL, cellState, kAttached: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 // unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h
 // BSGeometryListCullingProcess: as in the merged header ShadowSceneNode_E5.h; GetCell3D, GetCellSlot: declared in GridCellArray_226c40.h
@@ -14,7 +14,6 @@
 // data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 resembles NiNode::GetAt
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 resembles NiNode::GetAt
-// BSContainer, ForEachResult, kStop, kContinue: from bscore/ForEachResult.h, labelled there
 // Adapted bodies: none known. The origin check reports NiNode::GetAt as similar to the two sibling bodies; ours is a short form written from the pinned image listing.
 #pragma once
 
