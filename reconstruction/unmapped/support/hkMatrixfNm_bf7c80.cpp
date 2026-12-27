@@ -11,7 +11,6 @@
 #include "hkMatrixfNm_bf7c80.h"
 
 // Makes this matrix the product a times b, four rows at a time.
-// Sets the matrix to the product of two others, four numbers at a time.
 void hkMatrixfNm_bf7c80::setMul(const hkMatrixfNm_bf7c80& a, const hkMatrixfNm_bf7c80& b)
 {
     setSize(a.m_numRows, b.m_numCols);
@@ -48,8 +47,6 @@ void hkMatrixfNm_bf7c80::setMul(const hkMatrixfNm_bf7c80& a, const hkMatrixfNm_b
                     total.addMul(Broadcast_bf7c80<1>(bv), col[numRowVecs]);
                 case 1:
                     total.addMul(Broadcast_bf7c80<0>(bv), col[0]);
-                default:
-                    break;
                 }
             }
             *dst++ = total;

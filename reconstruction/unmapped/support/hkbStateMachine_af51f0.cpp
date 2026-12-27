@@ -17,7 +17,7 @@ bool hkbStateMachine_af51f0::canTransition(const hkbBehaviorGraph_af51f0& rootBe
                                             ? &((active->m_transitionInfoReference.m_stateMachineId == -1)
                                                     ? this
                                                     : rootBehavior.m_globalTransitionData->m_stateMachineIdToTemplateMap.getWithDefault(
-                                                          static_cast<std::uint16_t>(active->m_transitionInfoReference.m_stateMachineId), 0))
+                                                          active->m_transitionInfoReference.m_stateMachineId, 0))
                                                    ->m_wildcardTransitions->m_transitions[active->m_transitionInfoReference.m_transitionIndex]
                                             : &m_states[active->m_transitionInfoReference.m_fromStateIndex]
                                                    ->m_transitions->m_transitions[active->m_transitionInfoReference.m_transitionIndex])
@@ -30,7 +30,7 @@ bool hkbStateMachine_af51f0::canTransition(const hkbBehaviorGraph_af51f0& rootBe
             const hkbStateMachine_af51f0* sm =
                 (ref.m_stateMachineId == -1)
                     ? this
-                    : rootBehavior.m_globalTransitionData->m_stateMachineIdToTemplateMap.getWithDefault(static_cast<std::uint16_t>(ref.m_stateMachineId), 0);
+                    : rootBehavior.m_globalTransitionData->m_stateMachineIdToTemplateMap.getWithDefault(ref.m_stateMachineId, 0);
             info = &sm->m_wildcardTransitions->m_transitions[ref.m_transitionIndex];
         } else {
             info = &m_states[ref.m_fromStateIndex]->m_transitions->m_transitions[ref.m_transitionIndex];

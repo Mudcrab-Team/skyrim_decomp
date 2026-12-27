@@ -31,7 +31,20 @@ public:
     // Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
     // Appends a_count characters of a_text; an empty run changes nothing.
-    void AppendText(const char* a_text, unsigned __int64 a_count);
+    inline void AppendText(const char* a_text, unsigned __int64 a_count);
+    // Appends to the text where it stands. A run that is longer than the room is reported and cut.
+    inline void AppendInPlace(const char* a_text, unsigned __int64 a_count);
+
+    // The size of the heap block; zero while the text stands in place.
+    unsigned __int64 HeapSize() const { return heapCapacityEnd - heapBegin; }
+    // How many characters the text can hold where it stands; a heap block keeps one place for the end mark.
+    unsigned __int64 Capacity() const
+    {
+        const unsigned __int64 heapSize = HeapSize();
+        return heapSize ? heapSize - 1 : kInlineCapacity;
+    }
+    // How many more characters fit where the text stands.
+    unsigned __int64 Room() const { return Capacity() - length; }
 
     char* heapBegin;        // 00
     char* heapEnd;          // 08

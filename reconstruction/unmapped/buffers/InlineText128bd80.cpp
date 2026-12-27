@@ -33,26 +33,30 @@ void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
     }
 }
 
+// Appends to the text where it stands. A run that is longer than the room is reported and cut.
+inline void InlineText128bd80::AppendInPlace(const char* a_text, unsigned __int64 a_count)
+{
+    Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
+    unsigned __int64 taken = Room();
+    if (a_count < taken) {
+        taken = a_count;
+    }
+    CheckedCopy128e660::Copy(inlineText + length, taken, a_text, taken);
+    length += taken;
+    inlineText[length] = 0;
+}
+
 // Appends a_count characters of a_text; an empty run changes nothing.
 inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a_count)
 {
     if (a_count == 0) {
         return;
     }
-    const unsigned __int64 heapSize = heapCapacityEnd - heapBegin;
+    const unsigned __int64 heapSize = HeapSize();
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
-        Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
-        const unsigned __int64 used = heapCapacityEnd - heapBegin;
-        const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
-        unsigned __int64 room = capacity - length;
-        if (a_count < room) {
-            room = a_count;
-        }
-        CheckedCopy128e660::Copy(inlineText + length, room, a_text, room);
-        length += room;
-        inlineText[length] = 0;
+        AppendInPlace(a_text, a_count);
         return;
     }
 

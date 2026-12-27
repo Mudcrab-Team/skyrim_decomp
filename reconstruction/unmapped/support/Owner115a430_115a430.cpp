@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; bshavok/hkThreadedStream_c1ef50.h and bshavok/hkpCdBody_b3fce0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419d0000_0_f4.cpp:101
@@ -8,8 +8,8 @@
 // CI hash: 0x115a430 ??0Owner115a430@@QEAA@XZ
 #include "Owner115a430_115a430.h"
 
-// Sets up an empty object and then creates its critical section, or stores null when no block is returned.
+// Sets up an empty object and then creates its critical section.
 Owner115a430::Owner115a430() : unk10(0)
 {
-    unk28 = new Section115a430(kSpinCount);
+    unk28 = new hkCriticalSection(kSpinCount);
 }
