@@ -11,6 +11,7 @@
 #include <cstdint>
 
 #include "../../bshavok/hkThreadedStream_c1ef50.h"
+#include "../../bshavok/hkpCdBody_b3fce0.h"
 
 // The capacity flag of an array that owns no storage.
 constexpr std::int32_t kDontFree = static_cast<std::int32_t>(0x80000000);
