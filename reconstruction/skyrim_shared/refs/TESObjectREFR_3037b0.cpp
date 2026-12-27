@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from alphatech-development's draft drafts/sse-steam-1-7-104/3037b0.cpp (pull request 1833) and written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from alphatech-development's draft drafts/sse-steam-1-7-104/3037b0.cpp (pull request 1833; the draft carries the same MIT licence line) and written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3037b0 TESObjectREFR::Function3037b0
 // CI hash: 0x3037b0 ?Function3037b0@TESObjectREFR@@QEAAXXZ

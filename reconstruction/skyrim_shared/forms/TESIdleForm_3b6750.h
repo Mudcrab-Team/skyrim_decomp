@@ -81,7 +81,7 @@ public:
         animFileName = BSFixedString(nullptr);
         animEventName = nullptr;
     }
-    ~TESIdleForm() override;  // declared only
+    ~TESIdleForm() override;  // declared only: its body is not part of this unit
 
     TESCondition  conditions;     // 20
     IDLE_DATA     data;           // 28

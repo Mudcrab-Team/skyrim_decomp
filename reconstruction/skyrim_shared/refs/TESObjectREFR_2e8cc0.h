@@ -29,7 +29,8 @@ public:
 };
 static_assert(sizeof(NonActorMagicCaster) == 0x68, "NonActorMagicCaster size");
 
-// inline: the locked lookup, open in the caller. The record of that type in the list, read under the list's lock.
+// inline: the locked lookup. The record of that type in the list; takes the read lock for the search, and a thread that
+// already holds the write lock enters again, see BSReadWriteLock::LockForRead.
 inline BSExtraData* GetByTypeLocked(ExtraDataList& a_list, ExtraDataType a_type)
 {
     BSReadLockGuard reader(a_list._lock);
