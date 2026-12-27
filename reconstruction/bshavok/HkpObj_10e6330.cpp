@@ -15,7 +15,7 @@ void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb&
     hkQsTransform transform;
     // Havok positions are SIMD values, so a vector is moved whole, as in PackedVertices10e6910.h.
     _mm_store_ps(transform.translation.quad, _mm_setzero_ps());  // no movement of its own
-    _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));  // the identity rotation as a vector
+    _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));  // guess: the identity rotation as a vector
     _mm_store_ps(transform.scale.quad, g_identityScale_1829440);  // the scale that changes nothing
     const std::uint16_t transformIndex = a_section->transformIndex;
     if (transformIndex != 0xFFFF) {

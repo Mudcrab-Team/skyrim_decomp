@@ -106,7 +106,7 @@ static_assert(sizeof(ResponseRequest_136eb50) == 0x23040, "ResponseRequest_136eb
 // What the caller asks for. Partial view: only what the constructor reads is declared.
 struct PreferenceParams_136eb50
 {
-    void WriteTo(RequestBody* a_body) const;  // callee at 0x13d2740, declared only; guess: writes the members as the request's text
+    void WriteTo(RequestBody* a_body) const;  // 0x13d2740, defined in PreferenceParams_136eb50.cpp; guess: writes the members as the request's text
 
     std::uint8_t  unk00[0x08];  // 00
     const char*   version;      // 08

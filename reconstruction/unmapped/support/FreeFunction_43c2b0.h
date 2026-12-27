@@ -20,7 +20,7 @@ enum SEX_43c2b0
     SEX_TOTAL_43c2b0 = 2
 };
 
-// The three words by which the game knows a file.
+// Guess: three words that stand for a file, filled from its path.
 struct ID_43c2b0
 {
     std::uint32_t unk00;  // 00

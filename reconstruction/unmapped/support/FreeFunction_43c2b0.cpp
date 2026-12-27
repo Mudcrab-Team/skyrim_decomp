@@ -14,8 +14,8 @@
 #include "../../bscore/Unlock118990.h"
 
 // Writes to the buffer the name of the detail texture for this sex and age, made from the path without its extension.
-// When there is no such file, the whole tens of years are tried, from the nearest one below the age downwards. Returns
-// the buffer when a file was found, else null.
+// When there is no such file, the tens of years are tried instead: from the nearest one, not above the age, down to
+// ten. Returns the buffer when a file was found, else null.
 const char* GetAsNearestDetailDDSFile_43c2b0(char* a_buffer, SEX_43c2b0 a_sex, std::uint32_t a_age, const char* a_path)
 {
     ID_43c2b0 id = {0, 0, 0};  // filled by GetDBID_fd3e10; only its answer is used here
