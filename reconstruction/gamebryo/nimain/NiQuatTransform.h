@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, NiColor, NiColorA, NiQuaternion, x, y, z, w, r, g, b, a: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuatTransform, NiPointerArray, translate, rotate, scale, Invalidate, SetSize, data, reserved, used, unk14: GUESS(low)
-// a_translate, a_rotate, a_scale, a_size, a_rhs: GUESS(low)
+// GetW, GetX, GetY, GetZ, SetValues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_translate, a_rotate, a_scale, a_size, a_rhs, a_w, a_x, a_y, a_z: GUESS(low)
 // g_unsetPoint20cf2c0, g_zeroPoint331c458, g_unitXPoint20ced48, g_unsetTranslate20cf250, g_unsetColor20cf2d0, g_opaqueBlack20ceee0: GUESS(low)
 // g_unsetQuaternion331ec90, g_identityRotation331dde8, g_unsetFloat1a5590c, g_unsetScale1a53380, g_unsetBool1a55908: GUESS(low)
 // NiPoint3::operator==: GUESS(low)
@@ -69,6 +70,21 @@ struct NiColorA
 
 struct NiQuaternion
 {
+    // Give one of the four parts.
+    float GetW() const { return w; }
+    float GetX() const { return x; }
+    float GetY() const { return y; }
+    float GetZ() const { return z; }
+
+    // Sets all four parts.
+    void SetValues(float a_w, float a_x, float a_y, float a_z)
+    {
+        w = a_w;
+        x = a_x;
+        y = a_y;
+        z = a_z;
+    }
+
     float w;  // 00
     float x;  // 04
     float y;  // 08
