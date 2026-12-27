@@ -9,7 +9,6 @@
 // Labels: FreeFunction_ea5f40.h.
 // path, deviceId, unk28, productId: from unmapped/support/FreeFunction_ea8850.h, labelled there
 // found, foundPath, entry: GUESS(low); names of locals chosen here
-// wcscmp: LIBRARY(C runtime)
 #include "FreeFunction_ea5f40.h"
 
 #include <string.h>
