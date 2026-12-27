@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (type names in the pinned image and CrashLogger PDB names through the included headers unmapped/leaves/DeletingLeaf13826f0.h, unmapped/support/Buffer1390b30.h and unmapped/support/Object130a390.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none known.
+// Code origin: the destructor body is adapted from the accepted unit unmapped/support/SocketConnect1479e40.cpp; the class and its members are original reconstruction from the pinned image listing.
 // Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, handle, close, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
-// DeletingLeaf13826f0, Node130a390, InnerBuffer_1390b30, Buffer1390b30: GUESS(low) STANDIN; declared in the included headers
+// DeletingLeaf13826f0: from unmapped/leaves/DeletingLeaf13826f0.h, labelled there
+// InnerBuffer_1390b30, Buffer1390b30: from unmapped/support/Buffer1390b30.h, labelled there
+// Node130a390, Detach: from unmapped/support/Object130a390.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -33,6 +34,7 @@ struct ClosedHandle1392b80
 // A flag that is put down when its holder goes away.
 struct ClearedFlag1392b80
 {
+    // Puts the flag down when it is up.
     ~ClearedFlag1392b80()
     {
         if (armed) {

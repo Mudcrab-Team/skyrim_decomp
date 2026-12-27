@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the merged headers of the members' destructors).
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (the pinned image listing; the accepted headers unmapped/support/InlineString.h and unmapped/support/Optional.h).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // PathRequestOptions1336cd0, unk000, unk010, unk078, unk088, unk0F0: GUESS(low); the class and its members are not identified
-// bnet::Optional, InlineString: declared and labelled in the included headers
+// InlineString: from unmapped/support/InlineString.h, labelled there
+// bnet::Optional: from unmapped/support/Optional.h, labelled there
 #pragma once
 
 #include "InlineString.h"
