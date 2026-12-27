@@ -15,6 +15,7 @@
 #include "gamebryo/nimain/NiPointer.h"
 
 class ShadowSceneNode;
+class BSShaderAccumulator;
 
 struct NiColorA
 {
@@ -59,6 +60,13 @@ public:
         std::uint8_t           unk98[0xB0];            // 098
     };
     static_assert(sizeof(State) == 0x148, "BSShaderManager::State size");
+
+    static void Shutdown(bool a_releaseShaders);  // 0x14e9f80
+
+    static State                             state;             // 0x20d68b0
+    static bool                              initialized;       // 0x33d3d10
+    static std::uint32_t                     accumulatorCount;  // 0x33d3db4
+    static NiPointer<BSShaderAccumulator>*   accumulators;      // 0x33d3dc0
 };
 static_assert(offsetof(BSShaderManager::State, unk48) == 0x48, "unk48 offset");
 static_assert(offsetof(BSShaderManager::State, unk88) == 0x88, "unk88 offset");
