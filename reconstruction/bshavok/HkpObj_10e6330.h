@@ -12,13 +12,14 @@
 #include <intrin.h>
 
 #include "PackedVertices10e6910.h"
+#include "unmapped/support/FreeFunction_10c7640.h"
 
-extern const hkVector4 g_vector19ba510;          // data at 0x19ba510
-extern const __m128    g_identityScale_1829440;  // data at 0x1829440
+extern const hkVector4 g_vector19ba510;  // data at 0x19ba510
 
 struct hkAabb;
 
-// Declared again: the header that declares it brings other views of the vector and array types than PackedVertices10e6910.h.
+// Declared again: the header that declares it, unmapped/support/FreeFunction_aa7bb0.h, defines hkVector4 and hkArray a
+// second time, so it cannot be included here.
 void ComputeAabbaa7bb0(const hkVector4* a_points, std::int32_t a_count, hkAabb& a_result);  // callee at 0xaa7bb0
 
 class LargePart10e6910;

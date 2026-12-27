@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and the texts it points to; unmapped/support/Owner13d2850_13d2850.h, PreferenceRequest_136eb50.h and RefreshSessionRequest1413ff0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// version, platform, action, kPlatformUnnamed, IsEmptyText128eed0, BeginJsonPart1300ff0, AddJsonBool1327bf0: GUESS(low) STANDIN
+// version, platform, action, kPlatformUnnamed, IsEmpty128eed0, BeginNamedObject_1300ff0, Function1327bf0: GUESS(low) STANDIN
 // a_text, a_body, a_name, a_value: GUESS(low)
 // Function13d2850, Owner13d2850: from unmapped/support/Owner13d2850_13d2850.h, labelled there
 // PreferenceParams_136eb50: from unmapped/support/PreferenceRequest_136eb50.h, labelled there
@@ -26,6 +26,6 @@ extern const char kText_1b0aba0[];  // 0x1b0aba0; the name of the third choice
 // guess: a platform number that has no name of its own to send.
 constexpr std::uint64_t kPlatformUnnamed = 12;
 
-bool IsEmptyText128eed0(const char* a_text);                                       // callee at 0x128eed0, declared only
-void BeginJsonPart1300ff0(RequestBody* a_body, const char* a_name);                // callee at 0x1300ff0, declared only
-void AddJsonBool1327bf0(RequestBody* a_body, const char* a_name, bool a_value);    // callee at 0x1327bf0, declared only
+bool IsEmpty128eed0(const char* a_text);                                           // callee at 0x128eed0, declared only
+void BeginNamedObject_1300ff0(RequestBody* a_body, const char* a_name);            // callee at 0x1300ff0, declared only
+void Function1327bf0(RequestBody* a_body, const char* a_name, bool a_value);       // callee at 0x1327bf0, declared only

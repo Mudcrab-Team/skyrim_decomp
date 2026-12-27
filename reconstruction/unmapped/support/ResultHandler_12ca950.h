@@ -37,5 +37,3 @@ struct ResultHandler_12ca950
 };
 
 using ResultCallable_12ca950 = typename bnet::VoidFunction::template CallableBase<typename bnet::VoidFunction::ICopyableCallable, ResultHandler_12ca950>;
-
-extern template void ResultCallable_12ca950::Invoke(bnet::VoidParams&&);  // compared: 0x12ca950

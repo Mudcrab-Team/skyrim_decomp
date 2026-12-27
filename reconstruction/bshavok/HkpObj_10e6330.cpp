@@ -12,7 +12,7 @@
 void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb)
 {
     hkQsTransform transform;
-    // The numbers are kept as SIMD values, so they are moved as whole vectors.
+    // Havok positions are SIMD values, so a vector is moved whole, as in PackedVertices10e6910.h.
     _mm_store_ps(transform.translation.quad, _mm_setzero_ps());  // no movement of its own
     _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));  // the identity rotation as a vector
     _mm_store_ps(transform.scale.quad, g_identityScale_1829440);  // the scale that changes nothing

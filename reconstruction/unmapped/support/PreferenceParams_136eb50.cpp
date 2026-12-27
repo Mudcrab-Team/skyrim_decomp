@@ -11,31 +11,31 @@
 void PreferenceParams_136eb50::WriteTo(RequestBody* a_body) const
 {
     BeginJsonObject(a_body);
-    if (!IsEmptyText128eed0(version)) {
+    if (!IsEmpty128eed0(version)) {
         AddJsonText(a_body, kText_18eeea8, version);
     }
     if (platform != 0 && platform != kPlatformUnnamed) {
         AddJsonText(a_body, kText_1aed5a8, Owner13d2850::Function13d2850(platform));
     }
-    BeginJsonPart1300ff0(a_body, kText_1b0ab88);
+    BeginNamedObject_1300ff0(a_body, kText_1b0ab88);
     switch (action) {
     case 1:
-        AddJsonBool1327bf0(a_body, kText_184c348, true);
+        Function1327bf0(a_body, kText_184c348, true);
         break;
     case 2:
-        AddJsonBool1327bf0(a_body, kText_184c348, false);
+        Function1327bf0(a_body, kText_184c348, false);
         break;
     case 3:
-        AddJsonBool1327bf0(a_body, kText_1b0ab94, true);
+        Function1327bf0(a_body, kText_1b0ab94, true);
         break;
     case 4:
-        AddJsonBool1327bf0(a_body, kText_1b0ab94, false);
+        Function1327bf0(a_body, kText_1b0ab94, false);
         break;
     case 5:
-        AddJsonBool1327bf0(a_body, kText_1b0aba0, true);
+        Function1327bf0(a_body, kText_1b0aba0, true);
         break;
     case 6:
-        AddJsonBool1327bf0(a_body, kText_1b0aba0, false);
+        Function1327bf0(a_body, kText_1b0aba0, false);
         break;
     }
     EndJsonObject(a_body);
