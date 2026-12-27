@@ -9,7 +9,7 @@
 // Labels: FreeFunction_ea5f40.h.
 #include "FreeFunction_ea5f40.h"
 
-#include <cwchar>
+#include <string.h>
 
 #include "FreeFunction_ea7eb0.h"
 #include "FreeFunction_ea8850.h"

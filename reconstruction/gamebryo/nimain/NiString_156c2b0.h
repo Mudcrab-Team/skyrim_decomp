@@ -74,6 +74,7 @@ inline void DropReference_156c2b0(char*& a_text)
 {
     if (a_text) {
         StringHeader_156e570* header = GetHeader_156c2b0(a_text);
+        // Several threads may share the text, so the count is lowered in one step.
         _InterlockedDecrement64(reinterpret_cast<volatile std::int64_t*>(&header->refCount));
         if (header->refCount == 0) {
             FreeText_156c2b0(a_text);
