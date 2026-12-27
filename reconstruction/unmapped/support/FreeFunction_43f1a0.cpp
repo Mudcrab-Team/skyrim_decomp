@@ -20,7 +20,7 @@ void Function43f1a0(U5B50Updater_43f1a0* updater, UpdateSource_43f1a0* source, b
     if (skip || !updater->enabled || !updater->active) {
         return;
     }
-    const float frameTime = g_frameSeconds3275608;
+    const float frameTime = g_secondsSinceLastFrame3275608;
     float budget = kFrameMilliseconds - (frameTime * 1000.0f - updater->lastUpdateTime);
     if (budget < 0.0f) {
         budget = 0.0f;
@@ -28,7 +28,7 @@ void Function43f1a0(U5B50Updater_43f1a0* updater, UpdateSource_43f1a0* source, b
     if (budget > g_budgetLimit20b0a68) {
         budget = g_budgetLimit20b0a68;
     }
-    if (GuardGlobal_323042c) {
+    if (g_unk_323042c) {
         budget = 0.0f;
     }
     g_updateStart31e7718 = Unlockce43d0::Functionce43d0();

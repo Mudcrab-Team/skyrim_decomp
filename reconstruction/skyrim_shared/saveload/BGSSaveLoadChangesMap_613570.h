@@ -67,6 +67,7 @@ struct BGSSaveLoadBuffer
 struct BGSChangeFlags
 {
     BGSChangeFlags() {}
+    explicit BGSChangeFlags(std::uint32_t a_bits) : bits(a_bits) {}
 
     std::uint32_t bits;
 };
