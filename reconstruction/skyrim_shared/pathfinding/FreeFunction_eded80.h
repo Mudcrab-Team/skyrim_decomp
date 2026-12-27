@@ -7,7 +7,9 @@
 // NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 #pragma once
 
-// The header of the caller; it brings the matrix and point types.
+// The matrix and point types, and the header of the caller.
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiTransform_3508d0.h"
 #include "NavMesh_4bc4b0.h"
 
 // Turns each of the pointCount points of in with the rotation, adds the translation and stores the results in out,
