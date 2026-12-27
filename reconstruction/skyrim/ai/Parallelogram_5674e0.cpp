@@ -35,9 +35,9 @@ inline float ClampFraction(float a_value)
 }
 }
 
-// The squared distance of the nearest points of two segments. The unit unmapped/support/FreeFunction_5656d0 has this
-// function (0x5656d0) over its own segment view; it is not counted here. The body stands here as well, over the shapes'
-// segment, because UnitTest needs a visible body.
+// The squared distance of the nearest points of two segments. main has this function (0x5656d0) in a unit of its own,
+// over another view of a segment; it is not counted here. The body stands here as well, over the shapes' segment,
+// because UnitTest needs a visible body.
 inline float SegmentDistanceSquared_5656d0(const CombatMathUtilities::LineSegment& a_segment1, const CombatMathUtilities::LineSegment& a_segment2)
 {
     const NiPoint3 offset = a_segment1.QStart() - a_segment2.QStart();
@@ -106,7 +106,7 @@ inline float CalculateDistanceSquared(const NiPoint3& a_point1, const NiPoint3& 
 
 // 0x5655d0
 // The squared distance from a point to a segment: to an end when the point lies beyond it, else to the line.
-// The unit unmapped/support/FreeFunction_568f90.h declares this address as DistanceSq_5655d0 over float pointers.
+// Another unit of main declares this address under a name of its own, over float pointers.
 float CalculateDistanceSquared(const LineSegment& a_segment, const NiPoint3& a_point)
 {
     const NiPoint3 offset = a_point - a_segment.QStart();
