@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of skyrim/ai/Sphere_56ba40.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
+// Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of skyrim/ai/Sphere_566800.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_f2.cpp:449
