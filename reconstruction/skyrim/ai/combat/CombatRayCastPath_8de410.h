@@ -77,7 +77,7 @@ namespace BSPathManagerUtils
 // The merged view declares the destructor as an external function; here the compiler makes it from the members.
 struct BSRayCastPathRequest
 {
-    // The kinds of search that an actor in combat asks for: from a given start, or to a given end.
+    // The kinds of search that an actor in combat asks for: from a given start, to a given end, or between the two.
     static constexpr std::uint32_t kFromStart = 0;
     static constexpr std::uint32_t kToEnd = 1;
     static constexpr std::uint32_t kBetween = 2;

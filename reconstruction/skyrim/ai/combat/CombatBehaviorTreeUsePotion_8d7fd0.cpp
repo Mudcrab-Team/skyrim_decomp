@@ -7,7 +7,7 @@
 #include "CombatBehaviorTreeUsePotion_8d7fd0.h"
 
 // Builds the tree. Guess from the names of its nodes: in the context of the potion, the actor repeatedly drinks it and then
-// waits, or else idles. The context is built from the inventory item that Function55fc90 of the equip context hands out.
+// waits, or else idles. guess: the context is built from the inventory item that Function55fc90 of the equip context hands out.
 void CombatBehaviorTreeUsePotion::BuildTree()
 {
     const float wait = g_drinkPotionWait20a2fe0;
