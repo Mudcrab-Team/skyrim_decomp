@@ -10,6 +10,8 @@ compare locally and open a pull request. Python 3.11+ standard library only; Lin
     ./sr start 0x<rva>      # branch, unit skeleton, local pack from your exe
     ./sr decomp 0x<rva>     # private Ghidra pseudo-C hint (once background analysis is ready)
     ./sr compare            # compile with the pinned MSVC and run the comparator
+    ./sr compare --relay    # also save this single-function attempt for another drafter
+    ./sr relay handoff RVA  # prepare a private copy of the best recorded attempt
     ./sr bind               # resolve bindings for the most recent compiled candidate
     ./sr preflight          # shared deterministic intake checks, before or after compare
     ./sr submit [--dry-run] # feature branch only; check, commit, push, open or update a pull request
@@ -60,6 +62,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import relay
 import gh_reads
 import rest_fallback
 import rva_headers
@@ -4521,9 +4524,39 @@ def cmd_lesson(ctx, args):
     return OK, {'notes': [rel]}, f'finish the TODO lines, then `{ctx.cli} preflight` and submit; the note goes in the same PR'
 
 
+def cmd_relay(ctx, args):
+    target = target_manifest(ctx.repo)
+    if args.action == 'record':
+        path = load_task(ctx, args.task)[0] / 'last-compare.json' if args.task else args.summary
+        data = relay.save(ctx.local, target, args.source_root or ctx.repo, json.loads(path.read_text()))
+    else:
+        data = relay.resume(ctx.local, target, args.action, args.rva, getattr(args, 'attempt', None))
+    if not ctx.as_json:
+        ctx.say(json.dumps(data, indent=2))
+    return OK, data, None
+
+
 def cmd_compare(ctx, args):
     draft_rva = parse_rva(args.draft) if args.draft is not None else None
     code, result, next_action = run_compare(ctx, args.task, retry=not args.no_retry, draft_rva=draft_rva)
+    if args.relay:
+        try:
+            saved = relay.save(ctx.local, target_manifest(ctx.repo), ctx.repo, result)
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            # A failed checkpoint must never change the comparator's verdict.
+            result['relay_error'] = str(exc)
+            ctx.say(f'relay not recorded: {exc}')
+        else:
+            result['relay'] = saved
+            ctx.say(f"relay: best {saved['best']}/{saved['total']} at attempt {saved['best_attempt']}, "
+                    f"{saved['remaining']} left ({saved['action']})")
+            if saved['action'] in ('continue', 'handoff'):
+                ctx.say(f"To switch drafters: {ctx.cli} relay handoff {saved['rva']}")
+    elif (len(result.get('functions', [])) == 1 and result['functions'][0]['result'] == 'fail'
+          and result['functions'][0].get('attempts') == 1 and result.get('compiler') == 'pinned'
+          and not result.get('practice') and draft_rva is None):
+        ctx.say(f"Sharing this function? Save this attempt with {ctx.cli} relay record --task {result['task']} "
+                f"before editing, then use {ctx.cli} compare --relay.")
     if args.dependents:
         from scoped_memo import memo_scope
 
@@ -6061,7 +6094,9 @@ def parser():
     s.add_argument('--compare-only', action='store_true',
                    help='the unit is written: prepare its compare task on this branch, without the drafting hints (much faster)')
     s.add_argument('--force', action='store_true', help=argparse.SUPPRESS)
+    relay.add_commands(sub.add_parser('relay', help='save scores and hand off one function to a fresh drafter'))
     s = sub.add_parser('compare')
+    s.add_argument('--relay', action='store_true', help='save a single-function score and source for relay handoff')
     s.add_argument('task', nargs='?')
     s.add_argument('--draft', metavar='RVA', help='score the public draft for this RVA')
     s.add_argument('--dependents', action='store_true', help='also recheck accepted units that include edited source')
@@ -6130,7 +6165,7 @@ def parser():
 
 
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
-            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
+            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'relay': cmd_relay, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
             'self-review': cmd_self_review}

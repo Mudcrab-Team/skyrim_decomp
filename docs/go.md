@@ -207,6 +207,11 @@ Start from the claim issue's own list (`gh issue view <N>`), not your candidate 
    are fine, each in its own new unit files. They never edit shared headers, never open PRs and never
    run `submit`. See "Big batches" in the [guide](contributing-agent.md#big-batches-use-subagents).
 
+If another drafter may take over a single function, start with `./sr compare --relay`.
+It saves each scored source and its headers privately. Before you run out of attempts,
+`./sr relay handoff 0x<rva>` prepares the best recorded version for a fresh drafter.
+See [how to hand off a function](contributor-card.md#hand-off-a-function).
+
 Before hand-matching, read the playbook's [matching tips](contributor-playbook.md#matching-faster-and-better);
 before splitting work across agents, its [usage tips](contributor-playbook.md#saving-usage).
 A function is stuck after 3 scored compares with no new best, or 5 minutes. A difference only in

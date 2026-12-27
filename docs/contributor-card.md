@@ -182,6 +182,38 @@ A local PASS is a candidate, not acceptance: the project confirms on two hosts a
 approves the source before a function counts as `matched`. Ask once before reading listings or
 pseudo-C; see [the guide](contributing-agent.md).
 
+## Hand off a function
+
+Use this when a fresh pair of eyes could help on a single function you have claimed.
+The claim stays with you. Start recording on the first comparison so you can recover
+an earlier version after a worse attempt. This example uses a task at RVA `0x1234`.
+
+```sh
+./sr compare --relay                    # repeat after each edit
+./sr relay status 0x1234                # see scores and remaining attempts
+./sr relay handoff 0x1234               # start from the highest score
+```
+
+- Give the next drafter the returned `workspace` and a short list of changes already
+  tried. It contains the source and included project headers. Keep private inputs and
+  diagnostics local. To read the matching diagnostic, use `seed_task` and `seed_run`
+  from the handoff. The last comparison may have scored a different version.
+- On equal scores the first version wins. To explore another version, use
+  `./sr relay handoff 0x1234 --attempt 2` with an attempt number from `status`.
+  This leaves the best version intact.
+- Bring the drafter's edits back to the claimed unit and run `./sr compare --relay`
+  there. The relay does not start agents or overwrite your checkout. Handing off
+  resets the no-improvement count for the new drafter. The shared budget and the
+  usual time and stop rules still apply. Check `remaining` before compiling.
+- A local pass ends the relay. Use ordinary `./sr compare` to recheck any final edits
+  and follow the usual submission and review steps.
+
+If you already compared, run `./sr relay record --task TASK`
+before editing again. Replace `TASK` with the task name. The tool checks the pinned
+comparison and source revision. It stores snapshots under `.local/relay/` or the
+configured private root. Use `--json` before the command for scripts. A failed
+checkpoint is reported as `relay_error` and leaves the comparison verdict intact.
+
 ## Extending a shared header
 
 What a PR may change in a shared header, and what the bot then re-checks, is in
