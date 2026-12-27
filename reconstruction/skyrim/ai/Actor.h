@@ -1201,6 +1201,7 @@ public:
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;                                      // callee at 0x285a30
     bool                          GetMount(NiPointer<Actor>& a_outMount);                 // compared: 0x6d3890
+    bool                          Function6d32c0(NiPointer<Actor>& a_outActor);           // compared: 0x6d32c0
     bool                          Function6c8d50();                                       // compared: 0x6c8d50
     bool                          Function6cef50(Actor* a_attacker, float a_health);     // compared: 0x6cef50
     bool                          GetEssential(bool a_includeProtected) const;           // callee at 0x674000
