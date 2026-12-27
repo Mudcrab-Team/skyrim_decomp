@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14038ed20.cpp:24 resembles NiColorA::NiColorA (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:25 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23768 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp:32 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_f2_mnipoint3ops.cpp:57 resembles NiQuaternion::SetValues (named by the origin check; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp:32 resembles NiQuaternion::SetValues; momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_f2_mnipoint3ops.cpp:57 resembles NiQuaternion::SetValues (named by the origin check; CC0-1.0)
 #pragma once
 
 #include <cfloat>
