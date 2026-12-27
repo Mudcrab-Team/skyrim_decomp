@@ -23,11 +23,13 @@ bool DoorTeleportData::ResolveLink(TESForm* a_mod)
     }
     // NOTE: original tests for not-a-number after the finite tests, which already reject it.
     if (!_finite(position.x) || !_finite(position.y) || !_finite(position.z) ||
+        // a part that is not a number is rejected a second time here
         _isnan(position.x) || _isnan(position.y) || _isnan(position.z)) {
         position = g_zeroPoint331c458;
     }
     // NOTE: original tests for not-a-number after the finite tests, which already reject it.
     if (!_finite(rotation.x) || !_finite(rotation.y) || !_finite(rotation.z) ||
+        // a part that is not a number is rejected a second time here
         _isnan(rotation.x) || _isnan(rotation.y) || _isnan(rotation.z)) {
         rotation = g_zeroPoint331c458;
     }

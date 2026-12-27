@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; sibling sources; gamebryo/nimain/NiPointer.h, skyrim_shared/world/GridCellArray_226c40.h).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; f3 and f4 sources cited below; gamebryo/nimain/NiPointer.h, skyrim_shared/world/GridCellArray_226c40.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LocalMapCellVisitor, ProcessCell, ForEachCell: GUESS(low) STANDIN; as in the merged culling process unit
@@ -6,7 +6,8 @@
 // NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // LocalMapCullingProcess, LocalMapCamera: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // owner, unkFlag, accumulator, camera, layers, layer, culled, descriptor: GUESS(low)
-// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there; CellState, GetCell3D, GridCellArray, TESObjectCELL, cellState, kAttached: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
+// CellState, GetCell3D, GridCellArray, TESObjectCELL, cellState, kAttached: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 // unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h
 // BSGeometryListCullingProcess: as in the merged header ShadowSceneNode_E5.h; GetCell3D, GetCellSlot: declared in GridCellArray_226c40.h
 // a_mode, a_flag, a_visitor, unk00, unk10, unkF8, unk00000, unk302C0, unk110, unk120, unk122, unk5C, unk61: GUESS(low)
