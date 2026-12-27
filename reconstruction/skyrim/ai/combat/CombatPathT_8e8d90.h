@@ -59,10 +59,12 @@ public:
         if (a_object != old) {
             if (a_object) {
                 // the count is shared between threads
+                // volatile: the interlocked intrinsics take a volatile long
                 _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->unk08));
             }
             _ptr = a_object;
             // the count is shared between threads; the last owner deletes the object
+            // volatile: the interlocked intrinsics take a volatile long
             if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->unk08)) == 0) {
                 delete old;
             }

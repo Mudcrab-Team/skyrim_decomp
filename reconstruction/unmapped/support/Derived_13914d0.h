@@ -1,6 +1,6 @@
-// Source exposure: mixed (through the included headers, community headers and the public Fallout 4 sibling decompilation, labelled there; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form of the destructor follows reconstruction/unmapped/support/FreeFunction_14799e0.h.
+// Source exposure: mixed (reconstruction/unmapped/support/FreeFunction_14799e0.h, unmapped/support/Buffer1390b30.h and unmapped/support/CheckedOptional.h, labelled there; through the included headers, community headers and the public Fallout 4 sibling decompilation, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing; the form of the destructor follows reconstruction/unmapped/support/FreeFunction_14799e0.h.
 // Adapted bodies: none
 // 0x13914d0 Derived_13914d0::~Derived_13914d0
 // Derived_13914d0, buffer048, unk060, buffer090, unk0A8, buffer0F0, unk110, unk310, unk320, callback: GUESS(low)
