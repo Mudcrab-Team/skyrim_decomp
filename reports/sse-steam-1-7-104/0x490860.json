@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a4aeb26be379c4236117ecbbc20d5e88662e4054712a6d2e8b772b7fc7e58260",
+        "object_sha256": "8afd0ca98c1e111b325c636a652b125f5b4d6dec3ec1b51a04850aab84712cb5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e700.h",
           "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.cpp",
           "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x490860",
     "schema": 2,
-    "source_sha256": "6c844cd018c98686d79f99cfa4fe9d7b93877073dfc7962b81382c11dbd6288a",
+    "source_sha256": "bb201f928199bb9f6d2aa08f86cfbca47c475ca9c4be0dd45f3c1bec7cf0cb49",
     "status": "pass",
     "symbols": [
       "?SaveGame@BGSProcedureUseMagicExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c26bb5259fbebe79291154165c162a30feca90fab152ab201d816667742b49a5",
           "code_sections": 1,
-          "object_sha256": "a4aeb26be379c4236117ecbbc20d5e88662e4054712a6d2e8b772b7fc7e58260"
+          "object_sha256": "8afd0ca98c1e111b325c636a652b125f5b4d6dec3ec1b51a04850aab84712cb5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.cpp",
-          "source_revision": "6c844cd018c98686d79f99cfa4fe9d7b93877073dfc7962b81382c11dbd6288a"
+          "source_revision": "bb201f928199bb9f6d2aa08f86cfbca47c475ca9c4be0dd45f3c1bec7cf0cb49"
         },
         "symbol_map_sha256": "3fa91ac39442e4e4ec9a987e83d8b88508a1a0e64e9c96f3d58b2792ee606418",
         "target": {
@@ -179,13 +180,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.cpp",
-    "digest": "6c844cd018c98686d79f99cfa4fe9d7b93877073dfc7962b81382c11dbd6288a",
+    "digest": "bb201f928199bb9f6d2aa08f86cfbca47c475ca9c4be0dd45f3c1bec7cf0cb49",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e700.h",
       "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.cpp",
       "reconstruction/skyrim/ai/BGSProcedureUseMagicExecState_490860.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]

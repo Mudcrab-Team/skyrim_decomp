@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,11 +28,12 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "327268641667026a45ea1254d7ae825c97355316893bcc9df4ed30370f6af209",
+        "object_sha256": "687a0e83d8b954d32fc238a1ce0ce9f7e809a602c8e0e6c595cb38ae4caa81d1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.cpp",
           "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
@@ -42,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x462340",
     "schema": 2,
-    "source_sha256": "c36981e0d8df2a3f5940e6f030cdad9293f82801a8a423b9ea0e0a9b02dcaa09",
+    "source_sha256": "f35a6021b1f2da08161289389fe360843d5ed0379abd176e56c59d30f6b801ce",
     "status": "pass",
     "symbols": [
       "?ProcessLow@BGSProcedureDialogueExecState@@QEAAXAEAVProcessContext462340@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5d08dbf2c77f22853bf7a49ac1438a3c123a2b552e373c2b72358461f9258ccf",
           "code_sections": 5,
-          "object_sha256": "327268641667026a45ea1254d7ae825c97355316893bcc9df4ed30370f6af209"
+          "object_sha256": "687a0e83d8b954d32fc238a1ce0ce9f7e809a602c8e0e6c595cb38ae4caa81d1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -206,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.cpp",
-          "source_revision": "c36981e0d8df2a3f5940e6f030cdad9293f82801a8a423b9ea0e0a9b02dcaa09"
+          "source_revision": "f35a6021b1f2da08161289389fe360843d5ed0379abd176e56c59d30f6b801ce"
         },
         "symbol_map_sha256": "af36a738646ef597aa1413d5acebc270efb74067524ccc582de3dfdb07ca74e9",
         "target": {
@@ -219,11 +220,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.cpp",
-    "digest": "c36981e0d8df2a3f5940e6f030cdad9293f82801a8a423b9ea0e0a9b02dcaa09",
+    "digest": "f35a6021b1f2da08161289389fe360843d5ed0379abd176e56c59d30f6b801ce",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.cpp",
       "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_462340.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",

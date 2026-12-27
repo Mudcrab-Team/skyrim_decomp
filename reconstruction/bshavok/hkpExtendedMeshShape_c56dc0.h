@@ -1,11 +1,13 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling symbol map names and sibling source comparisons).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpExtendedMeshShape: EXE_RTTI
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24)
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag: GUESS(low)
+// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
+// hkTransform: declared and labelled in hkTransform_aa42b0.h
+// a_shapes, a_count, a_type, a_transform: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,6 +16,7 @@
 #include "bshavok/hkpShape_c56dc0.h"
 
 class hkClass;
+struct hkTransform;
 
 // Triangles and shapes that keep their data elsewhere.
 class hkpExtendedMeshShape : public hkpShapeCollection
@@ -21,8 +24,9 @@ class hkpExtendedMeshShape : public hkpShapeCollection
 public:
     struct Subpart
     {
-        Subpart() :
-            type(0),
+        // Set the subpart type and start with one material and no material arrays.
+        explicit Subpart(std::int8_t a_type = 0) :
+            type(a_type),
             materialIndexStridingType(1),
             materialStriding(0),
             materialIndexStriding(0),
@@ -70,9 +74,13 @@ public:
 
     struct ShapesSubpart : Subpart
     {
+        // Default construction leaves the child shape array empty.
+        ShapesSubpart() = default;
+        ShapesSubpart(hkReferencedObject* const* a_shapes, int a_count, const hkTransform& a_transform);
+        ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
         ~ShapesSubpart();  // callee at 0xc56d20
 
-        hkArray<hkReferencedObject*> childShapes;  // 28
+        hkArray<hkRefPtr<hkReferencedObject>> childShapes;  // 28
         hkVector4                    rotation;     // 40
         hkVector4                    translation;  // 50
     };

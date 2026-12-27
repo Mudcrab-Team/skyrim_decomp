@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c89def9c784f57967718fd9f8445ca6c9655273944f0eb20fb4e4579b0eb4742",
+        "object_sha256": "3c78f0f8a10e8d70d0ef3b8d62606c6e6cd51405449b35ac0a5fd62c4c1c28be",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_73c7e0.h",
           "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",
           "reconstruction/skyrim/ai/combat/CombatEquipment_823720.cpp",
           "reconstruction/skyrim/ai/combat/CombatEquipment_823720.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x823720",
     "schema": 2,
-    "source_sha256": "ad5caf837c062c5dccd740018499da1472f9e9a3e9864054e1e9d85a5665e738",
+    "source_sha256": "c90ab890843e6c1a987e0f60a6909ea44eae7078830d0249feefc7065ae657a0",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatEquipment@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "33a1416eab9f08985dbba4a5b35385400b3fcee3b9bcb4526585e27625eccdda",
           "code_sections": 1,
-          "object_sha256": "c89def9c784f57967718fd9f8445ca6c9655273944f0eb20fb4e4579b0eb4742"
+          "object_sha256": "3c78f0f8a10e8d70d0ef3b8d62606c6e6cd51405449b35ac0a5fd62c4c1c28be"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatEquipment_823720.cpp",
-          "source_revision": "ad5caf837c062c5dccd740018499da1472f9e9a3e9864054e1e9d85a5665e738"
+          "source_revision": "c90ab890843e6c1a987e0f60a6909ea44eae7078830d0249feefc7065ae657a0"
         },
         "symbol_map_sha256": "5dfddd06c1569bb19878591a54cfec7248fe9a7b8ec40dc32eac2e88b7eb0c69",
         "target": {
@@ -179,13 +180,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatEquipment_823720.cpp",
-    "digest": "ad5caf837c062c5dccd740018499da1472f9e9a3e9864054e1e9d85a5665e738",
+    "digest": "c90ab890843e6c1a987e0f60a6909ea44eae7078830d0249feefc7065ae657a0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_73c7e0.h",
       "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",
       "reconstruction/skyrim/ai/combat/CombatEquipment_823720.cpp",
       "reconstruction/skyrim/ai/combat/CombatEquipment_823720.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]

@@ -34,11 +34,11 @@
 // AITimeStamp::SaveGame, CombatBehaviorSavedData::Exit, CombatBehaviorSavedData::LoadGame, CombatBehaviorContextCloseMovement::Enter, CombatBehaviorContextCloseMovement::LoadGame, CombatBehaviorContextCloseMovement::Exit, CombatBehaviorFlyingAttack::Enter, CombatBehaviorFlyingAttack::LoadGame, CombatBehaviorFlyingAttack::SaveGame, CombatBehaviorFlyingAttack::Update, CombatBehaviorFlyingAttack::Exit, CombatCasterData::Exit, CombatCasterData::LoadGame, CombatBehaviorContextDodgeThreat::LoadGame, CombatBehaviorContextDodgeThreat::Exit, CombatBehaviorContextFindAttackLocation::LoadGame, CombatBehaviorContextFindAttackLocation::Exit: GUESS(low); named after the node slots that call them
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArray::Clear: GUESS(low)
+// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot, CombatState::Function856ce0, CombatState::Function856df0, CombatInventory::Function8c3d10: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
-// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
+// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged, CombatController::CheckCombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorEquipContext::Function88ccf0, Function88cde0, Function88ce80, Function55fc90: GUESS(low)
 // CombatBehaviorEquipContext::EquipItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
@@ -73,8 +73,7 @@ class BSPointerHandle
 public:
     BSPointerHandle() : handle(0) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR
-    // The copies are written out here; CommonLibSSE-NG defaults these two and writes out only the converting ones. The nodes that pass handles along are only reproduced with them,
-    // so the original handle is not a plain number to the compiler either.
+    // Not trivial: a handle is not a number.
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
     BSPointerHandle& operator=(const BSPointerHandle& a_rhs)
     {
@@ -96,17 +95,22 @@ public:
     bool         isDetected;  // 05
     std::uint8_t unk06[3];    // 06
     bool         unk09;       // 09
+
+    bool Function856ce0() const;  // callee at 0x856ce0
+    bool Function856df0() const;  // callee at 0x856df0
 };
 
 class CombatInventory
 {
 public:
+    float Function8c3d10() const;  // callee at 0x8c3d10
 };
 
 class CombatController
 {
 public:
     void Function561bf0(std::uint8_t a_value);  // callee at 0x561bf0
+    bool CheckCombatArea(Actor* a_actor) const;  // callee at 0x562d30
 
     CombatGroup*         combatGroup;           // 00
     CombatState*         state;                 // 08
@@ -301,6 +305,9 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    struct IAllocatorFunctor;
+    std::uint32_t AppendSlot(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
+
     std::uint32_t size;  // 00
 };
 
@@ -310,6 +317,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(data)[a_index]; }
+    void     push_back(const T& a_value);
 
     // Gives the storage back and leaves the array empty.
     void Clear()
@@ -1166,10 +1174,11 @@ public:
     void Exit() {}
     void SaveGame(BGSSaveGameBuffer* a_buffer);
 
-    bool                      Function88ccf0();        // callee at 0x88ccf0, declared only
-    bool                      Function88cde0() const;  // callee at 0x88cde0, declared only
-    bool                      EquipItem();             // callee at 0x88ce20, declared only
+    bool Function88ccf0();  // callee at 0x88ccf0, declared only
+    bool Function88cde0() const;  // callee at 0x88cde0, declared only
+    bool EquipItem();  // callee at 0x88ce20, declared only
     CombatInventoryItem::TYPE Function88ce80() const;  // callee at 0x88ce80, declared only
+    const NiPointer<CombatInventoryItem>& Function55fc90() const;  // callee at 0x55fc90
 
     std::uint64_t           unk00;     // 00
     NiPointer<CombatObject> object08;  // 08

@@ -80,6 +80,7 @@ import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import compiler_install  # noqa: E402
 import bot_awake  # noqa: E402
 import bot_sources  # noqa: E402
 import bot_stall  # noqa: E402
@@ -692,6 +693,56 @@ class ClaimHold(SelfReviewHold):
     def __init__(self, text):
         super().__init__('claim-first')
         self.text = text
+
+
+class NoToolchain(Exception):
+    """A unit of the PR names a compiler that no runner host of this bot has: the PR is left to other bots.
+
+    Not a `Stop`: it is no fault of the bot, the PR or its author, so it is never counted or said on the PR."""
+
+    def __init__(self, toolsets_):
+        self.toolsets = sorted(toolsets_)
+        super().__init__(toolchain_text(self.toolsets))
+
+
+# The wording of `runners.for_toolset`'s refusal, as an attempt's error carries it.
+NO_TOOLCHAIN = re.compile(r'no configured runner host has a toolchain for compiler (\d+(?:\.\d+)+)')
+
+
+def toolchain_text(toolsets_):
+    """What the operator of a bot without these compilers installs to take their PRs."""
+    import contrib
+    steps = []
+    for tid in toolsets_:
+        info = contrib.SECOND_TOOLCHAINS.get(tid)
+        if info:
+            steps.append(f'`tools/contrib.py setup --toolchain {info["alias"]} {info["flag"]}`')
+    how = f' Run {" and ".join(steps)}, after a person has read the licence, then name' if steps else ' Name'
+    return (f'no runner host here has a toolchain for compiler {", ".join(toolsets_)}.{how} the folder under '
+            '"toolchains" in the runners config (docs/pr-bot-service.md)')
+
+
+def lacking_toolchains(wanted):
+    """The compilers of `wanted` that no host of the runners config can compile with; none when there is no
+    config to judge by. As in `runners.for_toolset`, the `ci-hash` host does not count: it only checks hashes."""
+    from verifier import runners
+    try:
+        config = runners.load()
+    except runners.RunnerError:
+        return set()  # a broken config is told by the compare itself
+    if not config:
+        return set()
+    return {tid for tid in wanted if not any(h['backend'] in ('local', 'ssh') and runners.supports(h, tid)
+                                             for h in config['hosts'].values())}
+
+
+def awaits_toolchain(state):
+    """True while this bot leaves the head alone for a compiler that is still not installed."""
+    wanted = state.get('no_toolchain')
+    lacking = lacking_toolchains(wanted) if wanted else None
+    if lacking:
+        compiler_install.request(lacking)  # nothing unless a polling bot enabled it; once per compiler
+    return bool(lacking)
 
 
 def claim_first_hold_text(problems):
@@ -5067,10 +5118,29 @@ class Bot:
                 issues[linked] = issue
         entries = None if effective_functions else held['entries']
 
+        author = (raw.get('user') or {}).get('login')
+        taken = []
+        if any(issue.get('state') == 'closed' for issue in issues.values()):
+            # A closed claim no longer keeps others off its functions (an idle draft holds nothing).
+            wanted = batch_claims.ClaimIntervals(held['entries'] if rvas is None else [(r, r + 1) for r in rvas])
+            me = (author or '').casefold()
+
+            def rival(claim):
+                owners = {login.casefold() for login in claim['assignees'] or [claim['author']] if login}
+                return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
+            try:
+                # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
+                others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
+            except Stop:
+                raise
+            except RuntimeError as exc:
+                raise GhFailure(f'could not list the open claims: {exc}') from exc
+            taken = [entry for claim in others for entry in batch_claims.live_entries(claim)]
+
         def judge(wanted):
             return batch_claims.prior_claim_problems(
-                wanted, build, (raw.get('user') or {}).get('login'), held['body'], issues,
-                opened_at=raw.get('created_at'), entries=entries)
+                wanted, build, author, held['body'], issues,
+                opened_at=raw.get('created_at'), entries=entries, taken=taken)
         problems = judge(rvas)
         if problems and rvas and hasattr(self, 'main_matched'):
             # The checkout read above can be hours behind: a function matched since then needs no claim (#5511).
@@ -7858,6 +7928,45 @@ class Bot:
             raise
         except SelfReviewHold as exc:
             return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
+        except NoToolchain as exc:
+            return self.leave_for_toolchain(pr, exc)
+        except HostFailure as exc:
+            # A compile that `check_toolchains` did not see coming (a unit on main, a conflict merge).
+            lacking = lacking_toolchains(set(NO_TOOLCHAIN.findall(str(exc))))
+            if not lacking:
+                raise
+            return self.leave_for_toolchain(pr, NoToolchain(lacking))
+
+    def leave_for_toolchain(self, pr, exc):
+        """Give up a head this machine cannot compile: no comment, no failure count, no hold on other PRs."""
+        number, head = pr['number'], pr['headRefOid']
+        state = State(self.state_dir, number, head)
+        summary = dict(pr=number, head=head, blocked='no-toolchain', error=str(exc), merge=False, verdicts={})
+        state.set('no_toolchain', exc.toolsets)
+        state.set('summary', summary)
+        # An earlier try may have counted the missing compiler as a fault.
+        state.drop('failure')
+        state.drop('bot_error')
+        print(f'{stamp()} pr {number}: left to other bots: {exc}', flush=True)
+        if not self.dry_run:
+            compiler_install.request(exc.toolsets)
+        if self.pr_claims is not None and not self.dry_run:
+            self.pr_claims.release(number, missing_ok=True)
+        return summary
+
+    def check_toolchains(self, head, units):
+        """Raise NoToolchain before the compare when a unit's recipe names a compiler no runner host has."""
+        from verifier import toolsets
+        found = set()
+        for cpp in units:
+            recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
+            if recipe:
+                found.add(toolsets.toolset_of_recipe(self.tree, recipe))
+        found.discard(toolsets.DEFAULT)  # every local or ssh host has it
+        # The runners config is read only for a unit that declares a recipe.
+        lacking = found and lacking_toolchains(found)
+        if lacking:
+            raise NoToolchain(lacking)
 
     def early_probe(self, pr):
         """Why this head cannot be accepted as it is, from the checks that need no compile and no review; None when
@@ -8277,6 +8386,8 @@ class Bot:
             return self.finish(pr, state, decision, started, leak_codes=grep[1])
 
         tag = f'{number}-{head[:8]}'
+        if not self.dry_run and state.get('host2' + sfx) is None:
+            self.check_toolchains(head, check_units)
 
         mac_done = threading.Event()
 
@@ -9676,7 +9787,13 @@ class Bot:
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
         import claims
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
-        return claims.sweep(self.github_issues(), claims.git_json(self.tree, 'origin/main'))
+        gh = self.github_issues()
+        result = claims.sweep(gh, claims.git_json(self.tree, 'origin/main'))
+        # After the sweep, so that a claim it has just closed releases its draft in the same pass.
+        drafts = claims.close_idle_drafts(gh)
+        if drafts:
+            print(f'{stamp()} closed idle drafts: ' + ', '.join(f'#{n}' for n in drafts), flush=True)
+        return result
 
     def refresh_rendering(self):
         """Publish the rendering milestone from main when the public progress inventory changes."""
@@ -11097,8 +11214,9 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
     again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
-    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
-    pass and backs the bot off.
+    is given back too, so another bot host can try it, as is one left for a compiler this bot lacks (the release
+    `leave_for_toolchain` tried may have failed). Returns the released PR numbers; a gh failure stops the pass and
+    backs the bot off.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
@@ -11111,7 +11229,8 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
         if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
+                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)
+                                       or awaits_toolchain(state)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):
@@ -11776,7 +11895,7 @@ def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads
         # Next in line, but holding nothing: a new head that cannot start must not stop the others.
         overdue = not held and state.get('blocked') != 'bot-error' and (
             pushed or bool((state.get('failure') or {}).get('waiting')))
-        if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state)
+        if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state) or awaits_toolchain(state)
                 or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer) or bot.already_rejected(pr)
                 or any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
                        for who in pr.get('assignees') or [])):
@@ -12563,7 +12682,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         is_newer = getattr(bot, 'code_is_newer', None)
                         number = pr['number']
                         if (number in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
+                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr) or awaits_toolchain(state)):
                             continue
                         if ledger.get('next', 0) > now and not bot.answered(pr, ledger):
                             # A begun retry that comes due during the rest still goes first.
@@ -13166,9 +13285,16 @@ def main(argv=None):
             bot_sources.refresh(bot.root, runner=run_git_in_group)
             print(f'{stamp()} poll: computer {bot_awake.keep_awake(os.environ)}', flush=True)
         at_once = prs_at_once(os.environ)
-        return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
-                    board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
-                    drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
+        if not a.dry_run:
+            compiler_install.enable(run_in_group, lambda line: print(f'{stamp()} {line}', flush=True), os.environ)
+        try:
+            return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
+                        board=board, restart_on=a.restart_on, watcher=watcher,
+                        watch_every=a.watch_main or WATCH_MAIN_EVERY, drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
+        finally:
+            if compiler_install.running():
+                kill_live_groups()  # an install must not outlive the bot; the next start does it again
+            compiler_install.disable()  # tests call `main` in one process; nothing after it may install
     if standalone_dry_run:
         try:
             if not dry_run_open_prs(bot, a.seed_state, a.sample_limit):

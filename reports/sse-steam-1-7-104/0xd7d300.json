@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c40ff80cf4704023f5535dcb6a80326609eb4d7680375a635bc4dfc8425d6687",
+        "object_sha256": "4373b35b5df6afda1f00eae02e9dc5320ffaf561baef732ecbac985144da3875",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GFxMovieDefImpl_d7d300.cpp",
@@ -35,18 +35,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b3728cf49f3ed4c6bdc809bccd3e03653d7bfaf3",
+    "base_sha": "cc594233a5ddd7cd6f1419396eb31edd68b85779",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "db51ae7db575bfe1a73060561045367f214999a0",
+    "head_sha": "a98462583cf8c14c42e889f1802b71ab68f19bb8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -59,10 +59,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51979297207,
+    "run_id": 52127031439,
     "rva": "0xd7d300",
     "schema": 2,
-    "source_sha256": "6af0ea6b5979b1ccb91f0f998d0e56c438a7c7848224bd4fcea566548ede906c",
+    "source_sha256": "588d457e56b532393d2128f4314d5f3acdcbbcfed864bff0f58bca1d54aab658",
     "status": "pass",
     "symbols": [
       "??_GGFxMovieDefImpl_d7d300@@UEAAPEAXI@Z"
@@ -91,14 +91,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4782474023dbe51e1241eb1365f7ad3ffb598b3f36bae1431f1836b92a76a3ac",
           "code_sections": 1,
-          "object_sha256": "c40ff80cf4704023f5535dcb6a80326609eb4d7680375a635bc4dfc8425d6687"
+          "object_sha256": "4373b35b5df6afda1f00eae02e9dc5320ffaf561baef732ecbac985144da3875"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -160,9 +160,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxMovieDefImpl_d7d300.cpp",
-          "source_revision": "6af0ea6b5979b1ccb91f0f998d0e56c438a7c7848224bd4fcea566548ede906c"
+          "source_revision": "588d457e56b532393d2128f4314d5f3acdcbbcfed864bff0f58bca1d54aab658"
         },
-        "symbol_map_sha256": "dc68a3f2ca69ec78d532c1a7684262a484223a3e14471d56f9d9d94536d1ebac",
+        "symbol_map_sha256": "6745fd384534a87f3c49c2750689055225f8be48a46e739b9e63524da1772ee1",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -173,7 +173,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxMovieDefImpl_d7d300.cpp",
-    "digest": "6af0ea6b5979b1ccb91f0f998d0e56c438a7c7848224bd4fcea566548ede906c",
+    "digest": "588d457e56b532393d2128f4314d5f3acdcbbcfed864bff0f58bca1d54aab658",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GFxMovieDefImpl_d7d300.cpp",
@@ -182,8 +182,8 @@
   },
   "submitter": "bencorbin91",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/dc68a3f2ca69ec78d532c1a7684262a484223a3e14471d56f9d9d94536d1ebac.json",
-    "sha256": "dc68a3f2ca69ec78d532c1a7684262a484223a3e14471d56f9d9d94536d1ebac"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/6745fd384534a87f3c49c2750689055225f8be48a46e739b9e63524da1772ee1.json",
+    "sha256": "6745fd384534a87f3c49c2750689055225f8be48a46e739b9e63524da1772ee1"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

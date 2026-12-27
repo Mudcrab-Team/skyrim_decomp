@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through bscore/BSFixedString.h, bscore/MemoryManager.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h and CombatBehaviorTreeNode_8752f0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through bscore/BSFixedString.h, bscore/MemoryManager.h, BSTArrayAllocatorFunctor_873e50.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h and CombatBehaviorTreeNode_8752f0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
@@ -13,6 +13,7 @@
 
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/MemoryManager.h"
+#include "BSTArrayAllocatorFunctor_873e50.h"
 #include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeNode_8752f0.h"
@@ -114,6 +115,34 @@ inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> 
     return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>>(comparison);
 }
 
+// The other comparisons and the two connectives, as the tree of 0x8c2900 uses them.
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpNotEquals>> operator!=(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpNotEquals> comparison;
+    comparison.left = a_left.expression;
+    comparison.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpNotEquals>>(comparison);
+}
+
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpAnd>> operator&&(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpAnd> both;
+    both.left = a_left.expression;
+    both.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpAnd>>(both);
+}
+
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpOr>> operator||(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpOr> either;
+    either.left = a_left.expression;
+    either.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpOr>>(either);
+}
+
 // Turns the result of a call around; used by the tree of 0x8ad1c0.
 template <class A>
 inline CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>> operator!(const CombatBehaviorExpression<A>& a_operand)
@@ -132,6 +161,12 @@ public:
     {
     public:
         TreeBuilder(const char* a_name, CombatBehaviorTreeNode* a_node);  // callee at 0x874040
+
+        // A builder over one node that gets no name.
+        explicit TreeBuilder(CombatBehaviorTreeNode* a_node)
+        {
+            nodes.push_back(a_node);
+        }
 
         TreeBuilder(const TreeBuilder& a_other);                  // declared only: the functions below return a builder by value, and no copy is ever made
 

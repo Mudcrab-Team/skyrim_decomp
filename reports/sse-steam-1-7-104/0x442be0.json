@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "38d11c862552c6092da4ebaafefe84cfb2fb93e7a0498b3376735eb8e521b25b",
+        "object_sha256": "52442da3cd3e79ecc6e3c848b453133cc4c8cca98275b0efa8276c67448450ac",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x442be0",
     "schema": 2,
-    "source_sha256": "f01342ef7dbace05257e07993f36ec62e7e6cf49a3817f681cefddd8be0f564b",
+    "source_sha256": "1e4db39593557190ba92f2a33ff16c24dcd10d1405808e7f65ae03959d52de55",
     "status": "pass",
     "symbols": [
       "?SaveActorReference@BGSSaveGameBuffer@@QEAAXAEBV?$BSPointerHandle@VActor@@@@I@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c3b8c3516593255bb8a20e2b00df046e860c7484896299bca678e68f1460cd2c",
           "code_sections": 3,
-          "object_sha256": "38d11c862552c6092da4ebaafefe84cfb2fb93e7a0498b3376735eb8e521b25b"
+          "object_sha256": "52442da3cd3e79ecc6e3c848b453133cc4c8cca98275b0efa8276c67448450ac"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.cpp",
-          "source_revision": "f01342ef7dbace05257e07993f36ec62e7e6cf49a3817f681cefddd8be0f564b"
+          "source_revision": "1e4db39593557190ba92f2a33ff16c24dcd10d1405808e7f65ae03959d52de55"
         },
         "symbol_map_sha256": "f131ea77a89db23d0149a3d74772ffd7676d4fef063537ad5598946e15a0041b",
         "target": {
@@ -205,9 +206,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.cpp",
-    "digest": "f01342ef7dbace05257e07993f36ec62e7e6cf49a3817f681cefddd8be0f564b",
+    "digest": "1e4db39593557190ba92f2a33ff16c24dcd10d1405808e7f65ae03959d52de55",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",

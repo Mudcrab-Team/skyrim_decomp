@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b916f6229f3d67d8f325411341303be98a332998dc5faeb400ca0b3293bd1ff6",
+        "object_sha256": "56cabd6e6939a0eaf6b8690b931e176b7b3097b3ee10596e293baef41200e3de",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkpAction_ba29d0.h",
           "reconstruction/bshavok/hkpCdBody_b3fce0.h",
           "reconstruction/bshavok/hkpSpringAction_ba3510.cpp",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ebcb99ae6e5afbab95574cd40d909e200d3d2d8e",
+    "base_sha": "06bb0d2575e302bde8cb85d4c48183a83aae07e9",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ec5321afc5927af4ac41a4b4001ca66345d92d93",
+    "head_sha": "5f55b2b165bc0ef178bff03ddd48a50e286e359f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51928066481,
+    "run_id": 52109794631,
     "rva": "0xba3510",
     "schema": 2,
-    "source_sha256": "9b9e409e8d20e56aae3174fa8318d3d3b11a2cdf746023447b0c467c1b54af63",
+    "source_sha256": "feec892c114835a8a9b7d25496f25a10567acb817cae71a372a41b921621dffc",
     "status": "pass",
     "symbols": [
       "?SetPositionsInBodies@hkpSpringAction_ba3510@@QEAAXAEBUhkVector4@@0@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "bebb82f5adcfc69e1a003b27ebdf9d8e384b3f593b4f1da147eb6d1dc70a1989",
           "code_sections": 1,
-          "object_sha256": "b916f6229f3d67d8f325411341303be98a332998dc5faeb400ca0b3293bd1ff6"
+          "object_sha256": "56cabd6e6939a0eaf6b8690b931e176b7b3097b3ee10596e293baef41200e3de"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpSpringAction_ba3510.cpp",
-          "source_revision": "9b9e409e8d20e56aae3174fa8318d3d3b11a2cdf746023447b0c467c1b54af63"
+          "source_revision": "feec892c114835a8a9b7d25496f25a10567acb817cae71a372a41b921621dffc"
         },
         "symbol_map_sha256": "818117330b7f3f3f0b32b22e2dbb53b84c07bf351b9e0434a5ca496a9bfa4cef",
         "target": {
@@ -180,10 +181,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpSpringAction_ba3510.cpp",
-    "digest": "9b9e409e8d20e56aae3174fa8318d3d3b11a2cdf746023447b0c467c1b54af63",
+    "digest": "feec892c114835a8a9b7d25496f25a10567acb817cae71a372a41b921621dffc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkpAction_ba29d0.h",
       "reconstruction/bshavok/hkpCdBody_b3fce0.h",
       "reconstruction/bshavok/hkpSpringAction_ba3510.cpp",

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "53c81181161bfa4744e5d12e103d3d24a2167d383aaab7b3f308af4618113385",
+        "object_sha256": "07b90181fe3725dc2914bbcb7d254920390faef9d05f09a06cd7586624e4b4e1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
           "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x8e50d0",
     "schema": 2,
-    "source_sha256": "064c39e6e0e24a9ade072eaffc1fdd7e21d5e61e7531bf081d15eda7cfc8ad82",
+    "source_sha256": "72b5a6ed8e9e983e81f6566781bba15d61dfebc5be2a6e4310916822496b8564",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatPathingRequest@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fc48e388341cb30aba8acb0ad4231afe29eca5ac34a4aea2818796d632d6d194",
           "code_sections": 4,
-          "object_sha256": "53c81181161bfa4744e5d12e103d3d24a2167d383aaab7b3f308af4618113385"
+          "object_sha256": "07b90181fe3725dc2914bbcb7d254920390faef9d05f09a06cd7586624e4b4e1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-          "source_revision": "064c39e6e0e24a9ade072eaffc1fdd7e21d5e61e7531bf081d15eda7cfc8ad82"
+          "source_revision": "72b5a6ed8e9e983e81f6566781bba15d61dfebc5be2a6e4310916822496b8564"
         },
         "symbol_map_sha256": "182bf6be07f6c9e68ba4a17854cfd7d795a8d46207aaf8a1b579f514889d8a65",
         "target": {
@@ -209,11 +210,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-    "digest": "064c39e6e0e24a9ade072eaffc1fdd7e21d5e61e7531bf081d15eda7cfc8ad82",
+    "digest": "72b5a6ed8e9e983e81f6566781bba15d61dfebc5be2a6e4310916822496b8564",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
       "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]

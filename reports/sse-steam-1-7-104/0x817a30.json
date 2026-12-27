@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2011d34be1ea17bad631f983bca399c97364302b254df108a2a75501361d885b",
+        "object_sha256": "57cd6b611677912fb58c440f021c69b79e592216fd0ad5af97488ddcb55946fe",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/AITimeStamp_736ff0.h",
           "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",
           "reconstruction/skyrim/ai/combat/CombatTarget_817a30.cpp",
           "reconstruction/skyrim/ai/combat/CombatTarget_817a30.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x817a30",
     "schema": 2,
-    "source_sha256": "030cb0a6c804979f99bd230b9d4a684556225f5b33d7203405980851b149ffbd",
+    "source_sha256": "073f30c071bd7fcb1730b2bf468f52c052808c2cd3d858be3ea214c72efd5816",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatTarget@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ea18f356b6c256067a0714ed9ec6871cc035da1c797843f41e48c326ffd20893",
           "code_sections": 1,
-          "object_sha256": "2011d34be1ea17bad631f983bca399c97364302b254df108a2a75501361d885b"
+          "object_sha256": "57cd6b611677912fb58c440f021c69b79e592216fd0ad5af97488ddcb55946fe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTarget_817a30.cpp",
-          "source_revision": "030cb0a6c804979f99bd230b9d4a684556225f5b33d7203405980851b149ffbd"
+          "source_revision": "073f30c071bd7fcb1730b2bf468f52c052808c2cd3d858be3ea214c72efd5816"
         },
         "symbol_map_sha256": "7e9bcb5f8f10e10841bac0cb686e2cdb47b132a012aa5586044079bd3e95b9dc",
         "target": {
@@ -179,13 +180,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTarget_817a30.cpp",
-    "digest": "030cb0a6c804979f99bd230b9d4a684556225f5b33d7203405980851b149ffbd",
+    "digest": "073f30c071bd7fcb1730b2bf468f52c052808c2cd3d858be3ea214c72efd5816",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/AITimeStamp_736ff0.h",
       "reconstruction/skyrim/ai/combat/CombatAreaReference_80ef80.h",
       "reconstruction/skyrim/ai/combat/CombatTarget_817a30.cpp",
       "reconstruction/skyrim/ai/combat/CombatTarget_817a30.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4a180a2a9838ee0b0a901cba72e2d4078330beb4dec611274b45ed6a179f91fa",
+        "object_sha256": "38279bb00c3be3a4f01523f9208a8f0e5d3387a0bb0bb97c16c962d5ebf41698",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.cpp",
           "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x448760",
     "schema": 2,
-    "source_sha256": "5e0cbe2fe58b3847c50ac000925666efc1f74eae6f17adfa7ce587a43aa888dd",
+    "source_sha256": "fd564ad023c834aed3aa8925088736e264b1647c9d0c82989f6ece4df960a1b2",
     "status": "pass",
     "symbols": [
       "?SaveGame@BGSAIWorldLocationRefRadius@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fd284c0b6cb1bc4ae6298949887ace296489e49fd665b5dc57b7573728bb0f9c",
           "code_sections": 3,
-          "object_sha256": "4a180a2a9838ee0b0a901cba72e2d4078330beb4dec611274b45ed6a179f91fa"
+          "object_sha256": "38279bb00c3be3a4f01523f9208a8f0e5d3387a0bb0bb97c16c962d5ebf41698"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.cpp",
-          "source_revision": "5e0cbe2fe58b3847c50ac000925666efc1f74eae6f17adfa7ce587a43aa888dd"
+          "source_revision": "fd564ad023c834aed3aa8925088736e264b1647c9d0c82989f6ece4df960a1b2"
         },
         "symbol_map_sha256": "7a81125975d7f6443bcbadd537803db73a8a94e21acc8d966439ade89caba2c9",
         "target": {
@@ -205,11 +206,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.cpp",
-    "digest": "5e0cbe2fe58b3847c50ac000925666efc1f74eae6f17adfa7ce587a43aa888dd",
+    "digest": "fd564ad023c834aed3aa8925088736e264b1647c9d0c82989f6ece4df960a1b2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.cpp",
       "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448760.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]

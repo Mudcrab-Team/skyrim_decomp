@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "43e0827969ed34c354f691de6ebecb919c16399179336bca40ae1d64e059664d",
+        "object_sha256": "f5db7932222090e0a720039fef4bad770f412df3cf52e4fe25441a19619f4a5c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
           "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
         ]
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fcbb1f34f4474076a5bf71470e57588bd1da780a",
+    "base_sha": "d610c5c2dc0c44fc41215805c90f24c61a2943c3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a136731ac0306a7771eef5bcaeaceac71a32458",
+    "head_sha": "8e15fe88e25f4c4dcc59c149f115490b56021ae8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51971518942,
+    "run_id": 52109780854,
     "rva": "0x8ae830",
     "schema": 2,
-    "source_sha256": "a5fa26c5deaaed3e910cc1d31a8dbc24dad61507b7b8eef56de96542852f9f22",
+    "source_sha256": "ec57aa13b1cacf5fe1a7e79d3345bf643eff6ee2508ad6f47fd8b9f939eb37a4",
     "status": "pass",
     "symbols": [
       "?SaveGame@DiveBombSpeedController@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "03cee5d150c1efebe4fcf899dc6e33d722fba95ba2414fd0f6d52b7dde7660fd",
           "code_sections": 3,
-          "object_sha256": "43e0827969ed34c354f691de6ebecb919c16399179336bca40ae1d64e059664d"
+          "object_sha256": "f5db7932222090e0a720039fef4bad770f412df3cf52e4fe25441a19619f4a5c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
-          "source_revision": "a5fa26c5deaaed3e910cc1d31a8dbc24dad61507b7b8eef56de96542852f9f22"
+          "source_revision": "ec57aa13b1cacf5fe1a7e79d3345bf643eff6ee2508ad6f47fd8b9f939eb37a4"
         },
         "symbol_map_sha256": "4e31d91427720b5497d52b526f579b5e2d8f53f492a4883111400ffce0904f0f",
         "target": {
@@ -205,11 +206,12 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
-    "digest": "a5fa26c5deaaed3e910cc1d31a8dbc24dad61507b7b8eef56de96542852f9f22",
+    "digest": "ec57aa13b1cacf5fe1a7e79d3345bf643eff6ee2508ad6f47fd8b9f939eb37a4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
       "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
     ]
