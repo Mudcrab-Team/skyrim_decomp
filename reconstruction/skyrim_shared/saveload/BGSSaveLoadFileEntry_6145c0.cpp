@@ -8,8 +8,8 @@
 // Adapted bodies: none.
 #include "BGSSaveLoadFileEntry_6145c0.h"
 
-// Saves the game in place of this entry and tells whether that worked. A save with one of the three special kinds of name
-// gets a new file, after which the old name is handed on.
+// Saves the game in place of this entry and tells whether that worked. Guess: a name that one of the three tests accepts
+// gets a new file, after which the old name is handed to the function at 0x622780.
 bool BGSSaveLoadFileEntry::Function6145c0()
 {
     bool result = false;

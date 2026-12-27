@@ -14,19 +14,23 @@
 // data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 resembles NiNode::GetAt
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 resembles NiNode::GetAt
+// BSContainer, ForEachResult, kStop, kContinue: from bscore/ForEachResult.h, labelled there
 // Adapted bodies: none known. The origin check reports NiNode::GetAt as similar to the two sibling bodies; ours is a short form written from the pinned image listing.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/ForEachResult.h"
 #include "NiPointer.h"
 #include "../../skyrim_shared/world/GridCellArray_226c40.h"
 
+// RULE-EXCEPTION: R1, partial views of NiAVObject and NiNode: the NiNode of NiAVObject.h names the count at 0x122 only,
+// and this code reads the one at 0x124.
 class NiAVObject : public NiRefObject
 {
 public:
-    static constexpr std::uint32_t kCulled = 1;  // the bit of flags that keeps the object out of culling
+    static constexpr std::uint32_t kCulled = 1;  // guess: the bit of flags that keeps the object out of culling
 
     std::uint8_t  unk10[0xE4];  // 010
     std::uint32_t flags;        // 0F4
@@ -37,6 +41,7 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
+    // The child in this place, or null past the end.
     NiAVObject* GetAt(std::uint32_t a_index) const { return a_index < size ? data[a_index] : nullptr; }
 
     void*         unk110;  // 110
@@ -100,8 +105,8 @@ static_assert(offsetof(LocalMapCullingProcess, accumulator) == 0x302C8, "LocalMa
 
 struct LocalMapCellVisitor
 {
-    // Draws the map layers of the cell, each with the same camera and accumulator.
-    std::int32_t ProcessCell(TESObjectCELL* a_cell);  // compared: 0x249690
+    // Culls the map layers of the cell and accumulates what is visible, with the same camera and accumulator.
+    BSContainer::ForEachResult ProcessCell(TESObjectCELL* a_cell);  // compared: 0x249690
 
     LocalMapCullingProcess* owner;    // 00
     bool                    unkFlag;  // 08

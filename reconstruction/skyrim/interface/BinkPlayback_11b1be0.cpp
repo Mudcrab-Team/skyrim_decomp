@@ -21,10 +21,10 @@ bool BinkPlayback::Play(const char* a_name, bool a_arg2, bool a_quiet, bool a_ar
     state = 1;
     starting = true;
     if (bink || Open(a_name, a_quiet, a_preload, false)) {
-        scale = g_moviePlayer->CalculateScale(bink->Width, bink->Height, a_letterBoxed);
-        x = g_moviePlayer->CalculateXOffset(scale, bink->Width, a_letterBoxed);
-        y = g_moviePlayer->CalculateYOffset(scale, bink->Height, a_letterBoxed);
-        textures = CreateTextures11b2990(bink->Width, bink->Height, 4, 0x100, scale, x, y);
+        scale = g_moviePlayer->CalculateScale(bink->width, bink->height, a_letterBoxed);
+        x = g_moviePlayer->CalculateXOffset(scale, bink->width, a_letterBoxed);
+        y = g_moviePlayer->CalculateYOffset(scale, bink->height, a_letterBoxed);
+        textures = CreateTextures11b2990(bink->width, bink->height, 4, 0x100, scale, x, y);
         if (!textures) {
             if (!a_quiet) {
                 Function1c9850(kErrorChannel, kText_1abb380, a_name);
@@ -40,7 +40,7 @@ bool BinkPlayback::Play(const char* a_name, bool a_arg2, bool a_quiet, bool a_ar
             }
             while (Update(a_arg2, a_arg4, a_letterBoxed)) {
             }
-            const bool finished = frame >= bink->Frames;
+            const bool finished = frame >= bink->frameCount;
             Close();
             if (a_flag7) {
                 g_moviePlayer->unk02();

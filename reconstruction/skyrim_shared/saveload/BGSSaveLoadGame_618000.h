@@ -178,6 +178,7 @@ public:
     LoadFormDataArray() {}
     ~LoadFormDataArray();  // callee at 0x61ada0
 
+    // The queued forms.
     BGSLoadFormData** QItems() { return static_cast<BGSLoadFormData**>(QBuffer()); }
 
     // Gives the storage back.

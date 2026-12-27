@@ -10,6 +10,8 @@
 // g_initFormsLock3223e28, g_ioManager331f570, g_animationFileManager31e0b30, g_player3230778, g_garbageCollector219e5d0: GUESS(low); data named after its use, with its address
 // KeepsChanges, HasBit, kLoadFlag4Bit, kIOOption5, a_flag, a_refr, a_arg2, a_reference, a_flags, a_bit, a_entry, apForm: GUESS(low)
 // buffer, references, data, form, reference, cell, world, changes, page, entry, formFlags, i: GUESS(low)
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// head, nextPage, current, freePages, currAlloc, currFront, count: from bscore/BSTObjectArena_6bd7e0.h, labelled there
 // Adapted bodies: AllocateEntry from BSTObjectArena::AllocateEntry in skyrim_shared/sky/Moon_40e8b0.h; KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
 #pragma once
 

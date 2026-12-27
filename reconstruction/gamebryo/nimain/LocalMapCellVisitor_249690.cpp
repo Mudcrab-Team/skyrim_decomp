@@ -2,17 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x249690 LocalMapCellVisitor::ProcessCell
-// CI hash: 0x249690 ?ProcessCell@LocalMapCellVisitor@@QEAAHPEAVTESObjectCELL@@@Z
+// CI hash: 0x249690 ?ProcessCell@LocalMapCellVisitor@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESObjectCELL@@@Z
 // 0x2492f0 GridCellArray::ForEachCell
-// CI hash: 0x2492f0 ?ForEachCell@GridCellArray@@QEAAHPEAULocalMapCellVisitor@@PEAVTESObjectCELL@@@Z
+// CI hash: 0x2492f0 ?ForEachCell@GridCellArray@@QEAA?AW4ForEachResult@BSContainer@@PEAULocalMapCellVisitor@@PEAVTESObjectCELL@@@Z
 // Labels: in the header of the same name.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 #include "LocalMapCellVisitor_249690.h"
 
 // 0x249690
-// Draws the map layers of the cell, each with the same camera and accumulator.
-std::int32_t LocalMapCellVisitor::ProcessCell(TESObjectCELL* a_cell)
+// Culls the map layers of the cell and accumulates what is visible, each with the same camera and accumulator; always asks
+// for the next cell.
+BSContainer::ForEachResult LocalMapCellVisitor::ProcessCell(TESObjectCELL* a_cell)
 {
     std::int32_t layers[] = { 2, 3, 6, 7 };  // children of the cell's 3D
     for (std::uint32_t i = 0; i < 4; ++i) {
@@ -39,12 +40,12 @@ std::int32_t LocalMapCellVisitor::ProcessCell(TESObjectCELL* a_cell)
             }
         }
     }
-    return 1;
+    return BSContainer::ForEachResult::kContinue;
 }
 
 // 0x2492f0
 // Visits every attached cell of the grid, starting at a_startCell when one is given.
-std::int32_t GridCellArray::ForEachCell(LocalMapCellVisitor* a_visitor, TESObjectCELL* a_startCell)
+BSContainer::ForEachResult GridCellArray::ForEachCell(LocalMapCellVisitor* a_visitor, TESObjectCELL* a_startCell)
 {
     for (std::uint32_t x = 0; x < length; ++x) {
         for (std::uint32_t y = 0; y < length; ++y) {
@@ -57,11 +58,11 @@ std::int32_t GridCellArray::ForEachCell(LocalMapCellVisitor* a_visitor, TESObjec
                         continue;
                     }
                 }
-                if (!a_visitor->ProcessCell(cell)) {
-                    return 0;
+                if (a_visitor->ProcessCell(cell) != BSContainer::ForEachResult::kContinue) {
+                    return BSContainer::ForEachResult::kStop;
                 }
             }
         }
     }
-    return 1;
+    return BSContainer::ForEachResult::kContinue;
 }

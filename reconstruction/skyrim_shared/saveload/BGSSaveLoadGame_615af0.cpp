@@ -27,7 +27,7 @@ namespace
     // Whether the bit with this number is set.
     inline bool HasBit(std::uint32_t a_flags, std::uint32_t a_bit) { return ((a_flags >> a_bit) & 1) != 0; }
 
-    // Whether changes of the form are kept in a save: not those of a temporary form or of a deleted one that the game made
+    // Guess: whether changes of the form are kept in a save: not those of a temporary form or of a deleted one that the game made
     // while it ran, unless it is a persistent reference.
     inline bool KeepsChanges(const TESForm* apForm)
     {

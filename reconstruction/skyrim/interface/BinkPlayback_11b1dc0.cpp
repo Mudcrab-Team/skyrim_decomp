@@ -10,14 +10,14 @@
 
 namespace
 {
-    constexpr std::size_t kPathLength = 0x104;  // the longest Windows path
+    constexpr std::size_t kPathLength = 0x104;  // MAX_PATH of the Windows headers
     constexpr std::uint32_t kPreload = 0x2000;
     constexpr std::uint32_t kNoThread = 0x8000000;
     constexpr std::int32_t kMovieChannel = 0x13;
 }
 
 // 0x11b1dc0
-// Opens a file of the video folder, preloading it on request when it is small enough or preloading is forced.
+// Opens the named file under the path prefix kText_1abb348, preloading it on request when it is small enough or preloading is forced.
 bool BinkPlayback::Open(const char* a_name, bool a_quiet, bool a_preload, bool a_forcePreload)
 {
     char path[kPathLength];

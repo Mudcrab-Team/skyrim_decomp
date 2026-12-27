@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // BinkPlayback, Play, Open, Update, Close, bink, textures, frame, unk14, scale, x, y, state, starting: GUESS(low)
 // a_name, a_arg2, a_quiet, a_arg4, a_preload, a_letterBoxed, a_flag7, a_flag8, a_forcePreload, CreateTextures11b2990: GUESS(low)
-// BINK, Width, Height, Frames, BinkOpen, GetCurrentThreadId: OBSERVED; the image imports the video library by this name
+// BINK, BinkOpen: OBSERVED; the image imports the video library by this name
+// GetCurrentThreadId, ReleaseSemaphore: OBSERVED; kernel32 imports called by the target
+// width, height, frameCount: GUESS(low)
 // _stat64i32, st_size, unk00, unk18, pad08: GUESS(low)
 // a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
@@ -22,9 +24,9 @@
 // An open movie of the video library. Partial view.
 struct BINK
 {
-    std::uint32_t Width;   // 00
-    std::uint32_t Height;  // 04
-    std::uint32_t Frames;  // 08
+    std::uint32_t width;       // 00
+    std::uint32_t height;      // 04
+    std::uint32_t frameCount;  // 08
 };
 
 // The part of the C runtime's file status that is read.

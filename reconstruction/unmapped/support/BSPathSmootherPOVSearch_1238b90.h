@@ -8,6 +8,7 @@
 // a_position, a_size: GUESS(low)
 // Adapted bodies: none
 // buffer2E0, start, placer, buffer2E8, goal: from unmapped/support/BSPathSmootherPOVSearch_1238da0.h, labelled there
+// NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,8 +23,7 @@ struct PathSmootherEnd
     // Starts at the zero point with no state yet.
     PathSmootherEnd() : state(-1), position(g_zeroPoint331c458), unk10(0), unk30(1.0f), unk34(-1), unk38(-1), unk40(nullptr) {}
 
-    // noexcept: like the nothrow operator new of the standard header <new>, this may hand back null and throws
-    // nothing, so the object is built only in a block that was given. It is spelled throw().
+    // The block comes from the thread's scrap heap.
     static void* operator new(std::size_t a_size) throw()
     {
         return CurrentScrapHeap()->Allocate(a_size, 8);

@@ -8,6 +8,7 @@
 // TESObjectCELL::Function2bfb10: GUESS(low)
 // TESObjectCELL::QueueAddCellGrassTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::GetCell3D, GridCellArray::ForEachCell, a_startCell, NiNode, LocalMapCellVisitor: GUESS(low); declared here for LocalMapCellVisitor_249690
+// BSContainer, ForEachResult: from bscore/ForEachResult.h, labelled there
 // TESObjectCELL::cellFlags, TESObjectCELL::worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2bcbf0, TESObjectCELL::Function2bf910, TESObjectCELL::Function2c18e0, TESObjectCELL::Function2cb270, GridCellArray::Function227aa0, TESObjectLAND, TESWorldSpace: GUESS(low) STANDIN
 #pragma once
@@ -18,6 +19,10 @@ class TESObjectLAND;
 class TESWorldSpace;
 class NiNode;
 struct LocalMapCellVisitor;
+namespace BSContainer
+{
+    enum class ForEachResult : int;  // bscore/ForEachResult.h
+}
 
 // Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL
@@ -61,7 +66,7 @@ public:
     TESObjectCELL** GetCellSlot(std::uint32_t x, std::uint32_t y) const;
     bool SetCenter(std::int32_t x, std::int32_t y) override;
     void Function227aa0(TESObjectCELL* a_cell);
-    std::int32_t ForEachCell(LocalMapCellVisitor* a_visitor, TESObjectCELL* a_startCell);  // compared: 0x2492f0
+    BSContainer::ForEachResult ForEachCell(LocalMapCellVisitor* a_visitor, TESObjectCELL* a_startCell);  // compared: 0x2492f0
 
     // These operations require coordinates inside the current grid.
     bool IsCellAttached(std::uint32_t x, std::uint32_t y) const;
