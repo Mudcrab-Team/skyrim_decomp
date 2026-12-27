@@ -4,8 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 resembles TESObjectREFR::GetMagicCaster (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 resembles NonActorMagicCaster::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MagicCaster: from skyrim/magic/MagicCaster_5d0320.h, labelled there
-// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// MemoryManager, Instance, MemoryManager::Allocate, BSReadLockGuard: from bscore/MemoryManager.h and bscore/BSReadWriteLock.h, labelled there
 // NonActorMagicCaster: EXE_RTTI
 // NonActorMagicCaster::unk58, NonActorMagicCaster::unk60, GetByTypeLocked: GUESS(low)
 // Adapted bodies: none known. A similarity scan reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
