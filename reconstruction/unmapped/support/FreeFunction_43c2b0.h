@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_9_o2.cpp:7
 // Adapted bodies: GetAsNearestDetailDDSFile_43c2b0, from src/f4staging/f4blk_140680000_9_o2.cpp (0x140689110) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// GetAsNearestDetailDDSFile_43c2b0, SEX_43c2b0, SEX_NONE_43c2b0, SEX_MALE_43c2b0, SEX_FEMALE_43c2b0, SEX_TOTAL_43c2b0, ID_43c2b0, GetDBID_fd3e10: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetAsNearestDetailDDSFile_43c2b0, SEX_43c2b0, SEX_NONE_43c2b0, SEX_MALE_43c2b0, SEX_FEMALE_43c2b0, SEX_TOTAL_43c2b0, ID_43c2b0, GetDBID_fd3e10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's names with an address added here
 // kPathSize_43c2b0, kMaxAge_43c2b0, kAgeStep_43c2b0, kText_18c0ca0, unk00, unk04, unk08: GUESS(low)
 // Unlock118990, Unlock118990::Function118990: from bscore/Unlock118990.h, labelled there
 #pragma once

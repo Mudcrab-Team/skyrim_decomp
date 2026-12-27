@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b30000_b_gs.cpp:13
 // FindDeviceea8850, DeviceEntryea8850, g_devicesea8850, kMaxDevices, path, unk0C, unk24, unk28, unk29: GUESS(low) STANDIN
-// deviceId, productId: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// deviceId, productId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's names, its class has another name
 #pragma once
 
 #include <cstddef>

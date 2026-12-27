@@ -7,9 +7,9 @@
 // CI hash: 0xf2db60 ??0NiBoxBV@@QEAA@AEBUNiPoint3@@0000@Z
 // 0xf2d940 NiBoxBV::CreateFromStream
 // CI hash: 0xf2d940 ?CreateFromStream@NiBoxBV@@SAPEAVNiBoundingVolume@@AEAVNiStream@@@Z
-// Labels: FreeFunction_f3e560.h.
+// Labels: NiBoxBV_f2d940.h.
 // Adapted bodies: NiBoxBV::CreateFromStream, from src/f4staging/f4blk_141be0000_2_o2.cpp (0x141be24a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the constructor is original.
-#include "FreeFunction_f3e560.h"
+#include "NiBoxBV_f2d940.h"
 
 // 0xf2db60 NiBoxBV::NiBoxBV
 // Makes a box volume with the given half extents, centre and axes.
