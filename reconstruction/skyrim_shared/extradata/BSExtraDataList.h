@@ -12,7 +12,11 @@
 // RemoveLight, RemoveMagicLight, RemoveLock, RemoveTeleport, RemoveOwnership, RemoveHealth, RemoveCount, RemoveTimeLeft: GUESS(low)
 // RemoveCharge, RemoveScale, RemoveContainerChanges, RemovePackageStartLocation, RemoveLastFinishedSequence, RemoveModelSwap, GetNavMeshPortal, GetCanTalkToPlayer: GUESS(low)
 // RemoveObjectHealth, GetDismemberedLimbs, GetActorCause, GetAmmo, GetAliasInstanceArray, RemoveGIDBuffer: GUESS(low)
+// kRoomRefData: GUESS(low)
+// GetRoomLightingTemplate, GetRoomImageSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
+
+#include <cstdint>
 
 class BSExtraData;
 
@@ -46,6 +50,7 @@ enum class ExtraDataType
     kActorCause = 0x5d,
     kMultiBoundMarkerData = 0x5f,
     kAmmo = 0x6a,
+    kRoomRefData = 0x77,
     kAliasInstanceArray = 0x88,
     kGIDBuffer = 0xb2,
 };
@@ -83,6 +88,8 @@ public:
     BSExtraData* GetAmmo() const;
     BSExtraData* GetAliasInstanceArray() const;
     void RemoveGIDBuffer();
+    void* GetRoomLightingTemplate() const;
+    void* GetRoomImageSpace() const;
 
 private:
     BSExtraData* GetByType(ExtraDataType a_type) const;

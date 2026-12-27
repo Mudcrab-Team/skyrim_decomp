@@ -26,6 +26,8 @@ public:
     std::uint32_t unk34;       // 34
 
     bool IsGood();
+    std::uint64_t GetSize();
+    std::uint64_t GetPosition();
 };
 static_assert(offsetof(BSSystemFileStorage, attributes) == 0x20, "BSSystemFileStorage::attributes offset");
 static_assert(offsetof(BSSystemFileStorage, goodForRead) == 0x32, "BSSystemFileStorage::goodForRead offset");

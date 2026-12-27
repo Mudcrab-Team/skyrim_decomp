@@ -12,6 +12,8 @@
 // RemoveLight, RemoveMagicLight, RemoveLock, RemoveTeleport, RemoveOwnership, RemoveHealth, RemoveCount, RemoveTimeLeft: GUESS(low)
 // RemoveCharge, RemoveScale, RemoveContainerChanges, RemovePackageStartLocation, RemoveLastFinishedSequence, RemoveModelSwap, GetNavMeshPortal, GetCanTalkToPlayer: GUESS(low)
 // RemoveObjectHealth, GetDismemberedLimbs, GetActorCause, GetAmmo, GetAliasInstanceArray, RemoveGIDBuffer: GUESS(low)
+// kRoomRefData: GUESS(low)
+// GetRoomLightingTemplate, GetRoomImageSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x162d00 BSExtraDataList::GetFollower
 // 0x163990 BSExtraDataList::RemoveHotkey
 // 0x163ce0 BSExtraDataList::RemoveInfoGeneralTopic
@@ -42,6 +44,8 @@
 // 0x171680 BSExtraDataList::GetAmmo
 // 0x1728d0 BSExtraDataList::GetAliasInstanceArray
 // 0x173530 BSExtraDataList::RemoveGIDBuffer
+// 0x16bb70 BSExtraDataList::GetRoomLightingTemplate
+// 0x16bbb0 BSExtraDataList::GetRoomImageSpace
 #include "BSExtraDataList.h"
 
 BSExtraData* BSExtraDataList::GetFollower() const
@@ -192,4 +196,34 @@ BSExtraData* BSExtraDataList::GetAliasInstanceArray() const
 void BSExtraDataList::RemoveGIDBuffer()
 {
     RemoveExtraDataByType(ExtraDataType::kGIDBuffer);
+}
+
+void* BSExtraDataList::GetRoomLightingTemplate() const
+{
+    const auto* extra = reinterpret_cast<const std::uint8_t*>(GetByType(ExtraDataType::kRoomRefData));
+    if (!extra)
+    {
+        return nullptr;
+    }
+    const auto* data = *reinterpret_cast<const std::uint8_t* const*>(extra + 0x10);
+    if (!data)
+    {
+        return nullptr;
+    }
+    return *reinterpret_cast<void* const*>(data + 0x28);
+}
+
+void* BSExtraDataList::GetRoomImageSpace() const
+{
+    const auto* extra = reinterpret_cast<const std::uint8_t*>(GetByType(ExtraDataType::kRoomRefData));
+    if (!extra)
+    {
+        return nullptr;
+    }
+    const auto* data = *reinterpret_cast<const std::uint8_t* const*>(extra + 0x10);
+    if (!data)
+    {
+        return nullptr;
+    }
+    return *reinterpret_cast<void* const*>(data + 0x30);
 }
