@@ -9,6 +9,8 @@
 // CI hash: 0x62ae20 ?Clear@?$CallbackTable62ae20@UItem62ae20@@@@QEAAXP6AXPEAU?$TableSlot62ae20@UItem62ae20@@@@PEAUItem62ae20@@@Z_N@Z
 // 0x14c4f10 CallbackTable62ae20<Item14c4f10>::Clear
 // 0x14c4ff0 CallbackTable62ae20<Item14c4ff0>::Clear
+// 0x27a770 CallbackTable62ae20<Item27a770>::Clear
+// 0x3f37e0 CallbackTable62ae20<Item3f37e0>::Clear
 #include "CallbackTable62ae20.h"
 
 // The storage is optionally given back; the free positions start over.
@@ -43,3 +45,5 @@ void CallbackTable62ae20<T>::Clear(Callback* a_callback, bool a_freeStorage)
 template void CallbackTable62ae20<Item62ae20>::Clear(Callback*, bool);
 template void CallbackTable62ae20<Item14c4f10>::Clear(Callback*, bool);
 template void CallbackTable62ae20<Item14c4ff0>::Clear(Callback*, bool);
+template void CallbackTable62ae20<Item27a770>::Clear(Callback*, bool);
+template void CallbackTable62ae20<Item3f37e0>::Clear(Callback*, bool);
