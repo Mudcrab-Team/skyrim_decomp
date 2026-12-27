@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations; the executable's run-time type information; skyrim/ai/Actor.h and skyrim_shared/forms/BGSHazard_261fb0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations; the executable's run-time type information; skyrim/ai/Actor.h, skyrim/ai/BSPointerHandleManagerInterface.h, skyrim_shared/forms/BGSHazard_261fb0.h and skyrim/magic/HazardStrength_7ecf20.h, labelled there; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the classes and their members follow the pinned image listing and the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_c_o2.cpp:322
@@ -8,7 +8,8 @@
 // HazardTargets7eeab0::radiusSquared: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // HazardTargets7eeab0, owner, reach, handle, targets, data, a_hazard, a_targets, a_actor: GUESS(low) STANDIN
 // Function7eeab0, Function7ef290, Function7ef530, g_unitsPerRadius20a87a8, g_processLists219e570: GUESS(low)
-// TESObjectREFR, Actor, ActorHandle, ActorRefPtr, get, Setting, g_playerHandle3230774: from skyrim/ai/Actor.h and the headers it includes, labelled there
+// TESObjectREFR, Actor, get, Setting, f, g_playerHandle3230774: from skyrim/ai/Actor.h, labelled there
+// ActorHandle, ActorRefPtr: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
 // BGSHazard, BGSHazard::Function261fb0: from skyrim_shared/forms/BGSHazard_261fb0.h, labelled there
 // BGSHazardData, limit, lifetime, imageSpaceRadius, targetInterval, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/magic/HazardStrength_7ecf20.h, which does not go together with skyrim/ai/Actor.h
 #pragma once

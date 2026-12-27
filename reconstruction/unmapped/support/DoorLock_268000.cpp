@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; the executable's run-time type information; community declarations; bsscript/Script_3323e0.h, skyrim_shared/actors/ActorLockData_268420.h and skyrim/papyrus/FreeFunction_a308f0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling sources; the executable's run-time type information; community declarations; bsscript/Script_3323e0.h, skyrim_shared/forms/TESForm.h, skyrim_shared/actors/ActorLockData_268420.h and skyrim/papyrus/FreeFunction_a308f0.h, labelled there; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the condition on the faction follows the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_a_f2.cpp:165
 // Adapted bodies: DoorLock::IsAnOwner, from src/f4staging/f4blk_140300000_a_f2.cpp (0x14030abb0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // g_eps17ed698: from skyrim/papyrus/FreeFunction_a308f0.h, labelled there
-// Labels: DoorLock_268000.h.
+// Labels: in the header of this unit.
 #include "DoorLock_268000.h"
 
 #include <cmath>

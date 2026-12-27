@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; the executable's run-time type information; community declarations; bsscript/Script_3323e0.h, skyrim_shared/actors/ActorLockData_268420.h and skyrim/papyrus/FreeFunction_a308f0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling sources; the executable's run-time type information; community declarations; bsscript/Script_3323e0.h, skyrim_shared/forms/TESForm.h, skyrim_shared/actors/ActorLockData_268420.h and skyrim/papyrus/FreeFunction_a308f0.h, labelled there; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the condition on the faction follows the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_a_f2.cpp:165
@@ -8,7 +8,8 @@
 // TESGlobal::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_data, a_useFaction, result, faction, unk00, unk20, unk3C: GUESS(low)
 // ActorLockData, pActorBase: from skyrim_shared/actors/ActorLockData_268420.h, labelled there
-// TESForm, TESFaction, TESActorBase, TESActorBaseData::GetFactionRank, kFaction: from bsscript/Script_3323e0.h and the headers it includes, labelled there
+// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
+// TESFaction, TESActorBase, GetFactionRank, kFaction: from bsscript/Script_3323e0.h, labelled there
 #pragma once
 
 #include <cstddef>
