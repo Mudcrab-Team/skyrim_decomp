@@ -5,6 +5,7 @@
 // BlendValues, GetUpdateTimeForItem, m_kQuaternionValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Scale, Dot, Normalize, a_time, a_interpTarget, a_value, a_index, a_rotation, a_factor, a_left, a_right: GUESS(low)
 // item: GUESS(low); names chosen here
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp (CC0-1.0): the text of the f4_decomp body of BlendValues comes from there.
 #pragma once
 
 #include "gamebryo/nianimation/NiBlendInterpolator_f6d060.h"

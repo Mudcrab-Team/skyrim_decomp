@@ -6,6 +6,7 @@
 // CI hash: 0xf74a20 ?BlendValues@NiBlendQuaternionInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAUNiQuaternion@@@Z
 // Labels: NiBlendQuaternionInterpolator_f74a20.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_3_f2.cpp:8
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp (CC0-1.0): the text of the f4_decomp body of BlendValues comes from there.
 // Adapted bodies: BlendValues
 // scaled, inverseLength, valid, totalWeight, i, interpolator, updateTime, rotation, negated: GUESS(low); names chosen here
 #include "NiBlendQuaternionInterpolator_f74a20.h"
