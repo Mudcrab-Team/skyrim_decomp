@@ -5,7 +5,7 @@
 // 0xc57980 hkpExtendedMeshShape::SetWeldingType
 // CI hash: 0xc57980 ?SetWeldingType@hkpExtendedMeshShape@@QEAAXH@Z
 // Adapted bodies: hkpExtendedMeshShape::SetWeldingType, from hkpMeshShape::SetWeldingType in bshavok/hkpMeshShape_c55ff0.cpp.
-#include "hkpExtendedMeshShape_c56dc0.h"
+#include "hkpExtendedMeshShape_c57980.h"
 
 // Gives every triangle part the place of its first welding entry and sizes the table, or frees the table for type 6.
 void hkpExtendedMeshShape::SetWeldingType(std::int32_t a_type)

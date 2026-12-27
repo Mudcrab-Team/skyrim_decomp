@@ -12,15 +12,16 @@
 void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb)
 {
     hkQsTransform transform;
-    _mm_store_ps(transform.translation.quad, _mm_setzero_ps());
-    _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));
-    _mm_store_ps(transform.scale.quad, g_identityScale_1829440);
+    // The numbers are kept as SIMD values, so they are moved as whole vectors.
+    _mm_store_ps(transform.translation.quad, _mm_setzero_ps());  // no movement of its own
+    _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));  // the identity rotation as a vector
+    _mm_store_ps(transform.scale.quad, g_identityScale_1829440);  // the scale that changes nothing
     const std::uint16_t transformIndex = a_section->transformIndex;
     if (transformIndex != 0xFFFF) {
         const hkQsTransform& domain = domainTransforms[transformIndex];
-        _mm_store_ps(transform.translation.quad, _mm_load_ps(domain.translation.quad));
-        _mm_store_ps(transform.rotation.quad, _mm_load_ps(domain.rotation.quad));
-        _mm_store_ps(transform.scale.quad, _mm_load_ps(scale.quad));
+        _mm_store_ps(transform.translation.quad, _mm_load_ps(domain.translation.quad));  // movement of the piece
+        _mm_store_ps(transform.rotation.quad, _mm_load_ps(domain.rotation.quad));  // rotation of the piece
+        _mm_store_ps(transform.scale.quad, _mm_load_ps(scale.quad));  // scale of the whole object
     }
     hkArray<hkVector4>  vertices(nullptr);
     const std::uint16_t shared = a_section->sharedVerticesIndex;
