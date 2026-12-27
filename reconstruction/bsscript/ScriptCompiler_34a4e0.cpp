@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bsscript/ScriptVariable_387520.h and skyrim_shared/refs/Hazard.h; fo4-private through the included string header; FO3, FNV and FO4 sibling resemblances named in the header).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bsscript/ScriptVariable_387520.h and skyrim_shared/refs/Hazard.h; fo4-private through the included string header; further sibling resemblances named in the header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies are named in the .cpp.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
