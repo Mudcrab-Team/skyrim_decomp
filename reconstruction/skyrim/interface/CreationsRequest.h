@@ -99,6 +99,9 @@ public:
         std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
         MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cf290
 
+    // Takes the request with the number 6 back to unfinished and asks for it again, with the count zero.
+    static void AskAgain6();  // compared: 0x15ceab0
+
     // Asks for the part that is still missing.
     void AskForMore()
     {

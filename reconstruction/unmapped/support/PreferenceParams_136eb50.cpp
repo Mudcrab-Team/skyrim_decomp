@@ -3,9 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // 0x13d2740 PreferenceParams_136eb50::WriteTo
 // CI hash: 0x13d2740 ?WriteTo@PreferenceParams_136eb50@@QEBAXPEAVRequestBody@@@Z
-// Labels: PreferenceParams_13d2740.h.
+// Labels: PreferenceParams_136eb50.h.
 // Adapted bodies: none.
-#include "PreferenceParams_13d2740.h"
+#include "PreferenceParams_136eb50.h"
 
 // Writes the version, the platform and the chosen preference as a JSON object with a "preferences" part.
 void PreferenceParams_136eb50::WriteTo(RequestBody* a_body) const
