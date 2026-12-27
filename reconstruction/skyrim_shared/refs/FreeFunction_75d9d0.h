@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Function75d9d0, GetDefaultObject, Function320140: GUESS(low)
-// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectREFR, GetWorldSpace, TESForm: from TESObjectREFR_1d9d90.h, labelled there
 // kDefaultWorldList: OBSERVED; the number passed to the default object lookup
 // a_index, a_ref, list, listed, worldSpace: GUESS(low) STANDIN; placeholder names
