@@ -1,0 +1,43 @@
+// Source exposure: mixed (the pinned image listing and the texts it points to; the included merged headers, which label their own sources).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// 0x13d2740 PreferenceParams_136eb50::WriteTo
+// CI hash: 0x13d2740 ?WriteTo@PreferenceParams_136eb50@@QEBAXPEAVRequestBody@@@Z
+// Labels: PreferenceParams_13d2740.h.
+// Adapted bodies: none.
+#include "PreferenceParams_13d2740.h"
+
+// Writes the version, the platform and the chosen preference as a JSON object with a "preferences" part.
+void PreferenceParams_136eb50::WriteTo(RequestBody* a_body) const
+{
+    BeginJsonObject(a_body);
+    if (!IsEmptyText128eed0(version)) {
+        AddJsonText(a_body, kText_18eeea8, version);
+    }
+    if (platform != 0 && platform != kPlatformUnnamed) {
+        AddJsonText(a_body, kText_1aed5a8, Owner13d2850::Function13d2850(platform));
+    }
+    BeginJsonPart1300ff0(a_body, kText_1b0ab88);
+    switch (action) {
+    case 1:
+        AddJsonBool1327bf0(a_body, kText_184c348, true);
+        break;
+    case 2:
+        AddJsonBool1327bf0(a_body, kText_184c348, false);
+        break;
+    case 3:
+        AddJsonBool1327bf0(a_body, kText_1b0ab94, true);
+        break;
+    case 4:
+        AddJsonBool1327bf0(a_body, kText_1b0ab94, false);
+        break;
+    case 5:
+        AddJsonBool1327bf0(a_body, kText_1b0aba0, true);
+        break;
+    case 6:
+        AddJsonBool1327bf0(a_body, kText_1b0aba0, false);
+        break;
+    }
+    EndJsonObject(a_body);
+    EndJsonObject(a_body);
+}

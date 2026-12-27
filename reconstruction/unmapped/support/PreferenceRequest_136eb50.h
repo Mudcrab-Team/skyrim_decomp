@@ -107,7 +107,10 @@ struct PreferenceParams_136eb50
 {
     void WriteTo(RequestBody* a_body) const;  // callee at 0x13d2740, declared only; guess: writes the members as the request's text
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint8_t  unk00[0x08];  // 00
+    const char*   version;      // 08
+    std::uint64_t platform;     // 10
+    std::uint64_t action;       // 18
     const char*  unk20;        // 20; the middle part of the path
 };
 static_assert(offsetof(PreferenceParams_136eb50, unk20) == 0x20, "PreferenceParams_136eb50::unk20 offset");
