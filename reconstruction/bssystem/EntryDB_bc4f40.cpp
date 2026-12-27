@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xbc4f40 BShkbHkxDB::Functionbc4f40
 // CI hash: 0xbc4f40 ?Functionbc4f40@BShkbHkxDB@@YAXXZ
-// Labels: EntryDB_bc4f40.h.
+// Labels: in the header.
 // Adapted bodies: BShkbHkxDB::Functionbc4f40, adapted from 0x1174400 (reconstruction/bssystem/EntryDB_1174400.cpp).
 #include "EntryDB_bc4f40.h"
 

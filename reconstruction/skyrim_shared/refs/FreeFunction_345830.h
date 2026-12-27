@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/refs/TESObjectREFR_345aa0.h, labelled there).
 // Code origin: written from the pinned image listing on the lists and the lock of skyrim_shared/refs/TESObjectREFR_345aa0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
