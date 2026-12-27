@@ -52,6 +52,8 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'local_var',
             'local_copy',
             'param_order',
+            'msvc:/O2 inline threshold',
+            'flags:/EHsc unwind',
         ):
             with self.subTest(q=q):
                 self.assertEqual(odl_lookup.validate_query(q), q)
@@ -81,9 +83,13 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'PTR_' + 'FUN' + '_1401a2b30',
             'param' + '_1 vs ' + 'local' + '_28',
             'local' + '_res8',
+            'in_' + 'stack' + '_00000028',
             'auStack' + '_28',
             'abStack' + '_18',
+            'xmmword' + '_1401a2b30',
+            'locret' + '_1401a2b30',
             'u' + 'Var1 swapped',
+            'au' + 'Var1',
             'ppu' + 'Var1',
             'pf' + 'Var1',
             'unaff' + '_RBX',
@@ -92,6 +98,7 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'in' + '_R8',
             'in' + '_XMM0',
             'undefined' + '8',
+            'undefined' + ' *',
             'Function' + 'f3d390',
             '??0NiAVObject@@QEAA@XZ',
             '?Update@NiAVObject@@UEAAXXZ',
@@ -149,6 +156,10 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'https://bad host',
             'https://odl.hashemlabs.com?q=1',
             'https://odl.hashemlabs.com#frag',
+            'https://odl.hashemlabs.com:notaport',
+            'https://odl.hashemlabs.com:99999',
+            'https://:80',
+            'https://@',
         ):
             with self.assertRaises(odl_lookup.OdlUsageError):
                 odl_lookup.base_url(bad_url)

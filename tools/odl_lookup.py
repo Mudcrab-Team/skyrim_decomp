@@ -48,16 +48,16 @@ _FORBIDDEN_PATTERNS = (
         re.IGNORECASE,
     ), 'disassembly register memory operand'),
     (re.compile(
-        r'\b(?:(?:thunk_|ptr_)?(?:fun|dat|lab|sub|loc|off|unk)|dword|qword|byte|word|flt|dbl)_[0-9a-f]+\b',
+        r'\b(?:(?:thunk_|ptr_)?(?:fun|dat|lab|sub|loc|locret|off|unk)|dword|qword|byte|word|flt|dbl|xmmword|ymmword)_[0-9a-f]+\b',
         re.IGNORECASE,
     ), 'decompiler identifier'),
-    (re.compile(r'\b(?:[a-z]{0,4}(?:param|local|stack))_(?:res)?(?=[0-9a-f]*[0-9])[0-9a-f]+\b', re.IGNORECASE),
+    (re.compile(r'\b(?:(?:in_|[a-z]{0,4})(?:param|local|stack))_(?:res)?(?=[0-9a-f]*[0-9])[0-9a-f]+\b', re.IGNORECASE),
      'decompiler variable name'),
-    (re.compile(r'\bp{0,3}[a-z]?Var\d+\b'), 'decompiler temporary name'),
-    (re.compile(r'\b(?:undefined[1-8]|in_[A-Z][A-Z0-9]{1,4}|(?:unaff|extraout)_\w+|Function[0-9a-fA-F]{4,})\b'),
+    (re.compile(r'\b(?:p{0,3}[a-z]?|a[a-z])Var\d+\b'), 'decompiler temporary name'),
+    (re.compile(r'\b(?:undefined(?:[1-8]\b|\s*\*)|(?:in_[A-Z][A-Z0-9]{1,4}|(?:unaff|extraout)_\w+|Function[0-9a-fA-F]{4,})\b)'),
      'decompiler placeholder or register variable'),
     (re.compile(r'\?[?A-Za-z0-9_@$]+@@[A-Za-z0-9_@$]+'), 'MSVC decorated symbol'),
-    (re.compile(r'(?:[A-Za-z]:[/\\]|/(?:Users|home|private/var|Volumes)/|\.local[/\\])', re.IGNORECASE),
+    (re.compile(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[/\\]|/(?:Users|home|private/var|Volumes)/|\.local[/\\])', re.IGNORECASE),
      'local file path'),
 )
 
@@ -84,9 +84,16 @@ def base_url(explicit=None):
     if not cleaned or any(ch.isspace() or ord(ch) < 32 for ch in cleaned):
         raise OdlUsageError('invalid ODL base URL: expected an http:// or https:// URL')
     parsed = urllib.parse.urlparse(cleaned)
-    if parsed.scheme not in ('http', 'https') or not parsed.netloc or parsed.query or parsed.fragment:
+    if (parsed.scheme not in ('http', 'https') or not parsed.netloc or not parsed.hostname
+            or parsed.params or parsed.query or parsed.fragment):
         raise OdlUsageError(
             'invalid ODL base URL: only http:// and https:// URLs with a host (no query/fragment) are allowed')
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise OdlUsageError('invalid ODL base URL: malformed port') from exc
+    if port is not None and not (1 <= port <= 65535):
+        raise OdlUsageError('invalid ODL base URL: port out of range')
     return cleaned
 
 
@@ -159,6 +166,7 @@ def _post_json(url, payload, timeout=DEFAULT_TIMEOUT):
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
     except urllib.error.HTTPError as exc:
+        exc.close()
         raise OdlNetworkError(f'ODL returned HTTP {exc.code} for {url}') from exc
     except urllib.error.URLError as exc:
         raise OdlNetworkError(f'cannot reach ODL ({url}): {exc.reason}') from exc
@@ -254,8 +262,8 @@ def lookup(queries=(), *, search=False, claim_id=None, passes=False, pass_id=Non
         res = search_library(q, toolchain=clean_tc, limit=clean_limit, url=url, timeout=timeout)
         return {'mode': 'search', 'query': q, 'toolchain': clean_tc, 'response': res}
     res = find_fix(query_list, toolchain=clean_tc, limit=clean_limit, url=url, timeout=timeout)
-    results = res.get('results') if isinstance(res.get('results'), list) else []
-    cross = res.get('cross_checked') if isinstance(res.get('cross_checked'), list) else []
+    results = _dict_items(res.get('results'))
+    cross = _dict_items(res.get('cross_checked'))
     if not results and not cross:
         q = ' '.join(query_list)
         fallback = search_library(q, toolchain=clean_tc, limit=clean_limit, url=url, timeout=timeout)
@@ -277,7 +285,8 @@ def _dict_items(value):
 
 
 def _format_claim_brief(item, root_url):
-    cid = _text(item.get('id')) or _text(item.get('ref_id')) or '?'
+    raw_cid = _text(item.get('id')) or _text(item.get('ref_id'))
+    cid = raw_cid or '?'
     title = _text(item.get('title'))
     fix = _text(item.get('fix'))
     lines = [f'[{cid}] {title}']
@@ -290,17 +299,21 @@ def _format_claim_brief(item, root_url):
         lines.append(f"  match: {_text(item.get('why'))}")
     if fix:
         lines.append(f'  fix: {fix}')
-    lines.append(f'  url: {root_url}/claim/{cid}')
+    if raw_cid:
+        lines.append(f'  url: {root_url}/claim/{raw_cid}')
     return '\n'.join(lines)
 
 
 def format_result(data, url=None):
     root = base_url(url)
-    mode = data.get('mode') if isinstance(data, dict) else None
-    resp = data.get('response') if isinstance(data, dict) and isinstance(data.get('response'), dict) else {}
+    if not isinstance(data, dict):
+        data = {}
+    mode = data.get('mode')
+    resp = data.get('response') if isinstance(data.get('response'), dict) else {}
     if mode == 'claim':
         claim = resp.get('claim') if isinstance(resp.get('claim'), dict) else resp
-        cid = _text(claim.get('id')) or _text(data.get('claim_id')) or '?'
+        raw_cid = _text(claim.get('id')) or _text(data.get('claim_id'))
+        cid = raw_cid or '?'
         lines = [f'[{cid}] {_text(claim.get("title"))}']
         symptoms = claim.get('symptoms')
         if isinstance(symptoms, list):
@@ -311,7 +324,8 @@ def format_result(data, url=None):
             lines.append(f"  fix: {_text(claim.get('fix'))}")
         if _text(claim.get('explanation')):
             lines.append(f"  explanation: {_text(claim.get('explanation'))}")
-        lines.append(f'  url: {root}/claim/{cid}')
+        if raw_cid:
+            lines.append(f'  url: {root}/claim/{raw_cid}')
         return '\n'.join(lines)
     if mode == 'passes':
         passes = _dict_items(resp.get('passes'))
