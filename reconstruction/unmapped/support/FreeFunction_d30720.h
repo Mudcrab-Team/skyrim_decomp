@@ -177,12 +177,15 @@ static_assert(sizeof(Base3_d30720) == 0x30, "Base3_d30720 size");
 struct Derived_d30720 : public Base1_d30720, public Base2_d30720, public Base3_d30720 {
     // Destroys the derived character object, freeing its owned buffers, shared handle, and base subobjects.
     ~Derived_d30720() override;  // compared: 0xd30720
+    // Its own deallocation goes to the engine heap.
+    static void operator delete(void* a_ptr) { g_globalHeap_d30720->Free(a_ptr); }
 
     ResourcePtr_d30720 resourceC8;  // 0xC8
     SharedD0Ptr_d30720 sharedD0;    // 0xD0
     void* bufD8;                    // 0xD8
     MemberE0_d30720 memberE0;       // 0xE0
     SubObjF8Ptr_d30720 subObjF8;    // 0xF8
+    std::uint8_t unk100[0x10];      // 0x100
 };
 static_assert(offsetof(Derived_d30720, resourceC8) == 0xC8, "resourceC8 offset");
 static_assert(offsetof(Derived_d30720, sharedD0) == 0xD0, "sharedD0 offset");

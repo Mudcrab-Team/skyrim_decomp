@@ -34,7 +34,7 @@ struct ClosedHandle1392b80
 // A flag that is put down when its holder goes away.
 struct ClearedFlag1392b80
 {
-    // Puts the flag down when it is up.
+    // NOTE: original tests the flag before it puts it down, with nothing else in the branch.
     ~ClearedFlag1392b80()
     {
         if (armed) {
