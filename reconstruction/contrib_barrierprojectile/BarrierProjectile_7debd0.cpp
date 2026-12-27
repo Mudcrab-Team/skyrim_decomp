@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7debd0 BarrierProjectile::~BarrierProjectile
 // CI hash: 0x7debd0 ??1BarrierProjectile@@UEAA@XZ
-// Labels: BarrierProjectile_7debd0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: none known.
 #include "BarrierProjectile_7debd0.h"
 
