@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing; and through BarrierProjectile_7dfa20.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
 // BarrierProjectile::~BarrierProjectile: EXE_RTTI
 // Predestroy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
