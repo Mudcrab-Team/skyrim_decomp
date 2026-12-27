@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations of skyrim/interface/ConsoleLog_90f1b0.h and unmapped/support/FreeFunction_382a00.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing, made from this unit's earlier version; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x37bff0 ConsoleFunc::FunctionToggleVolumetricLighting
 // CI hash: 0x37bff0 ?FunctionToggleVolumetricLighting@ConsoleFunc@@QEAA_NXZ

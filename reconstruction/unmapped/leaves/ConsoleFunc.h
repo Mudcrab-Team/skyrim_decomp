@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations of skyrim/interface/ConsoleLog_90f1b0.h and unmapped/support/FreeFunction_382a00.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing, made from this unit's earlier version; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x37bff0 ConsoleFunc::FunctionToggleVolumetricLighting
 // ConsoleFunc, ConsoleFunc::FunctionToggleVolumetricLighting: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix, the class is called ConsoleFunc__handler there

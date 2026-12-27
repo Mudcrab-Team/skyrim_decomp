@@ -28,7 +28,7 @@ namespace
 }
 
 // 0x1012830
-// Creates the shared dynamic constant buffers of the renderer.
+// Guess: creates the shared dynamic constant buffers of the renderer.
 void CreateConstantBuffers1012830()
 {
     D3D11_BUFFER_DESC desc;  // dynamic, written by the CPU

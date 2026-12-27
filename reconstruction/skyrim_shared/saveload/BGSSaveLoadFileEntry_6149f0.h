@@ -1,17 +1,19 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSaveLoadManager, BSWin32SaveDataSystemUtility: EXE_RTTI
+// BSWin32SaveDataSystemUtility: EXE_RTTI
+// BGSSaveLoadManager, Save_Impl, OpenSaveFile622390, Function622780, Function623a00: from skyrim_shared/saveload/BGSSaveLoadManager_622780.h, labelled there
 // fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::PopulateFileEntryData, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveFileReader6149f0, SaveFileReader6149f0::ReadEntry61ee40, BGSSaveLoadManager::OpenSaveFile622390, g_saveLoadManager3223e60, BSWin32SaveDataSystemUtility::IsUserSave159ac20, chars, other, gap08, shownName, gap20, populateState, gap65, unreadable, gap69, entry, path, readFlags, openMode, reader, unk08, BSFixedString: GUESS(low)
-// BGSSaveLoadManager::Save_Impl, a_deviceID, a_outputStats, a_fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the callee at 0x6227f0
-// Function622780, Function623a00, Function159ab60, Function159aba0, Function159abe0, Function6145c0, a_entry, a_name, a_arg, a_arg2: GUESS(low); functions named after their addresses
+// SaveFileReader6149f0, SaveFileReader6149f0::ReadEntry61ee40, g_saveLoadManager3223e60, BSWin32SaveDataSystemUtility::IsUserSave159ac20, chars, other, gap08, shownName, gap20, populateState, gap65, unreadable, gap69, entry, path, reader, unk08, BSFixedString: GUESS(low)
+// Function159ab60, Function159aba0, Function159abe0, Function6145c0, a_name: GUESS(low); functions named after their addresses
 // BGSSaveLoadFileEntry::unk60: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 #include <memory>
+
+#include "BGSSaveLoadManager_622780.h"
 
 class BSFixedString
 {
@@ -34,14 +36,6 @@ public:
     std::uint64_t unk08;
 };
 
-class BGSSaveLoadManager
-{
-public:
-    std::unique_ptr<SaveFileReader6149f0> OpenSaveFile622390(const char* path, std::uint64_t readFlags, std::uint32_t openMode);
-    bool Save_Impl(std::int32_t a_deviceID, std::uint32_t a_outputStats, const char* a_fileName);  // callee at 0x6227f0
-    void Function622780(void* a_arg, std::uint32_t a_arg2);                                         // callee at 0x622780, which does not read a_arg2
-    void Function623a00(BGSSaveLoadFileEntry* a_entry);                                            // callee at 0x623a00
-};
 extern BGSSaveLoadManager* g_saveLoadManager3223e60;
 
 class BSWin32SaveDataSystemUtility

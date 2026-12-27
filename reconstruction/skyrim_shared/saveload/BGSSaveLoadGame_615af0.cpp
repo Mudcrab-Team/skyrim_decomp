@@ -6,7 +6,7 @@
 // CI hash: 0x615af0 ?Function615af0@BGSSaveLoadGame@@QEAAX_N@Z
 // Labels: in the header of the same name.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403df920.cpp:592 resembles HasBit (found by the origin check; that file was not opened; nothing was adapted from it)
-// Adapted bodies: KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
+// Adapted bodies: AllocateEntry from BSTObjectArena::AllocateEntry in skyrim_shared/sky/Moon_40e8b0.h; KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
 #include "BGSSaveLoadGame_615af0.h"
 
 namespace
@@ -14,7 +14,7 @@ namespace
     constexpr std::uint32_t kDeletedBit = 5;
     constexpr std::uint32_t kTemporaryBit = 14;
     constexpr std::uint32_t kStillLoading = 1 << 21;
-    constexpr std::uint32_t kCellChanged = 1 << 3;  // a change of a reference: it is in another cell
+    constexpr std::uint32_t kCellChanged = 1 << 3;  // guess: a change of a reference, it is in another cell
     constexpr std::uint32_t kLoadFlag4Bit = 4;      // guess: the save says that the reference goes away after the load
     constexpr std::uint32_t kIOOption5 = 5;
 

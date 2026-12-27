@@ -14,7 +14,7 @@ namespace
 }
 
 // 0x11b1be0
-// Plays the movie to its end or until it is stopped; true when every frame was shown.
+// Plays the movie for as long as Update asks for another turn; true when every frame was shown.
 bool BinkPlayback::Play(const char* a_name, bool a_arg2, bool a_quiet, bool a_arg4, bool a_preload, bool a_letterBoxed,
     bool a_flag7, bool a_flag8)
 {

@@ -6,15 +6,17 @@
 // NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // LocalMapCullingProcess, LocalMapCamera: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // owner, unkFlag, accumulator, camera, layers, layer, culled, descriptor, cell3D, child, length, cell, i, x, y: GUESS(low)
+// unk110, children, unk120, childrenSize: GUESS(low); named as in the merged header NiAVObject.h
+// childrenEnd: GUESS(low)
 // NiPointer, NiRefObject, BSContainer, ForEachResult, kStop, kContinue: from gamebryo/nimain/NiPointer.h and bscore/ForEachResult.h, labelled there
 // CellState, GetCell3D, GridCellArray, TESObjectCELL, cellState, kAttached: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 // unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h
 // BSGeometryListCullingProcess: as in the merged header ShadowSceneNode_E5.h; GetCell3D, GetCellSlot: declared in GridCellArray_226c40.h
-// a_mode, a_flag, a_visitor, unk00, unk10, unkF8, unk00000, unk302C0, unk110, unk120, unk122, unk5C, unk61: GUESS(low)
-// data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
+// a_mode, a_flag, a_visitor, unk00, unk10, unkF8, unk00000, unk302C0, unk5C, unk61: GUESS(low)
+// a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 resembles NiNode::GetAt
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 resembles NiNode::GetAt
-// Adapted bodies: none known. The origin check reports NiNode::GetAt as similar to the two sibling bodies; ours is a short form written from the pinned image listing.
+// Adapted bodies: none. The origin check reports NiNode::GetAt as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
 #pragma once
 
 #include <cstddef>
@@ -24,8 +26,8 @@
 #include "NiPointer.h"
 #include "../../skyrim_shared/world/GridCellArray_226c40.h"
 
-// RULE-EXCEPTION: R1, partial views of NiAVObject and NiNode: the NiNode of NiAVObject.h names the count at 0x122 only,
-// and this code reads the one at 0x124.
+// RULE-EXCEPTION: R1, partial views of NiAVObject and NiNode: NiAVObject.h does not compile together with NiPointer.h, and its
+// NiNode names nothing at 0x124, which this code reads.
 class NiAVObject : public NiRefObject
 {
 public:
@@ -41,15 +43,15 @@ class NiNode : public NiAVObject
 {
 public:
     // The child in this place, or null past the end.
-    NiAVObject* GetAt(std::uint32_t a_index) const { return a_index < size ? data[a_index] : nullptr; }
+    NiAVObject* GetAt(std::uint32_t a_index) const { return a_index < childrenEnd ? children[a_index] : nullptr; }
 
-    void*         unk110;  // 110
-    NiAVObject**  data;    // 118
-    std::uint16_t unk120;  // 120
-    std::uint16_t unk122;  // 122
-    std::uint16_t size;    // 124
+    std::uint64_t unk110;        // 110
+    NiAVObject**  children;      // 118
+    std::uint16_t unk120;        // 120
+    std::uint16_t childrenSize;  // 122
+    std::uint16_t childrenEnd;   // 124, guess: one past the last place in use
 };
-static_assert(offsetof(NiNode, size) == 0x124, "NiNode::size offset");
+static_assert(offsetof(NiNode, childrenEnd) == 0x124, "NiNode::childrenEnd offset");
 
 class NiCamera : public NiAVObject
 {
