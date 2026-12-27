@@ -12,7 +12,7 @@
 // Adapted bodies: findOrInsertKey and insert of the included template, from momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:684, :738 (CC0-1.0).
 #include "hkMapBase_aa6700.h"
 
-// noinline: the library makes one instance of the table growth for this kind of map, at 0xaa6d30 (compared in unmapped/support/WordMapaa6d30.cpp); the two functions that add a key call it.
+// noinline: the library makes one instance of the table growth for this kind of map, at 0xaa6d30, where it is compared in a unit of its own; the two functions that add a key call it.
 template <> void AddressAddressMap::resizeTable(hkMemoryAllocator&, int);
 
 // The place of an address.
