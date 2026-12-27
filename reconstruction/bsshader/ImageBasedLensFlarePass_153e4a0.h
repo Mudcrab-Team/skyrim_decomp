@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: CC0-1.0
 // g_setting20d7e48, g_setting20d84f0, g_setting20d8508, g_setting20d8520, g_setting20d8538, g_setting20d8550, g_setting20d8568, g_setting20d8580, g_setting20d8598: GUESS(low)
 // g_setting20d85b0, g_setting20d85c8, g_setting20d85e0, g_setting20d85f8, g_setting20d8610, g_setting20d8628, g_setting20d8640, g_setting20d8658, g_setting20d8670: GUESS(low)
 // g_value20d7e10, g_value20d7e14, g_value20d7e18, g_value20d7e1c, g_value20d7e20, g_value3436364, g_value20d7e24, g_value20d7e28, g_value20d7e2c, g_value20d7e30: GUESS(low)

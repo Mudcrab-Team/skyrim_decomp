@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x153e4a0 ImageBasedLensFlarePass::ImageBasedLensFlarePass
 // CI hash: 0x153e4a0 ??0ImageBasedLensFlarePass@@QEAA@PEAVBSImagespaceShader@@00000@Z

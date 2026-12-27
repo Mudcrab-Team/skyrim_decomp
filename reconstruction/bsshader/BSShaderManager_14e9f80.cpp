@@ -13,9 +13,6 @@ namespace
     constexpr std::size_t kMessageLength = 0x100;  // room for one leak report
 }
 
-inline std::uint32_t GetReferences(const NiRefObject& a_o) { return a_o._refCount; }
-inline std::uint32_t GetReferences(const NiRefObject* a_o) { return a_o->_refCount; }
-inline void ReportLeak(const NiRefObject* a_o, int i, char* message) { const std::uint32_t r = a_o->_refCount; if (r > 1) { sprintf_s(message, 0xFF, kText_1b30720, i, r); } }
 // 0x14e9f80
 // Releases the shared objects of the shaders, on request the shaders themselves too.
 void BSShaderManager::Shutdown(bool a_releaseShaders)

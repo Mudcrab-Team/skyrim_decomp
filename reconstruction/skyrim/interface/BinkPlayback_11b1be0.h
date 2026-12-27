@@ -1,9 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the pinned image listing; skyrim/interface/MoviePlayer_11b4330.h, skyrim/interface/MoviePlayer_11b4390.h, bscore/Unlock1c9850.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // BinkPlayback, Play, Update, Close, bink, textures, frame, unk14, scale, x, y, state, starting: GUESS(low)
 // a_name, a_arg2, a_quiet, a_arg4, a_preload, a_letterBoxed, a_flag7, a_flag8, a_forcePreload, CreateTextures11b2990: GUESS(low)
 // BINK, Width, Height, Frames, BinkOpen: OBSERVED; the image imports the video library by this name
+// _stat64i32, st_size, unk00, unk18, pad08: GUESS(low)
+// a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateScale, MoviePlayer::CalculateXOffset, MoviePlayer::CalculateYOffset: from skyrim/interface/MoviePlayer_11b4330.h, labelled there
 // Function1c9850: from bscore/Unlock1c9850.h, labelled there
@@ -12,7 +14,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <sys/stat.h>
 
 // An open movie of the video library. Partial view.
 struct BINK
@@ -22,6 +23,16 @@ struct BINK
     std::uint32_t Frames;  // 08
 };
 
+// The part of the C runtime's file status that is read.
+struct _stat64i32
+{
+    std::uint8_t unk00[0x14];  // 00
+    std::int32_t st_size;      // 14
+    std::uint8_t unk18[0x18];  // 18
+};
+static_assert(sizeof(_stat64i32) == 0x30, "_stat64i32 size");
+
+extern "C" __declspec(dllimport) int _stat64i32(const char* a_path, struct _stat64i32* a_status);
 extern "C" __declspec(dllimport) BINK* BinkOpen(const char* a_name, std::uint32_t a_flags);
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void* a_semaphore, long a_releaseCount, long* a_previousCount);
