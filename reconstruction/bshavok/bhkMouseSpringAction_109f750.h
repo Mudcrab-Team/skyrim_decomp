@@ -1,13 +1,14 @@
-// Source exposure: mixed (the executable's run-time type information; the sibling decompilation; the pinned image listing; bshavok/bhkMotorAction_10bfd30.h, labelled there).
+// Source exposure: mixed (the executable's run-time type information; the sibling decompilation; the pinned image listing; bshavok/bhkMotorAction_10bfd30.h and bshavok/bhkBinaryAction_10ed890.h, labelled there).
 // Code origin: the compared body is adapted from the sibling decompilation sources listed below, in the form bhkRigidBody::SaveBinary (0x1056bc0) has here; the declarations are ours.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:2963
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:3021
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // bhkMouseSpringAction, bhkUnaryAction: EXE_RTTI
-// bhkMouseSpringAction::SaveBinary: GUESS(low); the slot name of NiObject
+// bhkMouseSpringAction::SaveBinary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // bhkMouseSpringActionCinfo, SwapEndian, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C: GUESS(low)
-// bhkUnaryAction::SaveBinary, bhkUnaryAction::Unk_2F, bhkUnaryActionCinfo, NiStream, saveLittleEndian, a_stream: from bshavok/bhkMotorAction_10bfd30.h, labelled there
+// bhkUnaryAction::SaveBinary, bhkUnaryAction::Unk_2F, bhkUnaryActionCinfo: from bshavok/bhkMotorAction_10bfd30.h, labelled there
+// NiStream, saveLittleEndian, a_stream: from bshavok/bhkBinaryAction_10ed890.h, labelled there
 #pragma once
 
 #include <cstdint>
