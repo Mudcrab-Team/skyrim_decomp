@@ -22,7 +22,7 @@ void AIProcess::Function714f00(Actor* apActor)
         return;
     }
 
-    if (!apActor->Function673a50()) {
+    if (!static_cast<const Character*>(apActor)->Function673a50()) {
         if (apActor->IsPathingComplete() || apActor->DidPathingFail()) {
             NiPoint3 surfacepos = apActor->Location;
             surfacepos.z = apActor->GetWaterHeight() + kSurfaceMargin;

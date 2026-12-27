@@ -7,12 +7,13 @@
 #include "CombatBehaviorTreeUsePotion_8d7fd0.h"
 
 // Builds the tree. Guess from the names of its nodes: in the context of the potion, the actor repeatedly drinks it and then
-// waits, or else idles.
+// waits, or else idles. The context is built from what Function55fc90 hands out; main has that getter only under the stand-in
+// Obj55fc90, and guess: the object here is the equip context.
 void CombatBehaviorTreeUsePotion::BuildTree()
 {
     const float wait = g_drinkPotionWait20a2fe0;
     CreateTree(
-        TreeBuilder(kText_19673c0, CombatBehaviorTreeShout::CreateContextNode<CombatBehaviorContextUsePotion>(MemberFunc<CombatBehaviorEquipContext>(&CombatBehaviorEquipContext::Function55fc90)))
+        TreeBuilder(kText_19673c0, CombatBehaviorTreeShout::CreateContextNode<CombatBehaviorContextUsePotion>(MemberFunc<Obj55fc90>(&Obj55fc90::Function55fc90)))
             [TreeBuilder(kText_19673d8, CreateNode<CombatBehaviorRepeat>())
                  [TreeBuilder(kText_19673f0, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
                       [TreeBuilder(kText_1967408, CreateNode<CombatBehaviorSequence>())

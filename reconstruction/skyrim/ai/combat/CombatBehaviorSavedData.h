@@ -43,7 +43,6 @@
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
 // PathingStreamLoadGame: EXE_RTTI STANDIN
-// CombatBehaviorEquipContext::Function55fc90: GUESS(low); the getter the context nodes of two trees are built with, folded with other getters of the same form
 #pragma once
 
 #include "../../../bscore/BSTSmartPointer.h"
@@ -1179,8 +1178,6 @@ public:
     bool                      Function88cde0() const;  // callee at 0x88cde0, declared only
     bool                      EquipItem();             // callee at 0x88ce20, declared only
     CombatInventoryItem::TYPE Function88ce80() const;  // callee at 0x88ce80, declared only
-
-    const NiPointer<CombatInventoryItem>& Function55fc90() const;  // callee at 0x55fc90, declared only
 
     std::uint64_t           unk00;     // 00
     NiPointer<CombatObject> object08;  // 08

@@ -5,12 +5,14 @@
 // kText_19673c0, kText_19673d8, kText_19673f0, kText_1967408, kText_1967420, kText_1967430, kText_1967448, g_drinkPotionWait20a2fe0: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatBehaviorTreeShout, CreateContextNode: from skyrim/ai/combat/CombatBehaviorTreeShout_8d1500.h, labelled there
-// CombatBehaviorEquipContext, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorFallbackSelector, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorFallbackSelector, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeShout_8d1500.h"
 #include "CombatBehaviorTree_8c4bd0.h"
+#include "../../../unmapped/support/Obj55fc90.h"
 
 class CombatBehaviorContextUsePotion;
 class CombatBehaviorDrinkPotion;

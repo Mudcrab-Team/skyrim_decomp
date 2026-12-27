@@ -34,7 +34,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e58840.cpp:353 resembles TESForm::IsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 resembles TESPackage::GetPackType (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor::Function673a50, AIProcess::Function714f00: GUESS(low)
+// AIProcess::Function714f00: GUESS(low)
+// Character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class that main's Character_673a50.h declares, which this header cannot include because it has an AIProcess of its own
+// Character::Function673a50: from skyrim_shared/actors/Character_673a50.h, labelled there
+// Actor::IsPathingComplete: from skyrim/ai/BGSProcedureDialogueActivateExecState_463150.h, labelled there
+// Actor::StopMoving: from skyrim/ai/ActorProcess_6fe170.h, labelled there
 #pragma once
 
 #include <cfloat>
@@ -415,7 +419,6 @@ public:
     bool IsPathingComplete() const;                                                                               // callee at 0x6a6940
     void StopMoving(float afDelta);                                                                               // callee at 0x6a6050
     bool IsPathing() const;                                                                                       // external: 0x6a6980
-    bool Function673a50() const;                                                                                  // callee at 0x673a50
     bool DidPathingFail() const;                                                                                  // external: 0x6a69e0
 
     // Starts to look for the path of a request.
@@ -434,6 +437,13 @@ public:
     std::uint32_t unkCC;           // CC
     std::uint64_t unkD0[5];        // D0
     AIProcess* pCurrentProcess;    // F8
+};
+
+// An actor that is a character.
+class Character : public Actor
+{
+public:
+    bool Function673a50() const;  // callee at 0x673a50
 };
 static_assert(offsetof(Actor, pCurrentProcess) == 0xF8, "Actor::pCurrentProcess offset");
 

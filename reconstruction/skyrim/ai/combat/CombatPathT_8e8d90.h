@@ -13,6 +13,8 @@
 // DestinationPlace: STANDIN GUESS(low); a type for the position and pointer that the destinations keep together
 // CombatPathingSearchPolicy: EXE_RTTI STANDIN; the empty base that the type descriptor of the navmesh search lists for the search rules
 // GoalPolicy, SearchPolicy, goalPolicy, searchPolicy, Request, Destination, pathingRequest, unk00, BSPathingRequest::unk08, unk08, unk09, unk0A, unk0B, unk0C, unk10, unk20, unk24, unk100, unk104, unk108, unk110, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
+// reset, Slot12, a_object, old: GUESS(low)
+// CombatPathingRequest::CombatPathingRequest(const CombatPathingRequest&): GUESS(low); the call is a copy constructor, which main's unmapped/support/FreeFunction_887c50.cpp compares as Function887c50 on a stand-in type
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 
