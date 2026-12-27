@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Tests for tools/odl_lookup.py and the `contrib.py odl` subcommand."""
+import http.client
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -44,6 +46,12 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             '0x10 alignment',
             'facade pattern',
             '27054',
+            'stack_frame',
+            'stack_slot',
+            'stack_alignment',
+            'local_var',
+            'local_copy',
+            'param_order',
         ):
             with self.subTest(q=q):
                 self.assertEqual(odl_lookup.validate_query(q), q)
@@ -51,7 +59,9 @@ class OdlPrivacyGuardTests(unittest.TestCase):
     def test_refuses_game_derived_or_private_inputs(self):
         bad = [
             '0x1401a2b30 register swap',
+            '0x1401a2b30ULL',
             '1401a2b30',
+            '1401a2b30h',
             'f3d390',
             'ef8900',
             '48 89 5c 24 08',
@@ -61,6 +71,7 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'mov qword ptr [rsp+20], -2',
             'lea rax, [rsp+0x30]',
             'mov rax, [rcx]',
+            'mov rax, [ rsp + 0x20 ]',
             'lea rax, [rdi+rbx*8]',
             'FUN' + '_140012340 mismatch',
             'sub' + '_1401a2b30',
@@ -69,13 +80,22 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             'thunk_' + 'FUN' + '_1401a2b30',
             'PTR_' + 'FUN' + '_1401a2b30',
             'param' + '_1 vs ' + 'local' + '_28',
+            'local' + '_res8',
+            'auStack' + '_28',
+            'abStack' + '_18',
             'u' + 'Var1 swapped',
+            'ppu' + 'Var1',
+            'pf' + 'Var1',
             'unaff' + '_RBX',
             'extraout' + '_RAX',
             'in' + '_RCX',
+            'in' + '_R8',
+            'in' + '_XMM0',
             'undefined' + '8',
             'Function' + 'f3d390',
             '??0NiAVObject@@QEAA@XZ',
+            '?Update@NiAVObject@@UEAAXXZ',
+            '?Push@?$BSTArray@H@@QEAAXH@Z',
             'C:' + '\\example\\' + '.local\\contrib\\listing.txt',
             'C:' + '/example/foo.cpp',
             '/users' + '/example/proj/a.cpp',
@@ -122,7 +142,14 @@ class OdlPrivacyGuardTests(unittest.TestCase):
             with self.assertRaises(odl_lookup.OdlUsageError):
                 odl_lookup.validate_toolchain(bad_tc)
 
-        for bad_url in ('file:///etc/passwd', 'ftp://example.com', 'not-a-url', 'https://bad host'):
+        for bad_url in (
+            'file:///etc/passwd',
+            'ftp://example.com',
+            'not-a-url',
+            'https://bad host',
+            'https://odl.hashemlabs.com?q=1',
+            'https://odl.hashemlabs.com#frag',
+        ):
             with self.assertRaises(odl_lookup.OdlUsageError):
                 odl_lookup.base_url(bad_url)
 
@@ -148,6 +175,11 @@ class OdlHttpAndFormattingTests(unittest.TestCase):
 
         with mock.patch('urllib.request.urlopen',
                         return_value=_FakeHttpResponse(b'{"ok": false, "error": "bad request"}')):
+            with self.assertRaises(odl_lookup.OdlNetworkError):
+                odl_lookup._post_json('https://odl.hashemlabs.com/api/v1/find_fix', {})
+
+        with mock.patch('urllib.request.urlopen',
+                        side_effect=http.client.IncompleteRead(b'partial')):
             with self.assertRaises(odl_lookup.OdlNetworkError):
                 odl_lookup._post_json('https://odl.hashemlabs.com/api/v1/find_fix', {})
 
@@ -238,6 +270,8 @@ class OdlLookupAndContribTests(unittest.TestCase):
         with self.assertRaises(odl_lookup.OdlUsageError):
             odl_lookup.lookup(['extra'], claim_id='L2162')
         with self.assertRaises(odl_lookup.OdlUsageError):
+            odl_lookup.lookup(['register-swap'], claim_id='')
+        with self.assertRaises(odl_lookup.OdlUsageError):
             odl_lookup.lookup(['extra'], passes=True)
         with self.assertRaises(odl_lookup.OdlUsageError):
             odl_lookup.lookup(passes=True, search=True)
@@ -268,6 +302,16 @@ class OdlLookupAndContribTests(unittest.TestCase):
         parsed = json.loads(buf.getvalue())
         self.assertTrue(parsed['ok'])
         self.assertEqual(parsed['mode'], 'find_fix')
+
+        # Empty ctx.env must not leak host os.environ['SR_ODL_URL'].
+        ctx_iso = contrib.Ctx(repo=REPO, env={}, interactive=False, as_json=True)
+        buf_iso = io.StringIO()
+        with mock.patch.dict(os.environ, {'SR_ODL_URL': 'https://host-leak.invalid'}), \
+                mock.patch.object(odl_lookup, '_post_json', return_value=fake) as post_iso, \
+                mock.patch('sys.stdout', buf_iso):
+            code_iso = contrib.main(['--json', 'odl', 'load-order'], ctx_iso)
+        self.assertEqual(code_iso, contrib.OK)
+        self.assertTrue(post_iso.call_args[0][0].startswith(odl_lookup.DEFAULT_BASE_URL + '/'))
 
         # Privacy refusal must never invoke _post_json.
         ctx_bad = contrib.Ctx(repo=REPO, env={}, interactive=False, as_json=True)

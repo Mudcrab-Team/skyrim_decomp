@@ -13,6 +13,7 @@ symptoms or keywords only.
 Python 3.11+ standard library only.
 """
 import argparse
+import http.client
 import json
 import os
 import re
@@ -36,25 +37,26 @@ PASS_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,63}$', re.IGNORECASE)
 
 # Patterns that look like private game-derived inputs rather than abstract symptoms.
 _FORBIDDEN_PATTERNS = (
-    (re.compile(r'\b0x[0-9a-fA-F]{4,}\b'), 'hex address or RVA'),
-    (re.compile(r'\b[0-9a-fA-F]{8,}\b'), 'long hex token'),
-    (re.compile(r'\b(?=[0-9a-fA-F]*[0-9])(?=[0-9a-fA-F]*[a-fA-F])[0-9a-fA-F]{6,}\b'), 'hex RVA token'),
+    (re.compile(r'\b0x[0-9a-fA-F]{4,}(?:[uUlL]{1,3})?\b'), 'hex address or RVA'),
+    (re.compile(r'\b[0-9a-fA-F]{8,}[hH]?\b'), 'long hex token'),
+    (re.compile(r'\b(?=[0-9a-fA-F]*[0-9])(?=[0-9a-fA-F]*[a-fA-F])[0-9a-fA-F]{6,}[hH]?\b'), 'hex RVA token'),
     (re.compile(r'(?:\b(?:0x)?[0-9a-fA-F]{2}\b[\s,:-]+){3,}\b(?:0x)?[0-9a-fA-F]{2}\b'), 'raw byte sequence'),
     (re.compile(r'(?:\\x[0-9a-fA-F]{2}){2,}'), 'escaped byte sequence'),
     (re.compile(r'\b(?:byte|word|dword|qword|xmmword|ymmword)\s+ptr\b', re.IGNORECASE), 'disassembly memory operand'),
     (re.compile(
-        r'\[(?:r(?:ax|bx|cx|dx|si|di|bp|sp|ip|[89]|1[0-5])[dwb]?|e(?:ax|bx|cx|dx|si|di|bp|sp))(?:\s*[+\-*][^]]*)?\]',
+        r'\[\s*(?:r(?:ax|bx|cx|dx|si|di|bp|sp|ip|[89]|1[0-5])[dwb]?|e(?:ax|bx|cx|dx|si|di|bp|sp))(?:\s*[+\-*][^]]*)?\]',
         re.IGNORECASE,
     ), 'disassembly register memory operand'),
     (re.compile(
         r'\b(?:(?:thunk_|ptr_)?(?:fun|dat|lab|sub|loc|off|unk)|dword|qword|byte|word|flt|dbl)_[0-9a-f]+\b',
         re.IGNORECASE,
     ), 'decompiler identifier'),
-    (re.compile(r'\b(?:param|local|stack)_[0-9a-z]+\b', re.IGNORECASE), 'decompiler variable name'),
-    (re.compile(r'\b(?:[a-z]?Var\d+|pcVar\d+|puVar\d+|piVar\d+)\b'), 'decompiler temporary name'),
-    (re.compile(r'\b(?:undefined[1-8]|in_[A-Z]{2,3}|(?:unaff|extraout)_\w+|Function[0-9a-fA-F]{4,})\b'),
+    (re.compile(r'\b(?:[a-z]{0,4}(?:param|local|stack))_(?:res)?(?=[0-9a-f]*[0-9])[0-9a-f]+\b', re.IGNORECASE),
+     'decompiler variable name'),
+    (re.compile(r'\bp{0,3}[a-z]?Var\d+\b'), 'decompiler temporary name'),
+    (re.compile(r'\b(?:undefined[1-8]|in_[A-Z][A-Z0-9]{1,4}|(?:unaff|extraout)_\w+|Function[0-9a-fA-F]{4,})\b'),
      'decompiler placeholder or register variable'),
-    (re.compile(r'\?[?A-Za-z0-9_]+@@[A-Za-z0-9_@]+'), 'MSVC decorated symbol'),
+    (re.compile(r'\?[?A-Za-z0-9_@$]+@@[A-Za-z0-9_@$]+'), 'MSVC decorated symbol'),
     (re.compile(r'(?:[A-Za-z]:[/\\]|/(?:Users|home|private/var|Volumes)/|\.local[/\\])', re.IGNORECASE),
      'local file path'),
 )
@@ -82,8 +84,9 @@ def base_url(explicit=None):
     if not cleaned or any(ch.isspace() or ord(ch) < 32 for ch in cleaned):
         raise OdlUsageError('invalid ODL base URL: expected an http:// or https:// URL')
     parsed = urllib.parse.urlparse(cleaned)
-    if parsed.scheme not in ('http', 'https') or not parsed.netloc:
-        raise OdlUsageError('invalid ODL base URL: only http:// and https:// URLs with a host are allowed')
+    if parsed.scheme not in ('http', 'https') or not parsed.netloc or parsed.query or parsed.fragment:
+        raise OdlUsageError(
+            'invalid ODL base URL: only http:// and https:// URLs with a host (no query/fragment) are allowed')
     return cleaned
 
 
@@ -159,7 +162,7 @@ def _post_json(url, payload, timeout=DEFAULT_TIMEOUT):
         raise OdlNetworkError(f'ODL returned HTTP {exc.code} for {url}') from exc
     except urllib.error.URLError as exc:
         raise OdlNetworkError(f'cannot reach ODL ({url}): {exc.reason}') from exc
-    except OSError as exc:
+    except (OSError, http.client.HTTPException) as exc:
         raise OdlNetworkError(f'network error talking to ODL ({url}): {exc}') from exc
     if len(raw_bytes) > MAX_RESPONSE_BYTES:
         raise OdlNetworkError(f'ODL response exceeded {MAX_RESPONSE_BYTES} bytes from {url}')
@@ -233,10 +236,10 @@ def lookup(queries=(), *, search=False, claim_id=None, passes=False, pass_id=Non
         if search or query_list:
             raise OdlUsageError('--passes cannot be combined with --search or positional query arguments')
         clean_pass = validate_pass_id(pass_id) if pass_id else None
-        clean_claim = validate_claim_id(claim_id) if claim_id else None
+        clean_claim = validate_claim_id(claim_id) if claim_id is not None else None
         res = list_c2_passes(pass_id=clean_pass, claim_id=clean_claim, url=url, timeout=timeout)
         return {'mode': 'passes', 'pass_id': clean_pass, 'claim_id': clean_claim, 'response': res}
-    if claim_id:
+    if claim_id is not None:
         if search or query_list:
             raise OdlUsageError('--claim cannot be combined with --search or positional query arguments')
         clean_claim = validate_claim_id(claim_id)

@@ -5960,7 +5960,7 @@ def cmd_lessons(ctx, args):
 
 def cmd_odl(ctx, args):
     import odl_lookup
-    url = ctx.env.get('SR_ODL_URL')
+    url = ctx.env.get('SR_ODL_URL') or odl_lookup.DEFAULT_BASE_URL
     try:
         data = odl_lookup.lookup(
             args.query,
