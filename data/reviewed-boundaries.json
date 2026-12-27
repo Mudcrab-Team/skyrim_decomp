@@ -3,6 +3,8 @@
  "build_id": "sse-steam-1-7-104",
  "note": "Function boundaries the function table has wrong or calls unsupported, measured again. basis: unwind = the extent of the unwind data; decode = every instruction reached from the entry, for a leaf function without unwind data; each also ends at padding or at the next function. target_hash_offers.py offers these sizes.",
  "functions": [
+  {"rva": "0x3fefe0", "size": 13, "basis": "decode"},
+  {"rva": "0x464a20", "size": 23, "basis": "decode"},
   {"rva": "0x560f30", "size": 9, "basis": "decode"},
   {"rva": "0x57f8c0", "size": 24, "basis": "decode"},
   {"rva": "0x57f8e0", "size": 26, "basis": "decode"},
@@ -39,6 +41,7 @@
   {"rva": "0xadd7f0", "size": 10, "basis": "decode"},
   {"rva": "0xb2f2c0", "size": 10, "basis": "decode"},
   {"rva": "0xbaffd0", "size": 10, "basis": "decode"},
+  {"rva": "0xc8b260", "size": 38, "basis": "unwind-and-decode"},
   {"rva": "0xeafdd0", "size": 39, "basis": "unwind-and-decode"},
   {"rva": "0xecd500", "size": 138, "basis": "unwind-and-decode"},
   {"rva": "0x110c6a0", "size": 186, "basis": "unwind-and-decode"},
