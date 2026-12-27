@@ -16,7 +16,8 @@
 // a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 resembles NiNode::GetAt
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 resembles NiNode::GetAt
-// Adapted bodies: none. The origin check reports NiNode::GetAt as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:87 resembles NiNode::GetAt
+// Adapted bodies: none. The origin check reports NiNode::GetAt as similar to bodies cited above (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
 #pragma once
 
 #include <cstddef>
