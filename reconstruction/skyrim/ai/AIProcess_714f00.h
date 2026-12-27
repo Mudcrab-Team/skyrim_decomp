@@ -4,8 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_a_o2.cpp:9 (ProcessSurfaceOneHour_High, by way of the merged body)
 // Adapted bodies: the compared body, from the merged body 0x715100
 // 0x714f00 AIProcess::Function714f00
-// kSurfaceMargin, surfacepos, spRequest, apActor: GUESS(low)
-// AIProcess, Actor, Character, PathingRequest, BSTSmartPointer, NiPoint3: from skyrim/ai/AIProcess_6ed650.h, labelled there
+// kSurfaceMargin, apActor: GUESS(low)
+// surfacepos, spRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the locals of the merged body 0x715100
+// AIProcess, Actor, Character, PathingRequest, BSPathingRequest, BSPathingSearchParameters, BuildRequest, DidPathingFail, Function673a50, GetParentCell, GetWaterHeight, GetWorldSpace, IsPathingComplete, Location, SetPathfindingGoal, StopMoving: from skyrim/ai/AIProcess_6ed650.h, labelled there
+// BSTSmartPointer: from bscore/BSScrapArray.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 #pragma once
 
 #include "AIProcess_6ed650.h"

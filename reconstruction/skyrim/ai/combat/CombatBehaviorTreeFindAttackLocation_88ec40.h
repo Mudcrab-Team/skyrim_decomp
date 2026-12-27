@@ -1,8 +1,8 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers included below, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of skyrim/ai/combat/CombatBehaviorSavedData.h, skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and unmapped/support/Obj892e90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // CombatBehaviorTreeFindAttackLocation, CombatBehaviorFindAllyAttackLocation, CombatBehaviorFindAttackLocation, CombatBehaviorFindLateralAttackLocation, CombatBehaviorSetBlackboardData, CombatBlackboardKey: EXE_RTTI STANDIN
-// kText_195c058, kText_195c078, kText_195c098, kText_195c0b8, kText_195c0d0, kText_195c0f0, g_failedTimestampKey20b9e90: GUESS(low)
+// a_arg0, a_arg1, kText_195c058, kText_195c078, kText_195c098, kText_195c0b8, kText_195c0d0, kText_195c0f0, g_failedTimestampKey20b9e90: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
 // CombatBehaviorContextFindAttackLocation, CombatBehaviorFallbackSelector, NextChildSelector, AITimeStamp: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there

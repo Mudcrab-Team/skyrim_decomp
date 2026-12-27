@@ -1,8 +1,8 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers included below, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of skyrim/ai/combat/CombatBehaviorSavedData.h, skyrim/ai/combat/CombatBehaviorTreeShout_8d1500.h, skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and unmapped/support/Obj55fc90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // CombatBehaviorTreeUsePotion, CombatBehaviorContextUsePotion, CombatBehaviorDrinkPotion: EXE_RTTI STANDIN
-// kText_19673c0, kText_19673d8, kText_19673f0, kText_1967408, kText_1967420, kText_1967430, kText_1967448, g_drinkPotionWait20a2fe0: GUESS(low)
+// kText_19673c0, kText_19673d8, kText_19673f0, kText_1967408, kText_1967420, kText_1967430, kText_1967448, g_drinkPotionWait20a2fe0, wait: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatBehaviorTreeShout, CreateContextNode: from skyrim/ai/combat/CombatBehaviorTreeShout_8d1500.h, labelled there
 // CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorFallbackSelector, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there

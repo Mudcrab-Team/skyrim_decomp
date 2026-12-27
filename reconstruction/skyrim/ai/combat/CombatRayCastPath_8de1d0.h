@@ -5,8 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_2_f4_mbsscraparray-bstarray.cpp:16
 // Adapted bodies: the compared body, from the merged unit CombatRayCastPath_8de410
 // 0x8de1d0 CombatRayCastPath::BuildPath
-// CombatRayCastPath, BuildPath, BSPathingLocation, BSRayCastPathRequest, BSScrapArray: from skyrim/ai/combat/CombatRayCastPath_8de410.h, labelled there
-// nodes, aStart, aEnd: GUESS(low)
+// CombatRayCastPath, BuildPath, BSPathManager, BSPathManagerUtils, BSRayCastPathRequest, CopyNodes4f3240, Get4d45c0, GetRayCastPath, GoalLocation, QIsTaskletThread, RAYCASTPATH_RESULT, ShareRequest, StartLocation, eType, kBetween: from skyrim/ai/combat/CombatRayCastPath_8de410.h, labelled there
+// BSPathingLocation: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there
+// BSScrapArray: from bscore/BSScrapArray.h, labelled there
+// aStart, aEnd: GUESS(low)
 #pragma once
 
 #include "CombatRayCastPath_8de410.h"
