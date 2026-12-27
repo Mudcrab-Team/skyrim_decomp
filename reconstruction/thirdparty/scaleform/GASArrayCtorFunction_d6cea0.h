@@ -9,6 +9,7 @@
 // Adapted bodies: ElementListd6cea0::ElementListd6cea0, from the default constructor of GArrayDataBase in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:16 (MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "GString.h"
