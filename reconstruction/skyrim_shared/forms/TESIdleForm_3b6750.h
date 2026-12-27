@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; TESForm_2636c0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; skyrim_shared/forms/TESForm_2636c0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; CommonLibSSE-NG (MIT) declarations for the members of the form.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -6,8 +6,9 @@
 // IDLE_DATA, IDLE_DATA::loopMin, IDLE_DATA::loopMax, IDLE_DATA::flags, IDLE_DATA::replayDelay, NiFormArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // conditions, data, childIdles, parentIdle, prevIdle, animFileName, animEventName, formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClassTypeLeaf17eed0, QClassType, IdleEventName, kIdleForm, a_text, a_other: GUESS(low) STANDIN
-// TESForm, TESCondition, FormType, BSString, ConcreteFormFactory: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
+// unk03, unk06: GUESS(low)
+// TESForm, TESCondition, FormType, BSString, ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
