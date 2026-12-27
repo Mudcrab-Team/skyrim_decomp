@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers this unit includes, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of skyrim/ai/combat/CombatBehaviorContextMelee.h, CombatBehaviorSavedData.h, CombatBehaviorTree_8c4bd0.h, unmapped/support/FreeFunction_8f2930.h, FreeFunction_8f2960.h, FreeFunction_8f2b20.h, FreeFunction_8f2b80.h and Obj55fc90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing
 // 0x8809c0 CombatBehaviorTreeBlock::BuildTree
