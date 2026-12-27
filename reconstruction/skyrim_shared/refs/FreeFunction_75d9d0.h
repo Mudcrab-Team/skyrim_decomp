@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Function75d9d0, GetDefaultObject, Function320140: GUESS(low)
-// TESWorldSpace, TESObjectREFR, GetWorldSpace, TESForm: from TESObjectREFR_1d9d90.h, labelled there
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an empty stand-in, only its base TESForm is used here
+// TESObjectREFR, GetWorldSpace, TESForm: from TESObjectREFR_1d9d90.h, labelled there
 // kDefaultWorldList: OBSERVED; the number passed to the default object lookup
 // a_index, a_ref, list, listed, worldSpace: GUESS(low) STANDIN; placeholder names
 #pragma once

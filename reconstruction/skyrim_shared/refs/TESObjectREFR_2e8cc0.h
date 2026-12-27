@@ -4,11 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 resembles TESObjectREFR::GetMagicCaster (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 resembles NonActorMagicCaster::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MagicCaster: from skyrim/magic/MagicCaster_5d0320.h, labelled there
+// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
+// BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // NonActorMagicCaster: EXE_RTTI
 // NonActorMagicCaster::unk58, NonActorMagicCaster::unk60, GetByTypeLocked: GUESS(low)
-// Adapted bodies: none known. The origin check reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
+// Adapted bodies: none known. A similarity scan reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
 // a_list, a_ref, a_size, a_type, caster, locker: GUESS(low) STANDIN; placeholder names
-// Add, BSExtraData, MagicSystem::CastingSource, ExtraDataList, ExtraDataType, GetExtraDataUnsafe, TESObjectREFR, _extraData, _lock, kNonActorMagicCaster, BSWriteLockGuard, extraList, AddChange: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
+// Add, BSExtraData, MagicSystem::CastingSource, ExtraDataList, ExtraDataType, GetExtraDataUnsafe, TESObjectREFR, _extraData, _lock, kNonActorMagicCaster, BSWriteLockGuard, extraList, AddChange, TESObjectREFR::GetMagicCaster: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #pragma once
 
 #include "TESObjectREFR_1d9d90.h"
@@ -18,6 +20,7 @@
 class NonActorMagicCaster : public BSExtraData, public MagicCaster
 {
 public:
+    // throw(): the answer may be null, and the constructor is then skipped.
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     explicit NonActorMagicCaster(TESObjectREFR* a_ref);  // callee at 0x5d8d90
