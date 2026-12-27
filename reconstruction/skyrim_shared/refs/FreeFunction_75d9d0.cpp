@@ -13,7 +13,7 @@
 bool Function75d9d0(const TESObjectREFR* a_ref)
 {
     bool listed = false;
-    BGSListForm* list = static_cast<BGSListForm*>(GetDefaultObject(kDefaultWorldList));
+    TESForm* list = GetDefaultObject(kDefaultWorldList);
     const TESWorldSpace* worldSpace = a_ref->GetWorldSpace();
     if (list && Function320140(list, worldSpace) >= 0) {
         listed = true;

@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Function75d9d0, GetDefaultObject, Function320140: GUESS(low)
-// BGSListForm: STANDIN EXE_RTTI; partial view
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDefaultWorldList: OBSERVED; the number passed to the default object lookup
 #pragma once
 
 #include "TESObjectREFR_1d9d90.h"
 
-// A list of forms; only its base matters here.
-class BGSListForm : public TESForm
+// A world space; only its base matters here.
+class TESWorldSpace : public TESForm
 {
 };
 
@@ -17,7 +17,8 @@ class BGSListForm : public TESForm
 constexpr std::uint32_t kDefaultWorldList = 0x15D;
 
 TESForm*     GetDefaultObject(std::uint32_t a_index);                        // callee at 0x154440
-std::int32_t Function320140(BGSListForm* a_list, const TESWorldSpace* a_form);  // callee at 0x320140
+// Declared as the merged unit skyrim_shared/conditions/ConditionFunctions_338d20.h declares it.
+std::int32_t Function320140(void*, const TESForm*);  // callee at 0x320140
 
 // Whether the reference stands in one of the world spaces of the default list.
 bool Function75d9d0(const TESObjectREFR* a_ref);
