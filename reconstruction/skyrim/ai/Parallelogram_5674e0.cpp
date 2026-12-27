@@ -3,6 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_f2.cpp:449
 // Adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction from src/f4staging/f4blk_1408c0000_5_f2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp:2431 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00640000_o2.cpp:10365 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1408ade60.cpp:586 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x5674e0 CombatMathUtilities::UnitTest
 // CI hash: 0x5674e0 ?UnitTest@CombatMathUtilities@@YAXXZ
 // 0x5655d0 CombatMathUtilities::CalculateDistanceSquared
