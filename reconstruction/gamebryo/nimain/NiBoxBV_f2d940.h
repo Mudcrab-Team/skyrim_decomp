@@ -5,7 +5,7 @@
 // Adapted bodies: NiBoxBV::CreateFromStream, from src/f4staging/f4blk_141be0000_2_o2.cpp (0x141be24a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the constructor is original.
 // volume, a_extent, a_center, a_axisX, a_axisY, a_axisZ, a_stream: GUESS(low)
 // NiBoxBV::CreateFromStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiBoxBV, NiBoxBV::NiBoxBV, NiBoxBV::CreateFromStream, NiBoundingVolume::LoadBinary: from gamebryo/nimain/FreeFunction_f3e560.h, labelled there
+// NiBoxBV, NiBoxBV::NiBoxBV, NiBoundingVolume::LoadBinary: from gamebryo/nimain/FreeFunction_f3e560.h, labelled there
 #pragma once
 
 // The class with both declarations: NiBoxBV::NiBoxBV (compared: 0xf2db60), NiBoxBV::CreateFromStream (compared: 0xf2d940).
