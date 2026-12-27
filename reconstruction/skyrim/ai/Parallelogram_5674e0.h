@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of skyrim/ai/Sphere_566800.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0.
+// Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_f2.cpp:449
 // Adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction from src/f4staging/f4blk_1408c0000_5_f2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp:2431 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,13 +9,11 @@
 // 0x5674e0 CombatMathUtilities::UnitTest
 // 0x5655d0 CombatMathUtilities::CalculateDistanceSquared
 // CombatMathUtilities, UnitTest, CheckIntersection: SYMBOLS(fo4-pdb)
-// SegmentDistanceSquared_5656d0, CalculateDistanceSquared, CalculateIntersection, Parallelogram, Side, Vector, a_segment, a_segment1, a_segment2, a_point, a_parallelogram, a_cone: GUESS(low)
+// SegmentDistanceSquared_5656d0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CalculateDistanceSquared, CalculateIntersection, Parallelogram, Side, Vector, a_segment, a_segment1, a_segment2, a_point, a_parallelogram, a_cone: GUESS(low)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
-// QCenter, QRadius, Sphere: from skyrim/ai/Sphere_566800.h, labelled there
-// NextBelowce44e0: from unmapped/support/FreeFunction_526f60.h, labelled there
-// g_dispatch3204990: from unmapped/support/FreeFunction_565570.h, labelled there
+// QCenter, QRadius, Sphere, NextBelowce44e0, g_dispatch3204990, Shape, LineSegment, Capsule, Cone, SweptShape, NiPoint3, Dot, QStart, QEnd, QVector, QSquaredLength, QSegment, QShape, QTag, QTranslation, QType: from skyrim/ai/Sphere_566800.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, skyrim/ai/SweptShape_56b580.h, labelled there
 // start1, start2, end1, end2, from, to, coneStart, coneEnd, sphere1, sphere2, capsule1, capsule2, cone, sweptCapsule: GUESS(low)
-// Shape, LineSegment, Capsule, Cone, SweptShape, NiPoint3, Dot, QStart, QEnd, QVector, QSquaredLength, QSegment, QShape, QTag, QTranslation, QType: from skyrim/ai/SweptShape_56b580.h, labelled there
 // Shape1, Shape2: GUESS(low)
 #pragma once
 

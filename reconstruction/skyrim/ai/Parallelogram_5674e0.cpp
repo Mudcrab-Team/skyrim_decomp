@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of skyrim/ai/Sphere_566800.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0.
+// Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_f2.cpp:449
 // Adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction from src/f4staging/f4blk_1408c0000_5_f2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp:2431 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,8 +10,8 @@
 // CI hash: 0x5674e0 ?UnitTest@CombatMathUtilities@@YAXXZ
 // 0x5655d0 CombatMathUtilities::CalculateDistanceSquared
 // CI hash: 0x5655d0 ?CalculateDistanceSquared@CombatMathUtilities@@YAMAEBVLineSegment@1@AEBVNiPoint3@@@Z
-// QGenerator, RandomFloat, Square, Direction, ClampFraction, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
-// offset, uv, determinant, uw, vw, s, t, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QGenerator, RandomFloat, Square, Direction, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
+// ClampFraction, offset, uv, determinant, uw, vw, s, t, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
 // coneRadius1, coneRadius2, coneVector, distance, length1, length2, nearest1, nearest2, projection, radius1, radius2, s_generator, step, test, translation, value, vector1, vector2: GUESS(low) STANDIN; placeholder names
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -35,9 +35,9 @@ inline float ClampFraction(float a_value)
 }
 }
 
-// The squared distance of the nearest points of two segments. main has this function (0x5656d0) in a unit of its own,
-// over another view of a segment; it is not counted here. The body stands here as well, over the shapes' segment,
-// because UnitTest needs a visible body.
+// The squared distance of the nearest points of two segments. The merged unit of 0x5656d0 has this function over a
+// segment type of its own, and it is counted there; this one takes the segment that the combat shapes return, which the
+// intersection tests below work with.
 inline float SegmentDistanceSquared_5656d0(const CombatMathUtilities::LineSegment& a_segment1, const CombatMathUtilities::LineSegment& a_segment2)
 {
     const NiPoint3 offset = a_segment1.QStart() - a_segment2.QStart();
