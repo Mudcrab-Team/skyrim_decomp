@@ -1,12 +1,12 @@
-// Source exposure: mixed (this project's unit for 0x715100 and the declarations of its header, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; this project's unit for 0x715100 and the declarations of its header, labelled there; the pinned image listing).
 // Code origin: follows the merged body 0x715100 of skyrim/ai/AIProcess_6ed650.cpp (adapted there from the sibling momusdigital/f4_decomp@ac7151ed); what differs is written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: momusdigital/f4_decomp@ac7151ed (by way of the merged body named above)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_a_o2.cpp:9 (ProcessSurfaceOneHour_High, by way of the merged body named above)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x714f00 AIProcess::Function714f00
 // CI hash: 0x714f00 ?Function714f00@AIProcess@@AEAAXPEAVActor@@@Z
 // Adapted bodies: the compared body, from the merged body 0x715100
-#include "AIProcess_6ed650.h"
+#include "AIProcess_714f00.h"
 
 namespace
 {
