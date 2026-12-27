@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x4158d0 Sky::Function4158d0
 // CI hash: 0x4158d0 ?Function4158d0@Sky@@QEAAXII_NM@Z
-// Labels: Sky_4158d0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: none.
 // currentWeather, currentWeatherPct, lastWeather: from skyrim_shared/sky/Sky_415540.h, labelled there
 // AddWeighted: from skyrim_shared/world/ImageSpaceData1536ac0.h, labelled there

@@ -1,10 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations and library names through thirdparty/scaleform/GASTextFormatObject_dc7db0.h, unmapped/support/FreeFunction_e35bf0.h and unmapped/support/Ownere00740_e00740.h, labelled there).
+// Code origin: the body of the handler follows the accepted unit unmapped/support/FreeFunction_e35bf0.cpp; the names and the layout are from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Functione35a20, StyledOwnerse35a20, data, count, a_items, a_tokens: GUESS(low) STANDIN
-// StyleTokense35bf0: GUESS(low) STANDIN; declared in StyleTexte35bf0.h
-// Ownere00740: GUESS(low) STANDIN; declared in Ownere00740_e00740.h
+// StyleTokense35bf0: from unmapped/support/StyleTexte35bf0.h, labelled there
+// Ownere00740: from unmapped/support/Ownere00740_e00740.h, labelled there
 // g_text18426c0, g_text1a375d4: from unmapped/support/FreeFunction_e35bf0.h and thirdparty/scaleform/GASTextFormatObject_dc7db0.h, labelled there
+// i: GUESS(low)
 #pragma once
 
 #include <cstddef>

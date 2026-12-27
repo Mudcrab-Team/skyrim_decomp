@@ -1,10 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations and library names through thirdparty/scaleform/GASTextFormatObject_dc7db0.h, unmapped/support/FreeFunction_e35bf0.h and unmapped/support/Ownere00740_e00740.h, labelled there).
+// Code origin: the body of the handler follows the accepted unit unmapped/support/FreeFunction_e35bf0.cpp; the names and the layout are from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xe35a20 Functione35a20
 // CI hash: 0xe35a20 ?Functione35a20@@YAXPEAXPEAUStyledOwnerse35a20@@PEBUStyleTokense35bf0@@@Z
-// Labels: FreeFunction_e35a20.h.
+// Labels: in the header of this unit.
 // Adapted bodies: 0xe35a20 follows the accepted unit unmapped/support/FreeFunction_e35bf0.cpp.
 // kind, kSkippedLeadingToken, StyleTokene35bf0, IsPlainOrQuotedText, EqualsIgnoringCase: from unmapped/support/StyleTexte35bf0.h, labelled there
 // SetStateFlag: from unmapped/support/Ownere00740_e00740.h, labelled there

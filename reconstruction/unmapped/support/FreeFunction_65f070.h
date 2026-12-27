@@ -1,8 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations through the included headers; the included headers bscore/IOManager_fc2bb0.h, bsinput/BSInputDeviceManager_cf98d0.h, bsinput/BSWin32SystemUtility_1598ef0.h, skyrim/interface/UIMessageQueue.h, skyrim_shared/quest/BGSMoviePlayer_644660.h, unmapped/support/FreeFunction_196be0.h, unmapped/support/FreeFunction_63bfa0.h, unmapped/support/FreeFunction_ec1a80.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function65f070, a_event, AchievementManager::Slot03, BSWin32SaveDataSystemUtility::Slot04, BSAudioManager::Functionccae20, Function3fd7e0, Function60e7f0, Function60f790, Function60f860, Functionece630, Object3331f40, Function10108b0, g_object3331f40: GUESS(low) STANDIN
 // GetAchievementManager, GetSaveDataSystemUtility, g_ioManager331f570, g_object3220a98, g_thread219e5e8, g_suppressHideMessage3230529, g_inputDeviceManager3204b30: GUESS(low)
+// IOManager: from bscore/IOManager_fc2bb0.h, labelled there
+// BSInputDeviceManager: from bsinput/BSInputDeviceManager_cf98d0.h, labelled there
+// Obj196be0: from unmapped/support/FreeFunction_196be0.h, labelled there
+// Managerec1a80: from unmapped/support/FreeFunction_ec1a80.h, labelled there
+// AchievementManager, BSWin32SaveDataSystemUtility, BSAudioManager: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x65f070 Function65f070
 // CI hash: 0x65f070 ?Function65f070@@YAXI@Z
-// Labels: FreeFunction_65f070.h.
+// Labels: in the header of this unit.
 // Adapted bodies: none.
 // Function63bfa0: from unmapped/support/FreeFunction_63bfa0.h, labelled there
 // BGSMoviePlayer, Function644660: from skyrim_shared/quest/BGSMoviePlayer_644660.h, labelled there

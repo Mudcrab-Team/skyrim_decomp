@@ -22,7 +22,7 @@ static_assert(sizeof(Elementbbac30) == 0x40, "the size the arrays give back for 
 class BSLookAtModifier : public hkbModifier_bb2a90
 {
 public:
-    BSLookAtModifier();  // not compared; its definition in the unit emits the virtual table and the destructor
+    BSLookAtModifier();  // not compared; see its definition in the unit
     ~BSLookAtModifier() override = default;  // compared: 0xbbac30
 
     std::uint64_t                     unk50;      // 50
