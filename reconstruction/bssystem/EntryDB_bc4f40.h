@@ -4,7 +4,7 @@
 // BShkbHkxDB, DBTraits: EXE_RTTI; the database is BSResource::EntryDB<BShkbHkxDB::DBTraits>
 // Functionbc4f40, kReleaseQueues, DBPoolItem, g_storage32678f0, g_extension32678bc, g_extension32678cc: GUESS(low) STANDIN
 // BSResource, EntryDB, EntryPool, RegisterDatabase, GetSingleton, singleton, rootLocation: from bssystem/EntryDB_242720.h; GetLocation_ece4c0: from bssystem/FreeFunction_ece4c0.h; Location: from bssystem/LocationTree_ed13b0.h, labelled there
-// Database, location, i, unk00, kCapacity, items, freeItems, freeCount: GUESS(low)
+// Database, location, i, unk00, unk08, unk10, kCapacity, items, freeItems, freeCount: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -31,14 +31,17 @@ namespace BSResource
     public:
         static constexpr std::uint32_t kCapacity = 1024;
 
-        // One item of the pool; what its words mean is not known.
+        // One item of the pool. Its constructor fills all three words with the pattern for memory that holds nothing yet; what
+        // they mean afterwards is not known.
         class DBPoolItem
         {
         public:
             DBPoolItem();   // callee at 0xbc5e00
             ~DBPoolItem();  // callee at 0xbc6930
 
-            std::uint64_t unk00[3];  // 00
+            std::uint64_t unk00;  // 00
+            std::uint64_t unk08;  // 08
+            std::uint64_t unk10;  // 10
         };
 
         // Puts all items on the list of the free ones.
