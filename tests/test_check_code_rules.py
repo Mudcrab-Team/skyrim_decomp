@@ -272,6 +272,21 @@ class RefusalRowTest(unittest.TestCase):
         self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = v1 + v2 + v3 + v4;')))
         self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = 4; int v12 = v1 + v5;')))
         self.assertIn('R42 renamed-decompiler', codes(in_function('    auto v1 = reinterpret_cast<int*>(this); int v2 = *v1; int v3 = v2 + 1;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int* v1 = (int*)this; int v2 = *v1; int v3 = v2 + 1;')))
+        # Function parameters named v1..v5 are excluded from R42.
+        self.assertNotIn('R42 renamed-decompiler', codes(
+            '// Param test.\nint Widget::Run(int v1, int v2, int v3, int v4, int v5)\n{\n    return v1 + v2 + v3 + v4 + v5;\n}\n'))
+        # R42 attaches only to the offending function in unit_status(), not the whole unit.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/area/Widget.h', HEADER)
+            write(root, 'reconstruction/area/Widget.cpp',
+                  '// 0x1000 Widget::Bad\n// 0x2000 Widget::Good\n#include "Widget.h"\n'
+                  '// Bad.\nint Widget::Bad() { int var1 = 1; int var2 = 2; int var3 = var1 + var2; return var3; }\n'
+                  '// Good.\nint Widget::Good() { return count; }\n')
+            st = rules.unit_status(rules.analyse(root))['reconstruction/area/Widget.cpp']
+            self.assertEqual(st[0x1000]['match'], ['R42 renamed-decompiler'])
+            self.assertEqual(st[0x2000]['match'], [])
         # Ordinary 3D/SIMD vector math (v0..v3 without raw pointer casts) passes.
         self.assertNotIn('R42 renamed-decompiler', codes(in_function('    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float v3 = v0 + v1 + v2;')))
         # Member accesses, offset-named fields, sparse implicit-this offsets, separate math prefixes,
@@ -354,6 +369,14 @@ class RefusalRowTest(unittest.TestCase):
             self.assertTrue(any('R1 type-redefined' in line for line in rules.refusals(name, dup, 'class Widget { public: int other; };\n', root=root)))
             # Identical duplicate (advisory `R1 type-duplicated`) is not refused.
             self.assertEqual(rules.refusals(name, same, root=root), [])
+            # Transitive include (`Widget.cpp -> Mid.h -> Leaf.h`) catches local redefinition; anonymous namespace passes.
+            write(root, 'reconstruction/area/Leaf.h', '#pragma once\nstruct Leaf { int a; };\n')
+            write(root, 'reconstruction/area/Mid.h', '#pragma once\n#include "Leaf.h"\n')
+            trans = '#include "Mid.h"\nstruct Leaf { float b; };\n'
+            self.assertTrue(any('R1 type-redefined' in line and 'Leaf.h' in line
+                                for line in rules.refusals(name, trans, root=root)))
+            anon = '#include "Mid.h"\nnamespace { struct Leaf { float b; }; }\n'
+            self.assertEqual(rules.refusals(name, anon, root=root), [])
 
     def test_a_comment_the_base_already_has_is_not_refused(self):
         name, old = 'reconstruction/area/Widget.cpp', '// Drafted by claude-x.\nint a;\n'

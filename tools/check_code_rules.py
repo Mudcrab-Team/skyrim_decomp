@@ -473,7 +473,7 @@ def has_raw_pointer_cast(body):
                 continue
             # Require a cast operand after `)`, not a parameter list, assignment, template arg, or member qualifier.
             after = body[m.end():m.end() + 20].lstrip()
-            if after and after[0] not in ',);{=<>' and not re.match(r'(?:const\b|noexcept\b|->)', after):
+            if after and after[0] not in ',);{=<>' and not re.match(r'(?:const\b|noexcept\b|mutable\b|->)', after):
                 return True
     return False
 
@@ -553,9 +553,11 @@ def refusal_rows(unit, comments=None):
                     break
         if hit_names:
             sample = ', '.join(hit_names[:4])
-            unit.add(fn.start, 'R42', 'renamed-decompiler',
-                     f'sequential placeholder locals ({sample}) in `{fn.name}` look like a renamed decompiler dump; '
-                     'use meaningful local names and typed expressions')
+            unit.findings.append((
+                unit.line(fn.start), 'R42', 'renamed-decompiler',
+                f'sequential placeholder locals ({sample}) in `{fn.name}` look like a renamed decompiler dump; '
+                'use meaningful local names and typed expressions',
+                fn))
     for line, parts in (unit.comments if comments is None else comments).items():
         for part in parts:
             text = COMMENT_EXEMPT.sub(' ', part)
@@ -880,7 +882,7 @@ def _header_types_for_unit(unit, root):
                 break
     included = [n for n in expand_includes(root, direct) if n != unit.name]
     header_types = {}
-    root_str = str(root)
+    root_str = str(Path(root).resolve())
     for inc in included:
         try:
             st = (Path(root) / inc).stat()
@@ -1041,7 +1043,7 @@ def declaration_rows(unit):
                 if nm and (at_file_scope(scope) or in_function):
                     kind = re.sub(r'\s+', ' ', declared[:nm.start(1)] + declared[nm.end(1):]).strip()
                     externs.append((nm.group(1), kind, position))
-                    if not unit.is_header:
+                    if not unit.is_header and '=' not in ATTRIBUTE.sub(' ', em.group(1)):
                         unit.add(position, 'R2', 'extern-outside-header',
                                  f'`extern {nm.group(1)}` declared in a .cpp; declare it once in a shared header')
             elif not unit.is_header and at_file_scope(scope) and ')' in statement and '=' not in statement \

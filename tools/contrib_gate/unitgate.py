@@ -85,8 +85,8 @@ if not draft:
     fork_point = base_rev.stdout.strip() if base_rev.returncode == 0 and base_rev.stdout.strip() else None
 
     def _base_text(rel):
-        shown = subprocess.run(['git', 'show', f'{fork_point}:{rel}'], capture_output=True)
-        return shown.stdout.decode('utf-8', 'replace') if shown.returncode == 0 else None
+        res = subprocess.run(['git', 'show', f'{fork_point}:{rel}'], capture_output=True)
+        return res.stdout.decode('utf-8', 'replace') if res.returncode == 0 else None
 
     for p in contrib_validation.source_problems('.', files, BUILD, base_text=_base_text if fork_point else None):
         report('SCREEN', '', p)
