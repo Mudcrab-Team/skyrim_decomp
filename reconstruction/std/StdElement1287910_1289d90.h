@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; declarations of standard library members over the stand-in elements of std/StdElement1287910.h.
+// Source exposure: mixed (the pinned image listing; std/StdElement1287910.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template over the stand-in elements of std/StdElement1287910.h.
 // StdElement1287910, StdElement1288830: GUESS(low) STANDIN; from StdElement1287910.h, labelled there
 #pragma once
 

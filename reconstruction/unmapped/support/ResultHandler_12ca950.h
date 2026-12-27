@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's units for 0x12caf20 and 0x12ca820; the executable's run-time type information; the pinned image listing).
-// Code origin: partly adapted from the handler of 0x12caf20 (unmapped/support/FreeFunction_12caf20.h), checked against the pinned image listing.
+// Source exposure: mixed (this project's units for 0x12caf20 and 0x12ca820; the executable's run-time type information; the pinned image listing; unmapped/support/FreeFunction_12caf20.h and unmapped/support/CallableBase_12caa60.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: partly adapted from the handler of 0x12caf20 (unmapped/support/FreeFunction_12caf20.h), checked against the pinned image listing.
 // ResultHandler_12ca950: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
-// ResultRequest_12ca950, ResultCallable_12ca950, a_params, request, error, found: GUESS(low)
+// ResultRequest_12ca950, ResultCallable_12ca950, a_params, request, requestId, result, error, found: GUESS(low)
 // BSPlatform, BNetResult, BSAsyncRequest, BSAsyncRequestBase, VoidParams, VoidFunction, NoteReply_12caf20, RemoveRequest_12caf20, Function12b2b60, Function12b4840, bnet, bnet_std, detail, CallableBase, ICopyableCallable, Invoke, callback: from the included headers, labelled there
 #pragma once
 
@@ -17,6 +17,7 @@ using ResultRequest_12ca950 = BSPlatform::BSAsyncRequest<std::function<void(BSPl
 // Hands the outcome of a reply without content to the request that asked for it, and ends that request.
 struct ResultHandler_12ca950
 {
+    // Passes the outcome on to the callback of the request that is waiting for it.
     void operator()(bnet::VoidParams a_params) const
     {
         const std::uint64_t requestId = a_params.requestId;
