@@ -8,7 +8,8 @@
 // GetCurrentThreadId, ReleaseSemaphore: OBSERVED; kernel32 imports called by the target
 // width, height, frameCount: GUESS(low)
 // unk008: GUESS(low)
-// _stat64i32, st_size: from the C runtime header sys/stat.h
+// _stat64i32: OBSERVED; the image imports the C runtime function of this name
+// st_size, unk00, unk18: GUESS(low); members of the structure of the same name
 // a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateXOffset: SIBLING(fo4-private@1b765c70, author-permission)
@@ -22,7 +23,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <sys/stat.h>
 
 // An open movie of the video library. Partial view.
 struct BINK
@@ -32,6 +32,17 @@ struct BINK
     std::uint32_t frameCount;  // 08
 };
 
+// The part of the C runtime's file status that is read. The runtime writes the whole structure, so the size is that of its
+// struct _stat64i32.
+struct _stat64i32
+{
+    std::uint8_t unk00[0x14];  // 00
+    std::int32_t st_size;      // 14
+    std::uint8_t unk18[0x18];  // 18
+};
+static_assert(sizeof(_stat64i32) == 0x30, "_stat64i32 size");
+
+extern "C" __declspec(dllimport) int _stat64i32(const char* a_path, struct _stat64i32* a_status);
 extern "C" __declspec(dllimport) BINK* BinkOpen(const char* a_name, std::uint32_t a_flags);
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void* a_semaphore, long a_releaseCount, long* a_previousCount);
