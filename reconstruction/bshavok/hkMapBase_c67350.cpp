@@ -8,7 +8,7 @@
 // Adapted bodies: insert of the included template, from momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:738 (CC0-1.0).
 #include "hkMapBase_c67350.h"
 
-// noinline: the game has this member of the map out of line at 0xc67de0, and insert calls it there.
+// noinline: the library makes one instance of the table growth for this kind of map, at 0xc67de0; insert calls it.
 template <> void HandleMap::resizeTable(hkMemoryAllocator&, int);
 
 // Sets the second name of a first one.
