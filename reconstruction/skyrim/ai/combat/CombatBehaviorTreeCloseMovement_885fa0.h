@@ -1,11 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and FreeFunction_4270d0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeCloseMovement, CombatBehaviorChildSelector, CombatBehaviorCircleDistant, CombatBehaviorSurround: EXE_RTTI
 // CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
-// kRandomNodeFormat_18ed420, RandomNode, a_name, a_chance, a_node, Function8f1e00, Function8f1ec0, Function8f2080, Function8f2090, a_actor, kText_195a8c8, kText_195a8e0, kText_195a8f0, kText_195a908, kText_195a928, kText_195a940, kText_195a948, kText_195a958, kText_195a968, kText_195a980, kText_195a9a8, kText_195a9b8, kText_195a9d8, kText_195a9f8, kText_195aa04, kText_195aa10: GUESS(low)
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
-// Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
+// Function8f1e00, Function8f1ec0, Function8f2080, Function8f2090, a_actor, kText_195a8c8, kText_195a8e0, kText_195a8f0, kText_195a908, kText_195a928, kText_195a940, kText_195a948, kText_195a958, kText_195a968, kText_195a980, kText_195a9a8, kText_195a9b8, kText_195a9d8, kText_195a9f8, kText_195aa04, kText_195aa10: GUESS(low)
+// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ValueNode, ConditionalNode, RandomNode, MemberFunc, Func, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // CombatBehaviorTree, CombatBehaviorAttacker, Actor: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 // CombatBehaviorAdvance, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorContextCloseMovement, CombatBehaviorFallback, CombatBehaviorFallbackSelector, CombatBehaviorFallbackToRanged, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorReposition, NextChildSelector, RandomValueChildSelector, Function882350, Function882580, ConditionalChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
@@ -13,7 +12,6 @@
 #include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
-#include "../../../unmapped/support/FreeFunction_4270d0.h"
 
 class CombatBehaviorCircleDistant;
 class CombatBehaviorSurround;
@@ -44,8 +42,6 @@ float Function8f1ec0(Actor* a_actor);  // callee at 0x8f1ec0
 float Function8f2080();  // callee at 0x8f2080
 float Function8f2090(Actor* a_actor);  // callee at 0x8f2090
 
-extern const char kRandomNodeFormat_18ed420[];  // 0x18ed420, defined in the image; the format of the name of a node that is entered by chance
-
 // These instances have bodies of their own in the image and are called there.
 // noinline: the target calls this instance out of line
 template <>
@@ -58,12 +54,5 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorSurr
 class CombatBehaviorTreeCloseMovement : public CombatBehaviorTree_8c4bd0
 {
 public:
-    // Names a node that is entered with the given chance.
-    template <class CHANCE>
-    static TreeBuilder RandomNode(const char* a_name, const CHANCE& a_chance, CombatBehaviorTreeNode* a_node)
-    {
-        return ConditionalNode(a_name, Func(Function4270d0, a_chance), a_node, true, kRandomNodeFormat_18ed420);
-    }
-
     void BuildTree() override;  // 00, compared: 0x885fa0
 };

@@ -8,7 +8,8 @@
 // Adapted bodies: Actor::Function6d32c0, adapted from 0x6d3890 (reconstruction/skyrim/ai/Actor_6d3890.cpp).
 #include "Actor_6d32c0.h"
 
-// Hands out the actor of the mount interaction, unless that actor or this one fails the IsUnk1 test.
+// Unless this actor passes IsUnk1, reads the actor of its mount interaction into a_outActor and clears it again if that
+// one does not pass IsUnk1 either. Says whether a_outActor holds an actor.
 bool Actor::Function6d32c0(NiPointer<Actor>& a_outActor)
 {
     BSTSmartPointer<RefrInteraction> interaction;

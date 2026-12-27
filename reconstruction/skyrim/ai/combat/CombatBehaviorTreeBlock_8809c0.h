@@ -45,11 +45,10 @@ extern const char kText_19599f0[];  // 0x19599f0, the name of a node for CombatB
 extern const char kText_1959a00[];  // 0x1959a00, the name of a node for CombatBehaviorBash, with a chance of its own
 extern const char kText_1959a10[];  // 0x1959a10, the name of a node for CombatBehaviorIdle
 
-// These instances have bodies of their own in the image and are called there.
-// noinline: the target calls this instance out of line
 // guess: the kind of attack that the context of a block is built with.
 constexpr CombatBehaviorContextMelee::ATTACK_TYPE kBlockContextAttackType = static_cast<CombatBehaviorContextMelee::ATTACK_TYPE>(1);
 
+// This instance has a body of its own in the image and is called there.
 // noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorBash>();  // callee at 0x881210

@@ -8,6 +8,8 @@
 #include "BSPathBuilder_1207fd0.h"
 
 // Returns the position of a node in inline or heap storage, or all ones when it is missing.
+// NOTE: the same helper stands in unmapped/support/BSPathBuilder_12081e0.cpp; it is repeated because that unit keeps it
+// in its .cpp.
 static inline unsigned BSPathBuilderFind(const BSPathBuilderList* list, const BSPathBuilderNode* node)
 {
     for (unsigned i = 0; i < list->count; ++i) {
