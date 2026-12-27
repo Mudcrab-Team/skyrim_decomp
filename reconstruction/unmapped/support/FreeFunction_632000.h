@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; main's headers, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; main's headers, labelled there; the pinned image listing; through skyrim_shared/saveload/BGSSaveLoadGame_618000.h, unmapped/support/FreeFunction_6132c0.h: labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function632000.
 // Function632000: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
@@ -8,6 +8,7 @@
 // BGSSaveLoadGame, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadBuffer, BGSFormChanges, Function6132c0, Container6132c0, LogLoadGameError: from the included headers, labelled there
 // NiPoint3_632000, Result_632000::locationID, Result_632000::baseID, Result_632000::newLocationID, Result_632000::cellX, Result_632000::cellY, Result_632000::location, Result_632000::angle, Result_632000::flags, g_saveLoadGame3223e18, kReferenceType_632000, kCreated_632000, kCellChanged_632000: GUESS(low); names chosen here
 // x, y, z, a_id, a_type, a_flags, a_table, a_cell, a_world, a_x, a_y, a_buffer, a_result, a_game, a_object, a_interior: GUESS(low); names chosen here
+// buffer: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there
 #pragma once
 
 #include <cstdint>

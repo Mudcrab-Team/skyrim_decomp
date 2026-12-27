@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing; through bscore/Unlock118990.h: labelled there).
 // Code origin: adapted from the sibling body cited below; the declarations follow the merged headers and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,6 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
 // Adapted bodies: TES::AttachCell
 // gridX, gridY, cellX, cellY: GUESS(low); names chosen here
+// cell: GUESS(low); names chosen here
+// Function118990, Unlock118990: from bscore/Unlock118990.h, labelled there
 #include "TES_1aabb0.h"
 
 #include "bscore/Unlock118990.h"

@@ -1,10 +1,12 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/fnv_decomp@2b07cb3e and from the included headers; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/fnv_decomp@2b07cb3e and from the included headers; the pinned image listing; through bshavok/HkpObj_c980d0.h, bshavok/hkpCdBody_b3fce0.h: labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling body cited in the .cpp; the declarations follow the included headers and the pinned image listing.
 // hkpShape, hkpCdBody, hkTransform, hkVector4, HkpObj_c980d0, KeyCache_c980d0: from the included headers, labelled there
 // hkpConvexShape: EXE_RTTI
 // ConvertKeysToVertices, radius, CollisionInput_c2f850, bodyA, bodyB, transform, FindSeparatingNormalc2f850, a_input, a_entry, a_cache, a_result, unk10, Unk_: GUESS(low)
 // a_keys, a_count, a_vertices: GUESS(low); names chosen here
+// BuildCache, Entry_c980d0, FindClosestPoints, cacheChanged, countA, countB, dimA, dimB, dims, entriesA, entriesB, keys: from bshavok/HkpObj_c980d0.h, labelled there
+// RotateDirection, quad, shape: from bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once
 
 #include "HkpObj_c980d0.h"

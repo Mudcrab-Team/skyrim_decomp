@@ -5,6 +5,7 @@
 // Listener_11d36c0, Factory_11d36c0, FactoryHolder_11d36c0, Manager_11d36c0, listeners, factory, state, lock, Create, GetArg, OnState2, OnStateOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // a_object, unk00, unk08, unk10, unk18, unk20, unk28, unk40, unk4C, unk50, unk58, unk60: GUESS(low); names chosen here: the places
 // arg1, arg2, arg: GUESS(low); names chosen here
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,7 +19,7 @@ class Listener_11d36c0
 {
 public:
     virtual void unk00();                          // 00
-    virtual void unk08();                          // 08
+    virtual void unk08();                          // 01
     virtual void OnState2(void* arg1, void* arg2); // 10
     virtual void unk18();                          // 18
     virtual void unk20();                          // 20
@@ -31,7 +32,7 @@ class Factory_11d36c0
 {
 public:
     virtual void              unk00();            // 00
-    virtual void              unk08();            // 08
+    virtual void              unk08();            // 01
     virtual void              unk10();            // 10
     virtual Listener_11d36c0* Create(void* arg);  // 18
 };
@@ -47,7 +48,7 @@ class Manager_11d36c0
 {
 public:
     virtual void  unk00();   // 00
-    virtual void* GetArg();  // 08
+    virtual void* GetArg();  // 01
 
     std::uint64_t                unk08[4];   // 08
     BSTArray<Listener_11d36c0*>  listeners;  // 28

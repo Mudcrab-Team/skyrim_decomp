@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x3acab0 SceneActionResultsCallBack::Save
 // CI hash: 0x3acab0 ?Save@SceneActionResultsCallBack@@UEAA_NAEAVBSStorage@@@Z
-// Labels: SceneActionResultsCallBack_3acab0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: none
 // a_storage: GUESS(low); names chosen here
 #include "SceneActionResultsCallBack_3acab0.h"

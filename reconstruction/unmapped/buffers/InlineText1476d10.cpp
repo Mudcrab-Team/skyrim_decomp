@@ -6,6 +6,8 @@
 // CI hash: 0x1476d10 ?SetLength@InlineText1476d10@@QEAAX_K@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426b0000_9_o2.cpp:213
 // Adapted bodies: InlineText1476d10::SetLength, from src/f4staging/f4blk_1426b0000_9_o2.cpp (0x1426b9350) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// CheckedCopy1476f60, Copy: from unmapped/buffers/CheckedCopy1476f60.h, labelled there
+// InlineTextShared, Reserve1268070: from unmapped/buffers/InlineTextShared.h, labelled there
 #include "InlineText1476d10.h"
 
 #include <cstring>

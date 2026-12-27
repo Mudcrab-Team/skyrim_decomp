@@ -4,10 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x386af0 ScriptRunner::GetNextLine
 // CI hash: 0x386af0 ?GetNextLine@ScriptRunner@@QEAA_NPEAVScript3860e0@@AEAW4SCRIPT_OUTPUT@@AEAIAEAHPEAPEAVTESObjectREFR@@_N@Z
-// Labels: ScriptRunner_386af0.h.
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_7_o2.cpp:14
 // Adapted bodies: ScriptRunner::GetNextLine
 // a_script, a_expression, a_offset, a_lineSize, a_owner, a_skip: GUESS(low); names chosen here
+// ScriptRunner::GetNextLine: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and body from the file named above
 #include "ScriptRunner_386af0.h"
 
 // For a call on an object the code of the function follows the index of the object. The object is looked up unless a_skip is

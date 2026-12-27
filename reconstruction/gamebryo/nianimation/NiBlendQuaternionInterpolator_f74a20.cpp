@@ -1,14 +1,16 @@
-// Source exposure: mixed (run-time type information; sibling decompilation code; community headers, CrashLogger PDB names and layouts through NiBlendInterpolator_f6d060.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; sibling decompilation code; community headers, CrashLogger PDB names and layouts through NiBlendInterpolator_f6d060.h; the pinned image listing; through bscore/Unlockef8a30.h, gamebryo/nimain/Unlockef8b10.h: labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling body cited below; the declarations and the layout come from the labelled sources and the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xf74a20 NiBlendQuaternionInterpolator::BlendValues
 // CI hash: 0xf74a20 ?BlendValues@NiBlendQuaternionInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAUNiQuaternion@@@Z
-// Labels: NiBlendQuaternionInterpolator_f74a20.h.
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_3_f2.cpp:8
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp (CC0-1.0): the text of the f4_decomp body of BlendValues comes from there.
 // Adapted bodies: BlendValues
 // scaled, inverseLength, valid, totalWeight, i, interpolator, updateTime, rotation, negated: GUESS(low); names chosen here
+// Functionef8a30, Unlockef8a30, Valueef8a30: from bscore/Unlockef8a30.h, labelled there
+// Functionef8b10, Quaternionef8b10, Unlockef8b10: from gamebryo/nimain/Unlockef8b10.h, labelled there
 #include "NiBlendQuaternionInterpolator_f74a20.h"
 
 #include <cmath>

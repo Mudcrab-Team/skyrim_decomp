@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Labels: FreeFunction_f3e560.h.
+// Labels: in the header of this unit.
 // 0xf383a0 NiBoxBV::Create
 // CI hash: 0xf383a0 ?Create@NiBoxBV@@UEBAPEAVNiBoundingVolume@@XZ
 // a_extent, a_center, a_axisX, a_axisY, a_axisZ: GUESS(low); names chosen here
+// Adapted bodies: none.
 #include "NiBoxBV_f383a0.h"
 
 // The box with the given half lengths, center and axes.

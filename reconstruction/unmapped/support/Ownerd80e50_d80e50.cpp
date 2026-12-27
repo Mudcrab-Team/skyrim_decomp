@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_b_f4.cpp:853
-// Adapted bodies: <GetResource>, from src/f4staging/f4blk_1420a0000_b_f4.cpp (0x1420ab940) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Ownerd80e50::Functiond80e50, from src/f4staging/f4blk_1420a0000_b_f4.cpp (0x1420ab940) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xd80e50 Ownerd80e50::Functiond80e50
 // CI hash: 0xd80e50 ?Functiond80e50@Ownerd80e50@@QEBAPEAUResourceBase@@PEAVResourceBinding@@@Z
 // index: GUESS(low); names chosen here
+// Ownerd80e50::Functiond80e50: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named above
 #include "Ownerd80e50_d80e50.h"
 
 // guess: returns the pointer itself for type zero, otherwise the bound entry at the index;

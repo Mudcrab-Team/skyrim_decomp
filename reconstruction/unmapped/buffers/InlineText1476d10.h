@@ -13,7 +13,7 @@ class InlineText1476d10
 public:
     static constexpr std::size_t kInlineCapacity = 0x23;
 
-    // Makes the text newLength characters long.
+    // Makes the text newLength characters long; it moves to a heap block when it no longer fits in the object, and what is added inside the object is zero.
     void SetLength(std::size_t newLength);  // compared: 0x1476d10
 
 private:

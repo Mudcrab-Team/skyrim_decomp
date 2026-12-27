@@ -4,10 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x496fb0 TESPackage::CopyOptions
 // CI hash: 0x496fb0 ?CopyOptions@TESPackage@@QEAAXAEBV1@@Z
-// Labels: TESPackage_49c240.h.
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_7_o2.cpp:879
 // Adapted bodies: TESPackage::CopyOptions, from src/f4staging/f4blk_140710000_7_o2.cpp (0x1407179d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // a_source: GUESS(low); names chosen here
+// TESPackage::CopyOptions: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
 #include "TESPackage_496fb0.h"
 
 // Copies the behavior flags, most option flags, the combat style and the speed from another package.

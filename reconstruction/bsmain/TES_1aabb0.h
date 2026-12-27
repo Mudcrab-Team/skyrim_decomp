@@ -1,12 +1,15 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing; through bsmain/TES_1a02d0.h, skyrim_shared/world/GridCellArray_227190.h: labelled there).
 // Code origin: adapted from the sibling body cited in the .cpp; the declarations follow the merged headers named below and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TES, TESObjectCELL, TESObjectLAND, TESWorldSpace, GridCellArray: from the included headers, labelled there
-// BGSLocation, LoadLocation: from skyrim_shared/world/BGSLocation_29a0d0.h, labelled there
-// TESDataHandler, CreateCellAt: from skyrim/controls/TESDataHandler_1bb4e0.h, labelled there
-// BGSAutoWater, Function5210d0: from ExteriorCellLoader_2a1790.h, labelled there
+// BGSLocation, LoadLocation: GUESS(low); partial view, named as merged units name it
+// TESDataHandler, CreateCellAt: GUESS(low); partial view, named as merged units name it
+// BGSAutoWater, Function5210d0: GUESS(low); partial view, named as merged units name it
 // g_dataHandler219ded8, g_emptyText1b58020: as merged headers name them; g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0: GUESS(low)
 // world, create, flag: GUESS(low); names chosen here
+// g_emptyText1b58020, g_autoWater21a05e0, cell: GUESS(low); names chosen here
+// Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater: from bsmain/TES_1a02d0.h, labelled there
+// IsCellAttached, Set, sub_1401D5440: from skyrim_shared/world/GridCellArray_227190.h, labelled there
 #pragma once
 
 #include "bsmain/TES_1a02d0.h"

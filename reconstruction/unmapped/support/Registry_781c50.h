@@ -8,6 +8,7 @@
 // g_3230774: GUESS(low); as skyrim_shared/actors/PlayerCharacter_749de0.h names it
 // kLastSlot, unk00, unk08: GUESS(low); names chosen here
 // item: GUESS(low); names chosen here
+// AddHead, BSSimpleList, IsInList: from bscore/BSSimpleList.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -29,7 +30,7 @@ struct Registry_781c50
 {
     static constexpr std::int32_t kLastSlot = 6;
 
-    // Puts the item into the list of its slot, unless it is there already.
+    // Puts the item into the list of its slot, unless it is there already, and makes the list when there is none. An item of another generation or without one of the slots is left out.
     void Function781c50(Item_781c50* item);
 
     std::uint64_t               unk00[22];             // 00

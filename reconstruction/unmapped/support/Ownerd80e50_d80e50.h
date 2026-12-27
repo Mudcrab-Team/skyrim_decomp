@@ -35,7 +35,8 @@ struct BoundEntryd80e50
 class Ownerd80e50
 {
 public:
-    // guess: returns the resource the handle refers to.
+    // guess: returns the pointer itself for type zero, otherwise the bound entry at the index;
+    // an index that cannot be read directly goes to the binding's ReportBadIndex.
     ResourceBase* Functiond80e50(ResourceBinding* a_binding) const;  // compared: 0xd80e50
 
     std::int32_t type;  // 00
