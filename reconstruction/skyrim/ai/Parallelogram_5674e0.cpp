@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of skyrim/ai/Sphere_566800.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
+// Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation; declarations of leaves/StaticSingleton.h, skyrim/ai/Sphere_566800.h, skyrim/ai/SweptShape_56b580.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: SegmentDistanceSquared_5656d0, ClampFraction.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_f2.cpp:449
@@ -10,18 +10,17 @@
 // CI hash: 0x5674e0 ?UnitTest@CombatMathUtilities@@YAXXZ
 // 0x5655d0 CombatMathUtilities::CalculateDistanceSquared
 // CI hash: 0x5655d0 ?CalculateDistanceSquared@CombatMathUtilities@@YAMAEBVLineSegment@1@AEBVNiPoint3@@@Z
-// QGenerator, RandomFloat, Square, Direction, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
+// Single_1ea850: from leaves/StaticSingleton.h, labelled there
+// QGenerator, RandomFloat, Square, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
 // ClampFraction, offset, uv, determinant, uw, vw, s, t, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
 // coneRadius1, coneRadius2, coneVector, distance, length1, length2, nearest1, nearest2, projection, radius1, radius2, s_generator, step, test, translation, value, vector1, vector2: GUESS(low) STANDIN; placeholder names
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "Parallelogram_5674e0.h"
+#include "../../leaves/StaticSingleton.h"
 
 namespace
 {
-// The vector of a segment, as a copy.
-inline NiPoint3 Direction(const CombatMathUtilities::LineSegment& a_segment) { return a_segment.QVector(); }
-
 // Limits a segment parameter to the range 0 to 1.
 inline float ClampFraction(float a_value)
 {
@@ -45,11 +44,11 @@ inline float SegmentDistanceSquared_5656d0(const CombatMathUtilities::LineSegmen
     const float length2 = a_segment2.QSquaredLength();
     const float uv = a_segment1.QVector().Dot(a_segment2.QVector());
     const float determinant = length1 * length2 - uv * uv;
-    const float uw = Direction(a_segment1).Dot(offset);
-    const float vw = Direction(a_segment2).Dot(offset);
+    const float uw = a_segment1.QVector().Dot(offset);
+    const float vw = a_segment2.QVector().Dot(offset);
     float s = 0.0f;
     if (determinant > 1.0e-4f) {
-        s = ClampFraction((uv * vw - a_segment2.QSquaredLength() * uw) / determinant);
+        s = ClampFraction((uv * vw - length2 * uw) / determinant);
     }
     float t = s * uv + vw;
     if (t < 0.0f) {
@@ -61,8 +60,8 @@ inline float SegmentDistanceSquared_5656d0(const CombatMathUtilities::LineSegmen
     } else {
         t /= length2;
     }
-    NiPoint3 nearest1 = a_segment1.QStart() + Direction(a_segment1) * s;
-    const NiPoint3& nearest2 = a_segment2.QStart() + Direction(a_segment2) * t;
+    const NiPoint3 nearest1 = a_segment1.QStart() + a_segment1.QVector() * s;
+    const NiPoint3 nearest2 = a_segment2.QStart() + a_segment2.QVector() * t;
     NiPoint3 separation = nearest1 - nearest2;
     return separation.Dot(separation);
 }
@@ -197,7 +196,7 @@ void UnitTest()
         const Cone cone(coneStart, coneVector, coneRadius1, coneRadius2);
         const SweptShape<Capsule> sweptCapsule(capsule1, translation);
 
-        // NOTE: original the result of every test below is thrown away; only the loops use one, to stop early.
+        // NOTE: original (seen in the pinned image listing): the results of the tests below are not used; only the loops use one, to stop early.
         CalculateIntersection(static_cast<const Shape&>(sphere1), static_cast<const Shape&>(sphere2));
         CheckIntersection(sphere1, sphere2);
 

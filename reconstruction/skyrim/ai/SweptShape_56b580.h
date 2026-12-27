@@ -4,9 +4,10 @@
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // QShape, QTranslation, QSegment, QStart, QEnd, QVector, QRadius, QRadius1, QRadius2: SYMBOLS(fo4-pdb)
 // usID, ucType, Flags, Start, Vector, fSquaredLength, Segment, fRadius, fRadius1, fRadius2, mShape, Translation: SYMBOLS(fo4-pdb)
-// QTag, QType, QSquaredLength, ShapeType, a_type, a_start, a_vector, a_radius, a_radius1, a_radius2, a_shape, a_translation: GUESS(low)
+// QTag, QType, QSquaredLength, a_type, a_start, a_vector, a_radius, a_radius1, a_radius2, a_shape, a_translation: GUESS(low)
 // Tagged565570: GUESS(low) STANDIN; from unmapped/support/FreeFunction_565570.h, labelled there
-// g_kind32049a4, g_kind32049ac: from unmapped/support/FreeFunction_56e880.h, labelled there
+// ShapeType: GUESS(low); the type number of a swept shape, g_kind32049a8 for a Sphere and g_kind32049b4 for a Capsule
+// g_kind32049a4, g_kind32049a8, g_kind32049ac, g_kind32049b4: from unmapped/support/FreeFunction_56e880.h, labelled there
 // UNIT_X, Dot, Length, Unitize, Add, AddUninitialized, Clear, GetLast, QBuffer, QAllocSize, BSTArrayAllocatorFunctor, pAllocator: SYMBOLS(fo4-pdb)
 // UpdateSimplex, BSScrapArray: SYMBOLS(tesv-2013-map)
 // NiPoint3, x, y, z, BSTArray, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -214,7 +215,7 @@ public:
     std::uint32_t QType() const { return Tag.unk00; }
 
 private:
-    // The symbols name three members here. All code of ours reads and writes the four bytes as one type number.
+    // The symbols name three members here; the functions compared so far use the four bytes as one type number.
     union
     {
         struct
@@ -280,7 +281,7 @@ class SweptShape : public Shape
 {
 public:
     SweptShape(const T& a_shape, const NiPoint3& a_translation) : Shape(ShapeType), mShape(a_shape), Translation(a_translation) {}
-    // The unit FreeFunction_56e880 declares these two numbers as g_kind32049a8 and g_kind32049b4.
+    // The type number of the shape with its path; declared only. FreeFunction_56e880.h declares the two numbers as g_kind32049a8 and g_kind32049b4.
     static const std::uint32_t ShapeType;  // 0x32049a8 when T is Sphere, 0x32049b4 when T is Capsule
 
     const T& QShape() const { return mShape; }
