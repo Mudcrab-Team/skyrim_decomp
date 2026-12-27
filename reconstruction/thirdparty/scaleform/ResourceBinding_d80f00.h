@@ -18,7 +18,7 @@ struct ResourceBase {
 
 struct ResourceHandle {
     ResourceBase* resource;
-    std::uint64_t aux;
+    void*         aux;
 };
 static_assert(sizeof(ResourceHandle) == 0x10, "ResourceHandle size");
 
