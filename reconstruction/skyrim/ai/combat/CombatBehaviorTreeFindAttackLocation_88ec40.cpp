@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers this unit includes, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of the headers this unit includes, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing
 // 0x88ec40 CombatBehaviorTreeFindAttackLocation::BuildTree

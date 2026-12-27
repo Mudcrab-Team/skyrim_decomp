@@ -16,6 +16,7 @@ namespace
 
 // Sends the actor to the surface of the water once its path has ended. For an actor for which Function673a50 holds it ends the
 // run-once package and stops the movement instead.
+// NOTE: the headers name Function673a50 as a member of Character only, so the actor is seen as one for this call.
 void AIProcess::Function714f00(Actor* apActor)
 {
     if (!apActor) {

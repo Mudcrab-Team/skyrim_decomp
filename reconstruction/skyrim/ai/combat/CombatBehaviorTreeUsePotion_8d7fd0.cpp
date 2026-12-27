@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers this unit includes, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of the headers this unit includes, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing
 // 0x8d7fd0 CombatBehaviorTreeUsePotion::BuildTree
@@ -7,13 +7,12 @@
 #include "CombatBehaviorTreeUsePotion_8d7fd0.h"
 
 // Builds the tree. Guess from the names of its nodes: in the context of the potion, the actor repeatedly drinks it and then
-// waits, or else idles. The context is built from what Function55fc90 hands out; main has that getter only under the stand-in
-// Obj55fc90, and guess: the object here is the equip context.
+// waits, or else idles. The context is built from the inventory item that Function55fc90 of the equip context hands out.
 void CombatBehaviorTreeUsePotion::BuildTree()
 {
     const float wait = g_drinkPotionWait20a2fe0;
     CreateTree(
-        TreeBuilder(kText_19673c0, CombatBehaviorTreeShout::CreateContextNode<CombatBehaviorContextUsePotion>(MemberFunc<Obj55fc90>(&Obj55fc90::Function55fc90)))
+        TreeBuilder(kText_19673c0, CombatBehaviorTreeShout::CreateContextNode<CombatBehaviorContextUsePotion>(MemberFunc<CombatBehaviorEquipContext>(&CombatBehaviorEquipContext::Function55fc90)))
             [TreeBuilder(kText_19673d8, CreateNode<CombatBehaviorRepeat>())
                  [TreeBuilder(kText_19673f0, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
                       [TreeBuilder(kText_1967408, CreateNode<CombatBehaviorSequence>())
