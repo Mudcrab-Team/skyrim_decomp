@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_f4.cpp:449 (similar body: IsKindOf, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiLightDimmerController, NiLightDimmerController::Update, NiUpdateData, Update4: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiLightDimmerController, NiLightDimmerController::Update, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiObject, NiObjectNET, NiTimeController, NiInterpolator, NiLight, NiRTTI, DeleteThis, GetRTTI, ComputeScaledTime, AlwaysUpdate, flags, lastTime, scaledTime, target, fade, ambient, diffuse, Update1, Update3, GetActiveTimeRange, a_beginKeyTime, a_endKeyTime, a_interpTarget, baseRTTI, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiLightDimmerController::interpolator: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiLight::unk10, NiLight::unk128, NiInterpolator::unk14, a_time, a_value: GUESS(low)
@@ -107,7 +107,7 @@ public:
     virtual bool Update1(float a_time, NiObjectNET* a_interpTarget, NiQuatTransform& a_value);// 25 (+0x128)
     virtual void Unk_26();                                                              // 26
     virtual bool Update3(float a_time, NiObjectNET* a_interpTarget, NiPoint3& a_value); // 27 (+0x138)
-    virtual bool Update4(float a_time, NiObjectNET* a_interpTarget, NiQuaternion& a_value);  // 28 (+0x140)
+    virtual void Unk_28();                                                              // 28
     virtual bool Update(float a_time, NiObjectNET* a_interpTarget, float& a_value);     // 29 (+0x148)
     virtual void Unk_2A();                                                              // 2A
     virtual void Unk_2B();                                                              // 2B

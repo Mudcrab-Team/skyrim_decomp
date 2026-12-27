@@ -17,9 +17,8 @@ NiString& NiString::Function156de80(char* a_text)
     if (a_text != m_kHandle) {
         Release(m_kHandle);
         m_kHandle = AllocateAndCopy(a_text);
-        if (m_kHandle) {
-            Header(m_kHandle)->length = std::strlen(m_kHandle);
-        }
+        // NOTE: original records the length again, although AllocateAndCopy has just recorded it.
+        CalcLength();
     }
     return *this;
 }

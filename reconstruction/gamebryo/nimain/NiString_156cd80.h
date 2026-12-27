@@ -92,6 +92,14 @@ public:
         return handle;
     }
 
+    // Records the length of the text in front of it.
+    void CalcLength()
+    {
+        if (m_kHandle) {
+            Header(m_kHandle)->length = std::strlen(m_kHandle);
+        }
+    }
+
     // Replaces the text by a copy of another one.
     NiString& operator=(const char* a_text);  // compared: 0x156ddb0
 
