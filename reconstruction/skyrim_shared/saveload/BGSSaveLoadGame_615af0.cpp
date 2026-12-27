@@ -9,12 +9,6 @@
 // Adapted bodies: KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
 #include "BGSSaveLoadGame_615af0.h"
 
-extern BSNonReentrantSpinLock g_initFormsLock3223e28;                // data at 0x3223e28
-extern IOManager* g_ioManager331f570;                                // data at 0x331f570
-extern AnimationFileManagerSingleton* g_animationFileManager31e0b30;  // data at 0x31e0b30
-extern PlayerCharacter* g_player3230778;                             // data at 0x3230778
-extern GarbageCollector* g_garbageCollector219e5d0;                  // data at 0x219e5d0
-
 namespace
 {
     constexpr std::uint32_t kDeletedBit = 5;

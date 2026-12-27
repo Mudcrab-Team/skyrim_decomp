@@ -6,7 +6,7 @@
 // BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::PopulateFileEntryData, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveFileReader6149f0, SaveFileReader6149f0::ReadEntry61ee40, BGSSaveLoadManager::OpenSaveFile622390, g_saveLoadManager3223e60, BSWin32SaveDataSystemUtility::IsUserSave159ac20, chars, other, gap08, shownName, gap20, populateState, gap65, unreadable, gap69, entry, path, readFlags, openMode, reader, unk08, BSFixedString: GUESS(low)
 // BGSSaveLoadManager::Save_Impl, a_deviceID, a_outputStats, a_fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the callee at 0x6227f0
-// Function622780, Function623a00, Function159ab60, Function159aba0, Function159abe0, Function6145c0, a_entry, a_name, a_arg2: GUESS(low); functions named after their addresses
+// Function622780, Function623a00, Function159ab60, Function159aba0, Function159abe0, Function6145c0, a_entry, a_name, a_arg, a_arg2: GUESS(low); functions named after their addresses
 // BGSSaveLoadFileEntry::unk60: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

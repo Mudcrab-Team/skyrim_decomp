@@ -58,6 +58,12 @@ public:
     void Add(TESObjectREFR* a_refr, bool a_arg2);  // callee at 0x64dab0
 };
 
+extern BSNonReentrantSpinLock g_initFormsLock3223e28;                // data at 0x3223e28
+extern IOManager* g_ioManager331f570;                                // data at 0x331f570
+extern AnimationFileManagerSingleton* g_animationFileManager31e0b30;  // data at 0x31e0b30
+extern PlayerCharacter* g_player3230778;                             // data at 0x3230778
+extern GarbageCollector* g_garbageCollector219e5d0;                  // data at 0x219e5d0
+
 // References that are held until the queue ends.
 class HeldReferenceQueue : public BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>
 {
