@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // TESObjectREFR::Function2e64f0, TESObjectREFR::GetCellWorldSpace, TESWorldSpace::Function30e510, TESObjectCELL::IsInteriorCell: GUESS(low)
-// TESWorldSpace, TESObjectCELL::fullName, TESObjectCELL::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace, TESObjectCELL::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_position, context, empty, cellSpace: GUESS(low)
 // TESObjectREFR, TESObjectCELL, NiPoint3, location, parentCell, data: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 // Adapted bodies: none known.
