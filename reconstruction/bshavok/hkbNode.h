@@ -78,6 +78,8 @@ struct hkStringPtr
     // Havok is built without exceptions.
     hkStringPtr(hkFinishLoadedObjectFlag a_flag) noexcept;
 
+    hkStringPtr& operator=(const char* a_string);  // callee at 0xaa77f0, declared only
+
     char* _data;  // 00
 };
 
