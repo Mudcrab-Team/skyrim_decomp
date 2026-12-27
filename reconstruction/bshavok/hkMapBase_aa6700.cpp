@@ -12,7 +12,7 @@
 // Adapted bodies: findOrInsertKey and insert of the included template, from momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:684, :738 (CC0-1.0).
 #include "hkMapBase_aa6700.h"
 
-// noinline: the image calls it from these functions; it is not reconstructed here.
+// noinline: the game has this member of the map out of line at 0xaa6d30, and the two functions that add a key call it there.
 template <> void AddressAddressMap::resizeTable(hkMemoryAllocator&, int);
 
 // The place of an address.
