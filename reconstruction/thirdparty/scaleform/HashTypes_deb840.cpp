@@ -1,0 +1,11 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names, both through the included headers; the pinned image listing).
+// Code origin: explicit instantiation of the templates in GHashSetBase.h with the stand-in types of the included header; checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xdeb840 GHash::Set, HashTypes_de6c70::Table
+// CI hash: 0xdeb840 ?Set@?$GHash@_KVHeapString@@V?$GFixedSizeHash@_K@@U?$AutoHashAllocator@$01@@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXAEB_KAEBVHeapString@@@Z
+// Adapted bodies: GHash::Set and GHashSetBase::Set, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHash.h:66 and GHashSetBase.h:241.
+#include "HashTypes_de6c70.h"
+
+// Stores the value under the key.
+template void HashTypes_de6c70::Table::Set(const std::uint64_t&, const HeapString&);
