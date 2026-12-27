@@ -38,6 +38,7 @@ public:
     void ForceWeather(TESWeather* weather, bool override);
     void ResetWeather();
     void Function415660();
+    void Function4158d0(std::uint32_t a_time, std::uint32_t a_blendTime, bool a_blend, float a_timeWeight);  // compared: 0x4158d0
 
     std::uint8_t gap00[0x48];
     // 048
