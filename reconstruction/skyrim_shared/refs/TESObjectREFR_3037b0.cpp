@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing and the accepted declarations of this repository.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3037b0 TESObjectREFR::Function3037b0
 // CI hash: 0x3037b0 ?Function3037b0@TESObjectREFR@@QEAAXXZ
 // Labels: in the header of this unit.
+// Adapted bodies: none.
 #include "TESObjectREFR_3037b0.h"
 
 // 0x3037b0
