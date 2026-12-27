@@ -4,7 +4,8 @@
 // DoorTeleportData, linkedDoor, position, rotation, TESForm, TESObjectREFR, TESBoundObject, TESFile, ObjectRefHandle, GetFile, AddCompileIndex, LookupByID, CreateRefHandle, formType, FormType, Door: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // objectReference: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of OBJ_REFR there, which this view does not keep apart
 // value, unk08, unk1B, unk20: GUESS(low)
-// ResolveLink, a_mod, a_idx, a_id, a_file, a_formID, formID, g_emptyHandle219e55c: GUESS(low)
+// ResolveLink, a_mod, a_idx, a_id, a_file, a_formID, formID, g_emptyHandle219e55c, door: GUESS(low)
+// _finite, _isnan: OBSERVED; C runtime functions the image imports
 // NiPoint3, g_zeroPoint331c458, x, y, z: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 #pragma once
 

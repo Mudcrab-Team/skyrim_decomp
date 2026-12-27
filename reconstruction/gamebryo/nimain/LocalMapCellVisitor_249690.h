@@ -5,7 +5,7 @@
 // CullDescriptor, DispatchCullAndAccumulate: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // LocalMapCullingProcess, LocalMapCamera: CRASHLOGGER_PDB(59818@2026.10.24); partial views
-// owner, unkFlag, accumulator, camera, layers, layer, culled, descriptor: GUESS(low)
+// owner, unkFlag, accumulator, camera, layers, layer, culled, descriptor, cell3D, child, length, cell: GUESS(low)
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 // CellState, GetCell3D, GridCellArray, TESObjectCELL, cellState, kAttached: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 // unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h

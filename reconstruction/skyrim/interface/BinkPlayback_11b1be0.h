@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; sibling names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
-// BinkPlayback, Play, Update, Close, bink, textures, frame, unk14, scale, x, y, state, starting: GUESS(low)
+// BinkPlayback, Play, Open, Update, Close, bink, textures, frame, unk14, scale, x, y, state, starting: GUESS(low)
 // a_name, a_arg2, a_quiet, a_arg4, a_preload, a_letterBoxed, a_flag7, a_flag8, a_forcePreload, CreateTextures11b2990: GUESS(low)
-// BINK, Width, Height, Frames, BinkOpen: OBSERVED; the image imports the video library by this name
+// BINK, Width, Height, Frames, BinkOpen, GetCurrentThreadId: OBSERVED; the image imports the video library by this name
 // _stat64i32, st_size, unk00, unk18, pad08: GUESS(low)
 // a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)

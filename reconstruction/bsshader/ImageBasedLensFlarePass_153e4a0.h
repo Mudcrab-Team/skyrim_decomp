@@ -6,8 +6,9 @@
 // g_value20d7e10, g_value20d7e14, g_value20d7e18, g_value20d7e1c, g_value20d7e20, g_value3436364, g_value20d7e24, g_value20d7e28, g_value20d7e2c, g_value20d7e30: GUESS(low)
 // g_value20d7e34, g_value20d7e38, g_value3436368, g_value343636c, g_value20d7e3c, g_value20d7e40, g_value20d7e44: GUESS(low)
 // unk31, a_blur, a_downsample, a_downsampleIgnoreBrightest, a_downsampleCS, a_downsampleIgnoreBrightestCS, a_iblensFlares: GUESS(low)
-// ImageBasedLensFlarePass and its members: from ImageSpaceManager_14eee10.h, labelled there
-// Setting, data, b, f, u: from bsmain/Setting_116fda0.h, labelled there
+// ImageBasedLensFlarePass, BSImagespaceShader, unk38, unk60, blur, downsample, downsampleIgnoreBrightest, downsampleCS, downsampleIgnoreBrightestCS, iblensFlares, unk30: from bsshader/ImageSpaceManager_14eee10.h, labelled there
+// Setting, data: from bsmain/Setting_116fda0.h, labelled there
+// b, f, u: GUESS(low)
 #pragma once
 
 #include "../bsmain/Setting_116fda0.h"
