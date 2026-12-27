@@ -1,6 +1,6 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: hkMatrixfNm_bf7c80::setMul.
+// Source exposure: mixed (names and declarations from the sibling decompilation; CommonLibSSE-NG declarations; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from the sibling decompilation and, for the copy assignment in the header, from CommonLibSSE-NG; adapted bodies: hkMatrixfNm_bf7c80::setMul and hkVector4f_bf7c80::operator=.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xbf7c80 hkMatrixfNm_bf7c80::setMul
 // CI hash: 0xbf7c80 ?setMul@hkMatrixfNm_bf7c80@@QEAAXAEBU1@0@Z

@@ -15,7 +15,7 @@ int hkStringBuf_aad910::lastIndexOf(const char* needle, int startIndex, int endI
     int result = -1;
     const char* found = FindText_b21700(m_data, needle);
     while (found) {
-        result = (int)(found - m_data);
+        result = static_cast<int>(found - m_data);
         found = FindText_b21700(found + 1, needle);
     }
     return result;

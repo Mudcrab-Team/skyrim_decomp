@@ -1,6 +1,8 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
+// Source exposure: mixed (names and declarations from the sibling decompilation; CommonLibSSE-NG declarations; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from the sibling decompilation and, for the copy assignment, from CommonLibSSE-NG; adapted bodies are named below and in the .cpp.
+// Adapted bodies: hkVector4f_bf7c80::operator= has the form of hkVector4::operator= in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT), as in bshavok/hkVector4_b06940.h
+// operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4f_bf7c80, hkArray_bf7c80, setMul, setSize, setZero, addMul, begin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // m_elements, m_numRows, m_numCols, m_data, m_size, m_capacityAndFlags, m_quad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // hkMatrixfNm_bf7c80: STANDIN GUESS(low); the same matrix as hkMatrixfNm_bf6da0 (bshavok/hkMatrixfNm_bf6da0.h), whose elements are whole vectors here
@@ -13,7 +15,7 @@
 // Four numbers that the processor adds and multiplies at once.
 struct hkVector4f_bf7c80
 {
-    // Copies the four numbers in one step.
+    // Copies the four numbers in one step, as hkVector4::operator= of the accepted bshavok/hkVector4_b06940.h does.
     hkVector4f_bf7c80& operator=(const hkVector4f_bf7c80& a_other)
     {
         m_quad = a_other.m_quad;

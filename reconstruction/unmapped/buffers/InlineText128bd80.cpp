@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h, unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
-// Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp) and 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp).
-// Adapted bodies: InlineText128bd80::Append, AppendText and AppendInPlace, from unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
+// Code origin: adapted from this project's reconstruction of 0x13e00b0 (unmapped/buffers/InlineText13e00b0.cpp), 0x1270e50 (unmapped/buffers/InlineText1270e50.cpp) and unmapped/buffers/FixedText1259ff0.h.
+// Adapted bodies: InlineText128bd80::Append and AppendText and BoundedText128bd80::AppendBounded, from unmapped/buffers/InlineText13e00b0.cpp; AppendBounded takes its steps from FixedText1259ff0::AppendText (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x128bd80 InlineText128bd80::Append
@@ -33,19 +33,6 @@ void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
     }
 }
 
-// Appends to a text that stands in place, without a heap block. A run that is longer than the room is reported and cut.
-inline void InlineText128bd80::AppendInPlace(const char* a_text, unsigned __int64 a_count)
-{
-    Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
-    unsigned __int64 taken = Room();
-    if (a_count < taken) {
-        taken = a_count;
-    }
-    CheckedCopy128e660::Copy(inlineText + length, taken, a_text, taken);
-    length += taken;
-    inlineText[length] = 0;
-}
-
 // Appends a_count characters of a_text; an empty run changes nothing.
 inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a_count)
 {
@@ -56,7 +43,7 @@ inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
-        AppendInPlace(a_text, a_count);
+        AppendBounded(a_text, a_count);
         return;
     }
 

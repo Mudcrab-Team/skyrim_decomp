@@ -19,7 +19,7 @@ template <class K, class V>
 class hkMapBase_af51f0
 {
   public:
-    V getWithDefault(K key, V defaultValue) const;  // callee declared only
+    V getWithDefault(K key, V defaultValue) const;  // callee at 0xaa6960, declared only
     void* m_elem;
     int m_numElems;
     int m_hashMod;

@@ -42,7 +42,7 @@ struct String_e34c50
 };
 static_assert(sizeof(String_e34c50) == 0x8, "String_e34c50 size");
 
-// Holds the key type enumeration.
+// Holds the key type enumeration. It has the one enumerator that the sibling names; others are not known.
 struct StyleManagerBase_e34c50
 {
     enum KeyType
