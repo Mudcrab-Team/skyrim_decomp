@@ -18,9 +18,9 @@ const BSFixedString& TESObjectREFR::Function2e64f0()
         return parentCell->fullName;
     }
 
-    TESWorldSpace* worldSpace = GetCellWorldSpace();
-    if (worldSpace) {
-        return *worldSpace->Function30e510(data.location);
+    TESWorldSpace* cellSpace = GetCellWorldSpace();
+    if (cellSpace) {
+        return *cellSpace->Function30e510(data.location);
     }
 
     static BSFixedString empty("");
