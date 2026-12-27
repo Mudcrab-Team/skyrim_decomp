@@ -17,6 +17,7 @@
 // TESForm::GetKeywordForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::Function1d7470: GUESS(low); a neutral name for a callee; guess: the equip slot of the form
 // unk1B, unk1C: GUESS(low)
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
 #include <cstddef>
@@ -138,6 +139,7 @@ public:
 
     BGSKeywordForm* GetKeywordForm();   // callee at 0x1d8a50
     BGSEquipSlot*   Function1d7470();  // callee at 0x1d7470
+    bool            IsPersistent() const;  // callee at 0x2e4ac0
 
     // The kind of the form.
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }

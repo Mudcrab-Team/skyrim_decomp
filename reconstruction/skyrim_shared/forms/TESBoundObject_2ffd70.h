@@ -22,6 +22,9 @@
 // Actor, NiLight, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // QueuedFile: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // ModelHandle: GUESS(low); forward-declared only
+// TESObjectCELL, TESWorldSpace::GetSkyCell, TESWorldSpace::persistentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace::AddCell, apCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/world/TESWorldSpace_30ea60.h
+// TESWorldSpace::GetPersistentCell, TESWorldSpace::AddToPersistentCell, TESWorldSpace::AddToSkyCell, unk058: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,6 +37,7 @@ class ModelHandle;
 class NiLight;
 class NiNode;
 class QueuedFile;
+class TESObjectCELL;
 class TESModelTextureSwap;
 struct DestructibleObjectData;
 namespace BSModelDB
@@ -119,6 +123,8 @@ class TESFullName : public BaseFormComponent
 {
 public:
     ~TESFullName() override;  // 00
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
     virtual std::uint32_t GetFullNameLength() const;  // 04
     virtual const char* GetFullName() const;  // 05
 
@@ -289,7 +295,19 @@ public:
 };
 static_assert(offsetof(TESObjectLIGH, data) == 0xE0, "TESObjectLIGH::data offset");
 
-// Partial view of a world space: the members are left out.
+// Partial view of a world space.
 class TESWorldSpace : public TESForm, public TESFullName, public TESModel
 {
+public:
+    bool           AddCell(TESObjectCELL* apCell);           // callee at 0x30ea60
+    TESObjectCELL* GetSkyCell();                             // callee at 0x311640
+    void           AddToSkyCell(TESObjectREFR* a_reference);  // the function at 0x311270
+
+    // Each defined in the header of the unit that uses it.
+    TESObjectCELL* GetPersistentCell();
+    void           AddToPersistentCell(TESObjectREFR* a_reference);
+
+    std::uint8_t   unk058[0x30];    // 058
+    TESObjectCELL* persistentCell;  // 088
 };
+static_assert(offsetof(TESWorldSpace, persistentCell) == 0x88, "TESWorldSpace::persistentCell offset");
