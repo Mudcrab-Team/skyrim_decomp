@@ -7,10 +7,7 @@
 // 0x8de1d0 CombatRayCastPath::BuildPath
 // CI hash: 0x8de1d0 ?BuildPath@CombatRayCastPath@@QEAA_NAEBVBSPathingLocation@@0@Z
 // Adapted bodies: the compared body, from the merged unit CombatRayCastPath_8de410
-// CombatRayCastPath, BuildPath: labelled in the header
-// startLocation, endLocation, result, request, pathNodes: from skyrim/ai/combat/CombatRayCastPath_8de410.h, labelled there
-// BSTSmartPointer: from bscore/BSScrapArray.h, labelled there
-// BSPathingRequest: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there
+// CombatRayCastPath, BuildPath: labelled in the header; startLocation, endLocation, result, request, pathNodes: from skyrim/ai/combat/CombatRayCastPath_8de410.h, labelled there; BSTSmartPointer: from bscore/BSScrapArray.h, labelled there; BSPathingRequest: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there
 // rayCastRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // nodes: GUESS(low)
 #include "CombatRayCastPath_8de1d0.h"
