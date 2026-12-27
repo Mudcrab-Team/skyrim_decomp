@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Registry_781c50::Function781c50.
 // Registry_781c50::Function781c50: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// lists, slot, generation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// slot, generation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Registry_781c50, Item_781c50: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // Registry_781c50::lists: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // g_3230774: GUESS(low); as skyrim_shared/actors/PlayerCharacter_749de0.h names it

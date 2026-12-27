@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: NiString::Function156de80.
 // NiString: from NiString_156cd80.h, labelled there
-// NiString::Function156de80: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 #pragma once
 
 #include "gamebryo/nimain/NiString_156cd80.h"

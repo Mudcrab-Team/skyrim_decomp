@@ -20,7 +20,7 @@ class Listener_11d36c0
 public:
     virtual void unk00();                          // 00
     virtual void unk08();                          // 01
-    virtual void OnState2(void* arg1, void* arg2); // 10
+    virtual void OnState2(void* arg1, void* arg2); // 02
     virtual void unk18();                          // 18
     virtual void unk20();                          // 20
     virtual void unk28();                          // 28
@@ -33,7 +33,7 @@ class Factory_11d36c0
 public:
     virtual void              unk00();            // 00
     virtual void              unk08();            // 01
-    virtual void              unk10();            // 10
+    virtual void              unk10();            // 02
     virtual Listener_11d36c0* Create(void* arg);  // 18
 };
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/fnv_decomp@2b07cb3e and from the included headers; the pinned image listing).
+// Source exposure: mixed (run-time type information; names and declarations from the sibling momusdigital/fnv_decomp@2b07cb3e and from the included headers; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling body cited below; the declarations follow the included headers and the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

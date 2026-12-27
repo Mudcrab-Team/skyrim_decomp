@@ -9,7 +9,7 @@
 // uiStartLength, sdirPathEnd, bAddSlash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 // FindSeparator_ec1560: from FreeFunction_ec0f70.h, labelled there
 // kSeparator_ead250: from bscore/FreeFunction_ead250.h, labelled there
-// GetLength, Set, c_str: from unmapped/support/BSStringT_3bacf0.h, labelled there
+// GetLength, c_str: from unmapped/support/BSStringT_3bacf0.h, labelled there
 // Set: from unmapped/support/FreeFunction_ec0f70.h, labelled there
 #include "FreeFunction_ec0e50.h"
 
