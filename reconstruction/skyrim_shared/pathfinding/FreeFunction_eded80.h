@@ -3,7 +3,8 @@
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none
 // TransformPoints_eded80, rotation, translation, pointCount, in, out, i: GUESS(low); names chosen here
-// Matrix4bc4b0, Point4bc4b0, entry, x, y, z: from skyrim_shared/pathfinding/NavMesh_4bc4b0.h, labelled there
+// Matrix4bc4b0, Point4bc4b0: from skyrim_shared/pathfinding/NavMesh_4bc4b0.h, labelled there
+// entry, x, y, z: GUESS(low); the names skyrim_shared/pathfinding/NavMesh_4bc4b0.h gives these members
 #pragma once
 
 #include "NavMesh_4bc4b0.h"

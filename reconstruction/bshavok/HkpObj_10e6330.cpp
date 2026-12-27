@@ -6,6 +6,13 @@
 // CI hash: 0x10e6330 ?ComputeSectionAabb@HkpObj_10e6330@@QEAAXPEBUSection10e6330@@AEAUhkAabb@@@Z
 // Labels: HkpObj_10e6330.h.
 // Adapted bodies: HkpObj_10e6330::ComputeSectionAabb, from HkpObj_10e6440::ComputeSectionAabb in bshavok/HkpObj_10e6440.cpp.
+// hkQsTransform: from bshavok/hkQsTransform.h, labelled there
+// quad, hkVector4: from bshavok/hkVector4.h, labelled there
+// hkArray: from bshavok/hkArray.h, labelled there
+// _data, _size, _capacityAndFlags, kCapacityMask, hkArrayUtil: from bshavok/hkArrayUtil.h, labelled there
+// hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
+// BufFree: from bshavok/hkMemoryAllocator_aaa830.h, labelled there
+// _mm_load_ps, _mm_store_ps, _mm_setzero_ps: LIBRARY(SSE intrinsics)
 #include "HkpObj_10e6330.h"
 
 // Unpacks the vertices of a piece, placed by its transform if it has one, and finds the box around them.

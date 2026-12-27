@@ -4,6 +4,7 @@
 // 0xff06e0 TraverseScenegraphObjects<HideMarkersVisitorff06e0>
 // CI hash: 0xff06e0 ??$TraverseScenegraphObjects@UHideMarkersVisitorff06e0@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUHideMarkersVisitorff06e0@@@Z
 // Adapted bodies: none
+// object: from gamebryo/nimain/FreeFunction_226510.h, labelled there
 #include "FreeFunction_ff06e0.h"
 
 // Instantiates the object walk with the second marker-hiding visitor.

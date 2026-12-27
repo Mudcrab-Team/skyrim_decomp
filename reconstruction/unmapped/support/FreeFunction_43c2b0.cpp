@@ -7,6 +7,8 @@
 // 0x43c2b0 GetAsNearestDetailDDSFile_43c2b0
 // CI hash: 0x43c2b0 ?GetAsNearestDetailDDSFile_43c2b0@@YAPEBDPEADW4SEX_43c2b0@@IPEBD@Z
 // Labels: FreeFunction_43c2b0.h.
+// id, result, baseName, extension, sexChar, nearestAge: GUESS(low); names of locals chosen here
+// strcpy_s: LIBRARY(C runtime)
 #include "FreeFunction_43c2b0.h"
 
 #include <cstring>

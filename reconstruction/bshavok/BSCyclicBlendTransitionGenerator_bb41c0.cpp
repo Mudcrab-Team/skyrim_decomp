@@ -5,6 +5,7 @@
 // 0xbb41c0 BSCyclicBlendTransitionGenerator_bb41c0::IsValid
 // CI hash: 0xbb41c0 ?IsValid@BSCyclicBlendTransitionGenerator_bb41c0@@QEBA_NAEAUhkStringPtr@@@Z
 // Adapted bodies: none.
+// hkStringPtr, GetClassType: from bshavok/hkbNode.h, labelled there
 #include "BSCyclicBlendTransitionGenerator_bb41c0.h"
 
 #include <cfloat>

@@ -5,6 +5,7 @@
 // CI hash: 0x13d2740 ?WriteTo@PreferenceParams_136eb50@@QEBAXPEAVRequestBody@@@Z
 // Labels: PreferenceParams_136eb50.h.
 // Adapted bodies: none.
+// RequestBody: from unmapped/support/ServiceRequest.h, labelled there
 #include "PreferenceParams_136eb50.h"
 
 // Writes the version, the platform and the chosen preference as a JSON object with a "preferences" part.

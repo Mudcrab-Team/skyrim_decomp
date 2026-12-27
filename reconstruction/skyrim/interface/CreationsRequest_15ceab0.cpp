@@ -4,6 +4,7 @@
 // 0x15ceab0 CreationsRequest::AskAgain6
 // CI hash: 0x15ceab0 ?AskAgain6@CreationsRequest@@SAXXZ
 // Adapted bodies: none.
+// c_str: from skyrim/interface/CreationsString.h, labelled there
 #include "CreationsRequest_15ceab0.h"
 
 // BUG: the request is not checked; when no request has the number 6, this writes through a null pointer.

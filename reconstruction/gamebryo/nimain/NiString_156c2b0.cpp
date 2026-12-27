@@ -7,6 +7,8 @@
 // 0x156c2b0 NiString::Replace
 // CI hash: 0x156c2b0 ?Replace@NiString@@QEAAXPEBD0@Z
 // Labels: NiString_156c2b0.h.
+// m_kHandle: from gamebryo/nimain/NiString_156e5e0.h, labelled there
+// whatLength, withLength, count, oldLength, start, newLength, rest: GUESS(low); names of locals chosen here
 #include "NiString_156c2b0.h"
 
 // Replaces every occurrence of a_what by a_with. The occurrences are counted first, so that the text grows only once.

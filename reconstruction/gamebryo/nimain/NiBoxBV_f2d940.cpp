@@ -9,6 +9,9 @@
 // CI hash: 0xf2d940 ?CreateFromStream@NiBoxBV@@SAPEAVNiBoundingVolume@@AEAVNiStream@@@Z
 // Labels: NiBoxBV_f2d940.h.
 // Adapted bodies: NiBoxBV::CreateFromStream, from src/f4staging/f4blk_141be0000_2_o2.cpp (0x141be24a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the constructor is original.
+// box, center, extent, axis: from gamebryo/nimain/FreeFunction_f3e560.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// NiStream: EXE_RTTI
 #include "NiBoxBV_f2d940.h"
 
 // Makes a box volume with the given half extents, centre and axes.

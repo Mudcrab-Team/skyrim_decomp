@@ -7,6 +7,9 @@
 // 0xea5f40 Functionea5f40
 // CI hash: 0xea5f40 ?Functionea5f40@@YAHHPEAG@Z
 // Labels: FreeFunction_ea5f40.h.
+// path, deviceId, unk28, productId: from unmapped/support/FreeFunction_ea8850.h, labelled there
+// found, foundPath, entry: GUESS(low); names of locals chosen here
+// wcscmp: LIBRARY(C runtime)
 #include "FreeFunction_ea5f40.h"
 
 #include <string.h>
