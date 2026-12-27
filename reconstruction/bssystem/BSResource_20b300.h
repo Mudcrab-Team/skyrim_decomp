@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB declarations; pinned-image observations).
+// Source exposure: mixed (CrashLogger PDB declarations; pinned-image observations; FO4 sibling resemblances named below).
 // Code origin: original reconstruction from CrashLogger PDB declarations and pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_d_f4.cpp:217 resembles Location::~Location
