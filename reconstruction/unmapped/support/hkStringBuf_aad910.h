@@ -3,10 +3,10 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkStringBuf_aad910::lastIndexOf.
 // hkStringBuf_aad910::lastIndexOf, m_data, a_text, a_pattern, needle, startIndex, endIndex, result, found: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // hkStringBuf_aad910: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkStringBuf (bshavok/hkStringBuf_aad430.h): what the code uses
-// FindText_b21700: GUESS(low); declared as in bshavok/hkbCompiledExpressionSet_b21700.h
+// FindText_b21700: GUESS(low); declared as in bshavok/hkbCompiledExpressionSet_b21700.h; the address in the name is that unit's
 #pragma once
 
-// Partial view of hkStringBuf: m_data; the unknown members only keep the places.
+// Partial view of hkStringBuf: m_data.
 struct hkStringBuf_aad910
 {
     int lastIndexOf(const char* needle, int startIndex, int endIndex) const;

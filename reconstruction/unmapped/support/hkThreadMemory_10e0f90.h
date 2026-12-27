@@ -3,6 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkThreadMemory_10e0f90::blockAllocBatch.
 // hkThreadMemory_10e0f90::blockAllocBatch, blockAlloc, m_memory, ptrsOut, numPtrs, blockSize, index, numBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // hkThreadMemory_10e0f90: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkThreadMemory (bshavok/hkThreadMemory.h): what the code uses
+// kLargestOwnBlock: GUESS(low)
 // hkMemoryAllocator_10e0f90: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkMemoryAllocator (bshavok/hkError.h): what the code uses
 // Unk_00, Unk_02 to Unk_05: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
@@ -21,7 +22,10 @@ public:
 };
 static_assert(sizeof(hkMemoryAllocator_10e0f90) == 0x8, "hkMemoryAllocator_10e0f90 size");
 
-// Partial view of hkThreadMemory: m_memory; the unknown members only keep the places.
+// The largest block that the thread's memory hands out itself.
+constexpr int kLargestOwnBlock = 0x2000;
+
+// Partial view of hkThreadMemory: m_memory.
 class hkThreadMemory_10e0f90 : public hkMemoryAllocator_10e0f90
 {
 public:

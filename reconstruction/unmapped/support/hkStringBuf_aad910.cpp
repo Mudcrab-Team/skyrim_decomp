@@ -9,6 +9,7 @@
 #include "hkStringBuf_aad910.h"
 
 // Returns the offset of the last occurrence of needle in the string, or -1 when there is none.
+// NOTE: original ignores startIndex and endIndex and always searches the whole string.
 int hkStringBuf_aad910::lastIndexOf(const char* needle, int startIndex, int endIndex) const
 {
     int result = -1;

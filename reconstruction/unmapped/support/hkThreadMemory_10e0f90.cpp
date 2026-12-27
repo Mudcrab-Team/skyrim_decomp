@@ -11,7 +11,7 @@
 // Fills the array one block at a time for small sizes and passes larger ones to the memory behind this one.
 void hkThreadMemory_10e0f90::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 {
-    if (blockSize <= 0x2000) {
+    if (blockSize <= kLargestOwnBlock) {
         for (int index = 0; index < numPtrs; ++index) {
             ptrsOut[index] = blockAlloc(blockSize);
         }

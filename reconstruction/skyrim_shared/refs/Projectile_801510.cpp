@@ -12,7 +12,7 @@
 #include "Projectile_801510.h"
 
 // 0x801510
-// Moves the projectile's 3D along its own Y axis at the speed the projectile reports and marks the change.
+// guess: gives the projectile's 3D a velocity along its own Y axis, as large as Function7fbfa0 reports, and marks the change.
 void Projectile::AddInitialVelocity()
 {
     // kChangeFlag: GUESS(low); the value passed to AddChange
