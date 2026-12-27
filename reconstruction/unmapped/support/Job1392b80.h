@@ -18,6 +18,7 @@
 // Holds a handle with the function that closes it. guess: an event object.
 struct ClosedHandle1392b80
 {
+    // Closes the handle.
     ~ClosedHandle1392b80() { Close(); }
 
     // Passes the handle to the function, when there is one, and forgets the handle.
@@ -36,6 +37,7 @@ struct ClosedHandle1392b80
 // A flag that is put down when its holder goes away.
 struct ClearedFlag1392b80
 {
+    // Puts the flag down.
     ~ClearedFlag1392b80() { Disarm(); }
 
     // Puts the flag down; a flag that is down stays as it is.
