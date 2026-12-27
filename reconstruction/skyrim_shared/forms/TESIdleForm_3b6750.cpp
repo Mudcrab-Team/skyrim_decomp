@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; skyrim_shared/forms/TESForm_2636c0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the factory's body is the template in TESForm_2636c0.h.
+// Code origin: original reconstruction from the pinned image listing; CommonLibSSE-NG (MIT) declarations for the members of the form.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
