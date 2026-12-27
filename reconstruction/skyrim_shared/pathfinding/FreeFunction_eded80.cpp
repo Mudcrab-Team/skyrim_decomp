@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included FreeFunction_eded80.h and, through it, NavMesh_4bc4b0.h).
+// Source exposure: mixed (the pinned image listing; skyrim_shared/pathfinding/NavMesh_4bc4b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xeded80 TransformPoints_eded80
