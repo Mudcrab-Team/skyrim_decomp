@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6e65e0 Function6e65e0
 // CI hash: 0x6e65e0 ?Function6e65e0@@YA_NPEAVTESObjectREFR@@PEAVActor@@@Z
-// Labels: FreeFunction_6e65e0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: none known.
 #include "FreeFunction_6e65e0.h"
 

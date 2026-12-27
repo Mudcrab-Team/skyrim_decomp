@@ -7,7 +7,7 @@
 // 0x2e8cc0 TESObjectREFR::GetMagicCaster
 // CI hash: 0x2e8cc0 ?GetMagicCaster@TESObjectREFR@@UEAAPEAVMagicCaster@@W4CastingSource@MagicSystem@@@Z
 // Adapted bodies: none known. The origin check reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
-// Labels: TESObjectREFR_2e8cc0.h.
+// Labels: in the header of this unit.
 #include "TESObjectREFR_2e8cc0.h"
 
 // 0x2e8cc0
