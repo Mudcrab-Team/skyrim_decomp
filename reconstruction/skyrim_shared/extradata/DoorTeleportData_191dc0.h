@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DoorTeleportData, linkedDoor, position, rotation, TESForm, TESObjectREFR, TESBoundObject, TESFile, ObjectRefHandle, GetFile, AddCompileIndex, LookupByID, CreateRefHandle, formType, FormType, Door: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // objectReference: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of OBJ_REFR there, which this view does not keep apart
+// value, unk08, unk1B, unk20: GUESS(low)
 // ResolveLink, a_mod, a_idx, a_id, a_file, a_formID, g_emptyHandle219e55c: GUESS(low)
 // NiPoint3, g_zeroPoint331c458: declared and labelled in NiPoint3_331c458.h
 #pragma once

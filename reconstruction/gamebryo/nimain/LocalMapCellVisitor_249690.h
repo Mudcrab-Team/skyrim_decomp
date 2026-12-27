@@ -6,6 +6,8 @@
 // NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // LocalMapCamera, accumulator, camera: as in the merged header BSCullingProcess_2485d0.h; partial views
 // unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h
+// BSGeometryListCullingProcess: as in the merged header ShadowSceneNode_E5.h; GetCell3D, GetCellSlot: declared in GridCellArray_226c40.h
+// a_mode, a_flag, a_visitor, unk00, unk10, unkF8, unk00000, unk302C0, unk110, unk120, unk122, unk5C, unk61: GUESS(low)
 // data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
 // Resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 (GetAt, a short helper; found by the author's similarity scan after drafting; the body was not opened; nothing was adapted from it)
 #pragma once
