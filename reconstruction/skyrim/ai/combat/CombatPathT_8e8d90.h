@@ -16,6 +16,7 @@
 // reset, Slot12, a_object, old: GUESS(low)
 // CombatPathingRequest::CombatPathingRequest(const CombatPathingRequest&): GUESS(low); the call is a copy constructor, which main's unmapped/support/FreeFunction_887c50.cpp compares as Function887c50 on a stand-in type
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fd010.cpp:20 resembles BSTSmartPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
