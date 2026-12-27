@@ -144,9 +144,10 @@
 // Actor::RestoreMagicka: SYMBOLS(tesv-2013-map); it acts on actor value 25; that this is the function of that name is a guess, the merged header with Actor_6c4730 leaves it unnamed
 // Actor::IsOwnerInCombatantFaction, Actor::kLifeStateMask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140df0000_e_f4.cpp:277 and src/f4staging/f4blk_140df0000_f_f4.cpp:68
 // Actor::SetInWrongProcessLevel, Actor::IsInTempChangeList, Actor::IsProcessMe, Actor::IsUnk1, Actor::IsUnk20, Actor::IsSittingOrSleeping, Actor::kInWrongProcessLevel, Actor::kUnk1, Actor::kUnk20, Actor::kSitSleepMask, Actor::kLifeStateUnconscious: GUESS(low)
-// ActorValueOwner::sub_1403BD3C0, Actor::Kill_impl2: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorValueOwner::sub_1403BD3C0, Actor::GetEssential, Actor::Kill_impl2: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESClass, Actor::kLifeStateReanimate, Actor::kLifeStateBleedout, Actor::kParalyzed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetEssential, Actor::GetClass, Actor::Function6cef50, Actor::Function693200, Actor::IsReanimating, Actor::IsBleedingOut, Actor::IsParalyzed, Actor::GetKillerHandle, Actor::SetKillerHandle: GUESS(low)
+// Actor::GetClass: as in the merged skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
+// Actor::Function6cef50, Actor::Function693200, Actor::IsReanimating, Actor::IsBleedingOut, Actor::IsParalyzed, Actor::GetKillerHandle, Actor::SetKillerHandle: GUESS(low)
 // As: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, PlayerCharacter::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // PlayerCharacter::SetPursuer, PlayerCharacter::pursuer, PlayerCharacter::isPursued: GUESS(low); as in the merged header with ProcessLists_780fd0

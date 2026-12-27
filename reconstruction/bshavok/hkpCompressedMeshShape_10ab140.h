@@ -7,8 +7,10 @@
 // bitsPerIndex, bitsPerWIndex, wIndexMask, indexMask, radius, weldingType, materialType, materials, materials16, materials8, transforms, bigVertices, bigTriangles, chunks, convexPieces, error, bounds, defaultCollisionFilterInfo, meshMaterials, hkpMeshMaterial, materialStriding, numMaterials, namedMaterials: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpNamedMeshMaterial, filterInfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; its base class is folded in
 // OwningArray_10ab140, _data, _size, _capacityAndFlags: STANDIN GUESS(low); stands for the library's array with its release written out
-// kDontDeallocate, kCapacityMask, DestroyElements, FreeElements, a_data, a_count, a_ptr, a_size, name: GUESS(low)
-// hkpShapeCollection, CollectionType, hkVector4, hkQsTransform, hkAabb, hkStringPtr, hkMemoryRouter, hkContainerHeapAllocator: from bshavok/hkpShape_c56dc0.h and the header it includes, labelled there
+// kDontDeallocate, kCapacityMask, DestroyElements, FreeElements, a_data, a_count, a_ptr, a_size, i, name: GUESS(low)
+// hkpShapeCollection, CollectionType, kCompressedMesh: from bshavok/hkpShape_c56dc0.h, labelled there
+// hkVector4, hkQsTransform, hkAabb, hkStringPtr, hkMemoryRouter: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -48,7 +50,7 @@ public:
         }
     }
 
-    // Gives back the storage of a number of elements.
+    // Frees the storage of a number of elements.
     static void FreeElements(T* a_data, std::int32_t a_count)
     {
         hkContainerHeapAllocator::getAllocator().BufFree(a_data, a_count * sizeof(T));
@@ -124,7 +126,7 @@ public:
     static_assert(sizeof(ConvexPiece) == 0x50, "ConvexPiece size");
 
     hkpCompressedMeshShape();
-    // The destructor is the compiler's own: the arrays release themselves, the last one first.
+    // The destructor is implicit: the arrays release themselves, the last one first.
     // It is compared: 0x10ab140.
 
     std::int32_t                              bitsPerIndex;                // 030

@@ -1,3 +1,11 @@
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the included skyrim/ai/Actor.h, unmapped/support/FreeFunction_1b53a0.h and unmapped/support/FreeFunction_41dcb0.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// 0x6cef50 Actor::Function6cef50
+// CI hash: 0x6cef50 ?Function6cef50@Actor@@QEAA_NPEAV1@M@Z
+// Labels: Actor_6cef50.h.
+// Adapted bodies: none.
 #include "Actor_6cef50.h"
 
 // A random number from zero to one.
@@ -18,11 +26,13 @@ static inline void GetHandleOf(Actor* a_actor, ActorHandle& a_handle)
     }
 }
 
+// Decides what becomes of an actor whose health has fallen to a_health. Below a limit that depends on the class he may go down
+// into bleedout, and without any health left he dies. Returns true when he has gone down.
 bool Actor::Function6cef50(Actor* a_attacker, float a_health)
 {
     bool handled = false;
-    if (this == g_player31df300 || IsDead(false) || GetEssential(false) || (currentProcess && currentProcess->IsDeferredKill()) ||
-        IsSittingOrSleeping() || IsReanimating() || IsParalyzed() || !Get3D2()) {
+    if (this == g_player31df300 || IsDead(false) || GetEssential(false) ||
+        (currentProcess && currentProcess->IsDeferredKill()) || IsSittingOrSleeping() || IsReanimating() || IsParalyzed() || !Get3D2()) {
         return false;
     }
 

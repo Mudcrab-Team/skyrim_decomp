@@ -1,10 +1,14 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the included skyrim/ai/Actor.h, unmapped/support/FreeFunction_1b53a0.h and unmapped/support/FreeFunction_41dcb0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSTEventSource, BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this unit calls is declared
+// UnnamedEvent, UnnamedEvent::actor, GetEventSource, Event, RVA: GUESS(low) STANDIN; shaped as in the merged bssystem/FreeFunction_1ef160.h, whose classes cannot stand beside those of Actor.h
 // Actor::Function6cef50: GUESS(low); declared in Actor.h
-// UnnamedEvent, UnnamedEvent::actor, GetEventSource, BSTEventSource, BSTEventSource::SendEvent, a_event, Event, RVA: GUESS(low) STANDIN; the templates as in the merged bssystem/FreeFunction_1ef160.h, whose classes cannot stand beside those of Actor.h
-// Function1ea850, g_setting20a13b8, g_setting20a13d0, g_setting20a13e8, RandomUnit, GetHandleOf: GUESS(low); the functions and settings are named by address
-// Function41dcb0, Generator_ce4400, Functionce44e0: from the two merged headers of unmapped/support included below, labelled there
+// Function1ea850, g_setting20a13b8, g_setting20a13d0, g_setting20a13e8: GUESS(low); named by address
+// RandomUnit, GetHandleOf, a_actor, a_attacker, a_handle, a_health, chance, event, generator, handle, handled, killed, killer, killerHandle, npc, percent, roll, scaled, threshold, value: GUESS(low)
+// Function687400, Function727df0, Function727e30, Function727e70, GetFloat, IsDeferredKill, Setting, TESNPC, g_player31df300, get: from skyrim/ai/Actor.h, labelled there
+// Function41dcb0: from unmapped/support/FreeFunction_41dcb0.h, labelled there
+// Generator_ce4400, Functionce44e0: from unmapped/support/FreeFunction_1b53a0.h, labelled there
 #pragma once
 
 #include <cstdint>
