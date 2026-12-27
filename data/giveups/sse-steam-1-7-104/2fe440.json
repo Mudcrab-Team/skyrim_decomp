@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2fe440",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "read listing and bytes; resolved direct callees and vtable slot; checked pack and community sources"
+      ],
+      "still_differs": "indirect callee signature and data types unavailable, so the body cannot be compiled to a match",
+      "suspected_cause": "indirect callee signature and external data types unavailable",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
