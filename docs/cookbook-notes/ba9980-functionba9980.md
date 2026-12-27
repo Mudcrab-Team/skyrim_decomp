@@ -34,11 +34,12 @@ a frame anchor, and moved the load after the calls. The symptom is the same as c
 Load the field into a local as the very first statement of the function, before anything else,
 and pass that local to the callee. The load then happens while its argument register is still
 live, the compiler gets enough callee-saved registers, and the prologue, the register moves and
-the loop all follow the target:
+the loop all follow the target. The selector is an ordinary automatic object whose constructor
+stores the vftable pointer and the empty table; it is not written against a vftable address:
 
 ```cpp
 void* entity = a_entities[0]->field10;
-hkEntitySelectorListed selector{ &hkEntitySelectorListedVftable[0], { nullptr, 0, -1 } };
+hkEntitySelectorListed selector;  // ctor: vftable pointer, then the empty table { nullptr, 0, -1 }
 // ... calls and insert loop ...
 Calleebab130(a_entityList, a_a2, entity, &selector);
 ```
