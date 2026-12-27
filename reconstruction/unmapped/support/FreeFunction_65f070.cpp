@@ -6,6 +6,11 @@
 // CI hash: 0x65f070 ?Function65f070@@YAXI@Z
 // Labels: in the header of this unit.
 // Adapted bodies: none.
+// BSBatchRenderer, BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// Functioncca610, Function1561200, Slot02: GUESS(low)
+// sub_140D293F0: CRASHLOGGER_PDB(59818@2026.10.24); declared in bscore/IOManager_fc2bb0.h
+#include "FreeFunction_65f070.h"
+
 // Function63bfa0: from unmapped/support/FreeFunction_63bfa0.h, labelled there
 // BGSMoviePlayer, Function644660: from skyrim_shared/quest/BGSMoviePlayer_644660.h, labelled there
 // unkA4, Functionfc70d0, Functionfc7090: from bscore/IOManager_fc2bb0.h, labelled there
@@ -14,10 +19,6 @@
 // g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, AddMessage, consoleNativeUIMenu, UI_MESSAGE_TYPE, kHide, kShow: from skyrim/interface/UIMessageQueue.h, labelled there
 // BSWin32SystemUtility, GetProcessUtility, Function1599460: from bsinput/BSWin32SystemUtility_1598ef0.h, labelled there
 // Functioncf98d0: from bsinput/BSInputDeviceManager_cf98d0.h, labelled there
-// BSBatchRenderer, BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functioncca610, Function1561200, Slot02: GUESS(low)
-// sub_140D293F0: CRASHLOGGER_PDB(59818@2026.10.24); declared in bscore/IOManager_fc2bb0.h
-#include "FreeFunction_65f070.h"
 
 // Reacts to an event number of 2 to 6.
 void Function65f070(std::uint32_t a_event)
