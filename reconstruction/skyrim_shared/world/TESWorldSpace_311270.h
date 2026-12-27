@@ -1,14 +1,23 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling lines the origin check names, not opened; symbol files, sibling sources and the run-time type information through the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling lines the origin check names, not opened; symbol files, sibling sources and the run-time type information through the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h and skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the short members named under Adapted bodies follow merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESWorldSpace::GetPersistentCell and TESWorldSpace::AddToPersistentCell from reconstruction/skyrim_shared/world/TESWorldSpace_310830.cpp; ScriptEventSourceHolder::SendLocationChange from reconstruction/unmapped/support/TESWorldSpace_311510.h; no other.
 // TESActorLocationChangeEvent, actor, oldLoc, newLoc, BSTEventSource, ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder, BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// SendLocationChange, AsActor, locationChange, unk000, a_actor, a_oldLoc, a_newLoc, kCellContext: GUESS(low)
-// a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SendLocationChange, AsActor, locationChange, unk000, a_actor, a_oldLoc, a_newLoc, kCellContext, a_size, cell, event, holder: GUESS(low)
+// a_event, Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140492560.cpp:145 resembles TESObjectCELL::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, BGSLocation, NiPointer, TESObjectCELL, TESObjectREFR, TESWorldSpace, AutoMemContext, MemoryManager, FormType: from the included headers, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
+// Actor: from skyrim_shared/actors/Actor_180a90.h, labelled there
+// TESWorldSpace, AddCell, GetSkyCell, AddToSkyCell, GetPersistentCell, AddToPersistentCell, persistentCell: from skyrim_shared/forms/TESBoundObject_2ffd70.h, labelled there
+// TESObjectCELL, AttachReference, CreateCellData, Function2bb150, GetWorldSpace, RemoveReference: from skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there
+// TESObjectREFR, BGSLocation, GetCurrentLocation, GetSaveParentCell, Function290e50, Function2e7310: from skyrim_shared/refs/TESObjectREFR_180a90.h, labelled there
+// AddChange, IsPersistent: from skyrim_shared/forms/TESForm_180a90.h, labelled there
+// GetStartingWorldOrCell, SetStartingPlace: from skyrim_shared/extradata/ExtraDataList_2dfa60.h, labelled there
+// NiPointer: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
+// FormType: from the headers these include, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -36,8 +45,8 @@ public:
     void SendEvent(const Event* a_event);  // for TESActorLocationChangeEvent the callee at 0x2fabd0
 };
 
-// Partial view of the script-facing event sources. The full class of bsscript/ScriptEventSourceHolder_1da8f0.h comes with a
-// BSTArray of its own, which cannot stand beside the one of the reference headers used here.
+// Partial view of the script-facing event sources. The full class has a merged header of its own, whose
+// BSTArray cannot stand beside the one of the reference headers used here.
 class ScriptEventSourceHolder
 {
 public:

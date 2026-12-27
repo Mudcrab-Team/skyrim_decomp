@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling lines the origin check names, not opened; symbol files, sibling sources and the run-time type information through the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling lines the origin check names, not opened; symbol files, sibling sources and the run-time type information through the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h and skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the short members named under Adapted bodies follow merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x311270 TESWorldSpace::AddToSkyCell
 // CI hash: 0x311270 ?AddToSkyCell@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: none in this file; the header names those of its short members.
-// Labels: TESWorldSpace_311270.h.
+// Labels: in the header of this unit.
 // kCellChanged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a change flag of a reference
 // a_reference, skyCell, saveCell, oldWorld, persistent: GUESS(low)
 #include "TESWorldSpace_311270.h"
@@ -28,7 +28,7 @@ void TESWorldSpace::AddToSkyCell(TESObjectREFR* a_reference)
     Actor* const       actor = AsActor(a_reference);
     BGSLocation* const oldLoc = actor ? actor->GetCurrentLocation() : nullptr;
 
-    a_reference->ResetStartingPosition2e7310();
+    a_reference->Function2e7310();
     if (!a_reference->extraList.GetStartingWorldOrCell()) {
         a_reference->extraList.SetStartingPlace(a_reference);
     }

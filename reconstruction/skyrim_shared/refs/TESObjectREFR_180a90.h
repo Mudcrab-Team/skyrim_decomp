@@ -31,7 +31,7 @@
 // Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
-// ResetStartingPosition2e7310, Function290e50: GUESS(low)
+// Function2e7310, Function290e50: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -224,7 +224,7 @@ public:
 
     static constexpr std::uint32_t kTemporaryBit = 14;
 
-    // Whether the reference is left out of saved games.
+    // Whether the temporary flag of the record is set.
     bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
 
     // The handle of the reference; the empty one while nothing holds the reference.
@@ -261,7 +261,7 @@ public:
     bool              GetVisibleDistant() const;                         // callee at 0x2e49c0
     void              InitFromLeveledItemBase();                         // the function at 0x301750
     void              InitScripts();                                     // the function at 0x2e7400
-    void              ResetStartingPosition2e7310();                     // callee at 0x2e7310
+    void              Function2e7310();                     // callee at 0x2e7310
     void              SetPositionBase(const NiPoint3& a_newPosition);    // callee at 0x2f0ef0
     bool              UpdateChildActivates();                            // the function at 0x302d50
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through BSTSmartPointer.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers through BSTSmartPointer.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAgent, IMovementPathManagerAgent, MovementPathManagerAgent, MovementPathManagerAgentLoadedAreaMonitor: EXE_RTTI; the compared function stands in slot 6 of the virtual table that belongs to the base at 18

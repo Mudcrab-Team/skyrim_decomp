@@ -1,8 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information; symbol files and sibling sources through the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information; symbol files and sibling sources through the included skyrim_shared/pathfinding/Pathing_11be520.h, skyrim/ai/movement/IMovementState_122cb80.h and skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_12279b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GetRadius, GetHeight: GUESS(low)
-// MovementPathManagerAgentLoadedAreaMonitor, movementState, IMovementState, BSPathingRequest, BSTSmartPointer: from the included headers, labelled there
+// GetRadius, GetHeight, a_request: GUESS(low)
+// BSPathingRequest, SetRadius, SetHeight: from skyrim_shared/pathfinding/Pathing_11be520.h, labelled there
+// IMovementState, Unk_0A, Unk_0C: from skyrim/ai/movement/IMovementState_122cb80.h, labelled there
+// MovementPathManagerAgentLoadedAreaMonitor, movementState: from skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_12279b0.h, labelled there
+// BSTSmartPointer: from the headers these include, labelled there
 #pragma once
 
 #include "../../../skyrim_shared/pathfinding/Pathing_11be520.h"
