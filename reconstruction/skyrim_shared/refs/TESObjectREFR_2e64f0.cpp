@@ -23,6 +23,7 @@ const BSFixedString& TESObjectREFR::Function2e64f0()
         return *cellSpace->Function30e510(data.location);
     }
 
+    // literal: OBSERVED; empty string
     static BSFixedString empty("");
     return empty;
 }
