@@ -105,6 +105,29 @@ class Base(unittest.TestCase):
 
 
 class LocalDirectoryTests(Base):
+    def test_config_update_locks_before_reading_shared_settings(self):
+        import flow_state
+
+        ctx = self.ctx()
+        contrib.save_config(ctx, msvc='synthetic compiler')
+        read = contrib.load_config
+
+        def read_under_lock(context):
+            self.assertIsNotNone(flow_state.inherited_lock())
+            return read(context)
+
+        with unittest.mock.patch.object(contrib, 'load_config', side_effect=read_under_lock):
+            contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(read(ctx), {'msvc': 'synthetic compiler', 'profile': 'cheap'})
+
+    def test_interrupted_config_replace_preserves_previous_settings(self):
+        ctx = self.ctx()
+        before = contrib.save_config(ctx, msvc='synthetic compiler')
+        with unittest.mock.patch.object(os, 'replace', side_effect=OSError('write interrupted')):
+            with self.assertRaisesRegex(OSError, 'write interrupted'):
+                contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(contrib.load_config(ctx), before)
+
     def test_default_and_shared_worktree_storage(self):
         shared = (self.tmp / 'shared').resolve()
         shared.mkdir()
