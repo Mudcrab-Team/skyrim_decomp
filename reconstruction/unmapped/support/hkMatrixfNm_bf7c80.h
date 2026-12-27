@@ -13,7 +13,12 @@
 // Four numbers that the processor adds and multiplies at once.
 struct hkVector4f_bf7c80
 {
-    void operator=(const hkVector4f_bf7c80& a_other) { m_quad = a_other.m_quad; }
+    // Copies the four numbers in one step.
+    hkVector4f_bf7c80& operator=(const hkVector4f_bf7c80& a_other)
+    {
+        m_quad = a_other.m_quad;
+        return *this;
+    }
     // Sets the four numbers to zero.
     void setZero() { m_quad = _mm_setzero_ps(); }  // clears four numbers at once
     // Adds the product of a factor and another vector.
