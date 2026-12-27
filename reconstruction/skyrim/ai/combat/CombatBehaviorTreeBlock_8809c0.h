@@ -1,0 +1,69 @@
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of the headers included below, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: follows the merged units CombatBehaviorTreeHide_8a1ce0 and CombatBehaviorTreeShout_8d1500 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
+// CombatBehaviorTreeBlock, CombatBehaviorBash: EXE_RTTI STANDIN
+// CombatBehaviorTreeCreateContextNode2: EXE_RTTI STANDIN; the class of CombatBehaviorTreeCreateContextNode1_55f2f0.h cannot be included here, since its base headers declare CombatBehaviorTreeNode again beside CombatBehaviorTreeNode_8752f0.h
+// kText_1862864, kText_18628a0, kText_19599c0, kText_19599d0, kText_19599e0, kText_19599f0, kText_1959a00, kText_1959a10: GUESS(low)
+// T, ARG0, ARG1, arg0, arg1, a_arg0, a_arg1, CreateContextNode, kBlockContextAttackType: GUESS(low)
+// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
+// CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, TreeBuilder, RandomNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// CombatBehaviorContextBlock, CombatBehaviorContextMelee, ATTACK_TYPE, CombatBehaviorBlock, CombatBehaviorBlockAttack: from skyrim/ai/combat/CombatBehaviorContextMelee.h, labelled there
+// CombatBehaviorRepeat, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+#pragma once
+
+#include "CombatBehaviorContextMelee.h"
+#include "CombatBehaviorSavedData.h"
+#include "CombatBehaviorTree_8c4bd0.h"
+#include "../../../unmapped/support/FreeFunction_8f2930.h"
+#include "../../../unmapped/support/FreeFunction_8f2960.h"
+#include "../../../unmapped/support/FreeFunction_8f2b20.h"
+#include "../../../unmapped/support/FreeFunction_8f2b80.h"
+#include "../../../unmapped/support/Obj55fc90.h"
+
+class CombatBehaviorBash;
+
+// A node that keeps the two arguments its context is built with. The first argument of the template is the type of that
+// context, part of the class name in the run-time type information; no member declared here needs it.
+template <class, class ARG0, class ARG1>
+class CombatBehaviorTreeCreateContextNode2 : public CombatBehaviorTreeHeapNode
+{
+public:
+    CombatBehaviorTreeCreateContextNode2(const ARG0& a_arg0, const ARG1& a_arg1) : arg0(a_arg0), arg1(a_arg1) {}
+    ~CombatBehaviorTreeCreateContextNode2() override;  // declared only, no compared function defines it
+
+    ARG0 arg0;  // 28
+    ARG1 arg1;
+};
+
+// The texts are defined in the image; the tree only needs their addresses.
+extern const char kText_1862864[];  // 0x1862864, the name of two nodes for CombatBehaviorBash
+extern const char kText_18628a0[];  // 0x18628a0, the name of a node for CombatBehaviorBlock
+extern const char kText_19599c0[];  // 0x19599c0, the name of a node for CombatBehaviorContextBlock
+extern const char kText_19599d0[];  // 0x19599d0, the name of a node for CombatBehaviorRepeat
+extern const char kText_19599e0[];  // 0x19599e0, the name of a node for CombatBehaviorFallbackSelector<NextChildSelector>
+extern const char kText_19599f0[];  // 0x19599f0, the name of a node for CombatBehaviorBlockAttack
+extern const char kText_1959a00[];  // 0x1959a00, the name of a node for CombatBehaviorBash, with a chance of its own
+extern const char kText_1959a10[];  // 0x1959a10, the name of a node for CombatBehaviorIdle
+
+// These instances have bodies of their own in the image and are called there.
+// noinline: the target calls this instance out of line
+// guess: the kind of attack that the context of a block is built with.
+constexpr CombatBehaviorContextMelee::ATTACK_TYPE kBlockContextAttackType = static_cast<CombatBehaviorContextMelee::ATTACK_TYPE>(1);
+
+// noinline: the target calls this instance out of line
+template <>
+CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorBash>();  // callee at 0x881210
+
+// Guess from its name: the tree of an actor that blocks.
+class CombatBehaviorTreeBlock : public CombatBehaviorTree_8c4bd0
+{
+public:
+    void BuildTree() override;  // 00, compared: 0x8809c0
+
+    // Makes the node of a context that is built with two arguments.
+    template <class T, class ARG0, class ARG1>
+    static CombatBehaviorTreeNode* CreateContextNode(const ARG0& a_arg0, const ARG1& a_arg1)
+    {
+        return new CombatBehaviorTreeCreateContextNode2<T, ARG0, ARG1>(a_arg0, a_arg1);
+    }
+};

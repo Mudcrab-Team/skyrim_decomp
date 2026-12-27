@@ -6,6 +6,7 @@
 // CombatBehaviorTreeHeapNode, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
 // BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h; BSFixedString: from bscore/BSFixedString.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
+// RandomNode, a_chance, kRandomNodeFormat_18ed420: GUESS(low); Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/MemoryManager.h"
+#include "../../../unmapped/support/FreeFunction_4270d0.h"
 #include "BSTArrayAllocatorFunctor_873e50.h"
 #include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSavedData.h"
@@ -20,6 +22,7 @@
 
 extern const char kConditionalNodeFormat_19582a8[];  // 0x19582a8, defined in the image; the format of the name of a conditional node
 extern const char kValueNodeFormat_1959108[];  // 0x1959108, defined in the image; the format of the name under which a value node is added
+extern const char kRandomNodeFormat_18ed420[];  // 0x18ed420, defined in the image; the format of the name of a node that is entered by chance
 
 int Function118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
@@ -234,6 +237,13 @@ public:
         // in the tree: the conditional node is now the parent, and << and [] both join a node by its topmost parent (see
         // AddRootOf in TreeBuilder_873e50.cpp).
         return TreeBuilder(a_name, a_node);
+    }
+
+    // Names a node that is entered with the given chance.
+    template <class CHANCE>
+    static TreeBuilder RandomNode(const char* a_name, const CHANCE& a_chance, CombatBehaviorTreeNode* a_node)
+    {
+        return ConditionalNode(a_name, Func(Function4270d0, a_chance), a_node, true, kRandomNodeFormat_18ed420);
     }
 
     // Wraps a call of a function without operands.
