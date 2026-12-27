@@ -5,7 +5,7 @@
 // Function4bc4b0: GUESS(low); provisional member name
 // 0x4bc4b0 NavMesh::Function4bc4b0
 // CI hash: 0x4bc4b0 ?Function4bc4b0@NavMesh@@QEAAXPEAUTransform4bc4b0@@@Z
-#include "NavMesh_4bc4b0.h"
+#include "FreeFunction_eded80.h"
 
 // Guess: Transform all navigation vertices and refresh dependent data.
 void NavMesh::Function4bc4b0(Transform4bc4b0* transform)
@@ -15,7 +15,7 @@ void NavMesh::Function4bc4b0(Transform4bc4b0* transform)
         auto* end = vertices + count;
         while (current != end) {
             Point4bc4b0 scaled = {current->x * transform->scale, current->y * transform->scale, current->z * transform->scale};
-            transform->Apply(&transform->translation, true, &scaled, current);
+            TransformPoints_eded80(transform->rotation, transform->translation, 1, &scaled, current);
             ++current;
         }
     }

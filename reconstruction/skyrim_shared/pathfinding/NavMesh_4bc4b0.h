@@ -7,10 +7,11 @@
 #include <cstdint>
 #include <cstddef>
 
-// Point4bc4b0, Data4bc4b0, Transform4bc4b0: GUESS(low) STANDIN; navigation vertex transforms
+// Point4bc4b0, Matrix4bc4b0, Data4bc4b0, Transform4bc4b0: GUESS(low) STANDIN; navigation vertex transforms
 struct Point4bc4b0 { float x; float y; float z; };
+struct Matrix4bc4b0 { float entry[3][3]; };
 struct Data4bc4b0 { std::uint64_t unknown00; void Update(); };
-struct Transform4bc4b0 { float rotation[9]; Point4bc4b0 translation; float scale; void Apply(const Point4bc4b0*, unsigned, const Point4bc4b0*, Point4bc4b0*); };
+struct Transform4bc4b0 { Matrix4bc4b0 rotation; Point4bc4b0 translation; float scale; };
 
 class NavMesh
 {
