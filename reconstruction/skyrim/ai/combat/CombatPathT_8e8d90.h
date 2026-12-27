@@ -18,6 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
@@ -50,6 +51,23 @@ public:
     // Starts without an object.
     BSTSmartPointer() : _ptr(nullptr) {}
     ~BSTSmartPointer();  // gives the reference back; declared only
+
+    // Takes a_object, adds a share to it and gives the share of the old one back.
+    void reset(T* a_object)
+    {
+        T* const old = _ptr;
+        if (a_object != old) {
+            if (a_object) {
+                // the count is shared between threads
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->unk08));
+            }
+            _ptr = a_object;
+            // the count is shared between threads; the last owner deletes the object
+            if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->unk08)) == 0) {
+                delete old;
+            }
+        }
+    }
 
     T* _ptr;  // 00
 };
@@ -140,6 +158,9 @@ template <class T>
 class CombatPathRequest
 {
 public:
+    // Gives the path a pathing request of its own, copied from the one it holds, and returns it.
+    T* Slot12();
+
     BSTSmartPointer<T> pathingRequest;  // 00
 };
 
@@ -174,6 +195,7 @@ class CombatPathingRequest : public PathingRequest
 {
 public:
     CombatPathingRequest();  // callee at 0x8e4d90
+    CombatPathingRequest(const CombatPathingRequest& a_other);  // callee at 0x887c50
     ~CombatPathingRequest() override;
 
     std::uint32_t         unk100;  // 100
