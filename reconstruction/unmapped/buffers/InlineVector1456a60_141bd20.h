@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries, through InlineVector1456a60.h; unmapped/support/Item1273970.h, labelled there).
+// Source exposure: mixed (the pinned image listing; InlineVector1456a60.h and unmapped/support/Item1273970.h, names labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; Add is the form of the header's other Add, taking a copy.
 // Adapted bodies: none

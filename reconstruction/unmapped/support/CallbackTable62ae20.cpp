@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_8_o2.cpp:702
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CallbackTable62ae20::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body has the form of the cited function, the name is ours
+// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 // Adapted bodies: the cited sibling function
 // 0x62ae20 CallbackTable62ae20<Item62ae20>::Clear
 // CI hash: 0x62ae20 ?Clear@?$CallbackTable62ae20@UItem62ae20@@@@QEAAXP6AXPEAU?$TableSlot62ae20@UItem62ae20@@@@PEAUItem62ae20@@@Z_N@Z
