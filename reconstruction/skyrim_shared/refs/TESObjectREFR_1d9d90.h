@@ -88,6 +88,8 @@ class TrapData;
 class TrapEntry;
 class hkVector4;
 class hkpCollidable;
+class InventoryChanges;
+class TESEffectShader;
 struct BGSDecalGroup;
 struct BSAnimationUpdateData;
 enum class BIPED_OBJECT : int;
@@ -352,6 +354,8 @@ public:
 
     BSSimpleList<ObjectRefHandle*>* GetLinkedHandles() const;                             // callee at 0x168b00
     void                            GetLinkedRef165bb0(NiPointer<TESObjectREFR>& a_out);  // callee at 0x165bb0
+    float                           GetCharge();                                          // callee at 0x164950
+    void                            Function161750(const ObjectRefHandle& a_handle);      // callee at 0x161750
 
     BaseExtraList   _extraData;  // 00
     BSReadWriteLock _lock;       // 18
@@ -574,12 +578,29 @@ public:
     void                 Function303590();                                                           // compared: 0x303590
     bool                 Function6ac8e0(Actor* a_actor);                                             // compared: 0x6ac8e0
 
+    void                 Function2f6180(NiAVObject* a_node, TESBoundObject* a_object, ExtraDataList* a_extraList);    // compared: 0x2f6180
+    const BSFixedString& Function2e64f0();                                                                            // compared: 0x2e64f0
+    void                 Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2);    // compared: 0x2e7b60
+    void                 ApplyEffectShader(TESEffectShader* a_effectShader, float a_duration, TESObjectREFR* a_facingRef, bool a_faceTarget, bool a_attachToCamera, NiAVObject* a_attachNode, bool a_interfaceEffect);  // callee at 0x2f7420
+    InventoryChanges*    MakeInventoryChanges();                                                                      // callee at 0x22b2e0
+
     BGSEncounterZone* GetEncounterZone() const;            // callee at 0x300ab0
     BGSLocation*      GetCurrentLocation() const;          // callee at 0x2f3b70
     DoorTeleportData* GetTeleportData() const;             // callee at 0x301090
     TESWorldSpace*    GetWorldSpace() const;               // callee at 0x2f3e00
     void              Function301030();                    // callee at 0x301030
     void              Function302980(bool a_firstPerson);  // callee at 0x302980
+
+    // The world space of the cell the reference is in or was saved with; null in an interior.
+    TESWorldSpace* GetCellWorldSpace() const
+    {
+        TESWorldSpace* worldSpace = nullptr;
+        TESObjectCELL* cell = parentCell ? parentCell : GetSaveParentCell();
+        if (cell && !cell->IsInteriorCell()) {
+            worldSpace = cell->worldSpace;
+        }
+        return worldSpace;
+    }
 
     // This reference as the asked kind of form, or null when it is another kind.
     template <class T>
@@ -608,6 +629,9 @@ public:
 
     void Function677370(const NiPoint3& a_position, float a_angleZ, float a_unk, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_unk2);  // callee at 0x677370
     void InitiateDoNothingPackage();  // callee at 0x67fc60
+    bool GetMount(NiPointer<Actor>& a_outMount);  // callee at 0x6d3890
+    void Function6a6330(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_arg5, void* a_arg6);  // callee at 0x6a6330
+    void Function6a6490(void* a_arg1, void* a_arg2, TESForm* a_location, float a_arg4, void* a_arg5);  // compared: 0x6a6490
 };
 
 class PlayerCharacter : public Actor

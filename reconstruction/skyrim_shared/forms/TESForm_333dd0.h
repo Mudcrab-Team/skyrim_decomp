@@ -70,6 +70,8 @@
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BSFixedString;
+class EnchantmentItem;
+class ExtraDataList;
 struct FORM;
 struct FORM_GROUP;
 class TESBoundObject;
@@ -142,6 +144,11 @@ public:
     virtual void SetFormID(FormID a_id, bool a_updateFile);  // 38
     virtual const char* GetObjectTypeName() const;  // 39
     virtual bool QAvailableInGame() const;  // 3A
+
+    EnchantmentItem* GetEnchantment(ExtraDataList* a_extraList);  // callee at 0x1e1fd0
+
+    // Whether the form stays in the game when its cell is unloaded.
+    bool IsPersistent() const { return (formFlags & 0x400) != 0; }
 
     // Members from the pinned public TESForm declaration; types are represented locally.
     void* sourceFiles;

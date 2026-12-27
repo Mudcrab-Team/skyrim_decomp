@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "skyrim_shared/forms/TESForm_333dd0.h"
 
 class TESWorldSpace;
@@ -29,7 +30,14 @@ public:
     bhkWorld* GetbhkWorld() const;                                         // callee at 0x2be9b0
     TESForm*  GetOwner();                                                  // callee at 0x2be530
 
-    std::uint8_t  unk20[0x20];  // 20
-    std::uint16_t cellFlags;    // 40
+    // Whether the cell is an interior.
+    bool IsInteriorCell() const { return (cellFlags & kInterior) != 0; }
+
+    std::uint8_t   unk20[0x8];    // 20
+    BSFixedString  fullName;      // 28
+    std::uint8_t   unk30[0x10];   // 30
+    std::uint16_t  cellFlags;     // 40
+    std::uint8_t   unk42[0xE6];   // 42
+    TESWorldSpace* worldSpace;    // 128
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");

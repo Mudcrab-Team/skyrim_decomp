@@ -1,0 +1,66 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// TESObjectREFR::Function2e7b60, InventoryChanges::Function22b990, ExtraDataList::Function161750, GetBaseContainer, TESForm::IsPersistent, g_invalidHandle219e55c, TESBoundAnimObject, a_target, a_count, a_flag, a_flag2: GUESS(low)
+// TESContainer, TESObjectCONT, TESActorBase, TESNPC, InventoryChanges, TESObjectREFR::MakeInventoryChanges, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: none known.
+#pragma once
+
+#include "TESObjectREFR_1d9d90.h"
+
+class TESContainer
+{
+public:
+    std::uint8_t unk00[0x18];  // 00
+};
+
+// Partial view: the container base lies at 0x30.
+class TESBoundAnimObject : public TESBoundObject
+{
+public:
+    std::uint8_t unk20[0x10];  // 20
+};
+
+class TESObjectCONT : public TESBoundAnimObject, public TESContainer
+{
+public:
+    static constexpr std::uint8_t FORMTYPE = 0x1C;
+
+};
+
+// Partial view: the container base lies at 0x88.
+class TESActorBase : public TESBoundObject
+{
+public:
+    std::uint8_t unk20[0x68];  // 20
+};
+
+class TESNPC : public TESActorBase, public TESContainer
+{
+public:
+    static constexpr std::uint8_t FORMTYPE = 0x2B;
+};
+
+class InventoryChanges
+{
+public:
+    void Function22b990(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2);  // callee at 0x22b990
+};
+
+void CreateRefHandle(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // callee at 0x17e640
+
+extern const ObjectRefHandle g_invalidHandle219e55c;  // data at 0x219e55c
+
+// inline: the container of a base object; only containers and actor bases have one.
+inline TESContainer* GetBaseContainer(TESBoundObject* a_object)
+{
+    if (a_object) {
+        switch (a_object->formType) {
+        case TESObjectCONT::FORMTYPE:
+            return static_cast<TESObjectCONT*>(a_object);
+        case TESNPC::FORMTYPE:
+            return static_cast<TESNPC*>(a_object);
+        }
+    }
+    return nullptr;
+}

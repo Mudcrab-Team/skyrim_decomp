@@ -1,0 +1,31 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x6a6490 Actor::Function6a6490
+// CI hash: 0x6a6490 ?Function6a6490@Actor@@QEAAXPEAX0PEAVTESForm@@M0@Z
+// Adapted bodies: none known.
+// Labels: Actor_6a6490.h.
+#include "Actor_6a6490.h"
+
+// 0x6a6490
+// Passes a move to a cell or a world space, the actor's own when none is named, on to the actor's mount.
+void Actor::Function6a6490(void* a_arg1, void* a_arg2, TESForm* a_location, float a_arg4, void* a_arg5)
+{
+    AutoMemContext context(0x4E);
+
+    TESObjectCELL* cell = nullptr;
+    TESWorldSpace* worldSpace = nullptr;
+    if (!a_location) {
+        cell = parentCell;
+        worldSpace = GetWorldSpace();
+    } else if (a_location->formType == kCell) {
+        cell = static_cast<TESObjectCELL*>(a_location);
+    } else if (a_location->formType == kWorldSpace) {
+        worldSpace = static_cast<TESWorldSpace*>(a_location);
+    }
+
+    NiPointer<Actor> mount;
+    GetMount(mount);
+    mount->Function6a6330(a_arg1, a_arg2, cell, worldSpace, a_arg4, a_arg5);
+}

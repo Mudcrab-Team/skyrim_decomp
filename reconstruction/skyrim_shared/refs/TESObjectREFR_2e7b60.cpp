@@ -1,0 +1,30 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x2e7b60 TESObjectREFR::Function2e7b60
+// CI hash: 0x2e7b60 ?Function2e7b60@TESObjectREFR@@QEAAXPEAV1@H_N1@Z
+// Adapted bodies: none known.
+// Labels: TESObjectREFR_2e7b60.h.
+#include "TESObjectREFR_2e7b60.h"
+
+// 0x2e7b60
+// Hands the contents of a container to the inventory of this reference.
+void TESObjectREFR::Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2)
+{
+    TESContainer* container = GetBaseContainer(data.objectReference);
+    if (container) {
+        InventoryChanges* changes = MakeInventoryChanges();
+        changes->Function22b990(a_target, a_count, a_flag, a_flag2);
+        if (a_target->IsPersistent()) {
+            ObjectRefHandle handle;
+            if ((refCount & BSHandleRefObject::kRefCountMask) == 0) {
+                handle = g_invalidHandle219e55c;
+            } else {
+                CreateRefHandle(handle, this);
+            }
+            a_target->extraList.Function161750(handle);
+            a_target->AddChange(0x400);
+        }
+    }
+}
