@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkbBlenderGenerator.h, community declarations).
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // BSCyclicBlendTransitionGenerator_bb41c0: EXE_RTTI STANDIN; BSCyclicBlendTransitionGenerator, whose merged declarations have no members at 58, 68 and 7C of these types
-// IsValid, unk48, blenderGenerator, unk58, crossBlendEventID, unk5C, freezeEventID, unk6C, blendDuration, a_errorString: GUESS(low); offsets and sizes are from the listing
+// IsValid, unk48, blenderGenerator, crossBlendEventID, unk5C, freezeEventID, unk6C, blendDuration, a_errorString: GUESS(low)
+// hkbBlenderGenerator, unk5A: from bshavok/hkbBlenderGenerator.h, labelled there
 // GetBlenderGeneratorClass, kFlagParametricBlend, kText_1a03778, kText_1a03798, kText_1a037c0, kText_1a03800, kText_1a03838, kText_1a03878: GUESS(low)
 #pragma once
 
@@ -10,6 +11,16 @@
 #include <cstdint>
 
 #include "hkbBlenderGenerator.h"
+
+// callee at 0xadd660, declared only
+const hkClass* GetBlenderGeneratorClass();
+
+extern const char kText_1a03778[];
+extern const char kText_1a03798[];
+extern const char kText_1a037c0[];
+extern const char kText_1a03800[];
+extern const char kText_1a03838[];
+extern const char kText_1a03878[];
 
 // Loops a parametric blender generator by blending the end of its cycle into the start.
 class BSCyclicBlendTransitionGenerator_bb41c0 : public hkbGenerator
