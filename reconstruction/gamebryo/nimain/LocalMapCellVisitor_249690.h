@@ -9,7 +9,9 @@
 // BSGeometryListCullingProcess: as in the merged header ShadowSceneNode_E5.h; GetCell3D, GetCellSlot: declared in GridCellArray_226c40.h
 // a_mode, a_flag, a_visitor, unk00, unk10, unkF8, unk00000, unk302C0, unk110, unk120, unk122, unk5C, unk61: GUESS(low)
 // data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
-// Resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 (GetAt, a short helper; found by the author's similarity scan after drafting; the body was not opened; nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 resembles NiNode::GetAt
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 resembles NiNode::GetAt
+// Adapted bodies: none known. The origin check reports NiNode::GetAt as similar to the two sibling bodies; ours is a short form written from the pinned image listing.
 #pragma once
 
 #include <cstddef>

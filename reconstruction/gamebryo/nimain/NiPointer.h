@@ -46,9 +46,6 @@ public:
         }
     }
 
-    // A single read of the count, without the volatile access of the member.
-    std::uint32_t GetRefCount() const noexcept { return const_cast<const std::uint32_t&>(_refCount); }
-
     // guess: a total of live objects.
     static long ms_totalObjects;
 

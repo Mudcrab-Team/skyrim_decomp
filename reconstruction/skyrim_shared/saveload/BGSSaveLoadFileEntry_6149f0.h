@@ -39,7 +39,7 @@ class BGSSaveLoadManager
 public:
     std::unique_ptr<SaveFileReader6149f0> OpenSaveFile622390(const char* path, std::uint64_t readFlags, std::uint32_t openMode);
     bool Save_Impl(std::int32_t a_deviceID, std::uint32_t a_outputStats, const char* a_fileName);  // callee at 0x6227f0
-    void Function622780(const char* a_fileName, std::uint32_t a_arg2);                             // callee at 0x622780, whose merged unit declares only the name, the one argument it reads
+    void Function622780(void* a_arg, std::uint32_t a_arg2);                                         // callee at 0x622780, which does not read a_arg2
     void Function623a00(BGSSaveLoadFileEntry* a_entry);                                            // callee at 0x623a00
 };
 extern BGSSaveLoadManager* g_saveLoadManager3223e60;

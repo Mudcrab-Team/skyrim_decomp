@@ -33,7 +33,7 @@ namespace
     };
 }
 
-void BGSSaveLoadManager::Function622780(void* a_arg)
+void BGSSaveLoadManager::Function622780(void* a_arg, std::uint32_t a_arg2)
 {
     Obj159b3b0 request;
     std::uint8_t out[0x110];

@@ -20,13 +20,13 @@ bool DoorTeleportData::ResolveLink(TESForm* a_mod)
     if (!door || !door->objectReference || door->objectReference->formType != FormType::Door) {
         return false;
     }
-    if (!_finite(position.x) || !_finite(position.y) || !_finite(position.z) || 
-        // a part that is not a number is rejected as well
+    // NOTE: original tests for not-a-number after the finite tests, which already reject it.
+    if (!_finite(position.x) || !_finite(position.y) || !_finite(position.z) ||
         _isnan(position.x) || _isnan(position.y) || _isnan(position.z)) {
         position = g_zeroPoint331c458;
     }
-    if (!_finite(rotation.x) || !_finite(rotation.y) || !_finite(rotation.z) || 
-        // a part that is not a number is rejected as well
+    // NOTE: original tests for not-a-number after the finite tests, which already reject it.
+    if (!_finite(rotation.x) || !_finite(rotation.y) || !_finite(rotation.z) ||
         _isnan(rotation.x) || _isnan(rotation.y) || _isnan(rotation.z)) {
         rotation = g_zeroPoint331c458;
     }

@@ -20,7 +20,7 @@ bool BGSSaveLoadFileEntry::Function6145c0()
             result = true;
         }
     } else if (g_saveLoadManager3223e60->Save_Impl(kSaveDevice, 0, nullptr)) {
-        g_saveLoadManager3223e60->Function622780(fileName.chars, unk60);
+        g_saveLoadManager3223e60->Function622780(const_cast<char*>(fileName.chars), unk60);  // the callee takes a plain pointer
         g_saveLoadManager3223e60->Function623a00(this);
         result = true;
     }
