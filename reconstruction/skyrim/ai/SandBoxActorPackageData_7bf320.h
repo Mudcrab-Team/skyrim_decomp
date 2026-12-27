@@ -6,14 +6,12 @@
 // unk08, unk0C, unk10, handle14, unk18, unk1C, unk20, unk28, unk40, unk44, unk45, unk46, unk47, unk48, handle4C, unk50, handle54, unk58, unk5C, unk60, unk64, unk68, unk6C: GUESS(low); after the names of the merged header SandBoxActorPackageData_7bd510.h
 // Slot01, Slot02, Slot03, Slot04: GUESS(low); virtual slots whose names are unknown
 // g_counterValue3275610: GUESS(low); the spelling of the merged header bsmain/Main_6595c0.h
-// ObjectRefHandle, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410: from the included headers, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// ObjectRefHandle, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, SaveValue, SaveDataEndian, SaveReference, size, SaveVariable, Data, SaveForm, get: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/ArraySizeOrZero.h"
 #include "../../bscore/BSTArray_79b410.h"
 #include "../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 

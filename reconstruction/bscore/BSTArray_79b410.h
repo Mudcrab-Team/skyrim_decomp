@@ -6,6 +6,7 @@
 // Element_79b410, Element_11dce20, Element_11f8430, Element_148e010, Element_79b500, Element_8e8a90, Element_11dcf10, Element_1272fb0: GUESS(low); elements of an unknown class
 // CountedObject_79b410, Slot00, DeleteThis, refCount, CountedPointer_79b410, object, held, count: GUESS(low)
 // Object_82c870, Object_858090, Object_109eac0, Object_10c25f0: GUESS(low) STANDIN; the counted classes of four arrays are not known
+// ARRAY_SIZE_OR_ZERO, a_array: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -64,6 +65,12 @@ public:
 
     std::uint32_t size;
 };
+
+// The number of items of an array that is given by a pointer; no array counts as an empty one. a_size is the member that
+// counts the items: the array classes of the units name it differently.
+// guess: a macro in the original. The save functions work the address of an array out once for the test and once more for
+// the size, as a macro argument does; a function would do it once.
+#define ARRAY_SIZE_OR_ZERO(a_array, a_size) ((a_array) ? (a_array)->a_size : 0)
 
 // An element of 0x40 bytes.
 struct Element_79b410

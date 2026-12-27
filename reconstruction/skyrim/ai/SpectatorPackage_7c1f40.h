@@ -7,14 +7,12 @@
 // unk38, RefrPointer18ff80, a_buffer, age, count, entry, elapsed, handle, refr, i: GUESS(low); invented names
 // g_counterValue3275610: GUESS(low); the spelling of the merged header bsmain/Main_6595c0.h
 // GetTickCount: OBSERVED; the import the image calls, declared as in the merged header bsaudio/BSAudioManager_ccb540.h
-// TESPackage, ObjectRefHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410: from the included headers, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// TESPackage, ObjectRefHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, SaveValue, SaveDataEndian, SaveVariable, size, Data, SaveForm, get: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/ArraySizeOrZero.h"
 #include "../../bscore/BSTArray_79b410.h"
 #include "DialoguePackage_7b8f70.h"
 

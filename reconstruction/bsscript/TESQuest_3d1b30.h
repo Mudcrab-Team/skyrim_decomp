@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSTArray_79b410.h, bsscript/Actor_6c5220.h, skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development; the hash-table walk follows the shape of this project's unit bsscript/SkyrimVM_9e5370.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles Iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -11,24 +11,21 @@
 // TESQuest::executedStages, BGSQuestObjective, BGSQuestObjective::state: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuestStage, TESQuestStage::index, ::flags: GUESS(low)
 // BGSQuestObjective::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveGameBuffer::SaveDataEndian, ::SaveForm, ::BeginBlock, ::PatchVariable, ::SaveVariable: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
+// BGSSaveFormBuffer, GetChangedFlags, HasFlagBit, BGSSaveGameBuffer::SaveDataEndian, ::SaveForm, ::BeginBlock, ::PatchVariable, ::SaveVariable: from skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 // BGSQuestInstanceText::SaveGame398f10, BGSStoryEvent::SaveGame532a80: GUESS(low)
 // RefAliasEntry, RefAliasTable, RefAliasMap, RefAliasSaveFunctor, RefAliasTable::ForEach3dc880, AliasFormEntry, AliasFormTable, AliasFormMap, table, AliasFormTable::Iterator, ::begin, ::end, ::FirstOccupied, ::ForEach, AliasFormTable::Iterator::current, ::last, RefAliasEntry::key, ::handle, ::next, AliasFormEntry::key, ::value, ::next, RefAliasTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, AliasFormTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, RefAliasSaveFunctor::saveBuffer: GUESS(low)
-// TESQuest change-flag bit names (kQuestFlagsBit and the rest): GUESS(low); bit positions as the NG change flags place them
-// unk18, form, unk00, unk08, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit: GUESS(low)
-// BSTArray, _size, BSSimpleList, m_item, m_pkNext, BSReadWriteLock, BSReadLockGuard: from bscore/BSTArray_73c7e0.h, bscore/BSSimpleList_183cb0.h and bscore/BSReadWriteLock.h, labelled there
-// TESForm, TESForm::SaveGame: from bsscript/Actor_6c5220.h, labelled there
-// BGSSaveFormBuffer, GetChangedFlags, HasFlagBit: from skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// kQuestFlagsBit, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit, kQuestStagesBit: GUESS(low); bit positions as the NG change flags place them
+// size, value, unk18, form, unk00, unk08, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit: GUESS(low)
+// BSTArray, _size, BSSimpleList, m_item, m_pkNext, BSReadWriteLock, BSReadLockGuard, TESForm, TESForm::SaveGame, ARRAY_SIZE_OR_ZERO: from bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, bscore/BSSimpleList_183cb0.h, bscore/BSReadWriteLock.h and bsscript/Actor_6c5220.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../bscore/ArraySizeOrZero.h"
 #include "../bscore/BSReadWriteLock.h"
 #include "../bscore/BSSimpleList_183cb0.h"
 #include "../bscore/BSTArray_73c7e0.h"
+#include "../bscore/BSTArray_79b410.h"
 #include "../skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h"
 #include "Actor_6c5220.h"
 

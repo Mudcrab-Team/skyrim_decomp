@@ -8,17 +8,16 @@
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
 // SavePoint, a_point, handle, count, i: GUESS(low); invented helpers and locals
 // CombatObject, NiPoint3: from skyrim/ai/combat/CombatAreaReference_80ef80.h, labelled there
-// BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
-// BGSSaveGameBuffer, ActorHandle: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// BSTArray, _size, _data, ARRAY_SIZE_OR_ZERO: from bscore/BSTArray_73c7e0.h and bscore/BSTArray_79b410.h, labelled there
+// BGSSaveGameBuffer, ActorHandle, SaveActorReference, SaveValue: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // Adapted bodies: SavePoint and SaveGame, from CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the array loop there follows the merged unit unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../bscore/ArraySizeOrZero.h"
 #include "../../../bscore/BSTArray_73c7e0.h"
+#include "../../../bscore/BSTArray_79b410.h"
 #include "CombatAreaReference_80ef80.h"
 
 // guess: writes a combat object, or that there is none

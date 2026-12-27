@@ -9,16 +9,15 @@
 // unk1C, CombatThreat::unk00: GUESS(low)
 // SaveTimeOne_736f90, a_value, a_buf: GUESS(low); the name the matched unit leaves/BGSSaveGameBufferSave_02.cpp gives the function at this address, which saves a time stamp
 // SavePoint, a_point, count, entry, i: GUESS(low); invented helpers and locals
-// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray: from the included headers, labelled there
+// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray, ARRAY_SIZE_OR_ZERO, SaveDataEndian, SaveValue, _size, SaveVariable, _data, SaveFormID: from the included headers, labelled there
 // CombatState is declared again: the merged views (CombatState_856970.h and others) declare one function each and few members. Also declared again: UnreachableLocation, whose place in CombatState_856970.h has no save function; CombatThreat, whose merged headers (CombatThreat_8633b0.h and others) bring their own bases and point type; AITimeStamp, whose merged headers (AITimeStamp_736ff0.h, DetectionState_7c6760.h and others) bring classes that this unit has from elsewhere.
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../bscore/ArraySizeOrZero.h"
 #include "../../../bscore/BSTArray_73c7e0.h"
+#include "../../../bscore/BSTArray_79b410.h"
 #include "CombatAreaReference_80ef80.h"
 
 class CombatController;

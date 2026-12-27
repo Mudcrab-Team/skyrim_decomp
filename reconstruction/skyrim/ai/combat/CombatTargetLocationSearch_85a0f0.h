@@ -7,15 +7,13 @@
 // searcher: GUESS(low); the name the merged unit CombatCoverSearch_816350.h gives the member that CrashLogger calls actor
 // SearchPlace85a0f0, SearchValues85a0f0, values, unk00, unk04, unk08, unk10, unk14: STANDIN GUESS(low); the elements of the second array, whose class is not known
 // SaveGame, a_buffer, count, pointer, i: GUESS(low)
-// CombatObject, NiPoint3, BSTArray, SavePoint, SaveObject854fa0, ActorHandle, ActorPointer18ff80, BGSSaveGameBuffer: from CombatCoverSearchData_813d70.h, skyrim_shared/saveload/HandleManager18ff80_442be0.h and the headers they include, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// CombatObject, NiPoint3, BSTArray, SavePoint, SaveObject854fa0, ActorHandle, ActorPointer18ff80, BGSSaveGameBuffer, ARRAY_SIZE_OR_ZERO, _size, SaveVariable, SaveValue, _data, SaveForm, get, SaveFormID: from CombatCoverSearchData_813d70.h, skyrim_shared/saveload/HandleManager18ff80_442be0.h and the headers they include, labelled there
 // Adapted bodies: the array loops from CombatCoverSearch::SaveGame in CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the two actor blocks from BGSSaveGameBuffer::SaveActorReference in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.cpp (MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../bscore/ArraySizeOrZero.h"
 #include "../../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
 #include "CombatCoverSearchData_813d70.h"
 

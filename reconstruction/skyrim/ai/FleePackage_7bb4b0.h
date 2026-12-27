@@ -8,14 +8,12 @@
 // LoadPackage49d600, a_package: GUESS(low); CrashLogger names the function TESPackage::LoadGame
 // LoadReferenceHandle17a940, a_handle: GUESS(low); TempLoadGameBuffer::Function17a940 in the merged unit TempLoadGameBuffer_17a940
 // LoadVariable637e10: GUESS(low); the merged unit SpectatorPackage_7c2210.h calls it SpectatorPackageReader::ReadCount
-// TESPackage, ObjectRefHandle, BGSSaveGameBuffer, BGSLoadGameBuffer, BSTArray_79b410, HeapStorage_79b410: from the included headers, labelled there
-// ARRAY_SIZE_OR_ZERO: from bscore/ArraySizeOrZero.h, labelled there
+// TESPackage, ObjectRefHandle, BGSSaveGameBuffer, BGSLoadGameBuffer, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, Data, size, capacity, Reserve, Grow, SaveValue, SaveDataEndian, SaveReference, SaveVariable, SaveForm, get, LoadDataEndian: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/ArraySizeOrZero.h"
 #include "../../bscore/BSTArray_79b410.h"
 #include "../../skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
 #include "DialoguePackage_7b8f70.h"
