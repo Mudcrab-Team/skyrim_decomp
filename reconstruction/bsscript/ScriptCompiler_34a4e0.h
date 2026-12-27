@@ -1,21 +1,22 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bscore/BSStringT_10d660.h and skyrim_shared/refs/Hazard.h).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bsscript/ScriptVariable_387520.h and skyrim_shared/refs/Hazard.h; fo4-private through the included string header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies are named in the .cpp.
 // SCRIPT_FUNCTION, SCRIPT_PARAMETER, SCRIPT_REFERENCED_OBJECT, ScriptCompileData, ScriptCompiler, Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the merged units declare fewer members or none of the functions used here
-// functionName, shortName, SCRIPT_FUNCTION::output, helpString, referenceFunction, numParams, params, executeFunction, compileFunction, conditionFunction, editorFilter, Compile_t, lineNumber, line, SCRIPT_LINE::size, SCRIPT_LINE::offset, SCRIPT_LINE::output, outputSize, SCRIPT_LINE::expression, refObjectIndex, scriptError, editorID, form, variableID, ScriptVariable::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger: GUESS(low); spelled as the members of NG's SCRIPT_LOCAL, whose value is a float
-// ScriptCompiler::CompileLine, ScriptError, GetNextWord, CheckParentheses, CountIfLines, CountBlockLines, ReplaceVariablesAndFunctions, IsValidVariableName, GetReferencedObject, FindVariable, SCRIPT_LINE, SCRIPT_WORD, ScriptVariable, CExpression, InfixToPostfix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// text, reference, variableType, function, SCRIPT_WORD::variable, error, ScriptCompileData::output, outputOffset, variableCount, isQuestScript, variables, referenceObjects: GUESS(low); after the names of the sibling, without their prefixes
+// functionName, shortName, SCRIPT_FUNCTION::output, helpString, referenceFunction, numParams, params, executeFunction, compileFunction, conditionFunction, editorFilter, Compile_t, lineNumber, line, SCRIPT_LINE::size, SCRIPT_LINE::offset, SCRIPT_LINE::output, outputSize, SCRIPT_LINE::expression, refObjectIndex, scriptError, editorID, form, variableID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScriptCompiler::CompileLine, ScriptError, GetNextWord, CheckParentheses, CountIfLines, CountBlockLines, ReplaceVariablesAndFunctions, IsValidVariableName, GetReferencedObject, FindVariable, SCRIPT_LINE, SCRIPT_WORD, CExpression, InfixToPostfix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// text, reference, variableType, function, SCRIPT_WORD::variable, ScriptCompileData::output, outputOffset, variableCount, isQuestScript, variables, referenceObjects: GUESS(low); after the names of the sibling, without their prefixes
+// error: GUESS(low); the f4 sibling's name without its prefix; momusdigital/fnv_decomp has a member of this name in CExpression too, which was not read for this unit
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
 // ScriptCompiler::GetFunction: GUESS(low); a free function in the sibling
-// BSString, lines, IsSeparator, IsReservedWord, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
+// lines, IsSeparator, IsReservedWord, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
 // g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_blockStart31dfc20, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
 // g_setParentheses183b6d0, g_missingSetExpression183b708, g_postfixError183b740, g_missingTo183b6a0, g_unknownVariable183b688, g_mismatchedParentheses183b758, g_mismatchedIf183b770, g_unknownFunction183b790, g_referenceRequired183b7b0, g_invalidReference183b7f0, g_scriptTooLong183b868: GUESS(low)
 // a_numParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, word, converter, buffer, i, found, block, compile, node, variable, to, position, length, postfix, object, count, foundEnd: GUESS(low)
-// BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there; BSStringT, DynamicMemoryManagementPol, Set, QString: from bscore/BSStringT_10d660.h, labelled there; TESForm, TESObjectREFR: from skyrim_shared/refs/Hazard.h, labelled there
+// BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there; TESForm, TESObjectREFR: from skyrim_shared/refs/Hazard.h, labelled there
+// ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,7 +24,7 @@
 #include <cstring>
 
 #include "../bscore/BSSimpleList.h"
-#include "../bscore/BSStringT_10d660.h"
+#include "ScriptVariable_387520.h"
 #include "../skyrim_shared/refs/Hazard.h"
 
 class  Script;
@@ -115,26 +116,10 @@ struct SCRIPT_WORD
 };
 static_assert(sizeof(SCRIPT_WORD) == 0x218, "SCRIPT_WORD size");
 
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-
-// One variable a script declares.
-struct ScriptVariable
-{
-    ScriptVariable();  // callee at 0x387490
-
-    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
-
-    std::uint32_t id;         // 00
-    double        value;      // 08
-    bool          isInteger;  // 10
-    BSString      name;       // 18
-};
-static_assert(sizeof(ScriptVariable) == 0x28, "ScriptVariable size");
-
 // One object or reference variable that a script uses.
 struct SCRIPT_REFERENCED_OBJECT
 {
-    BSString      editorID;    // 00
+    ScriptName    editorID;    // 00
     TESForm*      form;        // 10
     std::uint32_t variableID;  // 18
 };

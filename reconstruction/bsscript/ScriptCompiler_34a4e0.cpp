@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bscore/BSStringT_10d660.h and skyrim_shared/refs/Hazard.h).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bsscript/ScriptVariable_387520.h and skyrim_shared/refs/Hazard.h; fo4-private through the included string header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies are named in the .cpp.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -8,8 +8,9 @@
 // Adapted bodies: ScriptCompiler::CompileLine, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines, from the merged bsscript/FreeFunction_34b7f0.cpp.
 #include "ScriptCompiler_34a4e0.h"
 
-#include <ctype.h>
-#include <string.h>
+#include <cstring>
+
+extern "C" __declspec(dllimport) int tolower(int a_character);
 
 // Where the output of the open block begins, or zero outside a block.
 static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
@@ -49,6 +50,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             g_blockStart31dfc20 = a_line->outputSize + a_data->outputOffset;
             a_line->outputSize += 4;
             SCRIPT_FUNCTION* block = &g_blockTypes20985e0[i];
+            // NOTE: original tests the address of a table entry, which is never null.
             if (block) {
                 if (block->referenceFunction && a_data->isQuestScript) {
                     ScriptError(a_data, g_questScriptBlock183b520);
@@ -60,6 +62,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     std::uint16_t               numParams = block->numParams;
                     SCRIPT_LINE                 line;
                     strcpy_s(line.line, sizeof(line.line), a_line->line + a_line->offset);
+                    // NOTE: original sets the size to zero again, as the constructor has done.
                     line.outputSize = 0;
                     line.lineNumber = a_line->lineNumber;
                     if (!compile(numParams, params, &line, a_data)) {
@@ -156,6 +159,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     a_line->offset = position;
                 }
                 std::memset(buffer, 0, sizeof(buffer));
+                // NOTE: original sets the length to zero and assigns it at once.
                 std::uint32_t length = 0;
                 length = ReplaceVariablesAndFunctions(a_data, a_line, &a_line->line[position], buffer);
                 if (!length) {
@@ -191,6 +195,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             ++position;
         }
         std::memset(buffer, 0, sizeof(buffer));
+        // NOTE: original sets the length to zero and assigns it at once.
         std::uint32_t length = 0;
         length = ReplaceVariablesAndFunctions(a_data, a_line, &a_line->line[position], buffer);
         if (!length) {
