@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCreateContextNodeArgs_8809c0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorContextMagic.h, FreeFunction_4270d0.h and Obj55fc90.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCreateContextNode1_8d1500.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorContextMagic.h, FreeFunction_4270d0.h and Obj55fc90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp) and written from the pinned image listing.
 // CombatBehaviorTreeShout: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeLowCombat_afad0.h, kept apart because that one stands on the other declaration of the tree base and has no BuildTree
@@ -6,14 +6,14 @@
 // ARG0, T, a_arg0, CreateContextNode, kRandomNodeFormat_18ed420, kText_19662b8, kText_19662c8, kText_19662e0, kText_19662f8, kText_1966310, kText_1966320, kText_1966330: GUESS(low)
 // TreeBuilder, CreateTree, GetNode: CRASHLOGGER_PDB(59818@2026.10.24); as skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h labels them
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateNode, ConditionalNode, Func, MemberFunc, CombatBehaviorExpression, CombatBehaviorTreeHeapNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// CombatBehaviorTreeCreateContextNode1: from skyrim/ai/combat/CombatBehaviorTreeCreateContextNodeArgs_8809c0.h, labelled there
+// CombatBehaviorTreeCreateContextNode1: from skyrim/ai/combat/CombatBehaviorTreeCreateContextNode1_8d1500.h, labelled there
 // CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorContextShout, Function8d0fa0, Function4270d0, Obj55fc90, Function55fc90: from skyrim/ai/combat/CombatBehaviorSavedData.h, skyrim/ai/combat/CombatBehaviorContextMagic.h, unmapped/support/FreeFunction_4270d0.h and unmapped/support/Obj55fc90.h, labelled there
 // Adapted bodies: the form of the compared body, from the merged unit 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp); its nodes are from the pinned image listing
 #pragma once
 
 #include "CombatBehaviorContextMagic.h"
 #include "CombatBehaviorSavedData.h"
-#include "CombatBehaviorTreeCreateContextNodeArgs_8809c0.h"
+#include "CombatBehaviorTreeCreateContextNode1_8d1500.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 #include "../../../unmapped/support/FreeFunction_4270d0.h"
 #include "../../../unmapped/support/Obj55fc90.h"
