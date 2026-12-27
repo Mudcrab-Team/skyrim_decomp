@@ -38,6 +38,7 @@
 // LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
 // ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasLightPair, ExtraDataList::HasEmptyLightPair, ExtraDataList::HasLightPairInUse, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
 // TESObjectREFR::Function3037b0, ExtraDataList::Function165e20: GUESS(low)
+// ExtraDataType::kNonActorMagicCaster, BaseExtraList::GetExtraDataUnsafe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, DoorTeleportData::unk04, BGSLocation::unk20, TESObjectREFR::unk30, TESObjectREFR::unk90: GUESS(low)
 // a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, found, linked, loaded, lock, locker, marker, moved, node, old, owner, record, ref, refr, root, target, teleport, world, zone: GUESS(low) STANDIN; placeholder names
 // FORMTYPE: GUESS(low)
@@ -175,6 +176,7 @@ extern const char* g_nodeName207bcf8;
 enum class ExtraDataType : std::uint32_t
 {
     kLock = 0x2A,
+    kNonActorMagicCaster = 0x31,
     kNonActorMagicTarget = 0x32,
     kUnkB4 = 0xB4,
 };
@@ -317,6 +319,7 @@ public:
     virtual ~BaseExtraList();  // 00
 
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
+    BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0
     void         Add(BSExtraData* a_extra);              // callee at 0x17e0e0
 
     BSExtraData*      data;      // 08
