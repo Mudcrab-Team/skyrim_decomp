@@ -4,6 +4,8 @@
 // BSCyclicBlendTransitionGenerator_bb41c0: EXE_RTTI STANDIN; BSCyclicBlendTransitionGenerator, whose merged declarations have no members at 58, 68 and 7C of these types
 // IsValid, unk48, blenderGenerator, crossBlendEventID, unk5C, freezeEventID, unk6C, blendDuration, a_errorString: GUESS(low)
 // hkbBlenderGenerator, unk5A: from bshavok/hkbBlenderGenerator.h, labelled there
+// hkbGenerator: from bshavok/hkbGenerator.h, labelled there
+// hkClass: from bshavok/hkbNode.h, a type known by name only
 // GetBlenderGeneratorClass, kFlagParametricBlend, kText_1a03778, kText_1a03798, kText_1a037c0, kText_1a03800, kText_1a03838, kText_1a03878: GUESS(low)
 #pragma once
 

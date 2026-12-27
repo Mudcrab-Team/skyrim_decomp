@@ -12,7 +12,7 @@
 // NiStream: EXE_RTTI
 #include "NiBoxBV_f2d940.h"
 
-// Makes a box volume with the given half extents, centre and axes.
+// Makes a box volume with the given extent, centre and axes.
 NiBoxBV::NiBoxBV(const NiPoint3& a_extent, const NiPoint3& a_center, const NiPoint3& a_axisX, const NiPoint3& a_axisY,
     const NiPoint3& a_axisZ)
 {

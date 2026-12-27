@@ -9,6 +9,7 @@
 // unk000, text008, name018, name038, name058, text078, name088, unk0A8, text0B0, text0C0, text0D0, unk0E0, list0F8, list110, unk128, list130, unk148: GUESS(low); as the copy constructor at 0x1288d20 and the destructor at 0x12893f0 treat them
 // unk00, unk08, unk10, unk18, unk1C, unk20, unk21, unk28, unk38, unk68, unk70, part, text, first, second, items, name: GUESS(low)
 // a_other, a_size: GUESS(low)
+// std::vector<>::_Reallocate_exactly, std::vector<>::_Umove_if_noexcept1: the C++ standard library
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once

@@ -6,23 +6,23 @@
 // CI hash: 0x10e6330 ?ComputeSectionAabb@HkpObj_10e6330@@QEAAXPEBUSection10e6330@@AEAUhkAabb@@@Z
 // Labels: HkpObj_10e6330.h.
 // Adapted bodies: HkpObj_10e6330::ComputeSectionAabb, from HkpObj_10e6440::ComputeSectionAabb in bshavok/HkpObj_10e6440.cpp.
-// hkQsTransform, quad, hkVector4, hkArray, _data, _size, _capacityAndFlags, kCapacityMask, hkArrayUtil, hkContainerHeapAllocator, getAllocator, BufFree: from bshavok/hkQsTransform.h, bshavok/hkVector4.h, bshavok/hkArray.h, bshavok/hkArrayUtil.h, bshavok/hkContainerHeapAllocator.h and bshavok/hkMemoryAllocator_aaa830.h, labelled there
+// hkQsTransform, quad, hkVector4, setZero, set, hkArray, _data, _size, _capacityAndFlags, kCapacityMask, hkArrayUtil, hkContainerHeapAllocator, getAllocator, BufFree: from bshavok/hkQsTransform.h, bshavok/hkVector4.h, bshavok/hkArray.h, bshavok/hkArrayUtil.h, bshavok/hkContainerHeapAllocator.h and bshavok/hkMemoryAllocator_aaa830.h, labelled there
 #include "HkpObj_10e6330.h"
 
 // Unpacks the vertices of a piece, placed by its transform if it has one, and finds the box around them.
 void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb)
 {
     hkQsTransform transform;
-    // Havok positions are SIMD values, so a vector is moved whole, as in PackedVertices10e6910.h.
-    _mm_store_ps(transform.translation.quad, _mm_setzero_ps());  // no movement of its own
-    _mm_store_ps(transform.rotation.quad, _mm_load_ps(g_vector19ba510.quad));  // guess: the identity rotation as a vector
-    _mm_store_ps(transform.scale.quad, g_identityScale_1829440);  // the scale that changes nothing
+    transform.translation.setZero();  // no movement of its own
+    transform.rotation.set(g_vector19ba510);  // guess: the identity rotation as a vector
+    // The scale that changes nothing; the header that declares it gives it as a bare register value.
+    transform.scale.set(reinterpret_cast<const hkVector4&>(g_identityScale_1829440));
     const std::uint16_t transformIndex = a_section->transformIndex;
     if (transformIndex != 0xFFFF) {
         const hkQsTransform& domain = domainTransforms[transformIndex];
-        _mm_store_ps(transform.translation.quad, _mm_load_ps(domain.translation.quad));  // movement of the piece
-        _mm_store_ps(transform.rotation.quad, _mm_load_ps(domain.rotation.quad));  // rotation of the piece
-        _mm_store_ps(transform.scale.quad, _mm_load_ps(scale.quad));  // scale of the whole object
+        transform.translation.set(domain.translation);  // movement of the piece
+        transform.rotation.set(domain.rotation);  // rotation of the piece
+        transform.scale.set(scale);  // scale of the whole object
     }
     hkArray<hkVector4>  vertices(nullptr);
     const std::uint16_t shared = a_section->sharedVerticesIndex;

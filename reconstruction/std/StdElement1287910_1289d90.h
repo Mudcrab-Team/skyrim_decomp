@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template over the stand-in elements of std/StdElement1287910.h.
 // std::vector<>::_Change_array: CRASHLOGGER_PDB(59818@2026.10.24)
-// std::_Allocate, std::_Default_allocate_traits: the C++ standard library
+// std::_Allocate, std::_Default_allocate_traits, std::vector<>::_Reallocate_exactly: the C++ standard library
 // StdElement1287910, StdElement1288830: from std/StdElement1287910.h, labelled there
 #pragma once
 
