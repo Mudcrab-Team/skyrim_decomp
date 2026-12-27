@@ -51,7 +51,7 @@ public:
     };
     static_assert(sizeof(CollisionData) == 0x8, "CollisionData size");
 
-    ~BarrierProjectile() override;  // compared: 0x7debd0
+    ~BarrierProjectile() override;  // 00; compared: 0x7debd0
 
     // Marks the effects the leaving object got from the barrier's spell, then forgets the object.
     void OnLeaveBarrier(std::uint32_t aiArrayIndex);  // compared: 0x7dfa20

@@ -19,7 +19,7 @@
 
 class NiFormArray;
 
-// Hands out the shared empty string of the pool.
+// guess: hands out the shared empty string of the pool.
 struct ClassTypeLeaf17eed0
 {
     static const BSFixedString& QClassType();  // callee at 0x17eed0
