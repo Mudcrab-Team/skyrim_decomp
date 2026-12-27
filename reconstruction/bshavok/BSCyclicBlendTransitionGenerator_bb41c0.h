@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSCyclicBlendTransitionGenerator_bb41c0: EXE_RTTI STANDIN; BSCyclicBlendTransitionGenerator, whose merged declarations have no members at 58, 68 and 7C of these types
 // IsValid, unk48, blenderGenerator, unk58, crossBlendEventID, unk5C, freezeEventID, unk6C, blendDuration, a_errorString: GUESS(low); offsets and sizes are from the listing
+// GetBlenderGeneratorClass, kFlagParametricBlend, kText_1a03778, kText_1a03798, kText_1a037c0, kText_1a03800, kText_1a03838, kText_1a03878: GUESS(low)
 #pragma once
 
 #include <cstddef>
