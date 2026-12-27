@@ -1,0 +1,101 @@
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// LocalMapCellVisitor, ProcessCell, ForEachCell, owner, unkFlag, LocalMapCullingProcess: as in the merged header BSCullingProcess_2485d0.h
+// CullDescriptor, DispatchCullAndAccumulate: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject, NiNode, NiCamera, BSShaderAccumulator, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// LocalMapCamera, accumulator, camera: as in the merged header BSCullingProcess_2485d0.h; partial views
+// unk08, unk18, unk20, unk28, unk38, unk48, cullMode, unk54, unk58, unk60, geometryListProcess, sceneRoot: GUESS(low); as in the merged header ShadowSceneNode_E5.h
+// data, size, a_startCell, a_cell, GetAt, a_index, kCulled: GUESS(low)
+// Resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:40726 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_1_f4.cpp:137 (GetAt, a short helper; found by the author's similarity scan after drafting; the body was not opened; nothing was adapted from it)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "NiPointer.h"
+#include "../../skyrim_shared/world/GridCellArray_226c40.h"
+
+class NiAVObject : public NiRefObject
+{
+public:
+    static constexpr std::uint32_t kCulled = 1;  // the bit of flags that keeps the object out of culling
+
+    std::uint8_t  unk10[0xE4];  // 010
+    std::uint32_t flags;        // 0F4
+    std::uint8_t  unkF8[0x18];  // 0F8
+};
+static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
+
+class NiNode : public NiAVObject
+{
+public:
+    NiAVObject* GetAt(std::uint32_t a_index) const { return a_index < size ? data[a_index] : nullptr; }
+
+    void*         unk110;  // 110
+    NiAVObject**  data;    // 118
+    std::uint16_t unk120;  // 120
+    std::uint16_t unk122;  // 122
+    std::uint16_t size;    // 124
+};
+static_assert(offsetof(NiNode, size) == 0x124, "NiNode::size offset");
+
+class NiCamera : public NiAVObject
+{
+};
+
+class BSShaderAccumulator : public NiRefObject
+{
+};
+
+class BSGeometryListCullingProcess;
+
+struct CullDescriptor
+{
+    CullDescriptor();  // callee at 0x152b6d0
+
+    // Culls the scene and hands the visible geometry on.
+    void DispatchCullAndAccumulate(std::uint32_t a_mode, bool a_flag);  // callee at 0x152b740
+
+    NiPointer<BSShaderAccumulator> accumulator;          // 00
+    NiPointer<NiRefObject>         unk08;                // 08
+    NiPointer<NiCamera>            camera;               // 10
+    void*                          unk18;                // 18
+    void*                          unk20;                // 20
+    void*                          unk28;                // 28
+    BSGeometryListCullingProcess*  geometryListProcess;  // 30
+    void*                          unk38;                // 38
+    NiPointer<NiAVObject>          sceneRoot;            // 40
+    void*                          unk48;                // 48
+    std::uint32_t                  cullMode;             // 50
+    float                          unk54;                // 54
+    std::uint32_t                  unk58;                // 58
+    std::uint8_t                   unk5C[4];             // 5C
+    std::uint8_t                   unk60;                // 60
+    std::uint8_t                   unk61[7];             // 61
+};
+static_assert(sizeof(CullDescriptor) == 0x68, "CullDescriptor size");
+
+struct LocalMapCamera
+{
+    std::uint8_t unk00[0x58];  // 00
+    NiCamera*    camera;       // 58
+};
+
+struct LocalMapCullingProcess
+{
+    std::uint8_t         unk00000[0x30260];  // 00000
+    LocalMapCamera       camera;             // 30260
+    std::uint8_t         unk302C0[8];        // 302C0
+    BSShaderAccumulator* accumulator;        // 302C8
+};
+static_assert(offsetof(LocalMapCullingProcess, accumulator) == 0x302C8, "LocalMapCullingProcess::accumulator offset");
+
+struct LocalMapCellVisitor
+{
+    // Draws the map layers of one cell; always says that the walk goes on.
+    std::int32_t ProcessCell(TESObjectCELL* a_cell);  // compared: 0x249690
+
+    LocalMapCullingProcess* owner;    // 00
+    bool                    unkFlag;  // 08
+};
