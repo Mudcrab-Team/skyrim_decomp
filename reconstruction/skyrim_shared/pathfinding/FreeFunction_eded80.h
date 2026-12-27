@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the included gamebryo/nimain/NiTransform_3508d0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included gamebryo/nimain/NiTransform_3508d0.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none
 // TransformPoints_eded80, rotation, translation, pointCount, in, out, i: GUESS(low); names chosen here
-// NiMatrix3, NiPoint3, entry, x, y, z: from gamebryo/nimain/NiTransform_3508d0.h, labelled there
+// NiMatrix3, entry: from gamebryo/nimain/NiTransform_3508d0.h, labelled there
+// NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 #pragma once
 
 #include "../../gamebryo/nimain/NiTransform_3508d0.h"

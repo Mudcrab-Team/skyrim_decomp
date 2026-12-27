@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through PackedVertices10e6910.h, the sources named there; also unmapped/support/FreeFunction_10c7640.h).
-// Code origin: declarations written from the pinned image listing.
+// Code origin: body adapted from bshavok/HkpObj_10e6440.cpp, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // domain, shared, transform, HkpObj_10e6330, Section10e6330, vertices, unk20, sharedVerticesIndex, transformIndex, unk58, unk00, unk80, unkB0, unkCC, domainTransforms, sharedSections, radius, scale, a_section, a_aabb, a_points, a_count, a_result: GUESS(low); offsets and sizes are inferred
 // ComputeSectionAabb, LargePart10e6910, hkAabb, ComputeAabbaa7bb0, g_vector19ba510: GUESS(low); the names the project already uses for them

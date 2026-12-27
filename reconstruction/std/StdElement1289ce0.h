@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0; operator new as in the merged unmapped/support/BNETRequester_5f8e60.h.
+// Code origin: written from the pinned image listing, except operator new, adapted as named below; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0.
+// Adapted bodies: operator new, from unmapped/support/BNETRequester_5f8e60.h.
 // BSStringT, BSString, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::set_cstr, a_str, a_len: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's template and its BSString alias reduced to what the elements need
 // StdElement1289ce0, StdElement1289e40, StdElement12f47a0, StdElement12f4850, StdElement12f4900: GUESS(low) STANDIN; the element types are unknown, the members are those that copying and destroying an element shows
 // Part1288d20, Block1288d20, Part12a1270, Block12f4850: GUESS(low) STANDIN; members of the elements
