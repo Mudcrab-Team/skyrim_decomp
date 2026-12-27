@@ -6,7 +6,7 @@
 // Projectile, Projectile::AddInitialVelocity, Projectile::TestFlag: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, bodies adapted from the files named in the Adapted bodies lines
 // Projectile::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header declares it on TESObjectREFR, this partial class on Projectile
 // NiAVObject, NiAVObject::UpdateWorldData, NiMatrix3, NiTransform, NiUpdateData, NiPoint3, x, y, z, AddChange, flags, formID, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// velocity, entry, rotate, translate, scale, time, unk08, unk18, a_x, a_y, a_z, a_other, a_data, a_bit, a_top, a_setting, a_includeChildren, a_force, a_velocity, a_flag, a_changeFlags, object, updateData, speed: GUESS(low)
+// velocity, entry, rotate, translate, scale, time, unk08, unk18, a_x, a_y, a_z, a_data, a_bit, a_top, a_setting, a_includeChildren, a_force, a_velocity, a_flag, a_changeFlags, object, updateData, speed: GUESS(low)
 // TESDataHandler, IsTemporaryFormID: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
 // kChangeFlag: GUESS(low)
 // Projectile::Function7fbfa0, NiAVObject::Function104ccb0, NiAVObject::Function404e40, g_dataHandler219ded8, Slot01-Slot6F: GUESS(low); as in the merged units that declare them
