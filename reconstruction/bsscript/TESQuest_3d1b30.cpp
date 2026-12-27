@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSTArray_79b410.h, bsscript/Actor_6c5220.h, skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 symbol map names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSTArray_79b410.h, bsscript/Actor_6c5220.h, skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development; the hash-table walk follows the shape of this project's unit bsscript/SkyrimVM_9e5370.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles Iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -65,8 +65,8 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* a_buf)
         std::uint32_t tableSize = refAliasMap.table.size();
         a_buf->SaveDataEndian(&tableSize, 4, 4, 0);
         if (tableSize) {
-            RefAliasSaveFunctor saveAlias{ a_buf };
-            refAliasMap.table.ForEach3dc880(saveAlias);
+            AliasReferenceSaver saveAlias{ a_buf };
+            refAliasMap.table.ForEachImpl(saveAlias);
         }
 
         tableSize = unk0A0.table.size();

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSTArray_79b410.h, bsscript/Actor_6c5220.h, skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 symbol map names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSTArray_79b410.h, bsscript/Actor_6c5220.h, skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h, bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_73c7e0.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development; the hash-table walk follows the shape of this project's unit bsscript/SkyrimVM_9e5370.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles Iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -13,9 +13,12 @@
 // BGSQuestObjective::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveFormBuffer, GetChangedFlags, HasFlagBit, BGSSaveGameBuffer::SaveDataEndian, ::SaveForm, ::BeginBlock, ::PatchVariable, ::SaveVariable: from skyrim_shared/saveload/BGSSaveFormBuffer_1dda10.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 // BGSQuestInstanceText::SaveGame398f10, BGSStoryEvent::SaveGame532a80: GUESS(low)
-// RefAliasEntry, RefAliasTable, RefAliasMap, RefAliasSaveFunctor, RefAliasTable::ForEach3dc880, AliasFormEntry, AliasFormTable, AliasFormMap, table, AliasFormTable::Iterator, ::begin, ::end, ::FirstOccupied, ::ForEach, AliasFormTable::Iterator::current, ::last, RefAliasEntry::key, ::handle, ::next, AliasFormEntry::key, ::value, ::next, RefAliasTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, AliasFormTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, RefAliasSaveFunctor::saveBuffer: GUESS(low)
+// RefAliasMap, AliasFormEntry, AliasFormTable, AliasFormMap, table, AliasFormTable::Iterator, ::begin, ::end, ::FirstOccupied, ::ForEach, AliasFormTable::Iterator::current, ::last, AliasFormEntry::key, ::value, ::next, AliasFormTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries: GUESS(low)
+// AliasReferenceTable, AliasReferenceTable::Entry, ::capacity, ::entries, ::freeCount, ::size, AliasReferenceSaver, AliasReferenceSaver::buffer, Visitor: GUESS(low) STANDIN; as the merged header skyrim_shared/quest/AliasReferenceTable_3dc880.h names them, freeCount and size are new
+// AliasReferenceTable::ForEachImpl: SYMBOLS(tesv-2013-map); as the merged header skyrim_shared/quest/AliasReferenceTable_3dc880.h names it
+// BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kQuestFlagsBit, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit, kQuestStagesBit: GUESS(low); bit positions as the NG change flags place them
-// size, value, unk18, form, unk00, unk08, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit: GUESS(low)
+// size, value, unk18, form, unk00, unk08, unk0C, unk10, unk1E, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard: GUESS(low)
 // BSTArray, _size, BSSimpleList, m_item, m_pkNext, BSReadWriteLock, BSReadLockGuard, TESForm, TESForm::SaveGame, ARRAY_SIZE_OR_ZERO: from bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, bscore/BSSimpleList_183cb0.h, bscore/BSReadWriteLock.h and bsscript/Actor_6c5220.h, labelled there
 #pragma once
 
@@ -68,42 +71,53 @@ struct QUEST_DATA {
 };
 static_assert(sizeof(QUEST_DATA) == 0x8, "quest data size");
 
-struct RefAliasEntry {
-    std::uint32_t  key;     // 00
-    std::uint32_t  handle;  // 04
-    RefAliasEntry* next;    // 08
-};
+// The next three are declared again: the merged header skyrim_shared/quest/AliasReferenceTable_3dc880.h, which defines the
+// walk over the table, brings a TESForm and a save buffer of its own.
+namespace BSContainer
+{
+    enum class ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
 
-// Carries the buffer into the alias table walk.
-struct RefAliasSaveFunctor {
-    BGSSaveFormBuffer* saveBuffer;
-};
-
-// The entry block of a hash table (capacity, counts, sentinel and entries).
-class RefAliasTable {
+// Writes the aliases and their references to a save (partial view).
+class AliasReferenceSaver
+{
 public:
+    BGSSaveGameBuffer* buffer;  // 00
+};
+
+// The references that fill the aliases of a quest: a scatter table from alias numbers to handles (partial view).
+class AliasReferenceTable
+{
+public:
+    struct Entry;
+
     std::uint32_t size() const
     {
         return capacity - freeCount;
     }
 
-    // Saves every alias reference through the functor; callee at 0x3dc880.
-    bool ForEach3dc880(RefAliasSaveFunctor& a_functor) const;
+    // Hands the key and the value of each entry to the visitor until it asks to stop; callee at 0x3dc880.
+    template <class Visitor>
+    BSContainer::ForEachResult ForEachImpl(Visitor& a_visit) const;
 
-    std::uint32_t  unk00;      // 00
-    std::uint32_t  capacity;   // 04
-    std::uint32_t  freeCount;  // 08
-    std::uint32_t  goodCount;  // 0C
-    RefAliasEntry* sentinel;   // 10
-    std::uint64_t  unk18;      // 18
-    RefAliasEntry* entries;    // 20
+    std::uint32_t unk00;      // 00
+    std::uint32_t capacity;   // 04
+    std::uint32_t freeCount;  // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint64_t unk10;      // 10
+    std::uint64_t unk18;      // 18
+    Entry*        entries;    // 20
 };
-static_assert(sizeof(RefAliasTable) == 0x28, "alias table size");
+static_assert(sizeof(AliasReferenceTable) == 0x28, "AliasReferenceTable size");
 
 class RefAliasMap {
 public:
     std::uint64_t unk00;  // 00
-    RefAliasTable table;  // 08
+    AliasReferenceTable table;  // 08
 };
 static_assert(sizeof(RefAliasMap) == 0x30, "alias map size");
 
