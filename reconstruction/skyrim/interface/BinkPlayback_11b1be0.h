@@ -10,7 +10,7 @@
 // unk008: GUESS(low)
 // _stat64i32: OBSERVED; the image imports the C runtime function of this name
 // st_size, unk00, unk18: GUESS(low); members of the structure of the same name
-// a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
+// a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateXOffset: SIBLING(fo4-private@1b765c70, author-permission)
 // MoviePlayer::CalculateYOffset: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low)
