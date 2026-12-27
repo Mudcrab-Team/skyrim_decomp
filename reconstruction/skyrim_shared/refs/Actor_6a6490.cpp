@@ -1,11 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// Source exposure: mixed (community headers; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6a6490 Actor::Function6a6490
 // CI hash: 0x6a6490 ?Function6a6490@Actor@@QEAAXPEAX0PEAVTESForm@@M0@Z
 // Adapted bodies: none known.
-// Labels: Actor_6a6490.h.
 #include "Actor_6a6490.h"
 
 // 0x6a6490

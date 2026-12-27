@@ -5,7 +5,6 @@
 // 0x2f6180 TESObjectREFR::Function2f6180
 // CI hash: 0x2f6180 ?Function2f6180@TESObjectREFR@@QEAAXPEAVNiAVObject@@PEAVTESBoundObject@@PEAVExtraDataList@@@Z
 // Adapted bodies: none known.
-// Labels: TESObjectREFR_2f6180.h.
 #include "TESObjectREFR_2f6180.h"
 
 // 0x2f6180
