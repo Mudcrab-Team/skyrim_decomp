@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit BGSProcedureTreeRandomExecState_48c8c0 (unmapped/support).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x814330 CombatCoverSearch::SaveGame
@@ -32,9 +32,8 @@ void CombatCoverSearch::SaveGame(BGSSaveGameBuffer* a_buffer)
     SavePoint(a_buffer, SearchData.unk1C);
     SavePoint(a_buffer, SearchData.unk28);
     {
-        // NOTE: original tests the pointer to the array, although the array is a member
-        const std::uint32_t count = SearchData.GetPoints() ? SearchData.unk38._size : 0;
-        SaveVariable639cd0(a_buffer, count);
+        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&SearchData.unk38, _size);
+        a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             SavePoint(a_buffer, static_cast<const NiPoint3*>(SearchData.unk38._data)[i]);
         }

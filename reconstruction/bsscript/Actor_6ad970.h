@@ -25,6 +25,7 @@
 // GarbageCollector: EXE_RTTI STANDIN
 // GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::Function64df30, g_garbageCollector219e5d0, a_refr, a_unkFlag, a_object: GUESS(low); the first two as in skyrim_shared/actors/Character_678a50.h
+// TESActorBaseData::Function1dda10, a_buf: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -167,6 +168,8 @@ static_assert(sizeof(ACTOR_BASE_DATA) == 0x18, "ACTOR_BASE_DATA size");
 class TESActorBaseData : public BaseFormComponent
 {
 public:
+    void Function1dda10(BGSSaveFormBuffer* a_buf);  // compared: 0x1dda10
+
     ACTOR_BASE_DATA        actorData;         // 08
     TESLevItem*            deathItem;         // 20
     BGSVoiceType*          voiceType;         // 28

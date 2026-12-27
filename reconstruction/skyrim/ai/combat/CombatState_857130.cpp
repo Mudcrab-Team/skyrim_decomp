@@ -41,9 +41,8 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
     bleedOutDialogueTimer.SaveGame(a_buffer);
     fleeDialogueTimer.SaveGame(a_buffer);
     {
-        // NOTE: original tests the pointer to the array, although the array is a member
-        const std::uint32_t count = GetUnreachableLocations() ? unreachableLocations._size : 0;
-        SaveVariable639cd0(a_buffer, count);
+        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unreachableLocations, _size);
+        a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             UnreachableLocation& entry = static_cast<UnreachableLocation*>(unreachableLocations._data)[i];
             entry.loc.SaveGame(a_buffer);
@@ -51,11 +50,10 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
         }
     }
     {
-        // NOTE: original tests the pointer to the array, although the array is a member
-        const std::uint32_t count = GetCombatThreats() ? combatThreats._size : 0;
-        SaveVariable639cd0(a_buffer, count);
+        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&combatThreats, _size);
+        a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
-            SaveFormID639a80(a_buffer, static_cast<CombatThreat* const*>(combatThreats._data)[i]->formid, 0);
+            a_buffer->SaveFormID(static_cast<CombatThreat* const*>(combatThreats._data)[i]->formid, 0);
         }
     }
     a_buffer->SaveValue(unkA0);
