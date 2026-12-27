@@ -59,7 +59,7 @@ public:
     // Not reconstructed here (0x78ad20); guess: adds the actors within a_radius of a_center that pass the filter.
     void VisitActors78ad20(const Position787c50& a_center, float a_radius, const ActorRequest787c50& a_request, bool a_flag);
 
-    // Does what GetActors787c50 does, with VisitActors78a860 as the visit.
+    // Empties a_actors and then has VisitActors78a860 fill it, through a request made of a_actors and a_filter.
     void GetActors787d30(const Position787c50& a_center, float a_radius, ReferenceArray787c50& a_actors, GetActorsFilter& a_filter, bool a_flag);  // compared: 0x787d30
 
     // Not reconstructed here (0x78a860); guess: a second visit of the actors within a_radius of a_center.

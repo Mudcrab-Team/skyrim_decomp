@@ -26,6 +26,6 @@ void hkpExtendedMeshShape::SetWeldingType(std::int32_t a_type)
             hkContainerHeapAllocator::getAllocator().BufFree(weldingInfo._data, (weldingInfo._capacityAndFlags & hkArray<std::uint16_t>::kCapacityMask) * static_cast<std::int32_t>(sizeof(std::uint16_t)));
         }
         weldingInfo._data = nullptr;
-        weldingInfo._capacityAndFlags = 0x80000000;
+        weldingInfo._capacityAndFlags = 0x80000000;  // empty, and no buffer of its own to free
     }
 }

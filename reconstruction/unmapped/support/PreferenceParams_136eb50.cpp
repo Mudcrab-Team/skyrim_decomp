@@ -8,7 +8,7 @@
 // RequestBody: from unmapped/support/ServiceRequest.h, labelled there
 #include "PreferenceParams_136eb50.h"
 
-// Writes the version, the platform and the chosen preference as a JSON object with a "preferences" part.
+// Writes the version, the platform and the chosen preference as a JSON object with a named part for the preference.
 void PreferenceParams_136eb50::WriteTo(RequestBody* a_body) const
 {
     BeginJsonObject(a_body);

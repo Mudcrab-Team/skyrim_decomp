@@ -10,7 +10,7 @@
 
 #include <cfloat>
 
-// The bit of the blender's flags that makes it a cyclic parametric blend.
+// The bit of the blender's flags that the check requires, taken to mark a parametric blend (a guess).
 constexpr std::uint16_t kFlagParametricBlend = 0x10;
 
 // Writes why the node cannot be used and answers false, or answers true.

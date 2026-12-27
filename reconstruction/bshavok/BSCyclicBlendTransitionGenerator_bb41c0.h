@@ -22,7 +22,7 @@ extern const char kText_1a03800[];
 extern const char kText_1a03838[];
 extern const char kText_1a03878[];
 
-// Loops a parametric blender generator by blending the end of its cycle into the start.
+// Judging by its name, loops the cycle of a parametric blender generator with a cross blend (a guess).
 class BSCyclicBlendTransitionGenerator_bb41c0 : public hkbGenerator
 {
 public:

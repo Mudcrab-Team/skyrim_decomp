@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (the pinned image listing; the included gamebryo/nimain/NiTransform_3508d0.h, labelled there).
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // NavMesh: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
@@ -16,7 +16,7 @@ void NavMesh::Function4bc4b0(Transform4bc4b0* transform)
         auto* current = vertices;
         auto* end = vertices + count;
         while (current != end) {
-            Point4bc4b0 scaled = {current->x * transform->scale, current->y * transform->scale, current->z * transform->scale};
+            NiPoint3 scaled = {current->x * transform->scale, current->y * transform->scale, current->z * transform->scale};
             TransformPoints_eded80(transform->rotation, transform->translation, 1, &scaled, current);
             ++current;
         }
