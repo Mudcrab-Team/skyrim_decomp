@@ -6,7 +6,9 @@
 // kBlockContextAttackType: GUESS(low)
 // Obj55fc90, Function55fc90, Function8f2930, Function8f2960, Function8f2b20, Function8f2b80: from unmapped/support/Obj55fc90.h, unmapped/support/FreeFunction_8f2930.h, unmapped/support/FreeFunction_8f2960.h, unmapped/support/FreeFunction_8f2b20.h and unmapped/support/FreeFunction_8f2b80.h, labelled there
 // CreateContextNode, T, ARG0, ARG1, a_arg0, a_arg1, RandomNode, CHANCE, a_name, a_chance, a_node, kRandomNodeFormat_18ed420: GUESS(low)
-// CombatBehaviorTreeCreateContextNode2: from skyrim/ai/combat/CombatBehaviorTreeCreateContextNode1_8d1500.h; Function4270d0: from unmapped/support/FreeFunction_4270d0.h; ConditionalNode, Func: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// CombatBehaviorTreeCreateContextNode2: from skyrim/ai/combat/CombatBehaviorTreeCreateContextNode1_8d1500.h, labelled there
+// Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
+// ConditionalNode, Func: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorTreeNode, TreeBuilder, MemberFunc, Func, GetNode, CombatBehaviorContextBlock, CombatBehaviorContextMelee, ATTACK_TYPE, CombatBehaviorBlock, CombatBehaviorBlockAttack, CombatBehaviorRepeat, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, skyrim/ai/combat/CombatBehaviorExpression.h, skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, skyrim/ai/combat/CombatBehaviorContextMelee.h and skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
