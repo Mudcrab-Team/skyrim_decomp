@@ -9,7 +9,7 @@
 // width, height, frameCount: GUESS(low)
 // unk008: GUESS(low)
 // _stat64i32: OBSERVED; the image imports the C runtime function of this name
-// st_size, unk00, unk18: GUESS(low); members of the structure of the same name
+// st_size, unk00, unk18: GUESS(low); the name and the place of st_size are those of the Windows SDK (sys/stat.h)
 // a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateXOffset: SIBLING(fo4-private@1b765c70, author-permission)
@@ -32,8 +32,7 @@ struct BINK
     std::uint32_t frameCount;  // 08
 };
 
-// The part of the C runtime's file status that is read. The runtime writes the whole structure, so the size and the place of
-// st_size are those of struct _stat64i32 in the Windows SDK header ucrt/sys/stat.h (10.0.19041.0).
+// The part of the C runtime's file status that is read here. The runtime writes the whole structure.
 struct _stat64i32
 {
     std::uint8_t unk00[0x14];  // 00
