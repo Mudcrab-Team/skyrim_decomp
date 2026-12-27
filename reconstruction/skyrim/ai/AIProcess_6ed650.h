@@ -34,6 +34,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e58840.cpp:353 resembles TESForm::IsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 resembles TESPackage::GetPackType (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Actor::Function673a50, AIProcess::Function714f00: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -411,7 +412,10 @@ public:
     bool PathToReference(TESObjectREFR* apReference, float afTargetRadius, BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a58b0
     void PathToReference(TESObjectREFR* apReference, float afTargetRadius, float afAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a5a40
     bool RequestRotate(float afTargetAngle, float afAngleTolerance);                                              // external: 0x6a5cc0
+    bool IsPathingComplete() const;                                                                               // callee at 0x6a6940
+    void StopMoving(float afDelta);                                                                               // callee at 0x6a6050
     bool IsPathing() const;                                                                                       // external: 0x6a6980
+    bool Function673a50() const;                                                                                  // callee at 0x673a50
     bool DidPathingFail() const;                                                                                  // external: 0x6a69e0
 
     // Starts to look for the path of a request.
@@ -629,6 +633,7 @@ public:
 private:
     bool ProcessActivate_Low(Actor* apActor, bool abInterateIndex);  // compared: 0x6ed650
     void ProcessSurfaceOneHour_High(Actor* apActor);  // compared: 0x715100
+    void Function714f00(Actor* apActor);              // compared: 0x714f00
     void ProcessUseIdleMarker_High(Actor* apActor, TESObjectREFR* apRef);  // compared: 0x716bf0
     void FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLoc);  // compared: 0x72b070
 
