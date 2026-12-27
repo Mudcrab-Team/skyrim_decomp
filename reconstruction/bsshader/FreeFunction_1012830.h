@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included header).
+// Source exposure: mixed (the pinned image listing; bsshader/Renderer.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // CreateConstantBuffers1012830, g_constantBuffers3331a88, g_constantBuffer3331aa8, g_constantBuffers3331c80, g_constantBuffers3331d20: GUESS(low)
@@ -6,6 +6,7 @@
 // g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0, BSGraphics::g_device: GUESS(low); as in the merged bsshader/Renderer_100fc10.h
 // a_desc, a_pool: GUESS(low)
 // ID3D11Device, ID3D11Buffer, D3D11_BUFFER_DESC, CreateBuffer: from bsshader/Renderer.h, labelled there
+// kUsageDynamic, kBindConstantBuffer, kCpuAccessWrite, kRegisterSize, desc, CreatePool: GUESS(low)
 #pragma once
 
 #include <cstdint>

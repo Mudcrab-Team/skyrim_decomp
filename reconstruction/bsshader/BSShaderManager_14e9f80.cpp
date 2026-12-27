@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and sibling source, through included headers).
+// Source exposure: mixed (the pinned image listing; bscore/PairArray_1748b10.h, bsshader/BSLightingShader_15474a0.h, bsshader/BSShaderManager_14eb570.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

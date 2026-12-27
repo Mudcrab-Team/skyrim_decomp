@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing; community declarations and sibling source, through included headers).
+// Source exposure: mixed (the pinned image listing; bscore/PairArray_1748b10.h, bsshader/BSLightingShader_15474a0.h, bsshader/BSShaderManager_14eb570.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderManager, NiCamera, BSShaderAccumulator, BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderManager::Shutdown, a_releaseShaders, state, initialized, accumulatorCount, accumulators: GUESS(low)
 // Singleton1530c50, GetSingleton, Function1531200, TESImagespaceManager, BSShaderResourceManager, kShaderCount: GUESS(low)
 // g_array33d3e80, g_shaders33d3dd0, g_object33d3e60, g_object33d3e68, g_value33d3d28, g_value33d3da8, g_imagespaceManager, g_shaderResourceManager: GUESS(low)
-// BSLight::Function1576a90: from bsshader/BSLight.h, labelled there
 // BSShader, g_global32309e0: from bsshader/BSLightingShader_15474a0.h, labelled there
 // NiPointer, NiRefObject, GetRefCount: from gamebryo/nimain/NiPointer.h, labelled there
 // KeyedObjectArray: from bscore/PairArray_1748b10.h, labelled there
+// kMessageLength, references, kText_1b30720, unk00, buffer, size, format: GUESS(low)
 #pragma once
 
 #include <cstddef>

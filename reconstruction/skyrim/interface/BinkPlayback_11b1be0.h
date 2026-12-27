@@ -9,6 +9,7 @@
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateScale, MoviePlayer::CalculateXOffset, MoviePlayer::CalculateYOffset: from skyrim/interface/MoviePlayer_11b4330.h, labelled there
 // Function1c9850: from bscore/Unlock1c9850.h, labelled there
+// kErrorChannel, finished: GUESS(low)
 #pragma once
 
 #include <cstddef>

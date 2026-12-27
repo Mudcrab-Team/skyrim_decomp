@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; bsmain/Setting_116fda0.h, bsshader/ImageSpaceManager_14eee10.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // g_setting20d7e48, g_setting20d84f0, g_setting20d8508, g_setting20d8520, g_setting20d8538, g_setting20d8550, g_setting20d8568, g_setting20d8580, g_setting20d8598: GUESS(low)

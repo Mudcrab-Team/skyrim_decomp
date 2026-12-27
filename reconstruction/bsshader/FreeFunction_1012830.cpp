@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included header).
+// Source exposure: mixed (the pinned image listing; bsshader/Renderer.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

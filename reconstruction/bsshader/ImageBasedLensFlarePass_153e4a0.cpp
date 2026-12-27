@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; bsmain/Setting_116fda0.h, bsshader/ImageSpaceManager_14eee10.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
