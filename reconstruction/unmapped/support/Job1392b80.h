@@ -1,0 +1,70 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none known.
+// Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, handle, close, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
+// DeletingLeaf13826f0, Node130a390, InnerBuffer_1390b30, Buffer1390b30: GUESS(low) STANDIN; declared in the included headers
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+
+#include "../leaves/DeletingLeaf13826f0.h"
+#include "Buffer1390b30.h"
+#include "Object130a390.h"
+
+// Holds a handle with the function that closes it. guess: an event object.
+struct ClosedHandle1392b80
+{
+    // Passes the handle to the function when there is one, then clears the handle.
+    ~ClosedHandle1392b80()
+    {
+        if (close) {
+            close(handle);
+        }
+        handle = nullptr;
+    }
+
+    void* handle;            // 00
+    void (*close)(void*);    // 08
+};
+
+// A flag that is put down when its holder goes away.
+struct ClearedFlag1392b80
+{
+    ~ClearedFlag1392b80()
+    {
+        if (armed) {
+            armed = false;
+        }
+    }
+
+    bool armed;  // 00
+};
+
+// An operation of the job family that also detaches itself from its peer. Tables: 0x1b004c0 and 0x1b004f8.
+class Job1392b80 : public DeletingLeaf13826f0, public Node130a390
+{
+public:
+    ~Job1392b80() override;  // compared with its deallocation: 0x1392b80
+
+    std::uint64_t        socket;       // 040
+    InnerBuffer_1390b30  buffer1;      // 048
+    std::uint8_t         unk60[0x30];  // 060
+    InnerBuffer_1390b30  buffer2;      // 090
+    std::uint8_t         unkA8[0x40];  // 0A8
+    ClearedFlag1392b80   flag;         // 0E8
+    Buffer1390b30        buffer3;      // 0F0
+    std::uint8_t         unk110[0x200];  // 110
+    std::weak_ptr<void>  peer;         // 310
+    std::uint64_t        unk320;       // 320
+    ClosedHandle1392b80  event;        // 328
+};
+static_assert(offsetof(Job1392b80, buffer1) == 0x48, "Job1392b80::buffer1 offset");
+static_assert(offsetof(Job1392b80, buffer2) == 0x90, "Job1392b80::buffer2 offset");
+static_assert(offsetof(Job1392b80, flag) == 0xE8, "Job1392b80::flag offset");
+static_assert(offsetof(Job1392b80, buffer3) == 0xF0, "Job1392b80::buffer3 offset");
+static_assert(offsetof(Job1392b80, peer) == 0x310, "Job1392b80::peer offset");
+static_assert(offsetof(Job1392b80, event) == 0x328, "Job1392b80::event offset");
+static_assert(sizeof(Job1392b80) == 0x338, "the size its deleting destructor frees");
