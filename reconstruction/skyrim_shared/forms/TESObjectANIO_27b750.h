@@ -1,17 +1,17 @@
 // Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through skyrim_shared/forms/TESObjectANIO_27b620.h, BGSMenuIcon_3230f0.h, TESFile_262b20.h, bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x25c640 (skyrim_shared/forms/BGSApparatus_25c640.cpp)
-// TESObjectANIO, Load, LoadSubrecord, LoadTextureSwaps, unloadEventName, TESModel, TESModelTextureSwap, a_mod: from skyrim_shared/forms/TESObjectANIO_27b620.h, labelled there
+// TESObjectANIO, Load, LoadSubrecord, LoadTextureSwaps, unloadEventName, TESModel, TESModelTextureSwap: from skyrim_shared/forms/TESObjectANIO_27b620.h, labelled there
 // TESForm, PrepareLoad, LoadScriptData, LoadObjectBound, SetFormEditorID, FormType, AnimatedObject: from skyrim_shared/forms/BGSMenuIcon_3230f0.h, labelled there
 // TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// kBNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD: GUESS(low); four letters each, as the function compares them
-// kEventNameSize, chunk, context, buffer, editorID, size, data, name: GUESS(low)
+// kBNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kEventNameSize, chunk, context, buffer, editorID, size, data, name, a_mod: GUESS(low)
 #pragma once
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/AutoScrapBuffer_117f070.h"
+#include "skyrim_shared/forms/BGSMenuIcon_3230f0.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESObjectANIO_27b620.h"
 
