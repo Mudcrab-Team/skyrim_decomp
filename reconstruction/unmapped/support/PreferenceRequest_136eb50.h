@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing; RequestPath_136eb50::Get and the members of the two request classes follow the merged ServiceRequest.h.
 // Adapted bodies: RequestPath_136eb50::Get from InlineText::Get in reconstruction/unmapped/support/ServiceRequest.h (CC0-1.0).
 // PreferenceRequest_136eb50, PreferenceParams_136eb50, WriteTo, unk00, unk20: GUESS(low) STANDIN; after the path that the request is sent to
+// version, platform, action: GUESS(low) STANDIN; what the caller asks for
 // RequestPath_136eb50, Append, Get, heap, length, inlineText, unkFC0, unkFC1, MakePath_136eb50: GUESS(low) STANDIN
 // RequestCore_136eb50, Function13d4000, Function13d48b0, Function13d3e90, Function13d3e40, Function13d3f00, Function13d4050, Function13d4160, a_language: GUESS(low) STANDIN
 // RequestBody_136eb50, ResponseRequest_136eb50, AddAgentHeader, AddHeader_1349740, body, response, unk23038: GUESS(low) STANDIN

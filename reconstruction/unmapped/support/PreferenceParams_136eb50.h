@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and the texts it points to; unmapped/support/Owner13d2850_13d2850.h, PreferenceRequest_136eb50.h and RefreshSessionRequest1413ff0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// version, platform, action, kPlatformUnnamed, IsEmpty128eed0, BeginNamedObject_1300ff0, Function1327bf0: GUESS(low) STANDIN
+// kPlatformUnnamed, IsEmpty128eed0, BeginNamedObject_1300ff0, Function1327bf0: GUESS(low) STANDIN
 // a_text, a_body, a_name, a_value: GUESS(low)
 // Function13d2850, Owner13d2850: from unmapped/support/Owner13d2850_13d2850.h, labelled there
-// PreferenceParams_136eb50: from unmapped/support/PreferenceRequest_136eb50.h, labelled there
+// PreferenceParams_136eb50, version, platform, action: from unmapped/support/PreferenceRequest_136eb50.h, labelled there
 // BeginJsonObject, AddJsonText, EndJsonObject: from unmapped/support/RefreshSessionRequest1413ff0.h, labelled there
 // kText_18eeea8, kText_1aed5a8, kText_1b0ab88, kText_184c348, kText_1b0ab94, kText_1b0aba0: GUESS(low) STANDIN
 #pragma once
