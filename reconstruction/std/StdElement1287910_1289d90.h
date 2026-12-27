@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; std/StdElement1287910.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; std/StdElement1287910.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template over the stand-in elements of std/StdElement1287910.h.
-// StdElement1287910, StdElement1288830: GUESS(low) STANDIN; stand-in elements of std/StdElement1287910.h
+// std::vector<>::_Change_array: CRASHLOGGER_PDB(59818@2026.10.24)
+// StdElement1287910, StdElement1288830: from std/StdElement1287910.h, labelled there
 #pragma once
 
 #include "StdElement1287910.h"

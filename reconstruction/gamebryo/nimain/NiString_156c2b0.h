@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiString_156e5e0.h and unmapped/support/FreeFunction_156e570.h, labelled there).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; gamebryo/nimain/NiString_156e5e0.h and unmapped/support/FreeFunction_156e570.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_2_o2.cpp:734
@@ -7,7 +7,7 @@
 // a_string, a_text, a_start, header, found, position, oldText: GUESS(low)
 // NiString::Replace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiString, NiString::Resize, Unlockeaca30, Functioneaca30, a_what, a_with: from gamebryo/nimain/NiString_156e5e0.h, labelled there
-// StringHeader_156e570, Function156e570: from unmapped/support/FreeFunction_156e570.h, labelled there
+// StringHeader_156e570, Function156e570, length, refCount: from unmapped/support/FreeFunction_156e570.h, labelled there
 #pragma once
 
 #include <cstddef>
