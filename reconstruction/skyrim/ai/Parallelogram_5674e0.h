@@ -8,9 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1408ade60.cpp:586 resembles Square (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x5674e0 CombatMathUtilities::UnitTest
 // 0x5655d0 CombatMathUtilities::CalculateDistanceSquared
-// CombatMathUtilities, UnitTest, CheckIntersection: SYMBOLS(fo4-pdb)
+// UnitTest: SYMBOLS(fo4-pdb)
+// CombatMathUtilities, CalculateIntersection: from skyrim/ai/Sphere_566800.h, labelled there
+// CheckIntersection: from skyrim/ai/SweptShape_56b580.h, labelled there
 // SegmentDistanceSquared_5656d0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CalculateDistanceSquared, CalculateIntersection, Parallelogram, Side, Vector, a_segment, a_segment1, a_segment2, a_point, a_parallelogram, a_cone: GUESS(low)
+// CalculateDistanceSquared, Parallelogram, Side, Vector, a_segment, a_segment1, a_segment2, a_point, a_parallelogram, a_cone: GUESS(low)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
 // QCenter, QRadius, Sphere, NextBelowce44e0, g_dispatch3204990, Shape, LineSegment, Capsule, Cone, SweptShape, NiPoint3, Dot, QStart, QEnd, QVector, QSquaredLength, QSegment, QShape, QTag, QTranslation, QType: from skyrim/ai/Sphere_566800.h, unmapped/support/FreeFunction_526f60.h, unmapped/support/FreeFunction_565570.h, skyrim/ai/SweptShape_56b580.h, labelled there
 // start1, start2, end1, end2, from, to, coneStart, coneEnd, sphere1, sphere2, capsule1, capsule2, cone, sweptCapsule: GUESS(low)

@@ -17,6 +17,7 @@ namespace CombatMathUtilities
 class Sphere : public Shape
 {
 public:
+    // All points within a_radius of a_center.
     Sphere(const NiPoint3& a_center, float a_radius) : Shape(g_kind32049a0), Center(a_center), fRadius(a_radius) {}
 
     const NiPoint3& QCenter() const { return Center; }

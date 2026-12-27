@@ -12,12 +12,25 @@
 // CI hash: 0x5655d0 ?CalculateDistanceSquared@CombatMathUtilities@@YAMAEBVLineSegment@1@AEBVNiPoint3@@@Z
 // Single_1ea850: from leaves/StaticSingleton.h, labelled there
 // QGenerator, RandomFloat, Square, kUintToUnit, kExtent, kMinRadius, kMaxRadius, kTestCount, kStepCount, kStepDivisor: GUESS(low)
+// COMBAT_TEST_ANSWER, COMBAT_TEST_ASSERT, COMBAT_TEST_CHECKS, a_name, a_test, a_condition, direct, general, checked, asGiven: GUESS(low)
 // ClampFraction, offset, uv, determinant, uw, vw, s, t, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capsule, a_capsule1, a_capsule2, a_max, a_min, a_point1, a_point2, a_shape1, a_shape2, a_side, a_sphere, a_sphere1, a_sphere2, a_swept, a_value, a_vector: GUESS(low)
 // coneRadius1, coneRadius2, coneVector, distance, length1, length2, nearest1, nearest2, projection, radius1, radius2, s_generator, step, test, translation, value, vector1, vector2: GUESS(low) STANDIN; placeholder names
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "Parallelogram_5674e0.h"
 #include "../../leaves/StaticSingleton.h"
+
+// The answers of the self test and the comparison of them. The game asks every test and drops the answers, as a
+// release build drops an assertion; a build with COMBAT_TEST_CHECKS keeps them and compares them.
+// guess: the original compared the answers of the tests by assertions.
+#ifdef COMBAT_TEST_CHECKS
+#include <cassert>
+#define COMBAT_TEST_ANSWER(a_name, a_test) const bool a_name = (a_test)
+#define COMBAT_TEST_ASSERT(a_condition) assert(a_condition)
+#else
+#define COMBAT_TEST_ANSWER(a_name, a_test) static_cast<void>(a_test)
+#define COMBAT_TEST_ASSERT(a_condition) static_cast<void>(0)
+#endif
 
 namespace
 {
@@ -168,7 +181,10 @@ inline bool CalculateIntersection(const Cone& a_cone, const Sphere& a_sphere)
 }
 
 // 0x5674e0
-// Draws random shapes and runs the intersection tests on them.
+// Draws random shapes and puts the same question to the intersection tests in several ways: the direct test of the two
+// shape types where there is one, the general test through Shape and, for most pairs, the slow check. Their answers must
+// agree. A moving shape is also walked along its path in steps; the walk looks at some places only, so it ends at its
+// first hit and only a hit says what the general test has to answer.
 void UnitTest()
 {
     for (std::uint32_t test = 0; test < kTestCount; ++test) {
@@ -196,61 +212,101 @@ void UnitTest()
         const Cone cone(coneStart, coneVector, coneRadius1, coneRadius2);
         const SweptShape<Capsule> sweptCapsule(capsule1, translation);
 
-        // NOTE: original: the results of the tests below are not used; only the loops use one, to stop early.
-        CalculateIntersection(static_cast<const Shape&>(sphere1), static_cast<const Shape&>(sphere2));
-        CheckIntersection(sphere1, sphere2);
-
-        CalculateIntersection(capsule1, sphere2);
-        CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(sphere2));
-        CheckIntersection(capsule1, sphere2);
-
-        CalculateIntersection(SweptShape<Sphere>(sphere1, vector1), sphere2);
-        CalculateIntersection(static_cast<const Shape&>(SweptShape<Sphere>(sphere1, vector1)), static_cast<const Shape&>(sphere2));
-        CheckIntersection(SweptShape<Sphere>(sphere1, vector1), sphere2);
-        for (std::uint32_t step = 0; step < kStepCount; ++step) {
-            if (CalculateIntersection(Sphere(start1 + vector1 / kStepDivisor * static_cast<float>(step), radius1), sphere2)) {
-                break;
-            }
+        // Sphere against sphere
+        {
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(sphere1), static_cast<const Shape&>(sphere2)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(sphere1, sphere2));
+            COMBAT_TEST_ASSERT(general == checked);
         }
 
-        CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(capsule2));
-        CheckIntersection(capsule1, capsule2);
-
-        CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(SweptShape<Sphere>(sphere2, vector2)));
-        CheckIntersection(capsule1, SweptShape<Sphere>(sphere2, vector2));
-        for (std::uint32_t step = 0; step < kStepCount; ++step) {
-            if (CalculateIntersection(capsule1, Sphere(start2 + vector2 / kStepDivisor * static_cast<float>(step), radius2))) {
-                break;
-            }
+        // Capsule against sphere
+        {
+            COMBAT_TEST_ANSWER(direct, CalculateIntersection(capsule1, sphere2));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(sphere2)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(capsule1, sphere2));
+            COMBAT_TEST_ASSERT(direct == general && general == checked);
         }
 
-        CalculateIntersection(sweptCapsule, capsule2);
-        CalculateIntersection(static_cast<const Shape&>(sweptCapsule), static_cast<const Shape&>(capsule2));
-        CheckIntersection(sweptCapsule, capsule2);
-        for (std::uint32_t step = 0; step < kStepCount; ++step) {
-            if (CalculateIntersection(Capsule(start1 + translation / kStepDivisor * static_cast<float>(step), vector1, radius1), capsule2)) {
-                break;
+        // Moved sphere against sphere
+        {
+            COMBAT_TEST_ANSWER(direct, CalculateIntersection(SweptShape<Sphere>(sphere1, vector1), sphere2));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(SweptShape<Sphere>(sphere1, vector1)), static_cast<const Shape&>(sphere2)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(SweptShape<Sphere>(sphere1, vector1), sphere2));
+            for (std::uint32_t step = 0; step < kStepCount; ++step) {
+                if (CalculateIntersection(Sphere(start1 + vector1 / kStepDivisor * static_cast<float>(step), radius1), sphere2)) {
+                    COMBAT_TEST_ASSERT(general);
+                    break;
+                }
             }
+            COMBAT_TEST_ASSERT(direct == general && general == checked);
         }
 
-        CalculateIntersection(cone, sphere1);
-        CalculateIntersection(static_cast<const Shape&>(cone), static_cast<const Shape&>(sphere1));
-        CheckIntersection(cone, sphere1);
-
-        CalculateIntersection(cone, capsule2);
-        CalculateIntersection(static_cast<const Shape&>(cone), static_cast<const Shape&>(capsule2));
-        for (std::uint32_t step = 0; step < kStepCount; ++step) {
-            if (CheckIntersection(cone, Sphere(start2 + vector2 / kStepDivisor * static_cast<float>(step), radius2))) {
-                break;
-            }
+        // Capsule against capsule
+        {
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(capsule2)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(capsule1, capsule2));
+            COMBAT_TEST_ASSERT(general == checked);
         }
 
-        CalculateIntersection(sweptCapsule, cone);
-        CalculateIntersection(static_cast<const Shape&>(sweptCapsule), static_cast<const Shape&>(cone));
-        for (std::uint32_t step = 0; step < kStepCount; ++step) {
-            if (CheckIntersection(Capsule(start1 + translation / kStepDivisor * static_cast<float>(step), vector1, radius1), cone)) {
-                break;
+        // Capsule against moved sphere
+        {
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(capsule1), static_cast<const Shape&>(SweptShape<Sphere>(sphere2, vector2))));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(capsule1, SweptShape<Sphere>(sphere2, vector2)));
+            for (std::uint32_t step = 0; step < kStepCount; ++step) {
+                if (CalculateIntersection(capsule1, Sphere(start2 + vector2 / kStepDivisor * static_cast<float>(step), radius2))) {
+                    COMBAT_TEST_ASSERT(general);
+                    break;
+                }
             }
+            COMBAT_TEST_ASSERT(general == checked);
+        }
+
+        // Moved capsule against capsule
+        {
+            COMBAT_TEST_ANSWER(direct, CalculateIntersection(sweptCapsule, capsule2));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(sweptCapsule), static_cast<const Shape&>(capsule2)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(sweptCapsule, capsule2));
+            for (std::uint32_t step = 0; step < kStepCount; ++step) {
+                if (CalculateIntersection(Capsule(start1 + translation / kStepDivisor * static_cast<float>(step), vector1, radius1), capsule2)) {
+                    COMBAT_TEST_ASSERT(general);
+                    break;
+                }
+            }
+            COMBAT_TEST_ASSERT(direct == general && general == checked);
+        }
+
+        // Cone against sphere
+        {
+            COMBAT_TEST_ANSWER(direct, CalculateIntersection(cone, sphere1));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(cone), static_cast<const Shape&>(sphere1)));
+            COMBAT_TEST_ANSWER(checked, CheckIntersection(cone, sphere1));
+            COMBAT_TEST_ASSERT(direct == general && general == checked);
+        }
+
+        // Cone against capsule, a pair without a direct test
+        {
+            COMBAT_TEST_ANSWER(asGiven, CalculateIntersection(cone, capsule2));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(cone), static_cast<const Shape&>(capsule2)));
+            for (std::uint32_t step = 0; step < kStepCount; ++step) {
+                if (CheckIntersection(cone, Sphere(start2 + vector2 / kStepDivisor * static_cast<float>(step), radius2))) {
+                    COMBAT_TEST_ASSERT(general);
+                    break;
+                }
+            }
+            COMBAT_TEST_ASSERT(asGiven == general);
+        }
+
+        // Moved capsule against cone, a pair without a direct test
+        {
+            COMBAT_TEST_ANSWER(asGiven, CalculateIntersection(sweptCapsule, cone));
+            COMBAT_TEST_ANSWER(general, CalculateIntersection(static_cast<const Shape&>(sweptCapsule), static_cast<const Shape&>(cone)));
+            for (std::uint32_t step = 0; step < kStepCount; ++step) {
+                if (CheckIntersection(Capsule(start1 + translation / kStepDivisor * static_cast<float>(step), vector1, radius1), cone)) {
+                    COMBAT_TEST_ASSERT(general);
+                    break;
+                }
+            }
+            COMBAT_TEST_ASSERT(asGiven == general);
         }
     }
 }
