@@ -1,11 +1,13 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; the image's run-time type information; and through TESObjectREFR_1d9d90.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; sibling sources; the pinned image listing; the image's run-time type information; and through TESObjectREFR_1d9d90.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 resembles TESObjectREFR::GetMagicCaster (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 resembles NonActorMagicCaster::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2e8cc0 TESObjectREFR::GetMagicCaster
 // CI hash: 0x2e8cc0 ?GetMagicCaster@TESObjectREFR@@UEAAPEAVMagicCaster@@W4CastingSource@MagicSystem@@@Z
+// Adapted bodies: none known. The origin check reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
 // Labels: TESObjectREFR_2e8cc0.h.
-// Adapted bodies: none known.
 #include "TESObjectREFR_2e8cc0.h"
 
 // 0x2e8cc0

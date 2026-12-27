@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Function6e65e0: GUESS(low)
 #pragma once
 

@@ -37,7 +37,7 @@
 // bhkWorld::Slot25 to bhkWorld::Slot34, bhkWorld::UpdateCollision, AttachToNode3044d0, AttachedObject, AttachedObject::Function1047f70, AttachedObject::IncRefCount, AttachedObject::refCount, ExtraUnkB4, ExtraUnkB4::object: GUESS(low)
 // LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
 // ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasLightPair, ExtraDataList::HasEmptyLightPair, ExtraDataList::HasLightPairInUse, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
-// TESObjectREFR::Function3037b0, ExtraDataList::Function165e20: GUESS(low)
+// ExtraDataList::Function165e20: GUESS(low)
 // TESObjectREFR::Function301540, Function191c00: GUESS(low)
 // TESObjectREFR::IsAnOwner, TESObjectREFR::GetLock, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataType::kNonActorMagicCaster, BaseExtraList::GetExtraDataUnsafe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

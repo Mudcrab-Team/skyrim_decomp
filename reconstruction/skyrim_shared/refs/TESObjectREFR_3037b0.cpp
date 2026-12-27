@@ -4,9 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3037b0 TESObjectREFR::Function3037b0
 // CI hash: 0x3037b0 ?Function3037b0@TESObjectREFR@@QEAAXXZ
-// Labels: TESObjectREFR_1d9d90.h.
+// Labels: TESObjectREFR_3037b0.h.
 // Adapted bodies: TESObjectREFR::Function3037b0 follows drafts/sse-steam-1-7-104/3037b0.cpp.
-#include "TESObjectREFR_1d9d90.h"
+#include "TESObjectREFR_3037b0.h"
 
 // 0x3037b0
 // Hands the named node of this reference's 3D each reference in the list at 0x165e20, together with that reference's 3D.

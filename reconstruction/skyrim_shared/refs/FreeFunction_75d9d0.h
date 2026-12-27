@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; the image's run-time type information; and through TESObjectREFR_1d9d90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Function75d9d0, GetDefaultObject, Function320140: GUESS(low)
 // BGSListForm: STANDIN EXE_RTTI; partial view
 // kDefaultWorldList: OBSERVED; the number passed to the default object lookup
