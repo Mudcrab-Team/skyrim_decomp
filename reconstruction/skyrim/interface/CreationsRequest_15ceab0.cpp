@@ -3,7 +3,6 @@
 // Code origin: original reconstruction from the pinned image listing, using this project's CreationsRequest.h.
 // 0x15ceab0 CreationsRequest::AskAgain6
 // CI hash: 0x15ceab0 ?AskAgain6@CreationsRequest@@SAXXZ
-// Labels: CreationsRequest_15ceab0.h.
 // Adapted bodies: none.
 #include "CreationsRequest_15ceab0.h"
 
