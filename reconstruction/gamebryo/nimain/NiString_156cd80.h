@@ -14,6 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_f2.cpp:61 (the class around ToPoint3)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_2_f4.cpp:35 resembles NiString::~NiString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:515 resembles NiString::Header (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiString::Function156de80: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in NiString_156de80.cpp
 #pragma once
 
 #include <cstdint>
@@ -93,6 +94,9 @@ public:
 
     // Replaces the text by a copy of another one.
     NiString& operator=(const char* a_text);  // compared: 0x156ddb0
+
+    // The same for a text that the caller may write to.
+    NiString& Function156de80(char* a_text);  // compared: 0x156de80
 
     // The position of the first character that is also in the set.
     std::uint32_t FindOneOf(const char* a_set) const
