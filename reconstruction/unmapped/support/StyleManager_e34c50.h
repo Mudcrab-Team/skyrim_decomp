@@ -5,7 +5,8 @@
 // GString, GString::Functioncfc900, GString::node, GStringData, GStringData::refCount: from thirdparty/scaleform/GString_cfc900.h, labelled there
 // GMemoryHeap, GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 // String_e34c50: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); holds one GString and releases it
-// value, bits, Key_CodeKey, pdata, kTagMask, kUnknownLength: GUESS(low); names chosen here
+// Key_CodeKey, pdata: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the file named in the .cpp
+// value, bits, kTagMask, kUnknownLength: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>

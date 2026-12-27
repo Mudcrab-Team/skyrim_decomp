@@ -11,7 +11,6 @@
 // Adapted bodies: Projectile::TestFlag, from src/f4staging/f4blk_140fc0000_c_f2.cpp:314 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "Projectile_801510.h"
 
-// 0x801510
 // guess: gives the projectile's 3D a velocity along its own Y axis, as large as Function7fbfa0 reports, and marks the change.
 void Projectile::AddInitialVelocity()
 {
