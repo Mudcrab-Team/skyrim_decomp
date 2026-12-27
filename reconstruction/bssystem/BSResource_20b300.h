@@ -1,6 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB declarations; pinned-image observations).
 // Code origin: original reconstruction from CrashLogger PDB declarations and pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_d_f4.cpp:217 resembles Location::~Location
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_d_o2.cpp:837 resembles Location::Unmount
+// Adapted bodies: none known. The origin check reports these resemblances; ours are short forms written from the pinned image listing.
 // BSResource, BSResource::Location, BSResource::Location::~Location: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unmount, DoMount, DoUnmount, mounted: GUESS(low) STANDIN
 #pragma once
