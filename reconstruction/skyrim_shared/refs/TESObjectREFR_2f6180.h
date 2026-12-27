@@ -3,9 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // TESObjectREFR::Function2f6180, a_node, a_object, a_extraList, Unk_3B to Unk_54: GUESS(low)
 // TESForm::GetEnchantment: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::ApplyEffectShader, ExtraDataList::GetCharge, EnchantmentItem, EnchantmentItem::GetCastingType, EnchantmentItem::GetAVEffect, MagicSystem::CastingType, kConstantEffect, EffectSetting, EffectSetting::EffectSettingData, EffectSetting::data, enchantShader, enchantVisuals, BGSReferenceEffect, BGSReferenceEffect::Data, artObject, effectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::ApplyEffectShader, ExtraDataList::GetCharge, EnchantmentItem, EnchantmentItem::GetCastingType, EnchantmentItem::GetAVEffect, MagicSystem::CastingType, kConstantEffect, EffectSetting, EffectSetting::EffectSettingData, EffectSetting::data, enchantShader, enchantVisuals, BGSReferenceEffect, BGSReferenceEffect::Data, artObject, effectShader, TESEffectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk20, unk40, extra, object, enchantment, effect, shader: GUESS(low)
-// TESObjectREFR, TESBoundObject, TESEffectShader, ExtraDataList, objectReference, extraList, data: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
+// TESObjectREFR, TESBoundObject, ExtraDataList, objectReference, extraList, data: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 // Adapted bodies: none known.
 #pragma once
 
