@@ -327,6 +327,8 @@ public:
 class ExtraDataList
 {
 public:
+    float                           GetCharge();                                          // callee at 0x164950
+    void                            Function161750(const ObjectRefHandle& a_handle);      // callee at 0x161750
     // GetByType, Add: OBSERVED; the calls on _extraData go to the same two addresses
     BSExtraData*                    GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
     BSExtraData*                    Add(BSExtraData* a_extra);              // callee at 0x17e0e0
@@ -354,8 +356,6 @@ public:
 
     BSSimpleList<ObjectRefHandle*>* GetLinkedHandles() const;                             // callee at 0x168b00
     void                            GetLinkedRef165bb0(NiPointer<TESObjectREFR>& a_out);  // callee at 0x165bb0
-    float                           GetCharge();                                          // callee at 0x164950
-    void                            Function161750(const ObjectRefHandle& a_handle);      // callee at 0x161750
 
     BaseExtraList   _extraData;  // 00
     BSReadWriteLock _lock;       // 18
