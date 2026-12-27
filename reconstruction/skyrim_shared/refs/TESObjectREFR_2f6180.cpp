@@ -8,7 +8,6 @@
 // NiAVObject, Get3D2: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "TESObjectREFR_2f6180.h"
 
-// 0x2f6180
 // Applies the enchantment shader of an item to a node of this reference.
 void TESObjectREFR::Function2f6180(NiAVObject* a_node, TESBoundObject* a_object, ExtraDataList* a_extraList)
 {
@@ -22,7 +21,7 @@ void TESObjectREFR::Function2f6180(NiAVObject* a_node, TESBoundObject* a_object,
             if (effect) {
                 TESEffectShader* shader = effect->data.enchantVisuals ? effect->data.enchantVisuals->data.effectShader : effect->data.enchantShader;
                 if (shader) {
-                    // guess: a duration of -1 means that the effect has no end.
+                    // guess: a duration of -1 means that the effect has no end, and the last argument says whether a node was named.
                     ApplyEffectShader(shader, -1.0f, nullptr, false, false, a_node, a_node != nullptr);
                 }
             }

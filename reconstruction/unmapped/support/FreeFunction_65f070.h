@@ -8,6 +8,8 @@
 // Obj196be0: from unmapped/support/FreeFunction_196be0.h, labelled there
 // Managerec1a80: from unmapped/support/FreeFunction_ec1a80.h, labelled there
 // AchievementManager, BSWin32SaveDataSystemUtility, BSAudioManager: GUESS(low)
+// BSBatchRenderer, BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// Functioncca610, Function1561200, Slot02: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -65,6 +67,7 @@ public:
     virtual void Slot02();             // 02
 };
 
+// Partial view: only the member called here is declared.
 class Object3331f40
 {
 public:

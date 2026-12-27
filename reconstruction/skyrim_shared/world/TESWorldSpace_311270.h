@@ -6,8 +6,8 @@
 // GetScriptEventSourceHolder, BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // SendLocationChange, AsActor, locationChange, unk000, a_actor, a_oldLoc, a_newLoc, kCellContext, a_size, cell, event, holder: GUESS(low)
 // a_event, Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140492560.cpp:145 resembles TESObjectCELL::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140492560.cpp:145 resembles TESObjectCELL::operatornew (not opened; nothing was adapted from it; CC0-1.0)
 // AutoMemContext, MemoryManager, Allocate, Instance, Actor, TESWorldSpace, AddCell, GetSkyCell, AddToSkyCell, GetPersistentCell, AddToPersistentCell, persistentCell, TESObjectCELL, AttachReference, CreateCellData, Function2bb150, GetWorldSpace, RemoveReference, TESObjectREFR, BGSLocation, GetCurrentLocation, GetSaveParentCell, Function290e50, Function2e7310, AddChange, IsPersistent, GetStartingWorldOrCell, SetStartingPlace, NiPointer, FormType: from bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h, skyrim_shared/world/TESObjectCELL_2dfa60.h, skyrim_shared/refs/TESObjectREFR_180a90.h, skyrim_shared/forms/TESForm_180a90.h, skyrim_shared/extradata/ExtraDataList_2dfa60.h, skyrim_shared/refs/BSPointerHandle_2e7400.h, the headers these include, labelled there
 #pragma once
 

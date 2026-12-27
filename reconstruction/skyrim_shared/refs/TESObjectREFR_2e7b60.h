@@ -46,6 +46,7 @@ public:
     static constexpr std::uint8_t FORMTYPE = 0x2B;
 };
 
+// Partial view: only the member called here is declared.
 class InventoryChanges
 {
 public:
@@ -56,7 +57,7 @@ void CreateRefHandle(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // callee a
 
 extern const ObjectRefHandle g_invalidHandle219e55c;  // data at 0x219e55c
 
-// inline: the container of a base object; only containers and actor bases have one.
+// inline: the container of a container or NPC base object; null for every other form type.
 inline TESContainer* GetBaseContainer(TESBoundObject* a_object)
 {
     if (a_object) {

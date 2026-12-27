@@ -14,7 +14,7 @@
 #include "unmapped/support/FreeFunction_e35bf0.h"
 #include "unmapped/support/Ownere00740_e00740.h"
 
-// The items whose first state bit of the second kind a style value sets.
+// The items that get the state flag which a style value names.
 struct StyledOwnerse35a20
 {
     Ownere00740** data;   // 00

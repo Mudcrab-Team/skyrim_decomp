@@ -13,6 +13,7 @@
 void Functione35a20(void*, StyledOwnerse35a20* a_items, const StyleTokense35bf0* a_tokens)
 {
     std::uint32_t index = 0;
+    // BUG: original reads the first token before it knows that there is one.
     if (a_tokens->data[0].kind == kSkippedLeadingToken) {
         ++index;
         if (a_tokens->count < 2) {

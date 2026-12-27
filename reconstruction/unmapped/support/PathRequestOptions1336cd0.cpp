@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1336cd0 PathRequestOptions1336cd0::~PathRequestOptions1336cd0
 // CI hash: 0x1336cd0 ??1PathRequestOptions1336cd0@@QEAA@XZ
-// Labels: PathRequestOptions1336cd0.h.
+// Names as labelled in the header.
 // Adapted bodies: none.
 #include "PathRequestOptions1336cd0.h"
 

@@ -8,7 +8,6 @@
 // BSFixedString, AutoMemContext: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "TESObjectREFR_2e64f0.h"
 
-// 0x2e64f0
 // Returns the name of the place the reference is in: the interior cell's, else the world space's for the position.
 const BSFixedString& TESObjectREFR::Function2e64f0()
 {

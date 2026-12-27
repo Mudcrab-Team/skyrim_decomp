@@ -5,8 +5,6 @@
 // 0x65f070 Function65f070
 // CI hash: 0x65f070 ?Function65f070@@YAXI@Z
 // Adapted bodies: none.
-// BSBatchRenderer, BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functioncca610, Function1561200, Slot02: GUESS(low)
 // sub_140D293F0: CRASHLOGGER_PDB(59818@2026.10.24); declared in bscore/IOManager_fc2bb0.h
 // Function63bfa0, BGSMoviePlayer, Function644660, unkA4, Functionfc70d0, Functionfc7090, Functionec1a80, Function196be0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, AddMessage, consoleNativeUIMenu, UI_MESSAGE_TYPE, kHide, kShow, BSWin32SystemUtility, GetProcessUtility, Function1599460, Functioncf98d0: from unmapped/support/FreeFunction_63bfa0.h, skyrim_shared/quest/BGSMoviePlayer_644660.h, bscore/IOManager_fc2bb0.h, unmapped/support/FreeFunction_ec1a80.h, unmapped/support/FreeFunction_196be0.h, skyrim/interface/UIMessageQueue.h, bsinput/BSWin32SystemUtility_1598ef0.h, bsinput/BSInputDeviceManager_cf98d0.h, labelled there
 #include "FreeFunction_65f070.h"

@@ -4,7 +4,7 @@
 // Base form: shared header declarations/NiObject.h for NiObject.
 // bhkAttachmentCollisionObject, bhkBlendCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // bhkAttachmentCollisionObject::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkBlendCollisionObject::CopyMembers: GUESS(medium) CRASHLOGGER_PDB(59818@2026.10.24); listed there only as bhkCollisionObject::sub_140DE5B70
+// bhkBlendCollisionObject::CopyMembers: GUESS(medium); CrashLogger lists this address only as bhkCollisionObject::sub_140DE5B70
 // bhkBlendCollisionObject::bhkBlendCollisionObject, bhkAttachmentCollisionObject::instanceCount, unk10: GUESS(low)
 // bhkAttachmentCollisionObject::bhkAttachmentCollisionObject, a_owner: GUESS(low); the owner's class is a guess, since the constructor only hands it on
 // a_clone, a_cloning, a_size: GUESS(low)
