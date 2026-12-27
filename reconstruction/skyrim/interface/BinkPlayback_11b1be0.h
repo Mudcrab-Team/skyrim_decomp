@@ -13,7 +13,7 @@
 // a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
 // MoviePlayer, MoviePlayer::CalculateXOffset: SIBLING(fo4-private@1b765c70, author-permission)
-// MoviePlayer::CalculateYOffset: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low)
+// MoviePlayer::CalculateYOffset: GUESS(low); mirrors the name CalculateXOffset, as in the merged skyrim/interface/MoviePlayer_11b4390.h
 // MoviePlayer::CalculateScale: GUESS(low)
 // Function1c9850: GUESS(low); provisional entry name
 // kText_1abb348, kText_1abb358, kText_1abb380, a_arg1, a_channel, a_format, a_arg3: GUESS(low)
@@ -32,8 +32,8 @@ struct BINK
     std::uint32_t frameCount;  // 08
 };
 
-// The part of the C runtime's file status that is read. The runtime writes the whole structure, so the size is that of its
-// struct _stat64i32.
+// The part of the C runtime's file status that is read. The runtime writes the whole structure, so the size and the place of
+// st_size are those of struct _stat64i32 in the Windows SDK header ucrt/sys/stat.h (10.0.19041.0).
 struct _stat64i32
 {
     std::uint8_t unk00[0x14];  // 00
@@ -89,7 +89,7 @@ extern const char kText_1abb348[];  // 0x1abb348
 extern const char kText_1abb358[];  // 0x1abb358
 extern const char kText_1abb380[];  // 0x1abb380
 
-// Prints a message of a channel. Callee at 0x1c9850.
+// Guess: prints a message of a channel. Callee at 0x1c9850.
 void Function1c9850(std::int32_t a_channel, const char* a_format, ...);
 
 class BinkPlayback;

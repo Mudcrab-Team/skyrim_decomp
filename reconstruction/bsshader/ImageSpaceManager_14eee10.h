@@ -544,7 +544,7 @@ public:
     BSImagespaceShader* downsampleIgnoreBrightestCS;
     BSImagespaceShader* iblensFlares;
     bool unk30;
-    bool unk31;
+    bool unk31;  // 31
     void* unk38;
     ImageSpaceTexture unk40;
     void* unk60;

@@ -39,7 +39,7 @@ namespace
     }
 }
 
-// Brings the forms of a loaded save into use: first each form reads its data, then each finishes its load. Some references
+// Brings the forms of a loaded save into use: first InitLoadGame is called on each, later FinishLoadGame. Some references
 // are taken out of their cell and handed to the garbage collector. Guess: a_flag is set when a whole game was loaded.
 void BGSSaveLoadGame::Function615af0(bool a_flag)
 {

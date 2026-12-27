@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image and public declarations).
 // Code origin: original reconstruction of the unloaded center and indexed cell operations.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x226c40 GridCellArray::ResetCenter
 // 0x227120 GridCellArray::GetCellSlot
 // 0x2271d0 GridCellArray::IsCellAttached
