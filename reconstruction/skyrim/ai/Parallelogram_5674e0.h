@@ -15,7 +15,7 @@
 // NextBelowce44e0: from unmapped/support/FreeFunction_526f60.h, labelled there
 // g_dispatch3204990: from unmapped/support/FreeFunction_565570.h, labelled there
 // start1, start2, end1, end2, from, to, coneStart, coneEnd, sphere1, sphere2, capsule1, capsule2, cone, sweptCapsule: GUESS(low)
-// LineSegment, Capsule, Cone, SweptShape, NiPoint3, Dot, QStart, QEnd, QVector, QSquaredLength: from skyrim/ai/SweptShape_56b580.h, labelled there
+// Shape, LineSegment, Capsule, Cone, SweptShape, NiPoint3, Dot, QStart, QEnd, QVector, QSquaredLength, QSegment, QShape, QTag, QTranslation, QType: from skyrim/ai/SweptShape_56b580.h, labelled there
 // Shape1, Shape2: GUESS(low)
 #pragma once
 
