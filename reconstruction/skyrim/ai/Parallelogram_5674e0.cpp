@@ -196,7 +196,7 @@ void UnitTest()
         const Cone cone(coneStart, coneVector, coneRadius1, coneRadius2);
         const SweptShape<Capsule> sweptCapsule(capsule1, translation);
 
-        // NOTE: original (seen in the pinned image listing): the results of the tests below are not used; only the loops use one, to stop early.
+        // NOTE: original: the results of the tests below are not used; only the loops use one, to stop early.
         CalculateIntersection(static_cast<const Shape&>(sphere1), static_cast<const Shape&>(sphere2));
         CheckIntersection(sphere1, sphere2);
 
