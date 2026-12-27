@@ -356,9 +356,10 @@ class Function:
     def int_field(self, index, offset, rva, what):
         need(offset not in self.relocs[index], 'eh-unexpected-relocation', f'{what} carries a relocation')
         value = self.candidate_u32(index, offset, what)
-        if value != self.target_u32(rva, what):
-            raise Reject('eh-data-mismatch', f'{what} differs',
-                         raw={'field': what, 'candidate': value, 'target': self.target_u32(rva, what)})
+        target = self.target_u32(rva, what)
+        if value != target:
+            raise Reject('eh-data-mismatch', f'{what} differs (candidate {value}, target {target})',
+                         raw={'field': what, 'candidate': value, 'target': target})
         self.eh['int_fields'] += 1
         return value
 
