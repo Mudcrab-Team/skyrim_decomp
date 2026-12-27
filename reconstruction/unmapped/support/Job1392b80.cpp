@@ -8,7 +8,7 @@
 // Labels: Job1392b80.h.
 #include "Job1392b80.h"
 
-// Detaches from the object that waits first, so that that object cannot reach the members while they are destroyed. The
+// guess: detaches from the object that waits first, so that that object cannot reach the members while they are destroyed. The
 // deleting destructor, which is what is compared, does this and then frees the object when asked to.
 // 0x1392b80 (deleting destructor)
 Job1392b80::~Job1392b80()

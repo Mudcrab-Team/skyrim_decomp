@@ -811,7 +811,7 @@ public:
     virtual float GetBaseActorValue(ActorValue a_akValue);               // 03
     virtual void  SetBaseActorValue(ActorValue a_akValue, float a_value);  // 04
     virtual void  ModBaseActorValue(ActorValue a_akValue, float a_value);  // 05
-    float sub_1403BD3C0(const TESNPC* a_npc, const TESClass* a_class) const;  // callee at 0x41dc50
+    float sub_1403BD3C0(const TESNPC* a_npc, const TESClass* a_class) const;  // callee at 0x41dc50; the CrashLogger PDB's own name, its number is an older build's address
 };
 
 // How far an actor is with sitting down, sleeping or getting up.

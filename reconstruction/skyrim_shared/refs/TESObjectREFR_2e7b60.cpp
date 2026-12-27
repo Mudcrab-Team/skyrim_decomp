@@ -10,7 +10,7 @@
 #include "TESObjectREFR_2e7b60.h"
 
 // 0x2e7b60
-// Hands the contents of a container to the inventory of this reference.
+// Hands the contents of this reference's container to a_target; a persistent a_target also gets the handle of this reference and a change flag.
 void TESObjectREFR::Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2)
 {
     TESContainer* container = GetBaseContainer(data.objectReference);

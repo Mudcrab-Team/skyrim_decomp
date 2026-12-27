@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image and CrashLogger PDB names through the included headers unmapped/leaves/DeletingLeaf13826f0.h, unmapped/support/Buffer1390b30.h and unmapped/support/Object130a390.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the destructor body is adapted from the accepted unit unmapped/support/SocketConnect1479e40.cpp; the class and its members are original reconstruction from the pinned image listing.
-// Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, handle, close, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
+// Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, handle, close, Close, Disarm, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
 // DeletingLeaf13826f0: from unmapped/leaves/DeletingLeaf13826f0.h, labelled there
 // InnerBuffer_1390b30, Buffer1390b30: from unmapped/support/Buffer1390b30.h, labelled there
 // Node130a390, Detach: from unmapped/support/Object130a390.h, labelled there
@@ -18,8 +18,10 @@
 // Holds a handle with the function that closes it. guess: an event object.
 struct ClosedHandle1392b80
 {
-    // Passes the handle to the function when there is one, then clears the handle.
-    ~ClosedHandle1392b80()
+    ~ClosedHandle1392b80() { Close(); }
+
+    // Passes the handle to the function, when there is one, and forgets the handle.
+    void Close()
     {
         if (close) {
             close(handle);
@@ -34,8 +36,10 @@ struct ClosedHandle1392b80
 // A flag that is put down when its holder goes away.
 struct ClearedFlag1392b80
 {
-    // NOTE: original tests the flag before it puts it down, with nothing else in the branch.
-    ~ClearedFlag1392b80()
+    ~ClearedFlag1392b80() { Disarm(); }
+
+    // Puts the flag down; a flag that is down stays as it is.
+    void Disarm()
     {
         if (armed) {
             armed = false;
@@ -59,7 +63,7 @@ public:
     ClearedFlag1392b80   flag;         // 0E8
     Buffer1390b30        buffer3;      // 0F0
     std::uint8_t         unk110[0x200];  // 110
-    std::weak_ptr<void>  peer;         // 310
+    std::weak_ptr<void>  peer;         // 310, guess: a weak pointer; what it points at is not known
     std::uint64_t        unk320;       // 320
     ClosedHandle1392b80  event;        // 328
 };
