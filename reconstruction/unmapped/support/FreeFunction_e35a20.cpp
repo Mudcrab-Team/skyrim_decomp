@@ -4,13 +4,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xe35a20 Functione35a20
 // CI hash: 0xe35a20 ?Functione35a20@@YAXPEAXPEAUStyledOwnerse35a20@@PEBUStyleTokense35bf0@@@Z
-// Labels: in the header of this unit.
 // Adapted bodies: 0xe35a20 follows the accepted unit unmapped/support/FreeFunction_e35bf0.cpp.
 // index, token, value: GUESS(low)
+// kind, kSkippedLeadingToken, StyleTokene35bf0, IsPlainOrQuotedText, EqualsIgnoringCase, SetStateFlag: from unmapped/support/StyleTexte35bf0.h, unmapped/support/Ownere00740_e00740.h, labelled there
 #include "FreeFunction_e35a20.h"
-
-// kind, kSkippedLeadingToken, StyleTokene35bf0, IsPlainOrQuotedText, EqualsIgnoringCase: from unmapped/support/StyleTexte35bf0.h, labelled there
-// SetStateFlag: from unmapped/support/Ownere00740_e00740.h, labelled there
 
 // guess: for the italic flag. Handles a style value: one word sets it and one clears it for every item; other values change nothing.
 void Functione35a20(void*, StyledOwnerse35a20* a_items, const StyleTokense35bf0* a_tokens)

@@ -8,6 +8,7 @@
 // a_event, Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140492560.cpp:145 resembles TESObjectCELL::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// AutoMemContext, MemoryManager, Allocate, Instance, Actor, TESWorldSpace, AddCell, GetSkyCell, AddToSkyCell, GetPersistentCell, AddToPersistentCell, persistentCell, TESObjectCELL, AttachReference, CreateCellData, Function2bb150, GetWorldSpace, RemoveReference, TESObjectREFR, BGSLocation, GetCurrentLocation, GetSaveParentCell, Function290e50, Function2e7310, AddChange, IsPersistent, GetStartingWorldOrCell, SetStartingPlace, NiPointer, FormType: from bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h, skyrim_shared/world/TESObjectCELL_2dfa60.h, skyrim_shared/refs/TESObjectREFR_180a90.h, skyrim_shared/forms/TESForm_180a90.h, skyrim_shared/extradata/ExtraDataList_2dfa60.h, skyrim_shared/refs/BSPointerHandle_2e7400.h, the headers these include, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -18,17 +19,6 @@
 
 #include <cstddef>
 #include <cstdint>
-
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
-// Actor: from skyrim_shared/actors/Actor_180a90.h, labelled there
-// TESWorldSpace, AddCell, GetSkyCell, AddToSkyCell, GetPersistentCell, AddToPersistentCell, persistentCell: from skyrim_shared/forms/TESBoundObject_2ffd70.h, labelled there
-// TESObjectCELL, AttachReference, CreateCellData, Function2bb150, GetWorldSpace, RemoveReference: from skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there
-// TESObjectREFR, BGSLocation, GetCurrentLocation, GetSaveParentCell, Function290e50, Function2e7310: from skyrim_shared/refs/TESObjectREFR_180a90.h, labelled there
-// AddChange, IsPersistent: from skyrim_shared/forms/TESForm_180a90.h, labelled there
-// GetStartingWorldOrCell, SetStartingPlace: from skyrim_shared/extradata/ExtraDataList_2dfa60.h, labelled there
-// NiPointer: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
-// FormType: from the headers these include, labelled there
 
 // Says that an actor has come to another location.
 struct TESActorLocationChangeEvent
