@@ -32,7 +32,7 @@ public:
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
     // Appends a_count characters of a_text; an empty run changes nothing.
     inline void AppendText(const char* a_text, unsigned __int64 a_count);
-    // Appends to the text where it stands. A run that is longer than the room is reported and cut.
+    // Appends to a text that stands in place, without a heap block. A run that is longer than the room is reported and cut.
     inline void AppendInPlace(const char* a_text, unsigned __int64 a_count);
 
     // The size of the heap block; zero while the text stands in place.

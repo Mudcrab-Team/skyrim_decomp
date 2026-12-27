@@ -33,7 +33,7 @@ void InlineText128bd80::Append(const char* a_text, unsigned __int64 a_count)
     }
 }
 
-// Appends to the text where it stands. A run that is longer than the room is reported and cut.
+// Appends to a text that stands in place, without a heap block. A run that is longer than the room is reported and cut.
 inline void InlineText128bd80::AppendInPlace(const char* a_text, unsigned __int64 a_count)
 {
     Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
