@@ -100,24 +100,24 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                 ScriptError(a_data, g_invalidVariableName183b5f8, word.text);
                 return false;
             }
-            ScriptVariable* variable = new ScriptVariable;
-            variable->isInteger = a_line->expression != kFloat && a_line->expression != kReference;
-            variable->name.Set(word.text, 0);
-            if (!a_script->FindVariable(variable->name.QString(), &variable->id)) {
+            ScriptVariable* newVariable = new ScriptVariable;
+            newVariable->isInteger = a_line->expression != kFloat && a_line->expression != kReference;
+            newVariable->name.Set(word.text, 0);
+            if (!a_script->FindVariable(newVariable->name.QString(), &newVariable->id)) {
                 a_data->variableCount++;
-                variable->id = a_data->variableCount;
+                newVariable->id = a_data->variableCount;
             }
             BSSimpleList<ScriptVariable*>* node = &a_data->variables;
             while (node->m_pkNext) {
                 node = node->m_pkNext;
             }
             if (node->m_item) {
-                node->m_pkNext = new BSSimpleList<ScriptVariable*>(variable);
+                node->m_pkNext = new BSSimpleList<ScriptVariable*>(newVariable);
             } else {
-                node->m_item = variable;
+                node->m_item = newVariable;
             }
             if (a_line->expression == kReference) {
-                word.variable = variable->id;
+                word.variable = newVariable->id;
                 a_data->GetReferencedObject(&word, true, false);
             }
         } else {
