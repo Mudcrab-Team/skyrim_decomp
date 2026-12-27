@@ -81,7 +81,11 @@ if not draft:
     for n in files:
         for p in lint_reconstruction.lint_file('.', n, BUILD, compact=True):
             report('LINT', '', p)
-    for p in contrib_validation.source_problems('.', files, BUILD):
+    def _head_text(rel):
+        shown = subprocess.run(['git', 'show', f'HEAD:{rel}'], capture_output=True)
+        return shown.stdout.decode('utf-8', 'replace') if shown.returncode == 0 else None
+
+    for p in contrib_validation.source_problems('.', files, BUILD, base_text=_head_text):
         report('SCREEN', '', p)
     lab = subprocess.run([sys.executable, 'tools/check_labels.py', '--verbose', *files], capture_output=True, text=True)
     for line in (lab.stdout + lab.stderr).splitlines():
