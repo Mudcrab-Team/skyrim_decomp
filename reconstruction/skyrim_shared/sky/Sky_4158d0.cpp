@@ -6,6 +6,9 @@
 // CI hash: 0x4158d0 ?Function4158d0@Sky@@QEAAXII_NM@Z
 // Labels: Sky_4158d0.h.
 // Adapted bodies: none.
+// currentWeather, currentWeatherPct, lastWeather: from skyrim_shared/sky/Sky_415540.h, labelled there
+// AddWeighted: from skyrim_shared/world/ImageSpaceData1536ac0.h, labelled there
+// current, currentBlend, last, lastBlend, timeWeight: GUESS(low)
 #include "Sky_4158d0.h"
 
 // Blends the image spaces of the current and the last weather for two times of day.

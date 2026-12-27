@@ -5,6 +5,8 @@
 // 0x6cef50 Actor::Function6cef50
 // CI hash: 0x6cef50 ?Function6cef50@Actor@@QEAA_NPEAV1@M@Z
 // Adapted bodies: none.
+// ActorHandle, ActorRefPtr: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
+// IsDead, GetEssential, currentProcess, IsSittingOrSleeping, IsReanimating, IsParalyzed, Get3D2, objectReference, sub_1403BD3C0, GetClass, IsBleedingOut, Function693200, SetKillerHandle, GetKillerHandle, Kill_impl2: from skyrim/ai/Actor.h, labelled there
 #include "Actor_6cef50.h"
 
 // A random number from zero to one.

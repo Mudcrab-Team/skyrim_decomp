@@ -6,6 +6,9 @@
 // CI hash: 0xe35a20 ?Functione35a20@@YAXPEAXPEAUStyledOwnerse35a20@@PEBUStyleTokense35bf0@@@Z
 // Labels: FreeFunction_e35a20.h.
 // Adapted bodies: 0xe35a20 follows the accepted unit unmapped/support/FreeFunction_e35bf0.cpp.
+// kind, kSkippedLeadingToken, StyleTokene35bf0, IsPlainOrQuotedText, EqualsIgnoringCase: from unmapped/support/StyleTexte35bf0.h, labelled there
+// SetStateFlag: from unmapped/support/Ownere00740_e00740.h, labelled there
+// index, token, value: GUESS(low)
 #include "FreeFunction_e35a20.h"
 
 // Handles a style value for the italic flag: one word sets it and one clears it for every item; other values change nothing.

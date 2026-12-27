@@ -6,6 +6,7 @@
 // CI hash: 0x10ab140 ??1hkpCompressedMeshShape@@UEAA@XZ
 // Labels: hkpCompressedMeshShape_10ab140.h.
 // Adapted bodies: the array destructor in the header follows the hkArray destructor of bshavok/hkReferencedObject_af3a50.h (MIT).
+// kCompressedMeshShape: from bshavok/hkpShape_c56dc0.h, labelled there
 #include "hkpCompressedMeshShape_10ab140.h"
 
 // Not compared: defined so that the compiler emits the virtual table and, with it, the destructor that is compared.

@@ -5,6 +5,7 @@
 // 0x6a6490 Actor::Function6a6490
 // CI hash: 0x6a6490 ?Function6a6490@Actor@@QEAAXPEAX0PEAVTESForm@@M0@Z
 // Adapted bodies: none known.
+// AutoMemContext, GetWorldSpace: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "Actor_6a6490.h"
 
 // 0x6a6490

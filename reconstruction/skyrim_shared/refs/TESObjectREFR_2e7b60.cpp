@@ -5,6 +5,8 @@
 // 0x2e7b60 TESObjectREFR::Function2e7b60
 // CI hash: 0x2e7b60 ?Function2e7b60@TESObjectREFR@@QEAAXPEAV1@H_N1@Z
 // Adapted bodies: none known.
+// refCount, BSHandleRefObject, AddChange: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
+// kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #include "TESObjectREFR_2e7b60.h"
 
 // 0x2e7b60

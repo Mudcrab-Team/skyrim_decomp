@@ -5,6 +5,7 @@
 // 0x2f6180 TESObjectREFR::Function2f6180
 // CI hash: 0x2f6180 ?Function2f6180@TESObjectREFR@@QEAAXPEAVNiAVObject@@PEAVTESBoundObject@@PEAVExtraDataList@@@Z
 // Adapted bodies: none known.
+// NiAVObject, Get3D2: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "TESObjectREFR_2f6180.h"
 
 // 0x2f6180

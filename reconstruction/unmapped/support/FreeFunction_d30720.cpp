@@ -7,6 +7,7 @@
 // 0xd30720 Derived_d30720::~Derived_d30720
 // CI hash: 0xd30720 ??1Derived_d30720@@UEAA@XZ
 // Adapted bodies: none.
+// sharedD0, ptr, owner, bufD8, Free: GUESS(low)
 #include "FreeFunction_d30720.h"
 
 // Destroys the derived character object, freeing its owned buffers, shared handle, and base subobjects.

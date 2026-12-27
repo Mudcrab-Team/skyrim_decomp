@@ -6,6 +6,7 @@
 // CI hash: 0x1227770 ?Slot04@MovementPathManagerAgentLoadedAreaMonitor@@UEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@@Z
 // Adapted bodies: none.
 // Labels: in the header of this unit.
+// ptr: from bscore/BSTSmartPointer.h, labelled there
 #include "MovementPathManagerAgentLoadedAreaMonitor_1227770.h"
 
 // Writes the size of the moving actor into a path request.

@@ -5,6 +5,7 @@
 // 0x2e64f0 TESObjectREFR::Function2e64f0
 // CI hash: 0x2e64f0 ?Function2e64f0@TESObjectREFR@@QEAAAEBVBSFixedString@@XZ
 // Adapted bodies: none known.
+// BSFixedString, AutoMemContext: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "TESObjectREFR_2e64f0.h"
 
 // 0x2e64f0
