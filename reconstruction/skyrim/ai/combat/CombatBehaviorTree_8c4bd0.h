@@ -1,9 +1,9 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through bscore/BSFixedString.h, bscore/MemoryManager.h, BSTArrayAllocatorFunctor_873e50.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h and CombatBehaviorTreeNode_8752f0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
-// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
+// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeCreateContextNode1, CombatBehaviorTreeCreateContextNode2, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeCreateContextNode1_55f2f0.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
-// CombatBehaviorTreeHeapNode, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
+// CombatBehaviorTreeHeapNode, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, T, ARG0, ARG1, arg0, arg1: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
 // Function4270d0: from unmapped/support/FreeFunction_4270d0.h; BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h; BSFixedString: from bscore/BSFixedString.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // RandomNode, a_chance, kRandomNodeFormat_18ed420: GUESS(low)
@@ -63,6 +63,31 @@ class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeHeapNode
 {
 public:
     ~CombatBehaviorTreeCreateContextNode() override;
+};
+
+// The same with one argument to build the context from. T is the context that the node builds from the argument when it is
+// entered; the body of Enter is in CombatBehaviorTreeCreateContextNode1_55f2f0.h, which stands on the other declaration of
+// the tree base.
+template <class T, class ARG0>
+class CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeHeapNode
+{
+public:
+    explicit CombatBehaviorTreeCreateContextNode1(const ARG0& a_arg0) : arg0(a_arg0) {}
+    ~CombatBehaviorTreeCreateContextNode1() override;
+
+    ARG0 arg0;  // 28
+};
+
+// The same with two arguments; its Enter stands in the same header as the one above.
+template <class T, class ARG0, class ARG1>
+class CombatBehaviorTreeCreateContextNode2 : public CombatBehaviorTreeHeapNode
+{
+public:
+    CombatBehaviorTreeCreateContextNode2(const ARG0& a_arg0, const ARG1& a_arg1) : arg0(a_arg0), arg1(a_arg1) {}
+    ~CombatBehaviorTreeCreateContextNode2() override;
+
+    ARG0 arg0;  // 28
+    ARG1 arg1;
 };
 
 // A node that wraps another one and gives the parent a value for it.
@@ -211,6 +236,20 @@ public:
     static CombatBehaviorTreeNode* CreateContextNode()
     {
         return new CombatBehaviorTreeCreateContextNode<T>();
+    }
+
+    // Makes the node of a context that is built with one argument.
+    template <class T, class ARG0>
+    static CombatBehaviorTreeNode* CreateContextNode(const ARG0& a_arg0)
+    {
+        return new CombatBehaviorTreeCreateContextNode1<T, ARG0>(a_arg0);
+    }
+
+    // Makes the node of a context that is built with two arguments.
+    template <class T, class ARG0, class ARG1>
+    static CombatBehaviorTreeNode* CreateContextNode(const ARG0& a_arg0, const ARG1& a_arg1)
+    {
+        return new CombatBehaviorTreeCreateContextNode2<T, ARG0, ARG1>(a_arg0, a_arg1);
     }
 
     // Names a node and wraps it in the node that holds its value.

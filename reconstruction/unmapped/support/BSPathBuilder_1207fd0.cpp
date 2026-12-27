@@ -32,6 +32,7 @@ bool BSPathBuilder::FindVirtualNodeEntryPoint(BSPathBuilderNode* to, BSPathBuild
 {
     if (to) {
         if (to->flags & 1) {
+            // NOTE: original looks the position of `to` up twice for this message.
             BSPathBuilderTracker(this)->PostMessage0(BSPathBuilderFirstMessage,
                 BSPathBuilderFind(nodes, to), BSPathBuilderFind(nodes, from), BSPathBuilderFind(nodes, to));
             if (BSPathBuilderTryEntry(this, to, from, entry)) {

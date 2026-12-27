@@ -10,6 +10,6 @@
 #include "IPathBuilderTracker_1204450.h"
 
 extern "C" {
-// Tries to take an entry point from the other node's entries.
+// Tries to take an entry point from the other node's entries. It has C linkage like the other helpers of the builder.
 bool BSPathBuilderTryEntry(BSPathBuilder*, BSPathBuilderNode*, BSPathBuilderNode*, BSPathBuilderPoint*);  // callee at 0x12086d0
 }

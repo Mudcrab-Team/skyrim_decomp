@@ -31,8 +31,8 @@ namespace BSResource
     public:
         static constexpr std::uint32_t kCapacity = 1024;
 
-        // One item of the pool. Its constructor fills all three words with the pattern for memory that holds nothing yet; what
-        // they mean afterwards is not known.
+        // One item of the pool: three words. Guess: the constructor fills them with the pattern for memory that holds nothing
+        // yet; what they mean afterwards is not known.
         class DBPoolItem
         {
         public:
