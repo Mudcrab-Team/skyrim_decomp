@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; through PackedVertices10e6910.h, the sources named there; also unmapped/support/FreeFunction_aa7bb0.h, bshavok/hkReferencedObject_af3a50.h, unmapped/support/FreeFunction_10c7640.h).
+// Source exposure: mixed (the pinned image listing; through PackedVertices10e6910.h, the sources named there; also bshavok/HkpObj_10e6440.h, unmapped/support/FreeFunction_aa7bb0.h, bshavok/hkReferencedObject_af3a50.h, unmapped/support/FreeFunction_10c7640.h).
 // Code origin: original reconstruction from the pinned image listing; the shape follows bshavok/HkpObj_10e6440.h.
 // SPDX-License-Identifier: CC0-1.0
-// HkpObj_10e6330, Section10e6330, vertices, unk10, sharedVerticesIndex, transformIndex, unk58, unk00, unk80, unkB0, unkCC, domainTransforms, sharedSections, radius, scale, a_section, a_aabb: GUESS(low); offsets and sizes are from the listing
+// HkpObj_10e6330, Section10e6330, vertices, unk20, sharedVerticesIndex, transformIndex, unk58, unk00, unk80, unkB0, unkCC, domainTransforms, sharedSections, radius, scale, a_section, a_aabb, a_points, a_count, a_result: GUESS(low); offsets and sizes are inferred
 // ComputeSectionAabb, LargePart10e6910: GUESS(low); the first as in bshavok/HkpObj_10e6440.h
 // hkAabb, ComputeAabbaa7bb0: from unmapped/support/FreeFunction_aa7bb0.h, labelled there
 // g_vector19ba510: from bshavok/hkReferencedObject_af3a50.h, labelled there; g_identityScale_1829440: from unmapped/support/FreeFunction_10c7640.h, labelled there
