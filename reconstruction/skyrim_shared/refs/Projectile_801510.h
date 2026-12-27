@@ -3,14 +3,13 @@
 // Code origin: adapted from 0x140fd5210 (src/f4staging/f4blk_140fd0000_5_o2.cpp), with CommonLibSSE-NG (MIT) declarations.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_o2.cpp:17
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_c_f2.cpp:314
-// 0x801510 Projectile::AddInitialVelocity
 // Projectile, Projectile::AddInitialVelocity, Projectile::TestFlag: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, bodies adapted from the files named in the Adapted bodies lines
 // Projectile::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header declares it on TESObjectREFR, this partial class on Projectile
 // NiAVObject, NiAVObject::UpdateWorldData, NiMatrix3, NiTransform, NiUpdateData, NiPoint3, x, y, z, AddChange, flags, formID, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // velocity, entry, rotate, translate, scale, time, unk08, unk18, a_x, a_y, a_z, a_other, a_data, a_bit, a_top, a_setting, a_includeChildren, a_force, a_velocity, a_flag, a_changeFlags, object, updateData, speed: GUESS(low)
 // TESDataHandler, IsTemporaryFormID: from skyrim/controls/TESDataHandler_1c3680.h, labelled there
 // kChangeFlag: GUESS(low)
-// Projectile::Function7fbfa0, NiAVObject::Function104ccb0, NiAVObject::Function404e40, g_dataHandler219ded8, Slot00-Slot6F: GUESS(low); as in the merged units that declare them
+// Projectile::Function7fbfa0, NiAVObject::Function104ccb0, NiAVObject::Function404e40, g_dataHandler219ded8, Slot01-Slot6F: GUESS(low); as in the merged units that declare them
 // Adapted bodies: Projectile::AddInitialVelocity, from src/f4staging/f4blk_140fd0000_5_o2.cpp (0x140fd5210) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Adapted bodies: Projectile::TestFlag, from src/f4staging/f4blk_140fc0000_c_f2.cpp:314 of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
@@ -22,12 +21,9 @@
 
 struct NiPoint3
 {
-    NiPoint3() = default;
+    // A point from its three coordinates.
     NiPoint3(float a_x, float a_y, float a_z) :
         x(a_x), y(a_y), z(a_z)
-    {}
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x), y(a_other.y), z(a_other.z)
     {}
 
     float x;  // 00

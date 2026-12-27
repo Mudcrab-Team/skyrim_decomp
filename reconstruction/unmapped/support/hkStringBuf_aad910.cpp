@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations of bshavok/hkStringBuf_aad430.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations of bshavok/hkbCompiledExpressionSet_b21700.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkStringBuf_aad910::lastIndexOf.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
