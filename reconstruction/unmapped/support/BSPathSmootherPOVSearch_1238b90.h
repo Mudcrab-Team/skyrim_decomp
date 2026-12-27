@@ -7,8 +7,7 @@
 // BSPathSmootherPOVSearch, PathSmootherEnd, PathSmootherPlacer, Function1238fb0, Function1239d30, Function123a350, Function123a7f0: from unmapped/support/BSPathSmootherPOVSearch_1238da0.h, labelled there
 // a_position, a_size: GUESS(low)
 // Adapted bodies: none
-// buffer2E0, start, placer, buffer2E8, goal: from unmapped/support/BSPathSmootherPOVSearch_1238da0.h, labelled there
-// NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// buffer2E0, start, placer, buffer2E8, goal, NiPoint3, g_zeroPoint331c458: from unmapped/support/BSPathSmootherPOVSearch_1238da0.h and gamebryo/nimain/NiPoint3_331c458.h, labelled there
 #pragma once
 
 #include <cstddef>

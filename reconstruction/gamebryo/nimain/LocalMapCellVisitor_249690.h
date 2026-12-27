@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; f3 and f4 sources cited below; gamebryo/nimain/NiPointer.h, skyrim_shared/world/GridCellArray_226c40.h).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; f3 and f4 sources cited below; gamebryo/nimain/NiPointer.h, skyrim_shared/world/GridCellArray_226c40.h, bscore/ForEachResult.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LocalMapCellVisitor, ProcessCell, ForEachCell: GUESS(low) STANDIN; as in the merged culling process unit
@@ -105,7 +105,8 @@ static_assert(offsetof(LocalMapCullingProcess, accumulator) == 0x302C8, "LocalMa
 
 struct LocalMapCellVisitor
 {
-    // Culls the map layers of the cell and accumulates what is visible, with the same camera and accumulator.
+    // Culls the map layers of the cell and accumulates what is visible, each with the same camera and accumulator; always asks
+    // for the next cell.
     BSContainer::ForEachResult ProcessCell(TESObjectCELL* a_cell);  // compared: 0x249690
 
     LocalMapCullingProcess* owner;    // 00
