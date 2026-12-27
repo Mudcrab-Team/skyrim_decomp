@@ -21,10 +21,10 @@ public:
     virtual void unk00();                          // 00
     virtual void unk08();                          // 01
     virtual void OnState2(void* arg1, void* arg2); // 02
-    virtual void unk18();                          // 18
-    virtual void unk20();                          // 20
-    virtual void unk28();                          // 28
-    virtual void OnStateOther();                   // 30
+    virtual void unk18();                          // 03
+    virtual void unk20();                          // 04
+    virtual void unk28();                          // 05
+    virtual void OnStateOther();                   // 06
 };
 
 // Makes listeners.
@@ -34,7 +34,7 @@ public:
     virtual void              unk00();            // 00
     virtual void              unk08();            // 01
     virtual void              unk10();            // 02
-    virtual Listener_11d36c0* Create(void* arg);  // 18
+    virtual Listener_11d36c0* Create(void* arg);  // 03
 };
 
 // Holds the factory, or none.

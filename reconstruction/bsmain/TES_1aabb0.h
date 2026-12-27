@@ -5,8 +5,8 @@
 // BGSLocation, LoadLocation: GUESS(low); partial view, named as merged units name it
 // TESDataHandler, CreateCellAt: GUESS(low); partial view, named as merged units name it
 // BGSAutoWater, Function5210d0: GUESS(low); partial view, named as merged units name it
-// g_dataHandler219ded8, g_emptyText1b58020: as merged headers name them; g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0: GUESS(low)
-// world, create, flag, cell: GUESS(low); names chosen here
+// g_dataHandler219ded8, g_emptyText1b58020, g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0: GUESS(low); the first two are named as merged headers name them
+// world, create, flag: GUESS(low); names chosen here
 // Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater, LoadLand, autoWaterLoaded, cellFlags, kHasWater, largeRefData: from bsmain/TES_1a02d0.h, labelled there
 // IsCellAttached, Set, sub_1401D5440: from skyrim_shared/world/GridCellArray_227190.h, labelled there
 #pragma once
