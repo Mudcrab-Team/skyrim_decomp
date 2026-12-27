@@ -1,0 +1,30 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling decompilation; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the project's earlier draft of 0x3037b0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x3037b0 TESObjectREFR::Function3037b0
+// CI hash: 0x3037b0 ?Function3037b0@TESObjectREFR@@QEAAXXZ
+// Labels: TESObjectREFR_1d9d90.h.
+// Adapted bodies: TESObjectREFR::Function3037b0 follows drafts/sse-steam-1-7-104/3037b0.cpp.
+#include "TESObjectREFR_1d9d90.h"
+
+// 0x3037b0
+// Hands the named node of this reference's 3D each reference in the list at 0x165e20, together with that reference's 3D.
+void TESObjectREFR::Function3037b0()
+{
+    const BSSimpleList<ObjectRefHandle>* const children = extraList.Function165e20();
+    if (children && (children->next || children->item.handle)) {
+        if (NiAVObject* found = GetObjectByName(Get3D2(), BSFixedString(g_nodeName207bcf8))) {
+            if (NiNode* node = found->AsNode()) {
+                const BSSimpleList<ObjectRefHandle>* entry = children;
+                while (entry) {
+                    const RefPtr17ed00 child(entry->item);
+                    if (child) {
+                        AttachToNode3044d0(node, child.get(), child->Get3D2());
+                    }
+                    entry = entry->next;
+                }
+            }
+        }
+    }
+}
