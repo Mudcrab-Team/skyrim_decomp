@@ -1,0 +1,70 @@
+#include "Actor_6cef50.h"
+
+// A random number from zero to one.
+static inline float RandomUnit()
+{
+    Generator_ce4400* const generator = Function1ea850();
+    const std::uint32_t     value = generator->Functionce44e0(0xFFFFFFFF);
+    return static_cast<float>(value) * 2.3283064e-10f;
+}
+
+// Takes the handle of the actor, or the null handle without an actor.
+static inline void GetHandleOf(Actor* a_actor, ActorHandle& a_handle)
+{
+    if (a_actor) {
+        a_handle = a_actor->Function687400();
+    } else {
+        a_handle = ActorHandle();
+    }
+}
+
+bool Actor::Function6cef50(Actor* a_attacker, float a_health)
+{
+    bool handled = false;
+    if (this == g_player31df300 || IsDead(false) || GetEssential(false) || (currentProcess && currentProcess->IsDeferredKill()) ||
+        IsSittingOrSleeping() || IsReanimating() || IsParalyzed() || !Get3D2()) {
+        return false;
+    }
+
+    TESNPC* const npc = static_cast<TESNPC*>(objectReference);
+    const float   threshold = sub_1403BD3C0(npc, GetClass());
+    if (currentProcess) {
+        currentProcess->Function727e70(threshold);
+    }
+
+    // NOTE: the original goes on when the comparison has no answer (a value that is not a number), so this is no plain "less than".
+    if (!(a_health >= threshold)) {
+        const bool killed = !(a_health > 0.0f);
+        if (!killed && !IsBleedingOut()) {
+            const float percent = Function41dcb0(a_health, threshold);
+            const float chance = RandomUnit();
+            const bool  roll = chance <= g_setting20a13e8.GetFloat();
+            if (percent >= g_setting20a13d0.GetFloat() && roll) {
+                Function693200(8);
+                const float scaled = threshold / g_setting20a13b8.GetFloat();
+                if (currentProcess) {
+                    currentProcess->Function727df0(scaled);
+                }
+                if (currentProcess) {
+                    currentProcess->Function727e30(percent);
+                }
+                const UnnamedEvent<0x6d1570> event{ this };
+                GetEventSource<UnnamedEvent<0x6d1570>>()->SendEvent(&event);
+                handled = true;
+            }
+        }
+
+        if (IsBleedingOut()) {
+            ActorHandle handle;
+            GetHandleOf(a_attacker, handle);
+            SetKillerHandle(handle);
+        }
+
+        if (killed) {
+            const ActorHandle killerHandle = GetKillerHandle();
+            const ActorRefPtr killer(killerHandle);
+            Kill_impl2(a_attacker ? a_attacker : killer.get(), 0.0f, true, false);
+        }
+    }
+    return handled;
+}

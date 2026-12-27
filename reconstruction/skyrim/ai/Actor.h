@@ -115,6 +115,8 @@
 // AIProcess::ClearRunOncePackage, AIProcess::GetCurrentPackage: CRASHLOGGER_PDB(59818@2026.10.24); there a member of ActorProcess
 // AIProcess::ClearTarget, AIProcess::hourLastProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::LockPackage, AIProcess::EndAlarm, AIProcess::IsDueForUpdate: GUESS(low)
+// AIProcess::IsDeferredKill: as in the merged skyrim/ai/AIProcess_728690.h, labelled there
+// AIProcess::Function727e70, AIProcess::Function727df0, AIProcess::Function727e30, AIProcess::Function727e90, AIProcess::Function727eb0: GUESS(low); named by address, purpose unknown
 // AIProcess::unk4C: GUESS(low); purpose unknown
 // BSTObjectSet, BSTObjectSet::Entry::value, BSTObjectSet::Iterator, BSTObjectSet::Iterator::SkipEmpty, BSTObjectSet::Iterator::operator*, BSTObjectSet::Iterator::operator++, BSTObjectSet::Iterator::operator!=, BSTObjectSet::Iterator::entry, BSTObjectSet::Iterator::end, BSTObjectSet::Begin, BSTObjectSet::End, BSTObjectSet::ForEach, BSTObjectSet::capacity, BSTObjectSet::entries: GUESS(low)
 // BSTObjectSet::Entry, BSTObjectSet::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -142,6 +144,9 @@
 // Actor::RestoreMagicka: SYMBOLS(tesv-2013-map); it acts on actor value 25; that this is the function of that name is a guess, the merged header with Actor_6c4730 leaves it unnamed
 // Actor::IsOwnerInCombatantFaction, Actor::kLifeStateMask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140df0000_e_f4.cpp:277 and src/f4staging/f4blk_140df0000_f_f4.cpp:68
 // Actor::SetInWrongProcessLevel, Actor::IsInTempChangeList, Actor::IsProcessMe, Actor::IsUnk1, Actor::IsUnk20, Actor::IsSittingOrSleeping, Actor::kInWrongProcessLevel, Actor::kUnk1, Actor::kUnk20, Actor::kSitSleepMask, Actor::kLifeStateUnconscious: GUESS(low)
+// ActorValueOwner::sub_1403BD3C0, Actor::Kill_impl2: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESClass, Actor::kLifeStateReanimate, Actor::kLifeStateBleedout, Actor::kParalyzed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetEssential, Actor::GetClass, Actor::Function6cef50, Actor::Function693200, Actor::IsReanimating, Actor::IsBleedingOut, Actor::IsParalyzed, Actor::GetKillerHandle, Actor::SetKillerHandle: GUESS(low)
 // As: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, PlayerCharacter::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // PlayerCharacter::SetPursuer, PlayerCharacter::pursuer, PlayerCharacter::isPursued: GUESS(low); as in the merged header with ProcessLists_780fd0
@@ -795,6 +800,7 @@ enum class ActorValue : std::int32_t
     kHealth = 24
 };
 
+class TESClass;
 class ActorValueOwner
 {
 public:
@@ -804,6 +810,7 @@ public:
     virtual float GetBaseActorValue(ActorValue a_akValue);               // 03
     virtual void  SetBaseActorValue(ActorValue a_akValue, float a_value);  // 04
     virtual void  ModBaseActorValue(ActorValue a_akValue, float a_value);  // 05
+    float sub_1403BD3C0(const TESNPC* a_npc, const TESClass* a_class) const;  // callee at 0x41dc50
 };
 
 // How far an actor is with sitting down, sleeping or getting up.
@@ -890,6 +897,12 @@ public:
 
     bool            CheckCombatDelayTimer() const;             // callee at 0x6e98c0
     void            Function727c70(ActorHandle a_actor);       // callee at 0x727c70
+    bool            IsDeferredKill() const;                        // callee at 0x728690
+    void            Function727e70(float a_value);                 // callee at 0x727e70
+    void            Function727df0(float a_value);                 // callee at 0x727df0
+    void            Function727e30(float a_value);                 // callee at 0x727e30
+    void            Function727e90(ActorHandle a_handle); // callee at 0x727e90
+    ActorHandle     Function727eb0() const;                        // callee at 0x727eb0
     Crime*          GetCrimeReaction();                          // callee at 0x701340
     void            SetCrimeReaction(Crime* a_crime);            // callee at 0x701320
     void            SetSkippedLastUpdate(bool a_skipped);      // callee at 0x7025e0
@@ -1188,6 +1201,29 @@ public:
     bool                          IsOnMount() const;                                      // callee at 0x285a30
     bool                          GetMount(NiPointer<Actor>& a_outMount);                 // compared: 0x6d3890
     bool                          Function6c8d50();                                       // compared: 0x6c8d50
+    bool                          Function6cef50(Actor* a_attacker, float a_health);     // compared: 0x6cef50
+    bool                          GetEssential(bool a_includeProtected) const;           // callee at 0x674000
+    TESClass*                     GetClass();                                            // callee at 0x686640
+    void                          Function693200(std::uint32_t a_lifeState);             // callee at 0x693200
+    void                          Kill_impl2(Actor* a_killer, float a_damage, bool a_arg3, bool a_arg4);  // callee at 0x6779c0
+    bool IsReanimating() const { return (actorState1 & kLifeStateMask) == kLifeStateReanimate; }
+    bool IsBleedingOut() const { return (actorState1 & kLifeStateMask) == kLifeStateBleedout; }
+    bool IsParalyzed() const { return (boolBits & kParalyzed) != 0; }
+    // The handle of whoever brought the actor down, or the null handle without a process.
+    ActorHandle GetKillerHandle() const
+    {
+        if (currentProcess) {
+            return currentProcess->Function727eb0();
+        }
+        return ActorHandle();
+    }
+    // Keeps the handle of whoever brought the actor down.
+    void SetKillerHandle(const ActorHandle& a_handle)
+    {
+        if (currentProcess) {
+            currentProcess->Function727e90(a_handle);
+        }
+    }
     bool                          CanSkipActorUpdate();                                   // callee at 0x675840
     void                          Process(float a_delta);                                 // callee at 0x679d50
     void                          RestoreHealth(float a_amount);                          // callee at 0x6c45b0
@@ -1248,6 +1284,9 @@ public:
     static constexpr std::uint32_t kSitSleepMask = 0xF << 14;
     static constexpr std::uint32_t kLifeStateMask = 0xF << 21;
     static constexpr std::uint32_t kLifeStateUnconscious = 3 << 21;
+    static constexpr std::uint32_t kLifeStateReanimate = 4 << 21;
+    static constexpr std::uint32_t kLifeStateBleedout = 8 << 21;
+    static constexpr std::uint32_t kParalyzed = 1u << 31;
 
     std::uint32_t   unk0D0[6];            // 0D0
     std::uint32_t   boolBits;             // 0E8
