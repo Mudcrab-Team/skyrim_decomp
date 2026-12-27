@@ -15,7 +15,7 @@
 // Moves the projectile's 3D along its own Y axis at the speed the projectile reports and marks the change.
 void Projectile::AddInitialVelocity()
 {
-    // kChangeFlag: OBSERVED; value passed to AddChange
+    // kChangeFlag: GUESS(low); the value passed to AddChange
     constexpr std::uint32_t kChangeFlag = 4;
 
     if (!TestFlag(3) && TestFlag(2) && g_dataHandler219ded8->IsTemporaryFormID(formID)) {
