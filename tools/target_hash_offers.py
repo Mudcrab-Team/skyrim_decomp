@@ -28,7 +28,7 @@ SIZE_TIERS = (64, 256, 1024)  # small, small-medium, medium; above is large
 UNNAMED_HOW = {'placeholder'}
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')  # private plans of internal workers, relative to the bot root
 ON_DEMAND_MAX = MAX_FUNCTIONS  # PR-claimed functions published per run: all of the largest PR, since the bot asks once per head
-# Static initializers, teardowns and thunks can be claimed on demand outside the ordinary-only window.
+# Static initializers, teardowns, thunks and import thunks can be claimed on demand outside the ordinary-only window.
 ON_DEMAND_KINDS = claimable.ON_DEMAND_KINDS
 PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as abandoned and stops reserving
 # Rows a function table lists that start inside another function. Never offered, so no refill or PR header brings them back.
@@ -228,13 +228,17 @@ def plan_window(root, metadata, progress, known, wanted, reserved, low_water, sl
 
 
 def on_demand_supported(fn):
-    """True when an on-demand row has a supported/caution verdict, or is a thunk whose only reason is 'thunk'."""
+    """True when an on-demand row has a supported/caution verdict, or is a pure thunk or import thunk."""
     v2 = fn.get('v2') or {}
     verdict = v2.get('verdict')
     if verdict in VERDICT_RANK:
         return True
-    return (fn.get('kind') == 'thunk' and verdict == 'unsupported'
-            and set(v2.get('reasons') or ()) == {'thunk'})
+    kind = fn.get('kind')
+    reasons = set(v2.get('reasons') or ())
+    if verdict != 'unsupported':
+        return False
+    return (kind == 'thunk' and reasons == {'thunk'}
+            or kind == 'import-thunk' and reasons == {'import-thunk', 'thunk'})
 
 
 def select_on_demand(metadata, known, extra, retained=()):
