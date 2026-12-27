@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
 // ScriptVariable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptVariable::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at another offset here
-// ScriptVariable::ScriptVariable, ScriptVariable::operator new: GUESS(low)
+// ScriptVariable::ScriptVariable, ScriptVariable::operator new, a_size: GUESS(low)
 // ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger: GUESS(low); spelled as the members of NG's SCRIPT_LOCAL, whose value is a float
 // BSStringT, DynamicMemoryManagementPol, QString: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
 // ScriptVariable::DiffersFrom, ScriptName, _stricmp, a_lhs, a_rhs, a_other, theirs, ours: GUESS(low)

@@ -8,6 +8,7 @@
 // functionName, shortName, output, helpString, referenceFunction, numParams, params, executeFunction, compileFunction, conditionFunction, editorFilter, Compile_t, lineNumber, line, SCRIPT_LINE::size, SCRIPT_LINE::offset, outputSize, SCRIPT_LINE::expression, refObjectIndex, scriptError, editorID, form, variableID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptCompiler::CompileLine, ScriptError, GetNextWord, CheckParentheses, CountIfLines, CountBlockLines, ReplaceVariablesAndFunctions, IsValidVariableName, GetReferencedObject, FindVariable, SCRIPT_LINE, SCRIPT_WORD, CExpression, InfixToPostfix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // text, reference, variableType, function, SCRIPT_WORD::variable, error, ScriptCompileData::code, outputOffset, variableCount, isQuestScript, variables, referenceObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells these names with prefixes
+// strcpy_s, tolower: LIBRARY(C runtime)
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
 // ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class
