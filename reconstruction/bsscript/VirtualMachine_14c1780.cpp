@@ -10,8 +10,7 @@
 // Function14c39f0, Function14c37e0, kText_1b2b500, a_queue, a_functor: GUESS(low); names chosen here
 // BSScript, VirtualMachine, IVMSaveLoadInterface, BSStorage, funcMsgQueue, overflowFuncMsgs, uiWaitingFunctionMessages: from the included headers, labelled there
 // Internal, a_storage: GUESS(low); names chosen here
-#include "bscore/BSStorage.h"
-#include "bsscript/VirtualMachine_14b0e40.h"
+#include "VirtualMachine_14c1780.h"
 
 extern const char kText_1b2b500[];  // text at 0x1b2b500
 

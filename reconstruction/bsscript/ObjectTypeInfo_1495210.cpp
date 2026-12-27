@@ -10,7 +10,7 @@
 // BSScript: EXE_RTTI
 // ObjectTypeInfo, IFunction, GetName, GetStateName, GetIsStatic: from bsscript/ObjectTypeInfo_1492e00.h, labelled there
 // a_static, a_state, a_name: GUESS(low); names chosen here
-#include "bsscript/ObjectTypeInfo_1492e00.h"
+#include "ObjectTypeInfo_1495210.h"
 
 namespace BSScript
 {

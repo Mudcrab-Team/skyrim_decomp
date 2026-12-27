@@ -1,0 +1,7 @@
+// Source exposure: mixed (the pinned image listing; names and declarations through gamebryo/nimain/FreeFunction_f3e560.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
+// NiBoxBV: from FreeFunction_f3e560.h, labelled there
+#pragma once
+
+#include "gamebryo/nimain/FreeFunction_f3e560.h"
