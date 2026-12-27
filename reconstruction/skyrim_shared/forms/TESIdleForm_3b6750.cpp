@@ -1,0 +1,12 @@
+// Source exposure: mixed (community declarations; the executable's run-time type information; TESForm_2636c0.h, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the factory's body is the template in TESForm_2636c0.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x3b6750 ConcreteFormFactory<TESIdleForm, 78>::CreateImpl
+// CI hash: 0x3b6750 ?CreateImpl@?$ConcreteFormFactory@VTESIdleForm@@$0EO@@@UEAAPEAVTESForm@@XZ
+// Labels: TESIdleForm_3b6750.h.
+#include "TESIdleForm_3b6750.h"
+
+// Makes an empty idle on the engine heap.
+template TESForm* ConcreteFormFactory<TESIdleForm, TESIdleForm::kIdleForm>::CreateImpl();
