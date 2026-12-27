@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory, ConcreteEventCallbackFactory: EXE_RTTI
 // SceneResultsCallBack, SceneActionResultsCallBack, ScenePhaseResultsCallBack: EXE_RTTI; in the image each sits in an unnamed namespace of its own source file
-// Slot01, Slot02, Slot03, Slot04, a_out: GUESS(low); virtual slots whose names are unknown
+// Slot01, Slot02, Slot03, Slot04, a_out, a_storage: GUESS(low); virtual slots whose names are unknown
 // BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because bscore/BSTSmartPointer.h has an 8-byte count and neither the constructor nor the assignment used here
 // BSIntrusiveRefCounted::BSIntrusiveRefCounted: GUESS(low)
 // BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,6 +19,8 @@
 #include <intrin.h>
 
 #include "../bscore/MemoryManager.h"
+
+class BSStorage;
 
 // The reference count that shared engine objects carry as a base class.
 class BSIntrusiveRefCounted
@@ -93,7 +95,7 @@ namespace REFREventCallbacks
     public:
         virtual ~IEventCallback();  // 00
         virtual void Slot01();      // 01
-        virtual void Slot02();      // 02
+        virtual bool Slot02(BSStorage* a_storage);  // 02; 0x2fe870, writes the callback
         virtual void Slot03();      // 03
         virtual void Slot04();      // 04
 
@@ -130,7 +132,7 @@ public:
 
     virtual ~SceneResultsCallBack();  // 00
     virtual void Slot01() override;   // 01; 0x3a5ce0
-    virtual void Slot02() override;   // 02; 0x3a5d10
+    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3a5d10
     virtual void Slot03() override;   // 03; 0x3a5d90
     virtual void Slot04() override;   // 04; 0x3a5da0
 
@@ -147,7 +149,7 @@ public:
 
     virtual ~SceneActionResultsCallBack();  // 00
     virtual void Slot01() override;         // 01; 0x3aca50
-    virtual void Slot02() override;         // 02; 0x3acab0
+    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3acab0
     virtual void Slot03() override;         // 03; 0x3acba0
     virtual void Slot04() override;         // 04; 0x3acbb0
 
@@ -165,7 +167,7 @@ public:
 
     virtual ~ScenePhaseResultsCallBack();  // 00
     virtual void Slot01() override;        // 01; 0x3ad770
-    virtual void Slot02() override;        // 02; 0x3ad7b0
+    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3ad7b0
     virtual void Slot03() override;        // 03; 0x3ad8a0
     virtual void Slot04() override;        // 04; 0x3ad8b0
 
