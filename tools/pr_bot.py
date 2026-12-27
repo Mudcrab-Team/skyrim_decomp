@@ -2871,7 +2871,7 @@ def header_rejection(problems, shown=10):
 def lint_rejection(problems, shown=10, base_rules=None):
     """The sticky comment for a PR whose units fail the source lint: file, line and the lint's own message.
 
-    A finding that names R38-R41 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
+    A finding that names R38-R42 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
     it counts as a strike: only a rule that was already in force at the PR's base does.
     """
     lines = ['This PR was held before any compile because a unit it adds or changes fails the source lint, which '

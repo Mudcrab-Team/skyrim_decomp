@@ -444,34 +444,43 @@ DECOMPILER_TYPE = re.compile(r'(?<![A-Za-z0-9_])(?:undefined[1248]?|(?:CONCAT|SU
 # like `in_near`, `in_far`, `in_ID`, `in_AABB` pass; `local_` requires at least one digit so `local_a`,
 # `local_face`, `local_fade` pass.
 _GHIDRA_REG = (r'R(?:AX|BX|CX|DX|SI|DI|BP|SP|(?:[89]|1[0-5])[dwb]?)|E(?:AX|BX|CX|DX|SI|DI|BP|SP)'
-               r'|[ABCD][XLH]|S[IP]L|BPL|SPL|[XYZ]MM\d+|ST\d+|CS|DS|ES|FS|GS|SS|FS_OFFSET|GS_OFFSET|[CZSOPAD]F')
+               r'|[ABCD][XLH]|[SD]IL|BPL|SPL|[XYZ]MM\d+|ST\d+|CS|DS|ES|FS|GS|SS|FS_OFFSET|GS_OFFSET|[CZSOPAD]F')
 DECOMPILER_NAME = re.compile(
     rf'(?<![A-Za-z0-9_])(?:param_\d+|[uiplcb]Var\d+|local_(?=[0-9a-f]*\d)[0-9a-f]+'
     rf'|in_(?:{_GHIDRA_REG}|stack_[0-9a-fA-F]+)|extraout_\w+|unaff_\w+)(?![A-Za-z0-9_])')
-# R42: renamed-decompiler sequential placeholder locals inside a function body (not member/qualified accesses
-# and not zero-padded/offset-style fields like `v00`, `ptr08`, `val134`).
-PLACEHOLDER_LOCAL_LONG = re.compile(r'(?<!\.)(?<!->)(?<!::)(?<![A-Za-z0-9_])(?:var|tmp|val|ptr|reg|arg)(?:0|[1-9]\d?)(?![A-Za-z0-9_])')
-PLACEHOLDER_LOCAL_SHORT = re.compile(r'(?<!\.)(?<!->)(?<!::)(?<![A-Za-z0-9_])(?:v|r|n)(?:0|[1-9]\d?)(?![A-Za-z0-9_])')
-INT_PTR_TYPE = r'(?:const\s+)?(?:(?:unsigned|signed)\s+)?(?:u?int(?:8|16|32|64)_t|int|long|short|DWORD|WORD|QWORD|uintptr_t)(?:\s+const)?\s*\*'
+# R42: renamed-decompiler sequential placeholder locals inside a function body (not member/qualified accesses,
+# not zero-padded/offset-style fields like `v00`, `ptr08`, `ptr18/ptr28/ptr30`, and not function parameters).
+PLACEHOLDER_LOCAL = re.compile(
+    r'(?<!\.)(?<!->)(?<!::)(?<![A-Za-z0-9_])(var|tmp|val|ptr|reg|v|r|n)(0|[1-9]\d?)(?![A-Za-z0-9_])')
+PLACEHOLDER_LONG_PREFIXES = frozenset(('var', 'tmp', 'val', 'ptr', 'reg'))
+INT_PTR_TYPE = (r'(?:const\s+)?(?:(?:unsigned|signed)\s+)?'
+                r'(?:(?:std::)?u?int(?:8|16|32|64)_t|int|long|short|DWORD|WORD|QWORD|(?:std::)?uintptr_t)(?:\s+const)?\s*\*')
+REINTERPRET_BYTE_CAST = re.compile(r'\breinterpret_cast\s*<\s*' + BYTE_TYPE + r'\s*>\s*\(')
 C_INT_PTR_CAST = re.compile(r'\(\s*' + INT_PTR_TYPE + r'\s*\)')
 NAMED_INT_PTR_CAST = re.compile(r'\breinterpret_cast\s*<\s*' + INT_PTR_TYPE + r'\s*>\s*\(')
 SIZEOF_OR_ALIGNOF = re.compile(r'\b(?:sizeof|alignof)\s*$')
 
 
 def has_raw_pointer_cast(body):
-    """True when `body` contains a byte-pointer or integer-pointer cast (not `sizeof(T*)` / `alignof(T*)`)."""
-    if NAMED_BYTE_CAST.search(body) or NAMED_INT_PTR_CAST.search(body):
+    """True when `body` contains a byte-pointer or integer-pointer cast (not `sizeof(T*)`, `alignof(T*)`,
+    `static_cast`/`const_cast`, function-pointer declarations, or template argument lists)."""
+    if REINTERPRET_BYTE_CAST.search(body) or NAMED_INT_PTR_CAST.search(body):
         return True
     for rx in (C_BYTE_CAST, C_INT_PTR_CAST):
         for m in rx.finditer(body):
             before = body[max(0, m.start() - 16):m.start()]
             if SIZEOF_OR_ALIGNOF.search(before):
                 continue
-            # Require a cast operand after `)`, not a parameter list like `void (*)(int*)`.
+            # Require a cast operand after `)`, not a parameter list, assignment, or template arg.
             after = body[m.end():m.end() + 20].lstrip()
-            if after and after[0] not in ',);{':
+            if after and after[0] not in ',);{=<>':
                 return True
     return False
+
+
+def _is_dense_sequence(nums):
+    """True when `nums` is a dense small sequence starting near 0..2 (not sparse struct offsets like 18, 28, 30)."""
+    return bool(nums) and min(nums) <= 2 and (max(nums) - min(nums)) <= len(nums)
 # Label and paperwork lines of the project's own grammar (tools/lint_reconstruction.py); they are
 # removed from a comment before the R40 words are looked for, so a label never trips the rule and
 # a model name beside one still does.
@@ -508,12 +517,32 @@ def refusal_rows(unit, comments=None):
     for m in DECOMPILER_NAME.finditer(code):
         unit.add(m.start(), 'R39', 'decompiler-name', f'`{m.group()}` is a decompiler-style name; name what it holds')
     for fn in unit.functions:
+        sig = code[fn.head_start:fn.start]
+        param_names = {m.group() for m in PLACEHOLDER_LOCAL.finditer(sig)}
         body = code[fn.start:fn.end]
-        long_names = sorted(set(PLACEHOLDER_LOCAL_LONG.findall(body)))
-        short_names = sorted(set(PLACEHOLDER_LOCAL_SHORT.findall(body)))
-        all_names = sorted(set(long_names) | set(short_names))
-        if len(long_names) >= 3 or len(all_names) >= 5 or (len(all_names) >= 3 and has_raw_pointer_cast(body)):
-            sample = ', '.join(all_names[:4])
+        by_prefix = collections.defaultdict(set)
+        for m in PLACEHOLDER_LOCAL.finditer(body):
+            if m.group() not in param_names:
+                by_prefix[m.group(1)].add(int(m.group(2)))
+        hit_names = []
+        raw_cast = None
+        for prefix, nums in sorted(by_prefix.items()):
+            if not _is_dense_sequence(nums):
+                continue
+            if prefix in PLACEHOLDER_LONG_PREFIXES and len(nums) >= 3:
+                hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+                break
+            if len(nums) >= 5:
+                hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+                break
+            if len(nums) >= 3:
+                if raw_cast is None:
+                    raw_cast = has_raw_pointer_cast(body)
+                if raw_cast:
+                    hit_names = [f'{prefix}{n}' for n in sorted(nums)]
+                    break
+        if hit_names:
+            sample = ', '.join(hit_names[:4])
             unit.add(fn.start, 'R42', 'renamed-decompiler',
                      f'sequential placeholder locals ({sample}) in `{fn.name}` look like a renamed decompiler dump; '
                      'use meaningful local names and typed expressions')
@@ -705,12 +734,13 @@ def iterator_refusals(name, text, base_text):
     return [f'{name}:{line}: R41 iterator-null-test: {message}' for line, message in rows]
 
 
-def added_comments(unit, base_text):
+def added_comments(unit, base_text, base_comments=None):
     """The unit's comments by line without those `base_text` already has; all of them when it is None."""
-    if base_text is None:
+    if base_text is None and base_comments is None:
         return unit.comments
+    src_comments = base_comments if base_comments is not None else Unit(unit.name, base_text).comments
     inherited = collections.Counter(
-        part.strip() for parts in Unit(unit.name, base_text).comments.values() for part in parts)
+        part.strip() for parts in src_comments.values() for part in parts)
     added = {}
     for line, parts in sorted(unit.comments.items()):
         for part in parts:
@@ -898,7 +928,7 @@ def refusals(name, text, base_text=None, root=None):
     base_unit = Unit(name, base_text) if base_text is not None else None
     offset_cast_rows(unit)
     fake_code_rows(unit)
-    refusal_rows(unit, added_comments(unit, base_text))
+    refusal_rows(unit, added_comments(unit, base_text, base_unit.comments if base_unit is not None else None))
     iterator_rows(unit)
     types, _forwards, _externs = declaration_rows(unit)
 

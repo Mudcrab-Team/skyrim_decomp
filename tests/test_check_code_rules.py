@@ -255,8 +255,9 @@ class RefusalRowTest(unittest.TestCase):
         for word in ('undefined4', 'undefined', 'CONCAT44(a, b)', 'SUB41(a)', 'ZEXT48(a)', 'SEXT48(a)', 'CARRY4(a, b)',
                      'SBORROW4(a, b)'):
             self.assertIn('R39 decompiler-type', codes(in_function(f'    x = {word};')), word)
-        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0;'))
+        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0; int in_DIL = 0;'))
         self.assertIn('R39 decompiler-name', found)
+        self.assertEqual(found.count('R39 decompiler-name'), 5)
         self.assertNotIn('R39 decompiler-type', found)
         self.assertTrue(rules.is_match('R39', 'decompiler-name'))
         self.assertTrue(rules.is_match('R39', 'decompiler-type'))
@@ -271,12 +272,17 @@ class RefusalRowTest(unittest.TestCase):
         self.assertIn('R42 renamed-decompiler', codes(in_function('    auto v1 = reinterpret_cast<int*>(this); int v2 = *v1; int v3 = v2 + 1;')))
         # Ordinary 3D/SIMD vector math (v0..v3 without raw pointer casts) passes.
         self.assertNotIn('R42 renamed-decompiler', codes(in_function('    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float v3 = v0 + v1 + v2;')))
-        # Member accesses, offset-named fields, ctor member initializers, sizeof(void*), and benign (void*) casts pass.
+        # Member accesses, offset-named fields, sparse implicit-this offsets, separate math prefixes,
+        # generic arg0..arg2 dispatchers, ctor member initializers, sizeof(void*), fn pointers, and const_cast pass.
         self.assertNotIn('R42 renamed-decompiler', codes(in_function(
             '    entry->v00 = a_v00; entry->v04 = a_v04; entry->v08 = a_v08; entry->v10 = a_v10; entry->v14 = a_v14;\n'
             '    a_self->ptr08 = nullptr; a_self->ptr00 = nullptr; a_self->val10 = 1; a_self->val18 = 2;\n'
-            '    int s = sizeof(void*) + sizeof(int*); float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f;\n'
-            '    void* p = (void*)this; (void)s; (void)p; (void)v0; (void)v1; (void)v2;')))
+            '    ptr18 = nullptr; ptr28 = nullptr; ptr30 = nullptr;\n'
+            '    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float n0 = 0.0f; float n1 = 1.0f;\n'
+            '    int arg0 = 0; int arg1 = 1; int arg2 = 2;\n'
+            '    void (*fn)(int*) = nullptr; char* s = const_cast<char*>("x");\n'
+            '    int s2 = sizeof(void*) + sizeof(int*); void* p = (void*)this;\n'
+            '    (void)v0; (void)v1; (void)v2; (void)n0; (void)n1; (void)arg0; (void)arg1; (void)arg2; (void)fn; (void)s; (void)s2; (void)p;')))
         ctor = 'struct Node { int arg0, arg1, arg2; Node(int a0, int a1, int a2) : arg0(a0), arg1(a1), arg2(a2) {} };\n'
         self.assertNotIn('R42 renamed-decompiler', codes(ctor))
 
