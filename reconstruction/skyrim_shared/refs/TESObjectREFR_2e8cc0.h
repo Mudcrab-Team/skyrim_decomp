@@ -8,7 +8,7 @@
 // NonActorMagicCaster: EXE_RTTI
 // NonActorMagicCaster::unk58, NonActorMagicCaster::unk60, GetByTypeLocked: GUESS(low)
 // Adapted bodies: none known. A similarity scan reports TESObjectREFR::GetMagicCaster as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_1_f4.cpp:1254 and NonActorMagicCaster::operatornew as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_c_f4.cpp:133 (both CC0-1.0).
-// a_list, a_ref, a_size, a_type, caster, locker: GUESS(low) STANDIN; placeholder names
+// a_list, a_ref, a_size, a_type, caster, locker, reader: GUESS(low) STANDIN; placeholder names
 // Add, BSExtraData, MagicSystem::CastingSource, ExtraDataList, ExtraDataType, GetExtraDataUnsafe, TESObjectREFR, _extraData, _lock, kNonActorMagicCaster, BSWriteLockGuard, extraList, AddChange, TESObjectREFR::GetMagicCaster: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #pragma once
 
