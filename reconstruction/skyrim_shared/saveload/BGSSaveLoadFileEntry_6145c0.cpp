@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; what the included header draws on, labelled there: skyrim_shared/saveload/BGSSaveLoadFileEntry_6149f0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6145c0 BGSSaveLoadFileEntry::Function6145c0
 // CI hash: 0x6145c0 ?Function6145c0@BGSSaveLoadFileEntry@@QEAA_NXZ

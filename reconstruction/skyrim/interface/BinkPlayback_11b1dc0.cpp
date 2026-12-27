@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; skyrim/interface/BinkPlayback_11b1be0.h, skyrim/interface/MoviePlayer_11b4330.h, skyrim/interface/MoviePlayer_11b4390.h, bscore/Unlock1c9850.h).
+// Source exposure: mixed (the pinned image listing; skyrim/interface/BinkPlayback_11b1be0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x11b1dc0 BinkPlayback::Open
 // CI hash: 0x11b1dc0 ?Open@BinkPlayback@@QEAA_NPEBD_N11@Z
-// Labels: BinkPlayback_11b1be0.h.
+// Labels: in the header of the same name.
 #include "BinkPlayback_11b1dc0.h"
 
 namespace

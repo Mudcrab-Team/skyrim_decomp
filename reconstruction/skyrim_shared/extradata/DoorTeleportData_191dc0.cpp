@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x191dc0 DoorTeleportData::ResolveLink
-// Labels: DoorTeleportData_191dc0.h.
+// CI hash: 0x191dc0 ?ResolveLink@DoorTeleportData@@QEAA_NPEAVTESForm@@@Z
+// Labels: in the header of the same name.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 #include "DoorTeleportData_191dc0.h"
@@ -10,7 +11,7 @@
 #include <cfloat>
 
 // 0x191dc0
-// Looks up the linked door, resets coordinates that are no numbers and keeps the door's handle.
+// Turns the form ID read from a file into the handle of the door it names; false when that is no door.
 bool DoorTeleportData::ResolveLink(TESForm* a_mod)
 {
     std::uint32_t formID = linkedDoor.value;

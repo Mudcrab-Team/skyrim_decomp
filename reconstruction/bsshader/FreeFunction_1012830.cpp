@@ -5,7 +5,7 @@
 // Adapted bodies: none
 // 0x1012830 CreateConstantBuffers1012830
 // CI hash: 0x1012830 ?CreateConstantBuffers1012830@@YAXXZ
-// Labels: FreeFunction_1012830.h.
+// Labels: in the header of the same name.
 #include "FreeFunction_1012830.h"
 
 namespace

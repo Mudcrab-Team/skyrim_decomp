@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sibling source named below; what the included headers draw on, labelled there: skyrim_shared/saveload/BGSLoadFormBuffer_5d84e0.h, skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/forms/TESDataHandler_219ded8.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, bscore/BSTObjectArena_6bd7e0.h, bscore/IOManager_fc70d0.h, bsmain/Main.h, bsmain/TES.h, gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, unmapped/support/BSTBTreePolicy_61ae10.h).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; what the included headers draw on, labelled there: skyrim_shared/saveload/BGSLoadFormBuffer_5d84e0.h, skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/forms/TESDataHandler_219ded8.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, bscore/BSTObjectArena_6bd7e0.h, bscore/IOManager_fc70d0.h, bsmain/Main.h, bsmain/TES.h, gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, unmapped/support/BSTBTreePolicy_61ae10.h).
 // Code origin: original reconstruction from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x615af0 BGSSaveLoadGame::Function615af0
 // CI hash: 0x615af0 ?Function615af0@BGSSaveLoadGame@@QEAAX_N@Z
 // Labels: in the header of the same name.
-// Sibling source: HasBit resembles a short helper of momusdigital/f4_decomp@ac7151e src/f4global/f4g_1403df920.cpp:592 (found by the origin check; that file was not opened; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403df920.cpp:592 resembles HasBit (found by the origin check; that file was not opened; nothing was adapted from it)
 // Adapted bodies: KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
 #include "BGSSaveLoadGame_615af0.h"
 

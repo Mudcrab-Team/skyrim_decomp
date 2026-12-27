@@ -2,8 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x249690 LocalMapCellVisitor::ProcessCell
+// CI hash: 0x249690 ?ProcessCell@LocalMapCellVisitor@@QEAAHPEAVTESObjectCELL@@@Z
 // 0x2492f0 GridCellArray::ForEachCell
-// Labels: LocalMapCellVisitor_249690.h.
+// CI hash: 0x2492f0 ?ForEachCell@GridCellArray@@QEAAHPEAULocalMapCellVisitor@@PEAVTESObjectCELL@@@Z
+// Labels: in the header of the same name.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 #include "LocalMapCellVisitor_249690.h"

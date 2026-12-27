@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; skyrim/interface/MoviePlayer_11b4330.h, skyrim/interface/MoviePlayer_11b4390.h, bscore/Unlock1c9850.h).
+// Source exposure: mixed (the pinned image listing; sibling names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // BinkPlayback, Play, Update, Close, bink, textures, frame, unk14, scale, x, y, state, starting: GUESS(low)
@@ -7,8 +7,11 @@
 // _stat64i32, st_size, unk00, unk18, pad08: GUESS(low)
 // a_path, a_status, a_flags, a_semaphore, a_releaseCount, a_previousCount, a_width, a_height, a_scale, a_x, a_y: GUESS(low)
 // g_moviePlayer, g_maxPreloadSize, ReleaseContext, semaphore, released, GetThreadID, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09, unk0A, unk0B: GUESS(low)
-// MoviePlayer, MoviePlayer::CalculateScale, MoviePlayer::CalculateXOffset, MoviePlayer::CalculateYOffset: from skyrim/interface/MoviePlayer_11b4330.h, labelled there
-// Function1c9850: from bscore/Unlock1c9850.h, labelled there
+// MoviePlayer, MoviePlayer::CalculateXOffset: SIBLING(fo4-private@1b765c70, author-permission)
+// MoviePlayer::CalculateYOffset: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low)
+// MoviePlayer::CalculateScale: GUESS(low)
+// Function1c9850: GUESS(low); provisional entry name
+// kText_1abb348, kText_1abb358, kText_1abb380, a_arg1, a_channel, a_format, a_arg3: GUESS(low)
 // kErrorChannel, finished: GUESS(low)
 #pragma once
 
@@ -38,8 +41,7 @@ extern "C" __declspec(dllimport) BINK* BinkOpen(const char* a_name, std::uint32_
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void* a_semaphore, long a_releaseCount, long* a_previousCount);
 
-// RULE-EXCEPTION: R1, partial view of MoviePlayer (skyrim/interface/MoviePlayer_11b4390.h): the three merged views are each
-// too short for the slots and members used here.
+// RULE-EXCEPTION: R1, partial view of MoviePlayer: the merged views are each too short for the slots and members used here.
 class MoviePlayer
 {
 public:
@@ -81,7 +83,7 @@ extern const char kText_1abb348[];  // 0x1abb348
 extern const char kText_1abb358[];  // 0x1abb358
 extern const char kText_1abb380[];  // 0x1abb380
 
-// Prints a message of a channel. Callee at 0x1c9850, which the merged Unlock1c9850::Function1c9850 holds.
+// Prints a message of a channel. Callee at 0x1c9850.
 void Function1c9850(std::int32_t a_channel, const char* a_format, ...);
 
 class BinkPlayback;

@@ -5,7 +5,7 @@
 // g_setting20d85b0, g_setting20d85c8, g_setting20d85e0, g_setting20d85f8, g_setting20d8610, g_setting20d8628, g_setting20d8640, g_setting20d8658, g_setting20d8670: GUESS(low)
 // g_value20d7e10, g_value20d7e14, g_value20d7e18, g_value20d7e1c, g_value20d7e20, g_value3436364, g_value20d7e24, g_value20d7e28, g_value20d7e2c, g_value20d7e30: GUESS(low)
 // g_value20d7e34, g_value20d7e38, g_value3436368, g_value343636c, g_value20d7e3c, g_value20d7e40, g_value20d7e44: GUESS(low)
-// unk31: GUESS(low)
+// unk31, a_blur, a_downsample, a_downsampleIgnoreBrightest, a_downsampleCS, a_downsampleIgnoreBrightestCS, a_iblensFlares: GUESS(low)
 // ImageBasedLensFlarePass and its members: from ImageSpaceManager_14eee10.h, labelled there
 // Setting, data, b, f, u: from bsmain/Setting_116fda0.h, labelled there
 #pragma once

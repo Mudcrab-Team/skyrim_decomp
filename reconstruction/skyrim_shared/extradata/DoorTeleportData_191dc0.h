@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; gamebryo/nimain/NiPoint3_331c458.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DoorTeleportData, linkedDoor, position, rotation, TESForm, TESObjectREFR, TESBoundObject, TESFile, ObjectRefHandle, GetFile, AddCompileIndex, LookupByID, CreateRefHandle, formType, FormType, Door: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // objectReference: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of OBJ_REFR there, which this view does not keep apart
 // value, unk08, unk1B, unk20: GUESS(low)
-// ResolveLink, a_mod, a_idx, a_id, a_file, a_formID, g_emptyHandle219e55c: GUESS(low)
-// NiPoint3, g_zeroPoint331c458: declared and labelled in NiPoint3_331c458.h
+// ResolveLink, a_mod, a_idx, a_id, a_file, a_formID, formID, g_emptyHandle219e55c: GUESS(low)
+// NiPoint3, g_zeroPoint331c458, x, y, z: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 #pragma once
 
 #include <cstddef>

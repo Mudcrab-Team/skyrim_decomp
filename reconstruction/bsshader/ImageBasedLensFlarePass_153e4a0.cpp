@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // 0x153e4a0 ImageBasedLensFlarePass::ImageBasedLensFlarePass
 // CI hash: 0x153e4a0 ??0ImageBasedLensFlarePass@@QEAA@PEAVBSImagespaceShader@@00000@Z
-// Labels: ImageBasedLensFlarePass_153e4a0.h.
+// Labels: in the header of the same name.
 #include "ImageBasedLensFlarePass_153e4a0.h"
 
 // 0x153e4a0

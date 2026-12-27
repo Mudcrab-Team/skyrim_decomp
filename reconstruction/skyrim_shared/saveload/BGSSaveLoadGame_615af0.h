@@ -4,22 +4,12 @@
 // TESObjectREFR, TESObjectREFR::parentCell, PlayerCharacter, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // kDeletedBit, kTemporaryBit, kStillLoading, kCellChanged: GUESS(low); bit numbers and masks named after what they test
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSNonReentrantSpinLock, Lock, Unlock: from bscore/BSNonReentrantSpinLock.h, labelled there
+// BGSLoadFormBuffer, BGSLoadFormData, GetForm, GetReference, TESForm, bufferPosition, formID, BGSSaveLoadGame, Clear, EntryType, LoadAllQueuedSubBuffers, QItems, TESObjectCELL, table, IsTemporaryFormID, g_dataHandler219ded8, NiPointer, GetbhkWorld, RemoveReference: from skyrim_shared/saveload/BGSLoadFormBuffer_5d84e0.h, skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/forms/TESDataHandler_219ded8.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there
+// BSNonReentrantSpinLock, Lock, Unlock, BSTObjectArena, Page, items, next, Functionfc6be0, Functionfc70d0, IOManager, Function65b6a0, Main, ActivateAllSubmergedReferencesIslands, Function1a7fb0, g_tes, AnimationFileManagerSingleton, BSAutoLock, Functionbe7a70, Functionbe7b60, BSTObjectArenaScrapAlloc: from bscore/BSNonReentrantSpinLock.h, bscore/BSTObjectArena_6bd7e0.h, bscore/IOManager_fc70d0.h, bsmain/Main.h, bsmain/TES.h, gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, unmapped/support/BSTBTreePolicy_61ae10.h, labelled there
 // unk30, Function104b490, HeldReferenceQueue, kReferencesPerPage, HeldReferenceQueue::Add, AllocateEntry: GUESS(low)
 // g_initFormsLock3223e28, g_ioManager331f570, g_animationFileManager31e0b30, g_player3230778, g_garbageCollector219e5d0: GUESS(low); data named after its use, with its address
-// KeepsChanges, HasBit, kLoadFlag4Bit, kIOOption5, a_flag, a_refr, a_arg2, a_reference, a_milliseconds, a_flags, a_bit, a_entry, apForm: GUESS(low)
+// KeepsChanges, HasBit, kLoadFlag4Bit, kIOOption5, a_flag, a_refr, a_arg2, a_reference, a_flags, a_bit, a_entry, apForm: GUESS(low)
 // buffer, references, data, form, reference, cell, world, changes, page, entry, formFlags, i: GUESS(low)
-// BGSLoadFormBuffer, BGSLoadFormData, GetForm, GetReference, TESForm, bufferPosition, formID: from skyrim_shared/saveload/BGSLoadFormBuffer_5d84e0.h, labelled there
-// BGSSaveLoadGame, Clear, EntryType, LoadAllQueuedSubBuffers, QItems, TESObjectCELL, table: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there
-// IsTemporaryFormID, g_dataHandler219ded8: from skyrim_shared/forms/TESDataHandler_219ded8.h, labelled there
-// NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// GetbhkWorld, RemoveReference: from skyrim_shared/world/TESObjectCELL_30ebe0.h, labelled there
-// BSTObjectArena, Page, items, next: from bscore/BSTObjectArena_6bd7e0.h, labelled there
-// Functionfc6be0, Functionfc70d0, IOManager: from bscore/IOManager_fc70d0.h, labelled there
-// Function65b6a0, Main: from bsmain/Main.h, labelled there
-// ActivateAllSubmergedReferencesIslands, Function1a7fb0, g_tes: from bsmain/TES.h, labelled there
-// AnimationFileManagerSingleton, BSAutoLock, Functionbe7a70, Functionbe7b60: from gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, labelled there
-// BSTObjectArenaScrapAlloc: from unmapped/support/BSTBTreePolicy_61ae10.h, labelled there
 // Adapted bodies: AllocateEntry from BSTObjectArena::AllocateEntry in skyrim_shared/sky/Moon_40e8b0.h; KeepsChanges from BGSSaveLoadGame::ShouldAddChanges in BGSSaveLoadGame_616c40.cpp
 #pragma once
 
