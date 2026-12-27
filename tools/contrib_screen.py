@@ -18,7 +18,7 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'math.h',
                               'algorithm', 'memory', 'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
-                              'random', 'istream', 'ostream', 'sstream', 'fstream',
+                              'random', 'istream', 'ostream', 'sstream', 'fstream', 'iomanip',
                               # Windows SDK, pinned with the compiler: inline vector maths a unit may instantiate.
                               'DirectXMath.h', 'DirectXPackedVector.h',
                               # Its inline __local_stdio_printf_options, without the declarations of <cstdio>.
@@ -32,6 +32,11 @@ MAX_MESSAGE_BYTES = 4096
 MAX_HISTORY_BYTES = 65536
 MAX_IDENTITY_BYTES = 256
 EMAIL = re.compile(r'[^\s<>@,;"\\]+@[^\s<>@,;"\\]+\Z')
+# A library's own literal made of simple escapes and nothing else (#5661): two backslashes in it are no host path.
+# It is the only literal up to there on the line under `// literal: LIBRARY`, and `;`, `,` or `)` follows it, so no
+# adjoining literal can add a host name.
+ESCAPES_ONLY = re.compile(r'''^([ \t]*//[ \t]*literal: LIBRARY[ \t]*\r?\n[^"'\n]*[=(,][ \t]*)"(?:\\[\\"bfnrt])+"'''
+                          r'(?=[ \t]*[;,)])', re.M)
 
 
 def stays_in_tree(name, target):
@@ -56,7 +61,8 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     A file the change does not touch (`changed=False`) has no size or line-style finding.
     """
     from decompiler_privacy import private_decompiler_path, private_decompiler_text
-    from lint_reconstruction import PASTE_MACRO, STRAY_CONTROL, mask_allocator_members, reserved_define
+    from lint_reconstruction import (COMMUNITY_LABEL, LIBRARY_NOTICES, PASTE_MACRO, STRAY_CONTROL,
+                                     mask_allocator_members, reserved_define)
     problems = set()
     if private_decompiler_path(name):
         problems.add('private-decompiler-output')
@@ -84,6 +90,8 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     normalized = re.sub(r'/\*.*?\*/', ' ', spliced, flags=re.S)
     hops = {target for kind, target in includes if kind == '"' and '..' in target.split('/')
             and relative_include(name, target)}
+    cited = {m[1].casefold() for m in COMMUNITY_LABEL.finditer(text)}
+    library = any(repo.casefold() in cited for repo in LIBRARY_NOTICES)
     for text_variant in (text, spliced, normalized):
         if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma|__identifier)\b', text_variant):
             problems.add('assembly-or-pragma-operator')
@@ -101,7 +109,8 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         pathed = text_variant
         for hop in hops:
             pathed = pathed.replace(f'"{hop}"', '"x.h"')
-        if (re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|["\'][A-Za-z]:|\\\\|(?:^|[\s"\'(<>=])/[^/*=\s])', text_variant)
+        hosted = ESCAPES_ONLY.sub(r'\1""', text_variant) if library else text_variant
+        if (re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|["\'][A-Za-z]:|\\\\|(?:^|[\s"\'(<>=])/[^/*=\s])', hosted)
                 or re.search(r'\.\.[\\/]|[\\/]\.\.(?:[\\/"\']|$)', pathed)
                 or re.search(r'~[\\/]|\.(?:local|git)(?:[\\/"\']|$)', text_variant)
                 or re.search(r'\\(?:x[0-9a-fA-F]|[uU][0-9a-fA-F]|[0-7])', text_variant)):

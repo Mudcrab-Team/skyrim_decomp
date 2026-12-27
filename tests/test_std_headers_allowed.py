@@ -29,10 +29,26 @@ class StdHeaderTests(unittest.TestCase):
             self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])
 
     def test_screens_allow_stream_and_random_headers(self):
-        for name in ('tuple', 'random', 'istream', 'ostream', 'sstream', 'fstream'):
+        for name in ('tuple', 'random', 'istream', 'ostream', 'sstream', 'fstream', 'iomanip'):
             line = f'#include <{name}>'
             self.assertFalse(leakgrep.include_problem(line), name)
             self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])
+
+    def test_a_library_literal_of_escapes_is_no_host_path(self):
+        label = f'// COMMUNITY(open-source-parsers/jsoncpp@{"d" * 40}, MIT)\n'
+        mark = '  // literal: LIBRARY\n'
+        slashes, escapes = r'"\\\\"', r'"\"\\\b\f\n\r\t"'
+        def codes(text):
+            return contrib_screen.screen(text.encode(), 'reconstruction/area/W.cpp')
+        for line in (f'  result += {slashes};\n', f'  if (strpbrk(value, {escapes}) == 0)\n'):
+            self.assertEqual(codes(label + mark + line), [], line)
+        refused = ['path-or-encoded-escape']
+        self.assertEqual(codes(mark + f'  result += {slashes};\n'), refused)  # no library label
+        self.assertEqual(codes(label + f'  result += {slashes};\n'), refused)  # no comment
+        for line in (r'  s = "\\\\host";', f'  s = {slashes} "host";', f'  s = {slashes}\n  "host";',
+                     f'  s = f("a", {slashes});', f'  s = {slashes}; t = {slashes};', f'#define S {slashes}',
+                     r'  s = "\\\x41";'):
+            self.assertEqual(codes(label + mark + line + '\n'), refused, line)
 
     def test_both_screens_list_the_same_headers(self):
         # A header only one of them accepts lets a unit merge that intake then refuses whenever its header changes.
