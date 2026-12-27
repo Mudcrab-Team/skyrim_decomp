@@ -72,6 +72,8 @@ public:
         const NiPoint3& a_axisX = g_unitX20ced48, const NiPoint3& a_axisY = g_unitY20ced58,
         const NiPoint3& a_axisZ = g_unitZ20ced68);  // callee at 0xf2db60
 
+    NiBoundingVolume* Create() const override;  // 06, compared: 0xf383a0
+
     void SetBox(const NiBox& a_box) { box = a_box; }
 
 private:
