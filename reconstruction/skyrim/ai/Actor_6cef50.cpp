@@ -52,6 +52,7 @@ bool Actor::Function6cef50(Actor* a_attacker, float a_health)
             const float chance = RandomUnit();
             const bool  roll = chance <= g_setting20a13e8.GetFloat();
             if (percent >= g_setting20a13d0.GetFloat() && roll) {
+                // 8: the meaning of the value is not known
                 Function693200(8);
                 const float scaled = threshold / g_setting20a13b8.GetFloat();
                 if (currentProcess) {

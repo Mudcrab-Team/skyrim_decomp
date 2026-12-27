@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// guess: the settings of a request; its builder adds those that have a value to the path.
+// guess: the settings of a request.
 struct PathRequestOptions1336cd0
 {
     ~PathRequestOptions1336cd0();  // compared: 0x1336cd0

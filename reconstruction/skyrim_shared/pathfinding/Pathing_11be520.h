@@ -78,7 +78,9 @@ public:
 class BSPathingRequest
 {
 public:
+    // Sets the radius of the actor the path is for.
     void SetRadius(float a_value) { radius = a_value; }
+    // Sets the height of the actor the path is for.
     void SetHeight(float a_value) { height = a_value; }
 
     std::uint8_t   unk00[0x10];  // 00

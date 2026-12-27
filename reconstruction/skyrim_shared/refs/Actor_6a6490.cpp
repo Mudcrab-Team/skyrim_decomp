@@ -27,5 +27,6 @@ void Actor::Function6a6490(void* a_arg1, void* a_arg2, TESForm* a_location, floa
 
     NiPointer<Actor> mount;
     GetMount(mount);
+    // NOTE: original uses the mount without testing the answer of GetMount.
     mount->Function6a6330(a_arg1, a_arg2, cell, worldSpace, a_arg4, a_arg5);
 }

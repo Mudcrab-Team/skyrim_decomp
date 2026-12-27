@@ -37,7 +37,7 @@ public:
     std::uint8_t unk08[0x90];  // 08
     IOThread** threads;  // 98
     std::uint32_t unkA0;  // A0
-    // The I/O threads change it while others wait for it to reach zero.
+    // volatile: the I/O threads change it while others wait for it to reach zero.
     volatile std::uint32_t unkA4;  // A4
     std::uint32_t threadCount;  // A8
 };

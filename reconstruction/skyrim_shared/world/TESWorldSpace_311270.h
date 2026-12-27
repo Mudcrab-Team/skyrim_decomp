@@ -83,7 +83,7 @@ inline void* TESObjectCELL::operator new(std::size_t a_size)
 // guess: the context the memory of a new cell is filed under.
 constexpr std::uint32_t kCellContext = 0x6A;
 
-// The cell for the persistent references of this world; made on first use.
+// The cell for the persistent references of this world; when there is none, a new one is handed to AddCell (guess: it stores it).
 inline TESObjectCELL* TESWorldSpace::GetPersistentCell()
 {
     AutoMemContext context(kCellContext);

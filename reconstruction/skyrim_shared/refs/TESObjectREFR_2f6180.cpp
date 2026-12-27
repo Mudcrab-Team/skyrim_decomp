@@ -16,11 +16,13 @@ void TESObjectREFR::Function2f6180(NiAVObject* a_node, TESBoundObject* a_object,
         ExtraDataList* extra = a_extraList ? a_extraList : &extraList;
         TESBoundObject* object = a_object ? a_object : data.objectReference;
         EnchantmentItem* enchantment = object->GetEnchantment(extra);
+        // NOTE: original reads the charge from the reference's own extra list, also when a list was passed in.
         if (enchantment && (enchantment->GetCastingType() == MagicSystem::CastingType::kConstantEffect || extraList.GetCharge() != 0.0f)) {
             EffectSetting* effect = enchantment->GetAVEffect();
             if (effect) {
                 TESEffectShader* shader = effect->data.enchantVisuals ? effect->data.enchantVisuals->data.effectShader : effect->data.enchantShader;
                 if (shader) {
+                    // guess: a duration of -1 means that the effect has no end.
                     ApplyEffectShader(shader, -1.0f, nullptr, false, false, a_node, a_node != nullptr);
                 }
             }

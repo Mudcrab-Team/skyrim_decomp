@@ -25,6 +25,7 @@ void TESObjectREFR::Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count
                 CreateRefHandle(handle, this);
             }
             a_target->extraList.Function161750(handle);
+            // 0x400: the change flag the function sets; what it stands for is not known
             a_target->AddChange(0x400);
         }
     }

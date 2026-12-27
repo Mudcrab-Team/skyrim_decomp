@@ -12,6 +12,7 @@
 // Returns the name of the place the reference is in: the interior cell's, else the world space's for the position.
 const BSFixedString& TESObjectREFR::Function2e64f0()
 {
+    // 0x46: the memory context the function sets; what it stands for is not known
     AutoMemContext context(0x46);
     if (parentCell && parentCell->IsInteriorCell()) {
         return parentCell->fullName;

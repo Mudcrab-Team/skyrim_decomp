@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSWin32SystemUtility: EXE_RTTI
 // BSWin32SystemUtility::BSWin32SystemUtility: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::~BSWin32SystemUtility, unk08, isSteamDeck, unk209, BSWin32SystemUtility::Function1599460: GUESS(low)
+// BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::~BSWin32SystemUtility, unk08, isSteamDeck, unk209, BSWin32SystemUtility::Function1599460, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>

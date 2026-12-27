@@ -304,7 +304,6 @@ public:
     // Finds an entry by its place in the table.
     Entry& GetEntry(UPInt a_index) { return reinterpret_cast<Entry*>(table + 1)[a_index]; }
 
-    // Hashes the key and adds it. Nothing looks for an equal key first.
     // Finds the place of an entry, searching the chain of its hash; negative when the table does not have it.
     template <class K>
     SPInt FindIndexCore(const K& a_key, UPInt a_hashValue)
@@ -346,6 +345,7 @@ public:
         }
     }
 
+    // Hashes the key and adds it. Nothing looks for an equal key first.
     template <class Ref>
     void Add(void* a_memAddr, const Ref& a_key)
     {
