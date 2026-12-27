@@ -4,7 +4,7 @@
 // BShkbHkxDB, DBTraits: EXE_RTTI; the database is BSResource::EntryDB<BShkbHkxDB::DBTraits>
 // Functionbc4f40, kReleaseQueues, DBPoolItem, g_storage32678f0, g_extension32678bc, g_extension32678cc: GUESS(low) STANDIN
 // BSResource, EntryDB, EntryPool, Location, RegisterDatabase, GetLocation_ece4c0, GetSingleton, singleton, rootLocation, items, freeItems, freeCount, kCapacity: from reconstruction/bssystem/EntryDB_242720.h, labelled there
-// Database, location: GUESS(low)
+// Database, location, i: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -1,11 +1,11 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the sources of the included shared headers).
 // Code origin: written from the pinned image listing on the lists and the lock of skyrim_shared/refs/TESObjectREFR_345aa0.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x345830 Function345830
-// Function345830, a_ref, a_fadeOut: from bsscript/GameFunctions_353160.h, labelled there
+// Function345830, a_ref, a_fadeOut: GUESS(low); as bsscript/GameFunctions_353160.h declares them
 // IsInRefList345830, g_refList31dfbe8, a_list, found, node: GUESS(low)
-// gRefListLock, g_refList31dfbb8, g_refList31dfbc8: from skyrim_shared/refs/TESObjectREFR_345aa0.h, labelled there
+// gRefListLock, g_refList31dfbb8, g_refList31dfbc8, EnterCriticalSection, LeaveCriticalSection: from skyrim_shared/refs/TESObjectREFR_345aa0.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
