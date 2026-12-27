@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x386c70 ScriptRunner_386c70::EndianNextLine
-// CI hash: 0x386c70 ?EndianNextLine@ScriptRunner_386c70@@QEAA_NPEAVScript_386c70@@AEAW4SCRIPT_OUTPUT_386c70@@AEAIAEAHPEAPEAVTESObjectREFR_386c70@@@Z
+// CI hash: 0x386c70 ?EndianNextLine@ScriptRunner_386c70@@QEAA_NPEAVScript_386c70@@AEAW4SCRIPT_OUTPUT_386c70@@AEAIAEAHPEAPEAVTESObjectREFR@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_7_o2.cpp:183
 // Adapted bodies: ScriptRunner_386c70::EndianNextLine, from src/f4staging/f4blk_140550000_7_o2.cpp (0x140557340) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "ScriptRunner_386c70.h"
