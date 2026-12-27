@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, through SortedItemArray_452e90.h, labelled there).
-// Code origin: original; the body is the template member in SortedItemArray_452e90.h.
+// Code origin: original; the declarations and the body stand in SortedItemArray_452e90.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x453450 SortedItemArray_452e90::InsertAt

@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3b6750 ConcreteFormFactory<TESIdleForm, 78>::CreateImpl
 // CI hash: 0x3b6750 ?CreateImpl@?$ConcreteFormFactory@VTESIdleForm@@$0EO@@@UEAAPEAVTESForm@@XZ
-// Labels: TESIdleForm_3b6750.h.
+// Labels: in the header of this unit.
 #include "TESIdleForm_3b6750.h"
 
 // Makes an empty idle on the engine heap.

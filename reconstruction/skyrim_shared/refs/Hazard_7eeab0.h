@@ -4,14 +4,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_c_o2.cpp:322
 // Adapted bodies: Hazard::Function7eeab0, HazardTargets7eeab0::HazardTargets7eeab0, from src/f4staging/f4blk_140fb0000_c_o2.cpp (0x140fbc540) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Hazard, ProcessLists: EXE_RTTI
-// hazardDBHandle, ownerActor, age, lifetime, targetTimer, radius, magnitude, hazard, kPCOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hazardDBHandle, ownerActor, age, Hazard::lifetime, targetTimer, Hazard::radius, magnitude, hazard, kPCOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HazardTargets7eeab0::radiusSquared: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // HazardTargets7eeab0, owner, reach, handle, targets, data, a_hazard, a_targets, a_actor: GUESS(low) STANDIN
 // Function7eeab0, Function7ef290, Function7ef530, g_unitsPerRadius20a87a8, g_processLists219e570: GUESS(low)
 // TESObjectREFR, Actor, get, Setting, f, g_playerHandle3230774: from skyrim/ai/Actor.h, labelled there
 // ActorHandle, ActorRefPtr: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
 // BGSHazard, BGSHazard::Function261fb0: from skyrim_shared/forms/BGSHazard_261fb0.h, labelled there
-// BGSHazardData, limit, lifetime, imageSpaceRadius, targetInterval, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/magic/HazardStrength_7ecf20.h, which does not go together with skyrim/ai/Actor.h
+// BGSHazardData, limit, BGSHazardData::radius, BGSHazardData::lifetime, imageSpaceRadius, targetInterval, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/magic/HazardStrength_7ecf20.h, which does not go together with skyrim/ai/Actor.h
 #pragma once
 
 #include <cstddef>
