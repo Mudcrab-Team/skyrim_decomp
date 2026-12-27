@@ -12,8 +12,8 @@
 
 #include "BGSSaveGameBuffer.h"
 
-// What one form writes when the game is saved. Declared again: the merged BGSSaveFormBuffer.h does not name the change flags
-// and brings a save buffer class of its own. Packed, because the change flags lie at an odd offset.
+// What one form writes when the game is saved. Declared again: the merged BGSSaveFormBuffer.h does not name the change flags,
+// and it and BGSSaveGameBuffer.h each define BGSSaveGameBuffer. Packed, because the change flags lie at an odd offset.
 #pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {

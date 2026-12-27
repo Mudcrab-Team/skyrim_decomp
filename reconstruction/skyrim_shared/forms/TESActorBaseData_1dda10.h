@@ -13,7 +13,7 @@
 #include "../../bsscript/Actor_6ad970.h"
 #include "../saveload/BGSSaveFormBuffer_1dda10.h"
 
-// A faction (partial view: only that it is a form). Declared again: the merged headers that define it bring a TESForm of their own.
+// A faction (partial view: only that it is a form). Declared again: skyrim_shared/forms/TESFaction_3b4fd0.h and bsscript/Actor_6c5220.h each define TESForm.
 class TESFaction : public TESForm
 {
 };
