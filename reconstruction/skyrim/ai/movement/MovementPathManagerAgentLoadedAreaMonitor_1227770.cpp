@@ -12,6 +12,6 @@
 // Writes the size of the moving actor into a path request.
 void MovementPathManagerAgentLoadedAreaMonitor::Slot04(const BSTSmartPointer<BSPathingRequest>& a_request)
 {
-    a_request.ptr->SetRadius(GetRadius());
-    a_request.ptr->SetHeight(GetHeight());
+    a_request.ptr->actorAttributes.radius = GetRadius();
+    a_request.ptr->actorAttributes.height = GetHeight();
 }
