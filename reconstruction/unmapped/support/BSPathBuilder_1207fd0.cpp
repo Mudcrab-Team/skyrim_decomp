@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing); declarations of unmapped/support/BSPathBuilder_12081e0.h and IPathBuilderTracker_1204450.h, labelled there.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through unmapped/support/BSPathBuilder_12081e0.h and unmapped/support/IPathBuilderTracker_1204450.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x12081e0 (unmapped/support/BSPathBuilder_12081e0.cpp).
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: adapted from this project's reconstruction of 0x12081e0.
@@ -8,8 +8,8 @@
 #include "BSPathBuilder_1207fd0.h"
 
 // Returns the position of a node in inline or heap storage, or all ones when it is missing.
-// NOTE: the same helper stands in unmapped/support/BSPathBuilder_12081e0.cpp; it is repeated because that unit keeps it
-// in its .cpp.
+// NOTE: the same helper stands in the merged unit of FindVirtualNodeExitPoint; it is repeated here because that unit keeps
+// it in its .cpp.
 static inline unsigned BSPathBuilderFind(const BSPathBuilderList* list, const BSPathBuilderNode* node)
 {
     for (unsigned i = 0; i < list->count; ++i) {

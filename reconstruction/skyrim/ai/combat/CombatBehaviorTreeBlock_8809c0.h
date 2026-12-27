@@ -6,6 +6,7 @@
 // kText_1862864, kText_18628a0, kText_19599c0, kText_19599d0, kText_19599e0, kText_19599f0, kText_1959a00, kText_1959a10: GUESS(low)
 // T, ARG0, ARG1, arg0, arg1, a_arg0, a_arg1, CreateContextNode, kBlockContextAttackType: GUESS(low)
 // Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
+// Function8f2930: from unmapped/support/FreeFunction_8f2930.h; Function8f2960: from unmapped/support/FreeFunction_8f2960.h; Function8f2b20: from unmapped/support/FreeFunction_8f2b20.h; Function8f2b80: from unmapped/support/FreeFunction_8f2b80.h, labelled there
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, TreeBuilder, RandomNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatBehaviorContextBlock, CombatBehaviorContextMelee, ATTACK_TYPE, CombatBehaviorBlock, CombatBehaviorBlockAttack: from skyrim/ai/combat/CombatBehaviorContextMelee.h, labelled there
 // CombatBehaviorRepeat, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
