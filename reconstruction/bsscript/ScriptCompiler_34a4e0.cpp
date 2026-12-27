@@ -83,8 +83,8 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
     case kEnd:
         if (g_blockStart31dfc20) {
             // The place behind the marker holds where the block began; it gets the length of the block.
-            *reinterpret_cast<std::uint32_t*>(&a_data->output[g_blockStart31dfc20 + 4]) =
-                a_data->outputOffset - *reinterpret_cast<std::uint32_t*>(&a_data->output[g_blockStart31dfc20 + 4]);
+            *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + 4]) =
+                a_data->outputOffset - *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + 4]);
             g_blockStart31dfc20 = 0;
         } else {
             ScriptError(a_data, g_blockNotStored183b5b8);
@@ -266,16 +266,16 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             return false;
         }
         if (a_line->refObjectIndex > 0) {
-            *reinterpret_cast<std::uint16_t*>(&a_data->output[a_data->outputOffset]) = kReferencedObject;
+            *reinterpret_cast<std::uint16_t*>(&a_data->code[a_data->outputOffset]) = kReferencedObject;
             a_data->outputOffset += 2;
-            *reinterpret_cast<std::uint16_t*>(&a_data->output[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->refObjectIndex);
+            *reinterpret_cast<std::uint16_t*>(&a_data->code[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->refObjectIndex);
             a_data->outputOffset += 2;
         }
-        *reinterpret_cast<std::uint16_t*>(&a_data->output[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->expression);
+        *reinterpret_cast<std::uint16_t*>(&a_data->code[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->expression);
         a_data->outputOffset += 2;
-        *reinterpret_cast<std::uint16_t*>(&a_data->output[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->outputSize);
+        *reinterpret_cast<std::uint16_t*>(&a_data->code[a_data->outputOffset]) = static_cast<std::uint16_t>(a_line->outputSize);
         a_data->outputOffset += 2;
-        CopyBytes(a_data->output + a_data->outputOffset, a_line->output, a_line->outputSize);
+        CopyBytes(a_data->code + a_data->outputOffset, a_line->output, a_line->outputSize);
         a_data->outputOffset += a_line->outputSize;
     }
     return true;

@@ -4,19 +4,19 @@
 // SCRIPT_FUNCTION, SCRIPT_PARAMETER, SCRIPT_REFERENCED_OBJECT, ScriptCompileData, ScriptCompiler, Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the merged units declare fewer members or none of the functions used here
 // functionName, shortName, SCRIPT_FUNCTION::output, helpString, referenceFunction, numParams, params, executeFunction, compileFunction, conditionFunction, editorFilter, Compile_t, lineNumber, line, SCRIPT_LINE::size, SCRIPT_LINE::offset, SCRIPT_LINE::output, outputSize, SCRIPT_LINE::expression, refObjectIndex, scriptError, editorID, form, variableID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptCompiler::CompileLine, ScriptError, GetNextWord, CheckParentheses, CountIfLines, CountBlockLines, ReplaceVariablesAndFunctions, IsValidVariableName, GetReferencedObject, FindVariable, SCRIPT_LINE, SCRIPT_WORD, CExpression, InfixToPostfix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// text, reference, variableType, function, SCRIPT_WORD::variable, ScriptCompileData::output, outputOffset, variableCount, isQuestScript, variables, referenceObjects: GUESS(low); after the names of the sibling, without their prefixes
-// error: GUESS(low); the f4 sibling's name without its prefix; momusdigital/fnv_decomp has a member of this name in CExpression too, which was not read for this unit
+// text, reference, variableType, function, SCRIPT_WORD::variable, error, ScriptCompileData::code, outputOffset, variableCount, isQuestScript, variables, referenceObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells these names with prefixes
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
-// ScriptCompiler::GetFunction: GUESS(low); a free function in the sibling
+// ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class
 // lines, IsSeparator, IsReservedWord, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
 // g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_blockStart31dfc20, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
 // g_setParentheses183b6d0, g_missingSetExpression183b708, g_postfixError183b740, g_missingTo183b6a0, g_unknownVariable183b688, g_mismatchedParentheses183b758, g_mismatchedIf183b770, g_unknownFunction183b790, g_referenceRequired183b7b0, g_invalidReference183b7f0, g_scriptTooLong183b868: GUESS(low)
 // a_numParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, word, converter, buffer, i, found, block, compile, node, variable, to, position, length, postfix, object, count, foundEnd: GUESS(low)
-// BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there; TESForm, TESObjectREFR: from skyrim_shared/refs/Hazard.h, labelled there
-// ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
+// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
+// BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
+// TESForm, TESObjectREFR: from skyrim_shared/refs/Hazard.h, labelled there
+// ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString, _stricmp: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -132,7 +132,7 @@ public:
     bool GetReferencedObject(SCRIPT_WORD* a_word, bool a_addVariable, bool a_allowUnknown);  // callee at 0x347400
 
     std::uint8_t                            unk00[0x30];       // 00
-    char*                                   output;            // 30
+    char*                                   code;              // 30
     std::uint32_t                           outputOffset;      // 38
     std::uint8_t                            unk3C[0xC];        // 3C
     std::uint32_t                           variableCount;     // 48
@@ -211,7 +211,7 @@ inline void CopyBytes(void* a_target, const void* a_source, std::size_t a_size)
     std::memcpy(a_target, a_source, a_size);
 }
 
-// The compiler of the old script language.
+// Turns the lines of a script of the old language into its compiled form.
 // No data members: partial view of ScriptCompiler.
 class ScriptCompiler
 {
@@ -297,6 +297,7 @@ public:
         return nullptr;
     }
 
-    // Compiles one line of a script. Returns false after reporting an error.
+    // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
+    // already. Reports an error and returns false when the line cannot be compiled.
     bool CompileLine(Script* a_script, ScriptCompileData* a_data, SCRIPT_LINE* a_line);
 };
