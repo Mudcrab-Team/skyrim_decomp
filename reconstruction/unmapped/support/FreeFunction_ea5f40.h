@@ -5,7 +5,7 @@
 // Adapted bodies: Functionea5f40, from src/f4staging/f4blk_141b30000_7_o2.cpp (0x141b37ca0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Functionea5f40, kNotFound_ea5f40, i: GUESS(low)
 // a_deviceId, a_productId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after the sibling's names of the two fields
-// LockSlots_ea7eb0, UnlockSlots_ea7eb0: from unmapped/support/FreeFunction_ea7eb0.h, labelled there
+// LockSlots_ea7eb0, UnlockSlots_ea7eb0: GUESS(low); declared in unmapped/support/FreeFunction_ea7eb0.h
 // DeviceEntryea8850, g_devicesea8850, kMaxDevices: from unmapped/support/FreeFunction_ea8850.h, labelled there
 #pragma once
 
