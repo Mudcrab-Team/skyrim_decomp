@@ -1,8 +1,11 @@
-// Source exposure: mixed (the pinned image listing and the texts it points to; the included merged headers, which label their own sources).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing and the texts it points to; unmapped/support/Owner13d2850_13d2850.h, PreferenceRequest_136eb50.h and RefreshSessionRequest1413ff0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // version, platform, action, kPlatformUnnamed, IsEmptyText128eed0, BeginJsonPart1300ff0, AddJsonBool1327bf0: GUESS(low) STANDIN
-// PreferenceParams_136eb50, BeginJsonObject, AddJsonText, EndJsonObject, Owner13d2850: GUESS(low) STANDIN; declared in the included headers
+// a_text, a_body, a_name, a_value: GUESS(low)
+// Function13d2850, Owner13d2850: from unmapped/support/Owner13d2850_13d2850.h, labelled there
+// PreferenceParams_136eb50: from unmapped/support/PreferenceRequest_136eb50.h, labelled there
+// BeginJsonObject, AddJsonText, EndJsonObject: from unmapped/support/RefreshSessionRequest1413ff0.h, labelled there
 // kText_18eeea8, kText_1aed5a8, kText_1b0ab88, kText_184c348, kText_1b0ab94, kText_1b0aba0: GUESS(low) STANDIN
 #pragma once
 
@@ -12,12 +15,13 @@
 #include "PreferenceRequest_136eb50.h"
 #include "RefreshSessionRequest1413ff0.h"
 
-extern const char kText_18eeea8[];  // 0x18eeea8
-extern const char kText_1aed5a8[];  // 0x1aed5a8
-extern const char kText_1b0ab88[];  // 0x1b0ab88
-extern const char kText_184c348[];  // 0x184c348
-extern const char kText_1b0ab94[];  // 0x1b0ab94
-extern const char kText_1b0aba0[];  // 0x1b0aba0
+// Texts of the game, each named by its address.
+extern const char kText_18eeea8[];  // 0x18eeea8; the name of the version
+extern const char kText_1aed5a8[];  // 0x1aed5a8; the name of the platform
+extern const char kText_1b0ab88[];  // 0x1b0ab88; the name of the preferences part
+extern const char kText_184c348[];  // 0x184c348; the name of the first choice
+extern const char kText_1b0ab94[];  // 0x1b0ab94; the name of the second choice
+extern const char kText_1b0aba0[];  // 0x1b0aba0; the name of the third choice
 
 // guess: a platform number that has no name of its own to send.
 constexpr std::uint64_t kPlatformUnnamed = 12;

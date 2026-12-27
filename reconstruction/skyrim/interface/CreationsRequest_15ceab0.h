@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing; the included merged header labels its own sources).
-// Code origin: original reconstruction from the pinned image listing, using this project's CreationsRequest.h.
+// Source exposure: mixed (the pinned image listing; skyrim/interface/CreationsRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// CreationsRequest, AskAgain6: GUESS(low) STANDIN; declared in the included header
+// Code origin: original reconstruction from the pinned image listing, using this project's CreationsRequest.h.
+// AskAgain6: GUESS(low)
+// CreationsRequest, FindById, AskForContent, kId_6, event, id, isComplete, name: from skyrim/interface/CreationsRequest.h, labelled there
 #pragma once
 
 #include "CreationsRequest.h"
