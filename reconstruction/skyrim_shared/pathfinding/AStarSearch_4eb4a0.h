@@ -10,7 +10,8 @@
 // CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AStarQueue: SYMBOLS(tesv-2013-map); laid out as in AStarQueue_4e6670.h, whose node type is one of its own, so the two headers cannot be included together
 // kBucketCount, maxFitness, buckets, nodeHeap, nodeMap, searchQueue, bestNodeSoFar, lastSearchedNode, startNode: GUESS(low); as in Pathing_4d98d0.h, which counts the eight bytes before the table to the map
-// AddNode, GetOrCreateAStarNode, AddStartNode: GUESS(low); the first as in skyrim/ai/combat/CombatNavmeshSearchT.h, the others are the tails of longer names in momusdigital/fnv_decomp@2b07cb3e include/PathSmootherPOVSearch.h
+// AddNode: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name is that of a navmesh search in include/NavMeshSearch.h there, the body follows AddStartNode in src/fallout_shared/pathfinding/pathsmootherpov.cpp there
+// GetOrCreateAStarNode, AddStartNode: GUESS(low); the tails of longer names in momusdigital/fnv_decomp@2b07cb3e include/PathSmootherPOVSearch.h
 // AStarQueue::Insert, AStarNode::AStarNode, AStarNode::Unlink, unk040, Creator, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node: GUESS(low); the bodies of Insert are those of unmapped/support/Obj4e97f0_4e97f0.cpp
 // AStarNodeHeap: from AStarNodeHeap_4e57f0.h; BSTHashMap: from bscore/BSTHashMap_4cb340.h; labelled there
 // BSFastNavmeshTriLocation, BSNavmeshInfo: EXE_RTTI STANDIN; the image names them as arguments of the search
