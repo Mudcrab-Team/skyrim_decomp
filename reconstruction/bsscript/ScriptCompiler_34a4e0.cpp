@@ -5,7 +5,7 @@
 // 0x34a4e0 ScriptCompiler::CompileLine
 // CI hash: 0x34a4e0 ?CompileLine@ScriptCompiler@@QEAA_NPEAVScript@@PEAVScriptCompileData@@PEAUSCRIPT_LINE@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_b_f4.cpp:14
-// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines, from the merged bsscript/FreeFunction_34b7f0.cpp.
+// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines (the sibling's name), from the merged bsscript/FreeFunction_34b7f0.cpp, itself adapted from that sibling.
 #include "ScriptCompiler_34a4e0.h"
 
 #include <cstring>
@@ -14,6 +14,7 @@
 extern "C" __declspec(dllimport) int tolower(int a_character);
 
 // Where the output of the open block begins, or zero outside a block.
+// g_blockStart31dfc20: GUESS(low)
 static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
 
 // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
@@ -52,7 +53,8 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             g_blockStart31dfc20 = a_line->outputSize + a_data->outputOffset;
             a_line->outputSize += 4;
             SCRIPT_FUNCTION* block = GetFunction(i, true);
-            // NOTE: original tests the pointer, although it always points into the array.
+            // NOTE: original tests the answer here too, as for a command: GetFunction can answer null, which it does for a code
+            // that names no command. CompileLine of Fallout 4 holds the same test (the f4_decomp source named above).
             if (block) {
                 if (block->referenceFunction && a_data->isQuestScript) {
                     ScriptError(a_data, g_questScriptBlock183b520);
@@ -71,7 +73,8 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     a_line->outputSize += line.outputSize;
                 }
             }
-            // NOTE: original tests the place again here, although the block has just been given one.
+            // NOTE: original tests the place again here: the block's own compile function has run in between, and the length
+            // is filled in only while a block is open. CompileLine of Fallout 4 holds the same test (the source named above).
             if (g_blockStart31dfc20) {
                 *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
             }
