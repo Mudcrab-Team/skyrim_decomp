@@ -8,7 +8,7 @@
 // Actor::UpdateCachedRadius6a7910, Actor::UpdateCachedEyeLevel6a7bd0, Actor::Function6cc570: GUESS(low); the names the merged units skyrim_shared/actors/Character_6a7910.h, Character_6a7bd0.h and Character_6cc570.h use
 // Actor::UpdateCachedWalkSpeed, Actor::UpdateCachedFastWalkSpeed, Actor::UpdateCachedJogSpeed, Actor::UpdateCachedRunSpeed: GUESS(low); the functions at 0x6a7c90, 0x6a7ce0, 0x6a7d30 and 0x6a7d80, expanded in place here
 // CachedValues::kFastWalkSpeed, CachedValues::kJogSpeed, CachedValues::kWalkSpeed, CachedValues::kRunSpeed, CachedValues::unk00, CachedValues::unk28, AIProcess::unk00, Actor::unk008, Actor::Slot01 to Actor::Slot114: GUESS(low)
-// CachedValues::Flags: GUESS(low); the bits this function clears
+// CachedValues::Flags: GUESS(low); the bits this function sets
 // CachedValues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function reads
 #pragma once
 

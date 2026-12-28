@@ -12,7 +12,7 @@ namespace
     // The text, or a stand-in for a missing one.
     inline const char* TextOrUnknown(const char* a_text)
     {
-        return a_text ? a_text : "Unknown";
+        return a_text ? a_text : g_unknownText159c380;
     }
 }
 

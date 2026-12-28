@@ -112,5 +112,5 @@ public:
 };
 static_assert(offsetof(ScriptEventSourceHolder, grabReleaseEvent) == 0x580, "ScriptEventSourceHolder::grabReleaseEvent offset");
 
-// The send is compared on its own, as the instance at 0x76dd70 in reconstruction/leaves/EventSourceSend_02.cpp.
+// noinline: the pinned image calls the instance at 0x76dd70, which is compared on its own in reconstruction/leaves/EventSourceSend_02.cpp
 extern template void BSTEventSource<TESGrabReleaseEvent>::SendEvent(const TESGrabReleaseEvent* a_event);

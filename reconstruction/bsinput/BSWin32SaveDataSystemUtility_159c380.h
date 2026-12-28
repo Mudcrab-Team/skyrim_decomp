@@ -4,13 +4,16 @@
 // BSWin32SaveDataSystemUtility, BSSaveDataSystemUtilityFile: EXE_RTTI
 // CreateSaveDirectory, PrepareFileSavePath, Unk_03 to Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Unk_0E takes the file here, which the community class leaves out
 // BSFile_159c380: STANDIN GUESS(low); the class is BSFile, whose merged header (bssystem/Archive_eb4ba0.h) lacks the functions called here
-// Open: GUESS(low)
+// Open, g_unknownText159c380: GUESS(low)
 // Read, Resize, GetBuffer, a_path, a_mode, a_bufferSize, a_open, a_unk1, a_unk2, a_buffer, a_size, a_file: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "bssystem/Archive_eb4ba0.h"
+
+// The text that stands in for a missing file name.
+extern const char g_unknownText159c380[];
 
 class BSFile_159c380 : public BSFile
 {

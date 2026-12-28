@@ -8,7 +8,7 @@
 
 #include "../bscore/AutoMemContext.h"
 
-// Adds the geometry whose name starts with the object's name, searched below the object, and returns whether any was found.
+// Searches the object with a visitor that is given the object's name, and returns whether the visitor found any geometry.
 bool bhkNiTriStripsShape::Function108b330(NiAVObject* a_object, std::uint32_t a_unk08)
 {
     const AutoMemContext   context(0x35);
