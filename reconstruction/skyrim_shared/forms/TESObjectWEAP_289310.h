@@ -22,7 +22,7 @@
 // RangedData::unk14: GUESS(low); the community header has an integer rumble pattern here, the merged units of this directory a floating-point number
 // speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType, flags, Data::unk1C, Data::unk37, prcntMult, effect, damage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Record28dff0, Record288c30: STANDIN GUESS(low); two layouts of the weapon data in a file, declared again because TESObjectWEAP_28dff0.h and TESObjectWEAP_288a60.h have a TESObjectWEAP of their own and cannot be included. A member copied into a known member has its name
+// Record28dff0, Record288c30: STANDIN GUESS(low); the weapon data of a file as the loader keeps it in memory, for two versions of the file; declared again because TESObjectWEAP_28dff0.h and TESObjectWEAP_288a60.h have a TESObjectWEAP of their own and cannot be included. A member copied into a known member has its name
 // rangedUnk04, rangedUnk14, dataUnk1C, dataUnk37: GUESS(low); the record members that are copied into unk04 and unk14 of the ranged data and into unk1C and unk37 of the data
 // unk01, unk0D, unk0E, unk0F, unk10, Record28dff0::unk14, unk18, unk21, Record28dff0::unk28, unk4C, unk50, unk58, unk5C, unk64, unk68, unk6C, unk74, unk78, unk7C, unk84, unk88, unk8C: GUESS(low); record members whose meaning is unknown
 // GetNumProjectiles, SetNumProjectiles, a_count, effectID, Function28dff0, Function28dba0, a_file, a_data, a_record: GUESS(low)
@@ -314,7 +314,8 @@ public:
         }
     }
 
-    // The data of a weapon as an older file holds it.
+    // The weapon data of an older file as the loader keeps it in memory. The members have the order of the file; the offsets are
+    // those in memory, where a pointer stands, aligned, for the four bytes that number a form in the file.
     struct Record28dff0
     {
         std::uint8_t animationType;            // 00
@@ -330,8 +331,8 @@ public:
         float unk18;                           // 18
         float sightFOV;                        // 1C
         std::uint8_t dataUnk37;                // 20
-        std::uint8_t unk21[7];                 // 21
-        void* unk28;                           // 28; the number of a form while the file is read
+        std::uint8_t unk21[3];                 // 21; bytes the loader skips in the file
+        void* unk28;                           // 28, aligned; the number of a form while the file is read
         std::uint8_t baseVATSToHitChance;      // 30
         std::uint8_t attackAnimation;          // 31
         std::int8_t numProjectiles;            // 32
@@ -364,7 +365,7 @@ public:
     static_assert(offsetof(Record28dff0, resistance) == 0x80, "Record28dff0::resistance offset");
     static_assert(sizeof(Record28dff0) == 0x90, "Record28dff0 size");
 
-    // The data of a weapon as a file of the current version holds it; it starts out with the default values.
+    // The weapon data of a file of the current version, kept in memory in the same way; it starts out with the default values.
     struct Record288c30
     {
         Record288c30() :
@@ -408,7 +409,7 @@ public:
         std::uint8_t dataUnk37;                // 0D
         std::uint8_t unk0E[2];                 // 0E
         float sightFOV;                        // 10
-        void* unk18;                           // 18; the number of a form while the file is read
+        void* unk18;                           // 18, aligned; the number of a form while the file is read
         std::uint8_t baseVATSToHitChance;      // 20
         std::uint8_t attackAnimation;          // 21
         std::int8_t numProjectiles;            // 22
