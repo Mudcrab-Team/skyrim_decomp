@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; a sibling body).
 // Code origin: original reconstruction from the pinned image listing; community names with our declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x4158d0 Sky::Function4158d0
 // CI hash: 0x4158d0 ?Function4158d0@Sky@@QEAAXII_NM@Z
 // Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140650000_1_f5.cpp:345 resembles Sky::Function4158d0 (CC0-1.0); nothing was adapted from it
 // current, currentBlend, last, lastBlend, timeWeight: GUESS(low)
 // currentWeather, currentWeatherPct, lastWeather, AddWeighted: from skyrim_shared/sky/Sky_415540.h, skyrim_shared/world/ImageSpaceData1536ac0.h, labelled there
 #include "Sky_4158d0.h"
@@ -16,17 +17,13 @@ void Sky::Function4158d0(std::uint32_t a_time, std::uint32_t a_blendTime, bool a
 
     // Each image space falls back to the default one, also when there is no current weather.
     TESImageSpace* current = currentWeather ? currentWeather->GetImageSpace(a_time) : nullptr;
-    if (!current) {
-        current = dynamic_cast<TESImageSpace*>(TESForm::LookupByID(kDefaultImageSpaceID));
-    }
+    UseDefault(current);
     if (current) {
         g_imageSpaceData31df470.AddWeighted(&current->data, a_timeWeight * currentWeatherPct);
     }
     if (a_blend) {
         TESImageSpace* currentBlend = currentWeather ? currentWeather->GetImageSpace(a_blendTime) : nullptr;
-        if (!currentBlend) {
-            currentBlend = dynamic_cast<TESImageSpace*>(TESForm::LookupByID(kDefaultImageSpaceID));
-        }
+        UseDefault(currentBlend);
         if (currentBlend) {
             g_imageSpaceData31df470.AddWeighted(&currentBlend->data, (1.0f - a_timeWeight) * currentWeatherPct);
         }
@@ -34,17 +31,13 @@ void Sky::Function4158d0(std::uint32_t a_time, std::uint32_t a_blendTime, bool a
 
     if (lastWeather && currentWeatherPct < 1.0f) {
         TESImageSpace* last = lastWeather->GetImageSpace(a_time);
-        if (!last) {
-            last = dynamic_cast<TESImageSpace*>(TESForm::LookupByID(kDefaultImageSpaceID));
-        }
+        UseDefault(last);
         if (last) {
             g_imageSpaceData31df470.AddWeighted(&last->data, (1.0f - currentWeatherPct) * a_timeWeight);
         }
         if (a_blend) {
             TESImageSpace* lastBlend = lastWeather->GetImageSpace(a_blendTime);
-            if (!lastBlend) {
-                lastBlend = dynamic_cast<TESImageSpace*>(TESForm::LookupByID(kDefaultImageSpaceID));
-            }
+            UseDefault(lastBlend);
             if (lastBlend) {
                 const float timeWeight = 1.0f - a_timeWeight;
                 g_imageSpaceData31df470.AddWeighted(&lastBlend->data, (1.0f - currentWeatherPct) * timeWeight);
