@@ -7,7 +7,7 @@
 #include "include/7880a0/FreeFunction_7880a0.h"
 
 // Apply one action to the movement controllers in the high process list.
-inline void VisitHighControllers(ProcessLists* a_lists, IMovementControllerNPCFunctor& a_visitor)
+inline void VisitHighControllers(ProcessLists* a_lists, ControllerVisitor7880a0& a_visitor)
 {
     for (std::uint32_t i = 0; i < a_lists->highActorHandles.QSize(); ++i) {
         const ActorRefPtr actor(a_lists->highActorHandles[i]);
@@ -23,6 +23,6 @@ inline void VisitHighControllers(ProcessLists* a_lists, IMovementControllerNPCFu
 // Build the action for the supplied context and visit the actors.
 void Function7880a0(ProcessLists* a_lists, ControllerContext7880a0* a_context)
 {
-    MovementControllerAIAdapter action(a_context);
+    ControllerAction7880a0 action(a_context);
     VisitHighControllers(a_lists, action);
 }
