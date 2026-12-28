@@ -1,6 +1,6 @@
 // Near miss: 44.01% | register-schedule
 // Source exposure: mixed (community declarations, project headers, CrashLogger PDB names and the pinned image listing).
-// Code origin: original reconstruction using the shared quest and reference declarations.
+// Code origin: quest cleanup with the handle release adapted from the project source credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3d4830 TESQuest::Function3d4830
@@ -9,7 +9,7 @@
 
 // Clear each occupied slot before freeing the table and resetting its counts.
 template <class K, class V>
-static void ClearAliasMap(BSTHashMap<K, V>& a_map)
+static inline void ClearAliasMap(BSTHashMap<K, V>& a_map)
 {
     auto& table = a_map.table;
     auto* item = table.kStorage.pTable;

@@ -1,8 +1,8 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers; the array and map families through the included bscore/BSTArray_ce0a20.h and bscore/BSTHashMap_3d5c70.h, which carry sibling, sibling symbol map and CrashLogger PDB labels of their own).
-// Code origin: extended reconstruction/skyrim_shared/quest/TESQuest.h at a70e48523ce. Only the declaration of BSString::c_str is needed here.
+// Code origin: extended reconstruction/skyrim_shared/quest/TESQuest.h at a70e48523ce. Unused inline bodies omitted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared out of line, the target's deleting destructor calls the plain one
+// TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::unk28, ::unkF8, ::unk208, ::unk220: GUESS(low); regions outside the compared access paths.
 // TESQuest::storyManagerConditions, ::branchedDialogue, ::topics, BGSDialogueBranch, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::kBranchedTotal, ::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the DIALOGUE_TYPE enumerators kBranchedTotal and kTotal, as plain constants here
@@ -15,16 +15,16 @@
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer first, the length fields are placeholders
 // BSString::c_str: GUESS(low); NG declares c_str on BSStringT, only the declaration is needed here
 // QueuedPromoteQuestTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedPromoteQuestTask::Finish: GUESS(low); the target tail-jumps (0x204250) with the task as this
+// QueuedPromoteQuestTask::Finish: GUESS(low)
 // BGSStoryManagerTreeForm, ::QChildCount, ::GetChild, ::QConditions, ::AcceptVisitor, ::lastVisitorID, ::pad24: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSStoryManagerTreeForm: EXE_RTTI; class name and base from the image RTTI
+// Community declaration and base also used in reconstruction/skyrim_shared/quest/BGSStoryManagerTreeForm_3d0780.h.
 // BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type is needed for the slot signature
 // BGSStoryManagerTreeForm::AcceptVisitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; slot 3E, only the slot matters here
 // TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
-// TESQuestStage, QUEST_STAGE_DATA and index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuestStage, QUEST_STAGE_DATA, index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::Function3d4830, TESQuest::aliasAccessLock: GUESS(low)
 // TESQuest::FindStage, TESQuest::executedStages, TESQuest::refAliasMap, TESQuest::unk0A0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESQuest::StageEntry and embedded head: OBSERVED
+// TESQuest::StageEntry: OBSERVED
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -140,15 +140,8 @@ public:
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
 
-    // Calls a_functor with each topic array that the branch maps hold.
     template <class F>
-    void ForEachBranchedTopicArray(const F& a_functor)
-    {
-        const auto forBranch = [&](BGSDialogueBranch*, TopicArray* a_topics) { a_functor(a_topics); };
-        for (std::uint32_t i = 0; i < kBranchedTotal; ++i) {
-            branchedDialogue[i].table.ForEach(forBranch);
-        }
-    }
+    void ForEachBranchedTopicArray(const F& a_functor);
 
     void CollectTopicsWithoutInfos(BSTArray<TESTopic*, BSScrapArrayAllocator>* a_topics);  // 0x3da250
 

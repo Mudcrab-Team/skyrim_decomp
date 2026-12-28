@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations, project headers, CrashLogger PDB names and the pinned image listing).
-// Code origin: original reconstruction using the shared quest and reference declarations.
+// Code origin: local function declarations using the shared quest and reference types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function17ebe0, Function2c01d0, Function1675c0, ClearAliasPair, ClearAliasMap, g_invalidHandle219e55c: GUESS(low)
 // a_handle, a_ref, a_cell, a_list, a_first, a_second, a_key, a_value, a_map, table, item, count, guard, it, handle, ref, saved, copy, lock, index, age, entry: GUESS(low)

@@ -1,6 +1,6 @@
 // Near miss: 93.97% | register-schedule
 // Source exposure: mixed (community declarations and the pinned image listing).
-// Code origin: original reconstruction using the lookup in FreeFunction_106b720.cpp.
+// Code origin: lookup and fallback adapted from FreeFunction_106b720.cpp with a new rotation test.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x106b620 Function106b620

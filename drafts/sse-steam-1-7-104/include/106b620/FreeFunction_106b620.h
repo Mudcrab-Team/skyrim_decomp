@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
-// Code origin: original reconstruction using the lookup in FreeFunction_106b720.cpp.
+// Code origin: function declaration using the project types in FreeFunction_106b720.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function106b620, a_root, a_name, object: GUESS(low)
 #pragma once
