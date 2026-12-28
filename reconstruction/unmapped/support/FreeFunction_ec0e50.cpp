@@ -7,7 +7,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b40000_5_o2.cpp:512
 // Adapted bodies: Join_ec0e50, from src/f4staging/f4blk_141b40000_5_o2.cpp (0x141b456b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // uiStartLength, sdirPathEnd, bAddSlash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// FindSeparator_ec1560: from FreeFunction_ec0f70.h, labelled there; kSeparator_ead250: from bscore/FreeFunction_ead250.h, labelled there; GetLength, c_str: from unmapped/support/BSStringT_3bacf0.h, labelled there; Set: from unmapped/support/FreeFunction_ec0f70.h, labelled there
 #include "FreeFunction_ec0e50.h"
 
 #include <cstdint>
