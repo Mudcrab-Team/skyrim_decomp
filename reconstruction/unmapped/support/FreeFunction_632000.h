@@ -15,7 +15,7 @@
 
 #include "../../skyrim_shared/saveload/BGSSaveLoadGame_618000.h"
 
-// Where a reference was before it was changed and where it is now. The place and the angle are zero until they are read.
+// Where a reference was before it was changed and where it is now. The place and the angle start at zero, because the default constructor of NiPoint3 clears them.
 struct Result_632000
 {
     std::uint32_t   locationID;     // 00
