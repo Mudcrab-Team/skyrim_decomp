@@ -2,6 +2,8 @@
 // Code origin: the class and its templates were moved here from unmapped/support/ChunkReader_1462a0.h, so that skyrim_shared/forms/TESForm_1e37d0.cpp can use them too; the added members are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ChunkReader, ChunkReader::~ChunkReader, Read, ReadPoint, ReadNumbers, ReadForm, ReadByte, ReadPadded, SkipByte, Has, id, i, a_data, a_values, a_count, a_form, a_value, a_size, data, next, size, unk18, swapBytes: GUESS(low) STANDIN
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_file: GUESS(low)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the three numbers of 0x1cec70 are a point is a guess
 #pragma once
 
@@ -21,25 +23,13 @@ class ChunkReader
 public:
     // Starts at the first of the given bytes.
     ChunkReader(const void* a_data, std::size_t a_size);  // callee at 0x1ceb70
-    // Takes over the current part of a file.
-    explicit ChunkReader(TESFile* a_file);  // callee at 0x1ceac0
-    ~ChunkReader();                         // callee at 0x1cec10
+    // Starts at the contents of the current subrecord of a file.
+    explicit ChunkReader(TESFile* a_file);                // callee at 0x1ceac0
+    ~ChunkReader();                                       // callee at 0x1cec10
 
     // Reads one value. It stays as it was when too few bytes are left.
     template <class T>
     void Read(T& a_value);
-
-    // Reads one floating-point number where it lies. It stays as it was when too few bytes are left.
-    void ReadFloat(float& a_value)
-    {
-        if (Has(sizeof(float))) {
-            a_value = *reinterpret_cast<const float*>(next);
-            if (swapBytes) {
-                ByteOrder::Swap(a_value);
-            }
-            next += sizeof(float);
-        }
-    }
 
     // Reads three numbers at once. They stay as they were when too few bytes are left.
     void ReadPoint(NiPoint3& a_value);

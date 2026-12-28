@@ -1,20 +1,20 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the included bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectWEAP_289310.h, unmapped/support/ChunkReader_1462a0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the included bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectWEAP_289310.h, unmapped/support/ChunkReader_1462a0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33 resembles BSScrapArray::BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_d_f4.cpp:248 resembles BSScrapArray::data (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AutoScrapBuffer, ByteOrder, Swap, ChunkReader, TESFile, TESForm, TESObjectWEAP and the members of the form classes: from the included headers, labelled there
+// AutoScrapBuffer, ByteOrder, Swap, ChunkReader, FormIDStorage, Store, TESFile, TESForm, TESObjectWEAP and the members of the form classes: from the included headers, labelled there
 // BSScrapArray, BSScrapArrayAllocator, Deallocate, _allocator, _data, _capacity, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bscore/BSScrapArray.h declares its own BSTArrayBase and BSTArray and cannot be included beside skyrim_shared/forms/TESForm_2636c0.h
 // Function1e6900, Function1e6640: GUESS(low); callees named as in merged units
 // LoadDescriptionChunk, LoadFullNameChunk, LoadModelChunk, LoadExtraModelChunk, LoadTextureSwapData, LoadTextureChunk, LoadMessageIconChunk, LoadDestructibleChunk: GUESS(low)
-// CriticalFileData, SwapBytes, damage, prcntMult, flags, effect, OrderValue, ReadNumber, FormFromNumber, LoadFormNumber: GUESS(low)
+// CriticalFileData, SwapBytes, damage, prcntMult, flags, effect, SwapsBytes, OrderValue, NumberAt, ReadFloat, ReadNumber, LoadFormNumber: GUESS(low)
 // kWeaponFileType, kWeaponDataVersion, kEditorIDTextLimit: GUESS(low); numbers of the image
 // kScriptDataCode, kEditorIDCode, kObjectBoundCode, kFullNameCode, kDescriptionCode, kFormDataCode, kWeaponDataCode, kModelCode, kModelInfoCode, kModelDataCode, kModelSoundCode, kModelSwapCode: OBSERVED; record codes read from the compared listing
 // kExtraModelCode, kExtraModelInfoCode, kIconCode, kMessageIconCode, kEnchantmentCode, kSecondEnchantmentCode, kEnchantmentAmountCode, kSecondEnchantmentAmountCode, kEquipTypeCode, kBlockImpactCode, kBlockMaterialCode, kDestructibleCode: OBSERVED; record codes read from the compared listing
 // kSecondDestructibleCode, kKeywordCountCode, kCriticalDataCode, kEffectNumberCode, kPickupSoundCode, kPutdownSoundCode, kFirstPersonModelCode, kEmbeddedNodeCode, kImpactDataSetCode, kAttackSoundCode, kAttackSound2DCode, kAttackFailSoundCode: OBSERVED; record codes read from the compared listing
 // kIdleSoundCode, kSoundLevelCode, kTemplateCode, kAttackLoopSoundCode, kUnequipSoundCode, kEquipSoundCode: OBSERVED; record codes read from the compared listing
-// a_form, a_file, a_name, a_model, a_data, a_size, a_version, a_texture, a_icon, a_destructible, a_description, a_room, a_value, a_number, T, number, read: GUESS(low)
+// a_form, a_file, a_name, a_model, a_data, a_size, a_version, a_texture, a_icon, a_destructible, a_description, a_room, a_value, a_number, a_reader, a_bytes, T, number, read: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@
 
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/ByteOrder.h"
+#include "skyrim_shared/forms/FormIDStorage.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESObjectWEAP_289310.h"
 #include "unmapped/support/ChunkReader.h"
@@ -120,10 +121,13 @@ public:
         InitialReserve(functor, a_room, sizeof(T));
     }
 
-    // Gives the storage back.
+    // Destroys the elements and gives the storage back.
     ~BSScrapArray()
     {
         if (_data) {
+            for (std::uint32_t i = 0; i < size; ++i) {
+                data()[i].~T();
+            }
             Deallocate();
             size = 0;
         }
@@ -150,12 +154,37 @@ struct CriticalFileData
 };
 static_assert(sizeof(CriticalFileData) == 0x18, "CriticalFileData size");
 
+// Tells whether the numbers of the file have the other byte order.
+inline bool SwapsBytes(const TESFile& a_file)
+{
+    return a_file.isBigEndian;
+}
+
 // Turns a value around when the file has the other byte order.
 template <class T>
 void OrderValue(const TESFile& a_file, T& a_value)
 {
-    if (a_file.isBigEndian) {
+    if (SwapsBytes(a_file)) {
         ByteOrder::Swap(a_value);
+    }
+}
+
+// The number whose bytes begin at the given place.
+template <class T>
+T NumberAt(const std::uint8_t* a_bytes)
+{
+    return *reinterpret_cast<const T*>(a_bytes);
+}
+
+// Reads one floating-point number of the contents. It stays as it was when too few bytes are left.
+inline void ReadFloat(ChunkReader& a_reader, float& a_value)
+{
+    if (a_reader.Has(sizeof(float))) {
+        a_value = NumberAt<float>(a_reader.next);
+        if (a_reader.swapBytes) {
+            ByteOrder::Swap(a_value);
+        }
+        a_reader.next += sizeof(float);
     }
 }
 
@@ -167,18 +196,11 @@ inline bool ReadNumber(TESFile* a_file, std::uint32_t& a_number)
     return read;
 }
 
-// The number of a form stands where the pointer to it goes until all forms are loaded.
-template <class T>
-T* FormFromNumber(std::uint32_t a_number)
-{
-    return reinterpret_cast<T*>(static_cast<std::uintptr_t>(a_number));
-}
-
 // Reads the number of a form from the current sub-record into the pointer to that form.
 template <class T>
 inline void LoadFormNumber(TESFile* a_file, T*& a_form)
 {
     std::uint32_t number = 0;
     ReadNumber(a_file, number);
-    a_form = FormFromNumber<T>(number);
+    FormIDStorage::Store(a_form, number);
 }

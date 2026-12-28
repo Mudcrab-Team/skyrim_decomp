@@ -25,8 +25,8 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             char* text = static_cast<char*>(buffer.QPtr());
             a_file->ReadData(text, kEditorIDTextLimit);
             SetFormEditorID(text);
-            break;
         }
+        break;
         case kScriptDataCode:
             Function1e6640(this, a_file);
             break;
@@ -48,8 +48,8 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             void* data = buffer.QPtr();
             a_file->ReadData(data, size);
             LoadTextureSwapData(this, data, size, a_file->formVersion);
-            break;
         }
+        break;
         case kIconCode:
             LoadTextureChunk(static_cast<TESIcon*>(this), a_file);
             break;
@@ -88,14 +88,14 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         {
             std::uint32_t sound = 0;
             ReadNumber(a_file, sound);
-            pickupSound = FormFromNumber<BGSSoundDescriptorForm>(sound);
+            FormIDStorage::Store(pickupSound, sound);
             break;
         }
         case kPutdownSoundCode:
         {
             std::uint32_t sound = 0;
             ReadNumber(a_file, sound);
-            putdownSound = FormFromNumber<BGSSoundDescriptorForm>(sound);
+            FormIDStorage::Store(putdownSound, sound);
             break;
         }
         case kKeywordCountCode:
@@ -112,90 +112,90 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             if (a_file->formVersion < kWeaponDataVersion) {
                 ChunkReader reader(a_file);
                 Record28dff0 record;
-                reader.ReadByte(record.animationType);
+                reader.Read(record.animationType);
                 reader.SkipByte();
                 reader.SkipByte();
                 reader.SkipByte();
-                reader.ReadFloat(record.speed);
-                reader.ReadFloat(record.reach);
-                reader.ReadByte(record.flags);
-                reader.ReadByte(record.unk0D);
-                reader.ReadByte(record.unk0E);
-                reader.ReadByte(record.unk0F);
-                reader.ReadFloat(record.unk10);
-                reader.ReadFloat(record.unk14);
-                reader.ReadFloat(record.unk18);
-                reader.ReadFloat(record.sightFOV);
-                reader.ReadByte(record.dataUnk37);
+                ReadFloat(reader, record.speed);
+                ReadFloat(reader, record.reach);
+                reader.Read(record.flags);
+                reader.Read(record.unk0D);
+                reader.Read(record.unk0E);
+                reader.Read(record.unk0F);
+                ReadFloat(reader, record.unk10);
+                ReadFloat(reader, record.unk14);
+                ReadFloat(reader, record.unk18);
+                ReadFloat(reader, record.sightFOV);
+                reader.Read(record.dataUnk37);
                 reader.SkipByte();
                 reader.SkipByte();
                 reader.SkipByte();
                 reader.ReadForm(record.unk28);
-                reader.ReadByte(record.baseVATSToHitChance);
-                reader.ReadByte(record.attackAnimation);
-                reader.ReadByte(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
-                reader.ReadByte(record.embeddedWeaponAV);
-                reader.ReadFloat(record.minRange);
-                reader.ReadFloat(record.maxRange);
+                reader.Read(record.baseVATSToHitChance);
+                reader.Read(record.attackAnimation);
+                reader.Read(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
+                reader.Read(record.embeddedWeaponAV);
+                ReadFloat(reader, record.minRange);
+                ReadFloat(reader, record.maxRange);
                 reader.Read(record.hitBehavior);
                 reader.Read(record.flags2);
-                reader.ReadFloat(record.animationAttackMult);
-                reader.ReadFloat(record.rangedUnk04);
-                reader.ReadFloat(record.unk4C);
-                reader.ReadFloat(record.firingRumbleLeftMotorStrength);
-                reader.ReadFloat(record.firingRumbleRightMotorStrength);
-                reader.ReadFloat(record.firingRumbleDuration);
-                reader.ReadFloat(record.dataUnk1C);
-                reader.ReadFloat(record.rangedUnk14);
-                reader.ReadFloat(record.unk64);
-                reader.ReadFloat(record.unk68);
-                reader.ReadFloat(record.unk6C);
+                ReadFloat(reader, record.animationAttackMult);
+                ReadFloat(reader, record.rangedUnk04);
+                ReadFloat(reader, record.unk4C);
+                ReadFloat(reader, record.firingRumbleLeftMotorStrength);
+                ReadFloat(reader, record.firingRumbleRightMotorStrength);
+                ReadFloat(reader, record.firingRumbleDuration);
+                ReadFloat(reader, record.dataUnk1C);
+                ReadFloat(reader, record.rangedUnk14);
+                ReadFloat(reader, record.unk64);
+                ReadFloat(reader, record.unk68);
+                ReadFloat(reader, record.unk6C);
                 reader.Read(record.skill);
                 reader.Read(record.unk74);
-                reader.ReadFloat(record.unk78);
-                reader.ReadFloat(record.unk7C);
+                ReadFloat(reader, record.unk78);
+                ReadFloat(reader, record.unk7C);
                 reader.Read(record.resistance);
-                reader.ReadFloat(record.unk84);
-                reader.ReadFloat(record.unk88);
-                reader.ReadFloat(record.unk8C);
+                ReadFloat(reader, record.unk84);
+                ReadFloat(reader, record.unk88);
+                ReadFloat(reader, record.unk8C);
                 Function28dff0(a_file, weaponData, &record);
             } else {
                 Record288c30 record;
                 ChunkReader reader(a_file);
-                reader.ReadByte(record.animationType);
+                reader.Read(record.animationType);
                 reader.SkipByte();
                 reader.SkipByte();
                 reader.SkipByte();
-                reader.ReadFloat(record.speed);
-                reader.ReadFloat(record.reach);
-                reader.ReadByte(record.flags);
-                reader.ReadByte(record.dataUnk37);
+                ReadFloat(reader, record.speed);
+                ReadFloat(reader, record.reach);
+                reader.Read(record.flags);
+                reader.Read(record.dataUnk37);
                 reader.SkipByte();
                 reader.SkipByte();
-                reader.ReadFloat(record.sightFOV);
+                ReadFloat(reader, record.sightFOV);
                 reader.ReadForm(record.unk18);
-                reader.ReadByte(record.baseVATSToHitChance);
-                reader.ReadByte(record.attackAnimation);
-                reader.ReadByte(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
-                reader.ReadByte(record.embeddedWeaponAV);
-                reader.ReadFloat(record.minRange);
-                reader.ReadFloat(record.maxRange);
+                reader.Read(record.baseVATSToHitChance);
+                reader.Read(record.attackAnimation);
+                reader.Read(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
+                reader.Read(record.embeddedWeaponAV);
+                ReadFloat(reader, record.minRange);
+                ReadFloat(reader, record.maxRange);
                 reader.Read(record.hitBehavior);
                 reader.Read(record.flags2);
-                reader.ReadFloat(record.animationAttackMult);
-                reader.ReadFloat(record.rangedUnk04);
-                reader.ReadFloat(record.firingRumbleLeftMotorStrength);
-                reader.ReadFloat(record.firingRumbleRightMotorStrength);
-                reader.ReadFloat(record.firingRumbleDuration);
-                reader.ReadFloat(record.dataUnk1C);
-                reader.ReadFloat(record.rangedUnk14);
-                reader.ReadFloat(record.unk50);
+                ReadFloat(reader, record.animationAttackMult);
+                ReadFloat(reader, record.rangedUnk04);
+                ReadFloat(reader, record.firingRumbleLeftMotorStrength);
+                ReadFloat(reader, record.firingRumbleRightMotorStrength);
+                ReadFloat(reader, record.firingRumbleDuration);
+                ReadFloat(reader, record.dataUnk1C);
+                ReadFloat(reader, record.rangedUnk14);
+                ReadFloat(reader, record.unk50);
                 reader.Read(record.skill);
                 reader.Read(record.unk58);
-                reader.ReadFloat(record.unk5C);
+                ReadFloat(reader, record.unk5C);
                 reader.Read(record.resistance);
-                reader.ReadFloat(record.unk64);
-                reader.ReadFloat(record.staggerValue);
+                ReadFloat(reader, record.unk64);
+                ReadFloat(reader, record.staggerValue);
                 Function28dba0(a_file, weaponData, &record);
             }
             // Only the eighteen skills stay; their numbers run from 6 to 23.
@@ -229,8 +229,8 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                     weaponData.resistance = -1;
                 }
             }
-            break;
         }
+        break;
         case kCriticalDataCode: {
             CriticalFileData data;
             if (a_file->isBigEndian && a_file->actualChunkSize < sizeof(data)) {
@@ -245,8 +245,8 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             criticalData.prcntMult = data.prcntMult;
             criticalData.damage = data.damage;
             criticalData.flags = data.flags;
-            break;
         }
+        break;
         case kEffectNumberCode:
             if (ReadNumber(a_file, number)) {
                 Function28c040(number);
@@ -270,11 +270,11 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 unk1B8 = new Unk1B8;
             }
             LoadExtraModelChunk(&unk1B8->unk00, a_file);
-            break;
         }
+        break;
         case kFirstPersonModelCode:
             if (ReadNumber(a_file, number)) {
-                firstPersonModelObject = FormFromNumber<TESObjectSTAT>(number);
+                FormIDStorage::Store(firstPersonModelObject, number);
             }
             break;
         case kEmbeddedNodeCode: {
@@ -286,42 +286,42 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         break;
         case kImpactDataSetCode:
             if (ReadNumber(a_file, number)) {
-                impactDataSet = FormFromNumber<BGSImpactDataSet>(number);
+                FormIDStorage::Store(impactDataSet, number);
             }
             break;
         case kAttackSoundCode:
             if (ReadNumber(a_file, number)) {
-                attackSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(attackSound, number);
             }
             break;
         case kAttackSound2DCode:
             if (ReadNumber(a_file, number)) {
-                attackSound2D = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(attackSound2D, number);
             }
             break;
         case kAttackLoopSoundCode:
             if (ReadNumber(a_file, number)) {
-                attackLoopSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(attackLoopSound, number);
             }
             break;
         case kAttackFailSoundCode:
             if (ReadNumber(a_file, number)) {
-                attackFailSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(attackFailSound, number);
             }
             break;
         case kIdleSoundCode:
             if (ReadNumber(a_file, number)) {
-                idleSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(idleSound, number);
             }
             break;
         case kEquipSoundCode:
             if (ReadNumber(a_file, number)) {
-                equipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(equipSound, number);
             }
             break;
         case kUnequipSoundCode:
             if (ReadNumber(a_file, number)) {
-                unequipSound = FormFromNumber<BGSSoundDescriptorForm>(number);
+                FormIDStorage::Store(unequipSound, number);
             }
             break;
         case kSoundLevelCode: {
