@@ -22,8 +22,11 @@ void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX,
 
     TESObjectCELL* cell = worldSpace->GetOrCreateCell(cellX, cellY);
     if (!cell) {
-        // the cell coordinates the data handler is given are narrowed to 16 bits
-        cell = g_dataHandler219ded8->CreateCellAt(static_cast<std::int16_t>(cellX), static_cast<std::int16_t>(cellY), worldSpace, true);
+        // the place in the form that the cell maps of a world use, with coordinates of 16 bits
+        CellID place;
+        place.y = static_cast<std::int16_t>(cellY);
+        place.x = static_cast<std::int16_t>(cellX);
+        cell = g_dataHandler219ded8->CreateCellAt(place.x, place.y, worldSpace, true);
         worldSpace->Function310930(cell);
         cell->Function2c5c70(true);
         if (BGSLocation* location = cell->GetLocation()) {

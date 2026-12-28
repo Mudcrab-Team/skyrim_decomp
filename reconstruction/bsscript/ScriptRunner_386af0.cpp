@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, from momusdigital/fnv_decomp@2b07cb3e as named by the origin check, and from ScriptRunner_3860e0.h; the pinned image listing).
+// Source exposure: mixed (names, declarations and the body from the sibling momusdigital/f4_decomp@ac7151ed; declarations from ScriptRunner_3860e0.h; the pinned image listing; one line of the sibling momusdigital/fnv_decomp@2b07cb3e that the origin check names, from which nothing was taken).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling body cited below; the declarations come from ScriptRunner_3860e0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -6,7 +6,7 @@
 // CI hash: 0x386af0 ?GetNextLine@ScriptRunner@@QEAA_NPEAVScript3860e0@@AEAW4SCRIPT_OUTPUT@@AEAIAEAHPEAPEAVTESObjectREFR@@_N@Z
 // Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_7_o2.cpp:14
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptrunmanager.cpp:41 resembles ScriptRunner::GetNextLine (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptrunmanager.cpp:41 resembles ScriptRunner::GetNextLine (named by the origin check; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: ScriptRunner::GetNextLine, from src/f4staging/f4blk_140550000_7_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "ScriptRunner_386af0.h"
 
