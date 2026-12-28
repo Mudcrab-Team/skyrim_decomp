@@ -2,6 +2,9 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424fbb00.cpp:279 resembles AStarSearch::GetOrCreateAStarNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1263 resembles AStarSearch::AddNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140860000_a_f2_mnipoint3math-nipoint3ops.cpp:154 resembles AStarSearch::AddStartNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
 // AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
 // AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
 // BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there
