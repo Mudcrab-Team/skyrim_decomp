@@ -34,7 +34,7 @@ public:
     {
         if (Has(sizeof(float))) {
             a_value = *reinterpret_cast<const float*>(next);
-            if (SwapsBytes()) {
+            if (swapBytes) {
                 ByteOrder::Swap(a_value);
             }
             next += sizeof(float);
@@ -87,9 +87,6 @@ public:
         SkipByte();
     }
 
-    // Tells whether the contents have the other byte order.
-    bool SwapsBytes() const { return swapBytes != 0; }
-
     // Tells whether so many bytes are left before the end of the contents, which is the address after their last byte, &data[size].
     bool Has(std::uint32_t a_size) const { return next + a_size <= &data[size]; }
 
@@ -97,7 +94,7 @@ public:
     const std::uint8_t* next;  // 08
     std::uint64_t size;        // 10
     std::uint8_t unk18;        // 18
-    std::uint8_t swapBytes;    // 19
+    bool swapBytes;            // 19
 };
 
 // Copies the next value, turns it around when the contents have the other byte order, and moves on.
@@ -106,7 +103,7 @@ inline void ChunkReader::Read(T& a_value)
 {
     if (Has(sizeof(T))) {
         std::memcpy(&a_value, next, sizeof(T));
-        if (SwapsBytes()) {
+        if (swapBytes) {
             ByteOrder::Swap(a_value);
         }
         next += sizeof(T);
@@ -127,7 +124,7 @@ inline void ChunkReader::ReadForm(T*& a_form)
     if (Has(sizeof(std::uint32_t))) {
         std::uint32_t id;
         std::memcpy(&id, next, sizeof(id));
-        if (SwapsBytes()) {
+        if (swapBytes) {
             ByteOrder::Swap(id);
         }
         // Presumably the id waits in the place of the pointer until the forms are linked.
