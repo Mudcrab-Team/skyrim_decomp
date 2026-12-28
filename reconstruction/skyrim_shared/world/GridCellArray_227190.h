@@ -5,6 +5,7 @@
 // GridArray, GridCellArray: EXE_RTTI
 // GridArray, GridCellArray, DetachAll, KillAll, SetCenter, Shift, Detach, ClearItem, MoveItem, SwapItem, unk08, unk0C, length, cells, unk20, land3DAttached, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GridCellArray::IsCellAttached: GUESS(low); as in the merged GridCellArray_226c40.h
+// x, y, a_x, a_y, a_arg: GUESS(low); names chosen here
 // GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // GridCellArray::Set: SIBLING(fo4-private@1b765c70, author-permission)
 #pragma once

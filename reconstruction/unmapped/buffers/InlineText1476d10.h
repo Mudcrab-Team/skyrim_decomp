@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and body from the sibling decompilation; through InlineTextShared.h and CheckedCopy1476f60.h: what those headers name; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: InlineText1476d10::SetLength.
-// InlineText1476d10, SetLength, HeapSize, kInlineCapacity, heapBegin, heapEnd, heapCapacityEnd, inlineText: GUESS(low); as in the merged InlineText12702c0.h of this folder
+// InlineText1476d10::SetLength: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as in the merged InlineText12702c0.h, body adapted from the file named in the .cpp
+// InlineText1476d10, HeapSize, kInlineCapacity, heapBegin, heapEnd, heapCapacityEnd, inlineText: GUESS(low); as in the merged InlineText12702c0.h of this folder
 // length, newLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // CheckedCopy1476f60, Copy: from unmapped/buffers/CheckedCopy1476f60.h, labelled there
 // InlineTextShared, Reserve1268070: from unmapped/buffers/InlineTextShared.h, labelled there

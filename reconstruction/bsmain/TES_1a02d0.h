@@ -5,11 +5,12 @@
 // LoadLand, FinishAttach, GetLand, GetExteriorWaterHeight, GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, SetFormID: from skyrim_shared/forms/TESForm_3f2180.h, labelled there
 // TESObjectCELL, TESWorldSpace, TES: as in the merged skyrim_shared/world/TESObjectCELL_68f2e0.h and bsmain/TES_1ab080.h, labelled there
-// TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded, TESObjectCELL::GetLocation, BGSLocation, BGSLargeRefData, TESWorldSpace::largeRefData, TES::gridCells, TES::objRoot, NiNode, TES::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded, TESObjectCELL::GetLocation, BGSLocation, TESWorldSpace::largeRefData, TES::gridCells, TES::objRoot, NiNode, TES::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND, formID, GetMinimumHeight, a_height, CellState, kLoaded, kAttached, kHasWater, LoadCell, BufferCell: GUESS(low); names chosen here
 // GridCellArray: from skyrim_shared/world/GridCellArray_227190.h, labelled there
-// Function2ac260, Function2c5c70, GetCellX, GetCellY, Function291560, Function310930, gridX, gridY, cellX, cellY, a_arg1, a_arg2, a_set: GUESS(low); names chosen here
-// BGSLargeRefData::unk00, TESWorldSpace::unk00, TES::unk000, TES::unk088, TES::unk12C, TES::unk130: GUESS(low); placeholders, purpose unknown
+// BGSLargeRefData, Function291560: from skyrim_shared/forms/BGSLargeRefData_290b50.h, labelled there
+// Function2ac260, Function2c5c70, GetCellX, GetCellY, Function310930, gridX, gridY, cellX, cellY, a_arg1, a_arg2, a_set: GUESS(low); names chosen here
+// TESWorldSpace::unk00, TES::unk000, TES::unk088, TES::unk12C, TES::unk130: GUESS(low); placeholders, purpose unknown
 // TESObjectCELL::HasWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named as in the sibling
 // kHasWaterBit: GUESS(low); name chosen here
 // TES::AttachCell: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in TES_1aabb0.cpp
@@ -21,6 +22,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/forms/BGSLargeRefData_290b50.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 
 // The land of an outside cell.
@@ -68,16 +70,6 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
 static_assert(offsetof(TESObjectCELL, autoWaterLoaded) == 0x45, "TESObjectCELL::autoWaterLoaded offset");
-
-// The large references of a world. The merged BGSLargeRefData_290b50.h has its members; here it only keeps the size.
-class BGSLargeRefData
-{
-public:
-    void Function291560(TESObjectCELL* cell);  // external: 0x291560
-
-    std::uint8_t unk00[0x90];  // 00
-};
-static_assert(sizeof(BGSLargeRefData) == 0x90, "BGSLargeRefData size");
 
 // A world made of outside cells.
 class TESWorldSpace
