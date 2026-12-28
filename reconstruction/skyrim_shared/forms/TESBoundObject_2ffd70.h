@@ -12,7 +12,7 @@
 // ~TESFullName, ~TESModel, ~TESModelTextureSwap, ~BGSDestructibleObjectForm, ~BGSKeywordForm, TESFullName::InitializeDataComponent, TESFullName::ClearDataComponent, BGSKeywordForm::InitializeDataComponent, BGSKeywordForm::ClearDataComponent, BGSKeywordForm::CopyComponent, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectWEAP, FORMTYPE, flags2, animationType, firstPersonModelObject, WEAPON_TYPE, kNotUsedInNormalCombat, kBoundWeapon, kHandToHandMelee, kBow, kCrossbow: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases after the first are left out
 // TESObjectLIGH, OBJ_LIGH, time, radius, TESObjectLIGH::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases after the first are left out
-// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the members are left out
+// TESWorldSpace: from skyrim_shared/world/TESWorldSpace_30e510.h, labelled there
 // TESObjectLIGH::GenDynamic, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSModelDB, DBTraits, ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::Request, a_handle, a_file, a_args: GUESS(low)
@@ -22,15 +22,14 @@
 // Actor, NiLight, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // QueuedFile: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // ModelHandle: GUESS(low); forward-declared only
-// TESObjectCELL, TESWorldSpace::GetSkyCell, TESWorldSpace::persistentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESWorldSpace::AddCell, apCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/world/TESWorldSpace_30ea60.h
-// TESWorldSpace::GetPersistentCell, TESWorldSpace::AddToPersistentCell, TESWorldSpace::AddToSkyCell, unk058: GUESS(low)
+// TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "TESForm_180a90.h"
+#include "../world/TESWorldSpace_30e510.h"
 
 class Actor;
 class ModelHandle;
@@ -295,19 +294,3 @@ public:
 };
 static_assert(offsetof(TESObjectLIGH, data) == 0xE0, "TESObjectLIGH::data offset");
 
-// Partial view of a world space.
-class TESWorldSpace : public TESForm, public TESFullName, public TESModel
-{
-public:
-    bool           AddCell(TESObjectCELL* apCell);           // callee at 0x30ea60
-    TESObjectCELL* GetSkyCell();                             // callee at 0x311640
-    void           AddToSkyCell(TESObjectREFR* a_reference);  // the function at 0x311270
-
-    // Each defined in the header of the unit that uses it.
-    TESObjectCELL* GetPersistentCell();
-    void           AddToPersistentCell(TESObjectREFR* a_reference);
-
-    std::uint8_t   unk058[0x30];    // 058
-    TESObjectCELL* persistentCell;  // 088
-};
-static_assert(offsetof(TESWorldSpace, persistentCell) == 0x88, "TESWorldSpace::persistentCell offset");

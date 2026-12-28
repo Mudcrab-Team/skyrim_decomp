@@ -12,9 +12,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../world/TESWorldSpace_30e510.h"
 #include "TESObjectREFR_1d9d90.h"
+#include "../world/TESWorldSpace_30e510.h"
 
-// Form types of a cell and of a world space.
+// guess: the form types of a cell and of a world space.
 constexpr std::uint8_t kCell = 0x3C;
 constexpr std::uint8_t kWorldSpace = 0x47;

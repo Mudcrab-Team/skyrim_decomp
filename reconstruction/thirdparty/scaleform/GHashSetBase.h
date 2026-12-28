@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
 // Code origin: adapted (the entries, the node, the set and its containers) from the community headers cited below and checked against the pinned image listing. The lookup of GHash is written from unmapped/support/FreeFunction_d27330.cpp of this repository (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GHashSetBase, GHashSetBase::Add, GHashSetBase::FindIndexCore, GHashSetBase::Set, GHash::Set, GHashSetBase::CheckExpand, GHashSetBase::Clear, GHashSetBase::SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GHashSetBase, GHashSetBase::Add, GHashSetBase::FindIndexCore, GHashSetBase::Set, GHash::Set, GHashSetBase::CheckExpand, GHashSetBase::Clear, GHashSetBase::SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GHashsetEntry, GHashsetCachedEntry, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GHashNode, NodeRef, NodeHashF, GetHash, first, second, GHashSet, GHash, hash, GFixedSizeHash, SDBM_Hash, glog2f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_dataIn, a_size, a_seed, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

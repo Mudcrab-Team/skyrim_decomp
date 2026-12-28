@@ -9,7 +9,8 @@
 // kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #include "TESObjectREFR_2e7b60.h"
 
-// Hands the contents of this reference's container to a_target; a persistent a_target also gets the handle of this reference and a change flag.
+// Passes a_target on to the changes of this reference's container (guess: the contents go to it). A persistent a_target also
+// gets a change flag and a handle: that of this reference, or the empty one when nothing holds the reference.
 void TESObjectREFR::Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2)
 {
     TESContainer* container = GetBaseContainer(data.objectReference);

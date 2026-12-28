@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectCELL::RemoveReference, a_reference: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_333dd0.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>

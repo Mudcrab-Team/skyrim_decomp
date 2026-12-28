@@ -8,7 +8,7 @@
 // AutoMemContext, GetWorldSpace: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 #include "Actor_6a6490.h"
 
-// Passes a move to a cell or a world space, the actor's own when none is named, on to the actor's mount.
+// Passes the call on to the actor's mount with the named cell or world space, or with the actor's own when none is named.
 void Actor::Function6a6490(void* a_arg1, void* a_arg2, TESForm* a_location, float a_arg4, void* a_arg5)
 {
     // 0x4E: the memory context the function sets; what it stands for is not known

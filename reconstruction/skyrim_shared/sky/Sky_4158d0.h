@@ -21,7 +21,7 @@ public:
     ImageSpaceData1536ac0 data;  // 20
 };
 
-// The image space used where a weather names none.
+// guess: the number of the image space used where a weather names none.
 constexpr std::uint32_t kDefaultImageSpaceID = 0x167;
 // The times of day a weather names an image space for.
 constexpr std::uint32_t kImageSpaceTimes = 4;

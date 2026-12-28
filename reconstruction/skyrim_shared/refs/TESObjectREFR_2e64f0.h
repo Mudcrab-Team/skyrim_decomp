@@ -12,5 +12,5 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../world/TESWorldSpace_30e510.h"
 #include "TESObjectREFR_1d9d90.h"
+#include "../world/TESWorldSpace_30e510.h"

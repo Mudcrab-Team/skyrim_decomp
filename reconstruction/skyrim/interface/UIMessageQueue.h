@@ -11,6 +11,7 @@
 // UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage, MessageDataFactoryManager, MenuManager::IsMenuOpen: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSString::Set, BSString::text, BSString::capacity, IUIMessageData::unk08, IUIMessageData::unk0A, InterfaceStrings::unk00, InterfaceStrings::unk18, InterfaceStrings::unk50, InterfaceStrings::unk88, InterfaceStrings::unkA8, InterfaceStrings::unkD8, InterfaceStrings::unkF0, InterfaceStrings::unk168, InterfaceStrings::unk178, InterfaceStrings::unk1C8, MessageDataFactoryManager::Create, MenuManager::unk000, g_menuManager219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, kMessageMemoryContext: GUESS(low)
 // a_text, a_size, a_length, a_name, a_menuName, a_type, a_data: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>

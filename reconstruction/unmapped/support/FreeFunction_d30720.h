@@ -4,6 +4,7 @@
 // MemoryHeap_d30720, g_globalHeap_d30720, RefObj_d30720, SubObjF8_d30720, SubObjF8Ptr_d30720, MemberE0_d30720, GASStringNode_d30720, GASString_d30720, SharedD0_d30720, SharedD0Ptr_d30720, GFxResource_d30720, ResourcePtr_d30720, ReleaseResource_d30720, Base1_d30720, Base2_d30720, Base3_d30720, Derived_d30720: GUESS(low)
 // refCount, buf00, unk08, refObj20, unk28, buf40, unk00, node, unk04, str10, str18, str20, resourceC8, memberE0, subObjF8, unk100, a_ptr, a_res, obj: GUESS(low)
 // Release, ReleaseNode, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low)
+// Free: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -9,7 +9,7 @@
 // Managerec1a80: from unmapped/support/FreeFunction_ec1a80.h, labelled there
 // AchievementManager, BSWin32SaveDataSystemUtility, BSAudioManager: GUESS(low)
 // BSBatchRenderer, BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functioncca610, Function1561200, Slot02: GUESS(low)
+// Functioncca610, Function1561200, Slot01, Slot02: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -23,7 +23,7 @@
 #include "FreeFunction_63bfa0.h"
 #include "FreeFunction_ec1a80.h"
 
-// The achievements service; only the slot called here is named.
+// The achievements service. The last slot is the one called here; the earlier ones only hold its place.
 class AchievementManager
 {
 public:
@@ -33,7 +33,7 @@ public:
     virtual void Slot03();          // 03
 };
 
-// The save data service; only the slot called here is named.
+// The save data service. The last slot is the one called here; the earlier ones only hold its place.
 class BSWin32SaveDataSystemUtility
 {
 public:

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // StyleTexte35bf0, EqualsIgnoringCase, StyleTokene35bf0, IsPlainOrQuotedText, StyleTokense35bf0, StyledItemse35bf0, CompareIgnoringCasee35bf0, FoldCasecfc3e0, kind, text, length, data, count, kPlainText, kQuotedText, kSkippedLeadingToken, a_token, a_word, a_wordLength, a_text, a_length, a_character, Size: GUESS(low) STANDIN
 // RecordUpdateData::PairedFlags: GUESS(low); declared in leaves/RecordUpdates.h
+// textCharacter, wordCharacter: GUESS(low)
 #pragma once
 
 #include <cstddef>

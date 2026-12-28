@@ -7,7 +7,7 @@
 // Adapted bodies: none in this file; the header names those of its short members.
 // Labels: in the header of this unit.
 // kCellChanged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a change flag of a reference
-// a_reference, skyCell, saveCell, oldWorld, persistent: GUESS(low)
+// skyCell, saveCell, oldWorld, persistent: GUESS(low)
 // extraList: from skyrim_shared/refs/TESObjectREFR_180a90.h, labelled there
 #include "TESWorldSpace_311270.h"
 
