@@ -33,13 +33,14 @@ struct InterpolatorRef
     }
 };
 
-// TailPair, Assign, Clear: GUESS(low); name invented for the key-pair member the ctor leaves empty
+// TailPair, Assign: GUESS(low); name invented for the key-pair member the ctor leaves empty
 using VolPtr = struct TailPair* volatile;  // volatile: the pair address is held volatile through construction; the ctor writes through it
 struct TailPair
 {
     std::uint8_t* lo;
     std::uint8_t* hi;
-    void Assign(const TailPair& src);
+    // noinline: out-of-line body in another translation unit; the nullable ctor calls it only for a non-null source
+    __declspec(noinline) void Assign(const TailPair& src);
     TailPair(const TailPair* src = nullptr)
     {
         if (src) {
