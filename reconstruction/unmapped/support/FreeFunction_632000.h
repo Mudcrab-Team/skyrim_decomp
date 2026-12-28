@@ -5,6 +5,7 @@
 // NiPoint3: from skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
 // GetChangesMap_632000: GUESS(low); name chosen here
 // Result_632000, unused, id, target, changes, kind, result, created, interior, world: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// noFlags: GUESS(low); name chosen here
 // FileTable, Function6205b0, Function1fb910, Function1fba60, Function6208f0, Function6218e0, Function6160b0, Function620450, g_table_190b4c0, g_table_190b520, g_table_190b580, Result_632000::locationID, Result_632000::baseID, Result_632000::newLocationID, Result_632000::cellX, Result_632000::cellY, Result_632000::location, Result_632000::angle, Result_632000::flags, g_saveLoadGame3223e18, kReferenceType_632000, kCreated_632000, kCellChanged_632000, a_id, a_type, a_flags, a_table, a_cell, a_world, a_x, a_y, a_buffer, a_result, a_game, a_object, a_interior: GUESS(low); names chosen here
 // BGSSaveLoadGame, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadBuffer, BGSFormChanges, BGSSaveLoadChangesMap, BGSSaveLoadChangesMap::GetChanges, LogLoadGameError: from the included headers, labelled there
 // buffer: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there

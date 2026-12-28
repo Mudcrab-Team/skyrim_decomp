@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing; sibling lines of momusdigital/f3_decomp@f5bac1b5 named by the origin check).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // load, refresh, world, cell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -11,12 +11,9 @@
 // BGSLargeRefData, Function291560: from skyrim_shared/forms/BGSLargeRefData_290b50.h, labelled there
 // Function2ac260, Function2c5c70, GetCellX, GetCellY, Function310930, gridX, gridY, cellX, cellY, a_arg1, a_arg2, a_set: GUESS(low); names chosen here
 // TESWorldSpace::unk00, TES::unk000, TES::unk088, TES::unk12C, TES::unk130: GUESS(low); placeholders, purpose unknown
-// TESObjectCELL::HasWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named as in the sibling
 // kHasWaterBit: GUESS(low); name chosen here
 // TES::AttachCell: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in TES_1aabb0.cpp
 // unk<offset>: GUESS(low); names chosen here
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:16 resembles TESObjectCELL::HasWater (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 resembles TESObjectCELL::HasWater (found by the origin check after drafting; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -49,9 +46,6 @@ public:
 
     static constexpr std::uint16_t kHasWater = 2;
     static constexpr int           kHasWaterBit = 1;  // the number of that bit
-
-    // Tells whether the cell is marked as having water.
-    bool HasWater() const { return (cellFlags >> kHasWaterBit & 1) != 0; }
 
     void           FinishAttach(bool load);   // external: 0x2c1f60
     TESObjectLAND* GetLand();                 // external: 0x2bcbf0

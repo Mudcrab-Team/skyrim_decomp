@@ -12,7 +12,9 @@
 // save-and-load object, a moved one is put into the table of its new place. The first argument is not used.
 void Function632000(void* unused, std::uint32_t id, FileTable* target)
 {
-    BGSFormChanges changes = { BGSChangeFlags(0) };
+    BGSChangeFlags noFlags;
+    noFlags.bits = 0;
+    BGSFormChanges changes = { noFlags };
     if (!GetChangesMap_632000()->GetChanges(id, changes)) {
         return;
     }

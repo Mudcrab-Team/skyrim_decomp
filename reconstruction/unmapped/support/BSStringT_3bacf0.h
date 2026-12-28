@@ -2,14 +2,12 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSStringT_3bacf0: GUESS(low) STANDIN
-// GetLength, EndAt, a_text, a_length, a_string, buffer, Min3bacf0, a_first, a_second, length, g_emptyText1b58020: GUESS(low)
-// _data, _size, _capacity, Set, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetLength, EndAt, a_text, a_length, a_string, buffer, Min3bacf0, a_first, a_second, length: GUESS(low)
+// _data, _size, _capacity, Set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 #include <cstring>
-
-extern const char g_emptyText1b58020[];  // external: 0x1b58020
 
 // Gives the smaller of two values.
 inline const std::uint32_t& Min3bacf0(const std::uint32_t& a_first, const std::uint32_t& a_second)
@@ -24,12 +22,6 @@ inline const std::uint32_t& Min3bacf0(const std::uint32_t& a_first, const std::u
 class BSStringT_3bacf0
 {
 public:
-    // Starts without a text; the first one that is set takes the buffer.
-    BSStringT_3bacf0() : _data(nullptr), _size(0), _capacity(0) {}
-
-    // The text, never null.
-    const char* c_str() const { return _data ? _data : g_emptyText1b58020; }
-
     // Gives the number of characters; the stored 0xFFFF means that the text has to be counted.
     // The image also has it as a function of its own, at 0x3bb1e0.
     std::uint32_t GetLength() const

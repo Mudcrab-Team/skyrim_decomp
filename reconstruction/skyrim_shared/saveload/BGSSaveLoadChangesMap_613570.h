@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140cdbd30.cpp:225 resembles BGSSaveLoadChangesMap::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// kContextSaveLoad, BGSSaveLoadBuffer::operator=, BGSSaveLoadBuffer::Free, BGSChangeFlags::bits, a_bits, BGSFormChanges::savedData, ChangesMapTraits, ChangesMapTraits::KeyType, ChangesMapTraits::ValueType, ChangesMapTraits::EntryType, ChangesMapTraits::HashPolicy, ChangesMapTraits::StorageType: GUESS(low)
+// kContextSaveLoad, BGSSaveLoadBuffer::operator=, BGSSaveLoadBuffer::Free, BGSChangeFlags::bits, BGSFormChanges::savedData, ChangesMapTraits, ChangesMapTraits::KeyType, ChangesMapTraits::ValueType, ChangesMapTraits::EntryType, ChangesMapTraits::HashPolicy, ChangesMapTraits::StorageType: GUESS(low)
 // SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
 // BGSSaveLoadBuffer, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -71,8 +71,6 @@ struct BGSSaveLoadBuffer
 struct BGSChangeFlags
 {
     BGSChangeFlags() {}
-    // Takes the bits as a plain number.
-    explicit BGSChangeFlags(std::uint32_t a_bits) : bits(a_bits) {}
 
     // Which of the new changes cannot be taken back.
     static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aOldFlags, BGSChangeFlags aNewFlags, std::uint32_t auiFormType, bool abReference);  // callee at 0x612e20

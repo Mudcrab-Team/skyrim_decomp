@@ -34,6 +34,10 @@ bool Join_ec0e50(const char* apDirPathStart, const char* apDirPathEnd, BSStringT
 {
     const std::uint32_t uiStartLength = apDirPathStart ? static_cast<std::uint32_t>(std::strlen(apDirPathStart)) : 0;
     BSStringT_3bacf0    sdirPathEnd;
+    // Starts without a text; Set gives it the buffer.
+    sdirPathEnd._data = nullptr;
+    sdirPathEnd._size = 0;
+    sdirPathEnd._capacity = 0;
     sdirPathEnd.Set(apDirPathEnd);
 
     const bool bAddSlash = NeedsSeparator_ec0e50(apDirPathStart, uiStartLength);
@@ -42,6 +46,6 @@ bool Join_ec0e50(const char* apDirPathStart, const char* apDirPathEnd, BSStringT
     if (bAddSlash) {
         arsReturnPath += kSeparator_ead250;
     }
-    arsReturnPath += sdirPathEnd.c_str();
+    arsReturnPath += sdirPathEnd._data ? sdirPathEnd._data : g_emptyText1b58020;
     return arsReturnPath.GetLength() != 0;
 }

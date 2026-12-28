@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; CrashLogger PDB names; the pinned image listing; through bscore/Unlock118990.h: labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; CrashLogger PDB names; the pinned image listing; a sibling line of momusdigital/f3_decomp@f5bac1b5 named by the origin check; through bscore/Unlock118990.h: labelled there).
 // Code origin: adapted from the sibling body cited below; the declarations follow the merged headers and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,10 +7,21 @@
 // Labels: in the header of this unit.
 // TES::AttachCell: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named above
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:16 resembles HasWater (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 resembles HasWater (found by the origin check after drafting; CC0-1.0)
 // Adapted bodies: TES::AttachCell, from src/f4staging/f4blk_1400f0000_f_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TES_1aabb0.h"
 
 #include "bscore/Unlock118990.h"
+
+namespace
+{
+// Tells whether the cell is marked as having water.
+inline bool HasWater(const TESObjectCELL& a_cell)
+{
+    return (a_cell.cellFlags >> TESObjectCELL::kHasWaterBit & 1) != 0;
+}
+}  // namespace
 
 // A cell that does not exist yet is made first. When the place of the grid is attached already, the cell only goes into
 // the buffer; otherwise it is put into the grid and its land is loaded.
@@ -61,7 +72,7 @@ void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX,
         cell->cellFlags &= ~TESObjectCELL::kHasWater;
     }
 
-    if (g_autoWaterEnabled20b3730 && cell->HasWater() && !cell->autoWaterLoaded) {
+    if (g_autoWaterEnabled20b3730 && HasWater(*cell) && !cell->autoWaterLoaded) {
         g_autoWater21a05e0->Function5210d0(cell, false);
         cell->autoWaterLoaded = true;
     }

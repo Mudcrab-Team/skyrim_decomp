@@ -5,7 +5,9 @@
 // TESDataHandler, TESDataHandler::CreateCellAt, GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLocation::LoadLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as merged units name it
 // BGSAutoWater, Function5210d0, g_dataHandler219ded8, g_emptyText1b58020, g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0, world, create, flag, location, message, minimum, land, cell, place, x, y: GUESS(low); names chosen here or in merged units
-// Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater, LoadLand, autoWaterLoaded, cellFlags, kHasWater, largeRefData, objRoot, AttachCell, BufferCell, cellX, cellY, formID, gridCells, gridX, gridY, worldSpace, unk12C: from bsmain/TES_1a02d0.h, labelled there
+// Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, LoadLand, autoWaterLoaded, cellFlags, kHasWater, kHasWaterBit, largeRefData, objRoot, AttachCell, BufferCell, cellX, cellY, formID, gridCells, gridX, gridY, worldSpace, unk12C: from bsmain/TES_1a02d0.h, labelled there
+// HasWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named as in the sibling, the lines stand in the .cpp
+// a_cell: GUESS(low)
 // IsCellAttached, Set, CellID, CellID::x, CellID::y: from skyrim_shared/world/GridCellArray_227190.h and skyrim_shared/forms/BGSLargeRefData_290b50.h in that order, labelled there
 // Function118990, Unlock118990: from bscore/Unlock118990.h, labelled there
 #pragma once
