@@ -4,7 +4,7 @@
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
-// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, shader, reader, record, level, extra, number: GUESS(low); locals
+// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, shader, reader, record, level, extra: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
 // Reads the record of a weapon: one sub-record after the other, each into the part of the form it belongs to.
