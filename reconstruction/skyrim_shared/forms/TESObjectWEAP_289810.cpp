@@ -260,7 +260,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 }
                 AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
                 char* path = static_cast<char*>(buffer.QPtr());
-                a_file->Function1cdf30(path);
+                a_file->ReadChunk(path);
                 unk1B8->unk00.SetModel(path);
             }
             break;
@@ -280,7 +280,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         case kEmbeddedNodeCode: {
             const std::uint32_t size = a_file->actualChunkSize;
             BSScrapArray<char> text(size);
-            a_file->Function1cdf30(text.data());
+            a_file->ReadChunk(text.data());
             embeddedNode = BSFixedString(text.data());
         }
         break;
