@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
+// Source exposure: mixed (community headers; the pinned image listing; and through TESObjectREFR_1d9d90.h, skyrim_shared/world/TESWorldSpace_30e510.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // TESObjectREFR::Function2e64f0, TESObjectREFR::GetCellWorldSpace: GUESS(low)
