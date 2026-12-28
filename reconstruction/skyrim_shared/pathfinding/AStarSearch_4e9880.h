@@ -1,11 +1,14 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; member names of the CrashLogger PDB through the second).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
 // AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
-// AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from AStarSearch_4eb4a0.h, labelled there
-// ParentSpaceNode, TeleportLink: from AStarSearch_4e5300.h; BSFastNavmeshEdgeHandle: from AStarSearch_4e8990.h; AStarNodeHeap, Allocate: from AStarNodeHeap_4e57f0.h; labelled there
-// GetAt: from bscore/BSTHashMap_4cb340.h; SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
+// AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
+// ParentSpaceNode, TeleportLink: from skyrim_shared/pathfinding/AStarSearch_4e5300.h, labelled there
+// BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there
+// AStarNodeHeap, Allocate: from skyrim_shared/pathfinding/AStarNodeHeap_4e57f0.h, labelled there
+// GetAt: from bscore/BSTHashMap_4cb340.h, labelled there
+// SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: AddNode, whose switch over the results is that of the sibling's AddStartNode (CC0-1.0)
 #pragma once
 
@@ -32,6 +35,7 @@ public:
     }
 
     // Makes a node with the given data in the heap.
+    // NOTE: original copies the data before it asks the heap for room, hence by value.
     static AStarNode<T, Link>* NewNode(AStarNodeHeap<T, Link, 512>& a_heap, T a_nodeData)
     {
         return ::new (a_heap.Allocate()) AStarNode<T, Link>(a_nodeData);

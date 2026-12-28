@@ -29,6 +29,7 @@ static_assert(sizeof(ParentSpaceNode) == 0x18, "ParentSpaceNode size");
 struct TeleportLink
 {
     // A link without a door yet; its place is the origin.
+    // NOTE: original leaves ref unset.
     TeleportLink() : teleportLocation(0.0f, 0.0f, 0.0f) {}
 
     TESObjectREFR* ref;               // 00
