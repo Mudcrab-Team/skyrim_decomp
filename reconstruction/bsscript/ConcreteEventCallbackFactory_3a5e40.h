@@ -1,6 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header; the sibling momusdigital/f4_decomp@ac7151ed).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_d_o2.cpp:286 resembles IEventCallback::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory, ConcreteEventCallbackFactory: EXE_RTTI
 // SceneResultsCallBack, SceneActionResultsCallBack, ScenePhaseResultsCallBack: EXE_RTTI; in the image each sits in an unnamed namespace of its own source file
 // Slot01, Slot02, Slot03, Slot04, a_out, a_storage: GUESS(low); virtual slots whose names are unknown
@@ -11,13 +17,6 @@
 // refCount, ptr, incoming, held, a_size: GUESS(low)
 // unk10, unk14: GUESS(low); the saved scene number and a second number, purposes unproven
 // MemoryManager: from the merged header bscore/MemoryManager.h, labelled there
-// Adapted bodies: none known. The origin check reports the short bodies below as similar to sibling lines.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (named by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (named by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (named by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (named by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (named by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_d_o2.cpp:286 resembles IEventCallback::operatornew (named by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -139,7 +138,7 @@ public:
 
     virtual ~SceneResultsCallBack();  // 00
     virtual void Slot01() override;   // 01; 0x3a5ce0
-    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3a5d10
+    virtual bool Slot02(BSStorage* a_storage) override;   // 02; 0x3a5d10
     virtual void Slot03() override;   // 03; 0x3a5d90
     virtual void Slot04() override;   // 04; 0x3a5da0
 
@@ -156,7 +155,7 @@ public:
 
     virtual ~SceneActionResultsCallBack();  // 00
     virtual void Slot01() override;         // 01; 0x3aca50
-    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3acab0
+    virtual bool Slot02(BSStorage* a_storage) override;         // 02; 0x3acab0
     virtual void Slot03() override;         // 03; 0x3acba0
     virtual void Slot04() override;         // 04; 0x3acbb0
 
@@ -174,7 +173,7 @@ public:
 
     virtual ~ScenePhaseResultsCallBack();  // 00
     virtual void Slot01() override;        // 01; 0x3ad770
-    virtual bool Slot02(BSStorage* a_storage) override; // 02; 0x3ad7b0
+    virtual bool Slot02(BSStorage* a_storage) override;        // 02; 0x3ad7b0
     virtual void Slot03() override;        // 03; 0x3ad8a0
     virtual void Slot04() override;        // 04; 0x3ad8b0
 
