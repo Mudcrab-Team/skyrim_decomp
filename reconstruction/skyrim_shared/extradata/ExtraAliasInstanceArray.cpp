@@ -11,3 +11,32 @@ std::uint32_t ExtraAliasInstanceArray::GetType() const
 {
     return 0x88;
 }
+// 0x187820 ExtraAliasInstanceArray::Function187820
+// CI hash: 0x187820 ?Function187820@ExtraAliasInstanceArray@@QEAAXPEBX@Z
+extern "C" void DeallocatorTarget15a743c(void* object, unsigned long long size);
+extern thread_local std::uint32_t g_tls768;
+namespace {
+struct TlsActiveScope {
+    std::uint32_t saved;
+    TlsActiveScope() : saved(g_tls768) { g_tls768 = 0x61; }
+    ~TlsActiveScope() { g_tls768 = saved; }
+};
+}
+void ExtraAliasInstanceArray::Function187820(const void* a_alias)
+{
+    TlsActiveScope tls;
+    BSWriteLockGuard guard(lock);
+    for (std::uint32_t i = 0; i < aliases.QSize(); ++i) {
+        void* const instance = aliases.QItems()[i];
+        if (reinterpret_cast<void**>(instance)[1] == a_alias) {
+            if (aliases.QSize() == 1) {
+                if (aliases.QBuffer()) aliases.iSize = 0;
+            } else {
+                aliases.MoveItems(aliases.QBuffer(), i, i + 1, aliases.QSize() - i - 1, sizeof(void*));
+                aliases.iSize -= 1;
+            }
+            DeallocatorTarget15a743c(instance, 0x18);
+            break;
+        }
+    }
+}

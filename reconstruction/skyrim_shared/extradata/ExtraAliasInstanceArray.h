@@ -5,10 +5,19 @@
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #pragma once
+#include <cstddef>
 #include <cstdint>
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bssystem/QueuedPromoteQuestTask_3e0a50.h"
 class ExtraAliasInstanceArray
 {
 public:
     virtual std::uint32_t GetType() const;
+    void Function187820(const void* a_alias);
+    void* next; // 08
+    BSTArray<void*> aliases; // 10
+    BSReadWriteLock lock; // 28
 };
+static_assert(offsetof(ExtraAliasInstanceArray, aliases) == 0x10, "aliases offset");
+static_assert(offsetof(ExtraAliasInstanceArray, lock) == 0x28, "lock offset");
