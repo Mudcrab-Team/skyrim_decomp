@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the texts are included.
 // SPDX-License-Identifier: CC0-1.0
 // HookedTextRange126e2d0, first, last, HookedTexts126e3c0, HookedTexts126e2d0, shortText, longText, unk000, second, third, DestroyAndFree126ff30, DestroyAndFree126fe60, a_flags: GUESS(low)
-// HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there; each heap block is one that the two destructors give back
+// HookAllocator1268750, HookAllocator1268750::destroy, HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there; each heap block is one that the two destructors give back
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,16 @@ struct HookedTexts126e3c0
 static_assert(offsetof(HookedTexts126e3c0, longText) == 0x50, "HookedTexts126e3c0::longText offset");
 static_assert(sizeof(HookedTexts126e3c0) == 0xC0, "HookedTexts126e3c0 size");
 
+// Like the general form, this accepts null.
+template <>
+template <>
+inline void HookAllocator1268750<HookedTexts126e3c0>::destroy<HookedTexts126e3c0>(HookedTexts126e3c0* a_object)
+{
+    if (a_object) {
+        a_object->DestroyAndFree126ff30(0);
+    }
+}
+
 // A record that ends in two texts; its larger part has members of its own.
 struct HookedTexts126e2d0
 {
@@ -35,6 +45,16 @@ struct HookedTexts126e2d0
 static_assert(offsetof(HookedTexts126e2d0, second) == 0x738, "HookedTexts126e2d0::second offset");
 static_assert(offsetof(HookedTexts126e2d0, third) == 0x7A0, "HookedTexts126e2d0::third offset");
 static_assert(sizeof(HookedTexts126e2d0) == 0x800, "HookedTexts126e2d0 size");
+
+// Like the general form, this accepts null.
+template <>
+template <>
+inline void HookAllocator1268750<HookedTexts126e2d0>::destroy<HookedTexts126e2d0>(HookedTexts126e2d0* a_object)
+{
+    if (a_object) {
+        a_object->DestroyAndFree126fe60(0);
+    }
+}
 
 // The elements that were constructed before a copy stopped half way.
 template <class T>
