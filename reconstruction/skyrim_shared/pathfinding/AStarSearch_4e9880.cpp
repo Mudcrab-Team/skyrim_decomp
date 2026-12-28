@@ -21,7 +21,7 @@
 // CI hash: 0x4ec220 ?AddStartNode@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@_KAEBUBSFastNavmeshTriLocation@@M@Z
 // 0x4ec400 AStarSearch<BSFastNavmeshTriLocation, void*, 3>::AddStartNode
 // CI hash: 0x4ec400 ?AddStartNode@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@_KAEBUBSFastNavmeshTriLocation@@MM@Z
-// Adapted bodies: AddNode, whose switch over the results follows the AddStartNode of momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Adapted bodies: AddNode from SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); its switch over the results follows AddStartNode in the cited pathsmootherpov.cpp
 #include "AStarSearch_4e9880.h"
 
 // The search between cells.

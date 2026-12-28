@@ -5,11 +5,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424fbb00.cpp:279 resembles AStarSearch::GetOrCreateAStarNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1263 resembles AStarSearch::AddNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140860000_a_f2_mnipoint3math-nipoint3ops.cpp:154 resembles AStarSearch::AddStartNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
-// GetOrCreateAStarNode, AddStartNode, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in AStarSearch_4eb4a0.h
+// CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in AStarSearch_4eb4a0.h
 // AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
-// AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, AddNode, Unlink, Insert, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
+// AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
 // ParentSpaceNode, TeleportLink, BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; AStarNodeHeap, Allocate: from AStarNodeHeap_4e57f0.h; GetAt: from bscore/BSTHashMap_4cb340.h; SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
-// Adapted bodies: AddNode, whose switch over the results follows the AddStartNode of momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Adapted bodies: AddNode from SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); its switch over the results follows AddStartNode in the cited pathsmootherpov.cpp
 #pragma once
 
 #include <new>
