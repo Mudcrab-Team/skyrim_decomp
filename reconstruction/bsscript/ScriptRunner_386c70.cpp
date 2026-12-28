@@ -9,7 +9,6 @@
 // index, object, function: GUESS(low)
 // ScriptRunner, Script3860e0, SCRIPT_OUTPUT, SCRIPT_REFERENCED_OBJECT, SCRIPT_FUNCTION3860e0, ScriptCompiler: from the included header, labelled there
 // a_script, a_expression, a_offset, a_lineSize, a_owner: GUESS(low); names chosen here
-// ScriptRunner::EndianNextLine: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named above
 #include "ScriptRunner_386c70.h"
 
 // Reads the next line of a script: the code, the object of a call and the size of the data that follow. Reports an
