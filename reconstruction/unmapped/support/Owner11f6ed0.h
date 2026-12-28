@@ -17,7 +17,7 @@ class Owner11f6ed0
 public:
     struct ObjectBase
     {
-        virtual ~ObjectBase();
+        virtual ~ObjectBase();  // declared only; this unit does not reconstruct it
 
         std::uint8_t unk08[0x20];  // 08
     };

@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426b0000_9_o2.cpp:213
 // Adapted bodies: InlineText1476d10::SetLength, from src/f4staging/f4blk_1426b0000_9_o2.cpp (0x1426b9350) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Labels: in the header of this unit.
+// InlineText1476d10::SetLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 #include "InlineText1476d10.h"
 
 #include <cstring>

@@ -56,5 +56,6 @@ inline BGSSaveLoadChangesMap* GetChangesMap_632000()
     return g_saveLoadGame3223e18->saveLoadChanges;
 }
 
-// Puts a reference that the save file has created or moved to another cell into the table of its new place. The first argument is not used.
+// Handles a reference that the save file has created or moved to another cell: a created one is made and handed to the
+// save-and-load object, a moved one is put into the table of its new place. The first argument is not used.
 void Function632000(void* unused, std::uint32_t id, FileTable* target);

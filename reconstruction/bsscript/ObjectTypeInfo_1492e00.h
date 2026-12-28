@@ -32,9 +32,10 @@
 // a_object, a_value, a_storage, a_saveLoad, a_unk, a_out, a_index, a_requireLinkedValid, a_stateName, a_policy, a_propertiesToInit, a_header, a_variableCount, a_memory, a_count, a_elementType, a_size, a_array, a_str, a_severity, a_buffer, a_attached: GUESS(low); parameters
 // ObjectTypeInfo::InitialValueInfo, ObjectTypeInfo::PropertyInfo, ObjectTypeInfo::GlobalFuncInfo, ObjectTypeInfo::MemberFuncInfo, ObjectTypeInfo::NamedStateInfo, InitialValueInfo::variableIndex, InitialValueInfo::initialValue, PropertyInfo::name, PropertyInfo::info, GlobalFuncInfo::func, MemberFuncInfo::func, NamedStateInfo::name, ObjectTypeInfo::GetInitialValueIter, ObjectTypeInfo::GetPropertyIter, ObjectTypeInfo::GetGlobalFuncIter, ObjectTypeInfo::GetMemberFuncIter, ObjectTypeInfo::GetNamedStateIter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NamedStateInfo::data, ObjectTypeInfo::FindNamedState: GUESS(low)
-// ObjectTypeInfo::FindUnlinkedFunction, UnlinkedFunctionNode, next, func, a_static, a_state, a_name: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names and shape from the file named in bsscript/ObjectTypeInfo_1495210.cpp
+// ObjectTypeInfo::FindUnlinkedFunction, next, func, a_static, a_state: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the file named in bsscript/ObjectTypeInfo_1495210.cpp
+// UnlinkedFunctionNode: GUESS(low); the sibling calls it FuncNode
 // Object::operator new, Object::operator delete: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there by its heap macro
-// Array::operator delete: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has a similar body
+// Array::operator delete: GUESS(low); written like that of Object
 #pragma once
 
 #include "bsscript/ErrorLogger_149a140.h"

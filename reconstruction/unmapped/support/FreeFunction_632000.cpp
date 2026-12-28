@@ -8,7 +8,8 @@
 // Adapted bodies: Function632000, from src/f4staging/f4blk_140cf0000_d_o2.cpp (0x140cfd350) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_632000.h"
 
-// Puts a reference that the save file has created or moved to another cell into the table of its new place. The first argument is not used.
+// Handles a reference that the save file has created or moved to another cell: a created one is made and handed to the
+// save-and-load object, a moved one is put into the table of its new place. The first argument is not used.
 void Function632000(void* unused, std::uint32_t id, FileTable* target)
 {
     BGSFormChanges changes = { BGSChangeFlags(0) };

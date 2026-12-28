@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_o2.cpp:9
 // Adapted bodies: VirtualMachine::SaveFunctionMessages, from src/f4staging/f4blk_142740000_9_o2.cpp (0x142749700) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Labels: in the header of this unit.
+// VirtualMachine::SaveFunctionMessages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 #include "VirtualMachine_14c1780.h"
 
 namespace BSScript

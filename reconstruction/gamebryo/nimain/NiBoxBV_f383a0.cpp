@@ -9,7 +9,7 @@
 #include "NiBoxBV_f383a0.h"
 
 // The box with the given extents, center and axes. The class gives each of them a default, so this is also the constructor
-// without arguments that Create calls.
+// without arguments that Create calls. It is defined here so that Create can expand it; this unit does not compare it by itself.
 inline NiBoxBV::NiBoxBV(const NiPoint3& a_extent, const NiPoint3& a_center, const NiPoint3& a_axisX, const NiPoint3& a_axisY,
     const NiPoint3& a_axisZ)
 {

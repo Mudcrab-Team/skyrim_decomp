@@ -5,6 +5,7 @@
 // 0x1aabb0 TES::AttachCell
 // CI hash: 0x1aabb0 ?AttachCell@TES@@QEAAXHHHH@Z
 // Labels: in the header of this unit.
+// TES::AttachCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
 // Adapted bodies: TES::AttachCell, from src/f4staging/f4blk_1400f0000_f_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TES_1aabb0.h"
