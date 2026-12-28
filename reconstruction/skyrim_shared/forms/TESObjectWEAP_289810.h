@@ -142,7 +142,8 @@ public:
 // The extra data of a critical hit, as a file holds it.
 struct CriticalFileData
 {
-    // Puts the numbers into the machine's order.
+    // Puts the damage and its factor into the machine's order.
+    // NOTE: original leaves the number of the spell as the file has it, also in a file of the other byte order.
     void SwapBytes()
     {
         ByteOrder::Swap(damage);
