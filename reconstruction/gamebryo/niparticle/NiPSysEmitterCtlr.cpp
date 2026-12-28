@@ -20,7 +20,7 @@ std::uint32_t NiPSysEmitterCtlr::GetInterpolatorCount() const
 void NiPSysEmitterCtlr::SaveBinary(NiStream& stream)
 {
     NiPSysModifierCtlr::SaveBinary(stream);
-    return stream.SaveLinkID(visibilityInterpolator);
+    return stream.SaveLinkID(visibilityInterpolator.held);
 }
 
 void NiPSysEmitterCtlr::Stop()
@@ -28,4 +28,15 @@ void NiPSysEmitterCtlr::Stop()
     unk74 = 0;
     scaledLastTime = -FLT_MAX;
     return NiTimeController::Stop();
+}
+
+// 0xf9ba70 NiPSysEmitterCtlr::NiPSysEmitterCtlr
+// CI hash: 0xf9ba70 ??0NiPSysEmitterCtlr@@QEAA@XZ
+NiPSysEmitterCtlr::NiPSysEmitterCtlr()
+    : visibilityInterpolator(nullptr), unknown68(nullptr), scaledLastTime(-FLT_MAX), unk74(0), unk78(0), state(nullptr)
+{
+    VolPtr keys = &state;
+    TailPair& r = *keys;
+    r.lo = nullptr;
+    r.hi = nullptr;
 }

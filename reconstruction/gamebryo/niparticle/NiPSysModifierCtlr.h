@@ -22,6 +22,9 @@ public:
 
 class NiInterpolator : public NiObject
 {
+public:
+    std::uint8_t unk00[8];  // GUESS(low); storage before the counted release
+    volatile long refCount;  // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long // 08: GUESS(low); the counted release the emitter ctor's cleanup walks
 };
 
 class NiStream
@@ -65,6 +68,7 @@ public:
 class NiPSysModifierCtlr : public NiSingleInterpController
 {
 public:
+    __declspec(noinline) NiPSysModifierCtlr();  // noinline: the derived ctor's first action is this base call, out of line in the pinned image
     virtual void* GetCtlrID() const;
     void SaveBinary(NiStream& stream) override;
     std::uint8_t padding[0x48];

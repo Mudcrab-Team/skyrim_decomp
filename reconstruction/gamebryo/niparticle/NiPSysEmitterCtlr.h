@@ -7,11 +7,46 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // NiPSysEmitterCtlr::SaveBinary, NiPSysEmitterCtlr::Stop: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // visibilityInterpolator, scaledLastTime: GUESS(low); after the visibility interpolator the stream links and the time Stop resets
+// 0xf9ba70 NiPSysEmitterCtlr::ctor: original from the pinned image listing; the tail key set is left empty through a saved address
 // padding58, padding68, unk74: GUESS(low); unrecovered members, unk74 cleared with the time on Stop
 #pragma once
 #include <cstdint>
 
 #include "NiPSysModifierCtlr.h"
+
+#include <intrin.h>
+
+// InterpolatorRef: GUESS(low); counted owner of the visibility interpolator, released when construction unwinds
+// refCount release: GUESS(low); decrements the shared count and deletes the last owner, the shape the ctor cleanup uses
+struct InterpolatorRef
+{
+    NiInterpolator* held;
+
+    InterpolatorRef(NiInterpolator* value = nullptr) : held(value) {}
+
+    ~InterpolatorRef()
+    {
+        // the count is shared between threads; the last owner deletes the box
+        if (held && _InterlockedExchangeAdd(&held->refCount, -1) == 1) {
+            delete held;
+        }
+    }
+};
+
+// TailPair, Assign, Clear: GUESS(low); name invented for the key-pair member the ctor leaves empty
+using VolPtr = struct TailPair* volatile;  // volatile: the address is kept in a stack home the EH state needs; see the ctor
+struct TailPair
+{
+    std::uint8_t* lo;
+    std::uint8_t* hi;
+    void Assign(const TailPair& src);
+    TailPair(const TailPair* src = nullptr)
+    {
+        if (src) {
+            Assign(*src);
+        }
+    }
+};
 
 // GetInterpolatorCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr
@@ -21,10 +56,16 @@ public:
     void SaveBinary(NiStream& stream) override;
     void Stop() override;
 
+    NiPSysEmitterCtlr();
+
 private:
     std::uint8_t padding58[0x8];
-    NiInterpolator* visibilityInterpolator;  // 60
-    std::uint8_t padding68[0x8];
+    InterpolatorRef visibilityInterpolator;  // 60
+    NiInterpolator* unknown68;  // 68
     float scaledLastTime;  // 70
     std::uint32_t unk74;   // 74
+    std::uint8_t unk78;  // 78
+    std::uint8_t unk79[7];
+    TailPair state;  // 80
 };
+
