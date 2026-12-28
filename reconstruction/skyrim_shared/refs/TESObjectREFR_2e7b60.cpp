@@ -16,7 +16,7 @@ void TESObjectREFR::Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count
     if (container) {
         InventoryChanges* changes = MakeInventoryChanges();
         changes->Function22b990(a_target, a_count, a_flag, a_flag2);
-        if (a_target->IsPersistent()) {
+        if (HasPersistentFlag(a_target)) {
             ObjectRefHandle handle;
             if ((refCount & BSHandleRefObject::kRefCountMask) == 0) {
                 handle = g_invalidHandle219e55c;
