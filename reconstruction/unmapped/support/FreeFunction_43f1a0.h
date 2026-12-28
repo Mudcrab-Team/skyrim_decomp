@@ -3,9 +3,9 @@
 // Code origin: adapted from the sibling decompilation, with the places and constants of the pinned image listing.
 // Function43f1a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // U5B50Updater_43f1a0, enabled, active, pending, pendingCount, lastUpdateTime, updater, source, skip, frameTime, budget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the address at the end of the class name is added here
-// UpdateSource_43f1a0, Function43f2b0, Function43f640, kFrameMilliseconds, g_budgetLimit20b0a68, g_updateStart31e7718, g_updateBudget31e7720: GUESS(low); names chosen here
+// UpdateSource_43f1a0, Function43f2b0, Function43f640, kFrameMilliseconds, g_budgetLimit20b0a68, g_updateStart31e7718, g_updateBudget31e7720, unk00, unk18, unk03, unk40, unk4C: GUESS(low); names chosen here
 // g_unk_323042c, g_secondsSinceLastFrame3275608, g_tickScale20ccad4, g_millisecondsPerTick20ccad8: GUESS(low); as main's units name them
-// unk00, unk18, unk03, unk40, unk4C: GUESS(low); names chosen here
+// Functionce43d0, Unlockce43d0: from bscore/Unlockce43d0.h, labelled there
 #pragma once
 
 #include <cstdint>

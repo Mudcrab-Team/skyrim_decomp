@@ -6,8 +6,7 @@
 // CI hash: 0x3ad7b0 ?Slot02@ScenePhaseResultsCallBack@@UEAA_NPEAVBSStorage@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405a0000_0_o2.cpp:822
 // Adapted bodies: ScenePhaseResultsCallBack::Slot02, from src/f4staging/f4blk_1405a0000_0_o2.cpp (0x1405a0ad0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// saved, index: GUESS(low)
-// a_storage: GUESS(low); names chosen here
+// Labels: in the header of this unit.
 #include "ScenePhaseResultsCallBack_3ad7b0.h"
 
 // Writes the callback: what its base writes, the form number at 10 as an index of three bytes, and the number at 14. Returns whether all of it was written.
@@ -21,6 +20,6 @@ bool ScenePhaseResultsCallBack::Slot02(BSStorage* a_storage)
     index.data3 = 0;
     index.SetNumericID(unk10);
 
-    return saved && a_storage->Write(sizeof(index), reinterpret_cast<const std::uint8_t*>(&index)) == BSStorageDefs::ErrorCode::kNone &&
+    return saved && a_storage->Write(sizeof(index), &index.data1) == BSStorageDefs::ErrorCode::kNone &&
            a_storage->WriteValue(unk14) == BSStorageDefs::ErrorCode::kNone;
 }

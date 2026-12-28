@@ -27,6 +27,8 @@
 // a_conditional, a_numProperties, a_arg3, a_objectPtr, a_wrapper, a_storage, a_rhs, a_stack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_results, a_unk, a_array, a_outFunction, a_type, a_exactClass, a_tasklet, a_elementType: GUESS(low); parameters
 // VirtualMachine::SaveFunctionMessages, a_storage: GUESS(low); names chosen here
+// BSStorage: from bscore/BSStorage.h, labelled there
+// AttachedScript::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "bsscript/LinkerProcessor_14de860.h"

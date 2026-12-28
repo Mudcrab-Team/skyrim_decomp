@@ -2,8 +2,9 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // NiString, NiString::INVALID_INDEX, NiString::NiString, NiString::FindOneOf, NiString::ToFloat, NiString::ToPoint3, m_kHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiString::~NiString, NiString::Release: GUESS(low); chosen here, some after similar names of the sibling
-// NiString::Header, NiString::Free: GUESS(low); names chosen here
+// NiString::Release: GUESS(low); chosen here, some after similar names of the sibling
+// NiString::Free: GUESS(low); names chosen here
+// NiString::~NiString, NiString::Header, NiString::CalcLength: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has similar bodies
 // found, index, header: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_text, a_set, a_value, a_point, a_length, handle, length: GUESS(low); names chosen here
 // Allocate, AllocateAndCopy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); bodies adapted from the file named in NiString_156ddb0.cpp
@@ -15,6 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_2_f4.cpp:35 resembles NiString::~NiString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:515 resembles NiString::Header (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiString::Function156de80: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in NiString_156de80.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:544 resembles NiString::CalcLength (found by the origin check after drafting; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -76,7 +78,7 @@ public:
     // Makes a buffer for a text of the given length, with one reference.
     static char* Allocate(std::size_t a_length);  // callee at 0x156e470
 
-    // Makes a buffer that holds a copy of the text and records its length; no buffer for no text. The image also has it as a function of its own, at 0x156e4f0.
+    // Makes a buffer that holds a copy of the text and records its length; no buffer for no text. The included header declares the same as the free function Function156e4f0.
     static char* AllocateAndCopy(const char* a_text)
     {
         if (!a_text) {

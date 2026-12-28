@@ -4,10 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc2f850 FindSeparatingNormalc2f850
 // CI hash: 0xc2f850 ?FindSeparatingNormalc2f850@@YAXAEBUCollisionInput_c2f850@@PEAXPEAUKeyCache_c980d0@@PEAUhkVector4@@@Z
-// Labels: FreeFunction_c2f850.h; shapeA, shapeB, finder, normal, motion: GUESS(low)
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3_gs_nogs_variant.cpp:372
 // Adapted bodies: FindSeparatingNormalc2f850
-// shapeA: GUESS(low); names chosen here
 #include "FreeFunction_c2f850.h"
 
 // Starts from the points kept in the cache and writes them back when the search has changed them. The result is the normal in

@@ -20,6 +20,7 @@
 // BGSSaveLoadChangesMap::SetChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadChangesMap::RemoveChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of AddChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595; the steps of SetChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248; the steps of RemoveChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868 (CC0-1.0)
+// BGSSaveLoadChangesMap::operator new: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has a similar body
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"

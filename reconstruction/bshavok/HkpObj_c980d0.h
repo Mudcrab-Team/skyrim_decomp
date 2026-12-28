@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
 // Entry_c980d0, unk00, key, unk0e, KeyCache_c980d0, keys, countA, countB, HkpObj_c980d0, BuildCache, FindClosestPoints, a_shapeA, a_shapeB, a_transform, a_normal, dims, dimA, dimB, unk10, cacheChanged, unk18, unk120, entriesA, unk60, entriesB: GUESS(low)
+// hkTransform, hkVector4: from bshavok/hkpCdBody_b3fce0.h, labelled there
+// hkpConvexShape: EXE_RTTI
 #pragma once
 
 #include <cstddef>

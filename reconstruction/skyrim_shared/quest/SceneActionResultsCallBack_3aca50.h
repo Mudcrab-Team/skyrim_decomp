@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SceneActionResultsCallBack, SceneActionResultsCallBack::Func1_14034E1B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // SceneActionResultsCallBack::unk08, SceneActionResultsCallBack::sceneId, SceneActionResultsCallBack::actionId, SceneActionResultsCallBack::Save, a_result, a_storage, scene, action: GUESS(low)
+// BSStorage: from bscore/BSStorage.h, labelled there
 #pragma once
 
 #include <cstddef>

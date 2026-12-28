@@ -5,7 +5,6 @@
 // Labels: in the header of this unit.
 // 0xf383a0 NiBoxBV::Create
 // CI hash: 0xf383a0 ?Create@NiBoxBV@@UEBAPEAVNiBoundingVolume@@XZ
-// a_extent, a_center, a_axisX, a_axisY, a_axisZ: GUESS(low); names chosen here
 // Adapted bodies: none.
 #include "NiBoxBV_f383a0.h"
 

@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations, sibling shape, the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations, sibling shape, CrashLogger PDB names, the pinned image listing and its RTTI).
 // Code origin: adapted from the cited sibling body; layout checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/Misc/GridCell.cpp:70
 // GridArray, GridCellArray: EXE_RTTI
 // GridArray, GridCellArray, DetachAll, KillAll, SetCenter, Shift, Detach, ClearItem, MoveItem, SwapItem, unk08, unk0C, length, cells, unk20, land3DAttached, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsCellAttached, sub_1401D5440: as in the merged GridCellArray_226c40.h and GridCellArray_227710.h, labelled there
+// GridCellArray::IsCellAttached: GUESS(low); as in the merged GridCellArray_226c40.h
+// GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // GridCellArray::Set: SIBLING(fo4-private@1b765c70, author-permission)
 #pragma once
 

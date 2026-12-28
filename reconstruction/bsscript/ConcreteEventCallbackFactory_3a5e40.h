@@ -17,6 +17,7 @@
 // refCount, ptr, incoming, held, a_size: GUESS(low)
 // unk10, unk14: GUESS(low); the saved scene number and a second number, purposes unproven
 // MemoryManager: from the merged header bscore/MemoryManager.h, labelled there
+// BSStorage: from bscore/BSStorage.h, labelled there
 #pragma once
 
 #include <cstddef>

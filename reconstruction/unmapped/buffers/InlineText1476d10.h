@@ -3,6 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: InlineText1476d10::SetLength.
 // InlineText1476d10, SetLength, HeapSize, kInlineCapacity, heapBegin, heapEnd, heapCapacityEnd, inlineText: GUESS(low); as in the merged InlineText12702c0.h of this folder
 // length, newLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// CheckedCopy1476f60, Copy: from unmapped/buffers/CheckedCopy1476f60.h, labelled there
+// InlineTextShared, Reserve1268070: from unmapped/buffers/InlineTextShared.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -6,13 +6,12 @@
 // CI hash: 0x3acab0 ?Save@SceneActionResultsCallBack@@UEAA_NAEAVBSStorage@@@Z
 // Labels: in the header of this unit.
 // Adapted bodies: none
-// a_storage: GUESS(low); names chosen here
 #include "SceneActionResultsCallBack_3acab0.h"
 
 // Writes the id of the scene in its three byte form and the id of the action, after the part every callback saves; true when all of it was written.
 bool SceneActionResultsCallBack::Save(BSStorage& a_storage)
 {
-    // The part of the base class; main declares it in a partial view of its own, with the storage as a number.
+    // The part of the base class; main declares it as a member of a class of its own, with the storage as a number.
     const bool saved = reinterpret_cast<Obj2fe870*>(this)->Function2fe870(reinterpret_cast<std::uint64_t>(&a_storage));
     BGSNumericIDIndex sceneIndex;
     sceneIndex.data1 = 0;

@@ -4,9 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Adapted bodies: Walker::Walker and Walker::operator++, from Cell2db8a0Iterator of this project's reconstruction of 0x2db8a0 (CC0-1.0).
 // BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted, Add: from bscore/BSScrapArray.h, labelled there
-// Owner11f6ed0, Function11f6ed0, ObjectBase, Object, unk08, unk2C, flag88, flag89: GUESS(low)
-// Slot, key, value, next, Set, unk00, capacity, unk08, slots, Walker, current, limit, Visit, output: GUESS(low)
-// a_value, a_set, a_atEnd, a_visit, found, slot: GUESS(low)
+// Owner11f6ed0, Function11f6ed0, ObjectBase, Object, unk08, unk2C, flag88, flag89, Slot, key, value, next, Set, unk00, capacity, slots, Walker, current, limit, Visit, output, a_value, a_set, a_atEnd, a_visit, found, slot, it, end: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>

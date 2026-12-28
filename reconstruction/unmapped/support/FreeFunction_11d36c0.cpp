@@ -6,7 +6,7 @@
 // CI hash: 0x11d36c0 ?Function11d36c0@@YA_NPEAVManager_11d36c0@@PEBUFactoryHolder_11d36c0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:302
 // Adapted bodies: Function11d36c0, from src/f4staging/f4blk_1424f0000_f_o2.cpp (0x1424ff380) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// guard, ok, item: GUESS(low); names chosen here
+// Labels: in the header of this unit.
 #include "FreeFunction_11d36c0.h"
 
 // Has the factory make a listener, adds it and tells it the state; returns whether there is a new listener.

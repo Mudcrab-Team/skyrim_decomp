@@ -6,9 +6,7 @@
 // CI hash: 0x386c70 ?EndianNextLine@ScriptRunner@@QEAA_NPEAVScript3860e0@@AEAW4SCRIPT_OUTPUT@@AEAIAEAHPEAPEAVTESObjectREFR@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_7_o2.cpp:183
 // Adapted bodies: ScriptRunner::EndianNextLine, from src/f4staging/f4blk_140550000_7_o2.cpp (0x140557340) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// index, object, function: GUESS(low)
-// ScriptRunner, Script3860e0, SCRIPT_OUTPUT, SCRIPT_REFERENCED_OBJECT, SCRIPT_FUNCTION3860e0, ScriptCompiler: from the included header, labelled there
-// a_script, a_expression, a_offset, a_lineSize, a_owner: GUESS(low); names chosen here
+// Labels: in the header of this unit.
 #include "ScriptRunner_386c70.h"
 
 // Reads the next line of a script: the code, the object of a call and the size of the data that follow. Reports an

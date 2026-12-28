@@ -3,8 +3,7 @@
 // Code origin: adapted from the sibling body cited in the .cpp; the declarations follow the included headers and the pinned image listing.
 // hkpShape, hkpCdBody, hkTransform, hkVector4, HkpObj_c980d0, KeyCache_c980d0: from the included headers, labelled there
 // hkpConvexShape: EXE_RTTI
-// ConvertKeysToVertices, radius, CollisionInput_c2f850, bodyA, bodyB, transform, FindSeparatingNormalc2f850, a_input, a_entry, a_cache, a_result, unk10: GUESS(low)
-// a_keys, a_count, a_vertices: GUESS(low); names chosen here
+// ConvertKeysToVertices, radius, CollisionInput_c2f850, bodyA, bodyB, transform, FindSeparatingNormalc2f850, a_input, a_entry, a_cache, a_result, unk10, a_keys, a_count, a_vertices, shapeA, shapeB, finder, normal, motion, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E: GUESS(low); names chosen here
 // BuildCache, Entry_c980d0, FindClosestPoints, cacheChanged, countA, countB, dimA, dimB, dims, entriesA, entriesB, keys: from bshavok/HkpObj_c980d0.h, labelled there
 // RotateDirection, quad, shape: from bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once
@@ -13,7 +12,7 @@
 #include "HkpObj_c980d0.h"
 #include "hkpCdBody_b3fce0.h"
 
-// A shape made of points with a radius around them. Partial view up to the slot that is called.
+// A shape made of points with a radius around them; the slots are declared up to the one that is called.
 class hkpConvexShape : public hkpShape
 {
 public:

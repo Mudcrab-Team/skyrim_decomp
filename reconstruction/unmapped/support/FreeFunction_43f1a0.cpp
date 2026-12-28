@@ -7,7 +7,6 @@
 // CI hash: 0x43f1a0 ?Function43f1a0@@YAXPEAUU5B50Updater_43f1a0@@PEAUUpdateSource_43f1a0@@_N@Z
 // Labels: in the header of this unit.
 // Adapted bodies: Function43f1a0, from src/f4staging/f4blk_140690000_5_f2.cpp (0x140695b50) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionce43d0, Unlockce43d0: from bscore/Unlockce43d0.h, labelled there
 #include "FreeFunction_43f1a0.h"
 
 #include "../../bscore/Unlockce43d0.h"

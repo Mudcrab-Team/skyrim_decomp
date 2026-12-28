@@ -1,34 +1,34 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing; through bsmain/TES_1a02d0.h, skyrim_shared/world/GridCellArray_227190.h: labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; CrashLogger PDB names; the pinned image listing; through bsmain/TES_1a02d0.h, skyrim_shared/world/GridCellArray_227190.h: labelled there).
 // Code origin: adapted from the sibling body cited in the .cpp; the declarations follow the merged headers named below and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TES, TESObjectCELL, TESObjectLAND, TESWorldSpace, GridCellArray: from the included headers, labelled there
-// BGSLocation, LoadLocation: GUESS(low); partial view, named as merged units name it
-// TESDataHandler, CreateCellAt: GUESS(low); partial view, named as merged units name it
-// BGSAutoWater, Function5210d0: GUESS(low); partial view, named as merged units name it
-// g_dataHandler219ded8, g_emptyText1b58020, g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0: GUESS(low); the first two are named as merged headers name them
-// world, create, flag: GUESS(low); names chosen here
-// Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater, LoadLand, autoWaterLoaded, cellFlags, kHasWater, largeRefData: from bsmain/TES_1a02d0.h, labelled there
-// IsCellAttached, Set, sub_1401D5440: from skyrim_shared/world/GridCellArray_227190.h, labelled there
+// TES, TESObjectCELL, TESObjectLAND, TESWorldSpace, GridCellArray, BGSLocation: from the included headers, labelled there
+// TESDataHandler: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESDataHandler::CreateCellAt, GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSLocation::LoadLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as merged units name it
+// BGSAutoWater, Function5210d0, g_dataHandler219ded8, g_emptyText1b58020, g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0, world, create, flag, location, message, minimum, land, cell, x, y: GUESS(low); names chosen here or in merged units
+// Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater, LoadLand, autoWaterLoaded, cellFlags, kHasWater, largeRefData, AttachCell, BufferCell, cellX, cellY, formID, gridCells, gridX, gridY, worldSpace, unk080, unk12C: from bsmain/TES_1a02d0.h, labelled there
+// IsCellAttached, Set: from skyrim_shared/world/GridCellArray_227190.h, labelled there
+// Function118990, Unlock118990: from bscore/Unlock118990.h, labelled there
 #pragma once
 
 #include "bsmain/TES_1a02d0.h"
 #include "skyrim_shared/world/GridCellArray_227190.h"
 
-// A place of the game's world. Partial view: only the member that is called here.
+// A place of the game's world; only the member that is called here.
 class BGSLocation
 {
 public:
     void LoadLocation();  // external: 0x29a0d0
 };
 
-// The owner of all forms. Partial view: only the member that is called here.
+// The owner of all forms; only the member that is called here.
 class TESDataHandler
 {
 public:
     TESObjectCELL* CreateCellAt(std::int32_t x, std::int32_t y, TESWorldSpace* world, bool create);  // external: 0x1bb4e0
 };
 
-// Makes the water of cells. Partial view: only the member that is called here.
+// Makes the water of cells; only the member that is called here.
 class BGSAutoWater
 {
 public:

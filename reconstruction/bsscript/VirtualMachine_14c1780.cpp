@@ -6,10 +6,7 @@
 // CI hash: 0x14c1780 ?SaveFunctionMessages@VirtualMachine@Internal@BSScript@@QEAA_NAEAVBSStorage@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_o2.cpp:9
 // Adapted bodies: VirtualMachine::SaveFunctionMessages, from src/f4staging/f4blk_142740000_9_o2.cpp (0x142749700) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// WriteFunctor_14c1780, pStorage, pInterface, bSuccess, functor: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the file named above, the address added here
-// Function14c39f0, Function14c37e0, kText_1b2b500, a_queue, a_functor: GUESS(low); names chosen here
-// BSScript, VirtualMachine, IVMSaveLoadInterface, BSStorage, funcMsgQueue, overflowFuncMsgs, uiWaitingFunctionMessages: from the included headers, labelled there
-// Internal, a_storage: GUESS(low); names chosen here
+// Labels: in the header of this unit.
 #include "VirtualMachine_14c1780.h"
 
 extern const char kText_1b2b500[];  // text at 0x1b2b500

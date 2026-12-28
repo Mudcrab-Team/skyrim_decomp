@@ -6,8 +6,7 @@
 // CI hash: 0x156de80 ?Function156de80@NiString@@QEAAAEAV1@PEAD@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_4_o2.cpp:352
 // Adapted bodies: NiString::Function156de80, from src/f4staging/f4blk_142970000_4_o2.cpp (0x142974a10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// NiString: from NiString_156cd80.h, labelled there
-// a_text: GUESS(low); names chosen here
+// Labels: in the header of this unit.
 #include "NiString_156de80.h"
 
 // Replaces the text by a copy of another one; the string's own text stays as it is.

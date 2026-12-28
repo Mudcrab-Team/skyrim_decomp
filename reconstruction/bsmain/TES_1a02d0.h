@@ -1,16 +1,17 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing; sibling lines of momusdigital/f3_decomp@f5bac1b5 named by the origin check).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // load, refresh, world, cell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadLand, FinishAttach, GetLand, GetExteriorWaterHeight, GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, SetFormID: from skyrim_shared/forms/TESForm_3f2180.h, labelled there
 // TESObjectCELL, TESWorldSpace, TES: as in the merged skyrim_shared/world/TESObjectCELL_68f2e0.h and bsmain/TES_1ab080.h, labelled there
-// TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded, TESObjectCELL::GetLocation, BGSLocation, BGSLargeRefData, TESWorldSpace::largeRefData, TES::gridCells, TES::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND, formID, GetMinimumHeight, a_height, CellState, kLoaded, kAttached, kHasWater, LoadCell, BufferCell: GUESS(low); names chosen here
-// Function2ac260, Function2c5c70, BGSLocation, GetLocation, GetCellX, GetCellY, autoWaterLoaded, BGSLargeRefData, largeRefData, gridCells, worldSpace: as in the merged headers of TESObjectLAND, TESObjectCELL, TESWorldSpace and TES, labelled there
-// Function291560, Function310930, AttachCell, HasWater, gridX, gridY, cellX, cellY: GUESS(low)
+// GridCellArray: from skyrim_shared/world/GridCellArray_227190.h, labelled there
+// Function2ac260, Function2c5c70, GetCellX, GetCellY, Function291560, Function310930, AttachCell, gridX, gridY, cellX, cellY: GUESS(low); names chosen here
+// TESObjectCELL::HasWater: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has similar lines
 // unk<offset>: GUESS(low); names chosen here
-// Adapted bodies: none known. The origin check reports TESObjectCELL::HasWater as similar to sibling lines; ours is a short form written from the listing.
+// The origin check reports TESObjectCELL::HasWater as similar to sibling lines; ours is a short form written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:16 resembles TESObjectCELL::HasWater; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 resembles TESObjectCELL::HasWater (named by the origin check; CC0-1.0)
 #pragma once
 
@@ -63,7 +64,7 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
 
-// The large references of a world. Partial view: the size is not known here.
+// The large references of a world; the size is not known here.
 class BGSLargeRefData
 {
 public:

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Adapted bodies: Walker::Walker and Walker::operator++, from Cell2db8a0Iterator of this project's reconstruction of 0x2db8a0 (CC0-1.0).
 // 0x11f6ed0 Owner11f6ed0::Function11f6ed0
-// it, end: GUESS(low)
+// Labels: in the header of this unit.
 // CI hash: 0x11f6ed0 ?Function11f6ed0@Owner11f6ed0@@SAIAEAUSet@1@AEAUVisit@1@@Z
 #include "Owner11f6ed0.h"
 

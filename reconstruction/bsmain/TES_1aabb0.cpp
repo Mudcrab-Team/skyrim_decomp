@@ -4,12 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1aabb0 TES::AttachCell
 // CI hash: 0x1aabb0 ?AttachCell@TES@@QEAAXHHHH@Z
-// Labels: TES_1aabb0.h; cell, location, formID, x, y, message, land, minimum: GUESS(low)
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
 // Adapted bodies: TES::AttachCell
-// gridX, gridY, cellX, cellY: GUESS(low); names chosen here
-// cell: GUESS(low); names chosen here
-// Function118990, Unlock118990: from bscore/Unlock118990.h, labelled there
 #include "TES_1aabb0.h"
 
 #include "bscore/Unlock118990.h"
