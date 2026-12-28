@@ -25,7 +25,8 @@
 // Record28dff0, Record288c30: STANDIN GUESS(low); two layouts of the weapon data in a file, declared again because TESObjectWEAP_28dff0.h and TESObjectWEAP_288a60.h have a TESObjectWEAP of their own and cannot be included. A member copied into a known member has its name
 // rangedUnk04, rangedUnk14, dataUnk1C, dataUnk37: GUESS(low); the record members that are copied into unk04 and unk14 of the ranged data and into unk1C and unk37 of the data
 // unk01, unk0D, unk0E, unk0F, unk10, Record28dff0::unk14, unk18, unk21, Record28dff0::unk28, unk4C, unk50, unk58, unk5C, unk64, unk68, unk6C, unk74, unk78, unk7C, unk84, unk88, unk8C: GUESS(low); record members whose meaning is unknown
-// GetNumProjectiles, Unk1B8::Unk1B8, Function28c040, Function28dff0, Function28dba0, a_number, a_file, a_data, a_record, a_size: GUESS(low)
+// GetNumProjectiles, Function28dff0, Function28dba0, a_file, a_data, a_record: GUESS(low)
+// TESObjectWEAP::Unk1B8::Unk1B8, TESObjectWEAP::Unk1B8::operator new, TESObjectWEAP::SetEffectShader, a_shader, a_size: GUESS(low)
 // g_default31a56a0, g_default207b160, g_default207b164, g_default207b168, g_default207b16c, g_default31a56a4, g_default207b170: GUESS(low); the values that need no ranged data of their own
 #pragma once
 
@@ -268,11 +269,10 @@ public:
 
     struct Unk1B8
     {
-        // The path is empty and no shader is set.
-        Unk1B8();  // callee at 0x28d970
+        Unk1B8();  // callee at 0x28d970, compared as TESObjectWEAP::ModelSlot
 
-        // The record lives on the engine heap.
-        static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
+        // Allocated from the engine's heap.
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         TESModel unk00;          // 00
         TESEffectShader* unk28;  // 28
@@ -297,8 +297,7 @@ public:
     // Reads the record of a weapon from the current part of a file.
     bool Load(TESFile* a_file) override;  // 06, compared: 0x289810
 
-    // Takes over the number of the effect shader that a record gives for the weapon.
-    void Function28c040(std::uint32_t a_number);  // callee at 0x28c040
+    void SetEffectShader(TESEffectShader* a_shader);  // compared: 0x28c040
 
     // The data of a weapon as an older file holds it.
     struct Record28dff0

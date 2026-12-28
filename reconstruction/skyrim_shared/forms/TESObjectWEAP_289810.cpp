@@ -4,7 +4,7 @@
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
-// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, reader, record, level: GUESS(low); locals
+// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, reader, record, level, extra: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
 // Reads the record of a weapon: one sub-record after the other, each into the part of the form it belongs to.
@@ -238,7 +238,8 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         break;
         case kEffectNumberCode:
             if (ReadNumber(a_file, number)) {
-                Function28c040(number);
+                // The number stands in for the shader until the forms of the file are linked.
+                SetEffectShader(reinterpret_cast<TESEffectShader*>(number));
             }
             break;
         case kExtraModelCode:
@@ -255,10 +256,12 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             break;
         case kExtraModelInfoCode: {
             AutoMemContext context(kFormContext);
-            if (!unk1B8) {
-                unk1B8 = new Unk1B8;
+            Unk1B8* extra = unk1B8;
+            if (!extra) {
+                extra = new Unk1B8;
+                unk1B8 = extra;
             }
-            LoadExtraModelChunk(&unk1B8->unk00, a_file);
+            LoadExtraModelChunk(&extra->unk00, a_file);
         }
         break;
         case kFirstPersonModelCode:
