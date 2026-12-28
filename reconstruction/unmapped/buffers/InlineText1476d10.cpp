@@ -26,7 +26,7 @@ void InlineText1476d10::SetLength(std::size_t newLength)
     } else if (newLength > length) {
         std::memset(inlineText + length, 0, newLength - length + 1);
     } else {
-        inlineText[newLength] = '\0';
+        inlineText[newLength] = 0;
     }
     length = newLength;
 }
