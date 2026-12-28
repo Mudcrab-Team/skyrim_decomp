@@ -23,8 +23,8 @@ struct Result_632000
     std::uint32_t   newLocationID;  // 08
     std::uint32_t   cellX;          // 0C
     std::uint32_t   cellY;          // 10
-    NiPoint3        location = { 0.0f, 0.0f, 0.0f };  // 14
-    NiPoint3        angle = { 0.0f, 0.0f, 0.0f };     // 20
+    NiPoint3        location;       // 14
+    NiPoint3        angle;          // 20
     std::uint8_t    flags;          // 2C
 };
 static_assert(sizeof(Result_632000) == 0x30, "Result_632000 size");
