@@ -11,7 +11,7 @@
 // AStarQueue: SYMBOLS(tesv-2013-map); laid out as in AStarQueue_4e6670.h, whose node type is one of its own, so the two headers cannot be included together
 // kBucketCount, maxFitness, buckets, nodeHeap, nodeMap, searchQueue, bestNodeSoFar, lastSearchedNode, startNode: GUESS(low); as in Pathing_4d98d0.h, which counts the eight bytes before the table to the map
 // AddNode: GUESS(low); as in skyrim/ai/combat/CombatNavmeshSearchT.h
-// AStarQueue::Insert, AStarNode::AStarNode, AStarNode::Unlink, unk040, Creator, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node: GUESS(low)
+// AStarQueue::Insert, AStarNode::AStarNode, AStarNode::Unlink, unk040, Creator, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node: GUESS(low); the bodies of Insert are those of unmapped/support/Obj4e97f0_4e97f0.cpp
 // AStarNodeHeap: from AStarNodeHeap_4e57f0.h; BSTHashMap: from bscore/BSTHashMap_4cb340.h; labelled there
 // BSFastNavmeshTriLocation, BSNavmeshInfo: EXE_RTTI STANDIN; the image names them as arguments of the search
 // Triangle, pNavmeshInfo, usTriangle, Location, AStarNode, fCost, fHeuristic, NodeData, ParentLink, iKey, pParentAStarNode, ppPrevNode, pNextNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -138,7 +138,7 @@ public:
     static constexpr std::uint32_t kBucketCount = 20;
 
     // Puts a node into the bucket of its fitness.
-    void Insert(AStarNode<T, Link>* a_node);  // callees at 0x4e5d80, 0x4e97f0 and 0x4ebfb0
+    void Insert(AStarNode<T, Link>* a_node);  // callees at 0x4e5d80, 0x4e97f0 and 0x4ebfb0, declared only
 
     float               maxFitness;             // 00
     AStarNode<T, Link>* buckets[kBucketCount];  // 08

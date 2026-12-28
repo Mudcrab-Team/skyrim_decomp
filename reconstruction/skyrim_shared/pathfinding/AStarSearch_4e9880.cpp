@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there).
-// Code origin: the templates are in AStarSearch_4e9880.h, where their origin is declared; this file only instantiates them.
+// Code origin: adapted from the cited body of momusdigital/fnv_decomp and corrected to the pinned image listing, in the templates of AStarSearch_4e9880.h; this file only instantiates them.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4e5e10 AStarSearch<ParentSpaceNode, TeleportLink, 1>::AddNode
 // CI hash: 0x4e5e10 ?AddNode@?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@QEAAPEAV?$AStarNode@UParentSpaceNode@@UTeleportLink@@@@_KAEBUParentSpaceNode@@MM@Z
@@ -20,7 +21,7 @@
 // CI hash: 0x4ec220 ?AddStartNode@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@_KAEBUBSFastNavmeshTriLocation@@M@Z
 // 0x4ec400 AStarSearch<BSFastNavmeshTriLocation, void*, 3>::AddStartNode
 // CI hash: 0x4ec400 ?AddStartNode@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@_KAEBUBSFastNavmeshTriLocation@@MM@Z
-// Adapted bodies: none here; those of the templates are listed in AStarSearch_4e9880.h
+// Adapted bodies: AddNode, whose switch over the results follows the AddStartNode of momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #include "AStarSearch_4e9880.h"
 
 // The search between cells.

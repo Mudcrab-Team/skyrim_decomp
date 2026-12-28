@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; member names of the CrashLogger PDB through the second).
-// Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled below.
+// Code origin: adapted from the cited body of momusdigital/fnv_decomp and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424fbb00.cpp:279 resembles AStarSearch::GetOrCreateAStarNode (found by the origin check; not opened, nothing was adapted from it; CC0-1.0)
@@ -9,7 +9,7 @@
 // AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
 // BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there
 // ParentSpaceNode, TeleportLink: from AStarSearch_4e5300.h; AStarNodeHeap, Allocate: from AStarNodeHeap_4e57f0.h; GetAt: from bscore/BSTHashMap_4cb340.h; SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
-// Adapted bodies: AddNode, whose switch over the results is that of the sibling's AddStartNode (CC0-1.0)
+// Adapted bodies: AddNode, whose switch over the results follows the AddStartNode of momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <new>
@@ -51,7 +51,7 @@ public:
 // Looks the key up. A known node is only touched when the new cost is lower: it leaves its list and takes the cost.
 template <class T, class Link, int N>
 template <class Creator>
-CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, float a_cost, const Creator& a_creator, Node*& a_node)
+inline CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, float a_cost, const Creator& a_creator, Node*& a_node)
 {
     if (nodeMap.GetAt(a_key, a_node)) {
         if (a_cost >= a_node->fCost) {
@@ -71,12 +71,13 @@ CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint6
 
 // Looks the key up; a new node is made in the heap of the search.
 template <class T, class Link, int N>
-CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, Node*& a_node)
+inline CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, Node*& a_node)
 {
     return GetOrCreateAStarNode(a_key, a_cost, AStarNodeCreator<T, Link>(nodeHeap, a_nodeData), a_node);
 }
 
 // Queues a new node. One that got a lower cost is given back without being queued again, as its caller sets the link.
+// The default answers like the third result, as in the body it follows.
 template <class T, class Link, int N>
 typename AStarSearch<T, Link, N>::Node* AStarSearch<T, Link, N>::AddNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, float a_heuristic)
 {
