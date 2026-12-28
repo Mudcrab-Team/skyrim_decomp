@@ -21,7 +21,7 @@ void TESObjectREFR::Function2f6180(NiAVObject* a_node, TESBoundObject* a_object,
             if (effect) {
                 TESEffectShader* shader = effect->data.enchantVisuals ? effect->data.enchantVisuals->data.effectShader : effect->data.enchantShader;
                 if (shader) {
-                    // guess: a duration of -1 means that the effect has no end, and the last argument says whether a node was named.
+                    // guess: a duration of -1 means that the effect has no end. With a node handed in it is an interface effect.
                     ApplyEffectShader(shader, -1.0f, nullptr, false, false, a_node, a_node != nullptr);
                 }
             }

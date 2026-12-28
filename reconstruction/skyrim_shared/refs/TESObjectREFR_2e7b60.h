@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing; and through TESObjectREFR_1d9d90.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// TESObjectREFR::Function2e7b60, InventoryChanges::Function22b990, ExtraDataList::Function161750, GetBaseContainer, g_invalidHandle219e55c, TESBoundAnimObject, a_target, a_count, a_flag, a_flag2: GUESS(low)
-// kPersistent, TESContainer, TESObjectCONT, TESActorBase, TESNPC, InventoryChanges, TESObjectREFR::MakeInventoryChanges, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function2e7b60, InventoryChanges::Function22b990, ExtraDataList::Function161750, GetBaseContainer, g_invalidHandle219e55c, a_target, a_count, a_flag, a_flag2: GUESS(low)
+// kPersistent, TESBoundAnimObject, TESContainer, TESObjectCONT, TESActorBase, TESNPC, InventoryChanges, TESObjectREFR::MakeInventoryChanges, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasPersistentFlag, a_form, unk00, unk20, FORMTYPE, a_object, a_out, a_ref, container, changes, handle: GUESS(low)
 // TESObjectREFR, ObjectRefHandle, TESBoundObject, extraList, objectReference, data: from skyrim_shared/refs/TESObjectREFR_1d9d90.h, labelled there
 // Adapted bodies: none known.
