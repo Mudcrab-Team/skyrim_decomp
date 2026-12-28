@@ -1,10 +1,9 @@
 // Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the headers that TESObjectWEAP_289810.h includes, labelled there; the pinned image listing).
-// Code origin: original, from the pinned image listing
+// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is read from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
-// Adapted bodies: none
-// TESObjectWEAP::Load: GUESS(low); the slot 6 name of TESForm in the community headers
+// Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
 // a_file, code, context, buffer, text, size, data, path, amount, slot, sound, reader, record, level, number: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
@@ -21,9 +20,9 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         switch (code) {
         case kEditorIDCode: {
             AutoMemContext context(kFormContext);
-            AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
+            AutoScrapBuffer buffer(a_file->GetChunkSize(), kScratchAlignment);
             char* text = static_cast<char*>(buffer.QPtr());
-            a_file->ReadData(text, kEditorIDTextLimit);
+            a_file->ReadData(text, kEditorIDReadLimit);
             SetFormEditorID(text);
         }
         break;
@@ -43,7 +42,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             LoadModelChunk(this, a_file);
             break;
         case kModelSwapCode: {
-            const std::uint32_t size = a_file->actualChunkSize;
+            const std::uint32_t size = a_file->GetChunkSize();
             AutoScrapBuffer buffer(size, kScratchAlignment);
             void* data = buffer.QPtr();
             a_file->ReadData(data, size);
@@ -84,15 +83,13 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         case kBlockMaterialCode:
             LoadFormNumber(a_file, altBlockMaterialType);
             break;
-        case kPickupSoundCode:
-        {
+        case kPickupSoundCode: {
             std::uint32_t sound = 0;
             ReadNumber(a_file, sound);
             FormIDStorage::Store(pickupSound, sound);
             break;
         }
-        case kPutdownSoundCode:
-        {
+        case kPutdownSoundCode: {
             std::uint32_t sound = 0;
             ReadNumber(a_file, sound);
             FormIDStorage::Store(putdownSound, sound);
@@ -133,7 +130,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 reader.ReadForm(record.unk28);
                 reader.Read(record.baseVATSToHitChance);
                 reader.Read(record.attackAnimation);
-                reader.Read(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
+                reader.Read(record.numProjectiles);
                 reader.Read(record.embeddedWeaponAV);
                 ReadFloat(reader, record.minRange);
                 ReadFloat(reader, record.maxRange);
@@ -176,7 +173,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 reader.ReadForm(record.unk18);
                 reader.Read(record.baseVATSToHitChance);
                 reader.Read(record.attackAnimation);
-                reader.Read(reinterpret_cast<std::uint8_t&>(record.numProjectiles));
+                reader.Read(record.numProjectiles);
                 reader.Read(record.embeddedWeaponAV);
                 ReadFloat(reader, record.minRange);
                 ReadFloat(reader, record.maxRange);
@@ -198,7 +195,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 ReadFloat(reader, record.staggerValue);
                 Function28dba0(a_file, weaponData, &record);
             }
-            // Only the eighteen skills stay; their numbers run from 6 to 23.
+            // Numbers 6 to 23 are the eighteen skills; anything else becomes none, -1.
             switch (weaponData.skill) {
             case 6:
             case 7:
@@ -223,24 +220,15 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 weaponData.skill = -1;
                 break;
             }
-            // Only the resistances, numbers 39 to 45, and "none" stay.
-            if (weaponData.resistance < 39 || weaponData.resistance > 45) {
-                if (weaponData.resistance != -1) {
-                    weaponData.resistance = -1;
-                }
+            // Numbers 39 to 45 are the resistances and -1 means none; anything else becomes none.
+            if (!((weaponData.resistance >= 39 && weaponData.resistance <= 45) || weaponData.resistance == -1)) {
+                weaponData.resistance = -1;
             }
         }
         break;
         case kCriticalDataCode: {
             CriticalFileData data;
-            if (a_file->isBigEndian && a_file->actualChunkSize < sizeof(data)) {
-                // NOTE: original also converts the values before it reads a sub-record that is shorter than the full layout
-                data.SwapBytes();
-            }
-            a_file->ReadData(&data, sizeof(data));
-            if (a_file->isBigEndian) {
-                data.SwapBytes();
-            }
+            ReadNumbers(a_file, data);
             criticalData.effect = data.effect;
             criticalData.prcntMult = data.prcntMult;
             criticalData.damage = data.damage;
@@ -253,12 +241,12 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             }
             break;
         case kExtraModelCode:
-            if (a_file->actualChunkSize != 0) {
+            if (a_file->GetChunkSize() != 0) {
                 AutoMemContext context(kFormContext);
                 if (!unk1B8) {
                     unk1B8 = new Unk1B8;
                 }
-                AutoScrapBuffer buffer(a_file->actualChunkSize, kScratchAlignment);
+                AutoScrapBuffer buffer(a_file->GetChunkSize(), kScratchAlignment);
                 char* path = static_cast<char*>(buffer.QPtr());
                 a_file->ReadChunk(path);
                 unk1B8->unk00.SetModel(path);
@@ -278,7 +266,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             }
             break;
         case kEmbeddedNodeCode: {
-            const std::uint32_t size = a_file->actualChunkSize;
+            const std::uint32_t size = a_file->GetChunkSize();
             BSScrapArray<char> text(size);
             a_file->ReadChunk(text.data());
             embeddedNode = BSFixedString(text.data());

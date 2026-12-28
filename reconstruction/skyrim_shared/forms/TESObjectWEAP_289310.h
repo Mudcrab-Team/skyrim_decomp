@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names and a sibling source location through the included shared headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; TESObjectWEAP::ClearData follows the merged unit for 0x289750; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; TESObjectWEAP::ClearData follows the merged unit for 0x289750, Record288c30 and Record28dff0 follow skyrim_shared/forms/TESObjectWEAP_288a60.h and TESObjectWEAP_28dff0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases and components: from TESForm_2636c0.h; BGSPreloadable, SOUND_LEVEL: from ConcreteFormFactory_264e60.h; AutoMemContext: from bscore/AutoMemContext.h; all labelled there
 // TESObjectWEAP: STANDIN EXE_RTTI; the table of its destructor and its bases. Declared again because no merged header has it on the form base of TESForm_2636c0.h
@@ -9,16 +9,24 @@
 // value, weight, icon, pickupSound, putdownSound, equipSlot, GetDefaultPath, GetEquipSlot, SetEquipSlot, a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formEnchanting, castingType, amountofEnchantment, GetCastingType, attackDamage, GetAttackDamage, blockBashImpactDataSet, altBlockMaterialType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectWEAP::RangedData, TESObjectWEAP::Data, TESObjectWEAP::CriticalData, TESObjectWEAP::Unk1B8, rangedData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the plain values are kept as raw bytes
+// TESObjectWEAP::RangedData, TESObjectWEAP::Data, TESObjectWEAP::CriticalData, TESObjectWEAP::Unk1B8, rangedData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumerations are kept as plain integers
 // TESObjectWEAP::Data::~Data: GUESS(low); the image frees the ranged data between two members, so its owner has a cleanup of its own
 // weaponData, criticalData, unk1B8, attackSound, attackSound2D, attackLoopSound, attackFailSound, idleSound, equipSound, unequipSound, impactDataSet, firstPersonModelObject, templateWeapon, embeddedNode, soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSEquipSlot, BGSImpactDataSet, BGSMaterialType, BGSSoundDescriptorForm, EnchantmentItem, TESEffectShader, TESObjectSTAT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
+// BGSEquipSlot, BGSImpactDataSet, BGSMaterialType, BGSSoundDescriptorForm, EnchantmentItem, SpellItem, TESEffectShader, TESFile, TESObjectSTAT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType: GUESS(low) STANDIN; the callee at 0x17eed0, declared again because the merged ClassTypeLeaf17eed0.h defines a BSFixedString of its own
 // kFormContext: GUESS(low); the memory context number the form code selects while it frees its data
 // context: GUESS(low)
 // TESObjectWEAP::Unk1B8::unk00, TESObjectWEAP::Unk1B8::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0A, unk0C, unk14, unk21C: GUESS(low); members and bytes whose use is not needed here
-// GetNumProjectiles, RangedData::sightFOV, unk04, firingRumbleLeftMotorStrength, firingRumbleRightMotorStrength, firingRumbleDuration, unk14, numProjectiles, Data and CriticalData members, Unk1B8::Unk1B8, Load, Function28c040, Record28dff0, Record288c30 and their members, Function28dff0, Function28dba0, the default values: GUESS(low); names as in the units of this directory for 0x288a60 and 0x28dff0 where those have them
+// unk0A, unk0C, TESEnchantableForm::unk14, unk21C: GUESS(low); members whose use is not needed here
+// sightFOV, firingRumbleLeftMotorStrength, firingRumbleRightMotorStrength, firingRumbleDuration, numProjectiles, RangedData::unk04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RangedData::unk14: GUESS(low); the community header has an integer rumble pattern here, the merged units of this directory a floating-point number
+// speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType, flags, Data::unk1C, Data::unk37, prcntMult, effect, damage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Record28dff0, Record288c30: STANDIN GUESS(low); two layouts of the weapon data in a file, declared again because TESObjectWEAP_28dff0.h and TESObjectWEAP_288a60.h have a TESObjectWEAP of their own and cannot be included. A member copied into a known member has its name
+// rangedUnk04, rangedUnk14, dataUnk1C, dataUnk37: GUESS(low); the record members that are copied into unk04 and unk14 of the ranged data and into unk1C and unk37 of the data
+// unk01, unk0D, unk0E, unk0F, unk10, Record28dff0::unk14, unk18, unk21, Record28dff0::unk28, unk4C, unk50, unk58, unk5C, unk64, unk68, unk6C, unk74, unk78, unk7C, unk84, unk88, unk8C: GUESS(low); record members whose meaning is unknown
+// GetNumProjectiles, Unk1B8::Unk1B8, Function28c040, Function28dff0, Function28dba0, a_number, a_file, a_data, a_record, a_size: GUESS(low)
+// g_default31a56a0, g_default207b160, g_default207b164, g_default207b168, g_default207b16c, g_default31a56a4, g_default207b170: GUESS(low); the values that need no ranged data of their own
 #pragma once
 
 #include <cstddef>
@@ -39,6 +47,7 @@ class TESObjectSTAT;
 
 constexpr std::uint32_t kFormContext = 0x65;
 
+// The values that a weapon without ranged data of its own has.
 extern float g_default31a56a0;
 extern float g_default207b160;
 extern float g_default207b164;
@@ -288,10 +297,10 @@ public:
     // Reads the record of a weapon from the current part of a file.
     bool Load(TESFile* a_file) override;  // 06, compared: 0x289810
 
-    // Takes over a number that a record gives for the weapon.
+    // Takes over the number of the effect shader that a record gives for the weapon.
     void Function28c040(std::uint32_t a_number);  // callee at 0x28c040
 
-    // The data of a weapon as an older file holds it, with the number of a form where the form's pointer goes.
+    // The data of a weapon as an older file holds it.
     struct Record28dff0
     {
         std::uint8_t animationType;            // 00
@@ -308,7 +317,7 @@ public:
         float sightFOV;                        // 1C
         std::uint8_t dataUnk37;                // 20
         std::uint8_t unk21[7];                 // 21
-        void* unk28;                           // 28
+        void* unk28;                           // 28; the number of a form while the file is read
         std::uint8_t baseVATSToHitChance;      // 30
         std::uint8_t attackAnimation;          // 31
         std::int8_t numProjectiles;            // 32
@@ -341,7 +350,7 @@ public:
     static_assert(offsetof(Record28dff0, resistance) == 0x80, "Record28dff0::resistance offset");
     static_assert(sizeof(Record28dff0) == 0x90, "Record28dff0 size");
 
-    // The data of a weapon as the current file version holds it; a record starts out with the default settings.
+    // The data of a weapon as a file of the current version holds it; it starts out with the default values.
     struct Record288c30
     {
         Record288c30() :
@@ -385,7 +394,7 @@ public:
         std::uint8_t dataUnk37;                // 0D
         std::uint8_t unk0E[2];                 // 0E
         float sightFOV;                        // 10
-        void* unk18;                           // 18
+        void* unk18;                           // 18; the number of a form while the file is read
         std::uint8_t baseVATSToHitChance;      // 20
         std::uint8_t attackAnimation;          // 21
         std::int8_t numProjectiles;            // 22
