@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and body from the sibling decompilation; through BSStringT_3bacf0.h: what that header names; the pinned image listing).
+// Source exposure: mixed (names and body from the sibling decompilation; through BSStringT_3bacf0.h, bscore/FreeFunction_ead250.h and unmapped/support/FreeFunction_ec0f70.h: what those headers name; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Join_ec0e50.
 // Join_ec0e50, apDirPathStart, apDirPathEnd, arsReturnPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; the address at the end of the name is added here
