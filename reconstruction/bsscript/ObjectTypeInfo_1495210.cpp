@@ -5,6 +5,7 @@
 // 0x1495210 BSScript::ObjectTypeInfo::FindUnlinkedFunction
 // CI hash: 0x1495210 ?FindUnlinkedFunction@ObjectTypeInfo@BSScript@@QEBAPEAVIFunction@2@_NAEBVBSFixedString@@1@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_7_o2.cpp:63
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_3_o2.cpp:1009 (ObjectTypeInfo::FindUnlinkedFunction again, there as an inline member with a null test; CC0-1.0)
 // Adapted bodies: ObjectTypeInfo::FindUnlinkedFunction, from src/f4staging/f4blk_1426f0000_7_o2.cpp (0x1426f7970) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Labels: in the header of this unit.
 #include "ObjectTypeInfo_1495210.h"
