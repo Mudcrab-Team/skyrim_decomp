@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; member names of the CrashLogger PDB through the second).
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; member names of the CrashLogger PDB through the second).
 // Code origin: adapted from the cited body of momusdigital/fnv_decomp and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
@@ -9,7 +9,7 @@
 // AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
 // AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there
 // ParentSpaceNode, TeleportLink, BSFastNavmeshEdgeHandle: from skyrim_shared/pathfinding/AStarSearch_4e5300.h and skyrim_shared/pathfinding/AStarSearch_4e8990.h, labelled there; AStarNodeHeap, Allocate: from AStarNodeHeap_4e57f0.h; GetAt: from bscore/BSTHashMap_4cb340.h; SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
-// Adapted bodies: AddNode from SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); its switch over the results follows AddStartNode in the cited pathsmootherpov.cpp
+// Adapted bodies: AddNode, whose switch over the results follows AddStartNode in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826 (CC0-1.0)
 #pragma once
 
 #include <new>
