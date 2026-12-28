@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; what is labelled there in the included bscore/BSSimpleList.h, bsscript/ScriptVariable_387520.h and skyrim_shared/refs/Hazard.h; fo4-private through the included string header; further sibling resemblances named in the header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies are named in the .cpp.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_7_o2.cpp:962 resembles SCRIPT_WORD::SCRIPT_WORD (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_7_o2.cpp:962 resembles SCRIPT_WORD::SCRIPT_WORD (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; ours follows the file named in the .cpp; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00aa0000_od_ob1_variant.cpp:8368 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:48139 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SCRIPT_FUNCTION, SCRIPT_PARAMETER, SCRIPT_REFERENCED_OBJECT, ScriptCompileData, ScriptCompiler, Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the merged units declare fewer members or none of the functions used here
@@ -11,13 +11,13 @@
 // strcpy_s, tolower: LIBRARY(C runtime)
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
-// ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class
-// lines, IsSeparator, IsReservedWord, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
+// ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class and for the commands only
+// lines, IsSeparator, IsReservedWord, ExpandExpression, SCRIPT_LINE::SetRemainder, kOpenBlockMarker, kLineHeadSize, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
 // g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_blockStart31dfc20, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
 // g_setParentheses183b6d0, g_missingSetExpression183b708, g_postfixError183b740, g_missingTo183b6a0, g_unknownVariable183b688, g_mismatchedParentheses183b758, g_mismatchedIf183b770, g_unknownFunction183b790, g_referenceRequired183b7b0, g_invalidReference183b7f0, g_scriptTooLong183b868: GUESS(low)
 // a_numParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
+// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_isBlockType, a_length, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
 // TESForm, TESObjectREFR: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/Hazard.h, labelled there
 // ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString, _stricmp: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
@@ -56,6 +56,12 @@ enum ScriptLineKind : std::uint32_t
     kUnknownOpcode = 0xFFFF,
 };
 
+// Keeps the place for the length of a block while the line that begins the block is compiled.
+constexpr std::uint32_t kOpenBlockMarker = 0x55555555;
+
+// The head that a line gets in front of its output: what the line does and the size of the output, two bytes each.
+constexpr std::uint32_t kLineHeadSize = 4;
+
 // A command of the script language: its names, its parameters and the functions that handle it.
 struct SCRIPT_FUNCTION
 {
@@ -83,6 +89,14 @@ struct SCRIPT_LINE
     {
         std::memset(line, 0, sizeof(line));
         std::memset(output, 0, sizeof(output));
+    }
+
+    // Takes over what another line has behind its offset, as a line of the same number that has not been compiled yet.
+    void SetRemainder(const SCRIPT_LINE& a_source)
+    {
+        strcpy_s(line, sizeof(line), a_source.line + a_source.offset);
+        outputSize = 0;
+        lineNumber = a_source.lineNumber;
     }
 
     std::uint32_t lineNumber;      // 000
@@ -226,6 +240,14 @@ public:
     int CountIfLines(ScriptCompileData* a_data, SCRIPT_LINE* a_start);  // callee at 0x34b8d0
     std::uint32_t ReplaceVariablesAndFunctions(ScriptCompileData* a_data, const SCRIPT_LINE* a_line, const char* a_input, char* a_output);  // callee at 0x34b9f0
 
+    // Writes out an expression with its variables and functions replaced, and how long the result is. Returns false when nothing
+    // is left of the expression.
+    bool ExpandExpression(ScriptCompileData* a_data, const SCRIPT_LINE* a_line, const char* a_input, char* a_output, std::uint32_t& a_length)
+    {
+        a_length = ReplaceVariablesAndFunctions(a_data, a_line, a_input, a_output);
+        return a_length != 0;
+    }
+
     // A variable needs a name that no form and no command has.
     static bool IsValidVariableName(const char* a_name)
     {
@@ -250,8 +272,8 @@ public:
         }
     }
 
-    // Counts the lines between begin and end; declarations of variables do not count. Reports an error and returns -1 when
-    // the block is not complete or another one starts inside it.
+    // Counts the lines between begin and end. Declarations of short, long and float variables do not count, those of references
+    // do. Reports an error and returns -1 when the block is not complete or another one starts inside it.
     int CountBlockLines(ScriptCompileData* a_data, const std::uint32_t& a_beginLine)
     {
         int count = 0;
@@ -289,9 +311,12 @@ public:
         return -1;
     }
 
-    // The command with this code, or null.
-    static SCRIPT_FUNCTION* GetFunction(std::int32_t a_code)
+    // The kind of block with this number or the command with this code, or null when no command has it.
+    static SCRIPT_FUNCTION* GetFunction(std::int32_t a_code, bool a_isBlockType)
     {
+        if (a_isBlockType) {
+            return &g_blockTypes20985e0[a_code];
+        }
         if (a_code >= 0x100 && a_code <= 0x2C0) {
             return &g_consoleCommands208d130[a_code - 0x100];
         }
@@ -302,6 +327,7 @@ public:
     }
 
     // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
-    // already. Reports an error and returns false when the line cannot be compiled.
+    // already. Returns false when the line cannot be compiled and reports why. Two cases fail without a message from here: an if
+    // or elseif without an expression, and parameters that the compile function of a command or of a kind of block refuses.
     bool CompileLine(Script* a_script, ScriptCompileData* a_data, SCRIPT_LINE* a_line);
 };

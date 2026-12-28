@@ -5,18 +5,20 @@
 // 0x34a4e0 ScriptCompiler::CompileLine
 // CI hash: 0x34a4e0 ?CompileLine@ScriptCompiler@@QEAA_NPEAVScript@@PEAVScriptCompileData@@PEAUSCRIPT_LINE@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_b_f4.cpp:14
-// Adapted bodies: ScriptCompiler::CompileLine, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines, from the merged bsscript/FreeFunction_34b7f0.cpp.
+// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines, from the merged bsscript/FreeFunction_34b7f0.cpp.
 #include "ScriptCompiler_34a4e0.h"
 
 #include <cstring>
 
+// From the C runtime library; declared by hand, as in the merged units.
 extern "C" __declspec(dllimport) int tolower(int a_character);
 
 // Where the output of the open block begins, or zero outside a block.
 static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
 
 // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
-// already. Reports an error and returns false when the line cannot be compiled.
+// already. Returns false when the line cannot be compiled and reports why. Two cases fail without a message from here: an if or
+// elseif without an expression, and parameters that the compile function of a command or of a kind of block refuses.
 bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SCRIPT_LINE* a_line)
 {
     SCRIPT_WORD word;
@@ -46,11 +48,10 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                 ScriptError(a_data, g_mismatchedBlock183b500);
                 return false;
             }
-            *reinterpret_cast<std::uint32_t*>(&a_line->output[a_line->outputSize]) = 0x55555555;
+            *reinterpret_cast<std::uint32_t*>(&a_line->output[a_line->outputSize]) = kOpenBlockMarker;
             g_blockStart31dfc20 = a_line->outputSize + a_data->outputOffset;
             a_line->outputSize += 4;
-            SCRIPT_FUNCTION* block = &g_blockTypes20985e0[i];
-            // NOTE: original tests the address of a table entry, which is never null.
+            SCRIPT_FUNCTION* block = GetFunction(i, true);
             if (block) {
                 if (block->referenceFunction && a_data->isQuestScript) {
                     ScriptError(a_data, g_questScriptBlock183b520);
@@ -61,10 +62,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     SCRIPT_FUNCTION::Compile_t* compile = block->compileFunction;
                     std::uint16_t               numParams = block->numParams;
                     SCRIPT_LINE                 line;
-                    strcpy_s(line.line, sizeof(line.line), a_line->line + a_line->offset);
-                    // NOTE: original sets the size to zero again, as the constructor has done.
-                    line.outputSize = 0;
-                    line.lineNumber = a_line->lineNumber;
+                    line.SetRemainder(*a_line);
                     if (!compile(numParams, params, &line, a_data)) {
                         return false;
                     }
@@ -82,9 +80,9 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
         break;
     case kEnd:
         if (g_blockStart31dfc20) {
-            // The place behind the marker holds where the block began; it gets the length of the block.
-            *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + 4]) =
-                a_data->outputOffset - *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + 4]);
+            // The place of the marker, behind the head of its line, holds where the block began; it gets the length of the block.
+            *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + kLineHeadSize]) =
+                a_data->outputOffset - *reinterpret_cast<std::uint32_t*>(&a_data->code[g_blockStart31dfc20 + kLineHeadSize]);
             g_blockStart31dfc20 = 0;
         } else {
             ScriptError(a_data, g_blockNotStored183b5b8);
@@ -159,10 +157,8 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     a_line->offset = position;
                 }
                 std::memset(buffer, 0, sizeof(buffer));
-                // NOTE: original sets the length to zero and assigns it at once.
                 std::uint32_t length = 0;
-                length = ReplaceVariablesAndFunctions(a_data, a_line, &a_line->line[position], buffer);
-                if (!length) {
+                if (!ExpandExpression(a_data, a_line, &a_line->line[position], buffer, length)) {
                     ScriptError(a_data, g_missingSetExpression183b708);
                     return false;
                 }
@@ -195,10 +191,8 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             ++position;
         }
         std::memset(buffer, 0, sizeof(buffer));
-        // NOTE: original sets the length to zero and assigns it at once.
         std::uint32_t length = 0;
-        length = ReplaceVariablesAndFunctions(a_data, a_line, &a_line->line[position], buffer);
-        if (!length) {
+        if (!ExpandExpression(a_data, a_line, &a_line->line[position], buffer, length)) {
             return false;
         }
         char* postfix = converter.InfixToPostfix(buffer, length);
@@ -235,7 +229,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
     case kReturn:
         break;
     default: {
-        SCRIPT_FUNCTION* function = GetFunction(a_line->expression);
+        SCRIPT_FUNCTION* function = GetFunction(a_line->expression, false);
         if (!function) {
             ScriptError(a_data, g_unknownFunction183b790, a_line->expression);
             return false;
