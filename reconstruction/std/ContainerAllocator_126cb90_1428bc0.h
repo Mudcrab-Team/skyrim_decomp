@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none; the compared body is the standard container's own member
 // ContainerAllocator_126cb90: GUESS(low); from the included header ContainerAllocator_126cb90.h, labelled there
-// vector, _Buy: GUESS(low); members of the standard vector template
+// vector: GUESS(low); the standard vector template
 #pragma once
 
 #include "ContainerAllocator_126cb90.h"

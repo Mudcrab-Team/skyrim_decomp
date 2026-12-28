@@ -7,8 +7,5 @@
 // Labels: in the header of this unit.
 #include "ContainerAllocator_126cb90_1428bc0.h"
 
-// noinline: the game has this member of the standard library out of line at 0x142ae80, and 0x1428bc0 calls it there.
-extern template bool std::vector<double, ContainerAllocator_126cb90<double>>::_Buy(std::size_t);  // callee at 0x142ae80
-
-// Assigns a vector of numbers to another.
-template std::vector<double, ContainerAllocator_126cb90<double>>& std::vector<double, ContainerAllocator_126cb90<double>>::operator=(const std::vector<double, ContainerAllocator_126cb90<double>>&);
+// The whole vector; the compared function assigns one vector of numbers to another.
+template class std::vector<double, ContainerAllocator_126cb90<double>>;
