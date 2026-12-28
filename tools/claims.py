@@ -318,7 +318,7 @@ def activity(api, repo, raw):
     when a bot closes them), and passive events such as mentions/labels/subscriptions do not renew the claim. For a
     merged owner PR, merged_at (not post-merge updated_at) counts."""
     owners = _claim_owners(raw)
-    updated = raw.get('created_at') if (raw.get('created_at') and owners) else raw.get('updated_at')
+    updated = raw.get('created_at') if (raw.get('comments') and raw.get('created_at') and owners) else raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
         return updated
