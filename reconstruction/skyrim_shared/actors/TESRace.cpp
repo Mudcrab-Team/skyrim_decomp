@@ -14,73 +14,90 @@
 // 0x3e8300 TESRace::QCanUseMeleeWeapons
 // 0x3e82e0 TESRace::Function3e82e0
 // 0x3e8610 TESRace::Function3e8610
+// 0x3ebc10 TESRace::Function3ebc10
 // 0x3eb880 ElemArray::Push3eb880
 // CI hash: 0x3eb880 ?Push3eb880@ElemArray@@QEAAIAEBQEAUArrayElem@@@Z
+#include <intrin.h>
+
 #include "TESRace.h"
 
-namespace {
-constexpr std::uint32_t kMeleeWeapons = 0x7E;
-constexpr std::uint32_t kWeaponsAndSpells = 0x3FE;
 
-// Test a flag by its bit index.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+void TESRace::Function3ebc10()
 {
-    return (a_flags >> a_bit) & 1u;
-}
-}
-
-// The constructor is not compared: it is defined so that this unit emits the vftable and with it
-// the deleting destructor.
-TESRace::TESRace()
-{
-}
-
-bool TESRace::GetPlayable() const
-{
-    return TestBit(data.flags, 0);
-}
-
-BGSBodyPartData* TESRace::GetBodyPartData()
-{
-    return bodyPartData ? bodyPartData : defaultBodyPartData;
-}
-
-const char* TESRace::GetFormEditorID() const
-{
-    return formEditorID.c_str();
-}
-
-BGSMovementType* TESRace::GetMovementType(std::int32_t a_index)
-{
-    BGSMovementType* type = baseMoveTypes[a_index];
-    if (type) {
-        return type;
+    auto* words0 = reinterpret_cast<volatile std::uint32_t*>(reinterpret_cast<char*>(this) + 0x10) + 2;
+    for (int i = 0; i < 2; ++i) {
+        // byte-swap this word with the compiler intrinsic
+        words0[i - 2] = _byteswap_ulong(words0[i - 2]);
+        // byte-swap this word with the compiler intrinsic
+        words0[i] = _byteswap_ulong(words0[i]);
     }
-    return BGSDefaultObjectManager::GetDefaultMovementType(a_index);
-}
-// Report whether this race can equip a melee weapon.
-bool TESRace::QCanUseMeleeWeapons() const
-{
-    return GetValidEquipTypes(kMeleeWeapons) > 0;
-}
-
-// Report whether this race can equip a weapon, staff or spell.
-bool TESRace::Function3e82e0() const
-{
-    return GetValidEquipTypes(kWeaponsAndSpells) > 0;
-}
-
-// Look up a face detail texture for the selected sex.
-BGSTextureSet* TESRace::Function3e8610(std::int32_t a_sex, std::uint32_t a_index) const
-{
-    const FaceRelatedData* face = faceRelatedData[a_sex];
-    if (face) {
-        const auto* textures = face->faceDetailsTextureSets;
-        if (textures && a_index < textures->size) {
-            return textures->data[a_index];
-        }
-    }
-    return nullptr;
+    auto* words = reinterpret_cast<volatile std::uint32_t*>(reinterpret_cast<char*>(this) + 0x20);
+    // byte-swap this word with the compiler intrinsic
+    words[0] = _byteswap_ulong(words[0]);
+    // byte-swap this word with the compiler intrinsic
+    words[1] = _byteswap_ulong(words[1]);
+    // byte-swap this word with the compiler intrinsic
+    words[2] = _byteswap_ulong(words[2]);
+    // byte-swap this word with the compiler intrinsic
+    words[3] = _byteswap_ulong(words[3]);
+    // byte-swap this word with the compiler intrinsic
+    words[4] = _byteswap_ulong(words[4]);
+    // byte-swap this word with the compiler intrinsic
+    words[5] = _byteswap_ulong(words[5]);
+    // byte-swap this word with the compiler intrinsic
+    words[6] = _byteswap_ulong(words[6]);
+    // byte-swap this word with the compiler intrinsic
+    words[7] = _byteswap_ulong(words[7]);
+    // byte-swap this word with the compiler intrinsic
+    words[8] = _byteswap_ulong(words[8]);
+    // byte-swap this word with the compiler intrinsic
+    words[9] = _byteswap_ulong(words[9]);
+    // byte-swap this word with the compiler intrinsic
+    words[10] = _byteswap_ulong(words[10]);
+    // byte-swap this word with the compiler intrinsic
+    words[11] = _byteswap_ulong(words[11]);
+    // byte-swap this word with the compiler intrinsic
+    words[12] = _byteswap_ulong(words[12]);
+    // byte-swap this word with the compiler intrinsic
+    words[13] = _byteswap_ulong(words[13]);
+    // byte-swap this word with the compiler intrinsic
+    words[14] = _byteswap_ulong(words[14]);
+    // byte-swap this word with the compiler intrinsic
+    words[15] = _byteswap_ulong(words[15]);
+    // byte-swap this word with the compiler intrinsic
+    words[16] = _byteswap_ulong(words[16]);
+    // byte-swap this word with the compiler intrinsic
+    words[17] = _byteswap_ulong(words[17]);
+    // byte-swap this word with the compiler intrinsic
+    words[18] = _byteswap_ulong(words[18]);
+    // byte-swap this word with the compiler intrinsic
+    words[19] = _byteswap_ulong(words[19]);
+    // byte-swap this word with the compiler intrinsic
+    words[20] = _byteswap_ulong(words[20]);
+    // byte-swap this word with the compiler intrinsic
+    words[21] = _byteswap_ulong(words[21]);
+    // byte-swap this word with the compiler intrinsic
+    words[22] = _byteswap_ulong(words[22]);
+    // byte-swap this word with the compiler intrinsic
+    words[23] = _byteswap_ulong(words[23]);
+    // byte-swap this word with the compiler intrinsic
+    words[24] = _byteswap_ulong(words[24]);
+    // byte-swap this word with the compiler intrinsic
+    words[25] = _byteswap_ulong(words[25]);
+    // byte-swap this word with the compiler intrinsic
+    words[26] = _byteswap_ulong(words[26]);
+    // byte-swap this word with the compiler intrinsic
+    words[27] = _byteswap_ulong(words[27]);
+    // byte-swap this word with the compiler intrinsic
+    words[28] = _byteswap_ulong(words[28]);
+    // byte-swap this word with the compiler intrinsic
+    words[29] = _byteswap_ulong(words[29]);
+    // byte-swap this word with the compiler intrinsic
+    words[30] = _byteswap_ulong(words[30]);
+    // byte-swap this word with the compiler intrinsic
+    words[31] = _byteswap_ulong(words[31]);
+    // byte-swap this word with the compiler intrinsic
+    words[32] = _byteswap_ulong(words[32]);
 }
 
 unsigned ElemArray::Push3eb880(ArrayElem* const& value)

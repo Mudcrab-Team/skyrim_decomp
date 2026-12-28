@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x28c330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "CallSlot helper, inlined vtable deref, uint8_t byte test, !result forms"
+      ],
+      "still_differs": "prologue home saves and register homes (230 vs 212 bytes)",
+      "suspected_cause": "compiler register allocation for out/result locals",
+      "best_similarity": 26.89,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
