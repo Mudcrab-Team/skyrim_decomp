@@ -14,7 +14,8 @@
 // LoadDescriptionChunk, LoadFullNameChunk, LoadModelChunk, LoadExtraModelChunk, LoadTextureSwapData, LoadTextureChunk, LoadMessageIconChunk, LoadDestructibleChunk: GUESS(low)
 // CriticalFileData, SwapBytes, SwapsBytes, OrderValue, ReadNumbers, ReadNumber, NextFloat, ReadFloat, LoadFormNumber: GUESS(low)
 // damage, prcntMult, flags, effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of CriticalData that the values go to
-// kWeaponFileType, kWeaponDataVersion: GUESS(low)
+// kWeaponFileType, kWeaponDataVersion, WeaponActorValue: GUESS(low)
+// kOneHanded, kTwoHanded, kArchery, kBlock, kSmithing, kHeavyArmor, kLightArmor, kPickpocket, kLockpicking, kSneak, kAlchemy, kSpeech, kAlteration, kConjuration, kDestruction, kIllusion, kRestoration, kEnchanting, kDamageResist, kResistDisease, kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of RE::ActorValue
 // kScriptDataCode, kEditorIDCode, kObjectBoundCode, kFullNameCode, kDescriptionCode, kFormDataCode, kWeaponDataCode, kModelCode, kModelInfoCode, kModelDataCode, kModelSoundCode, kModelSwapCode, kExtraModelCode, kExtraModelInfoCode: GUESS(low); the values are the four letters of the sub-record's name, first one lowest
 // kIconCode, kMessageIconCode, kEnchantmentCode, kSecondEnchantmentCode, kEnchantmentAmountCode, kSecondEnchantmentAmountCode, kEquipTypeCode, kBlockImpactCode, kBlockMaterialCode, kDestructibleCode, kSecondDestructibleCode, kKeywordCountCode, kCriticalDataCode, kEffectNumberCode: GUESS(low); the values are the four letters of the sub-record's name, first one lowest
 // kPickupSoundCode, kPutdownSoundCode, kFirstPersonModelCode, kEmbeddedNodeCode, kImpactDataSetCode, kAttackSoundCode, kAttackSound2DCode, kAttackFailSoundCode, kIdleSoundCode, kSoundLevelCode, kTemplateCode, kAttackLoopSoundCode, kUnequipSoundCode, kEquipSoundCode: GUESS(low); the values are the four letters of the sub-record's name, first one lowest
@@ -188,8 +189,38 @@ inline void ReadFloat(ChunkReader& a_reader, float& a_value)
     }
 }
 
-// Reads the values of the current sub-record at once; tells whether they were read. A sub-record that is too short leaves
-// the last ones as they were; turning them around first lets the second time undo it.
+// The actor values that the data of a weapon can name: the skill it uses and the resistance against it.
+namespace WeaponActorValue
+{
+    enum : std::int32_t
+    {
+        kNone = -1,
+        kOneHanded = 6,
+        kTwoHanded = 7,
+        kArchery = 8,
+        kBlock = 9,
+        kSmithing = 10,
+        kHeavyArmor = 11,
+        kLightArmor = 12,
+        kPickpocket = 13,
+        kLockpicking = 14,
+        kSneak = 15,
+        kAlchemy = 16,
+        kSpeech = 17,
+        kAlteration = 18,
+        kConjuration = 19,
+        kDestruction = 20,
+        kIllusion = 21,
+        kRestoration = 22,
+        kEnchanting = 23,
+        kDamageResist = 39,
+        kResistDisease = 45
+    };
+}
+
+// Reads the values of the current sub-record at once; tells whether they were read.
+// NOTE: original keeps the defaults of the values that a short sub-record leaves out. Where the bytes of a file are turned
+// around, it turns the defaults before the read as well, so that the turn after the read gives them back.
 template <class T>
 bool ReadNumbers(TESFile* a_file, T& a_numbers)
 {

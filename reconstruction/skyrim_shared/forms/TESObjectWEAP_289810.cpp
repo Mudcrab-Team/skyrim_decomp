@@ -196,34 +196,34 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 ReadFloat(reader, record.staggerValue);
                 Function28dba0(a_file, weaponData, &record);
             }
-            // Numbers 6 to 23 are the eighteen skills; anything else becomes none, -1.
+            // Only a skill stays; any other number becomes none.
             switch (weaponData.skill) {
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
+            case WeaponActorValue::kOneHanded:
+            case WeaponActorValue::kTwoHanded:
+            case WeaponActorValue::kArchery:
+            case WeaponActorValue::kBlock:
+            case WeaponActorValue::kSmithing:
+            case WeaponActorValue::kHeavyArmor:
+            case WeaponActorValue::kLightArmor:
+            case WeaponActorValue::kPickpocket:
+            case WeaponActorValue::kLockpicking:
+            case WeaponActorValue::kSneak:
+            case WeaponActorValue::kAlchemy:
+            case WeaponActorValue::kSpeech:
+            case WeaponActorValue::kAlteration:
+            case WeaponActorValue::kConjuration:
+            case WeaponActorValue::kDestruction:
+            case WeaponActorValue::kIllusion:
+            case WeaponActorValue::kRestoration:
+            case WeaponActorValue::kEnchanting:
                 break;
             default:
-                weaponData.skill = -1;
+                weaponData.skill = WeaponActorValue::kNone;
                 break;
             }
-            // Numbers 39 to 45 are the resistances and -1 means none; anything else becomes none.
-            if (!((weaponData.resistance >= 39 && weaponData.resistance <= 45) || weaponData.resistance == -1)) {
-                weaponData.resistance = -1;
+            // Only a resistance or none stays; any other number becomes none.
+            if (!((weaponData.resistance >= WeaponActorValue::kDamageResist && weaponData.resistance <= WeaponActorValue::kResistDisease) || weaponData.resistance == WeaponActorValue::kNone)) {
+                weaponData.resistance = WeaponActorValue::kNone;
             }
         }
         break;
