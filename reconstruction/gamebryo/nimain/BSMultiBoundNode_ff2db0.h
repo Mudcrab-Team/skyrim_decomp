@@ -4,10 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_8_f2.cpp:213
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSMultiBoundNode, BSMultiBound, multiBound, cullingMode, data, unk10, pad14, planes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundNode, BSMultiBound, multiBound, cullingMode, data, unk10, planes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::UpdateWorldBound, BSMultiBoundNode::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundShape, BSMBCullResult, kCullUntested, kCullVisible, kCullCulled, GetType, GetLength, CheckBound, WithinFrustum, CompletelyWithinFrustum, GetNiBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSCullingProcess, BSCullingProcess::cullMode: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCullingProcess::GetRTTI, NiCullingProcess::GetAsNiNode, NiCullingProcess::GetAsNiSwitchNode, NiCullingProcess::GetAsBSFadeNode, NiCullingProcess::GetAsBSMultiBoundNode, NiCullingProcess::GetAsBSGeometry, NiCullingProcess::GetAsNiTriStrips, NiCullingProcess::GetAsBSTriShape, NiCullingProcess::GetAsBSSegmentedTriShape, NiCullingProcess::GetAsBSSubIndexTriShape, NiCullingProcess::GetAsBSDynamicTriShape, NiCullingProcess::GetAsNiGeometry, NiCullingProcess::GetAsNiTriBasedGeom, NiCullingProcess::GetAsNiTriShape, NiCullingProcess::GetAsNiParticles, NiCullingProcess::GetAsBSLines, NiCullingProcess::GetAsBhkNiCollisionObject, NiCullingProcess::GetAsBhkBlendCollisionObject, NiCullingProcess::GetAsBhkAttachmentCollisionObject, NiCullingProcess::GetAsBhkRigidBody, NiCullingProcess::GetAsBhkLimitedHingeConstraint: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes, NiCullingProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_geometryRenderer331d7c0, GeometryRenderer331d7c0, GeometryRenderer331d7c0::Slot00..GeometryRenderer331d7c0::Slot22, GetFrameCount, lastFrame, unk08, unkB0, unk00, cullResult: GUESS(low)
 #pragma once
@@ -16,7 +17,27 @@
 #include "gamebryo/nimain/NiNode_ee24d0.h"
 #include "generated/crashlogger_pdb/types/BSCPCullingType.h"
 
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
 class BSMultiBound;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiGeometry;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkAttachmentCollisionObject;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 
 struct NiFrustumPlanes
 {
@@ -27,7 +48,28 @@ static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
 class NiCullingProcess
 {
 public:
-    virtual ~NiCullingProcess();  // 00
+    virtual const NiRTTI* GetRTTI() const;                                      // 00
+    virtual NiNode* GetAsNiNode();                                              // 01
+    virtual NiSwitchNode* GetAsNiSwitchNode();                                  // 02
+    virtual BSFadeNode* GetAsBSFadeNode();                                      // 03
+    virtual BSMultiBoundNode* GetAsBSMultiBoundNode();                          // 04
+    virtual BSGeometry* GetAsBSGeometry();                                      // 05
+    virtual NiTriStrips* GetAsNiTriStrips();                                    // 06
+    virtual BSTriShape* GetAsBSTriShape();                                      // 07
+    virtual BSSegmentedTriShape* GetAsBSSegmentedTriShape();                    // 08
+    virtual BSSubIndexTriShape* GetAsBSSubIndexTriShape();                      // 09
+    virtual BSDynamicTriShape* GetAsBSDynamicTriShape();                        // 0A
+    virtual NiGeometry* GetAsNiGeometry();                                      // 0B
+    virtual NiTriBasedGeom* GetAsNiTriBasedGeom();                              // 0C
+    virtual NiTriShape* GetAsNiTriShape();                                      // 0D
+    virtual NiParticles* GetAsNiParticles();                                    // 0E
+    virtual BSLines* GetAsBSLines();                                            // 0F
+    virtual bhkNiCollisionObject* GetAsBhkNiCollisionObject();                  // 10
+    virtual bhkBlendCollisionObject* GetAsBhkBlendCollisionObject();            // 11
+    virtual bhkAttachmentCollisionObject* GetAsBhkAttachmentCollisionObject();  // 12
+    virtual bhkRigidBody* GetAsBhkRigidBody();                                  // 13
+    virtual bhkLimitedHingeConstraint* GetAsBhkLimitedHingeConstraint();        // 14
+    virtual ~NiCullingProcess();                                                // 15
 
     std::uint8_t    unk08[0x34];  // 08
     NiFrustumPlanes planes;       // 3C
@@ -63,7 +105,6 @@ public:
     virtual void          GetNiBound(NiBound* a_bound) = 0;                            // 2B
 
     BSMBCullResult cullResult;  // 10
-    std::uint32_t  pad14;       // 14
 };
 static_assert(sizeof(BSMultiBoundShape) == 0x18, "BSMultiBoundShape size");
 
@@ -71,9 +112,9 @@ class BSMultiBound : public NiObject
 {
 public:
     std::uint32_t      unk10;  // 10
-    std::uint32_t      pad14;  // 14
     BSMultiBoundShape* data;   // 18
 };
+static_assert(offsetof(BSMultiBound, data) == 0x18, "BSMultiBound::data offset");
 static_assert(sizeof(BSMultiBound) == 0x20, "BSMultiBound size");
 
 // The renderer object as far as the slot that returns the current frame number; the merged views end earlier.

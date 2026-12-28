@@ -6,7 +6,7 @@
 // BSOcclusionPlane, BSOcclusionShape, NiPoint2, NiPoint3, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, entry, NiPoint2::x, NiPoint2::y, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, unrecovered0C, padF5, linkedPlanes: GUESS(low)
+// refCount, unrecovered0C, linkedPlanes: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -110,7 +110,6 @@ public:
     NiPoint3          corners[4];       // C0
     bool              edgeFlags[4];     // F0
     bool              twoSided;         // F4
-    std::uint8_t      padF5[3];         // F5
     BSOcclusionPlane* linkedPlanes[4];  // F8
 };
 static_assert(offsetof(BSOcclusionPlane, size) == 0x48, "BSOcclusionPlane::size offset");

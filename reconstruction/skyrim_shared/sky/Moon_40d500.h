@@ -3,7 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_6_o2.cpp:461
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Moon: EXE_RTTI
-// Moon::angleFadeStart, Moon::angleFadeEnd, Moon::angleShadowEarlyFade, Moon::speed, Moon::zOffset, Moon::size, Moon::moonNode, Moon::shadowNode, Moon::moonMesh, Moon::shadowMesh, Moon::stateTextures, Moon::updateMoonTexture, Moon::unkCC, Moon::unkD0, Moon::padD4, Moon::Phase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Moon::angleFadeStart, Moon::angleFadeEnd, Moon::angleShadowEarlyFade, Moon::speed, Moon::zOffset, Moon::size, Moon::moonNode, Moon::shadowNode, Moon::moonMesh, Moon::shadowMesh, Moon::stateTextures, Moon::updateMoonTexture, Moon::unkCC, Moon::unkD0, Moon::Phase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyObject, SkyObject::root, NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, NiNode, BSTriShape, BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the function touches
 // NiRefObject::refCount, NiRefObject::unk0C, NiPointer::ptr, BSString::data, BSString::size, BSString::Format_127190, kMoonMemoryContext, kTexturePath1868800, kNew186881c, kWaningCrescent1868820, kWaxingCrescent1868828, kWaningQuarter1868830, kWaxingQuarter1868840, kWaningGibbous1868850, kWaxingGibbous1868860, kFull186886c: GUESS(low)
 // a_name, a_angleFadeStart, a_angleFadeEnd, a_angleShadowEarlyFade, a_speed, a_zOffset, a_size: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
@@ -130,7 +130,6 @@ public:
     std::uint32_t         updateMoonTexture;      // C8
     float                 unkCC;                  // CC
     float                 unkD0;                  // D0
-    std::uint32_t         padD4;                  // D4
 };
 static_assert(sizeof(Moon) == 0xD8, "Moon size");
 static_assert(offsetof(Moon, stateTextures) == 0x30, "Moon::stateTextures offset");

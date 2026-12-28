@@ -7,9 +7,10 @@
 // g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_controlMap31a5690, g_menuControls31dfd78, MenuEventHandler::refCount: GUESS(low)
 // MenuEventHandler::unk0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuEventHandler, IMenu: EXE_RTTI
+// MenuEventHandler::CanProcess, MenuEventHandler::ProcessMotionGesture, MenuEventHandler::ProcessSixaxis, MenuEventHandler::ProcessKinect, MenuEventHandler::ProcessThumbstick, MenuEventHandler::ProcessMouseMove, MenuEventHandler::ProcessButton: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMenu::uiMovie, IMenu::menuFlags, IMenu::inputContext, IMenu::depthPriority, IMenu::fxDelegate, MenuEventHandler::registered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu::ProcessMessage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// the slots, the pads and the placeholder members with an offset in the name: GUESS(low)
+// the slots and the placeholder members with an offset in the name: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -125,10 +126,12 @@ public:
     MenuEventHandler() : refCount(0), registered(false), unk0D(false) {}
     virtual ~MenuEventHandler();                       // 00
     virtual bool CanProcess(void* a_event) = 0;        // 01
-    virtual bool ProcessKinect(void* a_event);         // 02
-    virtual bool ProcessThumbstick(void* a_event);     // 03
-    virtual bool ProcessMouseMove(void* a_event);      // 04
-    virtual bool ProcessButton(void* a_event);         // 05
+    virtual bool ProcessMotionGesture(void* a_event);  // 02
+    virtual bool ProcessSixaxis(void* a_event);        // 03
+    virtual bool ProcessKinect(void* a_event);         // 04
+    virtual bool ProcessThumbstick(void* a_event);     // 05
+    virtual bool ProcessMouseMove(void* a_event);      // 06
+    virtual bool ProcessButton(void* a_event);         // 07
 
     std::uint32_t refCount;    // 08
     bool          registered;  // 0C

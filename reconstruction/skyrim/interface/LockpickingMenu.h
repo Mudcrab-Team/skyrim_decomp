@@ -55,8 +55,8 @@ public:
 class LockpickingMenu : public IMenu
 {
 public:
-    void RotateLockpick(float a_angleDelta);  // compared: 0x94fad0
-    void RotateLock(float a_angleDelta);      // compared: 0x94ffd0
+    void RotateLockpick(float a_angleDelta);  // callee at 0x94fad0, declared only
+    void RotateLock(float a_angleDelta);      // callee at 0x94ffd0, declared only
     bool CheckForLockpickingCrime();          // compared: 0x950420
 
     void RotateLockpickModel(float a_angle);  // callee at 0x94fd40, declared only

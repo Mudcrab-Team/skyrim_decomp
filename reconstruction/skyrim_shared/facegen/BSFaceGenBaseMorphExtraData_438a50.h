@@ -5,9 +5,9 @@
 // BSFaceGenBaseMorphExtraData, NiExtraData, BSDynamicTriShape, BSGeometry: EXE_RTTI
 // BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData, BSGeometry::AsDynamicTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiRefObject, NiRefObject::_refCount, NiExtraData::name, BSFixedString, BSFixedString::_data, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TriFileData, TriFileData::extraVertices, VertexArray, VertexArray::data, VertexArray::capacity, VertexArray::size, VertexArray::Data, VertexArray::pad14: GUESS(low)
+// TriFileData, TriFileData::extraVertices, VertexArray, VertexArray::data, VertexArray::capacity, VertexArray::size, VertexArray::Data: GUESS(low)
 // BSDynamicTriShape::LockDynamicData, BSDynamicTriShape::UnlockDynamicData, UnpackVertices_1018b60, g_baseMorphDataName31e76a8: GUESS(low)
-// BSGeometry::Slot01 to BSGeometry::Slot0B, BSGeometry::unk08, BSGeometry::vertexCount, NiRefObject::pad0C, TriFileData::unk00, a_name, a_vertices, a_out, a_count: GUESS(low)
+// BSGeometry::Slot01 to BSGeometry::Slot0B, BSGeometry::unk08, BSGeometry::vertexCount, TriFileData::unk00, a_name, a_vertices, a_out, a_count: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSFaceGenBaseMorphExtraData::AllocateVertices, a_mesh, a_data, CompactingStoreAccessor, CompactingStoreAccessor::block, CompactingStoreAccessor::unk08: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
@@ -31,7 +31,7 @@ struct NiPoint3
 {
     NiPoint3() : x(0.0F), y(0.0F), z(0.0F) {}
 
-    static void* operator new[](std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+    static void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     float x;  // 00
     float y;  // 04
@@ -45,8 +45,8 @@ public:
     virtual ~NiRefObject();  // 00
 
     std::uint32_t _refCount;  // 08
-    std::uint32_t pad0C;      // 0C
 };
+static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiExtraData : public NiRefObject
 {
@@ -112,8 +112,8 @@ struct VertexArray
     NiPoint3*     data;      // 00
     std::uint64_t capacity;  // 08
     std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
 };
+static_assert(sizeof(VertexArray) == 0x18, "VertexArray size");
 
 // Partial view of a loaded morph file: only the vertices it adds to the mesh.
 struct TriFileData
