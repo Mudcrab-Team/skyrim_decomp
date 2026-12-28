@@ -60,6 +60,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     ScriptError(a_data, g_questScriptBlock183b520);
                     return false;
                 }
+                // These two locals are named after the members they copy, which the header labels.
                 SCRIPT_PARAMETER* params = block->params;
                 if (params) {
                     SCRIPT_FUNCTION::Compile_t* compile = block->compileFunction;
