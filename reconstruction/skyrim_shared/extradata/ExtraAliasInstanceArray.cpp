@@ -13,8 +13,6 @@ std::uint32_t ExtraAliasInstanceArray::GetType() const
 }
 // 0x187820 ExtraAliasInstanceArray::Function187820
 // CI hash: 0x187820 ?Function187820@ExtraAliasInstanceArray@@QEAAXPEBX@Z
-extern "C" void DeallocatorTarget15a743c(void* object, unsigned long long size);
-extern thread_local std::uint32_t g_tls768;
 namespace {
 struct TlsActiveScope {
     std::uint32_t saved;

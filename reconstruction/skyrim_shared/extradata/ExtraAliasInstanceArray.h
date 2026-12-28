@@ -29,5 +29,7 @@ public:
     BSTArray<BGSRefAliasInstanceData*> aliases; // 10
     BSReadWriteLock lock; // 28
 };
+extern thread_local std::uint32_t g_tls768;
+extern "C" void DeallocatorTarget15a743c(void* object, unsigned long long size);
 static_assert(offsetof(ExtraAliasInstanceArray, aliases) == 0x10, "aliases offset");
 static_assert(offsetof(ExtraAliasInstanceArray, lock) == 0x28, "lock offset");
