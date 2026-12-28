@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling lines the origin check names, not opened; symbol files, sibling sources and the run-time type information through the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h, skyrim_shared/world/TESWorldSpace_30e510.h and skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the short members named under Adapted bodies follow merged units.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; through the header of this unit, the Fallout 4 sibling, as the label lines there say; symbol files, sibling sources and the run-time type information through the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h, skyrim_shared/world/TESWorldSpace_30e510.h and skyrim_shared/world/TESObjectCELL_2dfa60.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the short members of the header follow merged units and, for one allocator, the sibling named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x311270 TESWorldSpace::AddToSkyCell
