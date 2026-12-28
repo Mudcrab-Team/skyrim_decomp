@@ -30,7 +30,7 @@ orig = unit.read_text(encoding='utf-8')
 out = PRIVATE / 'sweeps' / rva
 out.mkdir(parents=True, exist_ok=True)
 
-SETTINGS = [None, 'o2-os', 'o2-fpfast', 'msvc-19.16.27054-o2-noeh', 'o2-os-noeh', 'o2-fpfast-noeh']
+SETTINGS = [None, 'o2-os', 'o2-fpfast', 'o2-fpstrict', 'msvc-19.16.27054-o2-noeh', 'o2-os-noeh', 'o2-fpfast-noeh', 'o2-fpstrict-noeh']
 doctor = subprocess.run([sys.executable, 'tools/contrib.py', '--json', 'doctor'], capture_output=True, text=True).stdout
 if re.search(r'cl 19\.00\.23918 at', doctor):
     SETTINGS += ['msvc-19.00.23918-o2', 'msvc-19.00.23918-o2-fpfast', 'msvc-19.00.23918-o2-noeh',

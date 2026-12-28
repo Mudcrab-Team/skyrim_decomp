@@ -145,6 +145,78 @@
         }
       ]
     },
+    "reconstruction/recipes/o2-fpstrict.json": {
+      "accept_also": [
+        {
+          "id": "noeh",
+          "recipe": "reconstruction/recipes/o2-fpstrict-noeh.json",
+          "remove": [
+            "/EHsc"
+          ],
+          "add": [],
+          "requires": "target-no-eh-frame"
+        },
+        {
+          "id": "gs",
+          "recipe": "reconstruction/recipes/o2-fpstrict-gs.json",
+          "remove": [
+            "/GS-"
+          ],
+          "add": [
+            "/GS"
+          ],
+          "requires": "target-gs-handler"
+        }
+      ]
+    },
+    "reconstruction/recipes/o2-fpstrict-reconstruction.json": {
+      "accept_also": [
+        {
+          "id": "noeh",
+          "recipe": "reconstruction/recipes/o2-fpstrict-noeh-reconstruction.json",
+          "remove": [
+            "/EHsc"
+          ],
+          "add": [],
+          "requires": "target-no-eh-frame"
+        },
+        {
+          "id": "gs",
+          "recipe": "reconstruction/recipes/o2-fpstrict-gs-reconstruction.json",
+          "remove": [
+            "/GS-"
+          ],
+          "add": [
+            "/GS"
+          ],
+          "requires": "target-gs-handler"
+        }
+      ]
+    },
+    "reconstruction/recipes/o2-fpstrict-root-includes.json": {
+      "accept_also": [
+        {
+          "id": "noeh",
+          "recipe": "reconstruction/recipes/o2-fpstrict-noeh-root-includes.json",
+          "remove": [
+            "/EHsc"
+          ],
+          "add": [],
+          "requires": "target-no-eh-frame"
+        },
+        {
+          "id": "gs",
+          "recipe": "reconstruction/recipes/o2-fpstrict-gs-root-includes.json",
+          "remove": [
+            "/GS-"
+          ],
+          "add": [
+            "/GS"
+          ],
+          "requires": "target-gs-handler"
+        }
+      ]
+    },
     "reconstruction/recipes/o2-os.json": {
       "accept_also": [
         {

@@ -46,7 +46,7 @@ GENERATED = {
     'noeh': dict(remove=['/EHsc'], add=[], suffix='noeh', requires='target-no-eh-frame'),
     'gs': dict(remove=['/GS-'], add=['/GS'], suffix='gs', requires='target-gs-handler'),
 }
-BASES = ('msvc-19.16.27054-o2', 'o2-fpfast', 'o2-os', 'msvc-19.00.23918-o2', 'msvc-19.00.23918-o2-fpfast')
+BASES = ('msvc-19.16.27054-o2', 'o2-fpfast', 'o2-fpstrict', 'o2-os', 'msvc-19.00.23918-o2', 'msvc-19.00.23918-o2-fpfast')
 VARIANTS = ('', '-reconstruction', '-root-includes')
 
 
