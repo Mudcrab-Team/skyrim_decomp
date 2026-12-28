@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; the pinned image listing; through bscore/Unlock118990.h: labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from the included headers; CrashLogger PDB names; the pinned image listing; through bscore/Unlock118990.h: labelled there).
 // Code origin: adapted from the sibling body cited below; the declarations follow the merged headers and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

@@ -2,8 +2,7 @@
 // Code origin: adapted from the sibling body cited in the .cpp; the declarations follow the merged headers named below and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TES, TESObjectCELL, TESObjectLAND, TESWorldSpace, GridCellArray, BGSLocation: from the included headers, labelled there
-// TESDataHandler: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESDataHandler::CreateCellAt, GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESDataHandler, TESDataHandler::CreateCellAt, GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLocation::LoadLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as merged units name it
 // BGSAutoWater, Function5210d0, g_dataHandler219ded8, g_emptyText1b58020, g_autoWater21a05e0, g_autoWaterEnabled20b3730, kText_17f40d0, world, create, flag, location, message, minimum, land, cell, x, y: GUESS(low); names chosen here or in merged units
 // Function291560, Function2ac260, Function2c5c70, Function310930, GetCellX, GetCellY, GetExteriorWaterHeight, GetLand, GetLocation, GetMinimumHeight, GetOrCreateCell, HasWater, LoadLand, autoWaterLoaded, cellFlags, kHasWater, largeRefData, AttachCell, BufferCell, cellX, cellY, formID, gridCells, gridX, gridY, worldSpace, unk080, unk12C: from bsmain/TES_1a02d0.h, labelled there

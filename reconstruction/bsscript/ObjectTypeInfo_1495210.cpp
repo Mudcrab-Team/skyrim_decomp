@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; bsscript/ObjectTypeInfo_1492e00.h; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; bsscript/ObjectTypeInfo_1492e00.h; the executable's run-time type information; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObjectTypeInfo::FindUnlinkedFunction.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
