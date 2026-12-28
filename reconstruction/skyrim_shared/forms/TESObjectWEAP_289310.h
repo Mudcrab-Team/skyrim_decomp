@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names and a sibling source location through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; TESObjectWEAP::ClearData follows the merged unit for 0x289750, Record288c30 and Record28dff0 follow skyrim_shared/forms/TESObjectWEAP_288a60.h and TESObjectWEAP_28dff0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// The form bases and components: from TESForm_2636c0.h; BGSPreloadable, SOUND_LEVEL: from ConcreteFormFactory_264e60.h; AutoMemContext: from bscore/AutoMemContext.h; all labelled there
+// The form bases and components: from TESForm_2636c0.h; BGSPreloadable, SOUND_LEVEL: from ConcreteFormFactory_264e60.h; AutoMemContext: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h; all labelled there
 // TESObjectWEAP: STANDIN EXE_RTTI; the table of its destructor and its bases. Declared again because no merged header has it on the form base of TESForm_2636c0.h
 // TESObjectWEAP::~TESObjectWEAP: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESEnchantableForm, TESAttackDamageForm, BGSBlockBashData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has them on that base
