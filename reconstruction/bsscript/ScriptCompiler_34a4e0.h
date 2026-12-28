@@ -13,7 +13,7 @@
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
 // ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class and for the commands only
-// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, SCRIPT_LINE::SetRemainder: GUESS(low); bodies adapted from the sibling that the .cpp names
+// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, SCRIPT_LINE::SetRemainder: GUESS(low); the names are ours, the bodies are among the adapted ones that the .cpp lists
 // lines, IsReservedWord, kOpenBlockMarker, kLineHeadSize, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
 // g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
