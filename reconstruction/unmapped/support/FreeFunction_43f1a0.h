@@ -8,6 +8,7 @@
 // Functionce43d0, Unlockce43d0: from bscore/Unlockce43d0.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 // Main has no class for the updater or its source.
@@ -31,7 +32,7 @@ struct U5B50Updater_43f1a0
     std::uint32_t unk4C[12];       // 4C
     float         lastUpdateTime;  // 7C, how long the last update took, in milliseconds
 };
-static_assert(sizeof(U5B50Updater_43f1a0) == 0x80, "U5B50Updater_43f1a0 size");
+static_assert(offsetof(U5B50Updater_43f1a0, lastUpdateTime) == 0x7C, "U5B50Updater_43f1a0::lastUpdateTime offset");
 
 extern float         g_budgetLimit20b0a68;          // the most milliseconds an update may take
 extern float         g_tickScale20ccad4;            // timer ticks in a millisecond

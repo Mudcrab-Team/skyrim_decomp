@@ -10,7 +10,7 @@
 #include "FreeFunction_c2f850.h"
 
 // Starts from the points kept in the cache and writes them back when the search has changed them. The result is the normal in
-// world space with the distance between the two surfaces, radii taken off, as its fourth part.
+// world space with the distance between the two surfaces, radii taken off, as its fourth part. a_entry is not used.
 void FindSeparatingNormalc2f850(const CollisionInput_c2f850& a_input, void* a_entry, KeyCache_c980d0* a_cache, hkVector4* a_result)
 {
     const hkpConvexShape* shapeA = static_cast<const hkpConvexShape*>(a_input.bodyA->shape);

@@ -4,11 +4,8 @@
 // NiString, NiString::INVALID_INDEX, NiString::NiString, NiString::FindOneOf, NiString::ToFloat, NiString::ToPoint3, m_kHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiString::~NiString, NiString::Release: GUESS(low); chosen here, some after similar names of the sibling
 // NiString::Header, NiString::Free: GUESS(low); names chosen here
-// NiString::CalcLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name
 // found, index, header: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_text, a_set, a_value, a_point, a_length, handle, length: GUESS(low); names chosen here
-// Allocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name
-// AllocateAndCopy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted, together with operator=, from src/f4staging/f4blk_142970000_4_o2.cpp
+// a_text, a_set, a_value, a_point: GUESS(low); names chosen here
 // g_name1b4b3a0, g_name1b4b3a4: GUESS(low); names chosen here
 // StringHeader_156e570, Function156e4f0, Function156e570, Unlockeaca30: from the included headers, labelled there
 // NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
@@ -16,8 +13,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_f2.cpp:61 (the class around ToPoint3)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_2_f4.cpp:35 resembles NiString::~NiString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:515 resembles NiString::Header (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiString::Function156de80: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in NiString_156de80.cpp
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:544 resembles NiString::CalcLength (found by the origin check after drafting; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -75,39 +70,6 @@ public:
             a_text = nullptr;
         }
     }
-
-    // Makes a buffer for a text of the given length.
-    static char* Allocate(std::size_t a_length);  // callee at 0x156e470
-
-    // Makes a buffer that holds a copy of the text and records its length; no buffer for no text. The included header declares the same as the free function Function156e4f0.
-    static char* AllocateAndCopy(const char* a_text)
-    {
-        if (!a_text) {
-            return nullptr;
-        }
-        const std::size_t length = std::strlen(a_text);
-        char*             handle = Allocate(length);
-        if (!handle) {
-            return nullptr;
-        }
-        std::memcpy(handle, a_text, length + 1);
-        Header(handle)->length = length;
-        return handle;
-    }
-
-    // Records the length of the text in front of it.
-    void CalcLength()
-    {
-        if (m_kHandle) {
-            Header(m_kHandle)->length = std::strlen(m_kHandle);
-        }
-    }
-
-    // Replaces the text by a copy of another one.
-    NiString& operator=(const char* a_text);  // compared: 0x156ddb0
-
-    // The same for a text that the caller may write to.
-    NiString& Function156de80(char* a_text);  // compared: 0x156de80
 
     // The position of the first character that is also in the set.
     std::uint32_t FindOneOf(const char* a_set) const

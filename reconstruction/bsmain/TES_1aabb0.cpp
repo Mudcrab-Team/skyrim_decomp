@@ -44,7 +44,7 @@ void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX,
     Unlock118990::Function118990(message, sizeof(message), kText_17f40d0, g_emptyText1b58020, x, y, formID);
 
     gridCells->Set(gridX, gridY, cell);
-    gridCells->sub_1401D5440(unk080, gridX, gridY);
+    gridCells->sub_1401D5440(objRoot, gridX, gridY);
 
     TESObjectLAND* land = cell->GetLand();
     land->LoadLand(true, true);
