@@ -4,13 +4,13 @@
 // Adapted bodies: TESWorldSpace::GetPersistentCell and TESWorldSpace::AddToPersistentCell from reconstruction/skyrim_shared/world/TESWorldSpace_310830.cpp; ScriptEventSourceHolder::SendLocationChange from reconstruction/unmapped/support/TESWorldSpace_311510.h; TESObjectCELL::operator new from src/f4global/f4g_140492560.cpp:145 of momusdigital/f4_decomp@ac7151ed, CC0-1.0; no other.
 // TESActorLocationChangeEvent, actor, oldLoc, newLoc, BSTEventSource, ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder, BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// SendLocationChange, AsActor, locationChange, unk000, a_actor, a_oldLoc, a_newLoc, kCellContext, a_size, cell, event, holder: GUESS(low)
+// SendLocationChange, AsActor, locationChange, unk000, a_actor, a_oldLoc, a_newLoc, kCellContext, a_size, cell, event, holder, a_reference, context: GUESS(low)
 // a_event, Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened; nothing was adapted from it; CC0-1.0)
-// TESObjectCELL::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body of src/f4global/f4g_140492560.cpp:145
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140492560.cpp:145
+// TESObjectCELL::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); its body is the one of the line above
 // AutoMemContext, MemoryManager, Allocate, Instance, IsTemporary, ActorCharacter, Actor, TESWorldSpace, AddCell, GetSkyCell, AddToSkyCell, GetPersistentCell, AddToPersistentCell, persistentCell, TESObjectCELL, AttachReference, CreateCellData, Function2bb150, GetWorldSpace, RemoveReference, TESObjectREFR, BGSLocation, GetCurrentLocation, GetSaveParentCell, Function290e50, Function2e7310, AddChange, IsPersistent, GetStartingWorldOrCell, SetStartingPlace, NiPointer, FormType: from bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_180a90.h, skyrim_shared/forms/TESBoundObject_2ffd70.h, skyrim_shared/world/TESWorldSpace_30e510.h, skyrim_shared/world/TESObjectCELL_2dfa60.h, skyrim_shared/refs/TESObjectREFR_180a90.h, skyrim_shared/forms/TESForm_180a90.h, skyrim_shared/extradata/ExtraDataList_2dfa60.h, skyrim_shared/refs/BSPointerHandle_2e7400.h, the headers these include, labelled there
 // formType: from skyrim_shared/forms/TESForm_180a90.h, labelled there
-// a_reference, context: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
