@@ -175,6 +175,7 @@ struct hkgpConvexHullImpl
 
         // An edge is a triangle address with its side number in the low bits.
         std::uintptr_t uid() const { return reinterpret_cast<std::uintptr_t>(m_triangle) + m_index; }
+        // Compare both the face and its side number.
         bool operator!=(const Edge& a_other) const { return uid() != a_other.uid(); }
         // Return the first vertex along this edge.
         Vertex* start() const { return m_triangle->m_vertices[m_index]; }

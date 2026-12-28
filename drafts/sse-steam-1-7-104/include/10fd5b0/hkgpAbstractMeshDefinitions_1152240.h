@@ -8,7 +8,7 @@
 // hkgpMeshBase, Vertex: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hkVector4f: declared in hkMatrix3f_aab170.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141980000_2_f4_mhkdisablemathconstructors.cpp:43 (pool slot) and :133 (list assignment)
-// Adapted bodies: List::Item::operator= from that sibling (CC0-1.0).
+// Adapted bodies: PoolAllocator::Allocate from f4blk_141940000_a_f4_mhkdisablemathconstructors.cpp:266 and List::Item::operator= from f4blk_141980000_2_f4_mhkdisablemathconstructors.cpp:133 (momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 #pragma once
 
 #include <cstddef>
