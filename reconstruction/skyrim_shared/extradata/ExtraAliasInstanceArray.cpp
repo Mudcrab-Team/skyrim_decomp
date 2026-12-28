@@ -27,12 +27,12 @@ void ExtraAliasInstanceArray::Function187820(const void* a_alias)
     TlsActiveScope tls;
     BSWriteLockGuard guard(lock);
     for (std::uint32_t i = 0; i < aliases.QSize(); ++i) {
-        void* const instance = aliases.QItems()[i];
-        if (reinterpret_cast<void**>(instance)[1] == a_alias) {
+        BGSRefAliasInstanceData* const instance = aliases.QItems()[i];
+        if (instance->alias == a_alias) {
             if (aliases.QSize() == 1) {
                 if (aliases.QBuffer()) aliases.iSize = 0;
             } else {
-                aliases.MoveItems(aliases.QBuffer(), i, i + 1, aliases.QSize() - i - 1, sizeof(void*));
+                aliases.MoveItems(aliases.QBuffer(), i, i + 1, aliases.QSize() - i - 1, sizeof(BGSRefAliasInstanceData*));
                 aliases.iSize -= 1;
             }
             DeallocatorTarget15a743c(instance, 0x18);
