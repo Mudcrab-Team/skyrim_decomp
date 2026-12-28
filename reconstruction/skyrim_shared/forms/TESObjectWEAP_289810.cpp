@@ -4,7 +4,7 @@
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
-// a_file, code, context, buffer, text, size, data, path, amount, slot, sound, reader, record, level: GUESS(low); locals
+// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, reader, record, level: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
 // Reads the record of a weapon: one sub-record after the other, each into the part of the form it belongs to.
@@ -44,9 +44,9 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         case kModelSwapCode: {
             const std::uint32_t size = a_file->GetChunkSize();
             AutoScrapBuffer buffer(size, kScratchAlignment);
-            void* data = buffer.QPtr();
-            a_file->ReadData(data, size);
-            LoadTextureSwapData(this, data, size, a_file->formVersion);
+            void* textureData = buffer.QPtr();
+            a_file->ReadData(textureData, size);
+            LoadTextureSwapData(this, textureData, size, a_file->formVersion);
         }
         break;
         case kIconCode:
@@ -228,12 +228,12 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         }
         break;
         case kCriticalDataCode: {
-            CriticalFileData data;
-            ReadNumbers(a_file, data);
-            criticalData.effect = data.effect;
-            criticalData.prcntMult = data.prcntMult;
-            criticalData.damage = data.damage;
-            criticalData.flags = data.flags;
+            CriticalFileData critical;
+            ReadNumbers(a_file, critical);
+            criticalData.effect = critical.effect;
+            criticalData.prcntMult = critical.prcntMult;
+            criticalData.damage = critical.damage;
+            criticalData.flags = critical.flags;
         }
         break;
         case kEffectNumberCode:
