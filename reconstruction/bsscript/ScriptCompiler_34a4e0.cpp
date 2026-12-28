@@ -52,6 +52,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             g_blockStart31dfc20 = a_line->outputSize + a_data->outputOffset;
             a_line->outputSize += 4;
             SCRIPT_FUNCTION* block = GetFunction(i, true);
+            // NOTE: original tests the pointer, although it always points into the array.
             if (block) {
                 if (block->referenceFunction && a_data->isQuestScript) {
                     ScriptError(a_data, g_questScriptBlock183b520);
@@ -70,6 +71,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
                     a_line->outputSize += line.outputSize;
                 }
             }
+            // NOTE: original tests the place again here, although the block has just been given one.
             if (g_blockStart31dfc20) {
                 *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
             }
