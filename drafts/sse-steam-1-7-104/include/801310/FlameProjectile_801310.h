@@ -281,8 +281,10 @@ public:
     LOADED_REF_DATA* loadedData;    // 068
     ExtraDataList    extraList;     // 070
     std::uint64_t    unk090;        // 090
-    std::uint16_t    refScale;      // 098
-    std::int8_t      modelState;    // 09A
+    // 098
+    std::uint16_t refScale;
+    // 09A
+    std::int8_t modelState;
     bool             preDestroyed;  // 09B
     std::uint32_t    unk09C;        // 09C
 };
