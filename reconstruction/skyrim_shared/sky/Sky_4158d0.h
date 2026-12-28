@@ -1,28 +1,19 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the included headers skyrim_shared/world/ImageSpaceData1536ac0.h, skyrim_shared/sky/Sky_415540.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community declarations; the included headers skyrim_shared/world/ImageSpaceData1536ac0.h, skyrim_shared/sky/Sky_415540.h, skyrim_shared/forms/TESForm_2e1810.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; community names with our declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::LookupByID, TESImageSpace, TESImageSpace::data, TESWeather, TESWeather::imageSpaces, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
-// TESWeather::GetImageSpace, TESWeather::unk00, kDefaultImageSpaceID, kImageSpaceTimes, Sky::Function4158d0, a_time, a_blendTime, a_blend, a_timeWeight, g_imageSpaceData31df470: GUESS(low)
+// TESImageSpace, TESImageSpace::data, TESWeather, TESWeather::imageSpaces, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
+// TESWeather::GetImageSpace, TESWeather::unk00, kDefaultImageSpaceID, kImageSpaceTimes, Sky::Function4158d0, a_time, a_blendTime, a_blend, a_timeWeight, g_imageSpaceData31df470, imageSpace: GUESS(low)
 // ImageSpaceData1536ac0: from skyrim_shared/world/ImageSpaceData1536ac0.h, labelled there
-// unk08, a_formID, imageSpace: GUESS(low)
+// TESForm, TESForm::LookupByID: from skyrim_shared/forms/TESForm_2e1810.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "../forms/TESForm_2e1810.h"
 #include "../world/ImageSpaceData1536ac0.h"
 #include "Sky_415540.h"
-
-class TESForm
-{
-public:
-    static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860, declared only
-
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 
 class TESImageSpace : public TESForm
 {
