@@ -5,27 +5,13 @@
 // 0x34a4e0 ScriptCompiler::CompileLine
 // CI hash: 0x34a4e0 ?CompileLine@ScriptCompiler@@QEAA_NPEAVScript@@PEAVScriptCompileData@@PEAUSCRIPT_LINE@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_b_f4.cpp:14
-// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::CompileBlockParameters, StoreBlockBegin, ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines (the sibling's name), from the merged bsscript/FreeFunction_34b7f0.cpp, itself adapted from that sibling.
+// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::CompileBlockParameters, ScriptCompiler::StoreBlockBegin, ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines (the sibling's name), from the merged bsscript/FreeFunction_34b7f0.cpp, itself adapted from that sibling.
 #include "ScriptCompiler_34a4e0.h"
 
 #include <cstring>
 
 // From the C runtime library; declared by hand, as in the merged units.
 extern "C" __declspec(dllimport) int tolower(int a_character);
-
-// Where the output of the open block begins, or zero outside a block.
-// g_blockStart31dfc20: GUESS(low)
-static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
-
-// Puts into the place that the begin line keeps for it where the output of that line ends, for there the block itself begins. The
-// end line turns this into the length of the block. Outside a block no place is kept.
-// StoreBlockBegin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
-static void StoreBlockBegin(ScriptCompileData* a_data, SCRIPT_LINE* a_line)
-{
-    if (g_blockStart31dfc20) {
-        *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
-    }
-}
 
 // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
 // already. Returns false when the line cannot be compiled and reports why. Two cases fail without a message from here: an if or

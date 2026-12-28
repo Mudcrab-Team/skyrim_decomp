@@ -13,14 +13,14 @@
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
 // ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class
-// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, ScriptCompiler::CompileBlockParameters, SCRIPT_LINE::SetRemainder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body; the name is ours
+// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, ScriptCompiler::CompileBlockParameters, ScriptCompiler::StoreBlockBegin, SCRIPT_LINE::SetRemainder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body; the name is ours
 // CopyBytes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the one-line copy resembles that body, which was not opened; the name is ours
 // lines, IsReservedWord, kOpenBlockMarker, kLineHeadSize, unk00, unk04, unk3C, unk70: GUESS(low)
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
-// g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
+// g_blockTypes20985e0, g_blockStart31dfc20, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
 // g_setParentheses183b6d0, g_missingSetExpression183b708, g_postfixError183b740, g_missingTo183b6a0, g_unknownVariable183b688, g_mismatchedParentheses183b758, g_mismatchedIf183b770, g_unknownFunction183b790, g_referenceRequired183b7b0, g_invalidReference183b7f0, g_scriptTooLong183b868: GUESS(low)
 // a_numParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_block, a_length, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
+// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_block, a_length, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
 // TESForm, TESObjectREFR: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/Hazard.h, labelled there
 // ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString, _stricmp: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
@@ -232,6 +232,9 @@ inline void CopyBytes(void* a_target, const void* a_source, std::size_t a_size)
     std::memcpy(a_target, a_source, a_size);
 }
 
+// Where the output of the open block begins, or zero outside a block.
+static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
+
 // Turns the lines of a script of the old language into its compiled form.
 // No data members: partial view of ScriptCompiler.
 class ScriptCompiler
@@ -340,6 +343,15 @@ public:
             a_line->outputSize += line.outputSize;
         }
         return true;
+    }
+
+    // Puts into the place that the begin line keeps for it where the output of that line ends, for there the block itself begins. The
+    // end line turns this into the length of the block. Outside a block no place is kept.
+    static void StoreBlockBegin(ScriptCompileData* a_data, SCRIPT_LINE* a_line)
+    {
+        if (g_blockStart31dfc20) {
+            *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
+        }
     }
 
     // The command with this code, or null when no command has it.
