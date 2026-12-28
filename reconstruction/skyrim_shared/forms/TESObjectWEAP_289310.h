@@ -26,7 +26,7 @@
 // rangedUnk04, rangedUnk14, dataUnk1C, dataUnk37: GUESS(low); the record members that are copied into unk04 and unk14 of the ranged data and into unk1C and unk37 of the data
 // unk01, unk0D, unk0E, unk0F, unk10, Record28dff0::unk14, unk18, unk21, Record28dff0::unk28, unk4C, unk50, unk58, unk5C, unk64, unk68, unk6C, unk74, unk78, unk7C, unk84, unk88, unk8C: GUESS(low); record members whose meaning is unknown
 // GetNumProjectiles, SetNumProjectiles, a_count, effectID, Function28dff0, Function28dba0, a_file, a_data, a_record: GUESS(low)
-// TESObjectWEAP::Unk1B8::Unk1B8, TESObjectWEAP::Unk1B8::operator new, TESObjectWEAP::SetEffectShader, a_shader, a_size: GUESS(low)
+// TESObjectWEAP::Unk1B8::Unk1B8, TESObjectWEAP::Unk1B8::operator new, TESObjectWEAP::RangedData::operator new, TESObjectWEAP::SetEffectShader, a_shader, a_size: GUESS(low)
 // g_default31a56a0, g_default207b160, g_default207b164, g_default207b168, g_default207b16c, g_default31a56a4, g_default207b170: GUESS(low); the values that need no ranged data of their own
 #pragma once
 
