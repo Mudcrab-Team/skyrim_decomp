@@ -8,6 +8,7 @@
 // TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::kInterior, TESObjectCELL::unk20: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESObjectCELL::RemoveReference, a_reference: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_333dd0.h, labelled there
 #pragma once
 
@@ -30,6 +31,7 @@ public:
     void      SetExteriorWorldSpace(TESWorldSpace* a_world);               // callee at 0x2c39b0
     bhkWorld* GetbhkWorld() const;                                         // callee at 0x2be9b0
     TESForm*  GetOwner();                                                  // callee at 0x2be530
+    void      RemoveReference(TESObjectREFR* a_reference);                 // callee at 0x2bfe20
 
     // Whether the cell is an interior.
     bool IsInteriorCell() const { return (cellFlags & kInterior) != 0; }

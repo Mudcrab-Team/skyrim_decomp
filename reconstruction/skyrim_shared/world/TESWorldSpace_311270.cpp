@@ -6,13 +6,15 @@
 // CI hash: 0x311270 ?AddToSkyCell@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: none in this file; the header names those of its short members.
 // Labels: in the header of this unit.
-// kCellChanged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a change flag of a reference
+// kCellChanged, kPersistent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a change flag of a reference and a record flag of a form
 // a_reference, skyCell, saveCell, oldWorld, persistent: GUESS(low)
 // extraList: from skyrim_shared/refs/TESObjectREFR_180a90.h, labelled there
 #include "TESWorldSpace_311270.h"
 
 // The change flag of a reference that has come to another cell.
 constexpr std::uint32_t kCellChanged = 1 << 3;
+// The record flag of a form that stays in the game when its cell is unloaded.
+constexpr std::uint32_t kPersistent = 1 << 10;
 
 // Puts a reference into the sky cell of this world. A persistent one also leaves the persistent cell of its old world for the
 // one of this world. An actor's change of location is announced.
@@ -34,7 +36,7 @@ void TESWorldSpace::AddToSkyCell(TESObjectREFR* a_reference)
         a_reference->extraList.SetStartingPlace(a_reference);
     }
 
-    const bool     persistent = a_reference->IsPersistent();
+    const bool     persistent = (a_reference->formFlags & kPersistent) != 0;
     TESWorldSpace* oldWorld = nullptr;
     if (persistent) {
         const TESObjectCELL* const saveCell = a_reference->GetSaveParentCell();

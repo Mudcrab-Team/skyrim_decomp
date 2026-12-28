@@ -47,6 +47,7 @@
 // TESForm::IsWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::AsReference1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::AsReference2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESForm::GetRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetTextForParsedSubTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::Copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -146,9 +147,8 @@ public:
     virtual bool QAvailableInGame() const;  // 3A
 
     EnchantmentItem* GetEnchantment(ExtraDataList* a_extraList);  // callee at 0x1e1fd0
+    bool IsPersistent() const;  // callee at 0x2e4ac0
 
-    // Whether the form stays in the game when its cell is unloaded.
-    bool IsPersistent() const { return (formFlags & 0x400) != 0; }
 
     // Members from the pinned public TESForm declaration; types are represented locally.
     void* sourceFiles;
