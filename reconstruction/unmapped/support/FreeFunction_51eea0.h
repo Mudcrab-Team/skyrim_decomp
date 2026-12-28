@@ -11,6 +11,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 
 struct Entry51eea0
 {
+    ~Entry51eea0();  // callee at 0x51e680
+
     std::uint64_t unk00;  // 00
     void*         unk08;  // 08 (BSFixedString)
 };
@@ -32,4 +34,5 @@ static_assert(offsetof(Pool51eea0, freeIndex) == 0x600, "freeIndex offset");
 
 void Functioneb1100(void* a_str);
 
-void Function51eea0(Pool51eea0* a_this, Entry51eea0* a_entry);
+// nothrow: the exception data of 0x51e710, a caller, treats this call as one that cannot throw; the spelling is a guess
+__declspec(nothrow) void Function51eea0(Pool51eea0* a_this, Entry51eea0* a_entry);
