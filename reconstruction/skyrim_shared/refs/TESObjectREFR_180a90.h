@@ -35,6 +35,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // formFlags: from skyrim_shared/forms/TESForm_180a90.h, labelled there
+// GetCurrentScene, BGSScene, IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetMarkerReserved, aiMarkerIndex, apActor, abVal, abAllowOverwriting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit skyrim_shared/refs/TESObjectREFR_6b2000.h
 #pragma once
 
 #include <cstddef>
@@ -46,8 +48,10 @@
 #include "../extradata/ExtraDataList_2dfa60.h"
 #include "../forms/TESForm_180a90.h"
 
+class Actor;
 class BGSLocation;
 class BGSRefAlias;
+class BGSScene;
 class InventoryChanges;
 class MagicCaster;
 class NiAVObject;
@@ -127,7 +131,7 @@ public:
     virtual void Unk47();  // 47
     virtual void Unk48();  // 48
     virtual void Unk49();  // 49
-    virtual void Unk4A();  // 4A
+    virtual BGSScene* GetCurrentScene() const;  // 4A
     virtual void Unk4B();  // 4B
     virtual void Unk4C();  // 4C
     virtual void Unk4D();  // 4D
@@ -206,7 +210,7 @@ public:
     virtual void Unk96();  // 96
     virtual TESObjectCELL* GetSaveParentCell() const;  // 97
     virtual void Unk98();  // 98
-    virtual void Unk99();  // 99
+    virtual bool IsDead(bool a_notEssential = true) const;  // 99
     virtual void Unk9A();  // 9A
     virtual void Unk9B();  // 9B
     virtual void Unk9C();  // 9C
@@ -264,6 +268,8 @@ public:
     void              InitScripts();                                     // the function at 0x2e7400
     void              Function2e7310();                     // callee at 0x2e7310
     void              SetPositionBase(const NiPoint3& a_newPosition);    // callee at 0x2f0ef0
+    // Takes a place at a piece of furniture for an actor, or gives it back.
+    bool              SetMarkerReserved(std::uint32_t aiMarkerIndex, Actor* apActor, bool abVal, bool abAllowOverwriting);  // callee at 0x2ff520
     bool              UpdateChildActivates();                            // the function at 0x302d50
 
     OBJ_REFR         data;          // 40
