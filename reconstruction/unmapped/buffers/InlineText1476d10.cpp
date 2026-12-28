@@ -24,7 +24,7 @@ void InlineText1476d10::SetLength(std::size_t newLength)
         InlineTextShared::Reserve1268070(this, newLength + 1, this);
         CheckedCopy1476f60::Copy(heapBegin, HeapSize(), inlineText, length + 1);
     } else if (newLength > length) {
-        std::memset(inlineText + length, '\0', newLength - length + 1);
+        std::memset(inlineText + length, 0, newLength - length + 1);
     } else {
         inlineText[newLength] = '\0';
     }

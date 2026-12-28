@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header; the sibling momusdigital/f4_decomp@ac7151ed).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory, ConcreteEventCallbackFactory: EXE_RTTI

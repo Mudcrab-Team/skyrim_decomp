@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // NiBoxBV: from FreeFunction_f3e560.h, labelled there
 // NiBoundingVolume, axis, center, extent: from gamebryo/nimain/FreeFunction_f3e560.h, labelled there
+// NiBoxBV::Create: GUESS(low); name as the merged header declares it
 #pragma once
 
 #include "gamebryo/nimain/FreeFunction_f3e560.h"

@@ -3,6 +3,7 @@
 // Code origin: adapted from the sibling decompilation, with main's classes and the places of the pinned image listing.
 // BSStorageDefs, ErrorCode, WriteValue, kNone: from bscore/BSStorage.h, labelled there
 // FunctionMessage: from bsscript/VirtualMachine_14b0e40.h, labelled there
+// VirtualMachine::SaveFunctionMessages: GUESS(low); names chosen here
 #pragma once
 
 #include "bscore/BSStorage.h"

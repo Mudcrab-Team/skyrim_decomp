@@ -7,7 +7,7 @@
 // CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter46c370@@@Z
 // Adapted bodies: IsGuardOrFriend46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
 // actor, hostile, height: GUESS(low); names chosen here
-#include "FleeFilter_46c370.h"
+#include "FreeFunction_46c370.h"
 
 namespace
 {
