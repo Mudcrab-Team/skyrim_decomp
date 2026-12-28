@@ -1,0 +1,110 @@
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources, 2013 linker map names and community headers through skyrim_shared/pathfinding/AStarSearch_4eb4a0.h, labelled there).
+// Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
+// AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
+// AStarSearch, AStarNode, AStarQueue, GetOrCreateAStarNode, AddNode, AddStartNode, CREATE_ASTARNODE_RESULT, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node: from AStarSearch_4eb4a0.h; AStarNodeHeap: from AStarNodeHeap_4e57f0.h; NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
+// Adapted bodies: AddNode, whose switch over the results is that of the sibling's AddStartNode (CC0-1.0)
+#pragma once
+
+#include <new>
+
+#include "AStarSearch_4e5300.h"
+#include "AStarSearch_4e8990.h"
+
+static_assert(sizeof(AStarNode<ParentSpaceNode, TeleportLink>) == 0x58, "size of a node between cells");
+static_assert(sizeof(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>) == 0x60, "size of a node with an edge");
+static_assert(sizeof(AStarNode<BSFastNavmeshTriLocation, void*>) == 0x50, "size of a node without an edge");
+
+// Makes the node of a place that the search has not met before.
+template <class T, class Link>
+class AStarNodeCreator
+{
+public:
+    // Remembers where nodes come from and the data of the next one.
+    AStarNodeCreator(AStarNodeHeap<T, Link, 512>& a_heap, const T& a_nodeData) :
+        heap(a_heap),
+        nodeData(a_nodeData)
+    {
+    }
+
+    // Makes a node with the given data in the heap.
+    static AStarNode<T, Link>* NewNode(AStarNodeHeap<T, Link, 512>& a_heap, T a_nodeData)
+    {
+        return ::new (a_heap.Allocate()) AStarNode<T, Link>(a_nodeData);
+    }
+
+    // Makes the node.
+    AStarNode<T, Link>* operator()() const { return NewNode(heap, nodeData); }
+
+    AStarNodeHeap<T, Link, 512>& heap;      // 00
+    const T&                     nodeData;  // 08
+};
+
+// Looks the key up. A known node is only touched when the new cost is lower: it leaves its list and takes the cost.
+template <class T, class Link, int N>
+template <class Creator>
+CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, float a_cost, const Creator& a_creator, Node*& a_node)
+{
+    if (nodeMap.GetAt(a_key, a_node)) {
+        if (a_cost >= a_node->fCost) {
+            return CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER;
+        }
+        a_node->Unlink();
+        a_node->fCost = a_cost;
+        return CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA;
+    }
+    a_node = a_creator();
+    a_node->iKey = a_key;
+    a_node->fCost = a_cost;
+    NoOpPreviousValueFunctor previous;
+    nodeMap.SetAtImpl(a_key, a_node, previous);
+    return CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE;
+}
+
+// Looks the key up; a new node is made in the heap of the search.
+template <class T, class Link, int N>
+CREATE_ASTARNODE_RESULT AStarSearch<T, Link, N>::GetOrCreateAStarNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, Node*& a_node)
+{
+    return GetOrCreateAStarNode(a_key, a_cost, AStarNodeCreator<T, Link>(nodeHeap, a_nodeData), a_node);
+}
+
+// Queues a new node. One that got a lower cost is given back without being queued again, as its caller sets the link.
+template <class T, class Link, int N>
+typename AStarSearch<T, Link, N>::Node* AStarSearch<T, Link, N>::AddNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, float a_heuristic)
+{
+    Node* node;
+    switch (GetOrCreateAStarNode(a_key, a_nodeData, a_cost, node)) {
+    case CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE:
+        node->fHeuristic = a_heuristic;
+        searchQueue.Insert(node);
+        break;
+    case CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA:
+        break;
+    case CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER:
+        node = nullptr;
+        break;
+    default:
+        node = nullptr;
+        break;
+    }
+    return node;
+}
+
+// Adds a start node that already has a cost.
+template <class T, class Link, int N>
+typename AStarSearch<T, Link, N>::Node* AStarSearch<T, Link, N>::AddStartNode(std::uint64_t a_key, const T& a_nodeData, float a_cost, float a_heuristic)
+{
+    Node* const node = AddNode(a_key, a_nodeData, a_cost, a_heuristic);
+    if (!startNode) {
+        startNode = node;
+    }
+    return node;
+}
+
+// Adds a start node without a cost.
+template <class T, class Link, int N>
+typename AStarSearch<T, Link, N>::Node* AStarSearch<T, Link, N>::AddStartNode(std::uint64_t a_key, const T& a_nodeData, float a_heuristic)
+{
+    return AddStartNode(a_key, a_nodeData, 0.0f, a_heuristic);
+}
