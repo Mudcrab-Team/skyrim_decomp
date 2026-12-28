@@ -3,10 +3,10 @@
 // Code origin: adapted from pull requests 1844 and 3076 of this repository by TaylorTurnerIT and dragonhunter056 (commits 03081aba3e and c1e74067c4, closed unmerged; submitted under CC0-1.0) and finished here.
 // TESObjectCELL, TESObjectCELL::GetOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
-// TESObjectCELL::cellFlags, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::cellFlags, TESObjectCELL::GetCoordinates, TESObjectCELL::IsInteriorCell, TESObjectCELL::fullName, TESObjectCELL::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::kInterior, TESObjectCELL::unk20: GUESS(low)
+// TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::kInterior, TESObjectCELL::unk20, TESObjectCELL::unk30, TESObjectCELL::unk42: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectCELL::RemoveReference, a_reference: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_333dd0.h, labelled there

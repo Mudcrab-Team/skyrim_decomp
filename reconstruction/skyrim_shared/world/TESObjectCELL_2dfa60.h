@@ -11,7 +11,7 @@
 // TESObjectCELL, cellFlags, worldSpace, IsInteriorCell, kIsInteriorCell, GetbhkWorld, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // IsSkyCell, GetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function2c4b80, a_point: GUESS(low); as in the merged unit unmapped/support/Obj2c4b80.h
-// kSkyCellBit, unk30, unk42, unk130, AttachReference, Function2bb150, RemoveReference, a_reference, a_arg2, a_value: GUESS(low)
+// TESObjectCELL::operator new, a_size, kSkyCellBit, unk30, unk42, unk130, AttachReference, Function2bb150, RemoveReference, a_reference, a_arg2, a_value: GUESS(low)
 // CreateCellData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/world/TESWorldSpace_311640.h
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
