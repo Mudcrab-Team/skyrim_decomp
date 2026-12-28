@@ -9,3 +9,23 @@
 
 #include "bscore/BSStorage.h"
 #include "bsscript/VirtualMachine_14b0e40.h"
+
+extern const char kText_1b2b500[];  // text at 0x1b2b500
+
+namespace BSScript
+{
+    namespace Internal
+    {
+        // What the two message queues get to write themselves with.
+        struct WriteFunctor_14c1780
+        {
+            BSStorage* pStorage;                 // 00
+            IVMSaveLoadInterface* pInterface;    // 08
+            bool bSuccess;                       // 10, cleared when a write fails
+        };
+        static_assert(sizeof(WriteFunctor_14c1780) == 0x18, "WriteFunctor_14c1780 size");
+
+        void Function14c39f0(BSTCommonLLMessageQueue<FunctionMessage>* a_queue, WriteFunctor_14c1780* a_functor);  // callee at 0x14c39f0, declared only
+        void Function14c37e0(BSTArray<FunctionMessage>* a_queue, WriteFunctor_14c1780* a_functor);                 // callee at 0x14c37e0, declared only
+    }
+}

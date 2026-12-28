@@ -96,6 +96,6 @@ public:
         BSScrapArray<BSTSmartPointer<Object>>* output;  // 00
     };
 
-    // Visits every entry of the set with the given collector.
+    // Visits every entry of the set with the given collector. The answer is always 1; nothing here can fail.
     static std::uint32_t Function11f6ed0(Set& a_set, Visit& a_visit);  // compared: 0x11f6ed0
 };

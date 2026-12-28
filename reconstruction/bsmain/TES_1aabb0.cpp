@@ -6,7 +6,7 @@
 // CI hash: 0x1aabb0 ?AttachCell@TES@@QEAAXHHHH@Z
 // Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_f_o2.cpp:661
-// Adapted bodies: TES::AttachCell
+// Adapted bodies: TES::AttachCell, from src/f4staging/f4blk_1400f0000_f_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TES_1aabb0.h"
 
 #include "bscore/Unlock118990.h"
@@ -21,6 +21,7 @@ void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX,
 
     TESObjectCELL* cell = worldSpace->GetOrCreateCell(cellX, cellY);
     if (!cell) {
+        // the cell coordinates the data handler is given are narrowed to 16 bits
         cell = g_dataHandler219ded8->CreateCellAt(static_cast<std::int16_t>(cellX), static_cast<std::int16_t>(cellY), worldSpace, true);
         worldSpace->Function310930(cell);
         cell->Function2c5c70(true);
@@ -38,6 +39,7 @@ void TES::AttachCell(std::int32_t gridX, std::int32_t gridY, std::int32_t cellX,
     const std::uint32_t formID = cell->formID;
     const std::int32_t  y = cell->GetCellY();
     const std::int32_t  x = cell->GetCellX();
+    // BUG: original writes the place and the form number of the cell into a message here, but never shows that message.
     char                message[260];
     Unlock118990::Function118990(message, sizeof(message), kText_17f40d0, g_emptyText1b58020, x, y, formID);
 

@@ -8,7 +8,8 @@
 // Adapted bodies: none.
 #include "NiBoxBV_f383a0.h"
 
-// The box with the given half lengths, center and axes.
+// The box with the given half lengths, center and axes. The class gives each of them a default, so this is also the constructor
+// without arguments that Create calls.
 inline NiBoxBV::NiBoxBV(const NiPoint3& a_extent, const NiPoint3& a_center, const NiPoint3& a_axisX, const NiPoint3& a_axisY,
     const NiPoint3& a_axisZ)
 {
@@ -21,7 +22,7 @@ inline NiBoxBV::NiBoxBV(const NiPoint3& a_extent, const NiPoint3& a_center, cons
     box.axis[2] = a_axisZ;
 }
 
-// Makes a new volume of the same kind: a unit box at the origin.
+// Makes a new volume of the same kind, with the defaults of the constructor above.
 NiBoundingVolume* NiBoxBV::Create() const
 {
     return new NiBoxBV;

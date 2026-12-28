@@ -2,12 +2,13 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // NiString, NiString::INVALID_INDEX, NiString::NiString, NiString::FindOneOf, NiString::ToFloat, NiString::ToPoint3, m_kHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiString::Release: GUESS(low); chosen here, some after similar names of the sibling
-// NiString::Free: GUESS(low); names chosen here
-// NiString::~NiString, NiString::Header, NiString::CalcLength: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has similar bodies
+// NiString::~NiString, NiString::Release: GUESS(low); chosen here, some after similar names of the sibling
+// NiString::Header, NiString::Free: GUESS(low); names chosen here
+// NiString::CalcLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name
 // found, index, header: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_text, a_set, a_value, a_point, a_length, handle, length: GUESS(low); names chosen here
-// Allocate, AllocateAndCopy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); bodies adapted from the file named in NiString_156ddb0.cpp
+// Allocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name
+// AllocateAndCopy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted, together with operator=, from src/f4staging/f4blk_142970000_4_o2.cpp
 // g_name1b4b3a0, g_name1b4b3a4: GUESS(low); names chosen here
 // StringHeader_156e570, Function156e4f0, Function156e570, Unlockeaca30: from the included headers, labelled there
 // NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
@@ -75,7 +76,7 @@ public:
         }
     }
 
-    // Makes a buffer for a text of the given length, with one reference.
+    // Makes a buffer for a text of the given length.
     static char* Allocate(std::size_t a_length);  // callee at 0x156e470
 
     // Makes a buffer that holds a copy of the text and records its length; no buffer for no text. The included header declares the same as the free function Function156e4f0.

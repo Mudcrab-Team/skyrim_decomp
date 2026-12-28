@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names and declarations through skyrim/ai/FleePackage_7bafd0.h, labelled there).
 // Code origin: adapted from the merged unit skyrim/ai/FleePackage_7bafd0.cpp; what differs follows the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FleeFilter46c370, fleeing, skipDead, IsGuardOrFriend46c370, a_ref, a_filter, IsGuard46c370, a_actor, g_guardOrFriend31ec7b8, actor, hostile, height: GUESS(low); names chosen here
+// FleeFilter46c370, fleeing, skipDead, IsGuardOrFriend46c370, a_ref, a_filter, IsGuard46c370, IsUsable46c370, CanHelp46c370, a_actor, a_fleeing, g_guardOrFriend31ec7b8, actor, hostile, height: GUESS(low); names chosen here
 // TESObjectREFR, GetWaterHeight, IsDead, IsDeleted, IsDisabled, IsIgnored, location, parentCell: from skyrim_shared/refs/TESObjectREFR_532c50.h, labelled there
 // Function5610d0, Function673b00, Function674540, SwimActor7bafd0, SwimsOnly: from skyrim/ai/FleePackage_7bafd0.h, labelled there
 // Actor, AsActor, IsInCombat, boolBits, combatController, gActor31df300: from skyrim_shared/actors/Actor_694720.h, labelled there

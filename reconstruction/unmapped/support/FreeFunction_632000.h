@@ -1,11 +1,12 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; main's headers, labelled there; the pinned image listing; through skyrim_shared/saveload/BGSSaveLoadGame_618000.h, unmapped/support/FreeFunction_6132c0.h: labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation; main's headers, labelled there; the pinned image listing; through skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h: labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function632000.
 // Function632000: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// GetChanges_632000: GUESS(low); name chosen here
+// NiPoint3: from skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// GetChangesMap_632000: GUESS(low); name chosen here
 // Result_632000, unused, id, target, changes, kind, result, created, interior, world: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// FileTable, Function6205b0, Function1fb910, Function1fba60, Function6208f0, Function6218e0, Function6160b0, Function620450, g_table_190b4c0, g_table_190b520, g_table_190b580, NiPoint3_632000, Result_632000::locationID, Result_632000::baseID, Result_632000::newLocationID, Result_632000::cellX, Result_632000::cellY, Result_632000::location, Result_632000::angle, Result_632000::flags, g_saveLoadGame3223e18, kReferenceType_632000, kCreated_632000, kCellChanged_632000, x, y, z, a_id, a_type, a_flags, a_table, a_cell, a_world, a_x, a_y, a_buffer, a_result, a_game, a_object, a_interior: GUESS(low); names chosen here
-// BGSSaveLoadGame, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadBuffer, BGSFormChanges, Function6132c0, Container6132c0, LogLoadGameError: from the included headers, labelled there
+// FileTable, Function6205b0, Function1fb910, Function1fba60, Function6208f0, Function6218e0, Function6160b0, Function620450, g_table_190b4c0, g_table_190b520, g_table_190b580, Result_632000::locationID, Result_632000::baseID, Result_632000::newLocationID, Result_632000::cellX, Result_632000::cellY, Result_632000::location, Result_632000::angle, Result_632000::flags, g_saveLoadGame3223e18, kReferenceType_632000, kCreated_632000, kCellChanged_632000, a_id, a_type, a_flags, a_table, a_cell, a_world, a_x, a_y, a_buffer, a_result, a_game, a_object, a_interior: GUESS(low); names chosen here
+// BGSSaveLoadGame, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadBuffer, BGSFormChanges, BGSSaveLoadChangesMap, BGSSaveLoadChangesMap::GetChanges, LogLoadGameError: from the included headers, labelled there
 // buffer: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there
 // BGSChangeFlags, bits, changeFlags, savedData: from skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, labelled there
 #pragma once
@@ -13,20 +14,8 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/saveload/BGSSaveLoadGame_618000.h"
-#include "FreeFunction_6132c0.h"
 
-// A place or an angle, zero until it is read.
-struct NiPoint3_632000
-{
-    // Starts at the origin.
-    NiPoint3_632000() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// Where a reference was before it was changed and where it is now.
+// Where a reference was before it was changed and where it is now. The place and the angle are zero until they are read.
 struct Result_632000
 {
     std::uint32_t   locationID;     // 00
@@ -34,8 +23,8 @@ struct Result_632000
     std::uint32_t   newLocationID;  // 08
     std::uint32_t   cellX;          // 0C
     std::uint32_t   cellY;          // 10
-    NiPoint3_632000 location;       // 14
-    NiPoint3_632000 angle;          // 20
+    NiPoint3        location = { 0.0f, 0.0f, 0.0f };  // 14
+    NiPoint3        angle = { 0.0f, 0.0f, 0.0f };     // 20
     std::uint8_t    flags;          // 2C
 };
 static_assert(sizeof(Result_632000) == 0x30, "Result_632000 size");
@@ -61,11 +50,11 @@ constexpr std::uint32_t kReferenceType_632000 = 0x3D;
 constexpr std::uint32_t kCreated_632000 = 5;
 constexpr std::uint32_t kCellChanged_632000 = 6;
 
-// The saved changes of the save file that is loaded, as the container that the lookup takes.
-inline Container6132c0* GetChanges_632000()
+// The saved changes of the save file that is loaded.
+inline BGSSaveLoadChangesMap* GetChangesMap_632000()
 {
-    return reinterpret_cast<Container6132c0*>(g_saveLoadGame3223e18->saveLoadChanges);
+    return g_saveLoadGame3223e18->saveLoadChanges;
 }
 
-// Puts a reference that the save file has created or moved to another cell into the table of its new place.
+// Puts a reference that the save file has created or moved to another cell into the table of its new place. The first argument is not used.
 void Function632000(void* unused, std::uint32_t id, FileTable* target);

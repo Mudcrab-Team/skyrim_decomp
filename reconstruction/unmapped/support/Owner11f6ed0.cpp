@@ -8,7 +8,7 @@
 // CI hash: 0x11f6ed0 ?Function11f6ed0@Owner11f6ed0@@SAIAEAUSet@1@AEAUVisit@1@@Z
 #include "Owner11f6ed0.h"
 
-// Visits every entry of the set with the given collector.
+// Visits every entry of the set with the given collector. The answer is always 1; nothing here can fail.
 std::uint32_t Owner11f6ed0::Function11f6ed0(Set& a_set, Visit& a_visit)
 {
     Walker it(a_set, false);

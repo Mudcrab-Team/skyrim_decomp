@@ -8,11 +8,13 @@
 // TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded, TESObjectCELL::GetLocation, BGSLocation, BGSLargeRefData, TESWorldSpace::largeRefData, TES::gridCells, TES::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND, formID, GetMinimumHeight, a_height, CellState, kLoaded, kAttached, kHasWater, LoadCell, BufferCell: GUESS(low); names chosen here
 // GridCellArray: from skyrim_shared/world/GridCellArray_227190.h, labelled there
-// Function2ac260, Function2c5c70, GetCellX, GetCellY, Function291560, Function310930, AttachCell, gridX, gridY, cellX, cellY: GUESS(low); names chosen here
-// TESObjectCELL::HasWater: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); ours, the sibling has similar lines
+// Function2ac260, Function2c5c70, GetCellX, GetCellY, Function291560, Function310930, gridX, gridY, cellX, cellY: GUESS(low); names chosen here
+// TESObjectCELL::HasWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name
+// kHasWaterBit: GUESS(low); name chosen here
+// TES::AttachCell: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in TES_1aabb0.cpp
 // unk<offset>: GUESS(low); names chosen here
-// The origin check reports TESObjectCELL::HasWater as similar to sibling lines; ours is a short form written from the pinned image listing.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:16 resembles TESObjectCELL::HasWater; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 resembles TESObjectCELL::HasWater (named by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_8_o2.cpp:16 resembles TESObjectCELL::HasWater (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 resembles TESObjectCELL::HasWater (found by the origin check after drafting; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -43,9 +45,10 @@ public:
     };
 
     static constexpr std::uint16_t kHasWater = 2;
+    static constexpr int           kHasWaterBit = 1;  // the number of that bit
 
-    // Tells whether water stands above the lowest point of the land.
-    bool HasWater() const { return (cellFlags >> 1 & 1) != 0; }
+    // Tells whether the cell is marked as having water.
+    bool HasWater() const { return (cellFlags >> kHasWaterBit & 1) != 0; }
 
     void           FinishAttach(bool load);   // external: 0x2c1f60
     TESObjectLAND* GetLand();                 // external: 0x2bcbf0
@@ -63,6 +66,7 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
+static_assert(offsetof(TESObjectCELL, autoWaterLoaded) == 0x45, "TESObjectCELL::autoWaterLoaded offset");
 
 // The large references of a world; the size is not known here.
 class BGSLargeRefData

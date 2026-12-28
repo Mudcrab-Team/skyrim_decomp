@@ -16,17 +16,27 @@
 #include "BSStringT_3bacf0.h"
 #include "FreeFunction_ec0f70.h"
 
-// Joins a directory and the rest of a path, with a separator between them when the directory has more than one character and does not end in one.
+namespace
+{
+// Whether a separator has to follow a path: not after a missing one, not after a single character and not after one that ends in a separator.
+inline bool NeedsSeparator_ec0e50(const char* a_path, std::uint32_t a_length)
+{
+    bool bNeeded = false;
+    if (a_path && a_length > 1 && a_length - 1 != FindSeparator_ec1560(a_path)) {
+        bNeeded = true;
+    }
+    return bNeeded;
+}
+}  // namespace
+
+// Joins a directory and the rest of a path, with a separator between them where the directory needs one.
 bool Join_ec0e50(const char* apDirPathStart, const char* apDirPathEnd, BSStringT_3bacf0& arsReturnPath)
 {
     const std::uint32_t uiStartLength = apDirPathStart ? static_cast<std::uint32_t>(std::strlen(apDirPathStart)) : 0;
     BSStringT_3bacf0    sdirPathEnd;
     sdirPathEnd.Set(apDirPathEnd);
 
-    bool bAddSlash = false;
-    if (apDirPathStart && uiStartLength > 1 && uiStartLength - 1 != FindSeparator_ec1560(apDirPathStart)) {
-        bAddSlash = true;
-    }
+    const bool bAddSlash = NeedsSeparator_ec0e50(apDirPathStart, uiStartLength);
 
     arsReturnPath.Set(apDirPathStart);
     if (bAddSlash) {

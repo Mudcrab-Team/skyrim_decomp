@@ -6,11 +6,12 @@
 // CI hash: 0x386af0 ?GetNextLine@ScriptRunner@@QEAA_NPEAVScript3860e0@@AEAW4SCRIPT_OUTPUT@@AEAIAEAHPEAPEAVTESObjectREFR@@_N@Z
 // Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_7_o2.cpp:14
-// Adapted bodies: ScriptRunner::GetNextLine
+// Adapted bodies: ScriptRunner::GetNextLine, from src/f4staging/f4blk_140550000_7_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "ScriptRunner_386af0.h"
 
 // For a call on an object the code of the function follows the index of the object. The object is looked up unless a_skip is
-// set; one that is neither there nor held by a variable is reported as an error, and the function returns false.
+// set; one that is neither there nor held by a variable is reported as an error, and the function returns false. a_owner keeps what
+// the caller put there when the lookup finds no form, and an object of the caller counts as found.
 bool ScriptRunner::GetNextLine(Script3860e0* a_script, SCRIPT_OUTPUT& a_expression, std::uint32_t& a_offset, std::int32_t& a_lineSize,
                                TESObjectREFR** a_owner, bool a_skip)
 {

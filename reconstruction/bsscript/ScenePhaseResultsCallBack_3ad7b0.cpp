@@ -9,17 +9,18 @@
 // Labels: in the header of this unit.
 #include "ScenePhaseResultsCallBack_3ad7b0.h"
 
-// Writes the callback: what its base writes, the form number at 10 as an index of three bytes, and the number at 14. Returns whether all of it was written.
+// Writes the callback: what its base writes, the form number of the scene as an index of three bytes, and the number of the phase. Returns whether all of it was written.
 bool ScenePhaseResultsCallBack::Slot02(BSStorage* a_storage)
 {
     const bool saved = IEventCallback::Slot02(a_storage);
 
+    // NOTE: original clears the index before it sets the number.
     BGSNumericIDIndex index;
     index.data1 = 0;
     index.data2 = 0;
     index.data3 = 0;
-    index.SetNumericID(unk10);
+    index.SetNumericID(sceneId);
 
     return saved && a_storage->Write(sizeof(index), &index.data1) == BSStorageDefs::ErrorCode::kNone &&
-           a_storage->WriteValue(unk14) == BSStorageDefs::ErrorCode::kNone;
+           a_storage->WriteValue(phaseIndex) == BSStorageDefs::ErrorCode::kNone;
 }

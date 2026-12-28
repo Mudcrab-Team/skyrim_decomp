@@ -10,7 +10,8 @@
 #include "ScriptRunner_386c70.h"
 
 // Reads the next line of a script: the code, the object of a call and the size of the data that follow. Reports an
-// error and returns false when the object of a call is missing and no variable holds it.
+// error and returns false when the object of a call is missing and no variable holds it. a_owner keeps what the caller put there when
+// the lookup finds no form, and an object of the caller counts as found.
 bool ScriptRunner::EndianNextLine(Script3860e0* a_script, SCRIPT_OUTPUT& a_expression, std::uint32_t& a_offset, std::int32_t& a_lineSize,
                                   TESObjectREFR** a_owner)
 {

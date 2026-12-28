@@ -15,7 +15,8 @@
 // BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, ptr, incoming, held, a_size: GUESS(low)
-// unk10, unk14: GUESS(low); the saved scene number and a second number, purposes unproven
+// SceneResultsCallBack::unk10: GUESS(low); purpose unproven
+// sceneId, actionId, phaseIndex: GUESS(low); named as in the merged SceneActionResultsCallBack_3aca50.h and ScenePhaseResultsCallBack_3ad770.h, where the first number finds the scene and the second one its action or its phase
 // MemoryManager: from the merged header bscore/MemoryManager.h, labelled there
 // BSStorage: from bscore/BSStorage.h, labelled there
 #pragma once
@@ -152,7 +153,7 @@ class SceneActionResultsCallBack : public REFREventCallbacks::IEventCallback
 {
 public:
     // Starts empty.
-    SceneActionResultsCallBack() : unk10(0), unk14(0) {}
+    SceneActionResultsCallBack() : sceneId(0), actionId(0) {}
 
     virtual ~SceneActionResultsCallBack();  // 00
     virtual void Slot01() override;         // 01; 0x3aca50
@@ -160,8 +161,8 @@ public:
     virtual void Slot03() override;         // 03; 0x3acba0
     virtual void Slot04() override;         // 04; 0x3acbb0
 
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
+    std::uint32_t sceneId;   // 10
+    std::uint32_t actionId;  // 14
 };
 static_assert(sizeof(SceneActionResultsCallBack) == 0x18, "SceneActionResultsCallBack size");
 
@@ -170,7 +171,7 @@ class ScenePhaseResultsCallBack : public REFREventCallbacks::IEventCallback
 {
 public:
     // Starts empty.
-    ScenePhaseResultsCallBack() : unk10(0), unk14(0) {}
+    ScenePhaseResultsCallBack() : sceneId(0), phaseIndex(0) {}
 
     virtual ~ScenePhaseResultsCallBack();  // 00
     virtual void Slot01() override;        // 01; 0x3ad770
@@ -178,7 +179,7 @@ public:
     virtual void Slot03() override;        // 03; 0x3ad8a0
     virtual void Slot04() override;        // 04; 0x3ad8b0
 
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
+    std::uint32_t sceneId;     // 10
+    std::uint32_t phaseIndex;  // 14
 };
 static_assert(sizeof(ScenePhaseResultsCallBack) == 0x18, "ScenePhaseResultsCallBack size");

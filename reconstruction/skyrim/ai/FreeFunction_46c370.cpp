@@ -5,7 +5,7 @@
 // Labels: in the header of this unit.
 // 0x46c370 IsGuardOrFriend46c370
 // CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter46c370@@@Z
-// Adapted bodies: IsGuardOrFriend46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
+// Adapted bodies: IsGuardOrFriend46c370 with its helpers IsGuard46c370, IsUsable46c370 and CanHelp46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
 #include "FreeFunction_46c370.h"
 
 namespace
@@ -15,13 +15,39 @@ inline bool IsGuard46c370(const Actor* a_actor)
 {
     return (a_actor->boolBits >> 30) & 1;
 }
+
+// Whether a reference may be asked for help at all: it is in use and, when the filter leaves out the dead, alive.
+inline bool IsUsable46c370(TESObjectREFR* a_ref, const FleeFilter46c370* a_filter)
+{
+    return !(a_filter->skipDead && a_ref->IsDead(false)) && !a_ref->IsDeleted() && !a_ref->IsIgnored() && !a_ref->IsDisabled();
+}
+
+// Whether an actor can help the one on the run: a guard, not the one on the run himself, who is neither disabled nor deleted, is not in
+// combat, is not one that the other's combat controller answers yes for, and is alive when the filter leaves out the dead. The player
+// gets no such help.
+inline bool CanHelp46c370(Actor* a_actor, SwimActor7bafd0* a_fleeing, const FleeFilter46c370* a_filter)
+{
+    bool hostile = false;
+    if (!a_actor) {
+        return false;
+    }
+    if (a_actor->IsInCombat()) {
+        hostile = true;
+    } else if (a_fleeing->IsInCombat()) {
+        if (a_fleeing->combatController->Function5610d0(a_actor)) {
+            hostile = true;
+        }
+    }
+    // NOTE: original asks the actor again whether he is disabled, dead or deleted, although the reference was asked before.
+    return a_actor != a_fleeing && a_fleeing != gActor31df300 && !hostile && !a_actor->IsDisabled() && !(a_filter->skipDead && a_actor->IsDead(false)) &&
+           !a_actor->IsDeleted() && IsGuard46c370(a_actor);
+}
 }  // namespace
 
 // Accepts a reference that the actor on the run can turn to for help and remembers it.
 bool IsGuardOrFriend46c370(TESObjectREFR* a_ref, const FleeFilter46c370* a_filter)
 {
-    if (!a_ref || !a_filter || (a_filter->skipDead && a_ref->IsDead(false)) || a_ref->IsDeleted() || a_ref->IsIgnored() ||
-        a_ref->IsDisabled()) {
+    if (!a_ref || !a_filter || !IsUsable46c370(a_ref, a_filter)) {
         return false;
     }
     SwimActor7bafd0* fleeing = a_filter->fleeing;
@@ -30,20 +56,7 @@ bool IsGuardOrFriend46c370(TESObjectREFR* a_ref, const FleeFilter46c370* a_filte
     }
 
     Actor* actor = a_ref->AsActor();
-    bool   hostile = false;
-    if (!actor) {
-        return false;
-    }
-    if (actor->IsInCombat()) {
-        hostile = true;
-    } else if (fleeing->IsInCombat()) {
-        if (fleeing->combatController->Function5610d0(actor)) {
-            hostile = true;
-        }
-    }
-
-    if (actor == fleeing || fleeing == gActor31df300 || hostile || actor->IsDisabled() || (a_filter->skipDead && actor->IsDead(false)) ||
-        actor->IsDeleted() || !IsGuard46c370(actor)) {
+    if (!CanHelp46c370(actor, fleeing, a_filter)) {
         return false;
     }
 
