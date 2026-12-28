@@ -4,7 +4,7 @@
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
-// a_file, code, context, buffer, text, size, data, path, amount, slot, sound, reader, record, level, number: GUESS(low); locals
+// a_file, code, context, buffer, text, size, data, path, amount, slot, sound, reader, record, level: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
 // Reads the record of a weapon: one sub-record after the other, each into the part of the form it belongs to.
@@ -108,6 +108,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             std::memset(&weaponData, 0, sizeof(weaponData));
             if (a_file->formVersion < kWeaponDataVersion) {
                 ChunkReader reader(a_file);
+                // BUG: original gives this record no values before it reads, so a sub-record that is too short leaves some undefined.
                 Record28dff0 record;
                 reader.Read(record.animationType);
                 reader.SkipByte();
