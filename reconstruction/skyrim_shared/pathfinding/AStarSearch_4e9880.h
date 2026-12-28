@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
 // AStarNodeCreator, NewNode, heap, nodeData, a_heap, node, previous: GUESS(low)
-// AStarSearch, AStarNode, AStarQueue, GetOrCreateAStarNode, AddNode, AddStartNode, CREATE_ASTARNODE_RESULT, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node: from AStarSearch_4eb4a0.h; AStarNodeHeap: from AStarNodeHeap_4e57f0.h; NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
+// AStarSearch, AStarNode, AStarQueue, Node, T, Link, N, Creator, GetOrCreateAStarNode, AddNode, AddStartNode, Unlink, Insert, CREATE_ASTARNODE_RESULT, CREATE_ASTARNODE_RESULT_ASTAR_CREATED_NEW_NODE, CREATE_ASTARNODE_RESULT_ASTAR_MUST_SET_LINKDATA, CREATE_ASTARNODE_RESULT_ASTAR_OLD_COST_IS_BETTER, fCost, fHeuristic, iKey, nodeHeap, nodeMap, searchQueue, startNode, a_key, a_cost, a_heuristic, a_nodeData, a_creator, a_node, BSFastNavmeshTriLocation: from AStarSearch_4eb4a0.h, labelled there
+// ParentSpaceNode, TeleportLink: from AStarSearch_4e5300.h; BSFastNavmeshEdgeHandle: from AStarSearch_4e8990.h; AStarNodeHeap, Allocate: from AStarNodeHeap_4e57f0.h; labelled there
+// GetAt: from bscore/BSTHashMap_4cb340.h; SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; labelled there
 // Adapted bodies: AddNode, whose switch over the results is that of the sibling's AddStartNode (CC0-1.0)
 #pragma once
 
@@ -11,6 +13,7 @@
 
 #include "AStarSearch_4e5300.h"
 #include "AStarSearch_4e8990.h"
+#include "AStarSearch_4eb4a0.h"
 
 static_assert(sizeof(AStarNode<ParentSpaceNode, TeleportLink>) == 0x58, "size of a node between cells");
 static_assert(sizeof(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>) == 0x60, "size of a node with an edge");
