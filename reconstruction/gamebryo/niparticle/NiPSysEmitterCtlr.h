@@ -34,7 +34,7 @@ struct InterpolatorRef
 };
 
 // TailPair, Assign, Clear: GUESS(low); name invented for the key-pair member the ctor leaves empty
-using VolPtr = struct TailPair* volatile;  // volatile: the address is kept in a stack home the EH state needs; see the ctor
+using VolPtr = struct TailPair* volatile;  // volatile: the pair address is held volatile through construction; the ctor writes through it
 struct TailPair
 {
     std::uint8_t* lo;
