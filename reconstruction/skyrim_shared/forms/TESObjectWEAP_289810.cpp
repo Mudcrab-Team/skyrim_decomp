@@ -4,7 +4,7 @@
 // 0x289810 TESObjectWEAP::Load
 // CI hash: 0x289810 ?Load@TESObjectWEAP@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ReadNumbers in TESObjectWEAP_289810.h, from TESFileNumbers::ReadNumbers in skyrim_shared/forms/TESFileNumbers.h of this repository
-// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, reader, record, level, extra: GUESS(low); locals
+// a_file, code, context, buffer, text, size, textureData, critical, path, amount, slot, sound, shader, reader, record, level, extra, number: GUESS(low); locals
 #include "TESObjectWEAP_289810.h"
 
 // Reads the record of a weapon: one sub-record after the other, each into the part of the form it belongs to.
@@ -221,7 +221,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
                 weaponData.skill = WeaponActorValue::kNone;
                 break;
             }
-            // Only a resistance or none stays; any other number becomes none.
+            // Only a value from damage resistance to disease resistance, or none, stays; any other number becomes none.
             if (!((weaponData.resistance >= WeaponActorValue::kDamageResist && weaponData.resistance <= WeaponActorValue::kResistDisease) || weaponData.resistance == WeaponActorValue::kNone)) {
                 weaponData.resistance = WeaponActorValue::kNone;
             }
@@ -230,7 +230,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         case kCriticalDataCode: {
             CriticalFileData critical;
             ReadNumbers(a_file, critical);
-            criticalData.effect = critical.effect;
+            criticalData.effectID = critical.effectID;
             criticalData.prcntMult = critical.prcntMult;
             criticalData.damage = critical.damage;
             criticalData.flags = critical.flags;
@@ -238,8 +238,9 @@ bool TESObjectWEAP::Load(TESFile* a_file)
         break;
         case kEffectNumberCode:
             if (ReadNumber(a_file, number)) {
-                // The number stands in for the shader until the forms of the file are linked.
-                SetEffectShader(reinterpret_cast<TESEffectShader*>(number));
+                TESEffectShader* shader;
+                FormIDStorage::Store(shader, number);
+                SetEffectShader(shader);
             }
             break;
         case kExtraModelCode:
@@ -317,6 +318,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
             }
             break;
         case kSoundLevelCode: {
+            // NOTE: original gives the level no start value and does not test the read.
             std::uint32_t level;
             ReadNumber(a_file, level);
             soundLevel = static_cast<SOUND_LEVEL>(level > 4 ? static_cast<std::uint32_t>(SOUND_LEVEL::kNormal) : level);
@@ -332,12 +334,7 @@ bool TESObjectWEAP::Load(TESFile* a_file)
     }
     // A weapon fires at least one projectile.
     if (!weaponData.GetNumProjectiles()) {
-        if (g_default207b170 != 1 && !weaponData.rangedData) {
-            weaponData.rangedData = new RangedData;
-        }
-        if (weaponData.rangedData) {
-            weaponData.rangedData->numProjectiles = 1;
-        }
+        SetNumProjectiles(1);
     }
     if (weaponData.animationType >= 10) {
         weaponData.animationType = 0;

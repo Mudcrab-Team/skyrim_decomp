@@ -17,7 +17,7 @@
 // kFormContext: GUESS(low); the memory context number the form code selects while it frees its data
 // context: GUESS(low)
 // TESObjectWEAP::Unk1B8::unk00, TESObjectWEAP::Unk1B8::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0A, unk0C, TESEnchantableForm::unk14, unk21C: GUESS(low); members whose use is not needed here
+// TESAttackDamageForm::unk0A, TESAttackDamageForm::unk0C, TESEnchantableForm::unk14, unk21C: GUESS(low); members whose use is not needed here
 // sightFOV, firingRumbleLeftMotorStrength, firingRumbleRightMotorStrength, firingRumbleDuration, numProjectiles, RangedData::unk04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RangedData::unk14: GUESS(low); the community header has an integer rumble pattern here, the merged units of this directory a floating-point number
 // speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType, flags, Data::unk1C, Data::unk37, prcntMult, effect, damage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,7 +25,7 @@
 // Record28dff0, Record288c30: STANDIN GUESS(low); two layouts of the weapon data in a file, declared again because TESObjectWEAP_28dff0.h and TESObjectWEAP_288a60.h have a TESObjectWEAP of their own and cannot be included. A member copied into a known member has its name
 // rangedUnk04, rangedUnk14, dataUnk1C, dataUnk37: GUESS(low); the record members that are copied into unk04 and unk14 of the ranged data and into unk1C and unk37 of the data
 // unk01, unk0D, unk0E, unk0F, unk10, Record28dff0::unk14, unk18, unk21, Record28dff0::unk28, unk4C, unk50, unk58, unk5C, unk64, unk68, unk6C, unk74, unk78, unk7C, unk84, unk88, unk8C: GUESS(low); record members whose meaning is unknown
-// GetNumProjectiles, Function28dff0, Function28dba0, a_file, a_data, a_record: GUESS(low)
+// GetNumProjectiles, SetNumProjectiles, a_count, effectID, Function28dff0, Function28dba0, a_file, a_data, a_record: GUESS(low)
 // TESObjectWEAP::Unk1B8::Unk1B8, TESObjectWEAP::Unk1B8::operator new, TESObjectWEAP::SetEffectShader, a_shader, a_size: GUESS(low)
 // g_default31a56a0, g_default207b160, g_default207b164, g_default207b168, g_default207b16c, g_default31a56a4, g_default207b170: GUESS(low); the values that need no ranged data of their own
 #pragma once
@@ -261,7 +261,10 @@ public:
     struct CriticalData
     {
         float prcntMult;       // 00
-        SpellItem* effect;     // 08
+        union {  // 08, a file names the spell by its number, which the loader stores here
+            std::uint64_t effectID;
+            SpellItem*    effect;
+        };
         std::uint16_t damage;  // 10
         std::uint8_t flags;    // 12
     };
@@ -298,6 +301,18 @@ public:
     bool Load(TESFile* a_file) override;  // 06, compared: 0x289810
 
     void SetEffectShader(TESEffectShader* a_shader);  // compared: 0x28c040
+
+    // A count that is not the default needs the optional group of ranged values, so the group is made first;
+    // then the count is stored when there is a group.
+    void SetNumProjectiles(std::int8_t a_count)
+    {
+        if (g_default207b170 != a_count && !weaponData.rangedData) {
+            weaponData.rangedData = new RangedData;
+        }
+        if (weaponData.rangedData) {
+            weaponData.rangedData->numProjectiles = a_count;
+        }
+    }
 
     // The data of a weapon as an older file holds it.
     struct Record28dff0
