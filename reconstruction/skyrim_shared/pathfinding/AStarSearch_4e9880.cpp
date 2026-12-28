@@ -2,7 +2,6 @@
 // Code origin: adapted from the cited body of momusdigital/fnv_decomp and corrected to the pinned image listing, in the templates of AStarSearch_4e9880.h; this file only instantiates them.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
-// AddStartNode, GetOrCreateAStarNode, CREATE_ASTARNODE_RESULT: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in AStarSearch_4eb4a0.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4e5e10 AStarSearch<ParentSpaceNode, TeleportLink, 1>::AddNode
 // CI hash: 0x4e5e10 ?AddNode@?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@QEAAPEAV?$AStarNode@UParentSpaceNode@@UTeleportLink@@@@_KAEBUParentSpaceNode@@MM@Z
