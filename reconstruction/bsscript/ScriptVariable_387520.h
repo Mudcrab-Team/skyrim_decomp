@@ -23,8 +23,10 @@ using ScriptName = BSStringT<char, -1, DynamicMemoryManagementPol>;
 // One variable a script declares.
 struct ScriptVariable
 {
+    // Starts without a name, with the number and the value zero.
     ScriptVariable();  // callee at 0x387490
 
+    // Takes the memory from the engine heap.
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
     // True when a_other is null or declares something else: another kind, id, value or name.

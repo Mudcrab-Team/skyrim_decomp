@@ -12,14 +12,15 @@
 // strcpy_s, tolower: LIBRARY(C runtime)
 // kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode: GUESS(low); as in the merged bsscript/FreeFunction_34b7f0.h
 // ScriptLineKind, kSet, kIf, kElse, kElseIf, kEndIf, kReferencedObject, kScriptName, kReturn, kReference: GUESS(low); by the commands that the texts of the errors name, and by the words of the language
-// ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class and for the commands only
-// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, SCRIPT_LINE::SetRemainder: GUESS(low); the names are ours, the bodies are among the adapted ones that the .cpp lists
-// lines, IsReservedWord, kOpenBlockMarker, kLineHeadSize, CopyBytes, unk00, unk04, unk3C, unk70: GUESS(low); CopyBytes is of the same kind as in the merged skyrim_shared/forms/TESForm_1e37d0.h
+// ScriptCompiler::GetFunction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it outside the class
+// ScriptCompiler::IsSeparator, ScriptCompiler::ExpandExpression, ScriptCompiler::CompileBlockParameters, SCRIPT_LINE::SetRemainder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body; the name is ours
+// CopyBytes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the one-line copy resembles that body, which was not opened; the name is ours
+// lines, IsReservedWord, kOpenBlockMarker, kLineHeadSize, unk00, unk04, unk3C, unk70: GUESS(low)
 // LookupByEditorID: GUESS(low); after the community name of a static function of TESForm
 // g_blockTypes20985e0, g_consoleCommands208d130, g_scriptCommands207ea90, g_expressionErrors207e448, g_invalidBlockType183b548, g_questScriptBlock183b520, g_mismatchedBlock183b500, g_beginWithoutEnd183b928, g_nestedBlock183b8a0, g_mismatchedBlockLine183b958, g_missingBlockType183b580, g_blockNotStored183b5b8, g_invalidVariableName183b5f8, g_missingDeclarationName183b630, g_missingSetName183b660: GUESS(low); the merged units name some of these objects otherwise
 // g_setParentheses183b6d0, g_missingSetExpression183b708, g_postfixError183b740, g_missingTo183b6a0, g_unknownVariable183b688, g_mismatchedParentheses183b758, g_mismatchedIf183b770, g_unknownFunction183b790, g_referenceRequired183b7b0, g_invalidReference183b7f0, g_scriptTooLong183b868: GUESS(low)
 // a_numParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_isBlockType, a_length, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
+// a_parameters, a_variableName, a_line, a_data, a_size, a_index, a_block, a_length, a_word, a_addVariable, a_allowUnknown, a_name, a_outId, a_infix, a_editorID, a_format, a_offset, a_allowVariable, a_start, a_input, a_output, a_character, a_beginLine, a_code, a_script, a_target, a_source, newVariable, word, converter, buffer, i, found, block, compile, node, to, position, length, postfix, object, count, foundEnd: GUESS(low)
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
 // TESForm, TESObjectREFR: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/Hazard.h, labelled there
 // ScriptVariable, ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger, ScriptVariable::name, ScriptName, BSStringT, DynamicMemoryManagementPol, Set, QString, _stricmp: from bsscript/ScriptVariable_387520.h, bscore/BSStringT_10c5b0.h, labelled there
@@ -202,28 +203,28 @@ extern SCRIPT_FUNCTION g_scriptCommands207ea90[0x2E1];   // data at 0x207ea90
 extern const char* g_expressionErrors207e448[];  // data at 0x207e448
 
 // The texts for the errors of a line.
-extern const char g_invalidBlockType183b548[];  // data at 0x83b548: the block type after begin is not known
-extern const char g_questScriptBlock183b520[];  // data at 0x83b520: the block type needs a reference, and a quest script has none
-extern const char g_mismatchedBlock183b500[];  // data at 0x83b500: begin and end do not go together
-extern const char g_beginWithoutEnd183b928[];  // data at 0x83b928: the block that starts in this line has no end; takes the line number
-extern const char g_nestedBlock183b8a0[];  // data at 0x83b8a0: a block starts inside another one
-extern const char g_mismatchedBlockLine183b958[];  // data at 0x83b958: begin and end do not go together; takes the line number
-extern const char g_missingBlockType183b580[];  // data at 0x83b580: nothing stands after begin
-extern const char g_blockNotStored183b5b8[];  // data at 0x83b5b8: end without an open block
-extern const char g_invalidVariableName183b5f8[];  // data at 0x83b5f8: the name cannot be used for a variable; takes the name
-extern const char g_missingDeclarationName183b630[];  // data at 0x83b630: a declaration without a name
-extern const char g_missingSetName183b660[];  // data at 0x83b660: nothing stands after set
-extern const char g_setParentheses183b6d0[];  // data at 0x83b6d0: parentheses that do not match in a set line
-extern const char g_missingSetExpression183b708[];  // data at 0x83b708: nothing stands behind the word to
-extern const char g_postfixError183b740[];  // data at 0x83b740: the expression could not be put into postfix order
-extern const char g_missingTo183b6a0[];  // data at 0x83b6a0: a set line without the word to
-extern const char g_unknownVariable183b688[];  // data at 0x83b688: the word names no variable; takes the word
-extern const char g_mismatchedParentheses183b758[];  // data at 0x83b758: parentheses that do not match in an if line
-extern const char g_mismatchedIf183b770[];  // data at 0x83b770: if, else and endif do not go together
-extern const char g_unknownFunction183b790[];  // data at 0x83b790: no command has this code; takes the code
-extern const char g_referenceRequired183b7b0[];  // data at 0x83b7b0: the command needs a reference, and a quest script has none
-extern const char g_invalidReference183b7f0[];  // data at 0x83b7f0: the word names no object in the world; takes the word
-extern const char g_scriptTooLong183b868[];  // data at 0x83b868: the compiled script does not fit
+extern const char g_invalidBlockType183b548[];  // data at 0x183b548: the block type after begin is not known
+extern const char g_questScriptBlock183b520[];  // data at 0x183b520: the block type needs a reference, and a quest script has none
+extern const char g_mismatchedBlock183b500[];  // data at 0x183b500: begin and end do not go together
+extern const char g_beginWithoutEnd183b928[];  // data at 0x183b928: the block that starts in this line has no end; takes the line number
+extern const char g_nestedBlock183b8a0[];  // data at 0x183b8a0: a block starts inside another one
+extern const char g_mismatchedBlockLine183b958[];  // data at 0x183b958: begin and end do not go together; takes the line number
+extern const char g_missingBlockType183b580[];  // data at 0x183b580: nothing stands after begin
+extern const char g_blockNotStored183b5b8[];  // data at 0x183b5b8: end without an open block
+extern const char g_invalidVariableName183b5f8[];  // data at 0x183b5f8: the name cannot be used for a variable; takes the name
+extern const char g_missingDeclarationName183b630[];  // data at 0x183b630: a declaration without a name
+extern const char g_missingSetName183b660[];  // data at 0x183b660: nothing stands after set
+extern const char g_setParentheses183b6d0[];  // data at 0x183b6d0: parentheses that do not match in a set line
+extern const char g_missingSetExpression183b708[];  // data at 0x183b708: nothing stands behind the word to
+extern const char g_postfixError183b740[];  // data at 0x183b740: the expression could not be put into postfix order
+extern const char g_missingTo183b6a0[];  // data at 0x183b6a0: a set line without the word to
+extern const char g_unknownVariable183b688[];  // data at 0x183b688: the word names no variable; takes the word
+extern const char g_mismatchedParentheses183b758[];  // data at 0x183b758: parentheses that do not match in an if line
+extern const char g_mismatchedIf183b770[];  // data at 0x183b770: if, else and endif do not go together
+extern const char g_unknownFunction183b790[];  // data at 0x183b790: no command has this code; takes the code
+extern const char g_referenceRequired183b7b0[];  // data at 0x183b7b0: the command needs a reference, and a quest script has none
+extern const char g_invalidReference183b7f0[];  // data at 0x183b7f0: the word names no object in the world; takes the word
+extern const char g_scriptTooLong183b868[];  // data at 0x183b868: the compiled script does not fit
 
 // Copies a block of plain data of the given size.
 inline void CopyBytes(void* a_target, const void* a_source, std::size_t a_size)
@@ -313,12 +314,37 @@ public:
         return -1;
     }
 
-    // The kind of block with this number or the command with this code, or null when no command has it.
-    static SCRIPT_FUNCTION* GetFunction(std::int32_t a_code, bool a_isBlockType)
+    // Compiles what stands behind the name of a kind of block, with the compile function of that kind, and puts the result behind
+    // the output that the line has already. Without a kind of block or without parameters there is nothing to compile. Returns
+    // false when a quest script cannot hold such a block and when the compile function refuses the parameters.
+    static bool CompileBlockParameters(const SCRIPT_FUNCTION* a_block, ScriptCompileData* a_data, SCRIPT_LINE* a_line)
     {
-        if (a_isBlockType) {
-            return &g_blockTypes20985e0[a_code];
+        if (!a_block) {
+            return true;
         }
+        if (a_block->referenceFunction && a_data->isQuestScript) {
+            ScriptError(a_data, g_questScriptBlock183b520);
+            return false;
+        }
+        // These two locals are named after the members they copy.
+        SCRIPT_PARAMETER* params = a_block->params;
+        if (params) {
+            SCRIPT_FUNCTION::Compile_t* compile = a_block->compileFunction;
+            std::uint16_t               numParams = a_block->numParams;
+            SCRIPT_LINE                 line;
+            line.SetRemainder(*a_line);
+            if (!compile(numParams, params, &line, a_data)) {
+                return false;
+            }
+            CopyBytes(&a_line->output[a_line->outputSize], line.output, line.outputSize);
+            a_line->outputSize += line.outputSize;
+        }
+        return true;
+    }
+
+    // The command with this code, or null when no command has it.
+    static SCRIPT_FUNCTION* GetFunction(std::int32_t a_code)
+    {
         if (a_code >= 0x100 && a_code <= 0x2C0) {
             return &g_consoleCommands208d130[a_code - 0x100];
         }

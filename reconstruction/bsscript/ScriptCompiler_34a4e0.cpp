@@ -5,7 +5,7 @@
 // 0x34a4e0 ScriptCompiler::CompileLine
 // CI hash: 0x34a4e0 ?CompileLine@ScriptCompiler@@QEAA_NPEAVScript@@PEAVScriptCompileData@@PEAUSCRIPT_LINE@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_b_f4.cpp:14
-// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines (the sibling's name), from the merged bsscript/FreeFunction_34b7f0.cpp, itself adapted from that sibling.
+// Adapted bodies: ScriptCompiler::CompileLine with its parts ScriptCompiler::CompileBlockParameters, StoreBlockBegin, ScriptCompiler::ExpandExpression and SCRIPT_LINE::SetRemainder, ScriptCompiler::GetFunction, ScriptCompiler::IsSeparator (as SkipWhiteSpace), SCRIPT_LINE::SCRIPT_LINE and SCRIPT_WORD::SCRIPT_WORD, from src/f4staging/f4blk_1404e0000_b_f4.cpp (0x1404eb9d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; ScriptCompiler::CountBlockLines (the sibling's name), from the merged bsscript/FreeFunction_34b7f0.cpp, itself adapted from that sibling.
 #include "ScriptCompiler_34a4e0.h"
 
 #include <cstring>
@@ -16,6 +16,16 @@ extern "C" __declspec(dllimport) int tolower(int a_character);
 // Where the output of the open block begins, or zero outside a block.
 // g_blockStart31dfc20: GUESS(low)
 static std::uint32_t g_blockStart31dfc20;  // data at 0x31dfc20
+
+// Puts into the place that the begin line keeps for it where the output of that line ends, for there the block itself begins. The
+// end line turns this into the length of the block. Outside a block no place is kept.
+// StoreBlockBegin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
+static void StoreBlockBegin(ScriptCompileData* a_data, SCRIPT_LINE* a_line)
+{
+    if (g_blockStart31dfc20) {
+        *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
+    }
+}
 
 // Compiles one line of a script into its output and, unless it declares a variable, puts that output behind what is there
 // already. Returns false when the line cannot be compiled and reports why. Two cases fail without a message from here: an if or
@@ -52,33 +62,10 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
             *reinterpret_cast<std::uint32_t*>(&a_line->output[a_line->outputSize]) = kOpenBlockMarker;
             g_blockStart31dfc20 = a_line->outputSize + a_data->outputOffset;
             a_line->outputSize += 4;
-            SCRIPT_FUNCTION* block = GetFunction(i, true);
-            // NOTE: original tests the answer here too, as for a command: GetFunction can answer null, which it does for a code
-            // that names no command. CompileLine of Fallout 4 holds the same test (the f4_decomp source named above).
-            if (block) {
-                if (block->referenceFunction && a_data->isQuestScript) {
-                    ScriptError(a_data, g_questScriptBlock183b520);
-                    return false;
-                }
-                // These two locals are named after the members they copy, which the header labels.
-                SCRIPT_PARAMETER* params = block->params;
-                if (params) {
-                    SCRIPT_FUNCTION::Compile_t* compile = block->compileFunction;
-                    std::uint16_t               numParams = block->numParams;
-                    SCRIPT_LINE                 line;
-                    line.SetRemainder(*a_line);
-                    if (!compile(numParams, params, &line, a_data)) {
-                        return false;
-                    }
-                    CopyBytes(&a_line->output[a_line->outputSize], line.output, line.outputSize);
-                    a_line->outputSize += line.outputSize;
-                }
+            if (!CompileBlockParameters(&g_blockTypes20985e0[i], a_data, a_line)) {
+                return false;
             }
-            // NOTE: original tests the place again here: the block's own compile function has run in between, and the length
-            // is filled in only while a block is open. CompileLine of Fallout 4 holds the same test (the source named above).
-            if (g_blockStart31dfc20) {
-                *reinterpret_cast<std::uint32_t*>(&a_line->output[g_blockStart31dfc20 - a_data->outputOffset]) = a_line->outputSize + a_data->outputOffset;
-            }
+            StoreBlockBegin(a_data, a_line);
         } else {
             ScriptError(a_data, g_missingBlockType183b580);
             return false;
@@ -235,7 +222,7 @@ bool ScriptCompiler::CompileLine(Script* a_script, ScriptCompileData* a_data, SC
     case kReturn:
         break;
     default: {
-        SCRIPT_FUNCTION* function = GetFunction(a_line->expression, false);
+        SCRIPT_FUNCTION* function = GetFunction(a_line->expression);
         if (!function) {
             ScriptError(a_data, g_unknownFunction183b790, a_line->expression);
             return false;
