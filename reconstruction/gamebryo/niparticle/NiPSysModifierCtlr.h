@@ -6,6 +6,7 @@
 // NiPSysModifierCtlr: EXE_RTTI
 // GetCtlrID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
+// refCount, unk00: GUESS(low); the counted release the emitter ctor cleanup walks, storage before it
 // NiPSysModifierCtlr::SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiObject, NiInterpolator, NiTimeController, NiInterpController, NiSingleInterpController: STANDIN EXE_RTTI; no members, only the virtuals these units name
 // NiTimeController::SaveBinary, NiTimeController::Stop, NiStream, SaveLinkID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SaveLinkID is stream slot 0C
@@ -23,8 +24,8 @@ public:
 class NiInterpolator : public NiObject
 {
 public:
-    std::uint8_t unk00[8];  // GUESS(low); storage before the counted release
-    volatile long refCount;  // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long // 08: GUESS(low); the counted release the emitter ctor's cleanup walks
+    std::uint8_t unk00[8];
+    volatile long refCount;  // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long // 08
 };
 
 class NiStream
@@ -68,7 +69,8 @@ public:
 class NiPSysModifierCtlr : public NiSingleInterpController
 {
 public:
-    __declspec(noinline) NiPSysModifierCtlr();  // noinline: the derived ctor's first action is this base call, out of line in the pinned image
+    // noinline: own body at 0xfa0cf0 in the pinned image; the derived ctor calls it out of line first
+    __declspec(noinline) NiPSysModifierCtlr();
     virtual void* GetCtlrID() const;
     void SaveBinary(NiStream& stream) override;
     std::uint8_t padding[0x48];
