@@ -6,7 +6,7 @@
 // memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkFinishLoadedObjectFlag, finishing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddReference, RemoveReference, GetClassType, CalcContentStatistics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BindableArray, unk0C, hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, a_rhs, ShareObject, a_object, a_collector, a_class: GUESS(low) STANDIN
+// hkStringPtr::operator=, a_string, BindableArray, unk0C, hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, a_rhs, ShareObject, a_object, a_collector, a_class: GUESS(low) STANDIN
 // The constructors that rebuild a node loaded from a packfile in place: they keep the loaded data and
 // reset only what is not saved (the cached bindables, the node id). The default and copy constructors make a new object.
 #pragma once

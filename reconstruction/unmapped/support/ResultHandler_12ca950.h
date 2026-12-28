@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: partly adapted from the handler of 0x12caf20 (unmapped/support/FreeFunction_12caf20.h), checked against the pinned image listing.
 // Adapted bodies: CallableBase::Invoke, the template of the merged unmapped/support/Callback.h, instantiated here; ResultHandler_12ca950::operator(), partly, from the handler of 0x12caf20 (unmapped/support/FreeFunction_12caf20.h).
-// ResultHandler_12ca950: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
+// ResultHandler_12ca950: GUESS(low) STANDIN; in the image a lambda, whose type has a number and no name
 // ResultRequest_12ca950, ResultCallable_12ca950, a_params, request, requestId, result, error, found: GUESS(low)
 // BSPlatform, BNetResult, BSAsyncRequest, BSAsyncRequestBase, VoidParams, VoidFunction, NoteReply_12caf20, RemoveRequest_12caf20, Function12b2b60, Function12b4840, bnet, bnet_std, detail, CallableBase, ICopyableCallable, Invoke, callback: from the included headers, labelled there
 #pragma once
