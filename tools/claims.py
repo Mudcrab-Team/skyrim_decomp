@@ -295,25 +295,37 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def _claim_owners(raw):
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    return {(owner.get('login') or '').casefold() for owner in owners if owner.get('login')}
+
+
 def holds_claim(pull, raw):
     """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
-    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
     login = ((pull.get('user') or {}).get('login') or '').casefold()
     # A draft counts only through its own update time, like any other activity.
     return ('pull_request' in pull and pull.get('state') == 'open' and not pull.get('draft') and bool(login)
-            and login in {(owner.get('login') or '').casefold() for owner in owners}
+            and login in _claim_owners(raw)
             and raw.get('number') in linked_claims(pull.get('body')))
 
 
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim.
+    """Comments and linked PR activity from the claimant also renew the containing claim.
 
     A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
-    and nothing else holds the functions of a PR without a claim block."""
-    updated = raw.get('updated_at')
+    and nothing else holds the functions of a PR without a claim block. Comments from others, cross-referenced PRs
+    from others, and closed PRs (whose updated_at changes when a bot closes them) do not renew the claim."""
+    owners = _claim_owners(raw)
+    updated = raw.get('created_at') if (raw.get('comments') and raw.get('created_at') and owners) else raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
         return updated
+
+    def by_owner(actor):
+        if not owners:
+            return True
+        return ((actor or {}).get('login') or '').casefold() in owners
+
     for page in range(1, 101):
         events = api(f'repos/{repo}/issues/{raw["number"]}/timeline?per_page=100&page={page}')
         for event in events:
@@ -336,9 +348,16 @@ def activity(api, repo, raw):
                     raw.setdefault('claim_takeovers', []).append((a, b))
             if event.get('event') == 'renamed' and MANAGED in (raw.get('body') or ''):
                 continue  # automatic scope/title maintenance is not a broad renewal
+            if event.get('event') == 'commented' and not by_owner(event.get('actor') or event.get('user')):
+                continue  # comments from other users or bots do not renew a claim
             linked = (event.get('source') or {}).get('issue') or {}
-            if event.get('event') == 'cross-referenced' and 'pull_request' not in linked:
-                continue  # another issue merely naming the claim is not work on it
+            if event.get('event') == 'cross-referenced':
+                if 'pull_request' not in linked:
+                    continue  # another issue merely naming the claim is not work on it
+                if not by_owner(linked.get('user')):
+                    continue  # another contributor's PR referencing the claim is not work on it
+                if linked.get('state') == 'closed':
+                    continue  # a closed PR (e.g. closed by the PR bot) must not renew the claim
             dates = [event.get('updated_at'), event.get('created_at')]
             if 'pull_request' in linked:
                 dates.append(linked.get('updated_at'))

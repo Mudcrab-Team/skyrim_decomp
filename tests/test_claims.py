@@ -224,10 +224,31 @@ class ClaimsTests(unittest.TestCase):
         issue = raw(old=True)
         def api(_):
             return [{'event': 'cross-referenced', 'created_at': issue['updated_at'],
-                     'source': {'issue': {'pull_request': {}, 'updated_at': NOW}}}]
+                     'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'creator'},
+                                          'updated_at': NOW}}}]
         # The presence of pull_request identifies a PR even when its payload is empty.
         issue['updated_at'] = claims.activity(api, 'x/y', issue)
         self.assertTrue(claims.live(claims.parse_issue(issue)))
+
+    def test_non_owner_comment_other_pr_and_closed_pr_do_not_extend_lapse(self):
+        issue = raw(old=True)
+        old = issue['updated_at']
+        issue['created_at'] = old
+        issue['comments'] = 1
+        issue['updated_at'] = NOW  # GitHub bumped updated_at when a non-owner commented
+        events = [
+            {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'stranger'},
+             'body': 'bump'},
+            {'event': 'cross-referenced', 'created_at': NOW,
+             'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'stranger'},
+                                  'updated_at': NOW}}},
+            {'event': 'cross-referenced', 'created_at': old,
+             'source': {'issue': {'pull_request': {}, 'state': 'closed', 'user': {'login': 'creator'},
+                                  'updated_at': NOW}}},
+        ]
+        issue['updated_at'] = claims.activity(lambda _: events, 'x/y', issue)
+        self.assertEqual(issue['updated_at'], old)
+        self.assertFalse(claims.live(claims.parse_issue(issue)))
 
     def test_split_under_limit_round_trips_all_entries(self):
         entries = [(r, r + 1) for r in range(10000, 23000)]
@@ -458,7 +479,8 @@ class ClaimsTests(unittest.TestCase):
     def test_a_recent_comment_keeps_an_old_claim_alive(self):
         old = raw(1, old=True)
         old['comments'] = 1
-        fresh = {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'body': 'still working'}
+        fresh = {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'creator'},
+                 'body': 'still working'}
         fake = FakeGh([old])
         original = fake.run
 
@@ -488,7 +510,8 @@ class ClaimsTests(unittest.TestCase):
     def test_a_linked_pull_request_renews_the_claim(self):
         linked = {'event': 'cross-referenced', 'created_at': '2020-01-01T00:00:00Z',
                   'updated_at': '2020-01-01T00:00:00Z',
-                  'source': {'issue': {'number': 40, 'pull_request': {}, 'updated_at': NOW}}}
+                  'source': {'issue': {'number': 40, 'pull_request': {}, 'state': 'open',
+                                       'user': {'login': 'creator'}, 'updated_at': NOW}}}
         gh = self.timeline_gh([raw(1, old=True)], [linked])
         self.assertEqual(claims.sweep(gh, self.matched_public()), ([], []))
 
