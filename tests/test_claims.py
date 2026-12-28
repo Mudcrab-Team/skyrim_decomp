@@ -236,9 +236,14 @@ class ClaimsTests(unittest.TestCase):
         issue['created_at'] = old
         issue['comments'] = 1
         issue['updated_at'] = NOW  # GitHub bumped updated_at when a non-owner commented
+        renewal = '<!-- ' + claims.RENEWAL + ' ' + json.dumps(
+            {'entries': [['0x1000', '0x1001']], 'previous_activity': old}) + ' -->'
         events = [
             {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'stranger'},
              'body': 'bump'},
+            {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'stranger'},
+             'body': renewal},
+            {'event': 'mentioned', 'created_at': NOW, 'actor': {'login': 'creator'}},
             {'event': 'cross-referenced', 'created_at': NOW,
              'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'stranger'},
                                   'updated_at': NOW}}},
@@ -249,6 +254,27 @@ class ClaimsTests(unittest.TestCase):
         issue['updated_at'] = claims.activity(lambda _: events, 'x/y', issue)
         self.assertEqual(issue['updated_at'], old)
         self.assertFalse(claims.live(claims.parse_issue(issue)))
+        self.assertNotIn('claim_renewals', issue)
+
+    def test_merged_owner_pr_counts_merged_at_not_post_merge_updated_at(self):
+        issue = raw(old=True)
+        old = issue['updated_at']
+        merged = (datetime.now(timezone.utc) - timedelta(hours=30)).isoformat()
+        event = {'event': 'cross-referenced', 'created_at': old,
+                 'source': {'issue': {'pull_request': {'merged_at': merged}, 'state': 'closed',
+                                      'user': {'login': 'creator'}, 'updated_at': NOW}}}
+        self.assertEqual(claims.activity(lambda _: [event], 'x/y', issue), merged)
+
+    def test_sweep_closes_old_claim_bumped_by_non_owner_comment(self):
+        issue = raw(1, old=True)
+        old = issue['updated_at']
+        issue['created_at'] = old
+        issue['comments'] = 1
+        issue['updated_at'] = NOW
+        events = [{'event': 'commented', 'created_at': NOW, 'updated_at': NOW,
+                   'actor': {'login': 'stranger'}, 'body': 'bump'}]
+        gh = self.timeline_gh([issue], events)
+        self.assertEqual(claims.sweep(gh, self.matched_public()), ([], [1]))
 
     def test_split_under_limit_round_trips_all_entries(self):
         entries = [(r, r + 1) for r in range(10000, 23000)]
