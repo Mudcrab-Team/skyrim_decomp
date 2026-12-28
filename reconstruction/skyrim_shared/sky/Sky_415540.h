@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, ForceWeather, ResetWeather, TESWeather, currentWeather, lastWeather, defaultWeather, overrideWeather, currentGameHour, lastWeatherUpdate, currentWeatherPct, flags, Calendar, GetHour: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function415660, WeatherWatcher21a36f0, watchedWeather, g_weatherWatcher21a36f0, g_calendar21a05d0, kWeatherForced, kWeatherChanged, unk00, gap00, unk68, unk1BC: GUESS(low)
-// Sky::Function4158d0, a_time, a_blendTime, a_blend, a_timeWeight: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,7 +38,6 @@ public:
     void ForceWeather(TESWeather* weather, bool override);
     void ResetWeather();
     void Function415660();
-    void Function4158d0(std::uint32_t a_time, std::uint32_t a_blendTime, bool a_blend, float a_timeWeight);  // compared: 0x4158d0
 
     std::uint8_t gap00[0x48];
     // 048
