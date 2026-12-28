@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the texts it points to; unmapped/support/Owner13d2850_13d2850.h, PreferenceRequest_136eb50.h and RefreshSessionRequest1413ff0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and the texts it points to; unmapped/support/Owner13d2850_13d2850.h and PreferenceRequest_136eb50.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // 0x13d2740 PreferenceParams_136eb50::WriteTo
