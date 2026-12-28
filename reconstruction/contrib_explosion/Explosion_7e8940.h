@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its callers; the private FO4 sibling, through the merged bscore/BSSimpleList.h; the merged Explosion_7e5d00.h; community declarations, names only; the Fallout 3 and Fallout 4 siblings, named by the origin check only; CrashLogger PDB names; the executable's run-time type information; the included shared headers, labelled there).
+// Source exposure: mixed (the pinned image listing and its callers; the private FO4 sibling, through the merged bscore/BSSimpleList.h; the merged Explosion_7e5d00.h; community declarations, names only; CrashLogger PDB names; the executable's run-time type information; the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known.
+// Adapted bodies: none in this unit. The list push it calls is the AddHead of the included merged bscore/BSSimpleList.h, which that header adapted from fo4-private@1b765c70 (author-permission) and labels there.
 // Explosion: EXE_RTTI; the same partial view as in Explosion_7e5d00.h
 // Explosion::FindTargets: CRASHLOGGER_PDB(59818@2026.10.24); a caller, named here only
 // Function7e8940, ExplosionTarget7e5d00, ExplosionTarget7e5d00::handle, ExplosionTarget7e5d00::flags, ExplosionTarget7e5d00::hits, HitRecord7e5d00, HitRecord7e5d00::key, HitRecord7e5d00::value, kMemoryContext, Explosion::targets, Explosion::unkA0, Explosion::unkD8, a_record, a_key, a_value, a_size: GUESS(low)

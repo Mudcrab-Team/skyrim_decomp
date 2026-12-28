@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its callers; the private FO4 sibling, through the merged bscore/BSSimpleList.h; community declarations, names only; the Fallout 3 and Fallout 4 siblings, named by the origin check only; CrashLogger PDB names; the executable's run-time type information).
+// Source exposure: mixed (the pinned image listing and its callers; the private FO4 sibling, through the merged bscore/BSSimpleList.h; community declarations, names only; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known.
+// Adapted bodies: none in this unit. The list push it calls is the AddHead of the included merged bscore/BSSimpleList.h, which that header adapted from fo4-private@1b765c70 (author-permission) and labels there.
 // 0x7e8940 Explosion::Function7e8940
 #include "Explosion_7e8940.h"
 
