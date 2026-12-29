@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Functiona6e0b0, Patha6e0b0, Patha6e0b0::Patha6e0b0, Patha6e0b0::~Patha6e0b0, Patha6e0b0::Format1c9390, Patha6e0b0::Append3bacf0, Patha6e0b0::c_str, Systema6e0b0, GetSystem15999d0, g_format17f6b9c, g_dataFolder19b3dc0, buffer, unk104, text, length, capacity, unk000, rootFolder, path, status, result, a_format, a_text, a_file: GUESS(low) STANDIN; original names are unknown
 // _access, a_path, a_mode: GUESS(high); the names of the C runtime
+// _stat64i32, st_mtime: declared in the included header cwchar
 #pragma once
 #include <cstddef>
 #include <cstdint>
-#include <cwchar>  // _stat64i32: the structure and the function of the C runtime
+#include <cwchar>
 
 extern const char g_format17f6b9c[];      // data at 0x17f6b9c
 extern const char g_dataFolder19b3dc0[];  // data at 0x19b3dc0
