@@ -34,7 +34,7 @@ bool TestFirstTriangleNormalCrossEdge0(TriangleSweep* sweep)
     const float speed = sweep->firstSideAxis.Dot(sweep->relativeVelocity);
     sweep->firstSpeed = speed;
 
-    // The second and the third corner of the second triangle.
+    // The third and the second corner of the second triangle.
     const float c = sweep->firstOrigin + sweep->secondEdgeDelta;
     const float b = sweep->firstOrigin + sweep->firstEdgeDelta;
     SortProjections(sweep->firstOrigin, b, c, moving, order);
