@@ -4,7 +4,7 @@
 // BGSSaveFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSSaveFormBuffer::form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveFormBuffer::GetChangedFlags, changedFlags, unk18, unk1F, unk20, HasFlagBit, a_flags, a_bit: GUESS(low)
-// BGSSaveGameBuffer: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
+// BGSSaveGameBuffer, TESForm: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 #pragma once
 
 #include <cstddef>

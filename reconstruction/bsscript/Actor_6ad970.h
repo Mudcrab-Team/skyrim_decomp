@@ -26,6 +26,7 @@
 // GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::Function64df30, g_garbageCollector219e5d0, a_refr, a_unkFlag, a_object: GUESS(low); the first two as in skyrim_shared/actors/Character_678a50.h
 // TESActorBaseData::Function1dda10, a_buf: GUESS(low)
+// BGSSaveFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared only
 // BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // TESRace::GetMovementType: GUESS(low); as the merged skyrim_shared/actors/TESRace.h names it
 // AddQuestStageItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/PlayerCharacter_74a750.h
