@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x750450",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "modeled the objective array with null begin and end accessors",
+        "read the current objective through its owning quest",
+        "used byte-width movement mask comparisons",
+        "tested a shared load flag and a typed resolved-reference local"
+      ],
+      "still_differs": "The remaining source-level cause has not been isolated",
+      "suspected_cause": "Unknown; the current evidence does not establish a causal explanation",
+      "best_distance": 42.75,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/750450.cpp"
+      }
+    }
+  ]
+}
