@@ -5,6 +5,7 @@
 // a_arg1, a_channels, added, bound, channels: GUESS(low)
 // BSAnimationGraphManager, boundChannels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functionbc0e70, Functionbc1c10, AppendTo, ChannelArray_bc0fc0, ChannelRef_bc0fc0, used: from gamebryo/nianimation/BSAnimationGraphManager_bc0fc0.h, labelled there
+// BSScrapArray: from skyrim_shared/actors/Character_3b9a20.h, labelled there
 #pragma once
 
 #include "BSAnimationGraphManager_bc0fc0.h"

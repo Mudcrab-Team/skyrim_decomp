@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_c_f4.cpp:283
 // ActorMover::Function7919f0, g_movementInterfaceKey3350980, a_request: GUESS(low)
 // a_outFlag, current, first, kYes, second, setGoal, target: GUESS(low)
-// CurrentMovementController, Query01, Query03, Query04, QueryInterface, _ptr: from skyrim_shared/actors/ActorMover_791b50.h, labelled there
+// CurrentMovementController, Query01, Query03, Query04, QueryInterface, _ptr, actor, controller: from skyrim_shared/actors/ActorMover_791b50.h, labelled there
 #pragma once
 
 #include "ActorMover_791b50.h"
