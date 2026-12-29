@@ -53,8 +53,8 @@ inline void StoreError(ResponseError& a_to, ResponseError&& a_from)
     MoveMessage(a_to.detail, a_from.detail);
 }
 
-// A scope that times one kind of work on the owner's statistics while it is alive. Units in unmapped/support compare its
-// two ends, at 0x140bb60 and 0x140bd80.
+// A scope that times one kind of work on the owner's statistics while it is alive. Its purpose follows from its two ends,
+// at 0x140bb60 and 0x140bd80, which units in unmapped/support compare.
 class TimerScope137ab00
 {
 public:

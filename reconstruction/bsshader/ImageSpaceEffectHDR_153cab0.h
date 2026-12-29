@@ -1,10 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers). Also the declarations of bsshader/ImageSpaceEffectDepthOfField_1550d20.h and bsshader/ImageSpaceEffectRefraction_15655b0.h, labelled there.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers). Also the declarations of bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there.
 // Code origin: written from the pinned image listing; the classes come from the included headers, the shape of Setup follows bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp.
 // Adapted bodies: the form of a pass in ImageSpaceEffectHDR::Setup, after ImageSpaceEffectDepthOfField::Setup of bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp (this project, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ImageSpaceEffect, ImageSpaceShaderParam, ImageSpaceManager, BSImagespaceShader, NiTPrimitiveArray, operator new: from the included headers, labelled there
+// ImageSpaceEffect, ImageSpaceEffect::Setup, ImageSpaceShaderParam, ImageSpaceManager, BSImagespaceShader, NiTPrimitiveArray, operator new: from the included headers, labelled there
 // ImageSpaceEffectHDR: STANDIN EXE_RTTI; its virtual table holds the compared Setup in slot 2
-// Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHDRTonemapBlendCinematic, kHDRTonemapBlendCinematicFade, kHDRDownSample16Lum, kHDRDownSample4RGB2Lum, kHDRDownSample16LightAdapt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHDRDownSample4, kPass2, kPass3, kPass4, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
 // g_hdrParams20d7450, kHDRConstant, kHDRAdaptConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, a_param, a_newSize: GUESS(low)
