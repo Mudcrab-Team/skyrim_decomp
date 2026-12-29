@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image, 2013 map, CommonLibSSE-NG@b93280e and existing tree declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original partial declarations from the labelled sources and observed use.
-// Adapted bodies: none.
+// Code origin: adapted from the project's earlier draft of 0x330f20 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
+// Adapted bodies: the local declarations are from the project's earlier draft of 0x330f20 (drafts/sse-steam-1-7-104); no third-party body copied.
+// result, player: GUESS(low)
 // Script: STANDIN SYMBOLS(tesv-2013-map)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_31dfb70: GUESS(low); existing tree spellings.
@@ -25,12 +26,18 @@
 // Unk_B4, Unk_B5, Unk_B6, Unk_B7, Unk_B8, Unk_B9, Unk_BA, Unk_BB, Unk_BC, Unk_BD: OBSERVED; slot indices with existing tree placeholder spelling.
 // Actor::unkA0: GUESS(low)
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::singleton: STANDIN GUESS(low); existing tree spelling for the player pointer.
+// PlayerCharacter::singleton: STANDIN GUESS(low); existing tree spelling for the player pointer
+// ConsoleLog, ConsoleLog::Function90f1b0: GUESS(low); declaration shape from skyrim/interface/ConsoleLog_90f1b0.h
 #pragma once
 
 #include <cstdint>
 #include "../../../../reconstruction/skyrim_shared/forms/TESForm.h"
-#include "../../../../reconstruction/skyrim/interface/ConsoleLog_90f1b0.h"
+
+class ConsoleLog
+{
+public:
+    std::int32_t Function90f1b0(const char* a_fmt, ...);  // callee at 0x90f1b0
+};
 
 class MagicTarget;
 
@@ -185,15 +192,15 @@ public:
 class PlayerCharacter : public Actor
 {
 public:
-    static PlayerCharacter* singleton;
+    static PlayerCharacter* singleton;  // data at 0x3230778
 };
 
 class Script
 {
 public:
-    static bool GetVampireFeedConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetVampireFeedConditionFunction(TESObjectREFR*, void*, void*, double&);  // compared: 0x330f20
 };
 
 extern __declspec(thread) bool Script_tls_0x600;
-extern ConsoleLog* g_31dfb70;
-extern const char g_fmt1837ca0[];
+extern ConsoleLog* g_31dfb70;  // data at 0x31dfb70
+extern const char g_fmt1837ca0[];  // data at 0x1837ca0
