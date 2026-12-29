@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sources of the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; guard adaptation named below.
-// Adapted bodies: bhkWorldWriteLockGuard follows WorldLock in reconstruction/bshavok/bhkRigidBody.h (MIT), specialized to write mode.
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter::DestroyMouseSprings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::grabSpring, PlayerCharacter::grabbedObject, PlayerCharacter::grabObjectWeight, PlayerCharacter::grabType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN OBSERVED; community names, local partial storage views adapted from the listing
@@ -14,12 +14,11 @@
 // bhkMouseSpringAction::SetReferencedObject, bhkMouseSpringAction::AdjustRefCount, bhkMouseSpringAction::GetWorld1, bhkMouseSpringAction::GetWorld2, bhkMouseSpringAction::MoveToWorld, bhkMouseSpringAction::RemoveFromCurrentWorld, bhkMouseSpringAction::DecRefCount, hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name, hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, partial views
 // bhkMouseSpringAction::_refCount, bhkMouseSpringAction::referencedObject, hkpRigidBody::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN OBSERVED; community names, local storage and raw pointer views adapted from the listing
 // _capacity, _local, _data, data, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Character::UpdateCachedValueData, Character::UpdateMovementSpeed, GetScriptEventSourceHolder, hkpUnaryAction::entity, hkpRigidBody::Activate: CRASHLOGGER_PDB(59818@2026.10.24)
+// Character::UpdateCachedValueData, Character::UpdateMovementSpeed, GetScriptEventSourceHolder, hkpUnaryAction::entity, hkpRigidBody::activate: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkMouseSpringAction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpMouseSpringAction: STANDIN EXE_RTTI
 // AutoMemContext: from bscore/AutoMemContext.h; BSTEventSource and BSTEventSink: from leaves/BSTEventSource.h and declarations/BSTEventSink.h; labelled there
-// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, bhkWorldWriteLockGuard::mode, WorldLockMode, kWrite, kReleased, worldLock, bhkMouseSpringAction::cinfo: GUESS(low); mode names as in the merged bshavok/bhkRigidBody.h
-// bhkWorldLock::LockForWrite, bhkWorldLock::UnlockForWrite: SYMBOLS(tesv-2013-map); names as in the merged bshavok/bhkRigidBody.h
+// RemoveTracked, ResolveHandle17ebe0, Clear, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, worldLock, LockForWrite, UnlockForWrite, bhkMouseSpringAction::cinfo: GUESS(low)
 // Unk_*, Slot-like virtual declarations, unk*, a_*: GUESS(low); only the slots and members this unit uses have signatures
 #pragma once
 
@@ -31,7 +30,7 @@
 #include "../../../../reconstruction/leaves/BSTEventSource.h"
 
 class TESObjectREFR;
-struct bhkWorld;
+class bhkWorld;
 class hkpWorld;
 class hkpRigidBody;
 struct BSAnimationGraphEvent;
@@ -114,11 +113,12 @@ public:
     // Constructs an empty pointer.
     NiPointer() : ptr(nullptr) {}
 
-    // NOTE: original quirk (R36): the pointer is stored before its reference is counted and once more after that;
-    // matched caller 0x772a90 uses this same copy form.
+    // Takes a reference to the other pointer's object.
     NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
     {
-        ptr = Retain(a_other.ptr);
+        if (ptr) {
+            ptr->IncRefCount();
+        }
     }
 
     // Releases the referenced object when one is present.
@@ -135,15 +135,6 @@ public:
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
-    // Takes a reference when the object is nonnull and returns it.
-    static T* Retain(T* a_object)
-    {
-        if (a_object) {
-            a_object->IncRefCount();
-        }
-        return a_object;
-    }
-
     T* ptr;  // 00
 };
 
@@ -237,47 +228,39 @@ struct bhkWorldLock
     void UnlockForWrite();  // callee at 0x104fd00
 };
 
-struct bhkWorld
+class bhkWorld
 {
+public:
     std::uint8_t unknown00[0x430];  // 000
     bhkWorldLock* worldLock;        // 430
 };
 static_assert(offsetof(bhkWorld, worldLock) == 0x430, "bhkWorld::worldLock offset");
 
-enum class WorldLockMode : std::uint32_t
-{
-    kWrite = 1,
-    kReleased = 2
-};
-
 // Holds the world write lock for one activation.
 struct bhkWorldWriteLockGuard
 {
     // Acquires the world write lock when one is present.
-    explicit bhkWorldWriteLockGuard(bhkWorld* a_world) : world(a_world), mode(WorldLockMode::kWrite)
+    explicit bhkWorldWriteLockGuard(bhkWorld* a_world) : world(a_world)
     {
         if (world && world->worldLock) {
             world->worldLock->LockForWrite();
         }
     }
 
-    // Releases the lock and records the released state; original quirk (R36), as in the merged WorldLock guards.
+    // Releases the lock when one is present.
     ~bhkWorldWriteLockGuard()
     {
         if (world) {
             bhkWorldLock* const lock = world->worldLock;
-            if (mode == WorldLockMode::kWrite && lock) {
+            if (lock) {
                 lock->UnlockForWrite();
             }
-            world = nullptr;
-            mode = WorldLockMode::kReleased;
         }
     }
 
-    bhkWorld*      world;  // 00
-    WorldLockMode  mode;   // 08
+    bhkWorld* world;  // 00
 };
-static_assert(sizeof(bhkWorldWriteLockGuard) == 0x10, "world lock guard size");
+static_assert(sizeof(bhkWorldWriteLockGuard) == 0x08, "world lock guard size");
 
 // Havok's counted object and action bases, as far as the spring accesses them.
 class hkReferencedObject
@@ -295,7 +278,7 @@ static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 class hkpRigidBody : public hkReferencedObject
 {
 public:
-    void Activate();  // callee at 0xb4aff0
+    void activate();  // callee at 0xb4aff0
 
     bhkWorld* world;  // 10
 };
@@ -351,7 +334,7 @@ public:
         }
     }
 
-    volatile long       _refCount;        // 08
+    long                _refCount;        // 08
     std::uint32_t       unk0C;            // 0C
     hkReferencedObject* referencedObject;  // 10
     void*               cinfo;            // 18
