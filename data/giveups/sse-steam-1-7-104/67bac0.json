@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x67bac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "matched the prologue, zero delta block, time scale branch and mount flag test",
+        "tested by value flag helpers and repeated mount process reads",
+        "tested named scale locals and two stage move options initialization",
+        "tested cached target coordinates and direction unitization forms",
+        "tested constructor and aggregate forms for the move options",
+        "tested controller caching and tail virtual call arrangements",
+        "nine compiler compares under the full profile reached the same wall"
+      ],
+      "still_differs": "register allocation and scheduling in the mount and controller paths",
+      "suspected_cause": "local live ranges and call setup choose different scratch registers",
+      "best_distance": 10.75,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/67bac0.cpp"
+      }
+    }
+  ]
+}
