@@ -1,17 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names, community headers and sibling sources through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the steps are those of BSMultiIndexTriShape::CreateClone in BSMultiIndexTriShape_1574e40.cpp
-// SPDX-License-Identifier: CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfe21f0 BSMultiStreamInstanceTriShape::CreateClone
 // CI hash: 0xfe21f0 ?CreateClone@BSMultiStreamInstanceTriShape@@QEAAPEAV1@AEAVNiCloningProcess@@@Z
 // Adapted bodies: BSMultiStreamInstanceTriShape::CreateClone after BSMultiIndexTriShape::CreateClone of the merged BSMultiIndexTriShape_1574e40.cpp (MIT); the constructor from BSMultiStreamInstanceTriShape_fe2380.cpp (CC0-1.0)
-// BSMultiStreamInstanceTriShape, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount, type, kMultiStreamInstanceType, CopyMembers: from BSMultiStreamInstanceTriShape_fe2380.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// kCloneContext, clone, context, a_cloning: GUESS(low)
-#include "BSMultiStreamInstanceTriShape_fe2380.h"
-#include "bscore/AutoMemContext.h"
-
+// Labels: in the header of this unit.
+#include "BSMultiStreamInstanceTriShape_fe21f0.h"
 namespace
 {
     // The memory context that clones are made in.

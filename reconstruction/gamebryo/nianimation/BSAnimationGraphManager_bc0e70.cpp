@@ -4,9 +4,8 @@
 // 0xbc0e70 BSAnimationGraphManager::Functionbc0e70
 // CI hash: 0xbc0e70 ?Functionbc0e70@BSAnimationGraphManager@@QEAA_NPEAXAEBUChannelArray_bc0fc0@@@Z
 // Adapted bodies: none
-// Labels: in BSAnimationGraphManager_bc0fc0.h.
-#include "BSAnimationGraphManager_bc0fc0.h"
-
+// Labels: in the header of this unit.
+#include "BSAnimationGraphManager_bc0e70.h"
 // Gathers the manager's own channels and the given ones in a scrap array and passes that on with the flag set.
 bool BSAnimationGraphManager::Functionbc0e70(void* a_arg1, const ChannelArray_bc0fc0& a_channels)
 {
