@@ -62,9 +62,7 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// The handlers construct only the temporaries they use and destroy them before the next opcode.
-	// Character conversion, elapsed time and argument counts share one scratch slot. The numeric
-	// stores to this slot disappear when the numbers are ordinary block locals.
+	// Scratch storage shared by single-opcode temporaries (character buffers, timer value, and argument counts).
 	union
 	{
 		char          charBuf[2];
@@ -73,8 +71,7 @@ void GASActionBuffer::Execute(
 		double        nargsNum;
 	} scratch;
 
-	// Calls can need a third live value alongside the two operand buffers. Its storage
-	// precedes the array buffers in the protected frame. A third array moves all six.
+	// Aligned raw storage for per-opcode temporaries constructed with placement new and destroyed explicitly.
 	std::aligned_storage_t<sizeof(GASValue), alignof(GASValue)> callValueBuffer;
 	alignas(GASString) unsigned char stringBufferA[sizeof(GASString)];
 	alignas(16) unsigned char valueBufferA[sizeof(GASValue)];
