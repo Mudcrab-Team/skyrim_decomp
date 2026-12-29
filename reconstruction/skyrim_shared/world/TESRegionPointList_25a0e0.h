@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header; the list helpers are in the included header, which names their source
 // BSSimpleList: from skyrim_shared/world/TESRegionDataList_251000.h, labelled there
-// TESRegionPoint, TESRegionPoint::point, NiPoint2, NiPoint2::x, NiPoint2::y, a_x, a_y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegionPoint, TESRegionPoint::point, NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionPointList, lastScaleResult, ScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iCount: SIBLING(fo4-private@1b765c70, author-permission); the name the merged skyrim_shared/world/TESRegionPointList_25b250.h uses
 // TESRegionPointList::Find: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -28,10 +28,6 @@
 class NiPoint2
 {
 public:
-    // Leaves both coordinates unset.
-    NiPoint2() {}
-    NiPoint2(float a_x, float a_y) : x(a_x), y(a_y) {}
-
     float x;  // 00
     float y;  // 04
 };
