@@ -23,6 +23,7 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* a_buffer)
     SavePoint(a_buffer, unk1C);
     SavePoint(a_buffer, unk28);
     {
+        // NOTE: original tests the address of the array, although there always is one
         const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unk38, _size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {

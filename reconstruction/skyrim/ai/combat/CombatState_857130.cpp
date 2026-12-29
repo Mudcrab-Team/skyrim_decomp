@@ -41,6 +41,7 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
     bleedOutDialogueTimer.SaveGame(a_buffer);
     fleeDialogueTimer.SaveGame(a_buffer);
     {
+        // NOTE: original tests the address of the array, although there always is one
         const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unreachableLocations, _size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
@@ -50,6 +51,7 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
         }
     }
     {
+        // NOTE: original tests the address of the array, although there always is one
         const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&combatThreats, _size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
