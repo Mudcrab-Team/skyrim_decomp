@@ -207,11 +207,13 @@ def make_plan(root, pins, extra_pins=()):
 def projected_dirs(sources, new_of, destinations):
     """Every directory that can participate in a quoted lookup after moving the files."""
     dirs = {p: {posixpath.dirname(new_of.get(p, p)), *v1.INCLUDE_ROOTS} for p in sources}
+    # An angle include that misses by case can still open a repository file on Windows.
+    folded = {name.casefold() for name in destinations}
     edges = {}
     for path, (_, found, angles) in sources.items():
         edges[path] = {resolved for *_, resolved, _tier in found}
         for rooted in angles:
-            if rooted in new_of or (rooted in sources) != (rooted in destinations):
+            if rooted in new_of or (rooted in sources) != (rooted.casefold() in folded):
                 raise Refusal(f'{path}: move would change an angle include of {rooted}')
             if rooted in sources:
                 edges[path].add(rooted)

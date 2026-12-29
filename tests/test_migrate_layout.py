@@ -248,6 +248,19 @@ class MigrationTests(unittest.TestCase):
             self.assertEqual(ml.tree_files(self.root), plan['files'])
             self.assertEqual(self.digests(), before)
 
+    def test_move_cannot_shadow_an_angle_include_by_case(self):
+        self.put('magic', 'ActiveEffect', only_header=True)
+        self.put('skyrim_shared/actors', 'Actor')
+        actor = self.root / 'reconstruction/skyrim_shared/actors/Actor.h'
+        actor.write_text('#include <skyrim/magic/activeeffect.h>\n' + actor.read_text())
+        before = self.digests()
+        plan = ml.make_plan(self.root, [])
+        for dry in (True, False):
+            with self.assertRaisesRegex(ml.Refusal, 'angle include.*activeeffect.h'):
+                ml.apply_plan(self.root, plan, dry=dry)
+            self.assertEqual(ml.tree_files(self.root), plan['files'])
+            self.assertEqual(self.digests(), before)
+
     def test_move_cannot_shadow_an_include_from_the_root(self):
         self.put('forms', 'TESForm', ['declarations/Shared.h'])
         self.put('declarations', 'Shared', only_header=True)
