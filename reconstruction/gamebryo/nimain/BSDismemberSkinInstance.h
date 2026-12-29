@@ -1,4 +1,4 @@
-// Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
+// Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT); NiBinaryStream::write is adapted from CommonLibSSE-NG as declared below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // Adapted bodies: NiBinaryStream::write adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp (MIT).
@@ -71,7 +71,7 @@ class BSDismemberSkinInstance : public NiSkinInstance {
 public:
     // The virtual slot order is not compared here; only the body below is.
     bool RegisterStreamables(NiStream& a_stream) override;  // compared: 0xef6180
-    void SaveBinary(NiStream& a_stream) override;
+    void SaveBinary(NiStream& a_stream) override;  // compared: 0xef61a0
 
     std::uint32_t numPartitions;
     std::uint32_t unk8C;

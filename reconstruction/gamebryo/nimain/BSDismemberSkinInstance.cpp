@@ -1,6 +1,7 @@
-// Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
+// Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT); BSDismemberSkinInstance::SaveBinary is reconstructed from the pinned listing.
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // 0xef6180 BSDismemberSkinInstance::RegisterStreamables
+// 0xef61a0 BSDismemberSkinInstance::SaveBinary
 // 0xef6ca0 ReadComponents
 // CI hash: 0xef6ca0 ?ReadComponents@@YAXAEAVNiStream@@PEAXIPEAII@Z
 // ReadComponents: original reconstruction from the pinned image listing; the file-leading Taylor Turner
