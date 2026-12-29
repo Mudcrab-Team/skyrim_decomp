@@ -8004,6 +8004,8 @@ class Bot:
             rva, dest, info = job
             made = made_at(job)
             if str(rva) not in ci['rows']:
+                print(f'{stamp()} record 0x{rva:x} refused: missing from CI hash rows', file=sys.stderr, flush=True)
+                why[rva] = 'missing from CI hash rows'
                 return rva, False
             if made.is_file():
                 return rva, True
@@ -8023,7 +8025,12 @@ class Bot:
                 built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
                 print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
-                why[rva] = refusal_reason(built_run.stderr)
+                reason = refusal_reason(built_run.stderr)
+                if not reason:
+                    # Keep refusal_reason()'s strict contract, but still show a safe category instead of blank.
+                    found_exc = re.match(r'^(\w+(?:Error|Exit)):', stderr_tail(built_run.stderr, 1000))
+                    reason = f'{found_exc[1]} (details in bot log)' if found_exc else 'details in bot log'
+                why[rva] = reason
                 return rva, False  # the validator's refusal leaves the function drafted
             return rva, True
         for job in jobs:
@@ -8050,6 +8057,9 @@ class Bot:
             _, unmade = self.carried_records(tag, carried, target, reasons)
             built |= carried - unmade
             failed |= unmade
+        for rva in sorted(set(rvas) - built - failed):
+            print(f'{stamp()} record 0x{rva:x} refused: no confirmation task in tree', file=sys.stderr, flush=True)
+            why.setdefault(rva, 'no confirmation task in tree')
         failed |= set(rvas) - built - failed
         state.set('record_why', {r: text for r, text in why.items() if text})
         return out, failed
