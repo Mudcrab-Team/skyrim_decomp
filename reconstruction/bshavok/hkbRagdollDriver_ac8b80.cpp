@@ -36,7 +36,8 @@ namespace
         return (a_numBones * static_cast<std::int32_t>(sizeof(hkQsTransform)) + 0x7F) & ~0x7F;
     }
 
-    // Takes room for a pose from the thread's stack allocator; FreePose gives it back.
+    // Takes room for a pose from the thread's stack allocator; FreePose gives it back. The original has these steps in the function
+    // itself; TakeStackArray, ReleaseStackArray and hkLocalBuffer of the included header would become calls here.
     inline hkQsTransform* AllocatePose(std::int32_t a_numBones)
     {
         hkLifoAllocator& stack = getMemoryRouter().Stack;

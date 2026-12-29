@@ -76,7 +76,8 @@ void AIProcess::ProcessAccompany_High(Actor* apActor)
     const float fTargetDeltaSq = targetDelta.SqrLength();
     const float fActorOffsetSq = actorOffset.SqrLength();
     // BUG: original sets both goals to the same "no place" point and never gives them another one. Their distance is always zero, so
-    // the walk at the end of this function is never started. The Fallout 4 function has the same two goals and the same branch.
+    // the walk at the end of this function is never started. The distance is taken here from the last goal to that point itself.
+    // The Fallout 4 function has the same two goals and the same branch.
     const NiPoint3 lastGoal = g_noPoint20ced88;
     const float fGoalSeparation = (lastGoal - g_noPoint20ced88).SqrLength();
     if (apActor->IsPathingComplete() && !(fActorDeltaSq >= fTargetDeltaSq && fActorOffsetSq >= fRadiusSq)) {

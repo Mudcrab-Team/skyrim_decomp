@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407b0000_0_f4.cpp:362
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140192910.cpp:385 resembles BSMultiStreamInstanceTriShape::operator new (found by the origin check after drafting; not opened; CC0-1.0)
 // BSMultiStreamInstanceTriShape, BSDistantTreeShaderProperty: EXE_RTTI
 // triangleCount, vertexCount, instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSTerrainManager, BGSTerrainNode, BGSDistantTreeBlock, manager, baseCellX, baseCellY, treeGroups, instanceMap, nextGroup, node, doneLoading, attached, allVisible: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, the merged ones lack the members that this unit reads
@@ -52,8 +51,6 @@ class BSMultiStreamInstanceTriShape : public BSGeometry
 {
 public:
     BSMultiStreamInstanceTriShape(BSGeometry* a_source, std::uint32_t a_maxInstances);  // callee at 0xfe2410
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     std::uint16_t   triangleCount;         // 158
     std::uint16_t   vertexCount;           // 15A

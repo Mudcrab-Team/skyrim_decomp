@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community declarations, CrashLogger PDB names, the sibling symbol map and sibling names through the included headers).
 // Code origin: the helpers are adapted from the cited siblings and checked against the pinned image listing; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Validate from the second cited sibling, as in the merged unmapped/support/TESRegionPointList_25ab40.cpp; SegmentIntersects, GetMinX, GetMaxX, GetMinY and GetMaxY from the class above the first one (both CC0-1.0)
+// Adapted bodies: Validate from the second cited sibling, also in the merged unmapped/support/TESRegionPointList_25ab40.cpp, with another loop; SegmentIntersects from the third; GetMinX, GetMaxX, GetMinY and GetMaxY from the class above the first one (all CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_7_f2.cpp:417 (IntersectsRect and the class above it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_8_o2.cpp:10 (Validate)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_8_o2.cpp:244 (SegmentIntersects)
 // pNode1, pNode2, pNode3, pNode4, bDone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/TESRegionPointList_25ab40.cpp
 // node, next, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // stored, a_x, a_y, a_point, SetPoint: GUESS(low)
@@ -32,6 +33,8 @@ inline bool TESRegionPointList::Validate(bool abMinPointsTest) const
         const BSSimpleList* pNode1 = this;
         const BSSimpleList* pNode2 = m_pkNext;
         const BSSimpleList* pNode3 = pNode2->m_pkNext;
+        // NOTE: original looks twice whether an edge is left, though pNode3 is the node behind pNode2 already. The copy of this
+        // function at 0x25ab40 agrees with this loop too; with a single test the function here does not come out the same.
         while (pNode2->m_pkNext) {
             if (pNode3) {
                 const BSSimpleList* pNode4 = pNode3->m_pkNext;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_e_f4.cpp:225
-// Adapted bodies: NiRect::NiRect (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRect.h:14)
+// Adapted bodies: NiRect::NiRect (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRect.h:14); BSSceneGraph::FirstChild and BSSceneGraph::SetCameraScene, after the merged gamebryo/nimain/BSSceneGraph_ff4af0.h and BSSceneGraph_ff4af0.cpp
 // BSSceneGraph, NiCamera: EXE_RTTI
 // BSSceneGraph::BSSceneGraph, BSSceneGraph::SetCameraScene, NiVisibleArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_sceneGraphName, a_menuSceneGraph, a_camera: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); apSceneGraphName, abMenuSceneGraph and apCamera there
@@ -27,9 +27,9 @@ class NiVisibleArray;
 extern "C" int sprintf_s(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
 // The names of the three objects that a scene graph makes; each one starts with the name of the graph.
-extern const char g_rootNodeName1a70a80[];        // data at 0x1a70a80: "%sRoot Node"
-extern const char g_rootCameraNodeName1a70a90[];  // data at 0x1a70a90: "%sRoot CameraNode"
-extern const char g_rootCameraName1a70aa8[];      // data at 0x1a70aa8: "%sRoot Camera"
+extern const char g_rootNodeName1a70a80[];        // data at 0x1a70a80, the format of the name of the root node
+extern const char g_rootCameraNodeName1a70a90[];  // data at 0x1a70a90, that of the node above the camera
+extern const char g_rootCameraName1a70aa8[];      // data at 0x1a70aa8, that of the camera
 
 // The values of four display settings: how far a camera sees at least and at most without distant land, where
 // between the two it stands, and the distance of its near plane.

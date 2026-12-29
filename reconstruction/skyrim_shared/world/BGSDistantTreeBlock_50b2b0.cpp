@@ -38,7 +38,7 @@ void BGSDistantTreeBlock::Attach()
             SetupInstanceVB(group);
 
             BSMultiStreamInstanceTriShape* shape = group.geometry;
-            // NOTE: original quirk: the test comes after the first use of the shader property.
+            // BUG: original uses the shader property first and looks only then whether there is one. The Fallout 4 function does the same.
             if (shader) {
                 shader->SetupGeometry(shape);
             }
