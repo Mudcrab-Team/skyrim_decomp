@@ -117,7 +117,7 @@ public:
 	~GPtr() { ReleaseObject(); }
 
 	// Replaces the held pointer, retaining the new object before releasing the old one.
-	// forced inline: small ref-counted assignment
+	// Inline so assigning to a fresh GPtr<GASSuperObject> can skip the old pointer's release check.
 	__forceinline GPtr& operator=(T* a_ptr)
 	{
 		if (a_ptr != nullptr) {
@@ -129,7 +129,7 @@ public:
 	}
 
 	// Replaces the held pointer from another GPtr of the same type.
-	// forced inline: small ref-counted copy
+	// Inline the prototype copies so the next assignment can reuse the superProto just stored.
 	__forceinline GPtr& operator=(const GPtr& a_other)
 	{
 		if (a_other.object != nullptr) {
@@ -149,7 +149,7 @@ public:
 	}
 
 	// Adopts an already-retained pointer after releasing any previous object.
-	// forced inline: small ref-counted hand-over
+	// Inline so Clear can store a constant null and OperatorNew callers can adopt the result directly.
 	__forceinline void SetPtr(T* a_ptr)
 	{
 		ReleaseObject();
@@ -347,7 +347,7 @@ public:
 	}
 
 	// Releases non-internal references to the function object and local frame.
-	// forced inline: function references are short-lived temporaries of every call opcode
+	// Inline so a known null function or frame pointer can eliminate the corresponding release branch.
 	__forceinline ~GASFunctionRef()
 	{
 		if ((flags & kFunctionInternal) == 0 && function != nullptr) {
@@ -521,7 +521,7 @@ public:
 	GASString           ToStringVersioned(GASEnvironment* a_env, unsigned int a_version) const;     // callee at 0xd0ef80
 
 	// Converts the value to a string with default precision.
-	// Hot path: supply the default arguments directly at each string conversion.
+	// Inline to pass the result slot directly to ToStringImpl with precision -1 and debugging disabled.
 	__forceinline GASString ToString(GASEnvironment* a_env) const { return ToStringImpl(a_env, -1, false); }
 
 	std::uint8_t type;  // 00
@@ -1065,7 +1065,7 @@ public:
 
 	// Pushes and constructs a new value on top of the stack.
 	template <class V>
-	// forced inline: hot-path operand stack push, PushPage is the rare slow path
+	// Inline so an in-page push needs only a cursor update, a bounds check and construction of T from V.
 	__forceinline void Push(const V& a_val)
 	{
 		++current;
@@ -1083,7 +1083,7 @@ public:
 	}
 
 	// Destroys and pops the top stack element.
-	// forced inline: hot-path operand stack pop, PopPage is the rare slow path
+	// Inline the cursor update so dropping an operand within the page needs no call beyond its destructor.
 	__forceinline void Pop1()
 	{
 		DropTop();
@@ -1093,7 +1093,7 @@ public:
 	}
 
 	// Destroys and pops the top two stack elements.
-	// forced inline: hot-path pop for the two-operand opcodes
+	// Inline to pop a pair on the same page with one bounds check and two direct destructor calls.
 	__forceinline void Pop2()
 	{
 		if ((current - 2) < pageStart) {
@@ -1279,27 +1279,27 @@ public:
 	GASValue* Top0() { return GetStack().Top0(); }
 
 	// Returns a pointer to the value one below the top of the operand stack.
-	// forced inline: hot-path operand access of the two-operand opcodes
+	// Inline so binary operators can reuse the Top0 cursor to choose between its predecessor and prevPageTop.
 	__forceinline GASValue* Top1() { return GetStack().Top1(); }
 
 	// Returns a pointer to the value `a_offset` below the top of the operand stack.
-	// Hot path: forward the offset directly to the shared paged lookup.
+	// Inline to pass Execute's fixed depth of two directly to the indexed page lookup.
 	__forceinline GASValue* Top(unsigned int a_offset) { return stack.Top(a_offset); }
 
 	// Pushes a value onto the operand stack.
 	template <class V>
-	// Hot path: construct directly in the next operand slot.
+	// Inline so literals and register values go straight to the matching stack.Push specialization.
 	__forceinline void Push(const V& a_val)
 	{
 		stack.Push(a_val);
 	}
 
 	// Pops one value from the operand stack.
-	// Hot path: discard a single operand without a wrapper call.
+	// Inline so arithmetic handlers can drop the right operand using the stack cursor that supplied it.
 	__forceinline void Pop1() { GetStack().Pop1(); }
 
 	// Pops two values from the operand stack.
-	// Hot path: discard an operand pair without a wrapper call.
+	// Inline so substring handlers can use the updated cursor for Top0 after consuming the start and length.
 	__forceinline void Pop2() { GetStack().Pop2(); }
 
 	// Pops three values.
@@ -1327,7 +1327,7 @@ public:
 	bool IsCaseSensitive() const { return stringContext.IsCaseSensitive(); }
 
 	template <class Char>
-	// Hot path: forward both character widths directly to the string context.
+	// Inline so the string context can build target names and string literals directly in the caller's result slot.
 	__forceinline GASString CreateString(const Char* a_str) { return stringContext.CreateString(a_str); }
 
 	// Returns the shared movie global context.
