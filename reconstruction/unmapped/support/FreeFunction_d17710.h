@@ -1,7 +1,8 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Elem_d17710, Array_d17710, DestroyElem_d17710, Reserve_d17710, DestructArray_d17710, ConstructArray_d17710, ResizeNoConstruct_d17710, Functiond17710: GUESS(low)
+// Source exposure: mixed (CommonLibSSE-NG array declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; array helpers follow CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ResizeNoConstruct_d17710, DestructArray_d17710, ConstructArray_d17710: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Elem_d17710, Array_d17710, DestroyElem_d17710, Reserve_d17710, Functiond17710: GUESS(low)
 #pragma once
 
 #include <cstddef>

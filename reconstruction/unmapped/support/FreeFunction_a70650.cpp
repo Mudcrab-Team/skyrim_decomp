@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_a70650.h"
 
-// The library's request for a block of memory; the program has it as a function of its own at 0x10ec50.
+// noinline: target calls std::_Allocate out of line at 0x10ec50
 extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);
 
 // Adds a copy of a record to a full vector: gets a larger block, copies the record into it and then the old records around it,

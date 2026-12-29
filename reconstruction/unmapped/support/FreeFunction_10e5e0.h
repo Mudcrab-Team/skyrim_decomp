@@ -11,9 +11,9 @@
 #include <string>
 #include <vector>
 
-// The image has these steps of the library as functions of their own: the allocation request at 0x10ec50
-// and the move of a range into raw storage at 0x10f060.
+// noinline: target calls std::_Allocate out of line at 0x10ec50
 extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);
+// noinline: target calls std::vector<std::string>::_Umove out of line at 0x10f060
 extern template std::string* std::vector<std::string>::_Umove(std::string*, std::string*, std::string*);
 
 namespace std

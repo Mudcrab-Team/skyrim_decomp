@@ -1,8 +1,8 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (CommonLibSSE-NG array declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; array helpers follow CommonLibSSE-NG.
 // 0xd50d30 Functiond50d30
-// Adapted bodies: none
+// Adapted bodies, all CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): ResizeNoConstruct follows include/RE/G/GArrayDataBase.h:82 to 96; DestructRange_d50d30 and ConstructRange_d50d30 follow include/RE/G/GConstructorMov.h.
 #include "FreeFunction_d50d30.h"
 
 // Resizes the value array, destroying dropped values and default-constructing added ones.

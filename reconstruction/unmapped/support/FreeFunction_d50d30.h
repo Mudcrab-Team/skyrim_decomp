@@ -1,6 +1,7 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (CommonLibSSE-NG array declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; array helpers follow CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ResizeNoConstruct, DestructRange_d50d30, ConstructRange_d50d30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Value_d50d30, ValueArray_d50d30, Functiond50d30: GUESS(low)
 #pragma once
 
