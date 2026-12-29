@@ -7,8 +7,9 @@
 // BGSProcedureHover, BGSProcedureHoverExecState, PathingRequestFly, PathingRequestFlyHover, IMovementQueryPathingState: EXE_RTTI STANDIN; declared again because the merged headers of these classes leave out the members or slots used here, or bring in base classes of their own
 // kProcedureHoverParamTypes: EXE_RTTI
 // BGSProcedureHover::ProcessLow, PathingRequestFly::actorHandle, GetCurrentRequest, IsRequestComplete, IsRequestFailed, REQUEST_QUERY_RESULT, kNo, kYes, kUnknown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSPathingFaceTarget, QMovementControllerNPC, SetPathfindingGoal, BuildRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CanFly: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingFaceTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QMovementControllerNPC, SetPathfindingGoal, BuildRequest: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); methods of Actor there
+// CanFly: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a method of Actor there
 // a_actor, a_goalLocation, a_cell, a_worldSpace, a_targetRadius, a_avoidNodes: GUESS(low)
 // FACE_TARGET_TYPE, FACE_TARGET_NONE, FACE_TARGET_ANGLE, eType, Point, fAngle, fAngleTolerance: from skyrim/ai/movement/ActorMover_791210.h, labelled there
 // pTargetLocation, spPathRequest, bHasPathingRequest: from skyrim/ai/BGSProcedureHoverExecState_475600.h, labelled there
@@ -33,7 +34,7 @@ class TESIdleForm;
 extern const NiPoint3 g_noPoint20ced88;  // data at 0x20ced88, stands for no point
 
 // Four methods of Actor. They stand here as functions that take the actor first, because bsscript/Actor_6c5220.h, which
-// declares the class, has reached the size limit for files of this project.
+// declares the class, has nearly reached the size limit for files of this project.
 bool CanFly(const Actor* a_actor);                                                          // callee at 0x673bb0
 const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC(const Actor* a_actor);  // callee at 0x6a51b0
 // Sends the actor along the path of a request; false when it does not take the request.

@@ -19,7 +19,7 @@ namespace
 
     // Decides how many random points of a triangle are worth a try: the more of the triangle lies far enough from the
     // place that the request names, the more. The points looked at are the one of the search node and the three corners.
-    std::uint32_t GetTries(const PathingRequestClosePoint& a_request, const NiPoint3& a_position, const NiPoint3& a_first, const NiPoint3& a_second,
+    inline std::uint32_t GetTries(const PathingRequestClosePoint& a_request, const NiPoint3& a_position, const NiPoint3& a_first, const NiPoint3& a_second,
         const NiPoint3& a_third, float a_minDistance)
     {
         if (a_request.closePoint.HasLocationFlag2()) {

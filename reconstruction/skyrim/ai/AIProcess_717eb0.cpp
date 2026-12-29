@@ -75,7 +75,7 @@ void AIProcess::ProcessAccompany_High(Actor* apActor)
     const float fActorDeltaSq = actorDelta.SqrLength();
     const float fTargetDeltaSq = targetDelta.SqrLength();
     const float fActorOffsetSq = actorOffset.SqrLength();
-    // NOTE: original never gives either goal a place, so their distance is always zero and the walk below is never started.
+    // NOTE: original measures the last goal against the point it was just set to, so the distance is always zero and the walk below is never started.
     const NiPoint3 lastGoal = g_noPoint20ced88;
     const float fGoalSeparation = (lastGoal - g_noPoint20ced88).SqrLength();
     if (apActor->IsPathingComplete() && !(fActorDeltaSq >= fTargetDeltaSq && fActorOffsetSq >= fRadiusSq)) {
