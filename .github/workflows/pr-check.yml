@@ -47,9 +47,9 @@ jobs:
     timeout-minutes: 5
     steps:
       # Trusted tools come from the base revision; the PR head is only read as data.
-      # Pull BASE_SHA's blobs in one non-promisor shallow pack, materialize only tools/data/builds
-      # in the working tree, then unshallow the commit graph (tree:0) to compute merge_base and
-      # batch-fetch only the diffed blobs for merge_base and PR_HEAD.
+      # Pull BASE_SHA's blobs in one non-promisor shallow pack and check all of them out, then unshallow
+      # the commit graph (tree:0) to compute merge_base and batch-fetch only the diffed blobs for
+      # merge_base and PR_HEAD. No sparse checkout: the tools read many folders of the base.
       - name: Fetch base, PR head and merge base
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -58,8 +58,6 @@ jobs:
         run: |
           git init -q .
           git remote add origin "https://github.com/$GITHUB_REPOSITORY"
-          git sparse-checkout init --cone
-          git sparse-checkout set tools data builds
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --depth=1 --no-tags origin "$BASE_SHA"
           git checkout --force --detach "$BASE_SHA"
@@ -84,8 +82,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
-      # The same fetch as in scope, with more folders: the hash tools read the trusted base from the
-      # working tree (ci_target_hash_check.SOURCE_DIRS beside tools and data).
+      # The same fetch as in scope.
       - name: Fetch base, PR head and merge base
         shell: pwsh
         env:
@@ -96,10 +93,6 @@ jobs:
           git init -q .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git remote add origin "https://github.com/$env:GITHUB_REPOSITORY"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git sparse-checkout init --cone
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git sparse-checkout set tools data builds reconstruction reports findings
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:GH_TOKEN"))
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --depth=1 --no-tags origin $env:BASE_SHA
