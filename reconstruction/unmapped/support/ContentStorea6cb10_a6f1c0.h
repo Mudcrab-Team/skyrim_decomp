@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through the included bscore/BSFixedString_eb1040.h, bscore/BSStringT_10d660.h, bscore/BSUserContent_584ba0.h, bscore/ContentArray5b5ff0.h, bscore/MemoryManager.h, unmapped/support/ContentManagera67f20.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h, unmapped/support/FreeFunction_a6e0b0.h and unmapped/support/Value.h, JsonCpp, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
+// Source exposure: mixed (the pinned image listing; through the included bscore/BSFixedString_eb1040.h, bscore/BSStringT_10d660.h, bscore/BSUserContent_584ba0.h, bscore/ContentArray5b5ff0.h, bscore/MemoryManager.h, unmapped/support/ContentManagera67f20.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h, unmapped/support/FreeFunction_5865d0.h, unmapped/support/FreeFunction_a6e0b0.h and unmapped/support/Value.h, JsonCpp, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HasContent, IsOldId, ClampLengtha6f1c0, AllocateBlocka6f1c0, FreeBlocka6f1c0, OldBlocka6f1c0, block, oldBlock, g_version19b3de0, g_title19b3de8, g_files19b3dc8, g_filesSize19b3dd0, g_achievementSafe19b3e00, g_timestamp19b3df0, a_id, a_value, a_text, a_other, a_length, a_block, a_room, a_size, length, limit, room, count, old: GUESS(low)
+// HasContent, IsOldId, ClampLengtha6f1c0, AllocateBlocka6f1c0, FreeBlocka6f1c0, release, g_version19b3de0, g_title19b3de8, g_files19b3dc8, g_filesSize19b3dd0, g_achievementSafe19b3e00, g_timestamp19b3df0, a_id, a_value, a_text, a_other, a_length, a_block, a_room, a_size, length, limit, room, count, old: GUESS(low)
 // ContentStorea6cb10, Functiona6f1c0, Functiona6ff20, records, FileSortRecord, ContentIda6f1c0, FileLista6f1c0, id, number, name, files, size, time, isAchievementSafe, BSPlatform, TextPair: from unmapped/support/ContentManagera67f20.h, unmapped/support/FileSortRecord_a6f1c0.h and bscore/BSUserContent_584ba0.h, labelled there
 // Texta6f1c0: GUESS(low) STANDIN; the merged BSStringT with a constructor and a destructor
 // Functiona6e0b0, Patha6e0b0, Format1c9390, Append3bacf0, c_str, GetSystem15999d0, rootFolder, g_format17f6b9c, g_dataFolder19b3dc0, path, result, status, a_file, _access, _stat64i32, st_mtime, Json, Value, isNull, empty, asCString, asUInt64, asBool, ContentArray5b5ff0, CopyTo, BSFixedString, entry: from unmapped/support/FreeFunction_a6e0b0.h, unmapped/support/Value.h, bscore/ContentArray5b5ff0.h and bscore/BSFixedString_eb1040.h, labelled there
-// BSStringT, DynamicMemoryManagementPol, Set, QString, Init, pString, sLen, sMaxLen, apString, aiMaxLen, MemoryManager, Instance, Allocate, Deallocate, Function10c1d0, Function10c240: from bscore/BSStringT_10d660.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
+// BSStringT, DynamicMemoryManagementPol, Set, QString, Init, pString, sLen, sMaxLen, apString, aiMaxLen, MemoryManager, Instance, Allocate, Deallocate, Function10c1d0, Function10c240, BufferRelease_5865d0: from bscore/BSStringT_10d660.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
 // Adapted bodies: BSStringT::Set, AllocateBlocka6f1c0, ClampLengtha6f1c0 and FreeBlocka6f1c0, after the merged bscore/BSStringT_10d710.h, with its two bounded copies as calls; Texta6f1c0::~Texta6f1c0, after Text610c00::~Text610c00 of the merged unmapped/support/Request610c00_610c00.h; Functiona6e0b0, after the merged unmapped/support/FreeFunction_a6e0b0.cpp
 #pragma once
 
@@ -21,6 +21,7 @@
 #include "ContentManagera67f20.h"
 #include "FreeFunction_10c1d0.h"
 #include "FreeFunction_10c240.h"
+#include "FreeFunction_5865d0.h"
 #include "FreeFunction_a6e0b0.h"
 #include "Value.h"
 
@@ -52,19 +53,6 @@ inline void FreeBlocka6f1c0(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);
 }
-
-// The block that a string had until it got a larger one. It goes back to the engine's heap at the end of the scope.
-class OldBlocka6f1c0
-{
-public:
-    // Keeps the block until the end of the scope.
-    explicit OldBlocka6f1c0(void* a_block) : block(a_block) {}
-    // Gives the block back.
-    ~OldBlocka6f1c0() { FreeBlocka6f1c0(block); }
-
-private:
-    void* block;
-};
 
 // Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one; aiMaxLen
 // limits the number of characters when it is not zero.
@@ -106,8 +94,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
             Init();
         }
         if (old != pString && old) {
-            // NOTE: original gives the old block back through the destructor of an object and not with a plain call.
-            const OldBlocka6f1c0 oldBlock(old);
+            // NOTE: original gives the old block back through a scope object, as the merged string of 0x5865d0 does.
+            const BufferRelease_5865d0 release(old);
         }
     }
     return count != 0;
