@@ -15,7 +15,7 @@
 // IsPackageDoneOnce, SetPackageDoneOnce, GetTarget, GetFollowTarget, Function6ea950: GUESS(low)
 // Function6ea9c0, SetFollowTarget, SetTarget, IsProcessTimerExpired, Function6ea970: GUESS(low)
 // Function6ea9e0, AddTrackedDamage: GUESS(low)
-// SetMovementSpeed, ComputeSpeedIndex, a_value, a_actor, a_speedIdx, a_usePreferredSpeed, a_distanceSq, a_shortDistSq, a_longDistSq, a_alarmCombat, a_pureTravel: GUESS(low); the first as in the merged unit that holds it, the second as in the merged skyrim_shared/refs/TESObjectREFR_6b2000.h
+// SetMovementSpeed, ComputeSpeedIndex, a_value, a_actor, a_speedIdx, a_usePreferredSpeed, a_distanceSq, a_shortDistSq, a_longDistSq, a_alarmCombat, a_pureTravel: GUESS(low); the first as in the merged unit that holds it, the second as in the merged skyrim/ai/ActorProcess_7016d0.h
 #pragma once
 
 #include <cstdint>

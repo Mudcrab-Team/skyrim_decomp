@@ -18,7 +18,7 @@
 // QMovementControllerNPC, BuildRequest, aspRequest, aGoalLocation, apCell, apWorldSpace, afTargetRadius, apAvoidNodes, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged Actor_6a9950.h and skyrim/ai/movement/ActorMover_790400.h
 // SetPathfindingGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged Actor_6a42f0.h
 // a_request: GUESS(low); as in the merged Actor_6a42f0.h
-// BSPathingRequest, MovementControllerNPC: EXE_RTTI; as in the merged Actor_6a42f0.h
+// BSPathingRequest, MovementControllerNPC: EXE_RTTI; as in the merged skyrim/ai/movement/ActorMover_790400.h
 // Kill_impl2: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged Actor_6cc840.h
 // a_attacker, a_damage, a_sendEvent, a_ragdollInstant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged Actor_6cc840.h
 // GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body as in the merged Actor_6a8d40.h
