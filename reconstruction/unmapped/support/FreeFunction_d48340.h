@@ -1,27 +1,21 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Functiond48340, Objd48340, header08, alt10, a_obj: GUESS(low)
+// Code origin: original reconstruction from the pinned image listing; the bytes are now one array and the comments give the right byte order.
+// SPDX-License-Identifier: CC0-1.0
+// Functiond48340, Objd48340, bytes, kSecondPart, unk00, a_obj, ReadNumber, a_bytes, offset, high, low: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+// Two parts of eight packed bytes each; the sign of the first byte tells which part holds the number.
 struct Objd48340
 {
-    std::uint8_t unk00[0x8];
-    std::int8_t header08;
-    std::uint8_t primaryByte09;
-    std::uint8_t primaryByte0A;
-    std::uint8_t unk0B[0x6];
-    std::uint8_t altByte11;
-    std::uint8_t altByte12;
-};
+    static constexpr std::size_t kSecondPart = 8;
 
-static_assert(offsetof(Objd48340, header08) == 0x8, "header08 offset");
-static_assert(offsetof(Objd48340, primaryByte09) == 0x9, "primaryByte09 offset");
-static_assert(offsetof(Objd48340, primaryByte0A) == 0xA, "primaryByte0A offset");
-static_assert(offsetof(Objd48340, altByte11) == 0x11, "altByte11 offset");
-static_assert(offsetof(Objd48340, altByte12) == 0x12, "altByte12 offset");
+    std::uint64_t unk00;                   // 00
+    std::uint8_t  bytes[2 * kSecondPart];  // 08
+};
+static_assert(offsetof(Objd48340, bytes) == 0x8, "Objd48340::bytes offset");
+static_assert(sizeof(Objd48340) == 0x18, "Objd48340 size");
 
 std::uint16_t Functiond48340(const Objd48340* a_obj);  // compared: 0xd48340

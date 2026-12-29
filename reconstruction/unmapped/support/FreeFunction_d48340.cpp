@@ -1,25 +1,25 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the bytes are now one array and the comments give the right byte order.
+// SPDX-License-Identifier: CC0-1.0
 // 0xd48340 Functiond48340
+// CI hash: 0xd48340 ?Functiond48340@@YAGPEBUObjd48340@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_d48340.h"
 
 namespace
 {
-    // Reads a big-endian 16-bit value from a_bytes + 1 (or +9 if a_bytes[0] is negative).
-    inline std::uint16_t ReadPair(const std::uint8_t* a_bytes)
+    // Reads the number, low byte first, that starts one byte into the first part, or into the second when the first byte is negative.
+    inline std::uint16_t ReadNumber(const std::uint8_t* a_bytes)
     {
-        const std::size_t offset = (static_cast<std::int8_t>(a_bytes[0]) < 0) ? 0x8 : 0x0;
-        const std::uint16_t high = a_bytes[offset + 2];
-        const std::uint16_t low = a_bytes[offset + 1];
+        const std::size_t  offset = static_cast<std::int8_t>(a_bytes[0]) < 0 ? Objd48340::kSecondPart : 0;
+        const std::uint8_t high = a_bytes[offset + 2];
+        const std::uint8_t low = a_bytes[offset + 1];
         return static_cast<std::uint16_t>((high << 8) | low);
     }
 }
 
-// Reads a big-endian 16-bit value from offset 0x09 (when header08 >= 0) or 0x11 (when header08 < 0).
+// Gives the 16-bit number that the packed bytes hold.
 std::uint16_t Functiond48340(const Objd48340* a_obj)
 {
-    // NOTE: original function does not check a_obj for null.
-    return ReadPair(reinterpret_cast<const std::uint8_t*>(&a_obj->header08));
+    return ReadNumber(a_obj->bytes);
 }
