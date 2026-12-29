@@ -9,7 +9,7 @@
 
 #include <string.h>
 
-// The script name of the option that turns the bevel inward.
+// The script name of the option that turns the bevel inward: the word that scripts pass and the name of the member. One text serves both.
 inline const char* GetInnerName()
 {
     // literal: OBSERVED; compared inline, character by character; an extern array in its place was tried and does not match
