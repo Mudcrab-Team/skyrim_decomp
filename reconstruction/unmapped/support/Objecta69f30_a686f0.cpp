@@ -13,7 +13,7 @@
 void Objecta69f30::Functiona686f0()
 {
     Function604cb0();
-    for (std::uint32_t i = 0; i < others.size(); ++i) {
+    for (std::uint32_t i = 0; i < others.QSize(); ++i) {
         ContentRecord_a75d30* const   record = others[i];
         const BSPlatform::BSContentId id = Function6041b0(record->unk00.c_str());
         record->SetId(id);

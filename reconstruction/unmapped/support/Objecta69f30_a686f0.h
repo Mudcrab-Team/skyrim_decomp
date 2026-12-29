@@ -16,7 +16,7 @@
 // InstalledContent: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_platform31e0138, g_installedContentSingleton, a_ids, a_callback, a_path, a_owner, a_result, a_request, a_contents, a_id, a_other, id, record: GUESS(low)
 // RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, which takes a key of its own
-// RemoveAt, FreeBlock, ContentRecords_a686f0, size, a_index: GUESS(low)
+// RemoveAt, FreeBlock, ContentRecords_a686f0, a_index: GUESS(low)
 // Function604cb0, BSTArray, BSTArrayHeapAllocator, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
 #pragma once
 
@@ -92,12 +92,7 @@ public:
 };
 
 // The records of the shared object.
-class ContentRecords_a686f0 : public BSTArray<ContentRecord_a75d30*, BSTArrayHeapAllocator>
-{
-public:
-    // Gives the number of records, under the name that Objecta69f30::Functiona686f0 uses.
-    std::uint32_t size() const { return QSize(); }
-};
+using ContentRecords_a686f0 = BSTArray<ContentRecord_a75d30*, BSTArrayHeapAllocator>;
 
 // The shared object that presumably keeps track of installed content.
 class Objecta69f30

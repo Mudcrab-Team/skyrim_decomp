@@ -6,7 +6,7 @@
 // Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration, which the .cpp calls
 // CloneConstraintData: GUESS(low); as in the merged bshavok/hkConstraintCinfo.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN GUESS(low); they stand for the BSTArrayHeapAllocator, the BSTArrayBase and the BSTArray of the game; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
-// ObjectReference_109cec0: STANDIN GUESS(low); it stands for the NiPointer of the game; the merged NiPointer behind bhkRigidBody.h copies in another way
+// ObjectReference_109cec0: STANDIN GUESS(low); it is the NiPointer of the game, with the quirk of its copy that the merged NiPointer behind bhkRigidBody.h does not have
 // AddUninitialized, QBuffer, QAllocSize, Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
@@ -78,9 +78,8 @@ inline const hkVector4& bhkCapsuleShape::GetSecond() const
 static_assert(sizeof(bhkCapsuleShape) == 0x28, "bhkCapsuleShape size");
 
 // One owner of an object.
-// RULE-EXCEPTION: R1, NiPointer of unmapped/support/NiPointer.h, which bhkRigidBody.h includes, stores a copied pointer once.
-// AttachedReference of bscore/CountedReference.h stores it twice, as this class does, but it has no constructor that takes an object and no
-// destructor.
+// RULE-EXCEPTION: R1, NiPointer of unmapped/support/NiPointer.h, which bhkRigidBody.h includes, lacks the quirk noted at the copy below.
+// AttachedReference of bscore/CountedReference.h has it, but no constructor that takes an object and no destructor.
 template <class T>
 class ObjectReference_109cec0
 {
@@ -94,7 +93,8 @@ public:
     }
 
     // Shares the object of another pointer.
-    // NOTE: original: the pointer is stored twice, here and in Attach, as in AttachedReference of the merged bscore/CountedReference.h, whose copies are compared.
+    // NOTE: original quirk (R36): a copy sets the pointer, and Attach sets it again once the reference is counted, as in AttachedReference of
+    // the merged bscore/CountedReference.h.
     explicit ObjectReference_109cec0(const NiPointer<T>& a_other) : object(a_other.get()) { Attach(a_other.get()); }
 
     // Gives the reference back.
