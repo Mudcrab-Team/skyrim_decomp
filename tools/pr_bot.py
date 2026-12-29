@@ -2950,8 +2950,8 @@ def unnamed_functions_text(found, shown=10):
              'top of the unit names them, so they would be neither compared nor reviewed:', *rows[:shown]]
     if len(rows) > shown:
         lines.append(f'- and {len(rows) - shown} more')
-    lines.append('Add that line for each one above the first `#include` (a line further down does not count) and '
-                 'push; the bot checks again on the next push.')
+    lines.append('Add that line for each one to the `//` lines at the very top of the unit (a line below any code, '
+                 '`#pragma` or `#include` does not count) and push; the bot checks again on the next push.')
     return '\n'.join(lines)
 
 
@@ -8827,10 +8827,10 @@ class Bot:
                                  {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
-        if reused and not passed and not refused and all(
-                h.get(r) in ('pass', 'preexisting-fail') for h in (host1, host2) for r in everything):
-            # Every function kept its own text, so none needs a review for itself, yet the PR changes the units. It
-            # never merges unread, and its records need a review file, so these functions are reviewed after all.
+        if reused and not passed and decide(everything, host1, host2, dict.fromkeys(reused, 'approve'),
+                                            companions=extra, stale=stale, refused=refused)['merge']:
+            # No changed function is left to review, yet the unchanged ones alone would merge the PR (others may be
+            # debt, refused or failed). Nothing merges unread and records need a review file, so review those.
             passed, reused = reused, []
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
@@ -10307,12 +10307,13 @@ class Bot:
         The bot compares and reviews what the headers name, so such a function would be neither, and the PR would
         look like one that adds nothing (#6278, #6252). Accepted functions are left out: their records name them.
         """
+        from ci_target_hash_check import REQUEST  # the lines the CI hash job compiles and compares
         claims = self.unit_claims(files)
         before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
         bound = {}
         for cpp in claims:
-            text = (self.tree / cpp).read_text(encoding='utf-8', errors='replace')
-            if rvas := {int(m[1], 16) for m in CI_HASH_LINE.finditer(text)} - claims[cpp]:
+            text = (self.tree / cpp).read_text(encoding='utf-8-sig', errors='replace')
+            if rvas := {int(m[1], 16) for m in REQUEST.finditer(text)} - claims[cpp]:
                 bound[cpp] = rvas
         if not bound:
             return {}
@@ -10320,8 +10321,8 @@ class Bot:
         accepted = {fn['rva'] for fn in self.progress_inventory()['functions'] if fn['status'] == 'matched'}
         out = {}
         for cpp, rvas in sorted(bound.items()):
-            text = old.get(before.get(cpp, cpp)) or ''
-            if left := rvas - accepted - {int(m[1], 16) for m in CI_HASH_LINE.finditer(text)}:
+            text = (old.get(before.get(cpp, cpp)) or '').lstrip('\ufeff')
+            if left := rvas - accepted - {int(m[1], 16) for m in REQUEST.finditer(text)}:
                 out[cpp] = sorted(left)
         return out
 

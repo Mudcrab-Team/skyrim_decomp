@@ -45,14 +45,36 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(set(bot.process(PR)['verdicts'].values()), {'fail:review'})
         self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
 
-    def test_no_review_is_spent_on_unchanged_functions_when_another_one_failed(self):
+    def test_unchanged_functions_are_reviewed_when_they_would_merge_beside_a_debt_one(self):
+        for other in ('fail', 'preexisting-fail', None):
+            with self.subTest(host2=other), tempfile.TemporaryDirectory() as work:
+                h2 = {0x10: 'pass', **({0x20: other} if other else {})}
+                bot = FakeBot(Path(work), h1={0x10: 'pass', 0x20: 'preexisting-fail'}, h2=h2)
+                bot.h2 = h2
+                bot.unchanged = {0x10}
+                out = bot.process(PR)
+                self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'debt'})
+                self.assertEqual(bot.seen('review'), [['review', [0x10]]])
+
+    def test_unchanged_functions_are_reviewed_when_they_would_merge_beside_a_failed_one(self):
         bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
         bot.unchanged = {0x10}
-        self.assertFalse(bot.process(PR)['merge'])
+        self.assertTrue(bot.process(PR)['merge'])
+        self.assertEqual(bot.seen('review'), [['review', [0x10]]])
+
+    def test_a_function_no_header_line_names_is_rejected_before_any_review_or_merge(self):
+        bot = FakeBot(self.work)
+        bot.unnamed_functions = lambda base, files: {'reconstruction/a/B.cpp': [0x30]}
+        with self.assertRaises(pr_bot.Rejected) as caught:
+            bot.process(PR)
+        self.assertEqual(caught.exception.args[0], 'rva-headers')
         self.assertEqual(bot.seen('review'), [])
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
 
     def test_the_comment_names_functions_that_were_not_re_reviewed(self):
-        bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
+        passes = {0x10: 'pass', 0x20: 'pass', 0x30: 'pass'}
+        bot = FakeBot(self.work, h1=passes, h2={**passes, 0x30: 'fail'})
+        bot.units = lambda files: {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]}
         bot.unchanged = {0x10}
         bot.process(PR)
         self.assertIn('byte-compared again but not re-reviewed: 0x10', bot.comments[0]['body'])
@@ -85,7 +107,7 @@ class FlowTests(unittest.TestCase):
         bot.pre = {0x20: [LINT]}
         out = bot.process(PR)
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'fail:precheck'})
-        self.assertEqual(bot.seen('review'), [])
+        self.assertEqual(bot.seen('review'), [['review', [0x10]]])
         self.assertIn(LINT, bot.comments[0]['body'])
 
     def test_the_helper_failing_to_run_falls_back_to_reviewing_everything(self):

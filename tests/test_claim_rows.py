@@ -230,7 +230,7 @@ class BotRowsTests(unittest.TestCase):
         self.assertEqual(self.unnamed(late), {f'{self.UNIT}.cpp': [0x1200]})
         text = pr_bot.unnamed_functions_text({f'{self.UNIT}.cpp': [0x1200]})
         self.assertIn(f'`{self.UNIT}.cpp`: 0x1200', text)
-        self.assertIn('above the first `#include`', text)
+        self.assertIn('at the very top of the unit', text)
 
     def test_a_named_function_an_accepted_one_and_a_line_main_already_had_are_no_finding(self):
         named = '// 0x1200 U::k\n// CI hash: 0x1200 ?k@U@@QEAAXXZ\n#include "U.h"\n'
@@ -245,6 +245,10 @@ class BotRowsTests(unittest.TestCase):
         files = [{'filename': f'{self.UNIT}.cpp', 'previous_filename': 'reconstruction/a/Old.cpp', 'status': 'renamed'}]
         self.assertEqual(self.unnamed(late, old=late, files=files), {})
         self.assertEqual(self.asked, [('base', ['reconstruction/a/Old.cpp'])])
+
+    def test_a_ci_hash_line_is_read_in_every_spacing_the_ci_job_reads(self):
+        for line in ('// CI hash:0x1200 ?k@U@@QEAAXXZ', '// CI hash:  0x1200\t?k@U@@QEAAXXZ'):
+            self.assertEqual(self.unnamed(f'\ufeff#include "U.h"\n{line}\n'), {f'{self.UNIT}.cpp': [0x1200]}, line)
 
     def test_publication_happens_once_per_head(self):
         self.ensure()
