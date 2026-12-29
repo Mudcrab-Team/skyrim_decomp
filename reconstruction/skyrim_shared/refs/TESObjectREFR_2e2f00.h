@@ -112,7 +112,8 @@ inline NiAVObject* TESObjectREFR::Get3D2() const
     return object3D;
 }
 
-// After the sequence named Unequip of an activator or a door in a loaded world: runs a collision command over its 3D, makes its bodies dynamic, at once or through the task queue, and records the reference as moved by the physics.
+// After the sequence named Unequip of an activator or a door in a loaded world: runs a collision command over its 3D,
+// makes its bodies dynamic, at once or through the task queue, and records the reference as moved by the physics.
 inline void TESObjectREFR::EndSequence(NiControllerSequence* apSequence)
 {
     switch (data.objectReference->formType) {

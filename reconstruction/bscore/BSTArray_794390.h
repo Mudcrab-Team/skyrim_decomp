@@ -36,7 +36,8 @@ struct MovementAvoidancePriority
     std::uint32_t iTieBreaker;  // 04
 };
 
-// Decides how actors walk around each other. Partial view: only the type of its records. The merged headers with this class or a type AvoidanceData know no members of the record.
+// Decides how actors walk around each other. Partial view: only the type of its records. The merged headers with this
+// class or a type AvoidanceData know no members of the record.
 class IMovementAvoidanceManager
 {
 public:

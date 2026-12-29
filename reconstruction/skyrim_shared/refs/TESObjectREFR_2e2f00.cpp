@@ -14,7 +14,8 @@
 #include <cfloat>
 #include <cstring>
 
-// Puts the reference's 3D into the state that the named sequence has at a time: plays the sequence alone, updates the 3D once at that time and stops the sequence again. False without a manager, 3D or sequence of that name.
+// Puts the reference's 3D into the state that the named sequence has at a time: plays the sequence alone, updates the 3D
+// once at that time and stops the sequence again. False without a manager, 3D or sequence of that name.
 bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const char* apSequence, float afPosition)
 {
     // The call names the class: the version of a derived class is not asked for.
