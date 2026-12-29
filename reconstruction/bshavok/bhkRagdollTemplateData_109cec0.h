@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
+// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the names Unk_2E and Unk_2F are CommonLibSSE-NG's (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -14,7 +14,7 @@
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
 // removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
-// Free, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, objectCount, item, index: GUESS(low)
+// Free, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, objectCount, item, index, i: GUESS(low)
 // Function109cec0, Function1088c00, RemoveConstraint_1059170, GetFirst, GetSecond, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
 // name, infos, kinds, mass, restitution, friction, radius, material, vertexA, vertexB, shape: GUESS(low)
 // a_data, a_scale, a_info, a_cinfo, a_created, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
@@ -374,8 +374,9 @@ class bhkRagdollTemplateData : public NiObject
 public:
     void Function109cec0(NiAVObject* a_object, float a_scale);  // compared: 0x109cec0
 
-    // The settings and the kind of the constraint at an index.
+    // The settings of the constraint at an index.
     hkConstraintCinfo* GetInfo(std::uint32_t a_index) const { return static_cast<hkConstraintCinfo**>(infos.data)[a_index]; }
+    // The kind of the constraint at an index.
     ConstraintKind     GetKind(std::uint32_t a_index) const { return static_cast<ConstraintKind*>(kinds.data)[a_index]; }
 
     BSFixedString                name;         // 10
