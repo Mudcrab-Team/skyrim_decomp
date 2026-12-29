@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import ci_target_hash_check  # noqa: E402
 import pr_bot  # noqa: E402
 
 WORKFLOWS = ROOT / '.github/workflows'
@@ -99,15 +100,43 @@ class PrCheckWorkflow(unittest.TestCase):
     def test_the_windows_job_fetches_the_same_files_and_stops_when_a_fetch_fails(self):
         lines = self.fetch_script('hash')
         guard = 'if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
-        # Every git command is immediately followed by the exit-code guard.
-        for i, line in enumerate(lines):
-            if line.startswith('git '):
-                self.assertEqual(lines[i + 1], guard, f'missing guard after: {line}')
-        self.assertIn('checkout --force --detach $env:BASE_SHA', ' '.join(lines))
-        self.assertIn('fetch --depth=1 --no-tags origin $env:BASE_SHA', ' '.join(lines))
-        self.assertIn('fetch --no-tags --unshallow --filter=tree:0 origin $env:BASE_SHA $env:PR_HEAD', ' '.join(lines))
-        self.assertIn('sparse-checkout set tools data builds', ' '.join(lines))
+        commands = [line for line in lines if line != guard]
+        shared = self.fetch_script('scope')
+
+        # The two shells spell the credential and the variables differently; only the folders may differ.
+        def plain(line):
+            line = line.replace('$env:', '$').replace('$mergeBase', '$merge_base').replace('"', '')
+            if line.startswith(('auth=', '$auth =')):
+                return 'auth'
+            if line.startswith('git sparse-checkout set '):
+                return 'folders'
+            return line.replace('merge_base=$(', '$merge_base = ').rstrip(')')
+
+        self.assertEqual([plain(line) for line in commands], [plain(line) for line in shared])
         self.assertIn('python tools/ci_target_hash_check.py prepare ', self.job('hash'))
+
+    def folders(self, name):
+        line, = [x for x in self.fetch_script(name) if x.startswith('git sparse-checkout set ')]
+        return set(line.split()[3:])
+
+    def test_the_sparse_checkouts_hold_every_folder_the_ci_tools_read(self):
+        self.assertLessEqual({'tools', 'data', 'builds'}, self.folders('scope'))
+        self.assertLessEqual({'tools', 'data', *ci_target_hash_check.SOURCE_DIRS}, self.folders('hash'))
+        # What the hash job's manifest check opens, recorded as it runs: a new input elsewhere fails here.
+        script = '\n'.join([
+            'import sys',
+            'from pathlib import Path',
+            "sys.path[:0] = ['tools', 'tools/verifier']",
+            'import target_hashes',
+            'seen, root = set(), Path.cwd()',
+            "sys.addaudithook(lambda event, args: event == 'open' and seen.add(str(args[0])))",
+            'target_hashes.load_manifest(root)',
+            'inside = [Path(p).relative_to(root).parts for p in seen if Path(p).is_relative_to(root)]',
+            'print(*sorted({parts[0] for parts in inside if len(parts) > 1}))'])
+        opened = set(subprocess.run([sys.executable, '-B', '-c', script], cwd=ROOT, check=True,
+                                    capture_output=True, text=True).stdout.split())
+        self.assertIn('reconstruction', opened)
+        self.assertLessEqual(opened, self.folders('hash'))
 
     def test_the_mapping_lane_replaces_scope_and_hash_for_a_mapping_only_pr(self):
         self.assertIn('\n  mapping:', self.text)
