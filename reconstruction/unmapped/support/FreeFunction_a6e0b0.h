@@ -1,9 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the C runtime's public header sys/stat.h, for _stat64i32 and st_mtime).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Functiona6e0b0, Patha6e0b0, Patha6e0b0::Patha6e0b0, Patha6e0b0::~Patha6e0b0, Patha6e0b0::Format1c9390, Patha6e0b0::Append3bacf0, Patha6e0b0::c_str, Systema6e0b0, GetSystem15999d0, g_format17f6b9c, g_dataFolder19b3dc0, buffer, unk104, text, length, capacity, unk000, rootFolder, path, status, result, a_format, a_text, a_file: GUESS(low) STANDIN; original names are unknown
 // _access, a_path, a_mode: GUESS(high); the names of the C runtime
-// _stat64i32, st_mtime: LIBRARY(C runtime); the structure and the function of sys/stat.h, which comes with string: string includes cwchar, that wchar.h, and that sys/stat.h
+// _stat64i32, st_mtime: LIBRARY(C runtime); the structure and the function of the public header sys/stat.h, which the included standard header string brings
 #pragma once
 #include <cstddef>
 #include <cstdint>

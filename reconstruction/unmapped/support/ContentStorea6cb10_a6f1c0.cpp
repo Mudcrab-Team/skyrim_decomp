@@ -60,6 +60,7 @@ bool ContentStorea6cb10::Functiona6f1c0(const char* a_id, Json::Value& a_value)
             time = a_value[g_timestamp19b3df0].asUInt64();
         }
         if (time == 0) {
+            // BUG: original reads the first name without a test; there is none when the entry holds something else than a list of files.
             time = Functiona6e0b0(files[0].entry);
             if (time != 0) {
                 changed = true;
