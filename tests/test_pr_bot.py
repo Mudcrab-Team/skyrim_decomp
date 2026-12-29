@@ -1342,6 +1342,27 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertIn('did not byte-match when compiled and compared locally (bytes differ)',
                       pr_bot.comment_body(HEAD, d))
 
+    def test_unbound_names_and_reasons_are_published_censored(self):
+        report = {'reason': 'unresolved-symbol', 'detail': "no target RVA for referenced symbol '__CxxFrameHandler3'",
+                  'function': {'symbol': '?F@@YAXXZ'}}
+        output = ('  UNBOUND function 0x10 (F): the object defines nothing under that name. If ...\n'
+                  '    defined in object: ??_C@_05ABC@hello?$AA@, ?G@@YAXXZ\n'
+                  '  UNBOUND reference ?Secret@Hidden@@3HA: find its target in the pack and add the RVA to /home/x/h.json\n'
+                  '  WARNING bind hint ?H@@YAXXZ -> 0x10 ignored: not defined in the compiled object\n'
+                  '  WARNING bind hint ?Other@@YAXXZ -> 0x20 ignored: not defined in the compiled object\n')
+        notes = pr_bot.unbound_notes(report, output, 0x10, private=('secret',))
+        text = '\n'.join(notes)
+        for wanted in ('`__CxxFrameHandler3`', 'defines nothing under that name', '`<string-literal>`', '`?G@@YAXXZ`',
+                       '<private-name>', 'not defined in the compiled object'):
+            self.assertIn(wanted, text)
+        for hidden in ('hello', 'Secret', '/home', '?Other'):
+            self.assertNotIn(hidden, text)
+        d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'fail'}, {0x10: 'approve'}),
+                 host_why={0x10: {'host2': 'unbound'}}, host_unbound={'16': notes})
+        self.assertIn(f'  - {notes[0]}', pr_bot.comment_body(HEAD, d))
+        d['host_why'] = {0x10: {'host2': 'bytes differ'}}
+        self.assertNotIn('CxxFrameHandler3', pr_bot.comment_body(HEAD, d))
+
     def test_removed_accepted_functions_are_named_when_nothing_else_blocks(self):
         d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'}), removed=[0x2e6a70])
         body = pr_bot.comment_body(HEAD, d)
