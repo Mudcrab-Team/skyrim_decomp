@@ -16,7 +16,7 @@
 // InstalledContent: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_platform31e0138, g_installedContentSingleton, a_ids, a_callback, a_path, a_owner, a_result, a_request, a_contents, a_id, a_other, id, record: GUESS(low)
 // RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, whose class is a view of this store with the groups only
-// RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, labelled there; the body stands in Lambda03d3a8b1_a6bf00.h
+// RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, labelled there; the body stands beside its only caller, 0xa6bf00
 // FreeBlock, ContentRecords_a686f0, a_index: GUESS(low)
 // Function604cb0, BSTArray, BSTArrayHeapAllocator, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
 #pragma once
