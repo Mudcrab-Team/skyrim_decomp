@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Functionde3aa0: GUESS(low); the name that the merged thirdparty/scaleform/GASBevelFilterCtorFunction_de4490.h has for it, there without its parameter
-// g_shadowColorName_1a299a8, g_shadowAlphaName_1a29bc0, g_highlightColorName_1a3aec8, g_highlightAlphaName_1a3aeb8, g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_typeName_19739bc, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
-// SetColorKeepAlpha, ToAlpha, GetInnerName, a_color, a_rgb, a_opacity, a_call, alpha, kBevelFilter, object, highlight, shadow, type, context: GUESS(low)
+// g_shadowColorName_1a299a8, g_shadowAlphaName_1a29bc0, g_highlightColorName_1a3aec8, g_highlightAlphaName_1a3aeb8, g_typeName_19739bc: GUESS(low); named after the script properties whose names they hold
+// GetInnerName, a_call, kBevelFilter, object, highlight, shadow, type, context: GUESS(low)
 // GASBevelFilterObject, a_environment: GUESS(low) STANDIN; the filter class is the one whose global name the merged GASBevelFilterCtorFunction_de4490.h registers with this function
 // GASBitmapFilterObject, SetDistance, SetAngle, SetKnockout, SetHideObject, filter: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
 // GFxPlaceObjectUnpackedData, GRenderer, GColor and their members: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
@@ -16,12 +16,7 @@ extern const char g_shadowColorName_1a299a8[];      // 0x1a299a8, the script nam
 extern const char g_shadowAlphaName_1a29bc0[];      // 0x1a29bc0, the script name of the opacity of the shadow
 extern const char g_highlightColorName_1a3aec8[];   // 0x1a3aec8, the script name of the color of the highlight
 extern const char g_highlightAlphaName_1a3aeb8[];   // 0x1a3aeb8, the script name of the opacity of the highlight
-extern const char g_blurXName_1a29b68[];            // 0x1a29b68, the script name of the width of the blur
-extern const char g_blurYName_1a29b70[];            // 0x1a29b70, the script name of the height of the blur
-extern const char g_strengthName_1a3a218[];         // 0x1a3a218, the script name of the strength
-extern const char g_knockoutName_1a3a208[];         // 0x1a3a208, the script name of the knockout option
 extern const char g_typeName_19739bc[];             // 0x19739bc, the script name of the kind of bevel
-extern const char g_qualityName_1842938[];          // 0x1842938, the script name of the number of passes
 
 // The script object of a bevel filter: a shadow and a highlight on opposite sides.
 class GASBevelFilterObject : public GASBitmapFilterObject
