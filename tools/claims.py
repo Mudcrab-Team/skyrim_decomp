@@ -400,17 +400,18 @@ class GitHub:
         self.root, self.runner = Path(root), runner or subprocess.run
         self.reads = reads or gh_reads.Store(gh_reads.shared_folder(self.root))
 
-    def run(self, *args, body=None):
+    def run(self, *args, body=None, stdin=None):
         # Body text goes through stdin, never shell interpolation or a command-line argument.
         cmd = ['gh', *map(str, args)]
         if body is not None:
             if len(body) >= BODY_LIMIT:
                 raise ValueError('refusing issue body at or above 60,000 characters')
             cmd += ['--body-file', '-']
+            stdin = body
 
         def call(argv):
             # The answer is kept for other runs, so it must not depend on this one's locale.
-            return self.runner(argv, cwd=self.root, input=body, capture_output=True, text=True, encoding='utf-8',
+            return self.runner(argv, cwd=self.root, input=stdin, capture_output=True, text=True, encoding='utf-8',
                                timeout=gh_timeout(argv))
         for attempt in range(2):
             try:
@@ -478,6 +479,10 @@ class GitHub:
 
     def comment(self, number, text):
         self.run('issue', 'comment', number, '--repo', REPO, body=text)
+
+    def edit_comment(self, comment_id, text):
+        self.run('api', '-X', 'PATCH', f'repos/{REPO}/issues/comments/{comment_id}', '--input', '-',
+                 stdin=json.dumps(dict(body=text)))
 
     def close(self, number, reason=None):
         self.run('issue', 'close', number, '--repo', REPO, '--comment', reason or

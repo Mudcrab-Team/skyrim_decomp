@@ -18,6 +18,7 @@ The rules, all applied by `reconcile`, which touches no network:
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
+import json
 import re
 
 import claims
@@ -271,3 +272,236 @@ def reconcile(ledgers, commands, open_prs, matched, starts, build_id, now=None, 
 
     changed = sorted(key for key, ledger in state.items() if (ledger.rows, ledger.last_comment_id) != before[key])
     return state, changed, results
+
+
+# The GitHub side: `sync` reads three lists, applies `reconcile` and writes only what changed.
+
+TITLE = 'claim-ledger:'  # not `claim:`, so the sweep of the old claim issues leaves a ledger alone
+LABEL = 'claim-ledger'  # set by the bot when it takes an issue in; a contributor cannot set a label
+SUNSET_LABEL = 'claim-sunset'
+SUNSET_BATCH = 50  # issues told or closed in one pass, so that the bot stays under GitHub's limit on writing
+DUPLICATE = 'Closed: you already have a claim ledger, #{number}. Use that one for every claim.'
+
+COMMENT = 'nodes { fullDatabaseId author { login } createdAt lastEditedAt body }'
+ISSUES = '''query($owner: String!, $name: String!, $after: String) { repository(owner: $owner, name: $name) {
+  list: issues(states: OPEN, first: 100, after: $after) { pageInfo { hasNextPage endCursor } nodes {
+    number title body createdAt updatedAt author { login } assignees(first: 10) { nodes { login } }
+    labels(first: 20) { nodes { name } } } } } }'''
+PULLS = '''query($owner: String!, $name: String!, $after: String) { repository(owner: $owner, name: $name) {
+  list: pullRequests(states: OPEN, first: 100, after: $after) { pageInfo { hasNextPage endCursor } nodes {
+    number isDraft body createdAt headRefOid author { login } } } } }'''
+LEDGERS = '''query($owner: String!, $name: String!, $after: String) { repository(owner: $owner, name: $name) {
+  list: issues(states: [OPEN, CLOSED], first: 50, after: $after, filterBy: {labels: ["%s"]}) {
+    pageInfo { hasNextPage endCursor } nodes { number state author { login }
+    head: comments(first: 5) { totalCount %s } tail: comments(last: 50) { %s } } } } }''' % (LABEL, COMMENT, COMMENT)
+
+
+def _login(node):
+    return ((node.get('author') or node.get('user') or {}).get('login') or '')
+
+
+def _list(gh, repo, query):
+    """Every row of a list. A page that cannot be read raises: a short list would look like closed pull requests."""
+    owner, name = repo.split('/')
+    rows, after = [], None
+    for _page in range(100):
+        args = ['api', 'graphql', '-f', f'query={query}', '-f', f'owner={owner}', '-f', f'name={name}']
+        answer = json.loads(gh.run(*args, *(['-f', f'after={after}'] if after else [])))
+        if answer.get('errors'):
+            raise RuntimeError('GitHub answered a claim ledger query with errors')
+        page = answer['data']['repository']['list']
+        rows += page['nodes']
+        if not page['pageInfo']['hasNextPage']:
+            return rows
+        after = page['pageInfo']['endCursor']
+    raise RuntimeError('claim ledger pagination limit reached')
+
+
+def _comment(raw):
+    """A comment of either API as {id, login, body, time}; an edited one counts from its edit."""
+    created = raw.get('createdAt') or raw.get('created_at')
+    return dict(id=int(raw.get('fullDatabaseId') or raw['id']), login=_login(raw).casefold(), body=raw.get('body') or '',
+                time=raw.get('lastEditedAt') or raw.get('updated_at') or created)
+
+
+def _all_comments(gh, repo, number):
+    rows = []
+    for page in range(1, 101):
+        batch = gh.api(f'repos/{repo}/issues/{number}/comments?per_page=100&page={page}')
+        rows += [_comment(raw) for raw in batch]
+        if len(batch) < 100:
+            return rows
+    raise RuntimeError(f'too many comments on #{number}')
+
+
+def _read_ledger(gh, repo, node, maintainers):
+    """(Ledger, id of the bot's comment, its text, commands, last comment read) of one labelled issue."""
+    number, login = node['number'], _login(node)
+    comments = {c['id']: c for part in ('head', 'tail') for c in map(_comment, node[part]['nodes'])}
+    complete = len(comments) >= node['head']['totalCount']
+
+    def kept():
+        # The first one: a later comment of a maintainer that quotes a ledger is not it.
+        return next((c for _id, c in sorted(comments.items())
+                     if c['login'] in maintainers and BLOCK.search(c['body'].replace('\r\n', '\n'))), None)
+    state = kept() if complete or node['head']['nodes'] else None
+    tail = [_comment(raw)['id'] for raw in node['tail']['nodes']]
+    if not complete and (state is None or min(tail) > parse_ledger(state['body'], login).last_comment_id):
+        comments = {c['id']: c for c in _all_comments(gh, repo, number)}
+        state = kept()
+    if state is None:
+        raise ValueError(f'ledger #{number} has no comment of the bot')
+    ledger = parse_ledger(state['body'], login, number)
+    fresh = [c for c in comments.values() if c['login'] == login.casefold() and c['id'] > ledger.last_comment_id]
+    commands = [parse_command(c['body'], login, c['time'], c['id']) for c in fresh]
+    return ledger, state, [c for c in commands if c], max([c['id'] for c in fresh], default=0)
+
+
+def refusal_text(result):
+    """What the bot answers when it could not do all of a request, or None when it did."""
+    parts = []
+    for why, rvas in result['refused'].items():
+        shown = ', '.join(f'0x{rva:x}' for rva in rvas[:20])
+        parts.append(f'- {why}: {shown}' + (f' and {len(rvas) - 20} more' if len(rvas) > 20 else ''))
+    if result['unread']:
+        parts.append(f'- lines that do not start with an address: {len(result["unread"])}')
+    if not parts:
+        return None
+    done = f'Done for {len(result["accepted"])}.' if result['accepted'] else 'Nothing changed.'
+    return f'Your `{result["action"]}` request could not be done in full. {done}\n\n' + '\n'.join(parts)
+
+
+def _adopt(gh, repo, node, pulls, held, starts, matched, build_id, functions_of):
+    """Take in a new ledger issue. Work its author already has in open pull requests comes along."""
+    login, rows = _login(node), {}
+    for pr in sorted(pulls, key=lambda pr: pr['number']):
+        if pr['draft'] or pr['user']['login'].casefold() != login.casefold():
+            continue
+        block = claims.parse_issue(dict(number=pr['number'], body=pr['body']))
+        listed = claims.ClaimIntervals(block['entries'] if block['build_id'] == build_id else [])
+        wanted = {rva for rva in starts if rva in listed} - matched - held - rows.keys()
+        if wanted:
+            opened = claims.stamp(pr['created_at'])
+            rows.update((rva, Row(iso(opened), iso(opened + CLOCK), 'in_pr', f'#{pr["number"]}'))
+                        for rva in wanted & functions_of(pr))
+    # The label last: an issue left half done is taken in again on the next pass.
+    gh.comment(node['number'], render_ledger(Ledger(login, build_id, rows)))
+    gh.run('issue', 'edit', node['number'], '--repo', repo, '--add-label', LABEL)
+    held |= rows.keys()
+
+
+def sync(gh, repo, maintainers, matched, starts, build_id, functions_of, now=None, sunset=None):
+    """One pass over all ledgers. Returns a report: what changed, and `failed` with one line per ledger left alone.
+
+    `gh` is a `claims.GitHub`. `sunset` is when the old claim issues close; None leaves them be. `matched` must be
+    read after the pull requests, so it is a function: a pull request merged in between is then not a closed one.
+    """
+    now = now or datetime.now(timezone.utc)
+    maintainers = {name.casefold() for name in maintainers}
+    report = dict(adopted=[], changed=[], closed=[], told=[], failed=[])
+    issues = _list(gh, repo, ISSUES)
+    pulls = [dict(number=p['number'], draft=p['isDraft'], body=p['body'], created_at=p['createdAt'],
+                  head=p['headRefOid'], user=dict(login=_login(p))) for p in _list(gh, repo, PULLS)]
+    matched = set(matched())
+
+    def labels(node):
+        return {label['name'] for label in node['labels']['nodes']}
+
+    ledgers, kept, commands, read_to = {}, {}, [], {}
+    for node in sorted(_list(gh, repo, LEDGERS), key=lambda node: node['number']):
+        key = _login(node).casefold()
+        if key in kept:
+            if node['state'] == 'OPEN':
+                gh.close(node['number'], DUPLICATE.format(number=kept[key][0]['number']))
+                report['closed'].append(node['number'])
+            continue
+        kept[key] = (node, None)
+        try:
+            ledger, state, asked, last = _read_ledger(gh, repo, node, maintainers)
+        except ValueError as exc:
+            report['failed'].append(f'#{node["number"]}: {exc}')
+            continue
+        kept[key] = (node, state)
+        ledgers[key], read_to[key] = ledger, last
+        commands += asked
+
+    legacy = [node for node in issues if node['title'].startswith('claim:') and LABEL not in labels(node)]
+    outside = {}
+    for node in legacy:
+        old = claims.parse_issue(dict(number=node['number'], title=node['title'], body=node['body'],
+                                      user=node['author'], assignees=node['assignees']['nodes'],
+                                      created_at=node['createdAt'], updated_at=node['updatedAt']))
+        if old['build_id'] in (None, build_id):
+            outside.setdefault(old['author'] or '', []).extend(claims.live_entries(old, now))
+    for pr in pulls:
+        block = claims.parse_issue(dict(number=pr['number'], body=pr['body']))
+        # Also for a ledger that could not be read: its author's work must not look free.
+        if not pr['draft'] and pr['user']['login'].casefold() not in ledgers and block['build_id'] == build_id:
+            outside.setdefault(pr['user']['login'], []).extend(block['entries'])
+
+    state, changed, results = reconcile(ledgers, commands, pulls, matched, starts, build_id, now, outside,
+                                        functions_of=functions_of)
+    for key, last in read_to.items():
+        if last > state[key].last_comment_id:  # a comment without a command is read once too
+            state[key].last_comment_id = last
+            changed.append(key)
+    answers = {}
+    for result in results:
+        text = refusal_text(result)
+        if text:
+            answers.setdefault(result['login'].casefold(), []).append(text)
+    for key, ledger in state.items():
+        node, comment = kept[key]
+        try:
+            if key in changed:
+                gh.edit_comment(comment['id'], render_ledger(ledger))
+                report['changed'].append(node['number'])
+            for text in answers.get(key, ()):
+                gh.comment(node['number'], text)
+            # An empty ledger is closed, not thrown away: the next command on it opens it again.
+            if node['state'] == 'OPEN' and not ledger.rows and ledger.last_comment_id:
+                gh.run('issue', 'close', node['number'], '--repo', repo)
+            elif node['state'] == 'CLOSED' and ledger.rows:
+                gh.run('issue', 'reopen', node['number'], '--repo', repo)
+        except (RuntimeError, ValueError) as exc:  # the other ledgers still get their turn
+            report['failed'].append(f'#{node["number"]}: {exc}')
+
+    held = {rva for ledger in state.values() for rva in ledger.held()}
+    for node in sorted(issues, key=lambda node: node['number']):
+        key = _login(node).casefold()
+        if not node['title'].startswith(TITLE) or LABEL in labels(node) or not key:
+            continue
+        if key in kept:
+            gh.close(node['number'], DUPLICATE.format(number=kept[key][0]['number']))
+            report['closed'].append(node['number'])
+            continue
+        if not report['adopted']:
+            gh.run('label', 'create', LABEL, '--repo', repo, '--color', '1d76db', '--description',
+                   'The claims of one contributor, kept by the PR bot', '--force')
+        _adopt(gh, repo, node, pulls, held, starts, matched, build_id, functions_of)
+        kept[key] = (node, None)
+        report['adopted'].append(node['number'])
+    if sunset is not None:
+        _sunset(gh, repo, legacy, labels, sunset, now, report)
+    return report
+
+
+def _sunset(gh, repo, legacy, labels, deadline, now, report):
+    """Tell each old claim issue once when it closes, and close it then. The label says who was told, so a waiting
+    issue costs no read. One filed or missed until after the deadline is told first and closed a pass later."""
+    when = iso(deadline)
+    waiting = [node for node in legacy if SUNSET_LABEL not in labels(node)]
+    if waiting:
+        gh.run('label', 'create', SUNSET_LABEL, '--repo', repo, '--color', 'c5def5', '--description',
+               'Old claim issue that closes when claims move to ledgers', '--force')
+    due = [node for node in legacy if SUNSET_LABEL in labels(node)] if now >= deadline else []
+    for node in due[:SUNSET_BATCH]:
+        gh.close(node['number'], 'Closed: claims are now kept in one ledger per contributor. Functions in your open '
+                                 'pull requests stay yours; claim the others again if you still work on them.')
+        report['closed'].append(node['number'])
+    for node in waiting[:SUNSET_BATCH - len(due[:SUNSET_BATCH])]:
+        gh.comment(node['number'], f'Claims are moving to one ledger per contributor. This issue closes after {when} '
+                                   '(UTC). Functions in your open pull requests stay yours. For the others, update your '
+                                   'clone and claim them again with `./sr claim`.')
+        gh.run('issue', 'edit', node['number'], '--repo', repo, '--add-label', SUNSET_LABEL)
+        report['told'].append(node['number'])
