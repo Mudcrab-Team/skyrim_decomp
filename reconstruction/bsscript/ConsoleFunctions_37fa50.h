@@ -34,11 +34,10 @@ struct FixedString260
     FixedString260() : data(nullptr), size(0), capacity(0) {}
 
     // Forgets the text.
+    // NOTE: original clears the pointer although the string goes away; its destructor is at 0x19aa10.
     ~FixedString260()
     {
-        if (data) {
-            data = nullptr;
-        }
+        data = nullptr;
     }
 
     // noexcept: as the merged bsscript/ConsoleFunctions_37fdb0.h declares it (a formatter that cannot throw).

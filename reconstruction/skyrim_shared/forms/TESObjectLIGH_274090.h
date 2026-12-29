@@ -45,7 +45,7 @@ class NiNode;
 class NiRTTI;
 class NiSwitchNode;
 
-// Partial views: only what the compared function reads or calls is declared.
+// The classes as far as the compared function needs their layout and their virtual functions.
 class NiObject
 {
 public:

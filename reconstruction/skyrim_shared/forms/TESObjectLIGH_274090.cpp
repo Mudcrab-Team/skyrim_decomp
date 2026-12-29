@@ -18,6 +18,7 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* a_ref)
 {
     AutoMemContext context(kCloneContext);
     NiAVObject* result = nullptr;
+    // NOTE: original makes an empty pointer here and never uses it; its type is a guess.
     NiPointer<BSLight> light;
     NiPointer<NiAVObject> graphics = LoadGraphics(a_ref);
     if (graphics) {

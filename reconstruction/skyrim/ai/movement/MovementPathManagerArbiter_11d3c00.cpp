@@ -14,6 +14,7 @@ void MovementPathManagerArbiter::RestartPath()
     if (request.ptr) {
         dataTracker->SetRequest(request);
         path.Reset();
+        // NOTE: original tests for the idle state first, although no case below handles it.
         if (pathingState != kState_Idle) {
             switch (pathingState) {
             case kState_Building:
