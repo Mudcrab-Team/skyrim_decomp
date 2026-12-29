@@ -88,7 +88,7 @@ class Registry(unittest.TestCase):
                 recipe = json.loads(
                     (ROOT / f'reconstruction/recipes/msvc-19.00.23918-od-ob1-noeh{variant}.json').read_text())
                 at = base['flags'].index('/O2')
-                flags = base['flags'][:at] + ['/Od', '/Ob1'] + base['flags'][at + 1:]
+                flags = base['flags'][:at] + ['/Od', '/Ob1', '/GF'] + base['flags'][at + 1:]
                 self.assertEqual(recipe, dict(base, flags=flags))
                 self.assertEqual(recipe_flag_problem(recipe['flags']), None)
 
