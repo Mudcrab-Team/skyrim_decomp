@@ -30,6 +30,27 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched'})
         self.assertEqual(bot.seen('review'), [['review', [0x20]]])
 
+    def test_a_pr_that_leaves_every_function_unchanged_is_still_reviewed_before_it_merges(self):
+        bot = FakeBot(self.work)
+        bot.unchanged = {0x10, 0x20}
+        bot.process(PR)
+        self.assertEqual(bot.seen('review'), [['review', [0x10, 0x20]]])
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 1)
+
+    def test_a_rejected_review_of_unchanged_functions_blocks_the_merge(self):
+        bad = json.dumps({'leak': 'no', 'functions': {r: {'verdict': 'reject', 'ground': 'plausibility'}
+                                                      for r in ('0x10', '0x20')}})
+        bot = FakeBot(self.work, review=bad)
+        bot.unchanged = {0x10, 0x20}
+        self.assertEqual(set(bot.process(PR)['verdicts'].values()), {'fail:review'})
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+
+    def test_no_review_is_spent_on_unchanged_functions_when_another_one_failed(self):
+        bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
+        bot.unchanged = {0x10}
+        self.assertFalse(bot.process(PR)['merge'])
+        self.assertEqual(bot.seen('review'), [])
+
     def test_the_comment_names_functions_that_were_not_re_reviewed(self):
         bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
         bot.unchanged = {0x10}
