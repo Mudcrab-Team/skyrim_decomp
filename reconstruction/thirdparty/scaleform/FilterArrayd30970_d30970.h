@@ -5,6 +5,7 @@
 // filterType, angle, distance, blurFilterParams, colorMatrix, mode, blurX, blurY, passes, offset, color, color2, strength, cxform, x, y, colorData, channels, raw, blue, green, red, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArrayDataBase::Reserve, GArrayDataBase::ResizeNoConstruct, GArrayDataBase::GetCapacity, GArrayDataBase::data, GArrayDataBase::size, GArrayData::Resize, GArrayDefaultPolicy::capacity, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same members of FilterStorage_d30970 and FilterArrayd7c720
 // a_heapAddr, a_newCapacity, a_newSize, oldSize, ConstructArray, a_count: GUESS(low); as in the NG bodies named on the Adapted bodies line
+// GRenderer::FilterModes, kShadow, kHighlight, Filter_Knockout, Filter_Inner, Filter_HideObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GFxPlaceObjectUnpackedData::FilterType, kDropShadow, kBlur, kGlow, kBevel, kAdjustColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FilterStorage_d30970, FilterArrayd30970, FilterArrayd7c720: STANDIN GUESS(low); two copies of one array class of which the second holds the resize inline
 // GFxPlaceObjectUnpackedData::Filter::operator=, GPoint::GPoint, GPoint::operator=, GPoint::SetPoint, GRenderer::BlurFilterParams::BlurFilterParams, GFxPlaceObjectUnpackedData::Filter::Filter, Resized36ed0, unk01, unk06, a_other, a_x, a_y, a_first, i: GUESS(low)
@@ -79,6 +80,16 @@ static_assert(sizeof(GColor) == 0x4, "GColor size");
 class GRenderer
 {
 public:
+    // What a filter draws and how. A plain enumeration, because one filter has several of these at once.
+    enum FilterModes : std::uint32_t
+    {
+        kShadow = 1 << 1,
+        kHighlight = 1 << 2,
+        Filter_Knockout = 1 << 8,
+        Filter_Inner = 1 << 9,
+        Filter_HideObject = 1 << 10
+    };
+
     // The settings of a blur, glow or shadow filter.
     struct BlurFilterParams
     {
