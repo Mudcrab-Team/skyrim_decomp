@@ -1,8 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names and sibling names through the included headers; run-time type information; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the sources of the included skyrim_shared/extradata/ExtraDataList_1631a0.h, community headers, CrashLogger PDB names, sibling game code and Fallout 4 symbol names among them, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the search follows OwnerCellArray::Find of ExtraLargeRefOwnerCells_17fb50.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FindOwnerCell from OwnerCellArray::Find of the merged ExtraLargeRefOwnerCells_17fb50.h (MIT)
-// ExtraLargeRefOwnerCells, ownerCells, Function17e150, g_ownerCellLock219e580, BSTArray, BSSpinLockGuard, TESForm, TESObjectCELL: from ExtraDataList_1631a0.h and the headers it includes, labelled there
+// ExtraLargeRefOwnerCells, ownerCells, Function17e150, g_ownerCellLock219e580: from skyrim_shared/extradata/ExtraDataList_1631a0.h, labelled there
+// BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h, labelled there
+// BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
+// TESForm, TESObjectCELL: from bsscript/Actor_6c5220.h, labelled there
 // FindOwnerCell, a_cells, a_cell, index, total, i: GUESS(low)
 #pragma once
 

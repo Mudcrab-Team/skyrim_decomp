@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names, community headers and sibling sources through the included headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; the sources of the included gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.h and bscore/AutoMemContext.h, CrashLogger PDB names, community headers and sibling sources among them, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the steps are those of BSMultiIndexTriShape::CreateClone in BSMultiIndexTriShape_1574e40.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSMultiStreamInstanceTriShape::CreateClone after BSMultiIndexTriShape::CreateClone of the merged BSMultiIndexTriShape_1574e40.cpp (MIT); the constructor from BSMultiStreamInstanceTriShape_fe2380.cpp (CC0-1.0)
