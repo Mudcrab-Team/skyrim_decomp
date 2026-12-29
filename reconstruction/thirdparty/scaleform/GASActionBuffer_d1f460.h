@@ -115,7 +115,7 @@ public:
 	~GPtr() { ReleaseObject(); }
 
 	// Replaces the held pointer, retaining the new object before releasing the old one.
-	// forced: retain, release and store are expanded at every assignment of an object pointer
+	// forced inline: hot-path ref-counted smart pointer assignment
 	__forceinline GPtr& operator=(T* a_ptr)
 	{
 		if (a_ptr != nullptr) {
@@ -127,7 +127,7 @@ public:
 	}
 
 	// Replaces the held pointer from another GPtr of the same type.
-	// forced: the prototype swap in ActionCallMethod expands this copy three times
+	// forced inline: ref-counted copy, kept alike with the raw pointer assignment
 	__forceinline GPtr& operator=(const GPtr& a_other)
 	{
 		if (a_other.object != nullptr) {
@@ -147,7 +147,7 @@ public:
 	}
 
 	// Adopts an already-retained pointer after releasing any previous object.
-	// forced: every handler that clears its held object expands the release and the store
+	// forced inline: small ref-counted hand-over, used to clear a held object in hot handlers
 	__forceinline void SetPtr(T* a_ptr)
 	{
 		ReleaseObject();
@@ -333,7 +333,7 @@ public:
 	}
 
 	// Releases non-internal references to the function object and local frame.
-	// forced: both conditional releases are expanded where a call handler drops its function reference
+	// forced inline: function references are short-lived temporaries of every call opcode
 	__forceinline ~GASFunctionRef()
 	{
 		if ((flags & kFunctionInternal) == 0 && function != nullptr) {
@@ -506,7 +506,7 @@ public:
 	GASString           ToStringVersioned(GASEnvironment* a_env, unsigned int a_version) const;     // callee at 0xd0ef80
 
 	// Converts the value to a string with default precision.
-	// forced: a thin wrapper, so every handler calls ToStringImpl directly
+	// forced inline: argument-filling wrapper around ToStringImpl
 	__forceinline GASString ToString(GASEnvironment* a_env) const { return ToStringImpl(a_env, -1, false); }
 
 	std::uint8_t type;  // 00
@@ -542,7 +542,7 @@ template <class Derived>
 class GFxLogBase
 {
 public:
-	// Restores base vtable on destruction.
+	// Destroys the log interface, which owns nothing.
 	virtual ~GFxLogBase() {}
 	virtual bool IsVerboseActionErrors() const { return true; }
 };
@@ -684,10 +684,8 @@ public:
 static_assert(offsetof(GASSuperObject, superProto) == 0x68, "GASSuperObject::superProto offset");
 static_assert(offsetof(GASSuperObject, savedProto) == 0x70, "GASSuperObject::savedProto offset");
 
-// Returns the `super` proxy this interface belongs to; the caller has checked IsSuper(). GASObject
-// lays its interface base right after GRefCountBaseGC, so the object starts one such base earlier.
-// This is not a static_cast because the compiler adds a null check to a downcast of an adjusted
-// base, for the pointer and the reference form alike, and the game has no such check here.
+// Returns the `super` proxy this interface belongs to; only valid when IsSuper() is true.
+// GASObject lays its interface base right after GRefCountBaseGC, so the object starts one base earlier.
 inline GASSuperObject* GASObjectInterface::ToSuperObject()
 {
 	return static_cast<GASSuperObject*>(reinterpret_cast<GRefCountBaseGC*>(this) - 1);
@@ -1012,10 +1010,10 @@ struct GArrayDataBase
 	std::size_t capacity;  // 10
 };
 
-// POD array of active `with` scope entries.
+// Array of active `with` scope entries.
 struct GASWithStackArray : public GArrayDataBase<GASWithStackEntry>
 {
-	// Resizes the POD `with` stack without running element constructors.
+	// Resizes the `with` stack without running element constructors.
 	void Resize(std::size_t a_newSize) { ResizeNoConstruct(this, a_newSize); }
 
 	// Returns the top entry on the `with` stack.
@@ -1059,7 +1057,7 @@ public:
 
 	// Pushes and constructs a new value on top of the stack.
 	template <class V>
-	// forced: the page check and the construction are expanded for each pushed type
+	// forced inline: hot-path operand stack push, PushPage is the rare slow path
 	__forceinline void Push(const V& a_val)
 	{
 		++current;
@@ -1077,7 +1075,7 @@ public:
 	}
 
 	// Destroys and pops the top stack element.
-	// forced: only the page change is a call, the common pop stays in the handler
+	// forced inline: hot-path operand stack pop, PopPage is the rare slow path
 	__forceinline void Pop1()
 	{
 		DropTop();
@@ -1087,7 +1085,7 @@ public:
 	}
 
 	// Destroys and pops the top two stack elements.
-	// forced: binary operators pop two operands in place, a call only for a page change
+	// forced inline: hot-path pop for the two-operand opcodes
 	__forceinline void Pop2()
 	{
 		if ((current - 2) < pageStart) {
@@ -1270,31 +1268,30 @@ public:
 	GASPagedStack<GASValue>& GetStack() { return stack; }
 
 	// Returns a pointer to the top operand stack value.
-	// forced: operand access is one load of the stack pointer, the same for Top0, Top1 and Top
-	__forceinline GASValue* Top0() { return GetStack().Top0(); }
+	GASValue* Top0() { return GetStack().Top0(); }
 
 	// Returns a pointer to the value one below the top of the operand stack.
-	// forced: operand access without a page lookup, the same for Top0, Top1 and Top
+	// forced inline: hot-path operand access of the two-operand opcodes
 	__forceinline GASValue* Top1() { return GetStack().Top1(); }
 
 	// Returns a pointer to the value `a_offset` below the top of the operand stack.
-	// forced: calls the paged stack directly, the same for Top0, Top1 and Top
+	// forced inline: one-line forwarder to the paged stack lookup
 	__forceinline GASValue* Top(unsigned int a_offset) { return stack.Top(a_offset); }
 
 	// Pushes a value onto the operand stack.
 	template <class V>
-	// forced: forwards to the stack's push, which each handler expands
+	// forced inline: one-line forwarder to the operand stack push
 	__forceinline void Push(const V& a_val)
 	{
 		stack.Push(a_val);
 	}
 
 	// Pops one value from the operand stack.
-	// forced: forwards to the stack's one-value pop, which each handler expands
+	// forced inline: one-line forwarder to the operand stack pop
 	__forceinline void Pop1() { GetStack().Pop1(); }
 
 	// Pops two values from the operand stack.
-	// forced: forwards to the stack's two-value pop, which each handler expands
+	// forced inline: one-line forwarder to the two-value operand stack pop
 	__forceinline void Pop2() { GetStack().Pop2(); }
 
 	// Pops three values from the operand stack.
@@ -1319,10 +1316,9 @@ public:
 	GASStringContext* GetSC() { return &stringContext; }
 
 	bool IsCaseSensitive() const { return stringContext.IsCaseSensitive(); }
-	// forced: literals and pushed strings reach the string manager without a wrapper call
+	// forced inline: one-line forwarder for string literals and pushed constants
 	__forceinline GASString CreateString(const char* a_str) { return stringContext.CreateString(a_str); }
-	// forced: the wide-character form of the wrapper above, expanded the same way
-	__forceinline GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
+	GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
 
 	// Returns the shared movie global context.
 	GASGlobalContext* GetGC() const { return stringContext.globalContext; }

@@ -8,7 +8,7 @@
 #include "GASActionBuffer_d1f460.h"
 
 // GASEnvironment::NeedTermination, CheckTryBlocks and CheckExceptions are defined in this file
-// for Execute, which expands or calls them.
+// for Execute, their only caller in this file.
 
 // Returns true when the target was unloaded, or is about to be, so execution has to stop.
 inline bool GASEnvironment::NeedTermination(GASActionBuffer::ExecuteType a_execType) const
@@ -61,11 +61,8 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// The handlers share this storage. They build their temporaries in it with placement new and
-	// destroy them explicitly, as the game does: it runs each class's deleting destructor with the
-	// free flag clear, and GASFnCall's through the vtable. The compiler emits that for an explicit
-	// destructor call, while a scoped local gets a direct call of the plain destructor.
-	// The four scalars share one slot, and objHolder keeps its object from one handler to the next.
+	// Storage shared by all handlers, so the frame holds one slot per kind of temporary and not one
+	// per handler. A handler constructs its temporaries here and destroys them before it ends.
 	union
 	{
 		char          charBuf[2];
@@ -80,7 +77,7 @@ void GASActionBuffer::Execute(
 	char fnCallBuffer[sizeof(GASFnCall)];
 	char valueBufferB[sizeof(GASValue)];
 	char funcRefBuffer[sizeof(GASFunctionRef)];
-	GPtr<GASObject> objHolder;
+	GPtr<GASObject> objHolder;  // object the current handler works on
 
 	while (execCtx.pc < execCtx.stopPc) {
 		if (execCtx.withStack.pWithStack != nullptr) {
@@ -1597,7 +1594,7 @@ void GASActionBuffer::Execute(
 				GFxASCharacter* tgt = a_env->GetTarget();
 				unsigned int    frame = 0u;
 				if (ResolveFrameNumber(a_env, *a_env->Top0(), &tgt, &frame)) {
-					GFxASCharacter* resolved = tgt;  // read once: tgt had its address taken above, so GotoFrame could change it
+					GFxASCharacter* resolved = tgt;  // the character found above, for both calls
 					resolved->GotoFrame(frame + bias);
 					resolved->SetPlayState(playState);
 				}
@@ -1658,6 +1655,7 @@ inline void GASEnvironment::CheckTryBlocks(int a_pc, int* a_pTryBlockCount)
 	if (remaining <= 0) {
 		return;
 	}
+	// NOTE: original off-by-one, the count may reach zero here and still remove one more block.
 	while (tryBlocks.size != 0 && remaining >= 0) {
 		const TryDescr&    top = tryBlocks.data[tryBlocks.size - 1];
 		const unsigned int pc = static_cast<unsigned int>(a_pc);
