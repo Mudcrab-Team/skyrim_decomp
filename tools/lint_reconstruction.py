@@ -95,6 +95,7 @@ from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_i
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
 from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
+import local_load  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -271,15 +272,34 @@ def spliced_text(blob, name):
     return '\n'.join(logical_lines(blob, name))
 
 
-@functools.lru_cache(maxsize=4)
 def newlines(text):
     """The positions of the line feeds in `text`."""
-    return [m.start() for m in re.finditer('\n', text)]
+    out = []
+    pos = text.find('\n')
+    while pos != -1:
+        out.append(pos)
+        pos = text.find('\n', pos + 1)
+    return out
+
+
+newlines = functools.lru_cache(maxsize=4)(newlines)
 
 
 def line_of(text, pos):
     # Not a count from the start: a hostile file can have a finding on every line.
     return bisect.bisect_left(newlines(text), pos) + 1
+
+
+_PAREN_RE = re.compile(r'[()]')
+_OCTAL_INT_RE = re.compile(r'0[0-7]*')
+_OCTAL_CHAR_RE = re.compile(r'\\[0-7]{1,3}')
+_ALLOCATE_WORD_RE = re.compile(r'\ballocate\b')
+_DOUBLE_QUOTED_RE = re.compile(r'"[^"]*"')
+_RECIPE_MACRO_FLAG_RE = re.compile(r'\s*[/-](?:[DU]|u\s*\Z)')
+_TRAILING_COMMA_RE = re.compile(r',(?=\})')
+_WS_RE = re.compile(r'\s+')
+_NON_NL_RE = re.compile(r'[^\n]')
+_BRACE_PAIR_RE = re.compile(r'[{}]')
 
 
 def byte_string(text):
@@ -288,6 +308,8 @@ def byte_string(text):
     Any `"` may be the opening one, as no comment or literal state is kept. Each line is read once, from its end:
     `found[i]` is the number of escapes from i to the closing quote, None when there is none.
     """
+    if '\\x' not in text:
+        return None
     start = 0
     for line in text.split('\n'):
         if line.count('\\x') >= 4:
@@ -309,11 +331,13 @@ def byte_string(text):
 def codegen_declspecs(text):
     """The position of every `__declspec(...)` with a codegen-only word before its balanced closing parenthesis, or
     before the end of the text when it has none. The text is read once, however many there are or how they nest."""
+    if '__declspec' not in text:
+        return []
     words = [m.span() for m in CODEGEN_WORD.finditer(text)]
     if not words:
         return []
     closing, opened = {}, []
-    for paren in re.finditer(r'[()]', text):
+    for paren in _PAREN_RE.finditer(text):
         if paren.group() == '(':
             opened.append(paren.start())
         elif opened:
@@ -332,7 +356,7 @@ def literal_value(item):
         number = lit.group(1)
         if not number.isascii():  # digits of another script: no compiler reads them, count them as a byte
             return 0
-        base = 16 if number[:2] in ('0x', '0X') else 8 if re.fullmatch('0[0-7]*', number) else 10
+        base = 16 if number[:2] in ('0x', '0X') else 8 if _OCTAL_INT_RE.fullmatch(number) else 10
         digits = number.lstrip('0xX')
         return int(digits or '0', base) if len(digits) <= 20 else 1 << 64  # Python refuses very long ones
     ch = CHAR_LITERAL.fullmatch(item)
@@ -340,10 +364,18 @@ def literal_value(item):
         body = ch.group(1)
         if body.startswith('\\x'):
             return int(body[2:], 16)
-        if re.fullmatch(r'\\[0-7]{1,3}', body):
+        if _OCTAL_CHAR_RE.fullmatch(body):
             return int(body[1:], 8)
         return 0
     return None
+
+
+def _blank_allocate(m):
+    return _ALLOCATE_WORD_RE.sub('________', m.group())
+
+
+def _blank_message(m):
+    return _blank_allocate(m) if MESSAGE_STRING.fullmatch(m.group()) else m.group()
 
 
 def mask_allocator_members(text):
@@ -351,15 +383,11 @@ def mask_allocator_members(text):
     a string with other words (STRING_LINE, MESSAGE_STRING), such as the text of an upstream error message.
     Every other use is left for the caller to refuse: a call, prose after code. The caller must
     also refuse what `reserved_define` finds, which is what makes this safe."""
-    def blank(m):
-        return re.sub(r'\ballocate\b', '_' * 8, m.group())
-
-    def message(m):
-        return blank(m) if MESSAGE_STRING.fullmatch(m.group()) else m.group()
-
-    masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
-    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', message, m.group()), masked)
-    return COMMENT_LINE.sub(blank, masked)
+    if 'allocate' not in text:
+        return text
+    masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '________', 1), text)
+    masked = STRING_LINE.sub(lambda m: _DOUBLE_QUOTED_RE.sub(_blank_message, m.group()), masked)
+    return COMMENT_LINE.sub(_blank_allocate, masked)
 
 
 def reserved_define(text):
@@ -367,13 +395,16 @@ def reserved_define(text):
     The keyword of a real `#define` stands on one logical line, and without a `/*` after it so does the whole
     directive. No comment or string state is kept, since any such state can be led astray; only whole-line
     `//` comments (COMMENT_LINE) are passed over, so other prose with these words is refused as well."""
+    if 'define' not in text:
+        return None
     start = 0
     for line in text.split('\n'):
-        word = DEFINE_WORD.search(line)
-        if word and not COMMENT_LINE.fullmatch(line):
-            rest = line[word.end():]
-            if '/*' in rest or RESERVED_IN_DEFINE.search(rest):
-                return start + word.start()
+        if 'define' in line:
+            word = DEFINE_WORD.search(line)
+            if word and not COMMENT_LINE.fullmatch(line):
+                rest = line[word.end():]
+                if '/*' in rest or RESERVED_IN_DEFINE.search(rest):
+                    return start + word.start()
         start += len(line) + 1
     return None
 
@@ -389,7 +420,7 @@ def recipe_macro_problems(name, blob):
     if not isinstance(flags, list) or not all(isinstance(f, str) for f in flags):
         return [f'{name}: recipe flags must be a list of strings']
     return [f'{name}: recipe flags may not define or undefine macros (/D, /U, /u)'
-            for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
+            for _ in [0] if any(_RECIPE_MACRO_FLAG_RE.match(f) for f in flags)]
 
 
 # Lookup tables of a recorded library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
@@ -553,7 +584,7 @@ OPEN_BRACE = re.compile(r'\{')
 
 def table_digest(initializer):
     """SHA-256 of a braced initializer without comments, white space and trailing commas."""
-    return hashlib.sha256(re.sub(r',(?=\})', '', re.sub(r'\s+', '', C_COMMENT.sub('', initializer))).encode()).hexdigest()
+    return hashlib.sha256(_TRAILING_COMMA_RE.sub('', _WS_RE.sub('', C_COMMENT.sub('', initializer))).encode()).hexdigest()
 
 
 def library_table_braces(text):
@@ -565,9 +596,9 @@ def library_table_braces(text):
               if any(f'COMMUNITY({repository}@' in text for repository in places)}
     if not tables:
         return set()
-    code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+    code = C_COMMENT.sub(lambda m: _NON_NL_RE.sub(' ', m.group(0)), text)
     ends, opened = {}, []
-    for brace in re.finditer(r'[{}]', code):
+    for brace in _BRACE_PAIR_RE.finditer(code):
         if brace.group(0) == '{':
             opened.append(brace.start())
         elif opened:
@@ -583,14 +614,34 @@ def library_table_braces(text):
     return out
 
 
+_BANNED_GUARDS = (
+    ('asm',),
+    ('__emit',),
+    ('__pragma', '_Pragma'),
+    ('__identifier',),
+    ('##',),
+    ('_', 'CSALCAT'),
+    ('naked', 'code_seg', 'allocate', 'safebuffers'),
+    ("'",),
+    ('\\u', '\\U'),
+)
+_JUSTIFIED_GUARDS = (
+    '__forceinline',
+    'noinline',
+    'msvc',
+    '_',
+)
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
     masked = mask_allocator_members(text)  # same length, so positions hold; every rule below reads `text`
-    for pattern, what in BANNED:
-        hit = pattern.search(masked)
-        if hit:
-            problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    for (pattern, what), guards in zip(BANNED, _BANNED_GUARDS):
+        if any(g in masked for g in guards):
+            hit = pattern.search(masked)
+            if hit:
+                problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
     pos = byte_string(text)
     if pos is not None:
         problems.append(f'{name}:{line_of(text, pos)}: string of \\x byte escapes is not allowed')
@@ -600,43 +651,58 @@ def construct_problems(name, text):
                         'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
     for pos in codegen_declspecs(text):
         problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
-    lines = text.split('\n')
+    lines = None
+    justified_cache = {}
 
-    @functools.cache
     def justified(number):
         """Whether line `number` has a comment of three or more words after `//`, or a line before it that is one."""
+        nonlocal lines
+        hit = justified_cache.get(number)
+        if hit is not None:
+            return hit
+        if lines is None:
+            lines = text.split('\n')
         before = lines[number - 2].strip() if number > 1 else ''
-        return any(len(part.partition('//')[2].split()) >= 3
-                   for part in (lines[number - 1], before if before.startswith('//') else ''))
+        res = any(len(part.partition('//')[2].split()) >= 3
+                  for part in (lines[number - 1], before if before.startswith('//') else ''))
+        justified_cache[number] = res
+        return res
 
-    for pattern, what in JUSTIFIED:
-        for hit in pattern.finditer(text):
-            number = line_of(text, hit.start())
-            if not justified(number):
-                problems.append(f'{name}:{number}: {what} needs a justification comment (three or more words '
-                                'after //) on the same or the previous line')
-    for m in DEFINE.finditer(text):
-        if DEFINE_BANNED.search(m.group(1)):
-            problems.append(f'{name}:{line_of(text, m.start())}: #define naming __declspec, a pragma operator, '
-                            'assembly, __emit or a codegen-only __declspec argument is not allowed')
-    library_tables = None
-    for m in BRACED.finditer(text):
-        values = [literal_value(x.strip()) for x in m.group(1).split(',') if x.strip()]
-        values = [v for v in values if v is not None]
-        if len(values) >= 8 and all(v <= 0xFF for v in values):
-            if library_tables is None:
-                library_tables = library_table_braces(text)
-            if m.start() in library_tables:
+    for (pattern, what), guard in zip(JUSTIFIED, _JUSTIFIED_GUARDS):
+        if guard in text:
+            for hit in pattern.finditer(text):
+                number = line_of(text, hit.start())
+                if not justified(number):
+                    problems.append(f'{name}:{number}: {what} needs a justification comment (three or more words '
+                                    'after //) on the same or the previous line')
+    if 'define' in text:
+        for m in DEFINE.finditer(text):
+            if DEFINE_BANNED.search(m.group(1)):
+                problems.append(f'{name}:{line_of(text, m.start())}: #define naming __declspec, a pragma operator, '
+                                'assembly, __emit or a codegen-only __declspec argument is not allowed')
+    if '{' in text:
+        library_tables = None
+        for m in BRACED.finditer(text):
+            inner = m.group(1)
+            if inner.count(',') < 7:
                 continue
-            problems.append(f'{name}:{line_of(text, m.start())}: braced list of 8+ byte-sized integer or '
-                            'character literals (raw bytes?)')
-    for m in PRAGMA_LINE.finditer(text):
-        word = PRAGMA_WORD.match(m.group(1))
-        word = word and (word.group(1) or word.group(2))
-        if word not in ALLOWED_PRAGMAS:
-            shown = word or m.group(1).strip()[:20]
-            problems.append(f'{name}:{line_of(text, m.start())}: #pragma {shown} is not allowed '
-                            f'(only {", ".join(sorted(ALLOWED_PRAGMAS))}, spelled plainly)')
+            values = [literal_value(x.strip()) for x in inner.split(',') if x.strip()]
+            values = [v for v in values if v is not None]
+            if len(values) >= 8 and all(v <= 0xFF for v in values):
+                if library_tables is None:
+                    library_tables = library_table_braces(text)
+                if m.start() in library_tables:
+                    continue
+                problems.append(f'{name}:{line_of(text, m.start())}: braced list of 8+ byte-sized integer or '
+                                'character literals (raw bytes?)')
+    if 'pragma' in text:
+        for m in PRAGMA_LINE.finditer(text):
+            word = PRAGMA_WORD.match(m.group(1))
+            word = word and (word.group(1) or word.group(2))
+            if word not in ALLOWED_PRAGMAS:
+                shown = word or m.group(1).strip()[:20]
+                problems.append(f'{name}:{line_of(text, m.start())}: #pragma {shown} is not allowed '
+                                f'(only {", ".join(sorted(ALLOWED_PRAGMAS))}, spelled plainly)')
     return problems
 
 
@@ -681,10 +747,18 @@ EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
+_EXPOSURE_STMT_RE = re.compile(r'Source exposure:[ \t]*(.*)')
+_SPDX_SUFFIX_RE = re.compile(r'(?:-only|-or-later|\+)$', re.I)
+_SPDX_HEADER_RE = re.compile(r'^(?://|/?\*)[ \t]*SPDX-License-Identifier:([^\n]*)', re.M)
+_SPDX_TOKEN_RE = re.compile(r'[A-Za-z0-9.+-]+')
+_GPL_FAMILY_RE = re.compile(r'(?:A|L)?GPL')
+_GPL_VER_RE = re.compile(r'(?:A|L)?GPL-[0-9.]+')
+
+
 def exposure_statement(header):
     """The text of the `Source exposure:` statement, lower-cased, or None. A statement whose
     parenthesis is still open at the end of its line continues on the following comment lines."""
-    m = re.search(r'Source exposure:[ \t]*(.*)', header)
+    m = _EXPOSURE_STMT_RE.search(header)
     if not m:
         return None
     parts = [m.group(1)]
@@ -710,11 +784,11 @@ def source_exposure_problems(name, text, header):
     if val is None:
         return []
     problems = []
-    uses_sibling = SIBLING_LABEL.search(text) or 'Sibling source:' in header
+    uses_sibling = ('SIBLING(' in text and SIBLING_LABEL.search(text)) or 'Sibling source:' in header
     if uses_sibling and not EXPOSURE_SIBLING_WORD.search(EXPOSURE_SYMBOL_FILE.sub(' ', val)):
         problems.append(f'{name}: Source exposure omits the sibling source a SIBLING(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (FNV sibling; the pinned image listing)"')
-    if SYMBOLS_LABEL.search(text) and not EXPOSURE_SYMBOL_WORD.search(EXPOSURE_CRASHLOGGER.sub(' ', val)):
+    if 'SYMBOLS(' in text and SYMBOLS_LABEL.search(text) and not EXPOSURE_SYMBOL_WORD.search(EXPOSURE_CRASHLOGGER.sub(' ', val)):
         problems.append(f'{name}: Source exposure omits the symbol file a SYMBOLS(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (sibling symbol map; the pinned image listing)"')
     return problems
@@ -722,7 +796,7 @@ def source_exposure_problems(name, text, header):
 
 def spdx_base(licence):
     """An SPDX licence id without its `-only`/`-or-later`/`+` suffix, upper-cased: GPL-3.0."""
-    return re.sub(r'(?:-only|-or-later|\+)$', '', licence, flags=re.I).upper()
+    return _SPDX_SUFFIX_RE.sub('', licence).upper()
 
 
 def gpl_spdx_problems(name, text, header):
@@ -731,18 +805,20 @@ def gpl_spdx_problems(name, text, header):
     GPL-3.0 label an id of GPL-3.0, GPL-3.0-only or GPL-3.0-or-later. An MIT, LGPL or GPL-2.0 id
     does not satisfy a GPL-3.0 label. A label without an SPDX version (GPL, or a spelling such as
     GPLv3 that GPL_LABEL also reads as GPL) takes any id of its family: GPL-<version> for GPL."""
-    ids = {spdx_base(t) for m in re.finditer(r'^(?://|/?\*)[ \t]*SPDX-License-Identifier:([^\n]*)', header, re.M)
-           for t in re.findall(r'[A-Za-z0-9.+-]+', m.group(1))}
+    if 'COMMUNITY(' not in text:
+        return []
+    ids = {spdx_base(t) for m in _SPDX_HEADER_RE.finditer(header)
+           for t in _SPDX_TOKEN_RE.findall(m.group(1))} if 'SPDX-License-Identifier:' in header else set()
     problems, seen = [], set()
     for m in COMMUNITY_LABEL.finditer(text):
         licence = m.group(3)
         base = spdx_base(licence)
-        family = re.match(r'(?:A|L)?GPL', base)
+        family = _GPL_FAMILY_RE.match(base)
         if not family or base in seen:
             continue
         seen.add(base)
         family = family.group(0)
-        if re.fullmatch(r'(?:A|L)?GPL-[0-9.]+', base):
+        if _GPL_VER_RE.fullmatch(base):
             if base in ids:
                 continue
             example = f'{base}-only'
@@ -758,6 +834,8 @@ def gpl_spdx_problems(name, text, header):
 def sibling_header_problems(name, header, strict_pins=False):
     """`Sibling source:` lines in the leading comment are well formed and cite an allowed sibling;
     one outside the leading comment is refused, since readers and tools look for it there."""
+    if 'Sibling source:' not in header:
+        return []
     problems = []
     for line in header.splitlines():
         if 'Sibling source:' not in line:
@@ -784,11 +862,13 @@ def sibling_header_problems(name, header, strict_pins=False):
 def label_problems(name, text, header, ext):
     """Label grammar: a label line is `// <names>: <LABEL> [<LABEL>...][; note]`, and no
     label word appears anywhere else, so every label is attached to the names it describes."""
-    version = LABELS_VERSION.search(header)
+    version = LABELS_VERSION.search(header) if 'Labels:' in header else None
     if version and version.group(1) != '2':
         return [f'{name}: unknown "Labels: v{version.group(1)}" (only v2 is defined)']
     if not label_grammar_applies(name, header):
         return []
+    if not LABEL_WORD.search(text):
+        return [f'{name}: a header needs at least one "// <names>: <LABEL>" line'] if ext == 'h' else []
     problems, labelled = [], 0
     for number, line in enumerate(text.split('\n'), 1):
         if not LABEL_WORD.search(line):
@@ -849,13 +929,16 @@ def normalised(text):
     return ' '.join(text.split())
 
 
+_COMMENT_PREFIX_RE = re.compile(r'^(?://+|/\*+|\*+(?!/))')
+
+
 def comment_runs(text):
     """Runs of consecutive comment lines, as the normalised text of their contents."""
     runs, current = [], []
     for line in text.split('\n') + ['']:
         stripped = line.strip()
         if stripped.startswith(('//', '/*', '*')):
-            inner = re.sub(r'^(?://+|/\*+|\*+(?!/))', '', stripped)
+            inner = _COMMENT_PREFIX_RE.sub('', stripped)
             if inner.endswith('*/'):
                 inner = inner[:-1].rstrip('*')
             current.append(inner.strip())
@@ -867,6 +950,8 @@ def comment_runs(text):
 
 def notice_problems(name, text, sources=None):
     """Every MIT notice in a comment block is complete (see the module docstring)."""
+    if 'MIT' not in text and 'Permission' not in text and 'SOFTWARE' not in text:
+        return []
     sources = LOCAL_SOURCES if sources is None else Path(sources)
     problems, notices = [], []
     for run in comment_runs(text):
@@ -955,8 +1040,20 @@ FULL_LICENCE = re.compile(r'Permission is hereby granted|THE SOFTWARE IS PROVIDE
                           r'GNU GENERAL PUBLIC LICENSE|Apache License', re.M)
 
 
+_KNOWN_COMMUNITY_REPOS = {repo.casefold(): repo for repo in COMMUNITY_LICENCES}
+_GPL_WORD_RE = re.compile(r'GPL', re.I)
+_SIBLING_OPEN_RE = re.compile(r'SIBLING\(')
+
+
+@functools.lru_cache(maxsize=64)
+def _repo_name_pattern(short_name):
+    return re.compile(rf"(?<![a-z0-9]){re.escape(short_name)}", re.IGNORECASE)
+
+
 def cited_licence_texts(header):
     """{(licence text, copyright line)} that the exact one-line notices in `header` point at."""
+    if 'SPDX-License-Identifier:' not in header:
+        return set()
     known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *LIBRARY_NOTICES.values()]
     return {(path, copyright_line) for line, path, copyright_line in known if line in header}
 
@@ -974,7 +1071,7 @@ def lacks_ng_notice(header):
 def expected_mit_line(line):
     """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
     for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
-        if re.search(rf"(?<![a-z0-9]){re.escape(repo.split('/')[1])}", line, re.IGNORECASE):
+        if _repo_name_pattern(repo.split('/')[1]).search(line):
             return exact
     return SPDX_MIT
 
@@ -982,18 +1079,31 @@ def expected_mit_line(line):
 def library_notice_problems(name, text, header):
     """A file that cites a library in LIBRARY_NOTICES needs that library's line: a `COMMUNITY(<repo>@<rev>, ...)`
     label anywhere, or `<repo>@<rev>` in the header, such as an `Adapted bodies:` line."""
-    cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)}
-    lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
-    return [f'{name}: code adapted from {repo} needs the line "// {exact}"'
-            for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items()
-            if (repo.casefold() in cited or f'{repo}@'.casefold() in header.casefold()) and exact not in lines]
+    if '@' not in text:
+        return []
+    cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)} if 'COMMUNITY(' in text else set()
+    header_cf = header.casefold() if '@' in header else ''
+    lines = None
+    problems = []
+    for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
+        repo_cf = repo.casefold()
+        if repo_cf in cited or (header_cf and f'{repo_cf}@' in header_cf):
+            if lines is None:
+                lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
+            if exact not in lines:
+                problems.append(f'{name}: code adapted from {repo} needs the line "// {exact}"')
+    return problems
 
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
     MIT_LIBRARIES, and a line with the licence of one in OTHER_LIBRARIES is that library's exact notice; a CC0 line is exact and does not
     share a unit with another licence's line (those units keep their own licence)."""
+    if 'SPDX-License-Identifier:' not in header:
+        return []
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
+    if not lines:
+        return []
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
@@ -1002,10 +1112,12 @@ def spdx_problems(name, header):
         if line in library_lines or line == SPDX_CC0:
             continue
         # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
-        same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
-        named = expected_mit_line(line)
-        if same and (named in same or 'CC0' not in line):  # a CC0 line that names no library is ours, see below
-            problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
+        line_cf = line.casefold()
+        same = [exact for exact in library_lines if line_cf.startswith(exact.split(' (')[0].casefold())]
+        if same:
+            named = expected_mit_line(line)
+            if named in same or 'CC0' not in line:  # a CC0 line that names no library is ours, see below
+                problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
     if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
@@ -1093,13 +1205,17 @@ def licence_problems(name, text, header):
     case) spells it as listed and carries its licence word. All of this applies to every file,
     labelled v2 or not, since a label anywhere is a provenance claim; a malformed label would
     otherwise slip past the table."""
+    if '(' not in text:
+        return []
+    openings = list(COMMUNITY_OPEN.finditer(text))
+    if not openings:
+        return []
     problems = []
     hit = GPL_LABEL.search(text)
-    if hit and not re.search(r'GPL', header, re.I):
+    if hit and not _GPL_WORD_RE.search(header):
         problems.append(f'{name}:{line_of(text, hit.start())}: a GPL-licensed COMMUNITY label needs the file\'s '
                         'leading comment to state the GPL licence')
-    known = {repo.casefold(): repo for repo in COMMUNITY_LICENCES}
-    for opening in COMMUNITY_OPEN.finditer(text):
+    for opening in openings:
         where = f'{name}:{line_of(text, opening.start())}'
         m = COMMUNITY_LABEL.match(text, opening.start())
         if not m:
@@ -1107,7 +1223,7 @@ def licence_problems(name, text, header):
                             '(upper case, a lower-case hex revision or r<number> for tu-testbed/gameswf, one licence word)')
             continue
         repo, _, licence = m.groups()
-        listed = known.get(repo.casefold())
+        listed = _KNOWN_COMMUNITY_REPOS.get(repo.casefold())
         if listed is None:
             continue
         if repo != listed:
@@ -1121,10 +1237,14 @@ def licence_problems(name, text, header):
 def sibling_label_problems(name, text, strict_pins=False):
     """Every SIBLING(...) label in the file cites an allowed sibling at its pin with its licence
     word, whether or not the file declares `Labels: v2` (the v2 grammar check adds nothing here)."""
+    if 'SIBLING(' not in text:
+        return []
     problems = []
+    matched = 0
     for m in SIBLING_LABEL.finditer(text):
+        matched += 1
         problems += sibling_problems(f'{name}:{line_of(text, m.start())}', *m.groups(), strict_pins=strict_pins)
-    if len(re.findall(r'SIBLING\(', text)) != len(SIBLING_LABEL.findall(text)):
+    if text.count('SIBLING(') != matched:
         problems.append(f'{name}: a SIBLING( label is not "SIBLING(<owner>/<repo>@<rev>, <licence>)"')
     return problems
 
@@ -1153,14 +1273,27 @@ def edited_header_problems(name, text, header):
             + [p for p in strict if p not in lax])
 
 
+_DIRECTIVE_RE = re.compile(r'#\s*(\w+)\s*(\w*)')
+_RECIPE_PATH_RE = re.compile(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json')
+_EXPOSURE_VAL_RE = re.compile(r'Source exposure:\s*([a-z-]+)')
+_RVA_HEADER_RE = re.compile(r'\bRVA 0x[0-9a-fA-F]+')
+_EVIDENCE_RE = re.compile(r'Evidence:\s*([^\s,;]+)')
+_RECIPE_HEADER_RE = re.compile(r'Recipe:\s*(\S+)')
+_NAME_ORIGIN_RE = re.compile(rf'\b(?:{"|".join(NAME_ORIGINS)})\b')
+_UNK_CLS_RE = re.compile(r'Unk[0-9a-fA-F]+')
+_IDENT_RE = re.compile(r'[A-Za-z_]\w*')
+
+
 def include_layout_problems(name, text):
     """Includes in block comments or conditional blocks (header guard excepted)."""
+    if '/*' not in text and '#' not in text:
+        return []
     problems, depth, in_block, guard = [], 0, False, None
     lines = text.splitlines()
     for number, line in enumerate(lines, 1):
         s = line.strip()
         if in_block:
-            if STRICT_INCLUDE.fullmatch(line):
+            if 'include' in line and STRICT_INCLUDE.fullmatch(line):
                 problems.append(f'{name}:{number}: include inside a block comment')
             if '*/' in s:
                 in_block = False
@@ -1168,12 +1301,14 @@ def include_layout_problems(name, text):
         if s.startswith('/*') and '*/' not in s:
             in_block = True
             continue
-        directive = re.match(r'#\s*(\w+)\s*(\w*)', s)
+        if not s.startswith('#'):
+            continue
+        directive = _DIRECTIVE_RE.match(s)
         if directive:
             word, arg = directive.groups()
             if word == 'ifndef' and depth == 0 and guard is None:
                 following = lines[number].strip() if number < len(lines) else ''
-                if re.fullmatch(rf'#\s*define\s+{re.escape(arg)}\s*', following):
+                if following.startswith('#') and re.fullmatch(rf'#\s*define\s+{re.escape(arg)}\s*', following):
                     guard = number
                     continue
             if word in {'if', 'ifdef', 'ifndef'}:
@@ -1190,12 +1325,15 @@ def include_layout_problems(name, text):
 
 def skeleton_problems(name, text):
     """One finding per line that still holds a skeleton placeholder."""
+    if 'SKELETON_TODO' not in text:
+        return []
     problems = []
     for number, line in enumerate(text.split('\n'), 1):
-        hit = SKELETON_MARKER.search(line)
-        if hit:
-            problems.append(f'{name}:{number}: skeleton not filled: replace {hit.group(0)} '
-                            '(a stub body or a header placeholder from tools/skeleton.py)')
+        if 'SKELETON_TODO' in line:
+            hit = SKELETON_MARKER.search(line)
+            if hit:
+                problems.append(f'{name}:{number}: skeleton not filled: replace {hit.group(0)} '
+                                '(a stub body or a header placeholder from tools/skeleton.py)')
     return problems
 
 
@@ -1242,7 +1380,9 @@ def vs2005_range_problems(root, name, area, cls, cpp_text=None):
 def recipe_built_with(cpp):
     """The recipe a .cpp is compiled with, or ''. The compile takes the first recipe path anywhere in the unit
     (ci_target_hash_check.unit_recipe). In lower case: Windows opens the file under any spelling of its name."""
-    hit = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
+    if 'reconstruction/recipes/' not in cpp:
+        return ''
+    hit = _RECIPE_PATH_RE.search(cpp)
     return hit[0].lower() if hit else ''
 
 
@@ -1344,19 +1484,20 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     problems += sibling_header_problems(name, header, strict_pins=compact)
     if 'Sibling source:' in spliced and spliced.count('Sibling source:') != header.count('Sibling source:'):
         problems.append(f'{name}: "Sibling source:" lines belong in the leading comment')
-    exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
+    exposure = _EXPOSURE_VAL_RE.search(header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
     problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
-        if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
+        if not COMPARED_LINE.search(header) and not _RVA_HEADER_RE.search(header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '
                             'to the leading comment above the first include')
-        for ref in re.findall(r'Evidence:\s*([^\s,;]+)', header):
-            ref = ref.rstrip('.')
-            if PurePosixPath(ref).parts[:1] not in {('findings',), ('reports',)} or not (root / ref).is_file():
-                problems.append(f'{name}: evidence {ref} is not an existing findings/ or reports/ file')
-        recipe = re.search(r'Recipe:\s*(\S+)', header)
+        if 'Evidence:' in header:
+            for ref in _EVIDENCE_RE.findall(header):
+                ref = ref.rstrip('.')
+                if PurePosixPath(ref).parts[:1] not in {('findings',), ('reports',)} or not (root / ref).is_file():
+                    problems.append(f'{name}: evidence {ref} is not an existing findings/ or reports/ file')
+        recipe = _RECIPE_HEADER_RE.search(header) if 'Recipe:' in header else None
         if recipe and (not recipe.group(1).startswith('reconstruction/recipes/')
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
@@ -1367,22 +1508,24 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():
             problems.append(f'{name}: header reconstruction/{area}/{cls}.h is missing')
     else:
-        if not any(re.search(rf'\b{o}\b', header) for o in NAME_ORIGINS):
+        if not _NAME_ORIGIN_RE.search(header):
             problems.append(f'{name}: header comment must label name origin ({", ".join(NAME_ORIGINS)})')
         if FREE_FUNCTION_UNIT.fullmatch(cls):
             return problems + free_function_header_problems(blob, name, header)
-        declared = (cls, SPLIT_TAG.sub('', cls))
+        base_cls = SPLIT_TAG.sub('', cls)
+        declared = (cls, base_cls) if base_cls != cls else (cls,)
         # An address-derived filename may house a class whose name came from a sibling.
-        if re.fullmatch(r'Unk[0-9a-fA-F]+', declared[-1]):
+        is_unk = bool(_UNK_CLS_RE.fullmatch(base_cls))
+        if is_unk:
             for line in header.splitlines():
                 label = LABEL_LINE.match(line)
                 if label and 'SIBLING(' in label.group('labels'):
                     declared += tuple(n.strip() for n in label.group('names').split(',')
-                                      if re.fullmatch(r'[A-Za-z_]\w*', n.strip()))
-        if (not any(re.search(rf'\b(?:class|struct)\s+{re.escape(c)}\b(?!\s*;)', spliced) for c in declared)
+                                      if _IDENT_RE.fullmatch(n.strip()))
+        if (not any(c in spliced and re.search(rf'\b(?:class|struct)\s+{re.escape(c)}\b(?!\s*;)', spliced) for c in declared)
                 and not declared_by_include(root, name, targets, declared)):
-            message = f'{name}: header must declare class {SPLIT_TAG.sub("", cls)}'
-            if re.fullmatch(r'Unk[0-9a-fA-F]+', SPLIT_TAG.sub('', cls)):
+            message = f'{name}: header must declare class {base_cls}'
+            if is_unk:
                 message += '; an Unk<RVA> unit may instead declare its explicitly SIBLING-labelled class'
             problems.append(message)
     return problems
@@ -1441,6 +1584,20 @@ def _end_with_parent():
     threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
 
 
+def _walk_reconstruction(root):
+    base = root / 'reconstruction'
+    if not base.is_dir():
+        return []
+    names = []
+    for dirpath, _dirs, files in os.walk(base):
+        rel_dir = Path(dirpath).relative_to(root).as_posix()
+        for fname in files:
+            if os.path.isfile(os.path.join(dirpath, fname)):
+                names.append(f'{rel_dir}/{fname}')
+    names.sort()
+    return names
+
+
 def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
     may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
@@ -1449,8 +1606,7 @@ def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
-        base = root / 'reconstruction'
-        names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
+        names = _walk_reconstruction(root)
     build_id = target.get('build_id')
     if jobs > 1:
         chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
@@ -1466,6 +1622,13 @@ def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     return problems
 
 
+def _default_cli_jobs(names):
+    if names and len(names) <= LINT_CHUNK:
+        return 1
+    jobs = int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1)
+    return max(1, min(12, jobs))
+
+
 def main(argv):
     if len(argv) == 1 and argv[0] in ('-h', '--help'):
         print('usage: lint_reconstruction.py [--skeleton-ok] [--compact] [FILE ...]\n'
@@ -1476,7 +1639,16 @@ def main(argv):
     skeleton_ok = '--skeleton-ok' in argv
     compact = '--compact' in argv
     names = [a for a in argv if a not in ('--skeleton-ok', '--compact')]
-    problems = lint_tree(ROOT, names or None, names if skeleton_ok else (), names if compact else ())
+    want = _default_cli_jobs(names)
+    if want > 1:
+        with local_load.heavy('lint_reconstruction', want=want) as granted:
+            if granted > 1:
+                problems = lint_tree(ROOT, names or None, names if skeleton_ok else (), names if compact else (),
+                                     jobs=granted)
+            else:
+                problems = lint_tree(ROOT, names or None, names if skeleton_ok else (), names if compact else ())
+    else:
+        problems = lint_tree(ROOT, names or None, names if skeleton_ok else (), names if compact else ())
     for p in problems:
         print(p)
     print(f'lint_reconstruction: {"FAIL" if problems else "PASS"} ({len(problems)} problem(s))')

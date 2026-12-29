@@ -44,6 +44,43 @@ class CliTests(unittest.TestCase):
                     self.assertEqual(lint.main([option, 'bad.cpp']), 1)
                     check.assert_called_once_with(ROOT, [option, 'bad.cpp'], (), ())
 
+    def test_cli_honors_local_load_one_slot_cap(self):
+        import os
+        with tempfile.TemporaryDirectory() as state_dir:
+            env = {'SR_LOCAL_MAX_HEAVY': '1', 'SR_CHECK_JOBS': '8', 'SR_VERIFIER_STATE': state_dir}
+            with mock.patch.dict(os.environ, env, clear=False), \
+                    mock.patch.object(lint, 'lint_tree', return_value=[]) as check, \
+                    mock.patch('builtins.print'):
+                self.assertEqual(lint.main([]), 0)
+                check.assert_called_once_with(ROOT, None, (), ())
+
+    def test_lint_tree_relative_dot_matches_absolute_and_skips_special_files(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'builds').mkdir()
+            shutil.copyfile(ROOT / 'builds/target.json', root / 'builds/target.json')
+            (root / 'findings').mkdir()
+            (root / 'findings/TEMPLATE.md').write_text('x\n')
+            (root / 'reconstruction/recipes').mkdir(parents=True)
+            (root / 'reconstruction/recipes/r.json').write_text('{}\n')
+            (root / 'reconstruction/misc').mkdir()
+            (root / 'reconstruction/misc/Widget.h').write_text(HEADER)
+            (root / 'reconstruction/misc/Widget.cpp').write_text(SOURCE + '\n// SKELETON_TODO\n')
+            if hasattr(os, 'mkfifo'):
+                os.mkfifo(root / 'reconstruction/misc/not_a_regular_file.cpp')
+            abs_findings = lint.lint_tree(root)
+            prev = os.getcwd()
+            try:
+                os.chdir(root)
+                dot_str_findings = lint.lint_tree('.')
+                dot_path_findings = lint.lint_tree(Path('.'))
+            finally:
+                os.chdir(prev)
+            self.assertEqual(dot_str_findings, abs_findings)
+            self.assertEqual(dot_path_findings, abs_findings)
+            self.assertTrue(abs_findings)
+
 
 class LintTests(unittest.TestCase):
     def setUp(self):
