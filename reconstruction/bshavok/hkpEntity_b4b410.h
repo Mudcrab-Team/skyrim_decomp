@@ -3,15 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpConstraintInstance: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintInstance::entities, hkpEntity::constraintsMaster, hkpEntity::constraintsSlave: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpEntity::uid, hkpConstraintInstance::uid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk38, unk140, a_left, a_right: GUESS(low)
 // GetOtherEntity, unk10, constraint, unk08, slaveIndex, unk3C, ConstraintOrder, entity, QuickSort, SortConstraintsSlavesDeterministically, unk010, numConstraintsMaster, numConstraintsSlave, unk11C, motionType: GUESS(low); offsets and sizes are from the listing
 // ConstraintInternal: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject)
+// state: GUESS(low); the motion state passed to the step adjustment
+// MotionState: declared and labelled in MotionState_c03070.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+#include "MotionState_c03070.h"
 
 class hkpEntity;
 
@@ -26,6 +31,8 @@ public:
 
     std::uint8_t unk10[0x18];  // 10
     hkpEntity*   entities[2];  // 28
+    std::uint8_t unk38[0x30];  // 38
+    std::uint32_t uid;         // 68
 };
 
 // A constraint, as the entity that solves it knows it.
@@ -40,6 +47,8 @@ struct ConstraintInternal
 // Orders constraints by the body at the other end.
 struct ConstraintOrder
 {
+    bool operator()(const hkpConstraintInstance* a_left, const hkpConstraintInstance* a_right) const;
+
     const hkpEntity* entity;  // 00
 };
 
@@ -55,6 +64,10 @@ public:
     std::uint16_t           numConstraintsMaster;  // 108
     hkpConstraintInstance** constraintsSlave;      // 110
     std::int32_t            numConstraintsSlave;   // 118
-    std::uint8_t            unk11C[0x44];          // 11C
+    std::uint8_t            unk11C[0x20];          // 11C
+    std::uint32_t           uid;                   // 13C
+    std::uint8_t            unk140[0x20];          // 140
     std::uint8_t            motionType;            // 160
+    MotionState             state;                 // 170
 };
+static_assert(offsetof(hkpEntity, state) == 0x170, "entity motion state");

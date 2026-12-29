@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "16d5b6980597da08ef6a6da9c840907024b2d4f30a1b577464c144aa12e7fff6",
+        "object_sha256": "fe60917140b07f51f2117b2edc36921abfc34ca69e7dc23ebd10b0d1a06deeb2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_3c39c0.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/controls/TESDataHandler_1be500.h",
           "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.cpp",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52048440944,
+    "run_id": 52586022037,
     "rva": "0x2cefd0",
     "schema": 2,
-    "source_sha256": "eb578d78e3746233258eeb9193578f77c24298a3e16d0e2799b2fd07c5c35bcf",
+    "source_sha256": "dd8c6b92cae2fc8ed8d8d5e84051b325dd359ea5c59ff57a2b5c80e11f14907d",
     "status": "pass",
     "symbols": [
       "??$ForEachImpl@V?$Shim@VActivatingReferenceCollector@@@CellReferenceTable@@@CellReferenceTable@@QEBA?AW4ForEachResult@BSContainer@@AEAV?$Shim@VActivatingReferenceCollector@@@0@@Z"
@@ -83,9 +84,17 @@
     "unit": "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "not stated",
+  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x2cefd0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "struggle387"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -96,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c208ae1c075e3a4cc4cc36a90b4d782d70f56ab4d86faf7433dda85e9224dcbb",
           "code_sections": 2,
-          "object_sha256": "16d5b6980597da08ef6a6da9c840907024b2d4f30a1b577464c144aa12e7fff6"
+          "object_sha256": "fe60917140b07f51f2117b2edc36921abfc34ca69e7dc23ebd10b0d1a06deeb2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.cpp",
-          "source_revision": "eb578d78e3746233258eeb9193578f77c24298a3e16d0e2799b2fd07c5c35bcf"
+          "source_revision": "dd8c6b92cae2fc8ed8d8d5e84051b325dd359ea5c59ff57a2b5c80e11f14907d"
         },
         "symbol_map_sha256": "381c8dc58a52e65ba24e61cd960d090436fb1889a93e9fc4575366113dc16018",
         "target": {
@@ -205,16 +214,17 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.cpp",
-    "digest": "eb578d78e3746233258eeb9193578f77c24298a3e16d0e2799b2fd07c5c35bcf",
+    "digest": "dd8c6b92cae2fc8ed8d8d5e84051b325dd359ea5c59ff57a2b5c80e11f14907d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTArray_3c39c0.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/controls/TESDataHandler_1be500.h",
       "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.cpp",
       "reconstruction/skyrim_shared/world/CellReferenceTable_2cee30.h"
     ]
   },
-  "submitter": "struggle387",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/381c8dc58a52e65ba24e61cd960d090436fb1889a93e9fc4575366113dc16018.json",
     "sha256": "381c8dc58a52e65ba24e61cd960d090436fb1889a93e9fc4575366113dc16018"

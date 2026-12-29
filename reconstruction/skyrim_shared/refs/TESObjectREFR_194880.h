@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; names of the 2013 symbol map in an included header).
 // Code origin: declarations as labelled below; MakeRefHandle follows the merged unit skyrim/ai/PackageLocation_4a36b0, GetFormID comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MakeRefHandle, from that merged unit
@@ -8,11 +8,14 @@
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units of references, with all bases, slots and the full size, the bases as the run-time type information of the image has them
 // TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last members lie 8 bytes further on in this build
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateInDialogue, DialogueResponse, TESTopic, TESTopicInfo, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function300c30, Function300c60: GUESS(low)
 // GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
 // SaveHavokData, apSaveGameBuffer, Get3D, GetRadius, apActorC, abIgnoreReservations, BGSHavokSaveData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GatherHavokSaveData, SaveHavokDataForCollisionObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); prefixed with the class name there
+// FreeMultiBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetPositionBase: GUESS(low); the name of the merged unit PlayerCharacter_7dd840
 // Function2ffa60: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2ffa60.cpp
 // ObjectRefHandlePtr, RefPtr17ebe0: GUESS(low); the names of the merged refs/BSPointerHandleSmartPointer.h and skyrim/ai/ActorProcess_720580.h
@@ -20,6 +23,7 @@
 // CollisionVisitorData: GUESS(low); the name of the merged unit gamebryo/nimain/NiAVObject_104d720.h
 // Function2ff700, Function3020c0, AsActor, MakeRefHandle, a_newCell, a_newSpace, a_stage, a_saveData, a_worldObject, a_visitorData, a_ref, unk90, unk9C, Slot*: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSTEventSink, ExtraDataList, FormID, HandleManager17ebe0, IAnimationGraphManagerHolder, NiPoint3, OBJ_REFR, TESForm: from the included headers, labelled there
+// TESObjectREFR::Function2f56e0: GUESS(low); as in the merged TESObjectREFR_2f56e0.cpp
 #pragma once
 
 #include <cstddef>
@@ -36,10 +40,13 @@
 class Actor;
 class BSAnimNoteReceiver;
 class BipedAnim;
+class DialogueResponse;
 class NiAVObject;
 class Projectile;
 class TESAmmo;
 class TESObjectCELL;
+class TESTopic;
+class TESTopicInfo;
 class TESWorldSpace;
 class bhkWorldObject;
 struct BGSHavokSaveData;
@@ -76,7 +83,7 @@ public:
     virtual void Slot49();  // 49
     virtual void Slot4A();  // 4A
     virtual void Slot4B();  // 4B
-    virtual void Slot4C();  // 4C
+    virtual bool UpdateInDialogue(DialogueResponse* a_response, bool a_unused);  // 4C
     virtual void Slot4D();  // 4D
     virtual void Slot4E();  // 4E
     virtual void Slot4F();  // 4F
@@ -177,15 +184,19 @@ public:
     // Writes one body of the 3D into a save.
     static void SaveHavokDataForCollisionObject(bhkWorldObject* a_worldObject, CollisionVisitorData* a_visitorData);  // at 0x2e2230
 
+    void            Function2f56e0();                                                        // callee at 0x2f56e0
     ObjectRefHandle GetHandle();                                                             // callee at 0x2f60c0
     TESWorldSpace*  GetWorldSpace() const;                                                   // callee at 0x2f3e00
     float           GetScale() const;                                                        // callee at 0x2e6f30
     float           GetRadius() const;                                                       // callee at 0x2ffd70
     bool            Function2ffa60() const;                                                  // callee at 0x2ffa60
+    void FreeMultiBound();  // callee at 0x301bc0
     void            GatherHavokSaveData(BGSHavokSaveData* a_saveData);                       // callee at 0x2e1700
     void            SetPositionBase(const NiPoint3& a_pos);                                  // callee at 0x2f0ef0
     void            MoveRefToNewSpace(TESObjectCELL* a_newCell, TESWorldSpace* a_newSpace);  // callee at 0x2f1e50
     void            SetCurrentSceneActionComplete(std::uint32_t a_stage);                    // callee at 0x2e6ab0
+    void            Function300c30(TESTopicInfo* a_topicInfo);                               // callee at 0x300c30
+    void            Function300c60(TESTopic* a_topic);                                       // callee at 0x300c60
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
