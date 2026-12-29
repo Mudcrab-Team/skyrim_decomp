@@ -5,15 +5,7 @@
 // 0xd1f460 GASActionBuffer::Execute
 // CI hash: 0xd1f460 ?Execute@GASActionBuffer@@QEAAXPEAVGASEnvironment@@HHPEAVGASValue@@PEBUGASWithStackArray@@W4ExecuteType@1@@Z
 // Adapted bodies: none in this file; in GASActionBuffer_d1f460.h: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
-// GASStorage: GUESS(low)
 #include "GASActionBuffer_d1f460.h"
-
-// Raw storage for one object, aligned for its type.
-template <class T>
-struct GASStorage
-{
-	alignas(T) char bytes[sizeof(T)];
-};
 
 // The GASEnvironment helpers Execute works with are defined in this file: NeedTermination before
 // it, CheckTryBlocks and CheckExceptions after it, since CheckExceptions calls Execute again.
@@ -70,7 +62,9 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// Shared temporary storage reused across opcode handlers with placement new and explicit ~T() calls.
+	// The handlers construct only the temporaries they use and destroy them before the next opcode.
+	// Character conversion, elapsed time and argument counts share one scratch slot. The numeric
+	// stores to this slot disappear when the numbers are ordinary block locals.
 	union
 	{
 		char          charBuf[2];
@@ -78,13 +72,16 @@ void GASActionBuffer::Execute(
 		std::uint64_t timerMs;
 		double        nargsNum;
 	} scratch;
-	GASStorage<GASValue> valueBufferC;  // aligned raw storage for temporary GASValue
-	alignas(GASString) char stringBufferA[sizeof(GASString)];
-	alignas(16) char valueBufferA[sizeof(GASValue)];
-	alignas(GASString) char stringBufferB[sizeof(GASString)];
-	alignas(16) char fnCallBuffer[sizeof(GASFnCall)];
-	alignas(16) char valueBufferB[sizeof(GASValue)];
-	alignas(GASFunctionRef) char funcRefBuffer[sizeof(GASFunctionRef)];
+
+	// Calls can need a third live value alongside the two operand buffers. Its storage
+	// precedes the array buffers in the protected frame. A third array moves all six.
+	std::aligned_storage_t<sizeof(GASValue), alignof(GASValue)> callValueBuffer;
+	alignas(GASString) unsigned char stringBufferA[sizeof(GASString)];
+	alignas(16) unsigned char valueBufferA[sizeof(GASValue)];
+	alignas(GASString) unsigned char stringBufferB[sizeof(GASString)];
+	alignas(16) unsigned char fnCallBuffer[sizeof(GASFnCall)];
+	alignas(16) unsigned char valueBufferB[sizeof(GASValue)];
+	alignas(GASFunctionRef) unsigned char funcRefBuffer[sizeof(GASFunctionRef)];
 	GPtr<GASObject> objHolder;  // object the current handler works on
 
 	while (execCtx.pc < execCtx.stopPc) {
@@ -573,7 +570,7 @@ void GASActionBuffer::Execute(
 						} else {
 							validCall = false;
 						}
-						objHolder.SetPtr(nullptr);
+						objHolder.Clear();
 					}
 					funcName->~GASString();
 				} else {
@@ -583,7 +580,7 @@ void GASActionBuffer::Execute(
 				scratch.nargsNum = a_env->Top1()->ToNumber(a_env);
 				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
 
-				GASValue* result = new (&valueBufferC) GASValue();
+				GASValue* result = new (&callValueBuffer) GASValue();
 				if (validCall) {
 					GASObjectInterface* thisObj = thisValue->ToObjectInterface(a_env);
 					GASFunctionRef*     funcRef = new (funcRefBuffer) GASFunctionRef(function->ToFunction(a_env));
@@ -650,7 +647,8 @@ void GASActionBuffer::Execute(
 				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
 				a_env->Pop2();
 
-				objHolder.SetPtr(nullptr);
+				// A failed lookup must leave the shared result empty.
+				objHolder.Clear();
 				GASValue*  ctorVal = new (valueBufferA) GASValue();
 				if (a_env->GetVariable(*className, ctorVal, execCtx.withStack.pWithStack, nullptr, nullptr, 0) &&
 					ctorVal->IsFunction()) {
@@ -666,7 +664,7 @@ void GASActionBuffer::Execute(
 					a_env->Push(*undef);
 					undef->~GASValue();
 				}
-				objHolder.SetPtr(nullptr);
+				objHolder.Clear();
 				ctorVal->~GASValue();
 				className->~GASString();
 
@@ -741,7 +739,7 @@ void GASActionBuffer::Execute(
 				}
 
 				a_env->Push(objHolder.GetPtr());
-				objHolder.SetPtr(nullptr);
+				objHolder.Clear();
 
 				if (a_env->IsException()) {
 					a_env->CheckTryBlocks(execCtx.pc, &tryBlockCount);
@@ -888,7 +886,7 @@ void GASActionBuffer::Execute(
 						} else {
 							objVal->SetUndefined();
 						}
-						objHolder.SetPtr(nullptr);
+						objHolder.Clear();
 					} else {
 						GASString* propName = new (stringBufferA) GASString(propVal->ToString(a_env));
 						if (objVal->IsObject() || objVal->IsFunction()) {
@@ -897,7 +895,7 @@ void GASActionBuffer::Execute(
 						objVal->SetUndefined();
 						a_env->GetMember(pobj, *propName, objVal);
 						propName->~GASString();
-						objHolder.SetPtr(nullptr);
+						objHolder.Clear();
 					}
 				}
 				a_env->Pop1();
@@ -976,8 +974,9 @@ void GASActionBuffer::Execute(
 
 				if (methodTop->IsUndefined() || methodName->IsEmpty()) {
 					GASValue* funcVal = new (valueBufferB) GASValue(*a_env->Top1());
-					objHolder.SetPtr(nullptr);
-					GASValue* thisVal = new (&valueBufferC) GASValue();
+					// Only the object case below supplies a receiver to retain.
+					objHolder.Clear();
+					GASValue* thisVal = new (&callValueBuffer) GASValue();
 					bool      handledSuper = false;
 					if (funcVal->IsObject()) {
 						objHolder = funcVal->ToObject(a_env);
@@ -1016,16 +1015,14 @@ void GASActionBuffer::Execute(
 					}
 					thisVal->~GASValue();
 					funcVal->~GASValue();
-					objHolder.SetPtr(nullptr);
+					objHolder.Clear();
 				} else {
-					if (!a_env->Top1()->IsFunction()) {
-						thisObj = a_env->Top1()->ToObjectInterface(a_env);
-					}
-					if (thisObj != nullptr) {
+					if (!a_env->Top1()->IsFunction() &&
+						(thisObj = a_env->Top1()->ToObjectInterface(a_env)) != nullptr) {
 						GASValue* methodVal = new (valueBufferB) GASValue();
 						if (thisObj->IsSuper()) {
 							GPtr<GASSuperObject> superObj;
-							superObj = thisObj->ToSuperObject();
+							superObj = static_cast<GASSuperObject*>(thisObj);
 							objHolder = superObj->superProto->FindOwner(a_env->GetSC(), *methodName);
 							if (objHolder != nullptr) {
 								if (objHolder.GetPtr() != superObj->superProto.GetPtr()) {
@@ -1033,7 +1030,7 @@ void GASActionBuffer::Execute(
 									superObj->superProto = objHolder;
 									superObj->__proto__ = superObj->superProto;
 								}
-								objHolder.SetPtr(nullptr);
+								objHolder.Clear();
 							} else {
 								thisObj = nullptr;
 							}
@@ -1082,7 +1079,7 @@ void GASActionBuffer::Execute(
 						GASValue* tempObjVal = new (valueBufferB) GASValue(a_env->PrimitiveToTempObject(1u));
 						if (tempObjVal->IsObject()) {
 							thisObj = tempObjVal->ToObject(a_env);
-							GASValue* methodVal = new (&valueBufferC) GASValue();
+							GASValue* methodVal = new (&callValueBuffer) GASValue();
 							if (a_env->GetMember(thisObj, *methodName, methodVal) &&
 								methodVal->GetType() == GASValue::kFunction) {
 								GASFunctionRef* funcRef = new (funcRefBuffer) GASFunctionRef(
@@ -1142,13 +1139,13 @@ void GASActionBuffer::Execute(
 				GASValue*  ctorVal = nullptr;
 				if (!methodNameVal->IsUndefined() &&
 					!(methodNameVal->IsString() && methodName->IsEmpty())) {
-					ctorVal = new (&valueBufferC) GASValue();
+					ctorVal = new (&callValueBuffer) GASValue();
 					if (GASObjectInterface* pobj = objVal->ToObjectInterface(a_env)) {
 						a_env->GetMember(pobj, *methodName, ctorVal);
 					}
 				} else {
 					GASFunctionRef* fnRef = new (funcRefBuffer) GASFunctionRef(objVal->ToFunction(a_env));
-					ctorVal = new (&valueBufferC) GASValue(*fnRef);
+					ctorVal = new (&callValueBuffer) GASValue(*fnRef);
 					fnRef->~GASFunctionRef();
 				}
 
@@ -1157,12 +1154,12 @@ void GASActionBuffer::Execute(
 					objHolder.SetPtr(a_env->OperatorNew(*ctorFunc, nargs, -1));
 					ctorFunc->~GASFunctionRef();
 				} else {
-					objHolder.SetPtr(nullptr);
+					objHolder.Clear();
 				}
 
 				a_env->Pop(static_cast<unsigned int>(nargs));
 				a_env->Push(objHolder.GetPtr());
-				objHolder.SetPtr(nullptr);
+				objHolder.Clear();
 				methodNameVal->~GASValue();
 				objVal->~GASValue();
 				ctorVal->~GASValue();
@@ -1443,9 +1440,10 @@ void GASActionBuffer::Execute(
 						a_env->Push(*str);
 						str->~GASString();
 					} else if (pushType == 1u) {
+						float number;
+						std::memcpy(&number, &execCtx.pdata[i + 3], sizeof(number));
 						i += 4;
-						std::uint32_t bits = *reinterpret_cast<const std::uint32_t*>(&execCtx.pdata[i - 1]);
-						a_env->Push(*reinterpret_cast<const float*>(&bits));
+						a_env->Push(number);
 					} else if (pushType == 2u) {
 						GASValue* nullVal = new (valueBufferA) GASValue();
 						nullVal->SetNull();
@@ -1460,19 +1458,13 @@ void GASActionBuffer::Execute(
 						++i;
 						a_env->Push(bval);
 					} else if (pushType == 6u) {
-						union
-						{
-							double d;
-							struct
-							{
-								std::uint32_t lo;
-								std::uint32_t hi;
-							} w;
-						} u;
-						u.w.hi = *reinterpret_cast<const std::uint32_t*>(&execCtx.pdata[i + 3]);
-						u.w.lo = *reinterpret_cast<const std::uint32_t*>(&execCtx.pdata[i + 7]);
+						double number;
+						// SWF stores the high word first, with each word in little-endian order.
+						unsigned char* bytes = reinterpret_cast<unsigned char*>(&number);
+						std::memcpy(bytes + sizeof(std::uint32_t), &execCtx.pdata[i + 3], sizeof(std::uint32_t));
+						std::memcpy(bytes, &execCtx.pdata[i + 7], sizeof(std::uint32_t));
 						i += 8;
-						a_env->Push(u.d);
+						a_env->Push(number);
 					} else if (pushType == 7u) {
 						std::int32_t ival = static_cast<std::int32_t>(
 							(((static_cast<std::uint32_t>(execCtx.pdata[i + 6]) << 8) | static_cast<std::uint32_t>(execCtx.pdata[i + 5])) << 16) |
@@ -1601,9 +1593,10 @@ void GASActionBuffer::Execute(
 				GFxASCharacter* tgt = a_env->GetTarget();
 				unsigned int    frame = 0u;
 				if (ResolveFrameNumber(a_env, *a_env->Top0(), &tgt, &frame)) {
-					GFxASCharacter* resolved = tgt;  // the character found above, for both calls
-					resolved->GotoFrame(frame + bias);
-					resolved->SetPlayState(playState);
+					// Use the same character for both calls even if GotoFrame changes the target.
+					GFxASCharacter& resolved = *tgt;
+					resolved.GotoFrame(frame + bias);
+					resolved.SetPlayState(playState);
 				}
 				a_env->Pop1();
 				if (a_env->NeedTermination(a_execType)) {
