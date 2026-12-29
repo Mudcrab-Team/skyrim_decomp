@@ -73,6 +73,7 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
 
     hkpRigidBody* const havokBody = body->GetHavokBody();
     SetBodyMass(body, mass);
+    // NOTE: original asks for the Havok body again here; the new shape below goes to the one it got first.
     hkpRigidBody* const current = body->GetHavokBody();
     hkpMaterial&        surface = current->material;
     SetFriction(surface, friction);
@@ -80,6 +81,7 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
 
     // NOTE: original does not test the old shape, although GetCapsule can give null; guess: every body of a ragdoll has a capsule.
     bhkCapsuleShape* const oldShape = GetCapsule(current);
+    // NOTE: original gives the old shape the material too, before it lets go of it below.
     oldShape->unk20 = material;
     bhkCapsuleShape* const shape = new bhkCapsuleShape(oldShape->GetFirst(), oldShape->GetSecond(), a_scale * radius);
     shape->IncRefCount();

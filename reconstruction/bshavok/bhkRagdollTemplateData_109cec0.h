@@ -238,6 +238,8 @@ public:
     }
 
     // Shares the object of another pointer.
+    // NOTE: original stores the pointer twice: the constructor starts with it, and Attach, which belongs to the assignment as well, counts the
+    // new owner and stores it again.
     explicit ObjectReference_109cec0(const NiPointer<T>& a_other) : object(a_other.get()) { Attach(a_other.get()); }
 
     // Gives the reference back.
