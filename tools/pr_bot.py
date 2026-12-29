@@ -652,6 +652,7 @@ def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, priva
 # Symbols whose decorated name spells out data: a string literal's text, or a constant's bytes.
 DATA_SYMBOL = re.compile(r'(\?\?_C@|__real@|__[xyz]mm@)[^\s\'"`,]*')
 UNBOUND_NAMES = 6  # names listed per line of a public unbound note
+UNBOUND_BUDGET = 15000  # characters of unbound notes per comment, so that every RVA still fits
 
 
 def public_symbol(text, private=(), folders=()):
@@ -685,7 +686,9 @@ def unbound_notes(report, output, rva, private=(), folders=()):
         symbol = (report.get('function') or {}).get('symbol')
         if not name and symbol:
             said += f': {show(symbol)}'
-        out.append(f'compare: {said}')
+        # `unbound:<name>` is the pack's placeholder, not a name from the compiled object; the bind line says it.
+        if not str(name[3] if name else symbol).startswith('unbound:'):
+            out.append(f'compare: {said}')
     at = f'0x{rva:x}'
     lines = output.splitlines()
     for i, line in enumerate(lines):
@@ -3022,7 +3025,34 @@ def comment_body(sha, decision, leak_codes=()):
     return '\n'.join(extra if text == 'Nothing to report.' else [text, *extra])
 
 
+def budget_unbound(decision):
+    """(decision, left out): unbound notes are kept in RVA order until UNBOUND_BUDGET is spent. Functions past it
+    have none, so they share one line again. Functions with the same notes share them, so they are charged once."""
+    kept, seen, used, left = {}, set(), 0, 0
+    for r in sorted(int(r) for r in decision.get('host_unbound') or {}):
+        notes = tuple(host_notes(decision, r))
+        if not notes:
+            continue
+        if notes not in seen:
+            used += sum(len(n) + 5 for n in notes)
+        if used > UNBOUND_BUDGET:
+            left += 1
+            continue
+        seen.add(notes)
+        kept[r] = list(notes)
+    return (dict(decision, host_unbound=kept), left) if left else (decision, 0)
+
+
 def outcome_body(sha, decision, leak_codes=()):
+    decision, left = budget_unbound(decision)
+    body = blocked_body(sha, decision, leak_codes)
+    if left and decision['blocked'] not in ('leak', 'regression', 'record', 'rerecord'):
+        body += (f'\nThe unbound names of {left} more function{"" if left == 1 else "s"} are left out, '
+                 'to fit this comment.')
+    return body
+
+
+def blocked_body(sha, decision, leak_codes=()):
     if decision['blocked'] == 'leak':
         source = decision.get('leak_source', 'leakgrep')
         if source == 'unreadable-review':
