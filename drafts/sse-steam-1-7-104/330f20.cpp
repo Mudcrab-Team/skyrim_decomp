@@ -7,7 +7,6 @@
 // Name override: CrashLogger names this GameFunc::native::GetVampireFeed. The 2013 map names the Script static GetVampireFeedConditionFunction.
 // Adapted bodies: Script::GetVampireFeedConditionFunction, from the project's earlier draft of 0x330f20 (drafts/sse-steam-1-7-104).
 // a_thisObj, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// result, player: GUESS(low)
 #include "include/330f20/Script_330f20.h"
 
 // Reports whether the player is in the vampire feed action.
