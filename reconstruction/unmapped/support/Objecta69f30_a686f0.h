@@ -15,7 +15,7 @@
 // Function607f40: GUESS(low); the merged unmapped/support/FreeFunction_607f40.h takes its own view of the same object
 // InstalledContent: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_platform31e0138, g_installedContentSingleton, a_ids, a_callback, a_path, a_owner, a_result, a_request, a_contents, a_id, a_other, id, record: GUESS(low)
-// RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, which takes a key of its own
+// RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, whose class is a view of this store with the groups only
 // RemoveAt, FreeBlock, ContentRecords_a686f0, a_index: GUESS(low)
 // Function604cb0, BSTArray, BSTArrayHeapAllocator, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
 #pragma once
@@ -38,7 +38,7 @@ public:
     ContentIds_a686f0() {}
     ContentIds_a686f0(const ContentIds_a686f0& a_other);  // callee at 0x584950
 
-    // Destroys the identifiers and gives the storage back.
+    // Destroys the identifiers and gives the storage back; the array is empty afterwards.
     ~ContentIds_a686f0()
     {
         if (QItems()) {

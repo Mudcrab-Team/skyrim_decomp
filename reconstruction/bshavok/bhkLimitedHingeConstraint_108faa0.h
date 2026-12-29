@@ -122,7 +122,6 @@ struct hkPointToPathConstraintCinfo : public hkConstraintCinfo
 class bhkLimitedHingeConstraint : public bhkConstraint
 {
 public:
-    bhkLimitedHingeConstraint() { ++objectCount; }
     // Builds the Havok object from its settings with the function of the base.
     explicit bhkLimitedHingeConstraint(hkConstraintCinfo& a_info)
     {

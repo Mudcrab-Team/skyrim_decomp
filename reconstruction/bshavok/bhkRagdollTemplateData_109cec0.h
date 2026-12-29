@@ -174,7 +174,7 @@ public:
     // Starts with room for a number of elements.
     explicit ReferenceArray_109cec0(std::uint32_t a_capacity) { InitialReserve(Functor(*this), a_capacity, sizeof(Element)); }
 
-    // Gives the references and the storage back.
+    // Gives the references and the storage back; the array is empty afterwards.
     ~ReferenceArray_109cec0()
     {
         if (QItems()) {
