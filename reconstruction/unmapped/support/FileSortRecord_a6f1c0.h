@@ -1,12 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
-// Code origin: written from the pinned image listing; the record comes from the merged std/FileSortRecord_a73e60.h, which now includes this header; names as labelled below
+// Source exposure: mixed (the pinned image listing; the merged bscore/BSTArray_ce0a20.h, whose copy constructor the one for the list of files follows; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
+// Code origin: written from the pinned image listing; the record comes from the merged std/FileSortRecord_a73e60.h, which now includes this header; the copy constructor for the list of files follows the array's own in the merged bscore/BSTArray_ce0a20.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FileSortRecord, GetFile: GUESS(low) STANDIN; made up after the sort of the records by their files; the real names are not known
 // id, number, name, files, size, time, isAchievementSafe: GUESS(low); after the names of the values that Functiona6f1c0 puts there
 // ContentIda6f1c0, NumberedTexta6f1c0, FileNamea6f1c0, FileLista6f1c0, RecordNamea6f1c0, RecordFilesa6f1c0, ContentRecordsa6f1c0, Add: GUESS(low) STANDIN; classes of main with the functions that are called on them
-// Functiona70130, Function125af80, Function125b030, Functionce7e80, a_id, a_kind, a_text, a_number, a_name, a_files, a_size, a_time, a_isAchievementSafe, a_index, a_count, a_record, a_other, index: GUESS(low)
+// Functiona70130, Function125af80, Function125b030, Functionce7e80, a_id, a_kind, a_text, a_number, a_name, a_files, a_size, a_time, a_isAchievementSafe, a_index, a_count, a_record, a_other, a_to, index, file: GUESS(low)
+// begin, end: GUESS(low); the names that a range-based loop looks for
+// CopyTo: SYMBOLS(tesv-2013-map); the name that the array has for this step
+// InitialReserve, Functor, QSize, Begin, End, pItem: from bscore/BSTArray_ce0a20.h, which bscore/BSUserContent_584ba0.h includes, labelled there
 // BSPlatform, TextPair, NumberedText, BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, AddUninitialized, QAllocSize, kNoIndex: from bscore/BSUserContent_584ba0.h, labelled there
 // BSStringT, DynamicMemoryManagementPol, Set, BSFixedString: from bscore/BSStringT_10d660.h and bscore/BSFixedString_eb1040.h, labelled there
+// Adapted bodies: the copy constructor of BSTArray for FileNamea6f1c0 follows BSTArray::BSTArray(const BSTArray&) of the merged bscore/BSTArray_ce0a20.h, as a range-based loop.
 #pragma once
 
 #include <cstddef>
@@ -22,6 +26,8 @@ struct ContentIda6f1c0 : BSPlatform::TextPair
     explicit ContentIda6f1c0(const char* a_text);     // callee at 0x125ac30
     ContentIda6f1c0(const ContentIda6f1c0& a_other);  // callee at 0x584b00
     ~ContentIda6f1c0();                               // callee at 0x125ad10
+
+    ContentIda6f1c0& operator=(const ContentIda6f1c0& a_other);  // callee at 0x58ef50
 
     void Function125af80(std::uint32_t a_kind, const char* a_text);  // callee at 0x125af80
     bool Function125b030() const;  // callee at 0x125b030
@@ -49,12 +55,34 @@ public:
 };
 using FileLista6f1c0 = BSTArray<FileNamea6f1c0, BSTArrayHeapAllocator>;
 
+// The ends of a list of files, for a range-based loop.
+inline const FileNamea6f1c0* begin(const FileLista6f1c0& a_files) { return a_files.Begin().pItem; }
+inline const FileNamea6f1c0* end(const FileLista6f1c0& a_files) { return a_files.End().pItem; }
+
+// A copy of a list of files: room for all the names first, then one after the other. The steps are those of the array's own copy
+// constructor, here as a range-based loop. For this element only, so that the arrays of other elements keep the text they have.
+template <>
+inline BSTArray<FileNamea6f1c0, BSTArrayHeapAllocator>::BSTArray(const BSTArray& a_other)
+{
+    InitialReserve(Functor(this), a_other.QSize(), sizeof(FileNamea6f1c0));
+    for (const FileNamea6f1c0& file : a_other) {
+        Add(file);
+    }
+}
+
 // The title in a record; the merged BSStringT declares no destructor. A copy of a title has its own characters: the copy constructor of the
 // base takes them over with Set.
 class RecordNamea6f1c0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:
     ~RecordNamea6f1c0();  // callee at 0x10d6a0
+
+    // Takes over a copy of the other title's characters.
+    RecordNamea6f1c0& operator=(const RecordNamea6f1c0& a_other)
+    {
+        Set(a_other);
+        return *this;
+    }
 
     // Takes over a copy of the characters.
     RecordNamea6f1c0& operator=(const BSStringT& a_other)
@@ -69,6 +97,9 @@ class RecordFilesa6f1c0 : public FileLista6f1c0
 {
 public:
     ~RecordFilesa6f1c0();  // callee at 0x1c6510
+
+    // Makes a_to a copy of this list; false without memory.
+    bool CopyTo(RecordFilesa6f1c0& a_to) const;  // callee at 0x581c10
 };
 
 // What the store keeps about one piece of content. The copy constructor is the implicit one.  // compared: 0xa74320
@@ -77,9 +108,12 @@ struct FileSortRecord
     FileSortRecord(ContentIda6f1c0 a_id, NumberedTexta6f1c0 a_number, const char* a_name, const FileLista6f1c0& a_files,
         std::int64_t a_size, std::int64_t a_time, bool a_isAchievementSafe);  // callee at 0xa6dbd0
 
-    // NOTE: original assigns everything but the last flag, as the accepted body of 0xa6de20 shows.
-    FileSortRecord& operator=(const FileSortRecord& a_other);  // callee at 0xa6de20
-    const char* GetFile() const;                                     // callee at 0xa6e040
+    // Copies a record except for its last flag.
+    // NOTE: original leaves isAchievementSafe as it was.
+    FileSortRecord& operator=(const FileSortRecord& a_other);  // compared: 0xa6de20
+
+    // The first file name that is the name of a plugin, or an empty text.
+    const char* GetFile() const;  // compared: 0xa6e040
 
     ContentIda6f1c0    id;                 // 00
     NumberedTexta6f1c0 number;             // 28; the version
