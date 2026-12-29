@@ -12115,8 +12115,7 @@ def finished_pr(state):
         return False
     if summary.get('blocked') == 'conflict':
         return state.get('conflict_merge_error') is False
-    return (state.get('merged') or summary.get('blocked') == 'tooling'
-            or decision_waits_on_author(state.get('decision') or summary))
+    return bool(state.get('merged')) or not bot_side_verdicts(state.get('decision') or summary)
 
 
 def work_waiting(bot, deferred, now):
@@ -13177,6 +13176,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         continue
                     try:
                         if not can_start(refill) or (refill and now_fn() >= cutoff):
+                            if refill:
+                                deferred[number] = pr, state
                             break
                         other_assignee = any(
                             pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
@@ -13190,6 +13191,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 and bot.adopt_peer_sticky(pr, state)):
                             continue
                         if refill and (now_fn() >= cutoff or not can_start(refill)):
+                            deferred[number] = pr, state
                             break
                         over = {'over_cap': True} if priority else {}
                         if bot.pr_claims is None:
@@ -13205,6 +13207,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         else:
                             acquired = bot.pr_claims.take(number, **over)
                         if not can_start(refill):
+                            if refill:
+                                deferred[number] = pr, state
                             break
                         inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
                     except pr_claims.ClaimLimit as exc:
@@ -13221,6 +13225,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         delay = gh.failed(exc)
                         print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
                               file=sys.stderr, flush=True)
+                        if refill:
+                            deferred[number] = pr, state
                         break
                     except Exception as exc:
                         print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,

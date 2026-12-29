@@ -366,7 +366,9 @@ trigger it even when the bot is working normally.
 The clock runs while the poller sees work deferred by a busy slot, a claim limit or a fault hold. A PR
 waiting only for a retry, its author or another bot does not start it. A merge, a new rejection, a final
 answer to the author or a handoff to a maintainer resets it. A branch repair or a retry does not.
-An empty queue or more than ten minutes between observations starts the clock over. A short restart can
+An empty queue or more than ten minutes between observations starts the clock over. So does a look with
+nothing held back by a slot, claim limit or fault hold, even while PRs still wait for a retry, so a bot whose
+waiting PRs are all backing off is usually not named. A short restart can
 keep the interval but needs a fresh listing. The check ignores observations older than 30 minutes.
 
 When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the

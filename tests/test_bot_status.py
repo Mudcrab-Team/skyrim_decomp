@@ -9,7 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -703,6 +703,35 @@ class LoopTests(PoolTests):
                 self.assertEqual(board.backlog.active, [1])
                 self.assertEqual(bool(board.backlog.checkpoint()), kind in ('slot', 'limit'))
 
+    def test_the_board_sees_work_held_by_a_claim_limit_or_a_fault(self):
+        for kind in ('claim', 'fault'):
+            with self.subTest(kind=kind):
+                board, release = LoopBoard(), threading.Event()
+                board.backlog = bot_status.Backlog(time.time)
+                prs = self.prs(1, 2)
+                bot = self.pool_bot(lambda *a: prs, lambda *a: release.wait(5))
+                if kind == 'claim':
+                    def take(number, **over):
+                        if number == 2:
+                            raise pr_bot.pr_claims.ClaimLimit('at the cap')
+                    bot.pr_claims = Mock(cap=None, take=take)
+                # PR 99 stands for a faulted PR that waits for its next try.
+                with patch.object(pr_bot, 'fault_holders', return_value={99} if kind == 'fault' else set()):
+                    pr_bot.poll(bot, 0, workers=2, at_once=2 if kind == 'fault' else None,
+                                rounds=1, board=board, sleep=lambda _: release.set())
+                self.assertIsNotNone(board.backlog.checkpoint())
+
+    def test_work_waiting_skips_a_large_pr_until_its_wait_ends_unless_claimed(self):
+        bot = Mock(login='me', maintainers={'peer'}, config={'max_pr_files': '10'})
+        large = dict(number=1, changedFiles=99)
+        now = 10 * pr_bot.LARGE_PR_WAIT
+        for waits, pr, state in (
+                (False, large, {}),
+                (False, large, dict(too_large_since=now - 1)),
+                (True, large, dict(too_large_since=now - pr_bot.LARGE_PR_WAIT)),
+                (True, dict(large, assignees=[{'login': 'me'}]), {})):
+            self.assertEqual(pr_bot.work_waiting(bot, [(pr, state)], now), waits, (pr, state))
+
     def test_only_a_final_answer_on_any_slot_resets_the_backlog(self):
         bot = self.pool_bot(lambda *a: [], lambda *a: None)
         bot.backlog = bot_status.Backlog(time.time)
@@ -711,6 +740,8 @@ class LoopTests(PoolTests):
         for finished, values in [
                 (True, dict(merged=True)), (True, dict(summary=dict(blocked='tooling'))),
                 (True, dict(decision=dict(verdicts={'1': 'fail:review'}))),
+                (True, dict(decision=dict(blocked='notes'))),
+                (True, dict(decision=dict(blocked='scan'))),
                 (True, dict(summary=dict(blocked='conflict'), conflict_merge_error=False)),
                 (False, dict(summary=dict(blocked='conflict'), conflict_merge_error=True)),
                 (False, dict(summary=dict(autofix=True), decision=dict(blocked='scope'))),
