@@ -5,7 +5,12 @@
 // 0xd1f460 GASActionBuffer::Execute
 // CI hash: 0xd1f460 ?Execute@GASActionBuffer@@QEAAXPEAVGASEnvironment@@HHPEAVGASValue@@PEBUGASWithStackArray@@W4ExecuteType@1@@Z
 // Adapted bodies: none in this file; in GASActionBuffer_d1f460.h: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
+// GASBuffer: GUESS(low)
 #include "GASActionBuffer_d1f460.h"
+
+// A one-element buffer supplies an aligned address directly to placement new.
+template <class T>
+using GASBuffer = std::aligned_storage_t<sizeof(T), alignof(T)>[1];
 
 // The GASEnvironment helpers Execute works with are defined in this file: NeedTermination before
 // it, CheckTryBlocks and CheckExceptions after it, since CheckExceptions calls Execute again.
@@ -62,24 +67,20 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// Scratch storage shared by single-opcode temporaries (character buffers, timer value, and argument counts).
-	union
-	{
-		char          charBuf[2];
-		wchar_t       wcharBuf[2];
-		std::uint64_t timerMs;
-		double        nargsNum;
-	} scratch;
-
-	// Aligned raw storage for per-opcode temporaries constructed with placement new and destroyed explicitly.
+	// Each handler constructs its own temporaries. Nontrivial objects are destroyed
+	// before dispatching the next opcode.
+	std::aligned_storage_t<sizeof(double), alignof(double)> primitiveBuffer;
 	std::aligned_storage_t<sizeof(GASValue), alignof(GASValue)> callValueBuffer;
-	alignas(GASString) unsigned char stringBufferA[sizeof(GASString)];
-	alignas(16) unsigned char valueBufferA[sizeof(GASValue)];
-	alignas(GASString) unsigned char stringBufferB[sizeof(GASString)];
-	alignas(16) unsigned char fnCallBuffer[sizeof(GASFnCall)];
-	alignas(16) unsigned char valueBufferB[sizeof(GASValue)];
-	alignas(GASFunctionRef) unsigned char funcRefBuffer[sizeof(GASFunctionRef)];
-	GPtr<GASObject> objHolder;  // object the current handler works on
+	GASBuffer<GASString> stringBufferA;
+	GASBuffer<GASValue> valueBufferA;
+	GASBuffer<GASString> stringBufferB;
+	GASBuffer<GASFnCall> fnCallBuffer;
+	GASBuffer<GASValue> valueBufferB;
+	GASBuffer<GASFunctionRef> funcRefBuffer;
+
+	// Each handler releases its object before the next dispatch. The new-object,
+	// call-method and new-method paths also reset an already empty holder.
+	GPtr<GASObject> objHolder;
 
 	while (execCtx.pc < execCtx.stopPc) {
 		if (execCtx.withStack.pWithStack != nullptr) {
@@ -440,17 +441,18 @@ void GASActionBuffer::Execute(
 
 			case 0x33:  // ActionAsciiToChar
 			{
-				scratch.charBuf[0] = static_cast<char>(a_env->Top0()->ToInt32(a_env));
-				scratch.charBuf[1] = 0;
-				GASString str(a_env->CreateString(scratch.charBuf));
+				char* charBuf = new (&primitiveBuffer) char[2]{
+					static_cast<char>(a_env->Top0()->ToInt32(a_env)), 0 };
+				GASString str(a_env->GetSC()->CreateString(charBuf));
 				a_env->Top0()->SetString(str);
 				break;
 			}
 
 			case 0x34:  // ActionGetTime
 			{
-				scratch.timerMs = a_env->GetTarget()->GetMovieRoot()->GetTimerMs();
-				a_env->Push(static_cast<double>(scratch.timerMs));
+				const std::uint64_t& timerMs = *new (&primitiveBuffer) std::uint64_t(
+					a_env->GetTarget()->GetMovieRoot()->GetTimerMs());
+				a_env->Push(static_cast<double>(timerMs));
 				break;
 			}
 
@@ -478,9 +480,9 @@ void GASActionBuffer::Execute(
 
 			case 0x37:  // ActionMBAsciiToChar
 			{
-				scratch.wcharBuf[0] = static_cast<wchar_t>(a_env->Top0()->ToUInt32(a_env));
-				scratch.wcharBuf[1] = 0;
-				GASString str(a_env->CreateString(scratch.wcharBuf));
+				wchar_t* wcharBuf = new (&primitiveBuffer) wchar_t[2]{
+					static_cast<wchar_t>(a_env->Top0()->ToUInt32(a_env)), 0 };
+				GASString str(a_env->GetSC()->CreateString(wcharBuf));
 				a_env->Top0()->SetString(str);
 				break;
 			}
@@ -574,8 +576,8 @@ void GASActionBuffer::Execute(
 					*function = *funcTop;
 				}
 
-				scratch.nargsNum = a_env->Top1()->ToNumber(a_env);
-				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
+				const double& nargsNum = *new (&primitiveBuffer) double(a_env->Top1()->ToNumber(a_env));
+				int nargs = !GASNumberUtil::IsNaNOrInfinity(nargsNum) ? static_cast<int>(nargsNum) : 0;
 
 				GASValue* result = new (&callValueBuffer) GASValue();
 				if (validCall) {
@@ -640,11 +642,10 @@ void GASActionBuffer::Execute(
 			case 0x40:  // ActionNewObject
 			{
 				GASString* className = new (stringBufferA) GASString(a_env->Top0()->ToString(a_env));
-				scratch.nargsNum = a_env->Top1()->ToNumber(a_env);
-				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
+				const double& nargsNum = *new (&primitiveBuffer) double(a_env->Top1()->ToNumber(a_env));
+				int nargs = !GASNumberUtil::IsNaNOrInfinity(nargsNum) ? static_cast<int>(nargsNum) : 0;
 				a_env->Pop2();
 
-				// A failed lookup must leave the shared result empty.
 				objHolder.Clear();
 				GASValue*  ctorVal = new (valueBufferA) GASValue();
 				if (a_env->GetVariable(*className, ctorVal, execCtx.withStack.pWithStack, nullptr, nullptr, 0) &&
@@ -961,8 +962,8 @@ void GASActionBuffer::Execute(
 
 			case 0x52:  // ActionCallMethod
 			{
-				scratch.nargsNum = a_env->Top(2)->ToNumber(a_env);
-				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
+				const double& nargsNum = *new (&primitiveBuffer) double(a_env->Top(2)->ToNumber(a_env));
+				int nargs = !GASNumberUtil::IsNaNOrInfinity(nargsNum) ? static_cast<int>(nargsNum) : 0;
 				GASValue*           result = new (valueBufferA) GASValue();
 				GASString*          methodName = new (stringBufferA) GASString(a_env->Top0()->ToString(a_env));
 				GASObjectInterface* thisObj = nullptr;
@@ -971,7 +972,6 @@ void GASActionBuffer::Execute(
 
 				if (methodTop->IsUndefined() || methodName->IsEmpty()) {
 					GASValue* funcVal = new (valueBufferB) GASValue(*a_env->Top1());
-					// Only the object case below supplies a receiver to retain.
 					objHolder.Clear();
 					GASValue* thisVal = new (&callValueBuffer) GASValue();
 					bool      handledSuper = false;
@@ -1128,8 +1128,8 @@ void GASActionBuffer::Execute(
 			{
 				GASValue* methodNameVal = new (valueBufferA) GASValue(*a_env->Top0());
 				GASValue* objVal = new (valueBufferB) GASValue(*a_env->Top1());
-				scratch.nargsNum = a_env->Top(2)->ToNumber(a_env);
-				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
+				const double& nargsNum = *new (&primitiveBuffer) double(a_env->Top(2)->ToNumber(a_env));
+				int nargs = !GASNumberUtil::IsNaNOrInfinity(nargsNum) ? static_cast<int>(nargsNum) : 0;
 				a_env->Pop3();
 
 				GASString* methodName = new (stringBufferA) GASString(methodNameVal->ToString(a_env));
@@ -1437,9 +1437,9 @@ void GASActionBuffer::Execute(
 						a_env->Push(*str);
 						str->~GASString();
 					} else if (pushType == 1u) {
-						float number;
-						std::memcpy(&number, &execCtx.pdata[i + 3], sizeof(number));
 						i += 4;
+						float number;
+						memcpy(&number, &execCtx.pdata[i - 1], sizeof(number));
 						a_env->Push(number);
 					} else if (pushType == 2u) {
 						GASValue* nullVal = new (valueBufferA) GASValue();
@@ -1458,8 +1458,8 @@ void GASActionBuffer::Execute(
 						double number;
 						// SWF stores the high word first, with each word in little-endian order.
 						unsigned char* bytes = reinterpret_cast<unsigned char*>(&number);
-						std::memcpy(bytes + sizeof(std::uint32_t), &execCtx.pdata[i + 3], sizeof(std::uint32_t));
-						std::memcpy(bytes, &execCtx.pdata[i + 7], sizeof(std::uint32_t));
+						memcpy(bytes + sizeof(std::uint32_t), &execCtx.pdata[i + 3], sizeof(std::uint32_t));
+						memcpy(bytes, &execCtx.pdata[i + 7], sizeof(std::uint32_t));
 						i += 8;
 						a_env->Push(number);
 					} else if (pushType == 7u) {

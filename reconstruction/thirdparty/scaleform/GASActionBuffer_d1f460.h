@@ -10,7 +10,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 #include <new>
 #include <type_traits>
 
@@ -18,6 +17,7 @@
 extern "C"
 {
 	double      fmod(double a_x, double a_y);
+	void*       memcpy(void* a_dest, const void* a_source, std::size_t a_size);
 	int         strcmp(const char* a_lhs, const char* a_rhs);
 	std::size_t strlen(const char* a_str);
 	int         strncmp(const char* a_lhs, const char* a_rhs, std::size_t a_count);
@@ -186,11 +186,17 @@ public:
 
 	// Increments the GC reference count while preserving collector flag bits.
 	void IncrementCount() { refCount = (refCount + 1) & kAddRefMask; }
+
+	// Retains the object for a new owning reference.
 	void AddRef() { IncrementCount(); }
 
 	// Decrements the GC reference count and notifies the collector.
 	void Release() { DecrementCount(); }
+
+	// Ignore the collector flags when testing for remaining references.
 	bool HasRefs() const { return (refCount & kCountMask) != 0; }
+
+	// Notify the collector after dropping a live reference.
 	void DecrementCount()
 	{
 		if (HasRefs()) {
@@ -281,6 +287,8 @@ public:
 
 	// Creates a retained GASString from a narrow C string.
 	GASString CreateString(const char* a_str) { return GASString(CreateStringNode(a_str)); }
+
+	// Interns a wide string and retains the resulting node.
 	GASString CreateString(const wchar_t* a_str) { return GASString(CreateStringNode(a_str)); }
 };
 
@@ -294,7 +302,8 @@ struct GASNumberUtil
 	// Returns true when the IEEE-754 exponent bits are all ones (NaN or infinity).
 	static bool IsNaNOrInfinity(double a_val)
 	{
-		const std::uint64_t u = *reinterpret_cast<const std::uint64_t*>(&a_val);
+		std::uint64_t u;
+		memcpy(&u, &a_val, sizeof(u));
 		return (u & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL;
 	}
 };
@@ -380,6 +389,7 @@ public:
 		kFunctionName = 11
 	};
 
+	// Returns the stored ActionScript type tag.
 	ValueType GetType() const { return static_cast<ValueType>(type); }
 
 	// Initializes an undefined value.
@@ -613,6 +623,7 @@ static_assert(offsetof(GASGlobalContext, globalObject) == 0x550, "GASGlobalConte
 // Movie string context pairing the global context with the active SWF version.
 struct GASStringContext
 {
+	// SWF versions after 6 use case-sensitive name lookup.
 	bool IsCaseSensitive() const { return version > 6u; }
 	GASString CreateString(const char* a_str) { return globalContext->stringManager->CreateString(a_str); }
 	GASString CreateString(const wchar_t* a_str) { return globalContext->stringManager->CreateString(a_str); }
@@ -1312,7 +1323,9 @@ public:
 	// Returns the environment's string context.
 	GASStringContext* GetSC() { return &stringContext; }
 
+	// Uses the target movie name comparison rules.
 	bool IsCaseSensitive() const { return stringContext.IsCaseSensitive(); }
+
 	template <class Char>
 	// Hot path: forward both character widths directly to the string context.
 	__forceinline GASString CreateString(const Char* a_str) { return stringContext.CreateString(a_str); }
