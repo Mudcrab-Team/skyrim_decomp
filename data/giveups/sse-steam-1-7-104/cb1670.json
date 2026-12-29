@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb1670",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Drafted clean reconstruction reusing matched sibling headers and recipe for 1006 byte target",
+        "Ran automated clean AST schedule search reaching 44.43 percent exact bytes and 71.07 percent shape"
+      ],
+      "still_differs": "Exact byte match reaches 44.43 percent with 71.07 percent aligned shape and 127 structural diffs",
+      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "best_similarity": 44.43,
+      "similarity_basis": "exact byte match (71.07 percent aligned shape)",
+      "model": "gemini-4-neon-xhigh",
+      "harness": "antigravity",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/cb1670.cpp"
+      }
+    }
+  ]
+}

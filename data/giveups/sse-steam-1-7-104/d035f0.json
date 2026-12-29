@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd035f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Drafted clean reconstruction reusing matched sibling headers and recipe for 395 byte target",
+        "Ran automated clean AST schedule search reaching 36.20 percent exact bytes and 84.81 percent shape"
+      ],
+      "still_differs": "Exact byte match reaches 36.20 percent with 84.81 percent aligned shape and 24 structural diffs",
+      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "best_similarity": 36.2,
+      "similarity_basis": "exact byte match (84.81 percent aligned shape)",
+      "model": "gemini-4-neon-xhigh",
+      "harness": "antigravity",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/d035f0.cpp"
+      }
+    }
+  ]
+}
