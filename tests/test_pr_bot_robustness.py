@@ -1211,6 +1211,23 @@ class PoolTests(WorkDir):
         self.assertEqual(taken[:1], [1])
         self.assertEqual(err.count('PR #2 still fails after 30 minutes; other PRs start again'), 1)
 
+    def test_the_log_does_not_say_others_start_while_another_fault_holds_them(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        states = {2: {'failure': fault}, 3: {'failure': dict(fault, signature='HostFailure: y')}}
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        self.work.mkdir(parents=True, exist_ok=True)
+        path = self.work / 'fault-holds.json'
+        clock, real = [0], time.time
+        with mock.patch.object(pr_bot.time, 'time', lambda: real() + clock[0]):
+            def later(seconds):
+                clock[0] = pr_bot.FAULT_HOLD * 3 // 4
+            path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD // 2}))
+            _, err = self.taken_by_poll(self.prs(1, 2, 3), states, rounds=3, sleep=later)
+        self.assertIn('PR #2 still fails after 30 minutes; another fault still holds other PRs', err)
+        path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        _, err = self.taken_by_poll(self.prs(1, 2, 3), states)
+        self.assertIn('are over, but another fault still holds them', err)
+
     def test_hold_times_that_cannot_be_saved_do_not_end_the_poll_or_the_limit(self):
         bot = mock.Mock(dry_run=False, work=self.work)
         since, prs = {}, self.prs(2)
@@ -1453,6 +1470,61 @@ class PoolTests(WorkDir):
         report = bot.fault_report(self.prs(2)[0], pr_bot.Stop('x'))
         self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
         self.assertIn('the last words', report)
+
+    def failing_report(self, *calls):
+        """The fault report of a try in which each (argv, stderr, stdout) of `calls` exited 1."""
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = []
+        for argv, stderr, stdout in calls:
+            done = subprocess.CompletedProcess(argv, 1, stdout, stderr)
+            with mock.patch.object(pr_bot, 'run_in_group', return_value=done):
+                bot.run(argv, check=False, own_group=True)
+        return bot.fault_report(self.prs(2)[0], pr_bot.Stop('codex failed'))
+
+    def test_a_reviewer_clis_output_never_reaches_the_fault_report(self):
+        for name in ('codex', 'agy', 'claude'):
+            with self.subTest(name):
+                report = self.failing_report(([name, 'exec', 'PROMPTARG'], b'ERROR: ECHOED\nprompt: ECHOED',
+                                              b'{"output": "+0x000  MOV EAX,EBX"}'))
+                self.assertIn(name, report)
+                self.assertIn('exit 1', report)
+                for hidden in ('MOV', 'ECHOED', 'PROMPTARG'):
+                    self.assertNotIn(hidden, report)
+
+    def test_another_tool_gives_only_its_error_lines(self):
+        report = self.failing_report((['python', 'tools/listing.py', 'ARG'],
+                                      b'  +0x000  MOV EAX,EBX\nlisting: error: no database\n  +0x003  RET',
+                                      b'+0x000  PUSH RBP'),
+                                     (['cl', '/c'], b'', b'+0x000  PUSH RBP'))
+        self.assertIn('$ python listing.py', report)
+        self.assertIn('listing: error: no database', report)
+        self.assertIn('$ cl', report)
+        for hidden in ('MOV', 'RET', 'PUSH', 'ARG'):
+            self.assertNotIn(hidden, report)
+
+    def test_a_large_last_command_keeps_its_newest_lines(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        noise = b'\n'.join(b'line %d ' % n + b'y ' * 400 for n in range(60))
+        bot.failed_commands = [('git push', 'exit 1', noise + b'\nthe cause', noise + b'\nlast out')]
+        report = bot.fault_report(self.prs(2)[0], pr_bot.Stop('x'))
+        self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+        for text in ('$ git push', '-> exit 1', 'the cause', 'last out', 'earlier lines left out'):
+            self.assertIn(text, report)
+        self.assertNotIn('older failed commands', report)
+
+    def test_a_long_error_above_never_cuts_the_last_command(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = [('git push', 'exit 1', b'the cause', b'')]
+        for width in range(400, 1000, 7):
+            exc = pr_bot.Stop('x', detail='\n'.join(['z ' * (width // 2)] * 60))
+            report = bot.fault_report(self.prs(2)[0], exc)
+            self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+            self.assertTrue(report.endswith('the cause'), width)
+
+    def test_a_multi_line_argument_keeps_the_command_name(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = [('git commit -m subject\n\nbody one\nbody two\nbody three', 'exit 1', b'', b'')]
+        self.assertIn('$ git commit -m subject body one', bot.fault_report(self.prs(2)[0], pr_bot.Stop('x')))
 
     def test_an_issue_filed_without_a_report_gets_one(self):
         self.stuck_on(2, 'Stop: no disk')

@@ -6114,10 +6114,25 @@ class Bot:
         return text or 'the tool wrote no error text'
 
     def note_failed_command(self, argv, how, stderr, stdout):
-        """Keep the last commands of this try that did not succeed, with their output, for `fault_report`."""
+        """Keep the last commands of this try that did not succeed, for `fault_report`, which may end up in a public
+        issue. Only git and gh keep their arguments and output. A reviewer CLI keeps nothing but its name and exit:
+        it echoes the prompt and the output of what it ran. Any other program (compiler and listing tools) keeps its
+        name and its own `tool: message` error lines from stderr, never stdout."""
         failed = getattr(self, 'failed_commands', None)
-        if failed is not None:
+        if failed is None:
+            return
+        program = Path(str(argv[0])).stem.lower()
+        if program in ('git', 'gh'):
             failed.append((' '.join(str(a) for a in argv), how, stderr or b'', stdout or b''))
+            return
+        shown = Path(str(argv[0])).name
+        if len(argv) > 1 and str(argv[1]).endswith('.py'):
+            shown += f' {Path(str(argv[1])).name}'
+        errors = b''
+        if program not in ('codex', 'agy', 'claude', Path(AGY_BIN).stem.lower()):
+            errors = '\n'.join(line for line in tool_error_lines(stderr)
+                               if TOOL_ERROR_LINE.match(line)).encode()
+        failed.append((shown, how, errors, b''))
 
     def censored_block(self, text, private):
         """`text` with every line kept and censored on its own, as `tool_error_text` censors its lines."""
@@ -6144,12 +6159,20 @@ class Bot:
         stage = entry['stage'] if entry else getattr(self, 'stage_now', None)
         private = leakgrep.load_private(Path(self.root) / '.local/leakgrep-private.txt')
 
-        def block(value, keep):
+        def censored(value):
             if isinstance(value, bytes):
                 value = value.decode(errors='replace')
-            lines = self.censored_block(str(value or ''), private)
-            dropped = len(lines) - keep
-            return [f'({dropped} earlier lines left out; the run printed them)', *lines[-keep:]] if dropped > 0 else lines
+            return self.censored_block(str(value or ''), private)
+
+        def earlier(dropped):
+            return [f'({dropped} earlier lines left out)'] if dropped > 0 else []
+
+        def block(value, keep):
+            lines = censored(value)
+            return [*earlier(len(lines) - keep), *lines[-keep:]]
+
+        def size(lines):
+            return sum(len(line) + 1 for line in lines)
 
         frames = [f for f in traceback.extract_tb(exc.__traceback__) if Path(f.filename).name == 'pr_bot.py']
         raised = ' > '.join(f'{f.name}:{f.lineno}' for f in frames[-6:])
@@ -6165,21 +6188,39 @@ class Bot:
             out += block(exc.detail, 60)
         if getattr(exc, 'error', None):
             out += block(f'Tool error: {exc.error}', 10)
+        header = 'Commands that did not succeed in this try, oldest first (some may be expected):'
+        older = '(older failed commands left out)'
+        # The last command keeps a third of the report, however long the text above it is.
+        room = max(REPORT_LIMIT - size(out), REPORT_LIMIT // 3) - size([header, older])
         commands = []
         for argv, how, stderr, stdout in reversed(list(getattr(self, 'failed_commands', None) or ())):
-            part = [*block(f'$ {argv}', 3), f'-> {how}']
+            start = [*block(f'$ {" ".join(argv.split())}', 3), f'-> {how}']
+            streams = []  # [label, lines, lines dropped]
             for label, raw in (('stderr', stderr), ('stdout', stdout)):
                 if raw.strip():
-                    part += [f'{label}:', *block(raw, 40)]
-            # Newest first into the budget, so the command that failed last is never the one left out.
-            if sum(len(line) + 1 for line in [*out, *part, *commands]) > REPORT_LIMIT:
-                commands.insert(0, '(older failed commands left out)')
+                    lines = censored(raw)
+                    streams.append([label, lines[-40:], max(len(lines) - 40, 0)])
+
+            def render():
+                return [*start, *(line for label, lines, dropped in streams
+                                  for line in (f'{label}:', *earlier(dropped), *lines))]
+            # The command that failed last is never left out: it loses its oldest lines, the longer stream first.
+            while not commands and size(render()) > room and any(lines for _, lines, _ in streams):
+                longest = max(streams, key=lambda stream: size(stream[1]))
+                longest[1].pop(0)
+                longest[2] += 1
+            part = render()
+            if size(part) + size(commands) > room and commands:
+                commands.insert(0, older)
                 break
             commands[:0] = part
         if commands:
-            out += ['Commands that did not succeed in this try, oldest first (some may be expected):', *commands]
+            commands.insert(0, header)
         text = '\n'.join(out)
-        return text if len(text) <= REPORT_LIMIT else text[:text.rfind('\n', 0, REPORT_LIMIT)] + '\n(cut here)'
+        limit = REPORT_LIMIT - size(commands)
+        if len(text) > limit:
+            text = text[:text.rfind('\n', 0, limit - len('(cut here)\n'))] + '\n(cut here)'
+        return '\n'.join([text, *commands])
 
     def header_problems(self, base, head):
         """The compact-header problems of the units the PR adds or changes (tools/header_check.py).
