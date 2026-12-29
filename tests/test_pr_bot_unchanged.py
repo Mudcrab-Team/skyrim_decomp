@@ -56,11 +56,17 @@ class FlowTests(unittest.TestCase):
                 self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'debt'})
                 self.assertEqual(bot.seen('review'), [['review', [0x10]]])
 
-    def test_unchanged_functions_are_reviewed_when_they_would_merge_beside_a_failed_one(self):
-        bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
-        bot.unchanged = {0x10}
-        self.assertTrue(bot.process(PR)['merge'])
-        self.assertEqual(bot.seen('review'), [['review', [0x10]]])
+    def test_unchanged_functions_alone_neither_merge_nor_are_reviewed_beside_a_failed_or_refused_one(self):
+        for verdict, h2, pre in (('fail:host2', 'fail', {}), ('fail:precheck', 'pass', {0x20: [LINT]})):
+            with self.subTest(verdict=verdict), tempfile.TemporaryDirectory() as work:
+                bot = FakeBot(Path(work), h2={0x10: 'pass', 0x20: h2})
+                bot.unchanged = {0x10}
+                bot.pre = pre
+                out = bot.process(PR)
+                self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': verdict})
+                self.assertFalse(out['merge'])
+                self.assertEqual(bot.seen('review'), [])
+                self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
 
     def test_a_function_no_header_line_names_is_rejected_before_any_review_or_merge(self):
         bot = FakeBot(self.work)
@@ -72,9 +78,7 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
 
     def test_the_comment_names_functions_that_were_not_re_reviewed(self):
-        passes = {0x10: 'pass', 0x20: 'pass', 0x30: 'pass'}
-        bot = FakeBot(self.work, h1=passes, h2={**passes, 0x30: 'fail'})
-        bot.units = lambda files: {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]}
+        bot = FakeBot(self.work, h2={0x10: 'pass', 0x20: 'fail'})
         bot.unchanged = {0x10}
         bot.process(PR)
         self.assertIn('byte-compared again but not re-reviewed: 0x10', bot.comments[0]['body'])
@@ -107,7 +111,7 @@ class FlowTests(unittest.TestCase):
         bot.pre = {0x20: [LINT]}
         out = bot.process(PR)
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'fail:precheck'})
-        self.assertEqual(bot.seen('review'), [['review', [0x10]]])
+        self.assertEqual(bot.seen('review'), [])
         self.assertIn(LINT, bot.comments[0]['body'])
 
     def test_the_helper_failing_to_run_falls_back_to_reviewing_everything(self):

@@ -214,7 +214,7 @@ class BotRowsTests(unittest.TestCase):
         self.assertEqual(self.bot.dropped_claims(self.files), [])
 
     def unnamed(self, cpp, old=None, files=None, accepted=()):
-        (self.bot.tree / f'{self.UNIT}.cpp').write_text(cpp)
+        (self.bot.tree / f'{self.UNIT}.cpp').write_text(cpp, encoding='utf-8')
         self.asked = []
         rows = [{'rva': r, 'status': 'matched'} for r in accepted]
         self.bot.progress_inventory = lambda tree=None: {'functions': rows}

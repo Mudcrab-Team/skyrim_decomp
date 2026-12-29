@@ -8827,10 +8827,12 @@ class Bot:
                                  {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
-        if reused and not passed and decide(everything, host1, host2, dict.fromkeys(reused, 'approve'),
-                                            companions=extra, stale=stale, refused=refused)['merge']:
-            # No changed function is left to review, yet the unchanged ones alone would merge the PR (others may be
-            # debt, refused or failed). Nothing merges unread and records need a review file, so review those.
+        alone = reused and not passed and decide(everything, host1, host2, dict.fromkeys(reused, 'approve'),
+                                                 companions=extra, stale=stale, refused=refused)
+        if alone and alone['merge'] and not any(v.startswith('fail:') for v in alone['verdicts'].values()):
+            # No changed function is left to review, yet the unchanged ones alone would merge the PR (the others may
+            # be debt only). Nothing merges unread and records need a review file, so review those. Beside a failed or
+            # refused function they are not reviewed: they must not merge the PR (the check after `decide` below).
             passed, reused = reused, []
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
