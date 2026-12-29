@@ -38,7 +38,7 @@ inline const char* GetFirstParent(const ContentRecord_a75d30& a_record)
 
 // Looks for the record of the identifier in the first list. When that record has parents, the first of them is looked up there in its place.
 // The second list is asked for the identifier only when the record is in the first list and its parent is not there.
-// The included header only declares it; the body is that of the merged unmapped/support/NodeFinder_a6b3e0.cpp, which has it in another class.
+// The included header only declares it; the merged unit whose body this is has it in another class.
 inline ContentRecord_a75d30* Objecta69f30::Find(BSPlatform::BSContentId a_id) const
 {
     ContentRecord_a75d30* record = Finda76d00(a_id, records);
