@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacterStringData, hkbCharacterData, hkbCharacterSetup, hkbCharacter, hkbProjectStringData, hkbProjectData: EXE_RTTI STANDIN; only what these functions need is declared
 // BehaviorFileLoader: GUESS(low) STANDIN; only what these functions need is declared
-// hkbCharacterData::stringData, hkbCharacterSetup::animationSkeleton, hkbCharacterSetup::data, hkbCharacter::setup, hkbProjectStringData::characterFilenames, hkbProjectStringData::animationPath, hkbProjectStringData::behaviorPath, hkbProjectStringData::characterPath, hkbProjectData::stringData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacterData::stringData, hkbCharacterSetup::animationSkeleton, hkbCharacterSetup::data, hkbCharacter::setup, hkbProjectStringData::characterFilenames, hkbProjectStringData::animationPath, hkbProjectStringData::behaviorPath, hkbProjectStringData::characterPath, hkbProjectData::stringData, hkbCharacterStringData::animationNames, hkbCharacter::projectData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterStringData::rigName: CRASHLOGGER_PDB(59818@2026.10.24)
+// animationFilenames: GUESS(low); as in the merged bshavok/AnimationLoader_b2c290.h
+// unk50, unk58: GUESS(low)
 // unk10, SetData, LoadAnimations, unk28, unk48, unk40, g_characterDataClass, LoadSkeleton, LoadSkeletonFile, LoadCharacter: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
@@ -18,8 +20,11 @@
 class hkbCharacterStringData : public hkReferencedObject
 {
 public:
-    std::uint8_t unk10[0x98];  // 10
-    hkStringPtr  rigName;      // A8
+    std::uint8_t         unk10[0x20];         // 10
+    hkArray<hkStringPtr> animationNames;      // 30
+    hkArray<hkStringPtr> animationFilenames;  // 40
+    std::uint8_t         unk50[0x58];         // 50
+    hkStringPtr          rigName;             // A8
 };
 
 class hkbCharacterData : public hkReferencedObject
@@ -45,11 +50,15 @@ public:
     std::uint8_t                 unk48[0x10];        // 48
 };
 
+class hkbProjectData;
+
 class hkbCharacter : public hkReferencedObject
 {
 public:
     std::uint8_t                unk10[0x40];  // 10
     hkRefPtr<hkbCharacterSetup> setup;        // 50
+    std::uint8_t                unk58[0x8];   // 58
+    hkbProjectData*             projectData;  // 60
 };
 
 class hkbProjectStringData : public hkReferencedObject
