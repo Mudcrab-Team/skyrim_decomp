@@ -4,10 +4,16 @@
 // StoryManagerSubobject, VSlot00, VSlot01, VSlot02, VSlot03, VSlot04: GUESS(low)
 // unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40: GUESS(low)
 // unk48 (pointer to a StoryManagerSubobject), unk50 (counter incremented by Revert): GUESS(low)
+// BGSStoryEvent, BGSStoryManagerNodeBase, BGSStoryManagerTreeForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in BGSStoryManagerBranchNode.h
+// AddLogEntry, LOG_ENTRY_TYPE, StartEvent, TimedOutEvent, FinishedEvent, NodePassed, NodeFailed, MaxQuests, WaitingForReset, RunOnce, QuestPassed, QuestFailed, UnfilledAliases, TimedOutAliases, aeType, apEvent, apForm, apParentForm, abConsumedEvent, afTimePassed, afTimeUntilReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/BGSStoryManager_5346c0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+class BGSStoryEvent;
+class BGSStoryManagerNodeBase;
+class BGSStoryManagerTreeForm;
 
 class StoryManagerSubobject
 {
@@ -22,7 +28,26 @@ public:
 class BGSStoryManager
 {
 public:
+    // What a line of the story log tells about.
+    enum LOG_ENTRY_TYPE
+    {
+        StartEvent,
+        TimedOutEvent,
+        FinishedEvent,
+        NodePassed,
+        NodeFailed,
+        MaxQuests,
+        WaitingForReset,
+        RunOnce,
+        QuestPassed,
+        QuestFailed,
+        UnfilledAliases,
+        TimedOutAliases
+    };
+
     void Revert();
+    void AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent* apEvent, BGSStoryManagerTreeForm* apForm, BGSStoryManagerNodeBase* apParentForm,
+                     bool abConsumedEvent, float afTimePassed, float afTimeUntilReset);  // callee at 0x5346c0
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

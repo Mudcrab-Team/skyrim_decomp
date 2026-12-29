@@ -7,6 +7,8 @@
 // BGSLoadGameBuffer::kHalfFloatVersion, BGSLoadGameBuffer::Function4b4240, BGSLoadGameBuffer::Function637ef0, BGSLoadGameBuffer::LoadFloats, a_decalData, a_elementSize, dest, byteCount: GUESS(low)
 // BGSLoadGameBuffer::GetVersion, BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk*, BGSLoadGameBuffer::bufferPosition, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::LoadVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSLoadGameBuffer::ReadFormID, a_formID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged BGSLoadGameBuffer.h
+// BGSLoadGameBuffer::LoadFormID, a_form: SIBLING(fo4-private@1b765c70, author-permission); as in the merged BGSLoadGameBuffer_5ea720.h, arpForm there
 #pragma once
 
 #include <cstddef>
@@ -26,8 +28,13 @@ public:
 
     void          Function4b4240(DECAL_CREATION_DATA& a_decalData);                                    // callee at 0x4b4240
     std::uint32_t LoadVariableSizedValue();                                                            // callee at 0x637e10; LoadPackedSize in one merged caller
+    bool          ReadFormID(std::uint32_t& a_formID);                                                  // callee at 0x637ab0
     void          LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_elementSize);     // callee at 0x637e70
     void          Function637ef0(float* dest, std::uint32_t byteCount);                                // callee at 0x637ef0
+
+    // Reads a form ID and looks the form up; null when there is none of that type. Defined in bsaudio/ScriptedMusicState_5ea150.h.
+    template <class T>
+    bool LoadFormID(T*& a_form);
 
     // Reads float values, which one save version stores in half the space.
     void LoadFloats(float* a_data, std::uint32_t a_size)

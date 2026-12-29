@@ -95,6 +95,9 @@
 // BSTSingletonImplicit::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Character::Function6a6dd0, Character::Function6ae740, a_speeds: GUESS(low); the number is an address
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// BSTSmartPointer::operator=(T*): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_f_o2.cpp:245 (NavmeshPtr::operator=, the body of BSTSmartPointer::operator=(T*); CC0-1.0)
+// Adapted bodies: BSTSmartPointer::operator=(T*), from the NavmeshPtr::operator= of f4blk_140730000_f_o2.cpp (CC0-1.0)
 #pragma once
 
 #include <cmath>
@@ -279,6 +282,25 @@ public:
         if (old)
         {
             RefManager<T>::Release(old);
+        }
+        return *this;
+    }
+
+    // Holds another object; the old one is only read once the two are known to differ.
+    BSTSmartPointer& operator=(T* a_rhs)
+    {
+        if (a_rhs != _ptr)
+        {
+            T* const old = _ptr;
+            if (a_rhs)
+            {
+                RefManager<T>::Acquire(a_rhs);
+            }
+            _ptr = a_rhs;
+            if (old)
+            {
+                RefManager<T>::Release(old);
+            }
         }
         return *this;
     }
