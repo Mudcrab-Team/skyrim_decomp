@@ -6,20 +6,19 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Six direct compares; best aligned score 783/861 (90.94%) with candidate size 863 against 861",
-        "Tried a shared pick lambda, explicit probe blocks, contiguous origin storage, component-local and declaration-order variants",
-        "One bounded permuter run scored 193 candidates before the shell cap and reduced alignment distance from 7.5 to 1.5",
-        "The permuter lead used three temporary inlining steps and one declaration split; its redundant casts were not verified or published"
+        "Tested shared pick helpers, explicit probe blocks and contiguous origin storage",
+        "Tested component-local and declaration-order variants",
+        "Published the best direct candidate for the next attempt"
       ],
-      "still_differs": "Best direct candidate is 863 bytes against 861; early floating-point schedule and first-origin operand forms remain different, while the best permuter state is unverified",
-      "suspected_cause": "Declaration order and aggregate initialization leave MSVC floating-point register allocation and operand selection unstable",
-      "best_similarity": 90.94,
-      "similarity_basis": "aligned matching bytes of the best direct candidate",
+      "still_differs": "Register allocation and scheduling remain different in the published direct candidate",
+      "suspected_cause": "Declaration order and aggregate initialization leave floating-point register allocation unstable",
+      "best_distance": 9.0,
       "model": "mistral-5-0-flash",
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
-        "kind": "none"
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/741a10.cpp"
       }
     }
   ]

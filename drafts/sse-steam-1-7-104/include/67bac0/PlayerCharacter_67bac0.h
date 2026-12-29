@@ -1,12 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing; partial declarations follow the public units named in the labels.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, Actor, Character, PlayerCharacter, MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
-// Actor::GetMountedBy, ActorProcess::GetCharacterController_14067BDF0, bhkCharacterController::TryMoveTo, MoveOptions1063e80, VATS::GetGlobalTimeMultiplier: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESObjectREFR, Actor, Character, PlayerCharacter, MovementControllerNPC, ActorProcess, bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// Actor::GetMountedBy, bhkCharacterController::TryMoveTo, MoveOptions1063e80, VATS::GetGlobalTimeMultiplier: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess::GetCharacterController_14067BDF0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is an old-build address, not the pinned callee RVA
 // Actor::currentProcess, Actor::movementController, Actor::boolFlags, Actor::BOOL_FLAGS, Actor::kMountPointClear, TESObjectREFR::objectReference, TESObjectREFR::angle, ActorProcess::processLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::position: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim_shared/actors/Actor_6874c0.h
 // TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VATS, VATS::mode, VATS::kPlayback, VATS::target, g_vats31a5720, g_scale3275608, ActorProcess::Function725be0, ActorProcess::UpdateMovementDirection, ActorProcess::Function702520, PlayerCharacter::Function67bac0, PlayerCharacter::Function67c210, PlayerCharacter::Function67c380, PlayerCharacter::singleton, MoveOptions1063e80::unk0 to unk4, a_delta, a_rider, a_actor, a_state: GUESS(low)
+// VATS::Mode, ActorProcess::BumpState, ActorProcess::kNone, MovementControllerNPC::Function7977b0, Actor::kMountPointClearShift, a_controller, a_position, a_options, a_flag: GUESS(low)
 // Unk_*, Slot-like virtual declarations and unk*: GUESS(low); only the slots this unit calls have signatures
 // TestBit, a_flags, a_bit: GUESS(low); a by-value flag-word bit test
 // AutoMemContext: from bscore/AutoMemContext.h; NiPoint3: from gamebryo/nimain/NiPoint3_f274e0.h; BSHandleRefObject and NiPointer: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
