@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x754110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested the community small-array storage accessor",
+        "Tested a shared reference for the final array slot",
+        "Tested smart-pointer copy and default-construction forms",
+        "Tested accessor address expressions and a scoped array alias",
+        "Tested explicit null-body initialization"
+      ],
+      "still_differs": "Register assignment, loop-address lifetime and event-cleanup code generation remain different; the best candidate is 659 bytes versus 665",
+      "suspected_cause": "Local live ranges around the inlined small-array accessor produce a different register schedule; the scoped alias also made inlining worse",
+      "best_distance": 48.85,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/754110.cpp"
+      }
+    }
+  ]
+}
