@@ -12,7 +12,7 @@
         "Tested accessor address expressions and a scoped array alias",
         "Tested explicit null-body initialization",
         "Retained the lock guard's released-state destructor transition after finding the same form in merged WorldLock guards",
-        "Checked the event instantiation against matched caller 0x772a90's public unit-symbols report"
+        "Checked the event instantiation against matched caller 0x772a90's public unit-symbols report and bound this draft's call to 0x76dd70 in the local compare"
       ],
       "still_differs": "Register assignment, loop-address lifetime and event-cleanup code generation remain different; the candidate is 675 bytes versus 665 and matches 248 of 665 aligned bytes",
       "suspected_cause": "Local live ranges around the inlined small-array accessor produce a different register schedule; the scoped alias also made inlining worse. The repeated pointer store, released-state guard stores and event instantiation are corroborated original forms, not the remaining mismatch",

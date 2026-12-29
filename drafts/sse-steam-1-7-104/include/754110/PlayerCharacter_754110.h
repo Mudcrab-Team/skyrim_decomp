@@ -18,7 +18,8 @@
 // bhkMouseSpringAction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpMouseSpringAction: STANDIN EXE_RTTI
 // AutoMemContext: from bscore/AutoMemContext.h; BSTEventSource and BSTEventSink: from leaves/BSTEventSource.h and declarations/BSTEventSink.h; labelled there
-// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, bhkWorldWriteLockGuard::mode, WorldLockMode, kWrite, kReleased, worldLock, LockForWrite, UnlockForWrite, bhkMouseSpringAction::cinfo: GUESS(low); mode names as in the merged bshavok/bhkRigidBody.h
+// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, bhkWorldWriteLockGuard::mode, WorldLockMode, kWrite, kReleased, worldLock, bhkMouseSpringAction::cinfo: GUESS(low); mode names as in the merged bshavok/bhkRigidBody.h
+// bhkWorldLock::LockForWrite, bhkWorldLock::UnlockForWrite: SYMBOLS(tesv-2013-map); names as in the merged bshavok/bhkRigidBody.h
 // Unk_*, Slot-like virtual declarations, unk*, a_*: GUESS(low); only the slots and members this unit uses have signatures
 #pragma once
 
@@ -30,7 +31,7 @@
 #include "../../../../reconstruction/leaves/BSTEventSource.h"
 
 class TESObjectREFR;
-class bhkWorld;
+struct bhkWorld;
 class hkpWorld;
 class hkpRigidBody;
 struct BSAnimationGraphEvent;
@@ -113,14 +114,6 @@ public:
     // Constructs an empty pointer.
     NiPointer() : ptr(nullptr) {}
 
-    // Takes a reference to a raw object when one is supplied.
-    explicit NiPointer(T* a_object) : ptr(a_object)
-    {
-        if (a_object) {
-            a_object->IncRefCount();
-        }
-    }
-
     // NOTE: original quirk (R36): the pointer is stored before its reference is counted and once more after that;
     // matched caller 0x772a90 uses this same copy form.
     NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
@@ -136,8 +129,6 @@ public:
         }
     }
 
-    // Returns the raw pointer.
-    T* get() const { return ptr; }
     // Returns the raw pointer for member access.
     T* operator->() const { return ptr; }
     // Tests whether the pointer is nonnull.
@@ -355,12 +346,12 @@ public:
     // Releases one reference and deletes the action after the last one.
     void DecRefCount()
     {
-        if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&_refCount), -1) == 1) {
+        if (_InterlockedExchangeAdd(&_refCount, -1) == 1) {
             DeleteThis();
         }
     }
 
-    std::uint32_t       _refCount;        // 08
+    volatile long       _refCount;        // 08
     std::uint32_t       unk0C;            // 0C
     hkReferencedObject* referencedObject;  // 10
     void*               cinfo;            // 18
