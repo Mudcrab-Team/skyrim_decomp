@@ -59,11 +59,23 @@ def printable(digits):
 
 
 def calls_strcmp(code):
-    """Whether the tokens before a `(` end in `strcmp` or `std::strcmp`, not a member or another scope's function."""
+    """Whether the tokens before a `(` end in `strcmp`, `std::strcmp` or either after a leading `::`, not a member
+    or another scope's function."""
     if code[-1:] != ['strcmp']:
         return False
     before = code[:-4] if code[-4:-1] == ['std', ':', ':'] else code[:-1]
-    return before[-1:] != ['.'] and before[-2:] not in ([':', ':'], ['-', '>'])
+    if before[-2:] == [':', ':']:  # the global scope, unless a name or a template's `>` stands before it
+        left = before[-3] if len(before) > 2 else ''
+        return left in ('return', 'else') or not (left == '>' or re.fullmatch(r'\w+', left))
+    return before[-1:] != ['.'] and before[-2:] != ['-', '>']
+
+
+def functions_over(text):
+    """How many functions of `text` hold more than MAX_DISTINCT distinct literals."""
+    functions = {}
+    for _line, spelling, function, _compared in scan(text)[0]:
+        functions.setdefault(function, set()).add(spelling)
+    return sum(len(texts) > MAX_DISTINCT for texts in functions.values())
 
 
 def scan(text):
@@ -137,7 +149,7 @@ def scan(text):
                     problems.extend((n, f'braced list of {len(found)} {what}') for n in sorted(set(found)))
         depth += {'(': 1, ')': -1}.get(value, 0)
         if value == '(' and not exempt:  # the exempt branch above takes the `)` of a static_assert
-            calls.append(calls_strcmp(header[-6:]))
+            calls.append(calls_strcmp(header[-7:]))
         elif value == ')' and calls:
             calls.pop()
         header = [] if value in (';', '{', '}') else header + [value]
@@ -172,6 +184,8 @@ def check_text(path, text, added=None, partner=''):
     claimed = claimed_rvas([text, partner])
     most = APPROVED_DISTINCT.get(min(claimed), MAX_DISTINCT) if len(claimed) == 1 else MAX_DISTINCT
     counted = {}
+    # The higher number is for one function of the unit, in this file or its partner.
+    over = functions_over(partner) if most > MAX_DISTINCT else 0
     for line, spelling, function, compared in strings:
         if not new(line):
             continue
@@ -198,6 +212,11 @@ def check_text(path, text, added=None, partner=''):
         texts = counted.setdefault(function, {})
         if spelling not in texts:
             texts[spelling] = size
+            if len(texts) == MAX_DISTINCT + 1 and most > MAX_DISTINCT:
+                over += 1
+                if over > 1:
+                    out.append((line, f'a second function with more than {MAX_DISTINCT} distinct literals in a unit '
+                                      'approved for one: needs a maintainer'))
             if len(texts) == most + 1:
                 out.append((line, f'more than {most} distinct literals in one function: needs a maintainer'))
             total = sum(texts.values())
