@@ -101,6 +101,18 @@ class PrecheckUnchangedTests(unittest.TestCase):
     def test_the_same_finding_does_not_refuse_an_unchanged_function(self):
         self.assertEqual(self.run_precheck(self.evidence(), frozenset({0x10})), {})
 
+    def test_a_lint_finding_the_pr_causes_in_a_file_it_leaves_alone_refuses_an_unchanged_function_too(self):
+        broken = 'reconstruction/a/B.h: header must declare class B'
+
+        def lint_file(root, name, build):
+            return [broken] if name == 'reconstruction/a/B.h' else ['a finding in a file the PR changes']
+        del self.bot.included_lint  # the real one
+        with mock.patch('lint_reconstruction.lint_file', lint_file):
+            found = self.run_precheck(self.evidence(), frozenset({0x10}), findings=())
+        self.assertEqual(len(found[0x10]), 1)
+        self.assertIn(broken, found[0x10][0])
+        self.assertIn('this PR does not change that file', found[0x10][0])
+
     def test_a_binding_that_is_not_the_unit_as_pushed_still_refuses_an_unchanged_function(self):
         bad = self.evidence()
         bad[0x10]['row']['source_sha256'] = '0' * 64

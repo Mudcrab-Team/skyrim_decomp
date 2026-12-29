@@ -2873,6 +2873,7 @@ class ReviewContextTests(unittest.TestCase):
         bot.tree = self.tree
         bot.run = self.fake_run
         bot.base_origin_flags = lambda units, base, tag: set()
+        bot.included_lint = lambda name, build: []  # the two files above are no complete unit
         self.bot = bot
 
     def fake_run(self, argv, **kw):

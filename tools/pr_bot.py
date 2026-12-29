@@ -8961,6 +8961,11 @@ class Bot:
         print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
         return None
 
+    def included_lint(self, name, build):
+        """Source-lint findings of a file the PR does not change, said so that its author knows where to look."""
+        return [f'{line} (this PR does not change that file; it changes a file which that one includes)'
+                for line in lint_reconstruction.lint_file(self.tree, name, build)]
+
     def hand_vtables(self, image, closure, reports, sides):
         """Finding lines for the virtual tables the PR sets up by hand in one unit, from the symbols its compares verified.
         `sides()` gives the texts of the PR's files now and at the base."""
@@ -9007,7 +9012,9 @@ class Bot:
 
         `unchanged` are accepted functions whose definition the PR leaves as it was. The source and origin
         findings are about the text the PR wrote, so they are not held against those functions; the binding
-        check stays, because it says whether the compare evidence is of the unit as pushed.
+        check stays, because it says whether the compare evidence is of the unit as pushed. So does the source lint
+        of the files the PR leaves alone but its units include: main passes it, so a finding there comes from what
+        the PR changed in a file they include, and the record step refuses a record over it (#7085, #6236).
         """
         import check
         import prereview
@@ -9029,6 +9036,7 @@ class Bot:
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
         moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
+        broken = functools.cache(lambda name: self.included_lint(name, build))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -9036,6 +9044,7 @@ class Bot:
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
             if image is not None:
                 unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence], sides)
+            included = [line for name in sorted(set(closure) - set(changed)) for line in broken(name)]
             for rva in rvas:
                 if rva not in passed:
                     continue
@@ -9046,7 +9055,7 @@ class Bot:
                 if theirs and set(theirs) <= set(prereview.DIGEST_FACTS) and moved().intersection(closure):
                     mine, theirs = [prereview.DIGEST_FACTS[1]], []
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
-                lines = ([] if rva in unchanged else list(unit_lines)) + [
+                lines = ([] if rva in unchanged else list(unit_lines)) + included + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]
                 if lines:
                     out[rva] = lines
