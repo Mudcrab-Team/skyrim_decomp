@@ -14,8 +14,6 @@
 // IsInsideRegion: SYMBOLS(tesv-2013-map); as in the merged TESRegionPointList_25ad80.h
 // Copy, GetScaleBasedOnLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsNearPoint: from unmapped/support/FreeFunction_2592a0.h, labelled there; it takes ThresholdPoint_2592a0 there, two coordinates that stand in for this point
-// IntersectsRect, Validate, SegmentIntersects, LineSegmentsIntersect, GetMinX, GetMaxX, GetMinY, GetMaxY, aRectMin, aRectMax: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// abMinPointsTest, a_start, a_end, a_otherStart, a_otherEnd: from unmapped/support/TESRegionPointList_25ab40.h and skyrim_shared/forms/FreeFunction_259680.h, labelled there; the merged unit of 0x259680 names it SegmentsIntersect
 // DistanceTo, a_other, a_copy, a_left, a_right, a_test, a_distInsideAtMax: GUESS(low); the first as in the merged unmapped/support/Obj259560.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_8_f2.cpp:203 (the names Copy and GetScaleBasedOnLocation)
 #pragma once
@@ -44,9 +42,6 @@ public:
     // Copies the point into another one, or into a new one when none is given. The merged unit names it Function2594e0.
     TESRegionPoint* Copy(TESRegionPoint* a_copy) const;  // callee at 0x2594e0
 
-    // Tells whether two line segments cross; false when a point is missing.
-    static bool LineSegmentsIntersect(const TESRegionPoint* a_start, const TESRegionPoint* a_end, const TESRegionPoint* a_otherStart, const TESRegionPoint* a_otherEnd);  // callee at 0x259680
-
     NiPoint2 point;  // 00
 };
 static_assert(sizeof(TESRegionPoint) == 0x8, "TESRegionPoint size");
@@ -70,20 +65,6 @@ public:
 
     // Gives the scale for a point: 0 outside the outline, 1 from the given distance inside it on, and a share in between.
     float GetScaleBasedOnLocation(const TESRegionPoint* a_test, float a_distInsideAtMax);  // compared: 0x25af60
-
-    // Tells whether the points make an outline: at least three of them when that is asked for, and no two edges that cross. Separate copy at 0x25ab40.
-    bool Validate(bool abMinPointsTest) const;
-
-    // Tells whether a line segment crosses an edge of the outline.
-    bool SegmentIntersects(const TESRegionPoint* a_start, const TESRegionPoint* a_end) const;
-
-    // The limits of the outline: the stored ones if they are known, otherwise those of the points.
-    float GetMinX() const;
-    float GetMaxX() const;
-    float GetMinY() const;
-    float GetMaxY() const;
-
-    bool IntersectsRect(const NiPoint2& aRectMin, const NiPoint2& aRectMax) const;  // compared: 0x25a640
 
     ScaleResult*  lastScaleResult;      // 10
     bool          ownsPointMemory;      // 18

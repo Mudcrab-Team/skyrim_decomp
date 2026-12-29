@@ -86,8 +86,8 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                 } else {
                     PackageTarget* const pTarget = pPackage->pPackTarg;
                     const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> spPackTarget(pTarget->GetTargReference());
-                    // BUG: original asks the target of the package for its reference first and looks only then whether there is a target.
-                    // The Fallout 4 function does the same.
+                    // NOTE: original looks whether there is a target only after it has asked it for its reference. So this is a test of its own;
+                    // the next one is about the reference.
                     if (!pTarget) {
                         AddToProcedureIndexRunning(apActor, 1);
                         return;
