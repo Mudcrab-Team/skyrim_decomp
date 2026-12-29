@@ -12,7 +12,7 @@
         "tested a shared load flag and a typed resolved-reference local",
         "used a plain conditional store for the final flag"
       ],
-      "still_differs": "The remaining source-level cause has not been isolated",
+      "still_differs": "The draft is five bytes shorter; 37 reference targets do not align, and prologue, register-allocation, branch and argument-setup differences remain across the load, objective and mount paths",
       "suspected_cause": "Unknown; the current evidence does not establish a causal explanation",
       "best_distance": 45.75,
       "model": "mistral-5-0-flash",
