@@ -1,0 +1,49 @@
+// Source exposure: mixed (CommonLibSSE-NG declarations; repository declarations; the executable's RTTI; the pinned image listing; sibling names through the included header).
+// Code origin: original reconstruction from the pinned image listing; the method stands beside ActorMover::Function7918b0 of ActorMover_7918b0.cpp
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x7919f0 ActorMover::Function7919f0
+// CI hash: 0x7919f0 ?Function7919f0@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VRequest3350988@@@@PEA_N@Z
+// Adapted bodies: ActorMover::Function7918b0 of reconstruction/skyrim_shared/actors/ActorMover_7918b0.cpp (the whole method but the step for another request).
+// Labels: in the header of this unit and in ActorMover_7918b0.h.
+#include "ActorMover_7919f0.h"
+
+namespace
+{
+    constexpr std::int32_t kYes = 1;
+}
+
+// Asks whether the given request is the one the actor's mover follows; when it is not, hands it to the mover as its goal.
+bool ActorMover::Function7919f0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag)
+{
+    bool first = true;
+    bool second = true;
+    BSTSmartPointer<MovementControllerNPC> controller(actor->CurrentMovementController());
+    if (controller)
+    {
+        MovementStateQuery3350988* const target = static_cast<MovementStateQuery3350988*>(controller->QueryInterface(&g_movementInterfaceKey3350988));
+        if (target)
+        {
+            BSTSmartPointer<Request3350988> current;
+            target->Query01(current);
+            if (current && a_request._ptr == current._ptr)
+            {
+                first = target->Query03(current) == kYes;
+                second = target->Query04(current) == kYes;
+            }
+            else
+            {
+                first = false;
+                second = false;
+                if (IMovementSetGoal* const setGoal = static_cast<IMovementSetGoal*>(controller->QueryInterface(&g_movementInterfaceKey3350980)))
+                {
+                    setGoal->SetGoal(a_request);
+                }
+            }
+        }
+    }
+    if (a_outFlag)
+    {
+        *a_outFlag = second;
+    }
+    return first;
+}
