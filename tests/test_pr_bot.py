@@ -1343,14 +1343,15 @@ class CompanionProcessTests(unittest.TestCase):
                       pr_bot.comment_body(HEAD, d))
 
     def test_many_unbound_functions_all_stay_in_the_comment(self):
-        rvas = [0x1000 + 0x10 * i for i in range(250)]
-        names = {str(r): [f'bind: the function is unbound; it defines `?F{r}@@' + 'Y' * 400 + '`'] for r in rvas}
-        d = dict(pr_bot.decide(rvas, {r: 'pass' for r in rvas}, {r: 'fail' for r in rvas}, {}),
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: the function is unbound; it defines `?F{r}@@YAXXZ`'] for r in rvas}
+        d = dict(pr_bot.decide(rvas, {r: 'pass' for r in rvas}, {r: 'fail' for r in rvas}, {r: 'reject' for r in rvas}),
                  host_why={r: {'host2': 'unbound'} for r in rvas}, host_unbound=names)
         body = pr_bot.sticky_body(HEAD, pr_bot.outcome_body(HEAD, d))
         self.assertEqual([r for r in rvas if not re.search(f'0x{r:x}\\b', body)], [])
         self.assertIn(f'`?F{rvas[0]}@@', body)
         self.assertRegex(body, r'unbound names of \d+ more functions are left out')
+        self.assertNotIn('comment cut', body)
 
     def test_the_packs_placeholder_symbol_is_not_published(self):
         report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},

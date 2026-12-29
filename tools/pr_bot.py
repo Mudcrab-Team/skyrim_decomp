@@ -3034,11 +3034,12 @@ def budget_unbound(decision):
         if not notes:
             continue
         if notes not in seen:
-            used += sum(len(n) + 5 for n in notes)
-        if used > UNBOUND_BUDGET:
-            left += 1
-            continue
-        seen.add(notes)
+            cost = len(UNBOUND_FIX) + 100 + sum(len(n) + 5 for n in notes)  # a new group repeats its reason line
+            if used + cost > UNBOUND_BUDGET:
+                left += 1
+                continue
+            used += cost
+            seen.add(notes)
         kept[r] = list(notes)
     return (dict(decision, host_unbound=kept), left) if left else (decision, 0)
 
