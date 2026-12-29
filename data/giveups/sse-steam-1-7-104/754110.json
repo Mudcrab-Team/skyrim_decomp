@@ -4,18 +4,17 @@
   "rva": "0x754110",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "other",
       "tried": [
         "Tested the community small-array storage accessor",
         "Tested a shared reference for the final array slot",
         "Simplified the smart-pointer copy to one store with a direct retain",
         "Tested accessor address expressions and a scoped array alias",
         "Tested explicit null-body initialization",
-        "Removed the invariant write-mode test and released-state stores from the lock guard",
-        "Checked the event instantiation against matched caller 0x772a90's public unit-symbols report and bound this draft's call to 0x76dd70 in the local compare"
+        "Removed the invariant write-mode test and released-state stores from the lock guard"
       ],
-      "still_differs": "Register assignment, loop-address lifetime and event-cleanup code generation remain different; the simplified candidate is 631 bytes versus 665 and matches 290 of 665 aligned bytes",
-      "suspected_cause": "Local live ranges around the inlined small-array accessor produce a different register schedule; the scoped alias also made inlining worse. Simplification raised aligned coverage from 248 to 290 bytes but increased alignment distance from 48.5 to 50.35",
+      "still_differs": "The remaining source-level cause has not been isolated",
+      "suspected_cause": "Unknown; the current evidence does not establish a causal explanation",
       "best_distance": 50.35,
       "model": "mistral-5-0-flash",
       "harness": "sr",
