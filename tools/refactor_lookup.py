@@ -37,6 +37,10 @@ def first_hits(repo, name, commit):
     for key in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE',
                 'GIT_GLOB_PATHSPECS', 'GIT_NOGLOB_PATHSPECS', 'GIT_LITERAL_PATHSPECS', 'GIT_ICASE_PATHSPECS'):
         env.pop(key, None)
+    # Keep Git diagnostics on stderr distinguishable from optional tracing.
+    for key, value in os.environ.items():
+        if key.startswith('GIT_TRACE') and value.lower() in ('1', '2', 'true'):
+            env.pop(key, None)
     env.update(LC_ALL='C', GIT_NO_LAZY_FETCH='1')
     command = ['git', '--no-replace-objects', 'grep', '-n', '-z', '-o', '-a', '-F', '-w',
                '--no-column', '--no-color', '--no-heading', '--no-break', '--no-textconv',

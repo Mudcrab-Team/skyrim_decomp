@@ -111,6 +111,12 @@ class LookupTests(unittest.TestCase):
         self.assertEqual(stale.stdout, b'')
         self.assertIn('stale', json.loads(stale.stderr)['error'])
 
+    def test_trace_output_does_not_look_like_missing_objects(self):
+        self.commit({'a.h': 'Tag'})
+        with patch.dict(os.environ, GIT_TRACE='1', GIT_TRACE2_EVENT='2', GIT_TRACE_PERFORMANCE='true'):
+            self.assertEqual(lookup.lookup(self.repo, 'Tag')['total'], 1)
+            self.assertEqual(lookup.lookup(self.repo, 'Absent')['total'], 0)
+
     def test_missing_blob_cannot_cache_partial_or_empty_results(self):
         self.commit({'a.h': 'Tag', 'b.h': 'unavailable Tag'})
         oid = self.git('rev-parse', 'HEAD:reconstruction/b.h')
