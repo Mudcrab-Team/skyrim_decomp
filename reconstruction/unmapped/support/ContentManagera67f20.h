@@ -1,9 +1,7 @@
-// Source exposure: mixed (through std/Lambda22f0981d_5ae5a0.h, bscore/BSTArray_ce0a20.h and unmapped/support/ContentRecord_a6f1c0.h, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers; the pinned image listing).
+// Source exposure: mixed (through std/Lambda22f0981d_5ae5a0.h, bscore/BSTArray_ce0a20.h and unmapped/support/FileSortRecord_a6f1c0.h, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array and the copied id come from the included merged headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
-// FileSortRecord, ContentRecordsa6f1c0, ContentIda6f1c0: from unmapped/support/ContentRecord_a6f1c0.h, labelled there
-// Json, Value: from unmapped/support/Value.h, labelled there; only declared here
+// BSTArray, BSTArrayHeapAllocator, FileSortRecord, ContentRecordsa6f1c0, ContentIda6f1c0, Json, Value: from bscore/BSTArray_ce0a20.h, unmapped/support/FileSortRecord_a6f1c0.h and unmapped/support/Value.h, labelled there
 // Capture584b00: from std/Lambda22f0981d_5ae5a0.h, labelled there; two numbers and two texts, copied by 0x584b00 and destroyed by 0x125ad10
 // std::unique_ptr, std::unique_ptr::~unique_ptr: the compiler's standard library; the destructor at 0xa6be10 tests the pointer, destroys the object and deletes 0x130 bytes
 // ContentManagera67f20, ContentManagera67f20::Functiona68c80, ContentManagera67f20::Functiona68cc0, ContentStorea6cb10, ContentStorea6cb10::Functiona6d280, ContentStorea6cb10::Functiona6ff20, ContentStorea6cb10::Functiona6f1c0, ContentEntrya76e60, Functiona76e60: GUESS(low); the class with the constructor at 0xa67f20, which the global at 0x21a36f8 points at
@@ -17,7 +15,7 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../std/Lambda22f0981d_5ae5a0.h"
-#include "ContentRecord_a6f1c0.h"
+#include "FileSortRecord_a6f1c0.h"
 
 namespace Json
 {

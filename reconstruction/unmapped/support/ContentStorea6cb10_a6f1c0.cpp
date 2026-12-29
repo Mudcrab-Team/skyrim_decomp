@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers, and JsonCpp)
+// Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers, and through unmapped/support/Value.h, JsonCpp)
 // Code origin: written from the pinned image listing, except the bodies of the header that are listed under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa6f1c0 Functiona6f1c0
 // CI hash: 0xa6f1c0 ?Functiona6f1c0@ContentStorea6cb10@@QEAA_NPEBDAEAVValue@Json@@@Z
 // changed, value, version, title, i, fileName, added, record: GUESS(low)
-// Adapted bodies: in the header, BSStringT::Set, AllocateBlocka6f1c0, ClampLengtha6f1c0 and FreeBlocka6f1c0, after the merged bscore/BSStringT_10d710.h; Texta6f1c0::~Texta6f1c0, after the merged unmapped/support/Request610c00_610c00.h; Functiona6e0b0, after the merged unmapped/support/FreeFunction_a6e0b0.cpp
+// Adapted bodies: in the header, BSStringT::Set, AllocateBlocka6f1c0, ClampLengtha6f1c0 and FreeBlocka6f1c0, after the merged bscore/BSStringT_10d710.h, with its two bounded copies as calls; Texta6f1c0::~Texta6f1c0, after the merged unmapped/support/Request610c00_610c00.h; Functiona6e0b0, after the merged unmapped/support/FreeFunction_a6e0b0.cpp
 #include "ContentStorea6cb10_a6f1c0.h"
 
 // Reads what a file says about the piece of content with the id a_id and keeps it: a new record when the store has none with this
