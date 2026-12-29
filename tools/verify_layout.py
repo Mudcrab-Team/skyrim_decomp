@@ -75,10 +75,20 @@ def expected_records(scratch, mapping, changes):
         rewritten = layout.rewrite_record(text, mapping)
         if text == rewritten:
             continue
-        source = json.loads(text)['source']
+        record = json.loads(text)
+        source = record['source']
         require(source['digest_method'] == 'tu-sha256-v2', 'move changes a v1 acceptance')
         unit, names = source['compiled'], set(source['translation_unit'])
         require(mapping.keys() & names and units.get(unit, names) == names, 'inconsistent closure')
+        allowed = source_moves.accepted_paths(mapping.get(unit, unit), scratch)
+        for run in record['runs']:
+            report = run['report']
+            require(report['source']['path'] in allowed, 'historical run path lost')
+            identity = report['function'].get('internal_identity')
+            if identity is not None:
+                require(identity['source_path'] in allowed, 'historical internal path lost')
+        if 'ci_confirmation' in record:
+            require(record['ci_confirmation']['unit'] in allowed, 'historical CI path lost')
         units[unit] = names
         sources.update(names)
         changes[path] = rewritten.encode()
@@ -87,9 +97,10 @@ def expected_records(scratch, mapping, changes):
     return sources, units
 
 
-def check_closures(files, texts, units, mapping):
+def check_closures(files, texts, units, mapping, directories=()):
     lookup = {name.casefold(): (name, True) for name in files}
-    require(len(lookup) == len(files), 'case collision')
+    lookup.update((name.casefold(), (name, None)) for name in directories)
+    require(len(lookup) == len(files) + len(directories), 'case collision')
     scans = {name: refactor_impact.scan(text, name) for name, text in texts.items()}
     for unit, names in units.items():
         seen, _ = refactor_impact.closure(mapping.get(unit, unit), lookup.get, scans.get)
@@ -110,12 +121,19 @@ def expected_index(blob, mapping):
 
 def verify(root, base, head):
     """Reproduce the edit set from trusted base blobs. Never check out the proposed tree."""
+    top = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=root).decode().strip()
+    require(Path(root).resolve() == Path(top).resolve(), 'run from the Git repository root')
+
     def entries(ref):
         oid = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options', ref + '^{tree}'],
                                       cwd=root).decode().strip()
-        return git_context.tree_entries(root, oid, cached=False)[1]
+        files = git_context.tree_entries(root, oid, cached=False)[1]
+        raw = subprocess.check_output(['git', 'ls-tree', '-rdz', '--name-only', oid], cwd=root)
+        directories = set(raw.decode().split('\0')[:-1])
+        require(directories <= {p.rpartition('/')[0] for p in files.keys() | directories}, 'empty subtree')
+        return files, directories
 
-    old, new = entries(base), entries(head)
+    (old, old_dirs), (new, new_dirs) = entries(base), entries(head)
     changed = {p for p in old.keys() | new.keys() if old.get(p) != new.get(p)}
     require(all(tree[p][:2] == ('100644', 'blob') for tree in (old, new) for p in changed if p in tree),
             'expected regular files')
@@ -142,7 +160,7 @@ def verify(root, base, head):
         require(paths <= files and all(p.endswith(('.h', '.cpp')) for p in paths), 'unsupported source')
         extract(root, old, paths, scratch)
         sources = {p: layout.includes_of(scratch, p, files) for p in paths}
-        check_closures(files, {p: s[0].encode() for p, s in sources.items()}, units, {})
+        check_closures(files, {p: s[0].encode() for p, s in sources.items()}, units, {}, old_dirs)
         destinations = (files - mapping.keys()) | set(mapping.values())
         dirs = layout.projected_dirs(sources, mapping, destinations)
         rewritten = {}
@@ -152,7 +170,7 @@ def verify(root, base, head):
             rewritten[dest] = text.encode()
             if edited or path in mapping:
                 changes[dest] = rewritten[dest]
-        check_closures(destinations, rewritten, units, mapping)
+        check_closures(destinations, rewritten, units, mapping, new_dirs)
     require(changes.keys() == changed, 'missing or unrelated changes')
     blobs = git_context.blobs(root, new, changes)
     for path, expected in changes.items():

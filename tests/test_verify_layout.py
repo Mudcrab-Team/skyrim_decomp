@@ -13,6 +13,7 @@ import migrate_layout as layout
 import record_store
 import verify_layout
 
+FIRST = 'reconstruction/actors/Thing.cpp'
 OLD = 'reconstruction/forms/Thing'
 NEW = 'reconstruction/skyrim_shared/refs/Thing_1100'
 USER = 'reconstruction/actors/User'
@@ -24,8 +25,10 @@ COMPANION = 'reports/test/0x1200.json'
 
 
 def record(path, files, method='tu-sha256-v2'):
+    original = FIRST if path == OLD + '.cpp' else path
+    report = dict(source=dict(path=original), function=dict(internal_identity=dict(source_path=original)))
     return json.dumps(dict(source=dict(compiled=path, translation_unit=files, digest_method=method),
-                           runs=[dict(original=path)]), indent=2) + '\n'
+                           runs=[dict(report=report)], ci_confirmation=dict(unit=original)), indent=2) + '\n'
 
 
 class VerifyLayoutTests(unittest.TestCase):
@@ -51,7 +54,7 @@ class VerifyLayoutTests(unittest.TestCase):
         self.put(OLD + '.cpp', '#include "Thing.h"\n')
         self.put(USER + '.cpp', '#include "forms/Thing.h"\n')
         self.put(INDEX, '| `forms/Thing` | 0x1100 |\n| `actors/User` | 0x1200 |\n')
-        history = dict(schema=1, dirs={}, files={'reconstruction/actors/Thing.cpp': OLD + '.cpp'})
+        history = dict(schema=1, dirs={}, files={FIRST: OLD + '.cpp'})
         self.put(MOVES, json.dumps(history))
         self.put(PACK, record_store.encode({
             '0x1100.json': record(OLD + '.cpp', [OLD + '.cpp', OLD + '.h']),
@@ -79,7 +82,7 @@ class VerifyLayoutTests(unittest.TestCase):
             (MOVES, '{"schema":1,"dirs":{},"files":[]}'),
             (MOVES, (self.root / MOVES).read_text().replace('actors/Thing', 'forms/Thing')),
             (COMPANION, '{}\n'),
-            (MATCH, (self.root / MATCH).read_text().replace('original', 'changed')),
+            (MATCH, (self.root / MATCH).read_text().replace('source_path', 'changed')),
             (PACK, record_store.encode({})),
             ('reports/test/0x1100.review.json', '{}\n'),
             ('data/unrelated.json', '{}\n'),
@@ -120,3 +123,42 @@ class VerifyLayoutTests(unittest.TestCase):
         text = {USER + '.cpp': b'#include <skyrim_shared/refs/Thing_1100.h>\n', NEW + '.h': b''}
         with self.assertRaisesRegex(ValueError, 'closure changed'):
             verify_layout.check_closures(paths, text, {USER + '.cpp': {USER + '.cpp'}}, {})
+
+    def test_repeated_move_cannot_drop_intermediate_evidence(self):
+        for field in ('run', 'ci', 'identity'):
+            with self.subTest(field=field):
+                row = json.loads(record(OLD + '.cpp', [OLD + '.cpp', OLD + '.h']))
+                report = row['runs'][0]['report']
+                if field == 'run':
+                    report['source']['path'] = OLD + '.cpp'
+                elif field == 'ci':
+                    row['ci_confirmation']['unit'] = OLD + '.cpp'
+                else:
+                    report['function']['internal_identity']['source_path'] = OLD + '.cpp'
+                self.put(MATCH, json.dumps(row, indent=2) + '\n')
+                with self.assertRaisesRegex(ValueError, 'historical'):
+                    verify_layout.expected_records(self.root, self.mapping, {})
+
+    def test_refuses_nested_checkout_and_extra_empty_tree(self):
+        def tree(entries):
+            return subprocess.check_output(['git', 'mktree'], cwd=self.root, input=entries).decode().strip()
+
+        nested = self.root / 'nested'
+        nested.mkdir()
+        with self.assertRaisesRegex(ValueError, 'root'):
+            verify_layout.verify(nested, *(tree(f'040000 tree {rev}\tnested\n'.encode())
+                                           for rev in (self.base, self.head)))
+        extra = self.git('ls-tree', self.head) + f'\n040000 tree {tree(b"")}\tempty\n'
+        with self.assertRaisesRegex(ValueError, 'empty'):
+            verify_layout.verify(self.root, self.base, tree(extra.encode()))
+
+    def test_new_directory_shadows_angle_include(self):
+        for revision, stem in ((self.base, OLD), (self.head, NEW)):
+            self.git('read-tree', revision)
+            path = stem + '.cpp'
+            self.put(path, '#include <skyrim_shared>\n' + self.git('show', revision + ':' + path) + '\n')
+            self.git('add', '--', path)
+            if revision == self.base:
+                before = self.git('write-tree')
+        with self.assertRaisesRegex(ValueError, 'angle include'):
+            verify_layout.verify(self.root, before, self.git('write-tree'))
