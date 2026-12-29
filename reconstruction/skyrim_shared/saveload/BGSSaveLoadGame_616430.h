@@ -12,13 +12,13 @@
 // TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/refs/TESObjectREFR_194880.h
 // MovetoLow: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ActorProcess, Main, quitGame, resetGame: CRASHLOGGER_PDB(59818@2026.10.24); the sibling calls the member that is read here bQuitGame
-// BGSSaveLoadManager, GetMinorVersion, BGSSaveLoadInitialData, SaveInitialData, a_buffer, a_form, a_changeFlags: from the merged BGSSaveLoadStatsMap_635870.h, labelled there; its stand-ins of the save buffer and the flags clash with the headers used here
+// BGSSaveLoadManager, GetMinorVersion, BGSSaveLoadInitialData, SaveInitialData: from the merged BGSSaveLoadStatsMap_635870.h, labelled there; its stand-ins of the save buffer and the flags clash with the headers used here
 // InitialDataType, kRefCreated, kRefCellChangedData: GUESS(low); the names of the merged BGSSaveLoadInitialData_6205b0.h
 // g_saveLoadManager3223e60, g_main3230530: GUESS(low); as in merged units
 // ShouldUnloadForm, AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// pRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsEmpty, kEmptyBit, Slot*, unk*, g_format19084c0, g_format1908530: GUESS(low)
-// AutoMemContext, kContextSaveLoad, BGSSaveLoadGame, BGSSaveLoadChangesMap, BGSFormChanges, BGSChangeFlags, BGSSaveFormBuffer, BGSSaveLoadReferencesMap, LogLoadGameError, TESDataHandler, TESForm, FormType, NiPoint3, a_referenceID, apForm: from the included headers, labelled there
+// pRef, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IsEmpty, kEmptyBit, Slot*, unk*, g_format19084c0, g_format1908530, a_buffer, a_form, a_changeFlags: GUESS(low)
+// AutoMemContext, kContextSaveLoad, BGSSaveLoadGame, BGSSaveLoadChangesMap, BGSFormChanges, BGSChangeFlags, BGSSaveFormBuffer, BGSSaveLoadReferencesMap, LogLoadGameError, TESDataHandler, TESForm, FormType, NiPoint3, a_referenceID: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
