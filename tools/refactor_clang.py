@@ -1,13 +1,15 @@
-"""Inspect C++ methods in recorded units with optional local clang++.
+"""Sample C++ method definitions in recorded units with optional local clang++.
 
     python3 tools/refactor_clang.py 0xef1180 0x405380
 
 Use a trusted checkout and the compiler headers already installed for ./sr.
 Each RVA selects the pinned build's record, compiled file and recipe. Clang's
-name filter defaults to the filename before the first underscore. The count
-covers explicit method definitions in that file matching the filter anywhere
-in their qualified name. It can include several methods or none. It does not
-identify the method at the RVA. This is advisory source analysis only.
+name filter defaults to the filename before the first underscore. Only
+explicit definitions Clang emits as separate AST roots with a location
+in the compiled file count toward sampled_methods. A class filter can
+hide inline definitions nested under the matching class. Try --name with
+a method name to sample them directly. A zero count can miss definitions.
+The sample neither lists every method nor identifies the one at the RVA.
 
 The CLI prints the RVA, repository-relative paths and count, or a sanitized
 failure. Keep returned ASTs private and in memory. Clang's C++14 mode
@@ -73,14 +75,19 @@ def _headers(root, recipe, sdk):
     version = toolsets.toolset_of_recipe(root, recipe, strict=True)
     if version not in (toolsets.DEFAULT, toolsets.HAVOK) or not re.fullmatch(r'10\.0\.\d+\.0', sdk):
         raise Unavailable('unsupported toolset or SDK')
-    tool = contrib.check_toolchain(contrib.Ctx(repo=root), root, recipe)
+    ctx = contrib.Ctx(repo=root)
+    tool = contrib.check_toolchain(ctx, root, recipe)
     if not tool.get('pinned'):
         raise Unavailable('missing or unpinned toolchain')
     home = Path(tool['root'])
-    bases = [home / 'kits/10/include', home / 'Windows Kits/10/Include']
-    kit = next((base / sdk for base in bases if (base / sdk / 'ucrt').is_dir()), None)
-    if kit is None:
-        raise Unavailable('missing SDK')
+    kit = home / 'kits/10/include' / sdk
+    if not (kit / 'ucrt').is_dir():
+        # Native lookup also checks Windows Kits under Program Files. Reject
+        # the contributor helper's fallback to a different installed version.
+        _, includes = contrib.sdk_include_dirs(ctx, home, sdk)
+        if not includes or includes[0].parent.name != sdk or not includes[0].is_dir():
+            raise Unavailable('missing SDK')
+        kit = includes[0].parent
     roots = {'msvc': Path(tool['bin']).parents[2], 'sdk': kit}
     args = ['-fms-compatibility-version=' + version]
     for kind, sub in unit_build.MSVC_INCLUDE_DIRS:
@@ -103,7 +110,8 @@ def _parse(root, compiled, flags, name):
         raise Unavailable('clang++ missing or timed out') from None
     if proc.returncode:
         raise Unavailable('clang++ rejected unit')
-    # A filtered dump is a sequence of adjacent JSON documents.
+    # Inspect roots of the adjacent JSON documents only. Nested methods
+    # may omit the file and would require guessing a source location.
     text = proc.stdout.decode()
     decoder = json.JSONDecoder()
     nodes = []
@@ -122,7 +130,7 @@ def _parse(root, compiled, flags, name):
 
 
 def methods(root, rva, name=None):
-    """Return (compiled path, recipe path, filtered method nodes) or refuse."""
+    """Return (compiled path, recipe path, sampled method roots) or refuse."""
     try:
         compiled, recipe, data = _record(root, rva)
         flags = _flags(data['flags']) + _headers(root, recipe, data['sdk'])
@@ -139,14 +147,14 @@ def methods(root, rva, name=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('rvas', type=lambda s: int(s, 0), nargs='+')
-    parser.add_argument('--name', help='override the filter for all units')
+    parser.add_argument('--name', help='override the Clang name filter for all units')
     args = parser.parse_args()
     failed = False
     for rva in args.rvas:
         row = {'rva': hex(rva)}
         try:
             unit, recipe, nodes = methods(contrib.REPO, rva, args.name)
-            row.update(unit=unit, recipe=recipe, methods=len(nodes))
+            row.update(unit=unit, recipe=recipe, sampled_methods=len(nodes))
         except Unavailable as exc:
             row.update(error=str(exc))
             failed = True

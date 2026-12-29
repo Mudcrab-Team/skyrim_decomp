@@ -1,4 +1,4 @@
-"""Invented records and units. Only the last test needs the optional clang++."""
+"""Invented records and units. Only integration tests need the optional clang++."""
 import hashlib
 import json
 from io import StringIO
@@ -93,6 +93,33 @@ class RecordTests(unittest.TestCase):
             with patch.object(clang, '_headers', return_value=[]), patch.object(subprocess, 'run', side_effect=error):
                 with self.assertRaisesRegex(clang.Unavailable, 'missing or timed out'):
                     clang.methods(self.root, 0x123)
+
+    def test_native_sdk_outside_compiler_requires_exact_version(self):
+        home = self.root / 'compiler'
+        external = self.root / 'programs'
+        kits = external / 'Windows Kits/10/Include'
+        sdk = '10.0.19041.0'
+        tool = dict(root=home, pinned=True, bin=home / 'bin/Hostx64/x64')
+        ctx = clang.contrib.Ctx(repo=self.root, env={'ProgramFiles(x86)': str(external)}, platform='win32')
+        with patch.object(clang.contrib, 'Ctx', return_value=ctx), \
+                patch.object(clang.toolsets, 'toolset_of_recipe', return_value=clang.toolsets.DEFAULT), \
+                patch.object(clang.contrib, 'check_toolchain', return_value=tool):
+            (kits / '10.0.22000.0/ucrt').mkdir(parents=True)
+            with self.assertRaisesRegex(clang.Unavailable, 'missing SDK'):
+                clang._headers(self.root, self.recipe, sdk)
+            (kits / sdk / 'ucrt').mkdir(parents=True)
+            flags = clang._headers(self.root, self.recipe, sdk)
+            self.assertIn(str(kits / sdk / 'ucrt'), flags)
+            self.assertNotIn(str(kits / '10.0.22000.0/ucrt'), flags)
+
+    @unittest.skipUnless(shutil.which('clang++'), 'optional clang++ integration')
+    def test_class_and_method_filters_sample_different_roots(self):
+        (self.root / self.unit).write_text(
+            'struct Widget { void inClass() {} void outOfLine(); }; void Widget::outOfLine() {}')
+        for name, expected in [('Widget', 'outOfLine'), ('inClass', 'inClass')]:
+            with self.subTest(name=name):
+                nodes = clang._parse(self.root, self.unit, [], name)
+                self.assertEqual([n['name'] for n in nodes], [expected])
 
     @unittest.skipUnless(shutil.which('clang++'), 'optional clang++ integration')
     def test_only_main_file_methods_under_windows_x64(self):
