@@ -18,7 +18,7 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* a_ref)
 {
     AutoMemContext context(kCloneContext);
     NiAVObject* result = nullptr;
-    // NOTE: original makes an empty pointer here and never uses it; its type is a guess.
+    // RULE-EXCEPTION: R17, the original clears a pointer here that it never uses; without this local that store is missing. Its type is a guess.
     NiPointer<BSLight> light;
     NiPointer<NiAVObject> graphics = LoadGraphics(a_ref);
     if (graphics) {
