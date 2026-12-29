@@ -1,12 +1,13 @@
 // Source exposure: mixed (names from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names and layouts; merged units of this project; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatRayCastPath, RAYCASTPATH_RESULT, RAYCASTPATH_RESULT::kNone, RAYCASTPATH_RESULT::kSuccess, request, startLocation, endLocation, result, pathNodes, kNotOnMesh, PathNodes, CopyNodes4f3240, BSPathManager, Get4d45c0, GetRayCastPathToNavMesh11f36e0: from skyrim/ai/combat/CombatRayCastPath_8de880.h, labelled there
+// CombatRayCastPath, RAYCASTPATH_RESULT, RAYCASTPATH_RESULT::kNone, RAYCASTPATH_RESULT::kSuccess, request, startLocation, endLocation, result, pathNodes, kNotOnMesh, PathNodes, CombatRayCastPath::GetResult, a_location, CopyNodes4f3240, BSPathManager, Get4d45c0, GetRayCastPathToNavMesh11f36e0: from skyrim/ai/combat/CombatRayCastPath_8de880.h, labelled there
 // BSRayCastPathRequest, eType, spInitialPathRequest, StartLocation, GoalLocation, Edges, BSNavmeshEdgeLocation, BSTaskletManager, BSWin32TaskletManager, GetSingleton, Slot01, Slot02, Slot03, BSPathManagerUtils, QIsTaskletThread, GetCurrentThreadId: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshEdgeLocation::mesh, triangle, edge, point, unk0A, unk0C, unk14, unk24: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // kToEnd, kFromStart, ShareRequest, CopyEdges8e2eb0, aTarget, aSource, aEdges, aEnd, aStart, aRequest, aThreadID: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSRayCastPathRequest::kBetween, GetRayCastPath: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,14 +20,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 // A point on an edge of a navigation mesh's triangle.
 struct BSNavmeshEdgeLocation
 {
-    void*         mesh;      // 00
-    std::uint16_t triangle;  // 08
-    std::uint16_t unk0A;     // 0A
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t edge;      // 10
-    std::uint32_t unk14;     // 14
-    NiPoint3      point;     // 18
-    std::uint32_t unk24;     // 24
+    BSNavmeshInfo* mesh;      // 00
+    std::uint16_t  triangle;  // 08
+    std::uint16_t  unk0A;     // 0A
+    std::uint32_t  unk0C;     // 0C
+    std::uint32_t  edge;      // 10
+    std::uint32_t  unk14;     // 14
+    NiPoint3       point;     // 18
+    std::uint32_t  unk24;     // 24
 };
 static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
@@ -76,9 +77,10 @@ namespace BSPathManagerUtils
 // The merged view declares the destructor as an external function; here the compiler makes it from the members.
 struct BSRayCastPathRequest
 {
-    // The kinds of search that an actor in combat asks for: from a given start, or to a given end.
+    // The kinds of search that an actor in combat asks for: from a given start, to a given end, or between the two.
     static constexpr std::uint32_t kFromStart = 0;
     static constexpr std::uint32_t kToEnd = 1;
+    static constexpr std::uint32_t kBetween = 2;
 
     std::uint32_t                     eType;                 // 00
     BSTSmartPointer<BSPathingRequest> spInitialPathRequest;  // 08
@@ -97,6 +99,8 @@ public:
     RAYCASTPATH_RESULT GetRayCastPathToNavMesh11f36e0(const BSTSmartPointer<BSPathingRequest>& aRequest,
         const BSScrapArray<BSNavmeshEdgeLocation>& aEdges, const BSPathingLocation& aStart, BSScrapArray<BSPathingLocation>& aNodes,
         bool aAwayFromStart);  // external: 0x11f36e0
+
+    RAYCASTPATH_RESULT GetRayCastPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSPathingLocation& a_start, const BSPathingLocation& a_goal, BSScrapArray<BSPathingLocation>& a_path);  // callee at 0x11f3580
 };
 
 void CopyNodes4f3240(const BSScrapArray<BSPathingLocation>& aSource, PathNodes& aTarget);                        // external: 0x4f3240
@@ -126,7 +130,9 @@ public:
 
     bool BuildPath(const BSScrapArray<BSNavmeshEdgeLocation>& aEdges, const BSPathingLocation& aEnd);    // compared: 0x8de640
     bool BuildPath(const BSPathingLocation& aStart, const BSScrapArray<BSNavmeshEdgeLocation>& aEdges);  // compared: 0x8de410
+    bool BuildPath(const BSPathingLocation& aStart, const BSPathingLocation& aEnd);                    // compared: 0x8de1d0
     void BuildPath(BSRayCastPathRequest& aRequest);                                                     // external: 0x8deb50
+    bool GetResult(BSPathingLocation& a_location);                                                      // external: 0x8de880
 
     BSTSmartPointer<BSPathingRequest> request;        // 00
     BSPathingLocation                 startLocation;  // 08
