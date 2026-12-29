@@ -36,7 +36,7 @@ public:
     ~GASBitmapFilterObject() override;
 
     // Works out the offset of the effect in pixels. The angle is kept in tenths of a degree, the distance in twentieths of a pixel.
-    // forced inline: the image expands these steps at every change of the distance or the angle, in the functions of other filters too.
+    // forced inline: guess: scripts change the distance and the angle while an effect moves, so the library keeps such a change free of calls.
     __forceinline void UpdateOffset()
     {
         const GFxPlaceObjectUnpackedData::Filter& record = filter;
