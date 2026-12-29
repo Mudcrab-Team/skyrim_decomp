@@ -6,9 +6,9 @@
 // 0x109cec0 bhkRagdollTemplateData::Function109cec0
 // CI hash: 0x109cec0 ?Function109cec0@bhkRagdollTemplateData@@QEAAXPEAVNiAVObject@@M@Z
 // SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there
-// SetFriction, SetRestitution, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
-// a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object: GUESS(low)
-// havokBody, collidable, world, copy, context, collision, body, current, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
+// SetFriction, SetRestitution, SetSurface, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
+// a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object, a_template: GUESS(low)
+// havokBody, collidable, world, copy, context, collision, body, surface, shape, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
 // AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
 #include "bhkRagdollTemplateData_109cec0.h"
@@ -37,6 +37,18 @@ inline bhkWorld* GetGameWorld(bhkRigidBody& a_body)
 {
     ahkpWorld* const world = reinterpret_cast<ahkpWorld*>(a_body.GetWorld1());
     return world ? world->userData : nullptr;
+}
+
+// Gives a body the surface of a template: friction, restitution and, on its shape, the material. Returns the game's side of the shape.
+inline bhkCapsuleShape* SetSurface(hkpRigidBody& a_body, const bhkRagdollTemplateData& a_template)
+{
+    hkpMaterial& surface = a_body.material;
+    SetFriction(surface, a_template.friction);
+    SetRestitution(surface, a_template.restitution);
+    // NOTE: original does not test the shape, although GetCapsule can give null; guess: every body of a ragdoll has a capsule.
+    bhkCapsuleShape* const shape = GetCapsule(&a_body);
+    shape->unk20 = a_template.material;
+    return shape;
 }
 
 // Builds a constraint of one kind into a_built. The Havok data of the settings is scaled for that and scaled back at the end. Unless the scale
@@ -73,16 +85,8 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
 
     hkpRigidBody* const havokBody = body->GetHavokBody();
     SetBodyMass(body, mass);
-    // NOTE: original asks for the Havok body again here; the new shape below goes to the one it got first.
-    hkpRigidBody* const current = body->GetHavokBody();
-    hkpMaterial&        surface = current->material;
-    SetFriction(surface, friction);
-    SetRestitution(surface, restitution);
-
-    // NOTE: original does not test the old shape, although GetCapsule can give null; guess: every body of a ragdoll has a capsule.
-    bhkCapsuleShape* const oldShape = GetCapsule(current);
-    // NOTE: original gives the old shape the material too, before it lets go of it below.
-    oldShape->unk20 = material;
+    // The capsule is replaced by one of the scaled radius with the same ends and the same material.
+    bhkCapsuleShape* const oldShape = SetSurface(*body->GetHavokBody(), *this);
     bhkCapsuleShape* const shape = new bhkCapsuleShape(oldShape->GetFirst(), oldShape->GetSecond(), a_scale * radius);
     shape->IncRefCount();
     shape->unk20 = material;
@@ -97,8 +101,8 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
             bool                           created;
             const hkConstraintCinfo* const old = static_cast<hkConstraintCinfo*>(constraint->Unk_2F(created));
             hkConstraintCinfo* const       info = GetInfo(i);
-            info->unk18 = old->unk18;  // the first body
-            info->unk20 = old->unk20;  // the second body
+            info->unk18 = old->unk18;  // guess: the first body
+            info->unk20 = old->unk20;  // guess: the second body
 
             bhkConstraint*   built = nullptr;
             NiCloningProcess         cloning;
