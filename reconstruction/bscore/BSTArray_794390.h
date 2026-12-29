@@ -9,7 +9,7 @@
 // iPriority, iTieBreaker, Location, MovementDirection, Priority, ActorID, ActorRadius, MovementSpeed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementAvoidanceManager, AvoidanceData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
-// a_other: GUESS(low)
+// a_other, kNoPriority: GUESS(low)
 // a_start, a_count: from BSTArray_ce0a20.h, labelled there
 #pragma once
 
@@ -21,7 +21,10 @@
 // Which of two actors gives way: the number, then the tie breaker.
 struct MovementAvoidancePriority
 {
-    MovementAvoidancePriority() = default;
+    static constexpr std::uint32_t kNoPriority = 0xFFFFFFFF;
+
+    // No priority and no tie breaker yet; the merged unmapped/wrappers/FreeFunction_794bf0.h shows the two values.
+    MovementAvoidancePriority() : iPriority(kNoPriority), iTieBreaker(0) {}
     MovementAvoidancePriority(const MovementAvoidancePriority& a_other) : iPriority(a_other.iPriority), iTieBreaker(a_other.iTieBreaker) {}
 
     // Copies the members one by one.

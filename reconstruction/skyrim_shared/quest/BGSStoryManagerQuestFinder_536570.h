@@ -6,38 +6,20 @@
 // VisitBranchNode, uiEventID, pEvent, BSRandom, Int, aMin, aMax: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsDeleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of TESForm there
 // BGSStoryManagerTreeVisitor, BGSStoryManagerBranchNode, BGSStoryManagerNodeBase, TESCondition: from BGSStoryManagerBranchNode.h, labelled there
-// BGSStoryManager, BGSStoryEvent: from BGSStoryManager_534690.h, labelled there
+// BGSStoryManager, BGSStoryEvent: from BGSStoryManager_534690.h; ConditionCheckParams: from skyrim_shared/conditions/ConditionCheckParams_4a6660.h; labelled there
 // Random_409b80: from skyrim_shared/forms/TESWindListener_409b80.h, labelled there
 // PlayerCharacter, TESObjectREFR: from skyrim_shared/actors/PlayerCharacter_449a30.h, labelled there
-// ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, packageDataList, ConditionCheckParams::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/TESIdleForm_3ba2c0.h
-// scopeActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); pScopeActor there; as in the merged skyrim_shared/conditions/TESConditionItem_4a7b10.h
-// GetGenerator, generator, kDeletedBit, CanVisit, a_form, a_node, a_subject, a_target, a_owner, g_storyManager, gPlayerCharacter: GUESS(low)
+// GetGenerator, generator, kDeletedBit, CanVisit, a_form, a_node, g_storyManager, gPlayerCharacter: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/actors/PlayerCharacter_449a30.h"
+#include "skyrim_shared/conditions/ConditionCheckParams_4a6660.h"
 #include "skyrim_shared/forms/TESWindListener_409b80.h"
 #include "skyrim_shared/quest/BGSStoryManagerBranchNode.h"
 #include "skyrim_shared/quest/BGSStoryManager_534690.h"
-
-// What a condition is evaluated against. The merged TESIdleForm_3ba2c0.h and TESPackage_49d800.h declare it too, but
-// their other classes clash with those of BGSStoryManagerBranchNode.h.
-struct ConditionCheckParams
-{
-    ConditionCheckParams(TESObjectREFR* a_subject, TESObjectREFR* a_target, TESForm* a_owner);  // external: 0x4a6660
-
-    TESObjectREFR*       actionRef;        // 00
-    TESObjectREFR*       targetRef;        // 08
-    TESQuest*            quest;            // 10
-    const BGSStoryEvent* questStartEvent;  // 18
-    Actor*               scopeActor;       // 20
-    bool                 unk28;            // 28
-    void*                packageDataList;  // 30
-};
-static_assert(offsetof(ConditionCheckParams, questStartEvent) == 0x18, "ConditionCheckParams::questStartEvent offset");
-static_assert(sizeof(ConditionCheckParams) == 0x38, "ConditionCheckParams size");
 
 extern BGSStoryManager* g_storyManager;    // external: 0x21a3700
 extern PlayerCharacter* gPlayerCharacter;  // external: 0x3230778

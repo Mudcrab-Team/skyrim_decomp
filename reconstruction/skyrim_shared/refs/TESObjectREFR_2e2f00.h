@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; symbol file names of Fallout: New Vegas; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling bodies; layouts, constants and calls checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_2_f2.cpp:288 TESObjectREFR::SetSequencePosition
@@ -9,7 +9,7 @@
 // TESObjectCELL: from skyrim_shared/world/TESObjectCELL_2dfa60.h; TaskQueueInterface: from bscore/TaskQueueInterface_667b50.h; IsTaskPoolRequired: from unmapped/support/FreeFunction_6e49e0.h; labelled there
 // NiTimeController, NiTimeController::flags, kActive, NiControllerManager, sequenceArray, activeSequences, NiTPrimitiveSet, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // DeactivateAll, SetActive, bActive, fEaseOutTime, NiTimeController::unk12: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// apSequence: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// apSequence: SYMBOLS(fnv-x360-pdb)
 // AnimGroup209a6c0, AnimGroup209a6c0::name, AnimGroup209a6c0::unk08, g_animGroups209a6c0: GUESS(low); as in the merged bsscript/GameFunctions_35e190.h
 // kUnequipGroup: OBSERVED; the entry of the game's table that has this name
 // tlsOverrideRef_tls_0x5f8, tlsOverrideNode_tls_0x5f0: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f5240.h

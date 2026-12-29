@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_7_f4.cpp:439
 // Adapted bodies: ConeProjectile::UpdateImpl and Projectile::GetShooter from the cited sibling (CC0-1.0); IsBitSet from the merged BeamProjectile_7dffe0.cpp, whose lookup of the shooter this function repeats.
-// stopped, shooterActor, loc, radius, scene, shooterRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// shooterActor, loc, radius, scene, shooterRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// justFired: GUESS(low); stopped in the sibling, which tests the speed there
 // rotate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the parameter of Sync3DWithReference it is passed to
 // 0x7e18f0 ConeProjectile::UpdateImpl
 #include "ConeProjectile_7e18f0.h"
@@ -20,7 +21,7 @@ void ConeProjectile::UpdateImpl(float a_delta)
         return;
     }
 
-    const bool stopped = GetLivingTime() <= 0.0f;
+    const bool justFired = GetLivingTime() <= 0.0f;
     bool       rotate = false;
     NiPoint3   loc(0.0f, 0.0f, 0.0f);
 
@@ -31,7 +32,7 @@ void ConeProjectile::UpdateImpl(float a_delta)
         AimAtPoint(loc);
     }
 
-    if (!stopped) {
+    if (!justFired) {
         if (reorientTarget) {
             Function7f6b00(reorientTarget, shooterActor, &loc);
             if (GetDistance(data.location, loc) > fProjectileReorientTracerMin.settingValue.f) {
@@ -46,7 +47,7 @@ void ConeProjectile::UpdateImpl(float a_delta)
     }
 
     NiAVObject* const scene = Get3D2();
-    Sync3DWithReference(rotate, !stopped, nullptr);
+    Sync3DWithReference(rotate, !justFired, nullptr);
     if (scene) {
         scene->RecalculateWorldTransform();
     }

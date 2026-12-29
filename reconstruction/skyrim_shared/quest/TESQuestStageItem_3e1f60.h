@@ -8,13 +8,11 @@
 // Slot01, Slot02, Slot03, Slot04, a_size: GUESS(low); as in the merged bsscript/ConcreteEventCallbackFactory_3a5e40.h
 // StageItemFinishedCallback::formID, StageItemFinishedCallback::stage, StageItemFinishedCallback::item, unk17: GUESS(low); as in the merged unmapped/support/StageItemFinishedCallback_3e1120.h
 // TESQuestStage, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, TESQuestStage::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged TESQuestStage_3e19b0.h
-// ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, packageDataList, ConditionCheckParams::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/TESIdleForm_3ba2c0.h
+// ConditionCheckParams: from skyrim_shared/conditions/ConditionCheckParams_4a6660.h, labelled there
 // TESQuestStageEvent, TESQuestStageItemDoneEvent: from TESQuest_3d3b20.h, labelled there
 // TESQuestStageEvent::finishedCallback, TESQuestStageEvent::formID, TESQuestStageEvent::stage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/SkyrimVM_9de4c0.h
 // TESQuestStageEvent::fragment: GUESS(low); as in the merged bsscript/SkyrimVM_9de4c0.h
 // TESQuestStageItemDoneEvent::formID, TESQuestStageItemDoneEvent::stage, TESQuestStageItemDoneEvent::item, unk03: GUESS(low)
-// scopeActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); pScopeActor there; as in the merged skyrim_shared/conditions/TESConditionItem_4a7b10.h
-// a_subject, a_target, a_owner: GUESS(low); the parameters of the constructor in the merged TESIdleForm_3ba2c0.h
 // a_questID, a_stage, a_item, a_callback, holder, event: GUESS(low)
 #pragma once
 
@@ -22,27 +20,12 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "skyrim_shared/conditions/ConditionCheckParams_4a6660.h"
 #include "skyrim_shared/quest/TESQuestStageItem_3e1aa0.h"
 #include "skyrim_shared/quest/TESQuest_3d3b20.h"
 
 class BGSStoryEvent;
 class BSStorage;
-
-// What a condition is evaluated against. The merged TESIdleForm_3ba2c0.h and TESPackage_49d800.h declare it too, but
-// their other classes clash with those of TESQuest_3d3b20.h.
-struct ConditionCheckParams
-{
-    ConditionCheckParams(TESObjectREFR* a_subject, TESObjectREFR* a_target, TESForm* a_owner);  // external: 0x4a6660
-
-    TESObjectREFR*       actionRef;        // 00
-    TESObjectREFR*       targetRef;        // 08
-    TESQuest*            quest;            // 10
-    const BGSStoryEvent* questStartEvent;  // 18
-    Actor*               scopeActor;       // 20
-    bool                 unk28;            // 28
-    void*                packageDataList;  // 30
-};
-static_assert(sizeof(ConditionCheckParams) == 0x38, "ConditionCheckParams size");
 
 // The number and the flags of a stage.
 struct QUEST_STAGE_DATA
