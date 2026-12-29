@@ -2,10 +2,8 @@
 // Code origin: written from the pinned image listing, except Objecta69f30::Find, which has the body of the merged unmapped/support/NodeFinder_a6b3e0.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
-// IsSameContent, GetFirstParent, Finda76d00, FindByName, Functiona76bb0, a_key, a_record, a_records, a_text, a_flag, record: GUESS(low)
-// Finda76d00: the merged bscore/FreeFunction_a76d00.h has the body, with a key and an entry of its own
-// FindByName: the merged unmapped/support/Ownera76ee0_a76ee0.h has the body as Finda76ee0, with entries of its own
-// Functiona76bb0: the merged unmapped/support/NodeRemover_a6b4e0.h declares it for its own view of the record
+// IsSameContent, GetFirstParent, a_key, a_record, a_records, a_text, a_flag, record: GUESS(low)
+// Finda76d00, FindByName, Functiona76bb0: GUESS(low); the merged bscore/FreeFunction_a76d00.h and unmapped/support/Ownera76ee0_a76ee0.h have the first two, unmapped/support/NodeRemover_a6b4e0.h the third, each with a record and a list of its own
 // ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, ContentRecord_a75d30, BSPlatform::BSContentId, BSPlatform::TextPair, BSPlatform::TextPairKey, operator==, DestructItems, MoveItems, QItems, QSize, iSize, a_id, a_index, a_other, entries, first, others, records, size, text, unk00, unk08, unk30: from the included headers, labelled there
 // Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp
 #pragma once

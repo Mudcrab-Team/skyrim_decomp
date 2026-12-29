@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
+// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the names Unk_2E and Unk_2F are CommonLibSSE-NG's (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -90,6 +90,8 @@ struct hkBallAndSocketConstraintCinfo : hkConstraintCinfo
 };
 
 // The wrapper of a Havok constraint.
+// RULE-EXCEPTION: R1, bhkConstraint of bhkRigidBody.h has no constructor that takes settings, which bhkBallAndSocketConstraint needs because it
+// builds before it counts, and no Unk_2E of its own for the constructors to call.
 class bhkConstraint_109cec0 : public bhkSerializable
 {
 public:
@@ -219,8 +221,10 @@ public:
 };
 static_assert(sizeof(bhkCapsuleShape) == 0x28, "bhkCapsuleShape size");
 
-// One owner of an object. The NiPointer behind bhkRigidBody.h stores a copied pointer once; the copies made here set the pointer and then
-// attach it, which sets it again.
+// One owner of an object.
+// RULE-EXCEPTION: R1, NiPointer of unmapped/support/NiPointer.h, which bhkRigidBody.h includes, stores a copied pointer once.
+// AttachedReference of bscore/CountedReference.h stores it twice, as this class does, but it has no constructor that takes an object and no
+// destructor.
 template <class T>
 class ObjectReference_109cec0
 {
@@ -257,8 +261,10 @@ public:
 };
 
 // The block that holds the elements of an array. This class and the next two are the engine's array, reduced to what a list of references
-// needs. The merged header of the growth function at 0xce0a20 has all of it, but under names that a header behind bhkRigidBody.h uses for
-// partial classes, so the two cannot be included together.
+// needs.
+// RULE-EXCEPTION: R1, bscore/BSTArray_ce0a20.h has the engine's array in full, but bhkRigidBody.h includes bscore/BSTArray.h, which defines
+// BSTArrayHeapAllocator, BSTArrayBase and BSTArray too, so the two cannot be included together. The classes of BSTArray.h have no
+// constructors, no InitialReserve and no AddUninitialized, and they free the block without destroying the elements.
 class ArrayStorage_109cec0
 {
 public:
@@ -267,6 +273,7 @@ public:
 
     void Free();  // callee at 0xce0ed0
 
+    // The start of the block, or null.
     void* QBuffer() const { return data; }
 
     // How many elements fit.
@@ -287,6 +294,7 @@ public:
     ArrayCount_109cec0();   // callee at 0xce0970
     ~ArrayCount_109cec0();  // callee at 0xce0ca0
 
+    // How many elements there are.
     std::uint32_t QSize() const { return size; }
 
     // Makes the first room of a new array.
@@ -319,8 +327,10 @@ public:
         }
     }
 
+    // The first element, or null.
     Element* QItems() const { return static_cast<Element*>(QBuffer()); }
 
+    // The object at an index, which is not checked.
     T* operator[](std::uint32_t a_index) const { return QItems()[a_index].object; }
 
     // Appends a reference to the object; without memory the list stays as it is.
@@ -364,6 +374,7 @@ class bhkRagdollTemplateData : public NiObject
 public:
     void Function109cec0(NiAVObject* a_object, float a_scale);  // compared: 0x109cec0
 
+    // The settings and the kind of the constraint at an index.
     hkConstraintCinfo* GetInfo(std::uint32_t a_index) const { return static_cast<hkConstraintCinfo**>(infos.data)[a_index]; }
     ConstraintKind     GetKind(std::uint32_t a_index) const { return static_cast<ConstraintKind*>(kinds.data)[a_index]; }
 

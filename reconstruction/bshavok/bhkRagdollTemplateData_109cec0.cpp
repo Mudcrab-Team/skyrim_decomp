@@ -1,32 +1,22 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bshavok/bhkRagdollTemplateData_109cec0.h, bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h and bscore/AutoMemContext.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
+// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bshavok/bhkRagdollTemplateData_109cec0.h, bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/NiAVObject_1054670.h, bshavok/bhkBoxShape_2f7b70.h and bscore/AutoMemContext.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the included header takes two names from CommonLibSSE-NG (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x109cec0 bhkRagdollTemplateData::Function109cec0
 // CI hash: 0x109cec0 ?Function109cec0@bhkRagdollTemplateData@@QEAAXPEAVNiAVObject@@M@Z
-// SetBodyMass, SetFriction, SetRestitution, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
-// a_body, a_mass, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object: GUESS(low)
-// motion, havokBody, collidable, shape, world, copy, context, collision, body, current, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning, data: GUESS(low)
-// AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMotion, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, GetStoredMotion, SetMass, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint_109cec0, ConstraintKind: from the included headers, labelled there
+// SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there
+// SetFriction, SetRestitution, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
+// a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object: GUESS(low)
+// havokBody, collidable, world, copy, context, collision, body, current, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning, data: GUESS(low)
+// AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint_109cec0, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
 #include "bhkRagdollTemplateData_109cec0.h"
 
 #include <cmath>
 
 #include "../bscore/AutoMemContext.h"
-
-// Gives the moving body, or the one that waits for its motion, this mass.
-inline void SetBodyMass(bhkRigidBody& a_body, float a_mass)
-{
-    hkpMotion* const    motion = a_body.GetHavokBody()->GetStoredMotion();
-    hkpRigidBody* const havokBody = a_body.GetHavokBody();
-    if (motion) {
-        motion->SetMass(a_mass);
-    } else if (havokBody) {
-        havokBody->SetMass(a_mass);
-    }
-}
+#include "NiAVObject_1054670.h"
 
 // Sets how much a surface rubs.
 inline void SetFriction(hkpMaterial& a_material, float a_friction) { a_material.friction = a_friction; }
@@ -49,8 +39,8 @@ inline bhkWorld* GetGameWorld(bhkRigidBody& a_body)
     return world ? world->userData : nullptr;
 }
 
-// Builds a constraint of one kind into a_built, which stays null for a kind that is not known. The Havok data of the settings is scaled
-// first; afterwards the settings own a copy of the scaled data.
+// Builds a constraint of one kind into a_built. The Havok data of the settings is scaled for that and scaled back at the end. Unless the scale
+// is about zero, the settings get a copy of the scaled data in place of it; without memory for the copy they keep the first data.
 template <class Settings, class Wrapper>
 inline void BuildScaled(bhkConstraint_109cec0*& a_built, hkConstraintCinfo& a_info, hkpConstraintData* a_data, float a_scale, NiCloningProcess& a_cloning)
 {
@@ -62,7 +52,8 @@ inline void BuildScaled(bhkConstraint_109cec0*& a_built, hkConstraintCinfo& a_in
             copy->removeReference();
         }
     }
-    // NOTE: original: the scale is taken back from the first data, which the new constraint was built from, not from the copy.
+    // NOTE: original takes the scale back from the first data, which the new constraint was built from, not from the copy.
+    // BUG: original does not keep a scale of zero out of this division, although it asks above whether the scale is about zero.
     Settings::ApplyScale(1.0f / a_scale, a_data);
 }
 
@@ -81,12 +72,13 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
     }
 
     hkpRigidBody* const havokBody = body->GetHavokBody();
-    SetBodyMass(*body, mass);
+    SetBodyMass(body, mass);
     hkpRigidBody* const current = body->GetHavokBody();
     hkpMaterial&        surface = current->material;
     SetFriction(surface, friction);
     SetRestitution(surface, restitution);
 
+    // NOTE: original does not test the old shape, although GetCapsule can give null; guess: every body of a ragdoll has a capsule.
     bhkCapsuleShape* const oldShape = GetCapsule(current);
     oldShape->unk20 = material;
     bhkCapsuleShape* const shape = new bhkCapsuleShape(oldShape->GetFirst(), oldShape->GetSecond(), a_scale * radius);
@@ -99,6 +91,7 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
     ReferenceArray_109cec0<bhkConstraint_109cec0> added(body->constraints.size);
     for (std::uint32_t i = 0; i < infos.size; ++i) {
         if (bhkConstraint* const constraint = body->constraints[i].get()) {
+            // NOTE: original does not use created, which Unk_2F fills in.
             bool                           created;
             const hkConstraintCinfo* const old = static_cast<hkConstraintCinfo*>(constraint->Unk_2F(created));
             hkConstraintCinfo* const       info = GetInfo(i);
@@ -108,6 +101,7 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
             bhkConstraint_109cec0*   built = nullptr;
             NiCloningProcess         cloning;
             hkpConstraintData* const data = info->createdData;
+            // NOTE: original has no case for another kind, and the loops below would use the null that stays then; a template has these five.
             switch (GetKind(i)) {
             case ConstraintKind::kMalleable:
                 BuildScaled<hkMalleableConstraintCinfo, bhkMalleableConstraint>(built, *info, data, a_scale, cloning);
