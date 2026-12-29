@@ -171,6 +171,11 @@ class MatchRowTest(unittest.TestCase):
         self.assertIn(('R13', 'pad-virtual', 11), found)
         self.assertEqual(len([f for f in found if f[1] == 'padding-member']), 2)
 
+    def test_a_padding_virtual_spelled_through_an_upper_case_macro(self):
+        found = rules.refusals('reconstruction/area/Widget.h',
+                               '#define VIRTUAL virtual\nclass Base { VIRTUAL void Pad00(); };\n')
+        self.assertTrue(any('R13 pad-virtual' in row for row in found), found)
+
     def test_assembly(self):
         self.assertFinds('R18 assembly', in_function('    __as' 'm { nop }'))
         self.assertClean('R18 assembly', in_function('    int basement = 1;'))

@@ -476,7 +476,7 @@ def fake_code_rows(unit):
     if ('as' 'm') in code or ('__em' 'it') in code:
         for m in ASSEMBLY.finditer(code):
             unit.add(m.start(), 'R18', 'assembly', 'assembly is not source')
-    if 'virtual' in code:
+    if 'virtual' in code.lower():
         for m in PAD_VIRTUAL.finditer(code):
             unit.add(m.start(), 'R13', 'pad-virtual', 'a virtual named as padding; declare the real slot')
 
