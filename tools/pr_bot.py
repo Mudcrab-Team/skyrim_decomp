@@ -8569,6 +8569,10 @@ class Bot:
         removed = state.once('removed', lambda: self.removed_accepted(units, files, everything))
         decision = decide(everything, host1, host2, verdict, leak=leak, companions=extra, stale=stale,
                           leak_evidence=evidence_kinds, refused=set(refused))
+        # With no review run, only untouched accepted functions can be `matched`. Recording those again must not
+        # merge a PR whose own functions failed; there is no review file to land it with either.
+        if not passed and any(v.startswith('fail:') for v in decision['verdicts'].values()):
+            decision['merge'] = False
         if author_must_merge and all(r in behind for r, v in decision['verdicts'].items() if v == 'fail:precheck'):
             decision['author_must_merge'] = True
         self.offer_small_fix(pr, state, decision, check_units, {
