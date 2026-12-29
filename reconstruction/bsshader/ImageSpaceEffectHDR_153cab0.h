@@ -1,0 +1,45 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers). Also the declarations of bsshader/ImageSpaceEffectDepthOfField_1550d20.h and bsshader/ImageSpaceEffectRefraction_15655b0.h, labelled there.
+// Code origin: written from the pinned image listing; the classes come from the included headers, the shape of Setup follows bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ImageSpaceEffect, ImageSpaceShaderParam, ImageSpaceManager, BSImagespaceShader, NiTPrimitiveArray, operator new: from the included headers, labelled there
+// ImageSpaceEffectHDR: STANDIN EXE_RTTI; its virtual table holds the compared Setup in slot 2
+// Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kTonemapShader, kTonemapFadeShader, kHDRDownSample16Lum, kHDRDownSample4RGB2Lum, kHDRDownSample16LightAdapt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kHDRDownSample4, kPass2, kPass3, kPass4, kDepthOfFieldConstant, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
+// g_hdrParams20d7450, kHDRConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, param, shader: GUESS(low)
+#pragma once
+
+#include <cstdint>
+
+#include "ImageSpaceEffectDepthOfField_1550d20.h"
+
+// noinline: own body at 0x150b8f0; the image calls it out of line
+// unmapped/support/FreeFunction_150b8f0.cpp compares that body as a free function.
+template <>
+void NiTPrimitiveArray<ImageSpaceTexture*>::SetSize(std::uint32_t a_newSize);  // callee at 0x150b8f0
+
+// The starting values of the last two down sample passes, sixteen pixel shader constants of four floats each.
+extern float g_hdrParams20d7450[64];
+
+// Further places of ImageSpaceManager::effects that this effect draws with.
+constexpr std::uint32_t kTonemapShader = 55;
+constexpr std::uint32_t kTonemapFadeShader = 56;
+constexpr std::uint32_t kHDRDownSample16Lum = 59;
+constexpr std::uint32_t kHDRDownSample4RGB2Lum = 60;
+constexpr std::uint32_t kHDRDownSample16LightAdapt = 64;
+
+// The number of passes and of textures, the passes that are not named in the included header, and the first pixel
+// constant of the last parameters.
+constexpr std::uint32_t kHDRPassCount = 9;
+constexpr std::uint32_t kHDRTextureCount = 3;
+constexpr std::uint32_t kPass5 = 5;
+constexpr std::uint32_t kPass6 = 6;
+constexpr std::uint32_t kPass8 = 8;
+constexpr std::int32_t kHDRConstant = 4;
+
+// The high dynamic range effect of the image space.
+class ImageSpaceEffectHDR : public ImageSpaceEffect
+{
+public:
+    void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param) override;  // compared: 0x153cab0
+};
