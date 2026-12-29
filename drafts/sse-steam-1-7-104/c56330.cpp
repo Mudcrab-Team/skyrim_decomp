@@ -1,4 +1,4 @@
-// Near miss: 31.09% | control-flow
+// Near miss: 31.09% | register-schedule
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpMeshShapeSubpart_c55ff0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0

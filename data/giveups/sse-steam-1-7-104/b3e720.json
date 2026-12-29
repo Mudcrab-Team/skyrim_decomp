@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 496 byte target",
-        "Ran automated clean AST schedule search reaching 45.97 percent exact bytes and 67.54 percent shape"
+        "Reconstructed ray-triangle intersection returning barycentric parameters and optional face normal",
+        "Matched zero general register renames at 476 versus 496 bytes"
       ],
-      "still_differs": "Exact byte match reaches 45.97 percent with 67.54 percent aligned shape and 54 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 20 bytes shorter than the 496-byte target with unwind mismatch and different early-reject branch ordering for barycentric bounds",
+      "suspected_cause": "Determinant sign handling and optional normal output check differ from the original Havok triangle intersector",
       "best_similarity": 45.97,
       "similarity_basis": "exact byte match (67.54 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

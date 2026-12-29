@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 635 byte target",
-        "Ran automated clean AST schedule search reaching 31.81 percent exact bytes and 69.61 percent shape"
+        "Reconstructed spline compressed animation individual transform track sampler reusing shared animation headers",
+        "Matched core frame-time quantization and block lookup at 674 versus 635 bytes"
       ],
-      "still_differs": "Exact byte match reaches 31.81 percent with 69.61 percent aligned shape and 83 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 39 bytes larger than the 635-byte target with unwind mismatch, five general register renames, and extra track-mask decode steps",
+      "suspected_cause": "Per-track translation, rotation, and scale bitmask unpacking and default-value fallback branches differ from target",
       "best_similarity": 31.81,
       "similarity_basis": "exact byte match (69.61 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

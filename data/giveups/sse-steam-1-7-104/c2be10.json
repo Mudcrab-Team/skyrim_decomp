@@ -20,11 +20,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 212 byte target",
-        "Ran automated clean AST schedule search reaching 26.42 percent exact bytes and 38.21 percent shape"
+        "Reconstructed tagfile serialization option dispatch to the XML and binary writers",
+        "Verified clean compilation against existing Havok serializer types at 175 versus 212 bytes"
       ],
-      "still_differs": "Exact byte match reaches 26.42 percent with 38.21 percent aligned shape and 58 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 37 bytes shorter than the 212-byte target with unwind mismatch and missing redundant option-flag setup observed in prior notes",
+      "suspected_cause": "Option structure initialization and writer selection branch layout differ from the original Havok utility",
       "best_similarity": 26.42,
       "similarity_basis": "exact byte match (38.21 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

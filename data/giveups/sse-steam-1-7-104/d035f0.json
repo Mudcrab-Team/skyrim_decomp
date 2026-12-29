@@ -6,11 +6,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 395 byte target",
-        "Ran automated clean AST schedule search reaching 36.20 percent exact bytes and 84.81 percent shape"
+        "Reconstructed Scaleform 2D matrix rectangle-corner enclosing transform under the VS 2017 no-exception recipe",
+        "Reached 84.81 percent aligned shape at 393 versus 395 bytes, testing member transform and min-max orderings"
       ],
-      "still_differs": "Exact byte match reaches 36.20 percent with 84.81 percent aligned shape and 24 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Candidate is 2 bytes shorter than the 395-byte target with unwind mismatch and six general register renames in the four-corner min-max comparisons",
+      "suspected_cause": "Corner transform evaluation order and min-max comparison branching differ from the Scaleform matrix method",
       "best_similarity": 36.2,
       "similarity_basis": "exact byte match (84.81 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 554 byte target",
-        "Ran automated clean AST schedule search reaching 74.19 percent exact bytes and 82.85 percent shape"
+        "Reconstructed segment-to-segment closest distance and clamped parameter solver under the fast floating-point recipe",
+        "Matched unwind metadata and zero general register renames at 532 versus 554 bytes"
       ],
-      "still_differs": "Exact byte match reaches 74.19 percent with 82.85 percent aligned shape and 42 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 22 bytes shorter than the 554-byte target with divergent clamping branches for parallel and boundary segment pairs",
+      "suspected_cause": "Clamped segment parameter branch structure and denominator-near-zero fallback differ from the target solver",
       "best_similarity": 74.19,
       "similarity_basis": "exact byte match (82.85 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

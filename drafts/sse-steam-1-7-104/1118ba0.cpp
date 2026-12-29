@@ -1,4 +1,4 @@
-// Near miss: 79.25% | register-schedule
+// Near miss: 79.25% | control-flow
 // Source exposure: mixed (the pinned image listing; through hkpMoppNode_1118b10.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

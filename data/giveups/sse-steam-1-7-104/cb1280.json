@@ -4,13 +4,13 @@
   "rva": "0xcb1280",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 991 byte target",
-        "Ran automated clean AST schedule search reaching 79.11 percent exact bytes and 94.05 percent shape"
+        "Reconstructed four-wide 48-bit quaternion packing kernel under the Havok no-exception recipe",
+        "Reached 94.05 percent aligned shape and 79.11 percent exact bytes across 991 bytes"
       ],
-      "still_differs": "Exact byte match reaches 79.11 percent with 94.05 percent aligned shape and 33 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Vector lane permutation and bit-packing tail diverge in register coloring and sign-normalization scheduling",
+      "suspected_cause": "Largest-component selection mask and 15-bit integer quantization helper layout differ slightly from target",
       "best_similarity": 79.11,
       "similarity_basis": "exact byte match (94.05 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

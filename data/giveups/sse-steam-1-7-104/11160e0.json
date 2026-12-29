@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 365 byte target",
-        "Ran automated clean AST schedule search reaching 27.12 percent exact bytes and 80.82 percent shape"
+        "Reconstructed three-sphere circumscribing sphere solver reusing Havok vector helpers",
+        "Verified zero unresolved symbols and aligned the main collinear fallback path"
       ],
-      "still_differs": "Exact byte match reaches 27.12 percent with 80.82 percent aligned shape and 34 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 6 bytes shorter than the 365-byte target with unwind mismatch and eight general register renames across the edge-dot setup",
+      "suspected_cause": "Stack frame layout and collinear-pair selection branches differ in how intermediate edge lengths are ordered",
       "best_similarity": 27.12,
       "similarity_basis": "exact byte match (80.82 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 736 byte target",
-        "Ran automated clean AST schedule search reaching 52.45 percent exact bytes and 73.23 percent shape"
+        "Reconstructed simplex solver three-plane velocity intersection with sorted pair fallback",
+        "Reached 749 versus 736 bytes with 73.23 percent aligned shape under the fast floating-point recipe"
       ],
-      "still_differs": "Exact byte match reaches 52.45 percent with 73.23 percent aligned shape and 84 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 13 bytes larger than the 736-byte target with unwind mismatch, five general register renames, and extra spills in pair-fallback sorting",
+      "suspected_cause": "Three-plane determinant fallback and pairwise constraint sorting loop differ from the target implementation",
       "best_similarity": 52.45,
       "similarity_basis": "exact byte match (73.23 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

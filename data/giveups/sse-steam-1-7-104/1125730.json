@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 678 byte target",
-        "Ran automated clean AST schedule search reaching 48.38 percent exact bytes and 56.78 percent shape"
+        "Reconstructed pair linear cast command batch loop with fixed stack collectors under the fast floating-point recipe",
+        "Matched exact 678-byte size and zero general register renames across the command dispatch loop"
       ],
-      "still_differs": "Exact byte match reaches 48.38 percent with 56.78 percent aligned shape and 113 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Exact 678-byte size matches, but unwind metadata differs and collector initialization plus per-command branch structure diverge inside the loop",
+      "suspected_cause": "Stack collector setup, chained exception-table shrink-wrapping, and inner command filtering order differ from target",
       "best_similarity": 48.38,
       "similarity_basis": "exact byte match (56.78 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

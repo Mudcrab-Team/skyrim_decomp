@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 1006 byte target",
-        "Ran automated clean AST schedule search reaching 44.43 percent exact bytes and 71.07 percent shape"
+        "Reconstructed four-wide 48-bit quaternion unpacking kernel under the Havok no-exception recipe",
+        "Reached 71.07 percent aligned shape and 44.43 percent exact bytes across 1006 bytes"
       ],
-      "still_differs": "Exact byte match reaches 44.43 percent with 71.07 percent aligned shape and 127 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Four-lane bit extraction, largest-lane scatter, and fourth-component square-root reconstruction diverge in loop layout and spills",
+      "suspected_cause": "Unpacked lane reconstruction helpers and integer-to-float conversion schedule differ from target",
       "best_similarity": 44.43,
       "similarity_basis": "exact byte match (71.07 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

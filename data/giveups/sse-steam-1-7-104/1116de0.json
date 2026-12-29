@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 467 byte target",
-        "Ran automated clean AST schedule search reaching 77.52 percent exact bytes and 81.80 percent shape"
+        "Reconstructed cached MOPP primitive extent copy and min-max reduction loop",
+        "Matched exact 467-byte function size, unwind metadata, and zero general register renames"
       ],
-      "still_differs": "Exact byte match reaches 77.52 percent with 81.80 percent aligned shape and 42 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Exact 467-byte size and unwind metadata match, while inner loop indexing and vector min-max reduction order diverge in the tail",
+      "suspected_cause": "Unrolled extent reduction and direction-offset addressing order differ in the cached primitive loop",
       "best_similarity": 77.52,
       "similarity_basis": "exact byte match (81.80 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

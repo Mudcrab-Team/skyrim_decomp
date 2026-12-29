@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 747 byte target",
-        "Ran automated clean AST schedule search reaching 27.18 percent exact bytes and 55.15 percent shape"
+        "Reconstructed two-pass 16-bit radix sort with four-way unrolled histogram and prefetch hints",
+        "Reached 719 versus 747 bytes under the Update 1 Havok compiler recipe"
       ],
-      "still_differs": "Exact byte match reaches 27.18 percent with 55.15 percent aligned shape and 125 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 28 bytes shorter than the 747-byte target with unwind mismatch and three general register renames across the histogram and scatter passes",
+      "suspected_cause": "Four-way unrolled pointer stepping, tail-count handling, and prefetch offset expressions differ from target",
       "best_similarity": 27.18,
       "similarity_basis": "exact byte match (55.15 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

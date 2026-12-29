@@ -4,13 +4,13 @@
   "rva": "0x1118ba0",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 318 byte target",
-        "Ran automated clean AST schedule search reaching 79.25 percent exact bytes and 88.99 percent shape"
+        "Reconstructed MOPP node plane-gather and maximum signed distance scan",
+        "Removed redundant outer count guard and tested ternary versus branch max updates to reach 317 of 318 bytes"
       ],
-      "still_differs": "Exact byte match reaches 79.25 percent with 88.99 percent aligned shape and 13 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Candidate is 1 byte shorter than the 318-byte target because the compiler emits a branchless scalar max instead of a conditional branch update",
+      "suspected_cause": "Conditional comparison idiom or NaN-preserving branch phrasing is needed to inhibit scalar max folding in the inner distance loop",
       "best_similarity": 79.25,
       "similarity_basis": "exact byte match (88.99 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

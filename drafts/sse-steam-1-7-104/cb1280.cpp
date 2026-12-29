@@ -1,4 +1,4 @@
-// Near miss: 79.11% | control-flow
+// Near miss: 79.11% | register-schedule
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0

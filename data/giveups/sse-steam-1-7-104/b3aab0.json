@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 893 byte target",
-        "Ran automated clean AST schedule search reaching 56.55 percent exact bytes and 77.16 percent shape"
+        "Reconstructed four-ray structure-of-arrays sphere bundle ray cast under the Havok no-exception recipe",
+        "Matched core quadratic discriminant math with two general register renames at 928 versus 893 bytes"
       ],
-      "still_differs": "Exact byte match reaches 56.55 percent with 77.16 percent aligned shape and 97 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 35 bytes larger than the 893-byte target with unwind mismatch and extra spills in the four-lane hit-mask and normal writeback",
+      "suspected_cause": "Structure-of-arrays transpose helper boundaries and early-miss mask check layout differ from target",
       "best_similarity": 56.55,
       "similarity_basis": "exact byte match (77.16 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

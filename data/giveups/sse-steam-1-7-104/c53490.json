@@ -4,13 +4,13 @@
   "rva": "0xc53490",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 377 byte target",
-        "Ran automated clean AST schedule search reaching 65.25 percent exact bytes and 80.64 percent shape"
+        "Reconstructed 24-bit compressed quaternion unpacker under the Update 1 Havok compiler recipe",
+        "Matched unwind metadata and one general register rename at 374 versus 377 bytes"
       ],
-      "still_differs": "Exact byte match reaches 65.25 percent with 80.64 percent aligned shape and 44 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 3 bytes shorter than the 377-byte target with vector register coloring and component-scatter scheduling differences",
+      "suspected_cause": "Bitfield shift extraction and reconstructed-axis insertion order differ slightly from the target encoder",
       "best_similarity": 65.25,
       "similarity_basis": "exact byte match (80.64 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

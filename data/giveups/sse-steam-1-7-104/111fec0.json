@@ -6,11 +6,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 273 byte target",
-        "Ran automated clean AST schedule search reaching 76.56 percent exact bytes and 90.84 percent shape"
+        "Reconstructed three-plane intersection solver with determinant check under the Havok no-exception recipe",
+        "Matched zero general register renames and 90.84 percent aligned shape, testing plane negation orderings"
       ],
-      "still_differs": "Exact byte match reaches 76.56 percent with 90.84 percent aligned shape and 10 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Candidate is 4 bytes shorter than the 273-byte target with unwind mismatch and minor vector scheduling differences in plane negation",
+      "suspected_cause": "Stack-frame register save sequence and negated-plane temporary packing differ in the matrix-column setup",
       "best_similarity": 76.56,
       "similarity_basis": "exact byte match (90.84 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

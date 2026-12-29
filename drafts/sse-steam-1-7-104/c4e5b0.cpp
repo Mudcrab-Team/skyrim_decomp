@@ -1,4 +1,4 @@
-// Near miss: 61.39% | control-flow
+// Near miss: 61.39% | register-schedule
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through hkVector4.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -6,11 +6,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 368 byte target",
-        "Ran automated clean AST schedule search reaching 82.88 percent exact bytes and 88.86 percent shape"
+        "Reconstructed plane shape ray cast with monitor timer stream hooks under the Havok no-exception recipe",
+        "Matched exact 368-byte size and zero general register renames with 82.88 percent exact bytes"
       ],
-      "still_differs": "Exact byte match reaches 82.88 percent with 88.86 percent aligned shape and 20 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Exact 368-byte size matches, but unwind metadata differs and ray-plane denominator checks plus monitor timer writes schedule differently",
+      "suspected_cause": "Monitor stream macro expansion and ray-hit fraction bounds checks shift frame setup and branch placement",
       "best_similarity": 82.88,
       "similarity_basis": "exact byte match (88.86 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

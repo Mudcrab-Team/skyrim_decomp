@@ -6,11 +6,11 @@
     {
       "category": "control-flow",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 481 byte target",
-        "Ran automated clean AST schedule search reaching 28.69 percent exact bytes and 71.52 percent shape"
+        "Reconstructed triangle three-edge plane clipping under the fast floating-point Havok recipe",
+        "Matched main edge-intersection computation with four general register renames"
       ],
-      "still_differs": "Exact byte match reaches 28.69 percent with 71.52 percent aligned shape and 68 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 24 bytes shorter than the 481-byte target with unwind mismatch and missing edge-classification branch duplication",
+      "suspected_cause": "Triangle edge clipping loop unrolling or per-edge sign-test structure differs from the target build",
       "best_similarity": 28.69,
       "similarity_basis": "exact byte match (71.52 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

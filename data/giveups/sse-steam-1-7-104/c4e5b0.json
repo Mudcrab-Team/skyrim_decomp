@@ -4,13 +4,13 @@
   "rva": "0xc4e5b0",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 474 byte target",
-        "Ran automated clean AST schedule search reaching 61.39 percent exact bytes and 88.82 percent shape"
+        "Reconstructed cubic B-spline vector interpolation from four control points and six knot values",
+        "Reached 88.82 percent aligned shape and 61.39 percent exact bytes at 478 versus 474 bytes"
       ],
-      "still_differs": "Exact byte match reaches 61.39 percent with 88.82 percent aligned shape and 26 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 4 bytes larger than the 474-byte target with unwind mismatch and three general register renames in the Cox-de Boor basis weights",
+      "suspected_cause": "Knot difference reciprocal ordering and basis-weight combination schedule differ slightly from target",
       "best_similarity": 61.39,
       "similarity_basis": "exact byte match (88.82 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

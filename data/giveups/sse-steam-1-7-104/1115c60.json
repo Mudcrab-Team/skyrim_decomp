@@ -4,13 +4,13 @@
   "rva": "0x1115c60",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 557 byte target",
-        "Ran automated clean AST schedule search reaching 45.96 percent exact bytes and 84.92 percent shape"
+        "Reconstructed strided triangle vertex projection onto the orthonormal basis under the Havok no-exception recipe",
+        "Matched function unwind metadata and loop structure across the three basis axes"
       ],
-      "still_differs": "Exact byte match reaches 45.96 percent with 84.92 percent aligned shape and 49 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 17 bytes larger than the 557-byte target with two general register renames and extra temporary spills in the strided projection loop",
+      "suspected_cause": "Pointer stride stepping and min-max accumulation order inside the inner vertex loop increase register pressure",
       "best_similarity": 45.96,
       "similarity_basis": "exact byte match (84.92 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

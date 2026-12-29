@@ -22,11 +22,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 272 byte target",
-        "Ran automated clean AST schedule search reaching 32.35 percent exact bytes and 91.54 percent shape"
+        "Reconstructed plane shape sphere cast forwarding hits to the collector under the Havok no-exception recipe",
+        "Matched unwind metadata and 91.54 percent aligned shape at 274 versus 272 bytes"
       ],
-      "still_differs": "Exact byte match reaches 32.35 percent with 91.54 percent aligned shape and 13 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Candidate is 2 bytes larger than the 272-byte target with four general register renames in the sphere-plane distance projection",
+      "suspected_cause": "Argument forwarding and dot-product temporary ordering shift register allocation and add one extra vector copy",
       "best_similarity": 32.35,
       "similarity_basis": "exact byte match (91.54 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

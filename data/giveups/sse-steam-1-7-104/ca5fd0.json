@@ -4,13 +4,13 @@
   "rva": "0xca5fd0",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 1097 byte target",
-        "Ran automated clean AST schedule search reaching 73.66 percent exact bytes and 93.80 percent shape"
+        "Reconstructed four-wide batched inverse-transform multiplication with symmetric vector helper signatures",
+        "Reached 93.80 percent aligned shape and 73.66 percent exact bytes at 1105 versus 1097 bytes"
       ],
-      "still_differs": "Exact byte match reaches 73.66 percent with 93.80 percent aligned shape and 38 structural diffs",
-      "suspected_cause": "Control-flow structure, helper inlining boundaries, or intermediate type layout still differ from the target",
+      "still_differs": "Candidate is 8 bytes larger than the 1097-byte target with unwind mismatch and two general register renames in the transposed inverse-rotation step",
+      "suspected_cause": "Helper parameter passing and quaternion-conjugate rotation ordering differ slightly from the target batch kernel",
       "best_similarity": 73.66,
       "similarity_basis": "exact byte match (93.80 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",

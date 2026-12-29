@@ -6,11 +6,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Drafted clean reconstruction reusing matched sibling headers and recipe for 209 byte target",
-        "Ran automated clean AST schedule search reaching 29.19 percent exact bytes and 89.95 percent shape"
+        "Reconstructed default animated reference frame translation and yaw sampler under the fast floating-point recipe",
+        "Matched unwind metadata and 89.95 percent aligned shape at 211 versus 209 bytes"
       ],
-      "still_differs": "Exact byte match reaches 29.19 percent with 89.95 percent aligned shape and 13 structural diffs",
-      "suspected_cause": "Remaining differences are mainly register allocation coloring, temporary lifetimes, and minor expression ordering",
+      "still_differs": "Candidate is 2 bytes larger than the 209-byte target with four general register renames and one extra vector move in the time-clamping tail",
+      "suspected_cause": "Time-clamp branch structure and reference-frame array indexing shift memory-operand folding and register lifetime",
       "best_similarity": 29.19,
       "similarity_basis": "exact byte match (89.95 percent aligned shape)",
       "model": "gemini-4-neon-xhigh",
