@@ -59,6 +59,7 @@ class OldBlocka6f1c0
 {
 public:
     explicit OldBlocka6f1c0(void* a_block) : block(a_block) {}
+    // Gives the block back.
     ~OldBlocka6f1c0() { FreeBlocka6f1c0(block); }
 
 private:
@@ -116,6 +117,7 @@ class Texta6f1c0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:
     explicit Texta6f1c0(const char* a_text) { Set(a_text); }
+    // Gives the characters back.
     ~Texta6f1c0()
     {
         if (pString) {
