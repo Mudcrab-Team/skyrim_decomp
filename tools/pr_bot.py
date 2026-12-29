@@ -79,6 +79,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
+import claim_ledger  # noqa: E402
 import claims as batch_claims  # noqa: E402
 import compiler_install  # noqa: E402
 import bot_awake  # noqa: E402
@@ -764,6 +765,7 @@ def claim_first_hold_text(problems):
             f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work), then '
             'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
             f'own claim, and a claim opened after the PR (or just before a multi-function PR) does not count.\n\n{lines}\n\n'
+            'Your claims are on your claim ledger, the issue `claim-ledger: <your login>`, or on older `claim:` issues. '
             'If the claim exists and qualifies, add the `Claim:` line to the description and this re-checks. '
             'Otherwise close this PR, claim, do the work, and open a new one.')
 
@@ -5124,18 +5126,28 @@ class Bot:
                 try:
                     # Read fresh: an author who completes the claim after a hold leaves the PR itself unchanged.
                     issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+                    if batch_claims.is_ledger(issue):
+                        issue['ledger'] = claim_ledger.read_claim(
+                            lambda path: self.gh_json('api', path), REPOSITORY, issue,
+                            trusted=lambda comment: pr_claims.login(comment.get('user')) in self.maintainers)['ledger']
+                        issues[linked] = issue
+                        continue
+                    if (issue.get('title') or '').startswith(claim_ledger.TITLE):
+                        continue  # a new ledger the bot has not taken in yet; not the author's fault
                     # The timeline carries takeovers: a range someone else took over is no longer the author's.
                     batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
-                except (Stop, RuntimeError):
+                except (Stop, RuntimeError, ValueError):
                     continue  # reported as unreadable by prior_claim_problems
                 issues[linked] = issue
         entries = None if effective_functions else held['entries']
 
         author = (raw.get('user') or {}).get('login')
         taken = []
-        if any(issue.get('state') == 'closed' for issue in issues.values()):
-            # A closed claim no longer keeps others off its functions (an idle draft holds nothing).
-            wanted = batch_claims.ClaimIntervals(held['entries'] if rvas is None else [(r, r + 1) for r in rvas])
+        wanted = batch_claims.ClaimIntervals(held['entries'] if rvas is None else [(r, r + 1) for r in rvas])
+        if any(issue.get('state') == 'closed' if issue.get('ledger') is None else
+               any(state not in claim_ledger.HOLDING and int(rva, 16) in wanted
+                   for rva, (state, _claimed, _expires) in issue['ledger'].items()) for issue in issues.values()):
+            # A closed claim, or a function whose clock ran out, no longer keeps others off (an idle draft holds nothing).
             me = (author or '').casefold()
 
             def rival(claim):
@@ -5143,7 +5155,7 @@ class Bot:
                 return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
             try:
                 # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
-                others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
+                others = [c for c in self.github_issues().open_claims(with_activity=rival, ledgers=True) if rival(c)]
             except Stop:
                 raise
             except RuntimeError as exc:
@@ -9816,7 +9828,6 @@ class Bot:
 
     def sync_claim_ledgers(self):
         """One pass over the claim ledgers (tools/claim_ledger.py). Returns its report."""
-        import claim_ledger
         build = json.loads((self.root / 'builds/target.json').read_text())['build_id']
         starts = set()
 

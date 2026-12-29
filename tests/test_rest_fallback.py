@@ -35,7 +35,7 @@ def user(login='worker', kind='User'):
 def issue(number, body='', created=WHEN):
     return dict(number=number, title='Claim', body=body, state='OPEN', url=f'https://example.invalid/{number}',
                 createdAt=created, updatedAt=created, author=user(), assignees=dict(nodes=[user('helper')]),
-                comments=dict(totalCount=1))
+                labels=dict(nodes=[dict(name='claim')]), comments=dict(totalCount=1))
 
 
 def pull(number, owner='worker', state='OPEN'):

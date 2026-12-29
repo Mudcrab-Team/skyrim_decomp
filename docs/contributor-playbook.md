@@ -10,7 +10,7 @@ as orders of magnitude.
 
 | Step | Cost | What keeps it low |
 | --- | --- | --- |
-| Claim issue | one GitHub issue and a refetch of the claim listing for every contributor | one issue per batch, never per function |
+| Claim | one request on your claim ledger and a refetch of the claim listing for every contributor | one request per batch, never per function |
 | Hand-matching | minutes to hours per function | hand-match one function per shape, produce the rest |
 | Self-review reading, new self-contained units | about 2 to 3 thousand tokens per function, usually one pass | prefer families that add new units |
 | Self-review reading, edits to units already on `main` | about 3 to 9 thousand tokens per function, often 3 or 4 passes | the reviewer judges the whole old unit, debt included |
@@ -83,7 +83,7 @@ choose family -> claim all candidates (one issue) -> hand-match one per shape
   after the claim. Choosing and probing a family can take an hour, and anyone can claim it meanwhile.
 - **Generate from the claim, not from your list.** `--skip-conflicts` silently leaves out what
   others hold. One batch translated its candidate list and then wrote someone else's function into
-  its own claim. Read the RVAs back from the claim issue.
+  its own claim. Read the RVAs back from your claim ledger.
 - **Fix the template, not the output.** When members fail, change the generator and regenerate;
   hand-edited output drifts from its siblings and the reviewer reads them as different shapes.
 - **Referents per address.** The CI hash masks call and data targets, so a generated unit can pass
@@ -331,7 +331,7 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   fix those functions in a follow-up PR if you wish; nothing requires it:
   `gh pr list --repo <owner>/<repo> --state merged --author @me --label unfixed-functions`.
   An hourly job removes the label once each of them is matched or your claim on it has lapsed or been released
-  ([claims](go.md#6-claim-the-whole-batch-first)). Keep the claim active while you work on them.
+  ([claims](go.md#6-claim-the-whole-batch-first)).
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
 - Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files
@@ -352,9 +352,9 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 | `claim ...; start ...` on one line | `start` ran after a failed claim | check the claim's exit code (`&&`), then start |
 | Working and submitting on `main` (`start --no-branch`) | local `main` diverged from upstream after the merge | a feature branch from current `main` first |
 | Pushing follow-ups to a PR under review | the PR merged mid-push; the follow-up needed its own PR | freeze the branch once it is in review |
-| Assuming merged PRs close their claims | claims left open after the merge | `./sr claim --trim <issue> --list shipped.txt` once the PR is open |
+| Assuming merged PRs close their claims | claims left open after the merge | `./sr release --list not-shipped.txt` once the PR is open (an old claim issue: `./sr claim --trim <issue> --list shipped.txt`) |
 | Probing before claiming | an hour of work on functions anyone could claim meanwhile | claim first |
-| Generating from the candidate list | another contributor's function in our PR | generate from the claim issue |
+| Generating from the candidate list | another contributor's function in our PR | generate from what your claim lists |
 | Pushing each fix round | a CI run and bot pass per round, reviews stale | one commit, push once |
 | Opening the PR before the self-review | the bot answered "self-review missing" at once | draft until the review is posted |
 | Reworking units inside a reviewed PR | a 30-unit re-review for 3 changed units | remove them, ship fixes next batch |

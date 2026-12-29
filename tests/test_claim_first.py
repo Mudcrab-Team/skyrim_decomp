@@ -100,6 +100,39 @@ class ClaimFirstTests(unittest.TestCase):
     def test_other_build_is_refused(self):
         self.assertIn('claims build', problems('Claim: #5', [issue(5, build='other')])[0])
 
+    def ledger(self, rows, login='alice'):
+        raw = dict(issue(5, login=login, title='claim-ledger: alice'), body='', labels=[dict(name='claim-ledger')])
+        when = lambda minutes: (PR_AT - timedelta(minutes=minutes)).isoformat()  # noqa: E731
+        raw['ledger'] = {f'0x{rva:x}': [state, when(age), when(age - 1440)] for rva, (state, age) in rows.items()}
+        return raw
+
+    def test_a_ledger_is_judged_per_function(self):
+        raw = self.ledger({0x1000: ('active', 60), 0x2000: ('active', 3), 0x3000: ('in_pr', 60), 0x4000: ('active', -5)})
+        self.assertEqual(problems('Claim: #5', [raw], rvas=(0x1000, 0x3000)), [])
+        self.assertEqual(problems('Claim: #5', [raw], rvas=(0x2000,)), [])  # one function needs no wait
+        found, = problems('Claim: #5', [raw], rvas=(0x1000, 0x2000))
+        self.assertIn('claimed too late: 0x2000. Each function must be claimed at least 15 min', found)
+        found, = problems('Claim: #5', [raw], rvas=(0x4000,))
+        self.assertIn('claimed too late: 0x4000', found)
+        # A PR without a claim, taken over into a ledger that was opened after it.
+        found, = problems('Claim: #5', [self.ledger({0x1000: ('in_pr', 0)})])
+        self.assertIn('claimed too late: 0x1000', found)
+        found, = problems('Claim: #5', [raw], rvas=(0x1000, 0x9000))
+        self.assertIn('not in the linked claim(s): 0x9000', found)
+
+    def test_a_ledger_of_someone_else_is_refused(self):
+        raw = self.ledger({0x1000: ('active', 60)}, login='bob')
+        self.assertIn('not your claim ledger', problems('Claim: #5', [raw])[0])
+        raw['assignees'] = [dict(login='alice')]
+        self.assertIn('not your claim ledger', problems('Claim: #5', [raw])[0])
+
+    def test_a_function_whose_clock_ran_out_counts_until_someone_else_claims_it(self):
+        raw = self.ledger({0x1000: ('cooldown', 1500)})
+        self.assertEqual(problems('Claim: #5', [raw]), [])
+        found = claims.prior_claim_problems([0x1000], BUILD, 'alice', 'Claim: #5', {5: raw}, opened_at=PR_AT.isoformat(),
+                                            taken=[(0x1000, 0x1001)])
+        self.assertIn('another contributor has claimed it since', found[0])
+
 
 class BotGateTests(unittest.TestCase):
     """Bot.claim_first_problems on a stub: the PR is read through the API, the claim issues one by one."""
@@ -119,6 +152,8 @@ class BotGateTests(unittest.TestCase):
             if '/timeline?' in path:
                 n = int(path.split('/issues/', 1)[1].split('/', 1)[0])
                 return (timelines or {}).get(n, []) if path.endswith('page=1') else []
+            if '/comments?' in path:
+                return issues[int(path.split('/issues/', 1)[1].split('/', 1)[0])]['said']
             n = int(path.rsplit('/', 1)[1])
             if n not in issues:
                 raise pr_bot.Stop('not found')
@@ -146,6 +181,23 @@ class BotGateTests(unittest.TestCase):
         old = {5: issue(5, rvas=(0x1000,), build=self.build())}
         found = self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, old, functions=[0x1000, 0x2000])
         self.assertTrue(found and '0x2000' in found[0])
+
+    def test_a_linked_ledger_is_read_from_the_comment_of_a_maintainer_only(self):
+        import claim_ledger
+        row = claim_ledger.Row((PR_AT - timedelta(hours=1)).isoformat(), (PR_AT + timedelta(days=9999)).isoformat())
+
+        def said(login, *rvas):
+            text = claim_ledger.render_ledger(claim_ledger.Ledger('alice', self.build(), {rva: row for rva in rvas}))
+            return dict(id=1, user=dict(login=login), author_association='MEMBER', body=text)
+        raw = dict(issue(5, title='claim-ledger: alice'), labels=[dict(name='claim-ledger')])
+
+        def gate(*comments, **changes):
+            return self.gate(claims.CLAIM_FIRST_FROM_PR, 'Claim: #5', {5: dict(raw, said=comments, **changes)},
+                             functions=[0x1000, 0x2000], maintainers={'keeper'})
+        self.assertEqual(gate(said('Keeper', 0x1000, 0x2000)), [])
+        self.assertIn('0x2000', gate(said('alice', 0x1000, 0x2000), said('keeper', 0x1000))[0])
+        self.assertIn(claims.UNREAD_CLAIM, gate(said('alice', 0x1000, 0x2000))[0])
+        self.assertIn(claims.UNREAD_CLAIM, gate(labels=[])[0])  # not taken in yet
 
     def test_title_rvas_are_not_the_pr_functions(self):
         found = self.gate(claims.CLAIM_FIRST_FROM_PR, 'Claim: #5', {5: issue(5, age_min=1, build=self.build())},

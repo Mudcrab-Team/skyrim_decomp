@@ -558,7 +558,7 @@ def update_issues(root, inv, gh=None):
 def fetch_claims(root, gh=None):
     import claims as claims_tool
     gh = gh or claims_tool.GitHub(root)
-    return [dict(number=c['number'], entries=c['entries']) for c in gh.open_claims()]
+    return [dict(number=c['number'], entries=c['entries']) for c in gh.open_claims(ledgers=True)]
 
 
 def main(argv=None):
