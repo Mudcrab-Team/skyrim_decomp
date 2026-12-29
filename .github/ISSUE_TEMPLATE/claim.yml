@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: >-
-        A claim may cover one function, several classes or half-open RVA ranges. Claims lapse
+        Once the repository has a claim-ledger label, use your claim ledger instead: `./sr claim`
+        opens it. A claim may cover one function, several classes or half-open RVA ranges. Claims lapse
         after 24 hours without an issue update, comment or linked pull request. The older claim
         wins an overlap. To release one member, edit the scope; close the issue to release all.
         Paste only public metadata, never game files, bytes, listings or private paths.

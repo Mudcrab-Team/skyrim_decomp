@@ -7,8 +7,8 @@ Use `./sr` (Windows: `.\sr.cmd`) in your own clone. Your first function: `go --d
 steps 5 to 9; [playbook](contributor-playbook.md)).
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
 
-**Claim first.** Every function in a PR needs an open claim issue of yours opened before the PR,
-linked as `Claim: #<issue>` in the description (`submit` writes the line and refuses without such a
+**Claim first.** Every function in a PR must be on your claim ledger, or in an open claim issue of yours, before the
+PR opens, linked as `Claim: #<issue>` in the description (`submit` writes the line and refuses without such a
 claim). Single-function PRs (including your first function via `go`) have no waiting period; multi-function
 PRs (2+ functions) require the claim to be at least 15 minutes old when the PR opens. A PR is not its own
 claim, and a claim made after the PR (or together with a multi-function PR) does not count; the bot holds
@@ -56,14 +56,15 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity, but not while an open PR of yours that is not a draft links them; such
-a PR holds its functions until it is merged or closed (a draft idle for 24 hours holds nothing). When
+A function on your claim ledger is yours for 24 hours from the claim, and nothing restarts that clock; an old claim issue
+lapses 24 hours after your last activity, but not while an open PR of yours that is not a draft links it. Such a PR holds its functions until it is merged or closed (a draft idle for 24 hours holds nothing). When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".
 
 `./sr next`, `claim` and `start` share one GitHub listing of open claims and open PRs per clone, in
-`<private store>/contrib/claims-cache.json` (about 175 KB) and `open-pr-files.json` (about 90 KB). A listing is
+`<private store>/contrib/claims-cache.json` (about 175 KB; all claim ledgers come from one published file, `claims.json`
+on the branch `claims`) and `open-pr-files.json` (about 90 KB). A listing is
 reused for 10 and 5 minutes; past that a run refetches the list (about 3 s) and reads the comment timeline only
 for claims that changed or whose saved timeline is over an hour old. A cold run takes about 8 s (it was about
 50 s), a warm one under 2 s. Delete the two files to force a full refetch.

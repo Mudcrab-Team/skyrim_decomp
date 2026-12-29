@@ -29,6 +29,8 @@ MANAGED = '<!-- skyrim-project-claim -->'
 BODY_LIMIT = 60000
 TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
+# Marks a claim ledger (claim_ledger.py). The bot sets it when it takes an issue in; a contributor cannot.
+LEDGER_LABEL = 'claim-ledger'
 # A pull request must link an open claim issue its author opened before the PR (claim first, then work, then PR).
 # Single-function PRs only need the claim to be older than the PR; multi-function PRs (and PRs with no generated
 # claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR:
@@ -84,6 +86,8 @@ def live(item, now=None):
     # waits on nobody, so an idle one holds nothing.
     if item.get('pull_request'):
         return not idle_draft(item.get('draft'), item.get('updated_at'), now)
+    if item.get('ledger') is not None:
+        return True  # its entries are what the PR bot says is held (claim_ledger.as_claim)
     return (now or datetime.now(timezone.utc)) - stamp(item.get('updated_at')) < CLAIM_LAPSE
 
 
@@ -118,6 +122,12 @@ def parse_issue(issue):
                 claim_renewals=issue.get('claim_renewals', []))
 
 
+def is_ledger(raw):
+    """Whether an issue of the REST API is a claim ledger. The label says so: its author can change the title."""
+    return 'pull_request' not in raw and any(
+        (label['name'] if isinstance(label, dict) else label) == LEDGER_LABEL for label in raw.get('labels') or [])
+
+
 def linked_claims(body):
     """Claim issue numbers a PR body links with a `Claim: #N, #M` line."""
     found = []
@@ -141,6 +151,9 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
     before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
     PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`. A claim that has closed
     does not cover what `taken`, the open claims of other authors, now holds.
+
+    A claim ledger (`ledger` in its JSON holds the rows of claim_ledger.as_claim) is judged per function: each must
+    have been claimed that long before the PR. A function whose clock ran out counts like a closed claim.
     """
     numbers = linked_claims(body)
     if not numbers:
@@ -153,7 +166,7 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
     need_age = effective_min_age(count, min_age)
     opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
     author_key = (author or '').casefold()
-    problems, covered, lapsed_cover = [], [], []
+    problems, covered, lapsed_cover, late = [], [], [], []
     for number in numbers:
         raw = issues.get(number)
         if raw is None:
@@ -162,7 +175,18 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
         item = parse_issue(raw)
         who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or ''] if a}
         age = opened - stamp(item['created_at'])
-        if item['pull_request'] or not item['title'].startswith('claim:'):
+        if raw.get('ledger') is not None:
+            if not author_key or author_key != ((raw.get('user') or {}).get('login') or '').casefold():
+                problems.append(f'#{number} is not your claim ledger')
+                continue
+            for name, (state, claimed_at, _expires_at) in raw['ledger'].items():
+                entry = (int(name, 16), int(name, 16) + 1)
+                # The bot gives work it takes over from a PR that had no claim the time the PR opened.
+                if opened - stamp(claimed_at) < need_age or stamp(claimed_at) >= opened:
+                    late.append(entry)
+                else:
+                    (covered if state in ('active', 'in_pr') else lapsed_cover).append(entry)
+        elif item['pull_request'] or not item['title'].startswith('claim:'):
             problems.append(f'#{number} is not a claim issue (a claim issue is titled `claim: <build> ...`)')
         elif raw.get('state') == 'closed' and (not raw.get('closed_at') or stamp(raw['closed_at']) <= opened):
             # Closed after the PR opened (a lapse while the PR waits, a trim) still counts: the PR holds them now.
@@ -188,6 +212,12 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
             shown = ', '.join(f'0x{a:x}' for a in lost[:8]) + (f' and {len(lost) - 8} more' if len(lost) > 8 else '')
             problems.append(f'your claim on {shown} has closed and another contributor has claimed it since')
         have = ClaimIntervals(covered + lapsed_cover)
+        young = [a for a, b in requested_intervals.entries if ClaimIntervals(late).overlaps(a, b) and not have.covers(a, b)]
+        if young:
+            have = ClaimIntervals(covered + lapsed_cover + late)
+            shown = ', '.join(f'0x{a:x}' for a in young[:8]) + (f' and {len(young) - 8} more' if len(young) > 8 else '')
+            problems.append(f'claimed too late: {shown}. Each function must be claimed '
+                            + (f'at least {int(need_age.total_seconds() // 60)} min ' if need_age else '') + 'before the PR')
         missing = [f'0x{start:x}' if end == start + 1 else f'0x{start:x}-0x{end:x}'
                    for start, end in requested_intervals.entries if not have.covers(start, end)]
         if missing:
@@ -268,6 +298,8 @@ def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
     if item.get('pull_request'):
         return item['entries'] if live(item, now) else []
+    if item.get('ledger') is not None:
+        return item['entries']
     now = now or datetime.now(timezone.utc)
     base = item.get('claim_base_updated_at') or item.get('updated_at')
     if now - stamp(base) < CLAIM_LAPSE:
@@ -431,35 +463,45 @@ class GitHub:
         return self.api('user')['login']
 
     def issues(self):
-        result = []
+        result, ledgers = [], []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
+                if is_ledger(raw):
+                    ledgers.append(raw)
+                    continue
                 it = parse_issue(raw)
                 if it['entries']:
                     raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
-                return result
+                return result + self.ledgers(ledgers)
         raise RuntimeError('open issue pagination limit reached')
 
-    def open_claims(self, with_activity=False):
-        """Open claim issues of any author.
+    def ledgers(self, raws):
+        """The claim records of the claim ledger issues `raws`."""
+        import claim_ledger  # which imports this module
+        return claim_ledger.read_claims(self.api, REPO, raws, warn=lambda text: print(text, file=sys.stderr))
+
+    def open_claims(self, with_activity=False, ledgers=False):
+        """Open claim issues of any author, and with `ledgers` the claim ledgers too.
 
         By default they are parsed without the per-issue timeline reads `issues` makes; `with_activity`
         adds those reads so comments, renewals and linked pull requests count toward `updated_at`. It may be a
         function of the parsed claim that says whether this one needs the read.
         """
-        result = []
+        result, found = [], []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
-                if 'pull_request' not in raw and (raw.get('title') or '').startswith('claim:'):
+                if is_ledger(raw):
+                    found += [raw] if ledgers else []
+                elif 'pull_request' not in raw and (raw.get('title') or '').startswith('claim:'):
                     if with_activity(parse_issue(raw)) if callable(with_activity) else with_activity:
                         raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
-                return result
+                return result + self.ledgers(found)
         raise RuntimeError('open issue pagination limit reached')
 
     def label(self):
@@ -876,6 +918,8 @@ def sweep(gh, public, dry_run=False, now=None):
 def close_idle_drafts(gh, dry_run=False, now=None):
     """Close every idle draft whose linked claim issues have all closed. Returns the numbers.
 
+    A linked claim ledger counts as closed when it holds none of the functions the draft lists.
+
     A draft that links no claim stays: nothing says which functions it was for.
     """
     drafts = []
@@ -884,8 +928,13 @@ def close_idle_drafts(gh, dry_run=False, now=None):
         drafts += [p for p in rows if idle_draft(p.get('draft'), p.get('updated_at'), now)]
         if len(rows) < 100:
             break
-    def closed_claim(number):
+    def closed_claim(number, pull):
         issue = gh.api(f'repos/{REPO}/issues/{number}')
+        if is_ledger(issue):
+            import claim_ledger  # which imports this module
+            held = ClaimIntervals(claim_ledger.read_claim(gh.api, REPO, issue)['entries'])
+            listed = parse_issue(dict(number=pull['number'], body=pull.get('body')))['entries']
+            return bool(listed) and not any(held.overlaps(a, b) for a, b in listed)
         return (issue.get('state') == 'closed' and 'pull_request' not in issue
                 and (issue.get('title') or '').startswith('claim:'))
 
@@ -895,7 +944,7 @@ def close_idle_drafts(gh, dry_run=False, now=None):
         if not linked or len(linked) > MAX_LINKED_CLAIMS:
             continue
         try:
-            if not all(closed_claim(n) for n in linked):
+            if not all(closed_claim(n, pull) for n in linked):
                 continue
             if not dry_run:
                 gh.run('pr', 'close', pull['number'], '--repo', REPO, '--comment', IDLE_DRAFT_COMMENT)

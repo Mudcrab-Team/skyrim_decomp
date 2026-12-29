@@ -39,7 +39,7 @@ changes what counts as a match. `python3 tools/profiles.py` prints a rough cost 
 import argparse
 from bisect import bisect_left
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import functools
 import hashlib
 import json
@@ -1192,6 +1192,7 @@ def write_pack(ctx, exe, fn, names, decompile=True):
     return dest, pack
 
 
+import claim_ledger  # noqa: E402
 import claims as batch_claims  # noqa: E402
 
 
@@ -1309,8 +1310,11 @@ class GitHub:
         rows = rest_fallback.again(self.open_rows)
         reusable = saved.get('timelines') if wanted is None and isinstance(saved.get('timelines'), dict) else {}
         now = time.time()
-        pending = []
+        pending, ledgers = [], []
         for it in rows:
+            if batch_claims.is_ledger(it):
+                ledgers.append(it)
+                continue
             parsed = batch_claims.parse_issue(it)
             if not parsed['entries']:
                 continue
@@ -1343,6 +1347,7 @@ class GitHub:
         for it, fields in zip(todo, results):
             fresh[str(it['number'])] = {'listed': listed[str(it['number'])], 'at': now, 'fields': fields}
         items = [batch_claims.parse_issue(it) for it in pending]
+        items += claim_ledger.read_claims(self.api, self.repo, ledgers, self.ctx.say)
         out = batch_claims.ClaimIndex(items)
         if wanted is not None:
             return out
@@ -1464,8 +1469,8 @@ class GitHub:
             raise Stop(NETWORK, f'gh issue edit #{number} failed')
         return True
 
-    def new_issue_link(self, title, body):
-        q = urllib.parse.urlencode({'template': 'claim.yml', 'title': title, 'body': body})
+    def new_issue_link(self, title, body, template='claim.yml'):
+        q = urllib.parse.urlencode({'template': template, 'title': title, 'body': body})
         return f'https://github.com/{self.repo}/issues/new?{q}'
 
     def comment(self, number, body):
@@ -1475,6 +1480,35 @@ class GitHub:
                          capture_output=True, text=True)
             return True
         return False
+
+    def ledgers_on(self):
+        """Whether claims go to one ledger per contributor: the PR bot makes the label when it starts keeping them."""
+        try:
+            self.api(f'repos/{self.repo}/labels/{claim_ledger.LABEL}')
+        except Offline as exc:
+            if 'HTTP 404' in str(exc):
+                return False
+            raise
+        return True
+
+    def own_ledger(self, me):
+        """The issue of `me`'s ledger, closed ones and one the bot has not taken in yet included, or None."""
+        rows = self.api(f'repos/{self.repo}/issues?state=all&creator={me}&labels={claim_ledger.LABEL}&per_page=100')
+        for page in range(1, self.MAX_PAGES + 1):
+            if rows:
+                return min(rows, key=lambda row: row['number'])
+            batch = self.api(f'repos/{self.repo}/issues?state=open&creator={me}&per_page=100&page={page}')
+            rows = [row for row in batch if 'pull_request' not in row
+                    and (row.get('title') or '').startswith(claim_ledger.TITLE)]
+            if not rows and len(batch) < 100:
+                return None
+
+    def request(self, number, text):
+        """Post a ledger command. Unlike `comment`, a failure stops the caller."""
+        proc = self.ctx.run([self.gh(), 'issue', 'comment', str(number), '--repo', self.repo, '--body-file', '-'],
+                            input=text, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise Stop(NETWORK, f'the request on claim ledger #{number} could not be posted')
 
     def close(self, number, body):
         gh = self.gh()
@@ -1500,7 +1534,7 @@ def claim_state(items, me, now=None):
         if me and me in (it.get('assignees') or [it.get('author')]):
             mine.append(it)
             continue
-        if it.get('pull_request'):
+        if it.get('pull_request') or it.get('ledger') is not None:
             fresh.append(it)
             continue
         try:
@@ -1509,6 +1543,30 @@ def claim_state(items, me, now=None):
             updated = now
         (stale if now - updated >= batch_claims.CLAIM_LAPSE else fresh).append(it)
     return mine, fresh, stale
+
+
+def ledger_of(index, me):
+    """The claim ledger of `me` among the open claims, or None."""
+    return next((it for it in getattr(index, 'records', ()) if it.get('ledger') is not None
+                 and me and (it.get('author') or '').casefold() == me.casefold()), None)
+
+
+def ledger_row(ledger, rva):
+    return ledger['ledger'].get(f'0x{rva:x}') if ledger else None
+
+
+def prior_claims(open_items, ledger, me, rva, need_age, now):
+    """The claims of `me` on one function that are old enough for a PR to link: the ledger and old claim issues."""
+    # A function whose clock ran out still counts: the PR holds it unless someone else has claimed it.
+    row = ledger_row(ledger, rva)
+    prior = [ledger] if row and now - batch_claims.stamp(row[1]) >= need_age else []
+    for i in open_items.get(rva, []):
+        if i.get('pull_request') or not (i.get('title') or '').startswith('claim:'):
+            continue
+        who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
+        if me and me in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
+            prior.append(i)
+    return prior
 
 
 def local_claims(ctx):
@@ -2569,6 +2627,9 @@ def cmd_next(ctx, args):
         claimed = {rva for rva, build in pool
                    if batch_claims.claimed(index, rva, me) and
                    any(it.get('build_id') in (None, build) for it in batch_claims.claimed(index, rva, me))}
+        # Yours already, or yours until a moment ago: a claim on it would do nothing or be refused.
+        claimed |= {int(rva, 16) for rva, (state, _claimed, _expires) in
+                    ((ledger_of(index, me) or {}).get('ledger') or {}).items() if state != 'released'}
     except Offline as exc:
         online = False
         ctx.say(f'claims unavailable: {exc}')
@@ -2751,6 +2812,9 @@ def claim_trim(ctx, args):
         raise Stop(NETWORK, f'cannot read claim #{number} ({exc})', f'{ctx.cli} claim --trim {number} when online') from None
     if 'pull_request' in raw or raw.get('state') != 'open':
         raise Stop(USAGE, f'#{number} is not an open claim issue')
+    if batch_claims.is_ledger(raw) or (raw.get('title') or '').startswith(claim_ledger.TITLE):
+        raise Stop(USAGE, f'#{number} is a claim ledger, which holds all your batches; name what you give back instead',
+                   f'{ctx.cli} release --list <rvas you do not ship>')
     listing = batch_claims.parse_issue(raw)  # what the issue text lists, before takeovers
     if not listing['build_id'] or not listing['entries']:
         raise Stop(USAGE, f'#{number} holds no claim list')
@@ -2940,6 +3004,14 @@ def cmd_claim(ctx, args):
     if not any(counts.values()):
         raise Stop(USAGE, 'the claim resolves to 0 functions; no issue was opened', f'{ctx.cli} next')
     giveup_notice(ctx, addresses)
+    try:
+        ledgers = gh.ledgers_on()
+    except Offline as exc:
+        raise Stop(NETWORK, f'cannot tell how claims are kept ({exc})',
+                   f'{ctx.cli} claim 0x{first:x} when online') from None
+    if ledgers:
+        return claim_on_ledger(ctx, gh, ledger_of(index, me), me, build, addresses, save_claim, extra,
+                               getattr(args, 'skip_conflicts', False))
     plans = batch_claims.parts(build, entries, public, me, counts=counts)
     urls, links = [], []
     for title, text, chunk in plans:
@@ -2979,8 +3051,126 @@ def cmd_claim(ctx, args):
     return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
+def some(rvas):
+    rvas = sorted(rvas)
+    return ', '.join(f'0x{a:x}' for a in rvas[:20]) + (f' and {len(rvas) - 20} more' if len(rvas) > 20 else '')
+
+
+def claim_on_ledger(ctx, gh, own, me, build, addresses, save_claim, extra, skip):
+    """Ask for `addresses` on your claim ledger. The PR bot answers there; its own comment is the claim."""
+    rows = own['ledger'] if own else {}
+    now = datetime.now(timezone.utc)
+    held = {start for start, _end in own['entries']} if own else set()
+    free = {}  # when a function whose clock ran out may be claimed again
+    for a in set(addresses) - held:
+        state, _claimed, expires = rows.get(f'0x{a:x}', ('', '', ''))
+        if state:
+            again = batch_claims.stamp(expires)
+            if state != 'cooldown':
+                again += claim_ledger.COOLDOWN  # the bot has yet to notice that the clock ran out
+            if now < again and (state == 'cooldown' or now >= batch_claims.stamp(expires)):
+                free[a] = again
+    cooling = free.keys()
+    if cooling:
+        text = (f'your claim on {some(cooling)} ran out less than a day ago; you can claim it again after '
+                f'{claim_ledger.iso(max(free.values()))} (UTC)')
+        if not skip or cooling == set(addresses):
+            raise Stop(CLAIMED, text, f'{ctx.cli} next')
+        ctx.say('skipping: ' + text)
+    wanted = sorted(set(addresses) - cooling - held)
+    if not wanted:
+        ctx.say(f'the others are already yours: {own["url"]}')
+        return OK, {'rva': f'0x{min(addresses):x}', 'claim': own['url'], **extra}, f'{ctx.cli} next'
+    if len(held) + len(wanted) > claim_ledger.CAP:
+        raise Stop(USAGE, f'you hold {len(held)} functions and ask for {len(wanted)} more; the limit is '
+                   f'{claim_ledger.CAP} per person', f'{ctx.cli} release --list <rvas you do not ship>')
+    text = claim_ledger.render_command('claim', build, [(a, a + 1) for a in wanted])
+    first = f'0x{min(addresses):x}'
+    title = claim_ledger.TITLE + (f' {me}' if me else '')
+    if not gh.gh():
+        ctx.say('gh is not signed in. If you have a claim ledger, post this as a comment on it:\n' + text)
+        link = gh.new_issue_link(title, text, template='claim-ledger.yml')
+        ctx.say(f'If you have none, file it with this link:\n{link}')
+        return OK, {'rva': first, 'claim': 'link-only', 'link': link, 'links': [link], **extra}, \
+            'post the request and run claim again'
+    if not me:
+        raise Stop(USAGE, 'GitHub login is unknown', f'{ctx.cli} claim {first} --github-user <your-login>')
+    try:
+        issue = (dict(number=own['number'], html_url=own['url'], labels=[claim_ledger.LABEL]) if own
+                 else gh.own_ledger(me))
+        asked = asked_for(gh, issue, me, own['read_to'] if own else 0) if issue else set()
+    except Offline as exc:
+        raise Stop(NETWORK, f'cannot read your claim ledger ({exc})', f'{ctx.cli} claim {first} when online') from None
+    if asked.issuperset(wanted):
+        url = issue['html_url']
+        ctx.say(f'already asked for on {url}; the PR bot has not answered yet')
+    elif issue:
+        url = issue['html_url']
+        gh.request(issue['number'], text)
+        ctx.say(f'asked for {len(wanted)} functions on your claim ledger: {url}')
+    else:
+        url = gh.create_issue(title, text)
+        ctx.say(f'opened your claim ledger, with a request for {len(wanted)} functions: {url}')
+    save_claim(wanted, {'status': 'requested', 'url': url})
+    ctx.say('The PR bot answers there within about five minutes, and the claim counts from now. Run the same claim again '
+            'to see whether you hold them; `submit` needs its answer.')
+    ctx.say('claims policy: ' + claim_ledger.RULES)
+    return OK, {'rva': first, 'claim': url, 'claims': [url], 'status': 'requested',
+                'requested': [f'0x{a:x}' for a in wanted], **extra}, f'{ctx.cli} start 0x{min(wanted):x}'
+
+
+def asked_for(gh, issue, me, read_to):
+    """The functions of your claim requests that the PR bot has not read yet."""
+    texts = []
+    if not batch_claims.is_ledger(issue):
+        texts.append((issue.get('body'), 1))  # a new ledger: its text is the first request
+    # The bot reads requests every few minutes; an older one is asked again rather than waited for.
+    since = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    try:
+        texts += [(row.get('body'), int(row['id'])) for row in
+                  gh.api(f'repos/{gh.repo}/issues/{issue["number"]}/comments?since={since}&per_page=100')
+                  if ((row.get('user') or {}).get('login') or '').casefold() == me.casefold()]
+    except Offline:
+        pass  # asking twice changes nothing: the first request counts
+    asked = set()
+    for text, number in sorted(texts, key=lambda pair: pair[1]):
+        command = claim_ledger.parse_command(text, me, None, number)
+        if command and number > read_to:
+            spans = {start for start, _end in command.spans}
+            asked = asked | spans if command.action == 'claim' else asked - spans
+    return asked
+
+
+def release_on_ledger(ctx, gh, own, me, rvas, build):
+    """Give functions back on your claim ledger. Returns those asked for."""
+    rows, local = own['ledger'] if own else {}, local_claims(ctx)
+    state = {rva: rows.get(f'0x{rva:x}', ('',))[0] for rva in rvas}
+    kept = {rva for rva in rvas if state[rva] == 'in_pr'}
+    if kept:
+        ctx.say(f'an open pull request of yours holds {some(kept)}; take it out of the pull request first')
+    back = {rva for rva in rvas if state[rva] == 'active'
+            or not state[rva] and local.get(f'0x{rva:x}', {}).get('status') == 'requested'}
+    number = own['number'] if own else (gh.own_ledger(me) or {}).get('number') if back else None
+    if not back or not number:
+        return set()
+    if not gh.gh():
+        raise Stop(NETWORK, 'releasing on a claim ledger needs gh signed in', 'gh auth login')
+    gh.request(number, claim_ledger.render_command('release', build, [(rva, rva + 1) for rva in back]))
+    ctx.say(f'gave back {len(back)} functions on claim ledger #{number}')
+    return back
+
+
 def cmd_release(ctx, args):
-    rva = parse_rva(args.rva)
+    values = [args.rva] if isinstance(args.rva, str) else list(args.rva or [])
+    for file in getattr(args, 'lists', None) or []:
+        values += [line.split()[0] for line in Path(file).read_text().splitlines()
+                   if line.strip() and not line.lstrip().startswith('#')]
+    rvas = sorted({parse_rva(value) for value in values})
+    if not rvas:
+        raise Stop(USAGE, 'name the functions to give back: RVAs or --list FILE')
+    rva = rvas[0]
+    if len(rvas) > 1 and args.category:
+        raise Stop(USAGE, 'a give-up record is about one function; release them one at a time')
     if getattr(args, 'draft_from', None) and not args.category:
         raise Stop(USAGE, '--draft-from needs --category and the give-up details')
     if getattr(args, 'model', None) and not args.category:
@@ -2988,10 +3178,15 @@ def cmd_release(ctx, args):
     filed = file_giveup(ctx, rva, args) if args.category else None
     gh = ctx.github()
     reason = args.reason or 'giving the function back'
-    closed = []
+    closed, given = [], set()
     try:
-        me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        me, index = gh.user(), gh.open_items()
+        given = release_on_ledger(ctx, gh, ledger_of(index, me), me, rvas, target_manifest(ctx.repo)['build_id'])
+        seen = []
+        for it in (it for one in rvas for it in index.get(one, [])):
+            if it in seen or it.get('ledger') is not None:
+                continue
+            seen.append(it)
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
@@ -3001,14 +3196,17 @@ def cmd_release(ctx, args):
     except Offline:
         pass
     claims = local_claims(ctx)
-    claims.pop(f'0x{rva:x}', None)
+    for one in rvas:
+        claims.pop(f'0x{one:x}', None)
     if (ctx.private / 'claims.json').exists():
         (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2) + '\n')
-    ctx.say('released' + (': ' + ', '.join(closed) if closed else ' locally (close the claim issue on GitHub if any)'))
+    ctx.say('released' + (': ' + ', '.join(closed) if closed else '' if given else
+                          ' locally (close the claim issue on GitHub if any)'))
     if not filed and args.reason and args.reason != 'giving the function back':
         ctx.say(f'to keep what you learned for the next drafter, add --category <{"|".join(giveup.CATEGORIES)}> '
                 '--tried "..." --still-differs "..." --suspected-cause "..." (the record is words and numbers only)')
-    return OK, {'rva': f'0x{rva:x}', 'closed': closed, 'giveup': filed}, \
+    return OK, {'rva': f'0x{rva:x}', 'closed': closed, 'giveup': filed,
+                **({'released': [f'0x{a:x}' for a in sorted(given)]} if given else {})}, \
         (f'{ctx.cli} submit --notes-only --dry-run' if filed else f'{ctx.cli} next')
 
 
@@ -5206,21 +5404,20 @@ def submit(ctx, args):
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
+            ledger = ledger_of(open_items, me)
             for fn in unmatched_fns:
                 rva = parse_rva(fn['rva'])
-                prior = []
-                for i in open_items.get(rva, []):
-                    if i.get('pull_request') or not (i.get('title') or '').startswith('claim:'):
-                        continue
-                    who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
-                    if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
-                        prior.append(i)
+                prior = prior_claims(open_items, ledger, me_key, rva, need_age, now)
+                asked = (ledger_row(ledger, rva) is None
+                         and local_claims(ctx).get(f'0x{rva:x}', {}).get('status') == 'requested')
                 if not prior:
                     age_note = f' that is at least {need_min} min old' if need_min else ''
                     blockers.append(
                         f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '
                         f'({ctx.cli} claim {fn["rva"]}), do the work, then submit'
                         + ('; opening the claim and the PR together is refused' if need_min else '')
+                        + ('; you asked for it, and the PR bot has not confirmed it yet or refused it: '
+                           'see your claim ledger' if asked else '')
                         + ('' if me else '; give claim --github-user <your-login>'))
                 else:
                     claim_numbers.update(i['number'] for i in prior)
@@ -6076,7 +6273,9 @@ def parser():
     s.add_argument('--model', '--agent', help='actual model id or agent/tool name, recorded before claiming')
     s.add_argument('--drafted-by', help='human/agent attribution, including model if AI-assisted')
     s = sub.add_parser('release')
-    s.add_argument('rva')
+    s.add_argument('rva', nargs='*')
+    s.add_argument('--list', dest='lists', action='append', default=[], metavar='FILE',
+                   help='file of RVAs to give back, one per line')
     s.add_argument('--reason')
     giveup.add_draft_arguments(s)
     s.add_argument('--note', help='lesson note holding the near-miss, docs/cookbook-notes/<rva>-<slug>.md')

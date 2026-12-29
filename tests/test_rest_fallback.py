@@ -1,4 +1,5 @@
 """GraphQL fallback for a used-up REST quota. Offline: gh is faked and every login, number and text is synthetic."""
+import base64
 import json
 from pathlib import Path
 import re
@@ -35,7 +36,7 @@ def user(login='worker', kind='User'):
 def issue(number, body='', created=WHEN):
     return dict(number=number, title='Claim', body=body, state='OPEN', url=f'https://example.invalid/{number}',
                 createdAt=created, updatedAt=created, author=user(), assignees=dict(nodes=[user('helper')]),
-                comments=dict(totalCount=1))
+                labels=dict(nodes=[dict(name='claim')]), comments=dict(totalCount=1))
 
 
 def pull(number, owner='worker', state='OPEN'):
@@ -85,6 +86,16 @@ class ShapeTests(unittest.TestCase):
                          ('worker', [dict(login='helper')], 1))
         self.assertEqual(len(gh.queries), 3)
         self.assertIn('after=next', gh.queries[1])
+
+    def test_the_claims_file_comes_back_as_rest_encodes_it_and_a_missing_or_cut_one_is_refused(self):
+        path = f'{P}/contents/claims.json?ref=claims'
+        got = fallback(repository(it=dict(text='{"a": "ü"}\n', isTruncated=False))).read(path)
+        self.assertEqual(base64.b64decode(got['content']).decode(), '{"a": "ü"}\n')
+        for it, why in ((None, 'no such item'), (dict(text='{', isTruncated=True), 'cut the file')):
+            with self.assertRaisesRegex(rest_fallback.Unavailable, why):
+                fallback(repository(it=it)).read(path)
+        with self.assertRaises(rest_fallback.Unavailable):
+            fallback().read(f'{P}/contents/claims.json?ref=main')
 
     def test_a_list_that_began_in_rest_is_refused_not_mixed(self):
         with self.assertRaisesRegex(rest_fallback.Unavailable, 'partway through a list'):
