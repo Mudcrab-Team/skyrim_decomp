@@ -9,20 +9,6 @@
 
 #include <string.h>
 
-// Gives a color new red, green and blue values.
-inline void SetColorKeepAlpha(GColor& a_color, std::uint32_t a_rgb)
-{
-    const std::uint8_t alpha = a_color.colorData.channels.alpha;
-    a_color.colorData.raw = a_rgb;
-    a_color.colorData.channels.alpha = alpha;
-}
-
-// Turns an opacity from zero to one into the alpha value of a color.
-inline std::uint8_t ToAlpha(float a_opacity)
-{
-    return static_cast<std::uint8_t>(a_opacity * 255.0F);
-}
-
 // The script name of the option that turns the bevel inward.
 inline const char* GetInnerName()
 {
