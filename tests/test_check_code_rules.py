@@ -52,6 +52,25 @@ class BlankingTest(unittest.TestCase):
         self.assertNotIn('while', code)
         self.assertIn('int a;', code)
 
+    def test_raw_strings_escapes_and_digit_separators_blank_consistently(self):
+        text = (
+            'int x = 1\'000;\n'
+            'const char* a = "escaped \\"quote\\" { ;";\n'
+            'const char* b = R"delim(line1\nline2 // not comment)delim";\n'
+            'const char* c = fooR"not_raw";\n'
+            '/* multi\nline */ int y = \'\\n\'; // trailing\n'
+        )
+        code, comments = rules.blank_comments_and_literals(text)
+        self.assertEqual(len(code), len(text))
+        self.assertEqual(code.count('\n'), text.count('\n'))
+        self.assertIn('int x = 1 000;', code)
+        self.assertNotIn('quote', code)
+        self.assertNotIn('line1', code)
+        self.assertNotIn('not_raw', code)
+        self.assertIn('fooR"', code)
+        self.assertEqual(sorted(comments), [6, 7])
+        self.assertIn('// trailing', comments[7])
+
 
 class ScopeTest(unittest.TestCase):
     def kinds(self, text):
