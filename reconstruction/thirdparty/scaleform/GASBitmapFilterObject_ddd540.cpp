@@ -1,6 +1,6 @@
 // Source exposure: mixed (thirdparty/scaleform/GASFnCall_d0c840.h and FilterArrayd30970_d30970.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xddd540 GASBitmapFilterObject::GASBitmapFilterObject
 // CI hash: 0xddd540 ??0GASBitmapFilterObject@@QEAA@PEAVGASEnvironment@@II@Z
