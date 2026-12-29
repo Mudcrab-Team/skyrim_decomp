@@ -463,29 +463,25 @@ class GitHub:
         return self.api('user')['login']
 
     def issues(self):
-        result = []
+        result, ledgers = [], []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
                 if is_ledger(raw):
-                    result += self.ledger(raw)
+                    ledgers.append(raw)
                     continue
                 it = parse_issue(raw)
                 if it['entries']:
                     raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
-                return result
+                return result + self.ledgers(ledgers)
         raise RuntimeError('open issue pagination limit reached')
 
-    def ledger(self, raw):
-        """The claim ledger issue `raw` as a list of its one claim record; empty, with a warning, if it cannot be read."""
+    def ledgers(self, raws):
+        """The claim records of the claim ledger issues `raws`."""
         import claim_ledger  # which imports this module
-        try:
-            return [claim_ledger.read_claim(self.api, REPO, raw)]
-        except ValueError as exc:
-            print(f'warning: claim ledger #{raw["number"]}: {exc}', file=sys.stderr)
-            return []
+        return claim_ledger.read_claims(self.api, REPO, raws, warn=lambda text: print(text, file=sys.stderr))
 
     def open_claims(self, with_activity=False, ledgers=False):
         """Open claim issues of any author, and with `ledgers` the claim ledgers too.
@@ -494,18 +490,18 @@ class GitHub:
         adds those reads so comments, renewals and linked pull requests count toward `updated_at`. It may be a
         function of the parsed claim that says whether this one needs the read.
         """
-        result = []
+        result, found = [], []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
                 if is_ledger(raw):
-                    result += self.ledger(raw) if ledgers else []
+                    found += [raw] if ledgers else []
                 elif 'pull_request' not in raw and (raw.get('title') or '').startswith('claim:'):
                     if with_activity(parse_issue(raw)) if callable(with_activity) else with_activity:
                         raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
-                return result
+                return result + self.ledgers(found)
         raise RuntimeError('open issue pagination limit reached')
 
     def label(self):

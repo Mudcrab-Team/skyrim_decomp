@@ -5,6 +5,7 @@ gone can still read claims, pull requests and checks. `Fallback.read` takes the 
 used and returns the same shape, limited to the fields tools/contrib.py, contrib_feedback.py and claims.py read.
 A path or a case it cannot answer faithfully raises Unavailable; it never returns a partial list as complete.
 """
+import base64
 import json
 import re
 import urllib.parse
@@ -281,6 +282,12 @@ class Fallback:
             raise Unavailable('GitHub has no such label (HTTP 404)')
         return found
 
+    def claims_file(self):
+        found = self.repository('it: object(expression: "claims:claims.json") { ... on Blob { text isTruncated } }')['it']
+        if found['isTruncated']:
+            raise Unavailable('GitHub cut the file short')
+        return dict(content=base64.b64encode(found['text'].encode()).decode())
+
     def main_tree(self):
         tree = self.repository('it: object(expression: "main:") { ... on Tree { entries { name oid type } } }')['it']
         return dict(tree=[dict(path=e['name'], sha=e['oid'], type=e['type']) for e in tree['entries']])
@@ -321,6 +328,7 @@ ROUTES = (
     ('user', {}, 'user', None),
     ('REPO', {}, 'repo', None),
     ('REPO/git/trees/main', {}, 'main_tree', None),
+    ('REPO/contents/claims.json', {'ref': 'claims'}, 'claims_file', None),
     ('REPO/issues', {'state': 'open'}, 'open_items', ''),
     (r'REPO/labels/([\w-]+)', {}, 'label', None),
     (r'REPO/issues/(\d+)', {}, 'one_item', None),

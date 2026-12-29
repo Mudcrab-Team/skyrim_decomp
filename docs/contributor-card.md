@@ -63,7 +63,8 @@ the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" lin
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".
 
 `./sr next`, `claim` and `start` share one GitHub listing of open claims and open PRs per clone, in
-`<private store>/contrib/claims-cache.json` (about 175 KB) and `open-pr-files.json` (about 90 KB). A listing is
+`<private store>/contrib/claims-cache.json` (about 175 KB; all claim ledgers come from one published file, `claims.json`
+on the branch `claims`) and `open-pr-files.json` (about 90 KB). A listing is
 reused for 10 and 5 minutes; past that a run refetches the list (about 3 s) and reads the comment timeline only
 for claims that changed or whose saved timeline is over an hour old. A cold run takes about 8 s (it was about
 50 s), a warm one under 2 s. Delete the two files to force a full refetch.

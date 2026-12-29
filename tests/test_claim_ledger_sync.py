@@ -1,9 +1,11 @@
 """One pass of the claim ledgers against a small GitHub (tools/claim_ledger.py, `sync`)."""
+import base64
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import claim_ledger as cl  # noqa: E402
@@ -19,7 +21,7 @@ class FakeGitHub:
     """Issues, comments and pull requests, answered as GraphQL answers them."""
 
     def __init__(self):
-        self.made = set()
+        self.made, self.file, self.trees = set(), None, {}
         self.now, self.issues, self.pulls, self.reads, self.writes, self.next_id = T0, {}, [], 0, [], 5_000_000_000
 
     def issue(self, number, login, title, body='', labels=()):
@@ -61,6 +63,8 @@ class FakeGitHub:
                 rows = [self.node(it, False) for it in self.issues.values() if it['state'] == 'OPEN']
             return json.dumps(dict(data=dict(repository=dict(list=dict(
                 nodes=rows, pageInfo=dict(hasNextPage=False, endCursor=None))))))
+        if args[:2] == ('api', '-X'):
+            return self.publish(args[2], args[3].split('/git/')[1], json.loads(stdin))
         self.writes.append(args[:3])
         self.made.add(args[:3])
         if args[:2] == ('issue', 'edit'):
@@ -71,8 +75,26 @@ class FakeGitHub:
             self.issues[args[2]]['state'] = 'OPEN'
         return ''
 
+    def publish(self, method, path, data):
+        self.writes.append((method, path))
+        if path == 'trees':
+            self.trees['t'] = data['tree'][0]['content']
+            return '{"sha": "t"}'
+        if path == 'commits':
+            assert data['parents'] == []
+            self.trees['c'] = self.trees[data['tree']]
+            return '{"sha": "c"}'
+        if method == 'PATCH' and self.file is None:
+            raise RuntimeError('no such branch')
+        self.file = self.trees[data['sha']]
+        return ''
+
     def api(self, path):
         self.reads += 1
+        if '/contents/' in path:
+            if self.file is None:
+                raise RuntimeError('no such file')
+            return dict(content=base64.encodebytes(self.file.encode()).decode())
         if '/labels/' in path:
             if ('label', 'create', cl.LABEL) not in self.made:
                 raise RuntimeError('no such label')
@@ -138,14 +160,50 @@ class SyncTests(unittest.TestCase):
         self.sync()
         self.assertEqual(self.gh.writes, [('label', 'create', cl.LABEL)])
 
-    def test_a_quiet_pass_is_three_reads_and_no_write_however_many_ledgers(self):
+    def test_the_file_repeats_every_ledger(self):
+        self.start(1, 'alice', 0x1000, 0x1010)
+        self.start(2, 'bob', 0x1020)
+        self.gh.issue(3, 'carol', cl.TITLE)  # holds nothing
+        self.sync()
+        self.assertEqual({n: (it.login, it.rows) for n, it in cl.parse_file(self.gh.file).items()},
+                         {1: ('alice', self.ledger(1).rows), 2: ('bob', self.ledger(2).rows)})
+        self.gh.ask(2, 'bob', 'release', 0x1020)
+        self.sync(1)
+        self.assertEqual(self.gh.writes[-3:], [('POST', 'trees'), ('POST', 'commits'), ('PATCH', 'refs/heads/claims')])
+        self.assertEqual(cl.parse_file(self.gh.file)[2].rows, self.ledger(2).rows)
+
+    def test_a_ledger_whose_comment_was_not_written_is_left_out_of_the_file(self):
+        self.start(1, 'alice', 0x1000)
+        self.start(2, 'bob', 0x1010)
+        self.gh.ask(2, 'bob', 'release', 0x1010)
+        with mock.patch.object(self.gh, 'edit_comment', side_effect=RuntimeError('no')):
+            self.assertEqual(len(self.sync(1)['failed']), 1)
+        self.assertEqual(set(cl.parse_file(self.gh.file)), {1})
+        self.sync(1)
+        self.assertEqual(set(cl.parse_file(self.gh.file)), {1, 2})
+
+    def test_a_file_that_cannot_be_written_is_reported_and_written_by_the_next_pass(self):
+        self.gh.issue(1, 'alice', cl.TITLE, cl.render_command('claim', BUILD, [(0x1000, 0x1001)]))
+        with mock.patch.object(self.gh, 'publish', side_effect=RuntimeError('no')):
+            self.assertIn('claims.json', self.sync()['failed'][0])
+        self.assertEqual(self.ledger().held(), {0x1000})
+        self.assertEqual(self.sync()['failed'], [])
+        self.assertEqual(set(cl.parse_file(self.gh.file)), {1})
+
+    def test_a_file_over_the_limit_names_no_ledger(self):
+        self.start(1, 'alice', 0x1000)
+        with mock.patch.object(cl, 'FILE_LIMIT', 400):
+            self.sync()
+        self.assertEqual(cl.parse_file(self.gh.file), {})
+
+    def test_a_quiet_pass_is_four_reads_and_no_write_however_many_ledgers(self):
         for number in range(1, 31):
             self.gh.issue(number, f'user{number}', cl.TITLE)
             self.gh.ask(number, f'user{number}', 'claim', 0x1000 + 0x10 * number)
         self.sync()
         self.sync()
         self.sync(1)
-        self.assertEqual((self.gh.reads, self.gh.writes), (3, []))
+        self.assertEqual((self.gh.reads, self.gh.writes), (4, []))
 
     def test_nothing_the_contributor_writes_is_taken_for_the_ledger(self):
         self.start(1, 'alice', 0x1000)
@@ -233,7 +291,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(self.sync()['told'], [])
         self.assertEqual(len(self.sync(1, sunset=end)['told']), cl.SUNSET_BATCH)
         self.assertEqual(len(self.sync(2, sunset=end)['told']), 10)
-        self.assertEqual((self.sync(3, sunset=end)['told'], self.gh.reads, self.gh.writes), ([], 4, []))  # 4: is there a label
+        self.assertEqual((self.sync(3, sunset=end)['told'], self.gh.reads, self.gh.writes), ([], 5, []))  # 5: is there a label
         self.assertEqual(len(self.sync(48, sunset=end)['closed']), cl.SUNSET_BATCH)
         self.assertEqual(len(self.sync(49, sunset=end)['closed']), 10)
         self.assertEqual([n for n, it in self.gh.issues.items() if it['state'] == 'OPEN'], [7])

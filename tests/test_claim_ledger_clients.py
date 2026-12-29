@@ -1,5 +1,6 @@
 """How `./sr` and the other claim readers use the claim ledgers (tools/claim_ledger.py)."""
 import argparse
+import base64
 import contextlib
 from datetime import datetime, timedelta, timezone
 import io
@@ -99,6 +100,34 @@ class RecordTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(gh.issues(), [])
         self.assertIn('#7', err.getvalue())
+
+    def test_one_file_answers_for_every_ledger_in_it(self):
+        ledgers = [cl.Ledger(f'user{n}', BUILD, {0x1000 * n: row(), 0x1000 * n + 1: row(age_hours=25)}, 40 + n, n)
+                   for n in range(1, 31)]
+        paths = []
+
+        def api(path):
+            paths.append(path)
+            if '/contents/' in path:
+                return dict(content=base64.encodebytes(cl.render_file(ledgers).encode()).decode())
+            return [said('keeper', {0x99: row()})]
+        raws = [raw_ledger(f'User{n}'.lower(), n) for n in range(1, 31)]
+        got = cl.read_claims(api, 'o/r', raws, self.fail)
+        self.assertEqual(len(paths), 1)
+        self.assertEqual([it['entries'] for it in got], [[(0x1000 * n, 0x1000 * n + 1)] for n in range(1, 31)])
+        self.assertEqual((got[4]['read_to'], got[4]['author'], len(got[4]['ledger'])), (45, 'user5', 2))
+        # A ledger the file does not have, or names someone else for, is read from its comment.
+        got = cl.read_claims(api, 'o/r', [raw_ledger('new', 99), raw_ledger('other', 1)], self.fail)
+        self.assertEqual([it['entries'] for it in got], [[(0x99, 0x9a)]] * 2)
+        self.assertEqual(len(paths), 4)
+
+    def test_without_the_file_the_comments_answer(self):
+        def api(path):
+            if '/contents/' in path:
+                raise contrib.Offline('HTTP 404')
+            return [said('keeper', {0x99: row()})]
+        self.assertEqual(cl.read_claims(api, 'o/r', [raw_ledger()], self.fail)[0]['entries'], [(0x99, 0x9a)])
+        self.assertEqual(cl.read_claims(None, 'o/r', [], self.fail), [])  # no ledger, no read
 
     def test_an_idle_draft_closes_once_the_ledger_holds_none_of_its_functions(self):
         gh = claims.GitHub('.', reads=object())

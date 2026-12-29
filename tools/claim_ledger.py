@@ -15,6 +15,7 @@ The rules, all applied by `reconcile`, which touches no network:
 - One account holds at most `CAP` functions, those in pull requests included.
 - The oldest request wins a function. A request edited later counts from the edit.
 """
+import base64
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
@@ -98,18 +99,22 @@ def parse_ledger(body, login, issue_number=None):
     return Ledger(login, block[1], rows, int(read_to[1]), issue_number)
 
 
-def render_ledger(ledger, cap=CAP):
-    """The bot's comment. Functions that share state and dates share a line."""
+def _groups(ledger):
+    """[((state, ref, claimed_at, expires_at), functions)], in a fixed order."""
     groups = {}
     for rva, row in ledger.rows.items():
         groups.setdefault((STATES.index(row.state), row.ref, row.claimed_at, row.expires_at), []).append(rva)
+    return [((STATES[state], *rest), rvas) for (state, *rest), rvas in sorted(groups.items())]
+
+
+def render_ledger(ledger, cap=CAP):
+    """The bot's comment. Functions that share state and dates share a line."""
     lines = [f'**Claims of {ledger.login}**: {len(ledger.held())} of at most {cap} functions held.', '',
              'The PR bot keeps this list; editing the issue changes nothing. Dates are UTC. `active` is yours until the '
              'second date, `in_pr` for as long as the pull request is open, `released` is free for others, and '
              '`cooldown` is free for others and closed to you until the second date.', '',
              '```text', f'{MARKER} {ledger.build_id}', '# state ref claimed_at expires_at functions']
-    lines += [f'{STATES[state]} {ref} {claimed_at} {expires_at} {spell(rvas)}'
-              for (state, ref, claimed_at, expires_at), rvas in sorted(groups.items())]
+    lines += [f'{" ".join(shared)} {spell(rvas)}' for shared, rvas in _groups(ledger)]
     lines += ['```', f'<!-- skyrim-claim-ledger-meta last_comment_id={ledger.last_comment_id} -->']
     text = '\n'.join(lines) + '\n'
     if len(text) >= claims.BODY_LIMIT:
@@ -288,11 +293,14 @@ def as_claim(raw, comments, trusted, now=None):
     """The ledger issue `raw` as a claim record. `trusted(comment)` says whether a maintainer wrote a comment.
 
     `entries` are the functions held now; `ledger` is {'0x..': [state, claimed_at, expires_at]} of every row."""
-    now = now or datetime.now(timezone.utc)
     login = _login(raw)
     text = next((c['body'] for c in comments
                  if trusted(c) and BLOCK.search((c.get('body') or '').replace('\r\n', '\n'))), None)
-    ledger = parse_ledger(text, login, raw['number'])
+    return _record(raw, parse_ledger(text, login, raw['number']), now)
+
+
+def _record(raw, ledger, now=None):
+    now = now or datetime.now(timezone.utc)
     held = sorted(rva for rva in ledger.held()
                   if ledger.rows[rva].state == 'in_pr' or now < claims.stamp(ledger.rows[rva].expires_at))
     return dict(claims.parse_issue(dict(raw, title='', body='', assignees=[])), title=raw.get('title') or '',
@@ -310,7 +318,83 @@ def read_claim(api, repo, raw, trusted=by_maintainer, now=None):
     return as_claim(raw, api(f'repos/{repo}/issues/{raw["number"]}/comments?per_page=100&page=1'), trusted, now)
 
 
-# The GitHub side: `sync` reads three lists, applies `reconcile` and writes only what changed.
+# All ledgers in one file, so that a reader needs one read however many contributors there are. It repeats what the
+# comments say. A ledger that is not in it is read from its comment.
+
+FILE_BRANCH = 'claims'  # one commit, replaced on every change, so that clones do not grow
+FILE_NAME = 'claims.json'
+FILE_LIMIT = 1_000_000  # GitHub leaves the text of a larger file out of its answer
+FILE_NOTE = ('Written by the PR bot from the claim ledgers; do not edit. Dates are UTC. An `active` claim ends at '
+             'expires_at. Claims on old `claim:` issues are not listed here.')
+
+
+def render_file(ledgers):
+    def entry(ledger):
+        return dict(issue=ledger.issue_number, login=ledger.login, build=ledger.build_id,
+                    last_comment_id=ledger.last_comment_id,
+                    claims=[dict(state=state, pull_request=ref, claimed_at=claimed_at, expires_at=expires_at,
+                                 functions=spell(rvas))
+                            for (state, ref, claimed_at, expires_at), rvas in _groups(ledger)])
+    entries = [entry(ledger) for ledger in sorted(ledgers, key=lambda ledger: ledger.issue_number) if ledger.rows]
+    text = json.dumps(dict(note=FILE_NOTE, ledgers=entries), indent=1) + '\n'
+    return text if len(text) < FILE_LIMIT else render_file([])  # readers then use the comments
+
+
+def parse_file(text):
+    """{issue number: Ledger}"""
+    found = {}
+    for entry in json.loads(text)['ledgers']:
+        rows = {int(rva, 16): Row(part['claimed_at'], part['expires_at'], part['state'], part['pull_request'])
+                for part in entry['claims'] for rva in part['functions'].split()}
+        found[entry['issue']] = Ledger(entry['login'], entry['build'], rows, entry['last_comment_id'], entry['issue'])
+    return found
+
+
+def _read_file(api, repo):
+    return base64.b64decode(api(f'repos/{repo}/contents/{FILE_NAME}?ref={FILE_BRANCH}')['content']).decode()
+
+
+def read_claims(api, repo, raws, warn, now=None):
+    """The claim records of the ledger issues `raws`. One that cannot be read is left out, with a call of `warn`."""
+    if not raws:
+        return []
+    try:
+        published = parse_file(_read_file(api, repo))
+    except Exception:  # not there yet, or not readable: the comments say the same
+        published = {}
+    records = []
+    for raw in raws:
+        ledger = published.get(raw['number'])
+        try:
+            records.append(_record(raw, ledger, now) if ledger and ledger.login == _login(raw)
+                           else read_claim(api, repo, raw, now=now))
+        except ValueError as exc:
+            warn(f'warning: claim ledger #{raw["number"]} left out: {exc}')
+    return records
+
+
+def _publish(gh, repo, ledgers):
+    """Bring the file up to date. Returns whether it had to be written."""
+    text = render_file(ledgers)
+    try:
+        if _read_file(gh.api, repo) == text:
+            return False
+    except (RuntimeError, ValueError, KeyError):
+        if not any(ledger.rows for ledger in ledgers):
+            return False  # nothing to publish yet
+
+    def send(method, path, **data):
+        return gh.run('api', '-X', method, f'repos/{repo}/git/{path}', '--input', '-', stdin=json.dumps(data))
+    tree = json.loads(send('POST', 'trees', tree=[dict(path=FILE_NAME, mode='100644', type='blob', content=text)]))
+    commit = json.loads(send('POST', 'commits', message='Publish the claim ledgers', tree=tree['sha'], parents=[]))
+    try:
+        send('PATCH', f'refs/heads/{FILE_BRANCH}', sha=commit['sha'], force=True)
+    except RuntimeError:  # the first time there is no branch
+        send('POST', 'refs', ref=f'refs/heads/{FILE_BRANCH}', sha=commit['sha'])
+    return True
+
+
+# The GitHub side: `sync` reads three lists and the file, applies `reconcile` and writes only what changed.
 
 SUNSET_LABEL = 'claim-sunset'
 SUNSET_BATCH = 50  # issues told or closed in one pass, so that the bot stays under GitHub's limit on writing
@@ -501,7 +585,7 @@ def sync(gh, repo, maintainers, matched, starts, build_id, functions_of, now=Non
         if last > state[key].last_comment_id:  # a comment without a command is read once too
             state[key].last_comment_id = last
             changed.append(key)
-    answers = {}
+    answers, written = {}, []
     for result in results:
         text = refusal_text(result)
         if text:
@@ -516,6 +600,7 @@ def sync(gh, repo, maintainers, matched, starts, build_id, functions_of, now=Non
             elif key in changed:
                 gh.edit_comment(comment['id'], render_ledger(ledger))
                 report['changed'].append(node['number'])
+            written.append(replace(ledger, login=_login(node), issue_number=node['number']))
             for text in answers.get(key, ()):
                 gh.comment(node['number'], text)
             # An empty ledger is closed, not thrown away: the next command on it opens it again.
@@ -525,6 +610,10 @@ def sync(gh, repo, maintainers, matched, starts, build_id, functions_of, now=Non
                 gh.run('issue', 'reopen', node['number'], '--repo', repo)
         except (RuntimeError, ValueError) as exc:  # the other ledgers still get their turn
             report['failed'].append(f'#{node["number"]}: {exc}')
+    try:
+        _publish(gh, repo, written)
+    except (RuntimeError, ValueError, KeyError) as exc:  # the next pass tries again
+        report['failed'].append(f'{FILE_NAME}: {exc}')
 
     if sunset is not None:
         _sunset(gh, repo, legacy, labels, sunset, now, report)

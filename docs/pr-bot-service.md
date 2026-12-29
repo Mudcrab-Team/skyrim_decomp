@@ -236,6 +236,12 @@ label exists. A clone whose `tools/` is older keeps filing claim issues, which c
 both variables and rename the label (`gh label edit claim-ledger --name claim-ledger-off`): `./sr claim` files claim issues
 again. Every reader ignores the ledgers then, so what they hold is free until its owner claims it again.
 
+Each pass also publishes all ledgers as one file, `claims.json` on the branch `claims`
+(`https://raw.githubusercontent.com/<owner>/<repo>/claims/claims.json`). `./sr` reads it in place of one comment per
+contributor. The branch is a single commit the bot replaces when a claim changes. The file repeats the ledger comments, which
+stay the claims: the bot's claim check reads the comment itself, and a ledger missing from the file is read from its comment. Delete
+the branch if you ever run a bot without this step while ledgers are on; the file would no longer follow the comments.
+
 Each bot sticky comment also carries a `<!-- pr-state ... -->` footer naming the head, outcome kind and bot
 revision. Before claiming an unassigned PR whose head is new to its local state, a running bot checks the live
 sticky from peer maintainer bots and adopts an already-settled or held status instead of claiming, re-running or

@@ -1338,22 +1338,16 @@ class GitHub:
             it['updated_at'] = rest_fallback.again(lambda: batch_claims.activity(self.api, self.repo, it))
             return {k: it[k] for k in self.TIMELINE_FIELDS if k == 'updated_at' or (k in it and k not in had)}
 
-        def ledger(it):
-            try:
-                return rest_fallback.again(lambda: claim_ledger.read_claim(self.api, self.repo, it))
-            except ValueError as exc:
-                self.ctx.say(f'warning: claim ledger #{it["number"]} left out: {exc}')
-
-        if len(todo) + len(ledgers) > 1:
+        if len(todo) > 1:
             from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(todo) + len(ledgers))) as pool:
-                results, records = pool.map(timeline, todo), pool.map(ledger, ledgers)
-                results, records = list(results), list(records)
+            with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(todo))) as pool:
+                results = list(pool.map(timeline, todo))
         else:
-            results, records = [timeline(it) for it in todo], [ledger(it) for it in ledgers]
+            results = [timeline(it) for it in todo]
         for it, fields in zip(todo, results):
             fresh[str(it['number'])] = {'listed': listed[str(it['number'])], 'at': now, 'fields': fields}
-        items = [batch_claims.parse_issue(it) for it in pending] + [it for it in records if it]
+        items = [batch_claims.parse_issue(it) for it in pending]
+        items += claim_ledger.read_claims(self.api, self.repo, ledgers, self.ctx.say)
         out = batch_claims.ClaimIndex(items)
         if wanted is not None:
             return out
