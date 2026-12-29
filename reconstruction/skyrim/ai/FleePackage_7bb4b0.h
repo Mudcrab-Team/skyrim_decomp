@@ -8,7 +8,7 @@
 // LoadPackage49d600, a_package: GUESS(low); CrashLogger names the function TESPackage::LoadGame
 // LoadReferenceHandle17a940, a_handle: GUESS(low); TempLoadGameBuffer::Function17a940 in the merged unit TempLoadGameBuffer_17a940
 // LoadVariable637e10: GUESS(low); the merged unit SpectatorPackage_7c2210.h calls it SpectatorPackageReader::ReadCount
-// TESPackage, ObjectRefHandle, BGSSaveGameBuffer, BGSLoadGameBuffer, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, Data, size, capacity, Reserve, Grow, SaveValue, SaveDataEndian, SaveReference, SaveVariable, SaveForm, get, LoadDataEndian: from the included headers, labelled there
+// TESPackage, ObjectRefHandle, BGSSaveGameBuffer, BGSLoadGameBuffer, BSTArray_79b410, HeapStorage_79b410, CountEntries, Data, size, capacity, Reserve, Grow, SaveValue, SaveDataEndian, SaveReference, SaveVariable, SaveForm, get, LoadDataEndian: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -35,7 +35,6 @@ public:
     void WriteToSaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x7bb4b0
     // Reads what WriteToSaveGame wrote, in the same order.
     void ReadFromSaveGame(BGSLoadGameBuffer* a_buffer);  // compared: 0x7bb690
-
 
     HandleArray     unkE0;     // E0
     float           unkF8[3];  // F8

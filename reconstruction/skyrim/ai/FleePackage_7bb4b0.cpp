@@ -56,8 +56,7 @@ void FleePackage::WriteToSaveGame(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveReference(ObjectRefHandle(unk108), 0);
     a_buffer->SaveReference(ObjectRefHandle(unk10C), 0);
 
-    // NOTE: original tests the address of the array, although there always is one
-    const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unkE0, size);
+    const std::uint32_t count = CountEntries(&unkE0, unkE0.size);
     a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         const ObjectRefHandle handle(unkE0.Data()[i]);

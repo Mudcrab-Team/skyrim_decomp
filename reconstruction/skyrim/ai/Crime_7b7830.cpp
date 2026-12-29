@@ -29,8 +29,7 @@ void Crime::Function7b7830(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveForm(unk40, 0);
     {
         BSReadLockGuard listGuard(lock);
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&actorsKnowOfCrime, size);
+        const std::uint32_t count = CountEntries(&actorsKnowOfCrime, actorsKnowOfCrime.size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             const ActorHandle  handle(actorsKnowOfCrime.Data()[i]);

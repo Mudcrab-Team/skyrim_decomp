@@ -8,7 +8,7 @@
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
 // SavePoint, a_point, handle, count, i: GUESS(low); invented helpers and locals
 // CombatObject, NiPoint3: from skyrim/ai/combat/CombatAreaReference_80ef80.h, labelled there
-// BSTArray, _size, _data, ARRAY_SIZE_OR_ZERO: from bscore/BSTArray_73c7e0.h and bscore/BSTArray_79b410.h, labelled there
+// BSTArray, _size, _data, CountEntries: from bscore/BSTArray_73c7e0.h and bscore/BSTArray_79b410.h, labelled there
 // BGSSaveGameBuffer, ActorHandle, SaveActorReference, SaveValue: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // Adapted bodies: SavePoint and SaveGame, from CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the array loop there follows the merged unit unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp
 #pragma once
@@ -23,8 +23,9 @@
 // guess: writes a combat object, or that there is none
 void SaveObject854fa0(BGSSaveGameBuffer* a_buffer, CombatObject* a_object);  // compared callee: 0x854fa0
 
-// The function that the included buffer header declares as BGSSaveGameBuffer::SaveVariable; CombatInventory_825510.cpp calls it by this name.
-void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // compared callee: 0x639cd0
+// BGSSaveGameBuffer::SaveVariable under another name. It stays for the merged CombatInventory_825510.cpp, which takes it from this header;
+// the function below calls the member.
+void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // callee at 0x639cd0
 
 // Writes the three components of a point.
 inline void SavePoint(BGSSaveGameBuffer* a_buffer, const NiPoint3& a_point)
@@ -38,7 +39,6 @@ class CombatCoverSearchData
 {
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x813d70
-
 
     ActorHandle        searchedActor;  // 00
     std::uint32_t      unk04;          // 04

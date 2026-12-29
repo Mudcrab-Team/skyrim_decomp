@@ -11,16 +11,14 @@ void CombatTargetLocationSearch::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
     SaveObject854fa0(a_buffer, result);
     {
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&array1, _size);
+        const std::uint32_t count = CountEntries(&array1, array1._size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             a_buffer->SaveValue(static_cast<const std::uint32_t*>(array1._data)[i]);
         }
     }
     {
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&array2, _size);
+        const std::uint32_t count = CountEntries(&array2, array2._size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             static_cast<const SearchPlace85a0f0*>(array2._data)[i].SaveGame(a_buffer);

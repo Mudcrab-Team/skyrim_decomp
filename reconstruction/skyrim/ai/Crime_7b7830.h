@@ -8,7 +8,7 @@
 // Crime::crimeID: GUESS(low); the name of the merged header skyrim/ai/ProcessLists_782700.h
 // Crime::Function7b7830, unk04, unk0C, unk4C, unk54, unk6A, a_buffer, listGuard, count, i, handle, refr, actor: GUESS(low)
 // SaveTimeOne_736f90, a_value: GUESS(low); the name of the merged unit leaves/BGSSaveGameBufferSave_02.cpp, which saves a time stamp
-// ActorHandle, ObjectRefHandle, TESForm, BGSSaveGameBuffer, ActorPointer18ff80, BSReadWriteLock, BSReadLockGuard, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, SaveValue, SaveForm, get, SaveActorReference, size, SaveVariable, Data: from the included headers, labelled there
+// ActorHandle, ObjectRefHandle, TESForm, BGSSaveGameBuffer, ActorPointer18ff80, BSReadWriteLock, BSReadLockGuard, BSTArray_79b410, HeapStorage_79b410, CountEntries, SaveValue, SaveForm, get, SaveActorReference, size, SaveVariable, Data: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -32,7 +32,6 @@ class TESFaction : public TESForm
 struct Crime
 {
     void Function7b7830(BGSSaveGameBuffer* a_buffer);  // compared: 0x7b7830
-
 
     std::uint32_t   unk00;    // 00
     std::uint32_t   unk04;    // 04

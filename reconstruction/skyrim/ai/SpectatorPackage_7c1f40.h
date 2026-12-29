@@ -7,7 +7,7 @@
 // unk38, RefrPointer18ff80, a_buffer, age, count, entry, elapsed, handle, refr, i: GUESS(low); invented names
 // g_counterValue3275610: GUESS(low); the spelling of the merged header bsmain/Main_6595c0.h
 // GetTickCount: OBSERVED; the import the image calls, declared as in the merged header bsaudio/BSAudioManager_ccb540.h
-// TESPackage, ObjectRefHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410, ARRAY_SIZE_OR_ZERO, SaveValue, SaveDataEndian, SaveVariable, size, Data, SaveForm, get: from the included headers, labelled there
+// TESPackage, ObjectRefHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BGSSaveGameBuffer, BSTArray_79b410, HeapStorage_79b410, CountEntries, SaveValue, SaveDataEndian, SaveVariable, size, Data, SaveForm, get: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -47,7 +47,6 @@ class SpectatorPackage : public TESPackage
 public:
     // Writes the package, its values and every entry; times are written as ages.
     void WriteToSaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x7c1f40
-
 
     std::uint32_t startTime;    // E0
     std::uint32_t valueE4;      // E4

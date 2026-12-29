@@ -14,8 +14,7 @@ void TESActorBaseData::Function1dda10(BGSSaveFormBuffer* a_buf)
         a_buf->SaveDataEndian(&actorData, sizeof(actorData), 1, 0);
     }
     if (HasFlagBit(a_buf->GetChangedFlags(), kFactionsBit)) {
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&factions, iSize);
+        const std::uint32_t count = CountEntries(&factions, factions.iSize);
         a_buf->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             FACTION_RANK& entry = factions[i];

@@ -35,8 +35,7 @@ void SandBoxActorPackageData::SaveGame(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveReference(ObjectRefHandle(handle4C), 0);
     a_buffer->SaveReference(ObjectRefHandle(handle54), 0);
 
-    // NOTE: original tests the address of the array, although there always is one
-    const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unk28, size);
+    const std::uint32_t count = CountEntries(&unk28, unk28.size);
     a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         SandBoxEntry& entry = unk28.Data()[i];

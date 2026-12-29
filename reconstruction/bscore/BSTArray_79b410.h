@@ -6,7 +6,7 @@
 // Element_79b410, Element_11dce20, Element_11f8430, Element_148e010, Element_79b500, Element_8e8a90, Element_11dcf10, Element_1272fb0: GUESS(low); elements of an unknown class
 // CountedObject_79b410, Slot00, DeleteThis, refCount, CountedPointer_79b410, object, held, count: GUESS(low)
 // Object_82c870, Object_858090, Object_109eac0, Object_10c25f0: GUESS(low) STANDIN; the counted classes of four arrays are not known
-// ARRAY_SIZE_OR_ZERO, a_array, a_size: GUESS(low)
+// CountEntries, Array, a_array: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -66,9 +66,14 @@ public:
     std::uint32_t size;
 };
 
-// The number of entries of an array that a caller may not have: a_array points at the array or is null, and no array counts
-// as an empty one. a_size is the member that holds the number, which the array classes name differently.
-#define ARRAY_SIZE_OR_ZERO(a_array, a_size) ((a_array) ? (a_array)->a_size : 0)
+// Returns how many entries an array has; no array counts as an empty one. guess: a general save helper, which callers that hold
+// the array through a pointer use too. The array classes name the member with the number differently, so the caller names it.
+template <class Array>
+inline std::uint32_t CountEntries(const Array* a_array, const std::uint32_t& a_size)
+{
+    // NOTE: original tests the pointer to the array, although these callers pass a member
+    return a_array ? a_size : 0;
+}
 
 // An element of 0x40 bytes.
 struct Element_79b410

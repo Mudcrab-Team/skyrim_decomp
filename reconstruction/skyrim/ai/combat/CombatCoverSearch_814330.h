@@ -7,7 +7,7 @@
 // searchedActor, unk04, unk08, unk0C, unk10, unk11, unk14, unk18, unk1C, unk28, unk34, unk38, unk50, result, unk70, unk74, a_buffer: GUESS(low); the offsets are those of the merged unit CombatCoverSearch_816350.h, the types follow what is written here
 // SaveObject854fa0, a_object: GUESS(low); the name the merged unit CombatBehaviorSearchInvestigateDoor_8c8990.h gives the callee
 // SavePoint, a_point, count, handle, i: GUESS(low); invented helpers and locals
-// CombatObject, NiPoint3, BGSSaveGameBuffer, ActorHandle, BSTArray, ARRAY_SIZE_OR_ZERO, SaveDataEndian, SaveActorReference, SaveValue, _size, SaveVariable, _data: from the included headers, labelled there
+// CombatObject, NiPoint3, BGSSaveGameBuffer, ActorHandle, BSTArray, CountEntries, SaveDataEndian, SaveActorReference, SaveValue, _size, SaveVariable, _data: from the included headers, labelled there
 // CombatCoverSearch and CombatCoverSearchData are declared again: the merged views (CombatCoverSearch_816100.h, CombatCoverSearch_816350.h) have no save function, their bases do not declare its slot, and the data does not type the handle, the points or the object.
 #pragma once
 

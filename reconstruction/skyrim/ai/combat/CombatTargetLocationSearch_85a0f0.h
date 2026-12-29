@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names, through the included skyrim_shared/saveload/HandleManager18ff80_442be0.h, skyrim/ai/combat/CombatCoverSearchData_813d70.h, header; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names, through the included skyrim_shared/saveload/HandleManager18ff80_442be0.h and skyrim/ai/combat/CombatCoverSearchData_813d70.h; the pinned image listing).
 // Code origin: written from the pinned image listing; the array loops follow CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT), the writing of an actor follows the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatTargetLocationSearch: EXE_RTTI STANDIN; the function is slot 3 of its table
@@ -8,7 +8,7 @@
 // SearchPlace85a0f0, SearchValues85a0f0, values, unk00, unk04, unk08, unk10, unk14: STANDIN GUESS(low); the elements of the second array, whose class is not known
 // SearchPlace85a0f0::SaveGame, SearchValues85a0f0::SaveGame, a_buffer, count, pointer, i: GUESS(low)
 // ActorPointer18ff80: GUESS(low); the name of the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
-// SavePoint, SaveObject854fa0, CombatObject, NiPoint3, BSTArray, _size, _data, ARRAY_SIZE_OR_ZERO, get, BGSSaveGameBuffer, ActorHandle, SaveVariable, SaveValue, SaveForm, SaveFormID: from CombatCoverSearchData_813d70.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
+// SavePoint, SaveObject854fa0, CombatObject, NiPoint3, BSTArray, _size, _data, CountEntries, get, BGSSaveGameBuffer, ActorHandle, SaveVariable, SaveValue, SaveForm, SaveFormID: from CombatCoverSearchData_813d70.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // Adapted bodies: the array loops from CombatCoverSearch::SaveGame in CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the two actor blocks from BGSSaveGameBuffer::SaveActorReference in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.cpp (MIT)
 #pragma once
 
@@ -62,8 +62,6 @@ class CombatTargetLocationSearch : public CombatObject
 public:
     std::uint32_t GetObjectType() override;                        // 02
     void          SaveGame(BGSSaveGameBuffer* a_buffer) override;  // 03, compared: 0x85a0f0
-
-
 
     CombatObject*               result;         // 10
     BSTArray<std::uint32_t>     array1;         // 18

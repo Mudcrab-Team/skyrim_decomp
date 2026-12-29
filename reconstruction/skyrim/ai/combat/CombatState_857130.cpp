@@ -41,8 +41,7 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
     bleedOutDialogueTimer.SaveGame(a_buffer);
     fleeDialogueTimer.SaveGame(a_buffer);
     {
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&unreachableLocations, _size);
+        const std::uint32_t count = CountEntries(&unreachableLocations, unreachableLocations._size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             UnreachableLocation& entry = static_cast<UnreachableLocation*>(unreachableLocations._data)[i];
@@ -51,8 +50,7 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a_buffer)
         }
     }
     {
-        // NOTE: original tests the address of the array, although there always is one
-        const std::uint32_t count = ARRAY_SIZE_OR_ZERO(&combatThreats, _size);
+        const std::uint32_t count = CountEntries(&combatThreats, combatThreats._size);
         a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             a_buffer->SaveFormID(static_cast<CombatThreat* const*>(combatThreats._data)[i]->formid, 0);

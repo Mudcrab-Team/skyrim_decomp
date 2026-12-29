@@ -9,7 +9,7 @@
 // unk1C, CombatThreat::unk00: GUESS(low)
 // SaveTimeOne_736f90, a_value, a_buf: GUESS(low); the name the matched unit leaves/BGSSaveGameBufferSave_02.cpp gives the function at this address, which saves a time stamp
 // SavePoint, a_point, count, entry, i: GUESS(low); invented helpers and locals
-// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray, ARRAY_SIZE_OR_ZERO, SaveDataEndian, SaveValue, _size, SaveVariable, _data, SaveFormID: from the included headers, labelled there
+// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray, CountEntries, SaveDataEndian, SaveValue, _size, SaveVariable, _data, SaveFormID: from the included headers, labelled there
 // CombatState is declared again: the merged views (CombatState_856970.h and others) declare one function each and few members. Also declared again: UnreachableLocation, whose place in CombatState_856970.h has no save function; CombatThreat, whose merged headers (CombatThreat_8633b0.h and others) bring their own bases and point type; AITimeStamp, whose merged headers (AITimeStamp_736ff0.h, DetectionState_7c6760.h and others) bring classes that this unit has from elsewhere.
 #pragma once
 
@@ -52,8 +52,6 @@ class CombatState
 {
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x857130
-
-
 
     float                         unk00;                        // 00
     bool                          isFleeing;                    // 04
