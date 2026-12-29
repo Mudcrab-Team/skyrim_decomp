@@ -23,6 +23,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/5f0a50.cpp"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the unchanged public draft and community noexcept constructor forms",
+        "plain and noexcept lookup wrappers, lambdas, and a noexcept lookup constructor in a local multi-variant compile",
+        "one 113-candidate permuter run"
+      ],
+      "still_differs": "one padding instruction after the handle lookup call is missing; the two exception states and their cleanup actions have the same structure",
+      "suspected_cause": "a source lifetime or callee exception boundary adds call-site padding without removing the existing cleanup state",
+      "best_similarity": 99.18,
+      "similarity_basis": "aligned matching bytes in the cleaned reconstruction compare (unverified)",
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/5f0a50.cpp"
+      }
     }
   ]
 }
