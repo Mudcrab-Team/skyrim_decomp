@@ -30,16 +30,17 @@
 // BSNavmeshTriangle::IsPreferred, BSNavmeshTriangle::kPreferredBit: GUESS(low); the bit is TriangleFlag::kPreferred in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSNavmesh.h (MIT)
 // BSNavmeshTriangle::flags, BSNavmesh::Function11deea0, Pathing::Function11be010, a_mesh, a_position: GUESS(low); the two functions as in the merged BSPathingLOSGridMap_1200960.h and Pathing_11be010.h
 // BSPathingGoal::SetLocation, a_newLocation, a_navMeshInfo, a_source, a_point: GUESS(low); the first four as in the merged BSPathingLocation.h and NavMeshSearchFitSphere_4eb2d0.h
-// a_location, a_radius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// a_location, a_radius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); a_location in the constructor of BSPathingLocation
 // Function11b7580, Function4e7920, GetRandomPointInTriangle, GetTriangleVertices, HasLocationFlag2, a_room, functor, kLocationFlag2, kNoTriangle, kPathingMemContext: GUESS(low)
 // mesh, position, iEdgeIndex, areaCenter, areaRadius: GUESS(low)
-// SetGoalLocation, a_location, a_source, a_other: GUESS(low)
+// SetGoalLocation, a_source, a_other: GUESS(low); also its a_location
 // Key4e5b10, Value4e5b10, AStarNodePage, firstPage, lastLink, lastPage, freePages, writePos, readPos, count, kBucketCount, maxFitness, buckets, nodeHeap, nodeMap, searchQueue, bestNodeSoFar, lastSearchedNode, startNode, connectedNodes, isRunningInTasklet: GUESS(low); as in the merged Pathing_4d98d0.h
 // a_start, a_trianglesOut, a_edgesOut, a_triangle, a_first, a_second, a_third, a_result, a_node, a_nodes: GUESS(low)
 // request, startTriangle, searchRadius, isRestricted: GUESS(low); set by the search at 0x4e7920
 // unk00C, unk0C, unk14, unk2C, unk34, unk4C, unk18C, unk198, unk1A4, unk1B0, unk1B8: GUESS(low); named by offset
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -150,8 +151,6 @@ public:
 struct BSFastNavmeshTriLocation;
 
 // A place in the world and, once worked out, the navmesh triangle it lies on.
-struct BSFastNavmeshTriLocation;
-
 class BSPathingLocation
 {
 public:
@@ -262,7 +261,7 @@ static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
 // Where a path should end.
 struct BSPathingGoal
 {
-    // Takes over a location but keeps the client data that was there.
+    // Takes over a location but keeps the client data that was there. SetGoalLocation below does the same for a whole request.
     void SetLocation(const BSPathingLocation& a_newLocation)
     {
         const std::uint8_t clientData = location.clientData;

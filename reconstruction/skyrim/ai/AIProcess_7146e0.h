@@ -34,7 +34,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424d0000_8_f4_mbstarray.cpp:100 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f2.cpp:165 resembles BSPathingStart::SetHeading (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // IMovementParameters: EXE_RTTI
-// GetTargObjectType, GetTargReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorState, ActorState::DoSetMoveMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // actorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHasHeading, fHeading, fZDelta, fGoalRadius, kLocationFlag2, ClearIndexList, DOOR_USE, DOOR_USE_NONE, DOOR_USE_OPEN, SetDoorUse, kDoorUseShift, kDoorUseMask, actorFlags, Function69c160, Function69fa40, kRunning, PTYPE_SPECTATOR: GUESS(low)
@@ -596,9 +595,7 @@ enum PTYPE
 class PackageTarget
 {
 public:
-    std::int32_t GetTargObjectType() const;                   // external: 0x4a5b40
-    int GetTargValue() const;                                 // external: 0x4a5ba0
-    BSPointerHandle<TESObjectREFR> GetTargReference() const;  // external: 0x4a6610
+    int GetTargValue() const;  // external: 0x4a5ba0
 };
 
 // What an actor is told to do.
