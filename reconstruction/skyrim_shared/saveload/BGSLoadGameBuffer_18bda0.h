@@ -10,7 +10,6 @@
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_formID: GUESS(low)
 // BGSLoadGameBuffer::ReadBlock16: GUESS(low); the name in the merged BGSLoadGameBuffer_637eb0.h
-// BGSLoadGameBuffer::ReadFormID, a_formID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged BGSLoadGameBuffer.h
 // BGSLoadGameBuffer::LoadFormID, a_form: SIBLING(fo4-private@1b765c70, author-permission); as in the merged BGSLoadGameBuffer_5ea720.h, arpForm there
 #pragma once
 
@@ -32,7 +31,6 @@ public:
     void          Function4b4240(DECAL_CREATION_DATA& a_decalData);                                    // compared: 0x4b4240
     bool          ReadFormID(std::uint32_t& a_formID);                                                 // callee at 0x637ab0
     std::uint32_t LoadVariableSizedValue();                                                            // callee at 0x637e10; LoadPackedSize in one merged caller
-    bool          ReadFormID(std::uint32_t& a_formID);                                                  // callee at 0x637ab0
     void          LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_elementSize);     // callee at 0x637e70
     void          ReadBlock16(void* a_data, std::uint32_t a_size);                                     // the function at 0x637eb0; the size is not used there
     void          Function637ef0(float* dest, std::uint32_t byteCount);                                // callee at 0x637ef0

@@ -11,7 +11,8 @@
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiAVObject, NiCloningProcess and NiPointer: from the included shared headers, labelled there
 // Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
-// NiControllerSequence::Activate, NiControllerSequence::kInactive, a_priority, a_startOver, a_weight, a_easeInTime, a_partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerSequence::Activate, NiControllerSequence::kInactive, a_easeInTime, a_partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_priority, a_startOver, a_weight: GUESS(low); the parameters of NiControllerSequence::Activate, other names in the community header
 #pragma once
 
 #include <cstddef>
