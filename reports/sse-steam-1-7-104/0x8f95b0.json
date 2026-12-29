@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "32507e7a6f335ab6b6537704a26fd7b3fc7b7f19829c7870728b776adbb4be93",
+        "object_sha256": "309c8861b63802e47f0ab17ae7a9975fa1dabd0e836115c9d1a08d7b338a7e4f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_301750.h",
@@ -53,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
+    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -64,7 +64,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
+    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +77,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52509653970,
+    "run_id": 52586022037,
     "rva": "0x8f95b0",
     "schema": 2,
-    "source_sha256": "a34a32db82b11e5ab3851d89b572ea787f05cfc2ff054c0565418189b6cf2f04",
+    "source_sha256": "3c11d678aef274ad57a37761038b8c9b43e7a0c5c4b7ce7ec4375187b6713af4",
     "status": "pass",
     "symbols": [
       "?StartFurnitureMode@PlayerCamera@@QEAAXPEBVTESFurniture@@@Z"
@@ -116,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "ab6dd0cc63f67fa6a1303c5c537f0aa009b7319e508e08fa070b3103e413ed7d",
           "code_sections": 1,
-          "object_sha256": "32507e7a6f335ab6b6537704a26fd7b3fc7b7f19829c7870728b776adbb4be93"
+          "object_sha256": "309c8861b63802e47f0ab17ae7a9975fa1dabd0e836115c9d1a08d7b338a7e4f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8f95b0.cpp",
-          "source_revision": "a34a32db82b11e5ab3851d89b572ea787f05cfc2ff054c0565418189b6cf2f04"
+          "source_revision": "3c11d678aef274ad57a37761038b8c9b43e7a0c5c4b7ce7ec4375187b6713af4"
         },
         "symbol_map_sha256": "b5b093a94861d553ecf4faaadf1300d4945fbab4aa135582594fd0af038b2e98",
         "target": {
@@ -193,7 +193,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f95b0.cpp",
-    "digest": "a34a32db82b11e5ab3851d89b572ea787f05cfc2ff054c0565418189b6cf2f04",
+    "digest": "3c11d678aef274ad57a37761038b8c9b43e7a0c5c4b7ce7ec4375187b6713af4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_301750.h",
