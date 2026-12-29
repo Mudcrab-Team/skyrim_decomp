@@ -12,7 +12,7 @@ std::uint32_t ContentFiles_60a220::Function60a220(const BSTArray<const char*>& a
 {
     std::uint32_t result = kNothingRemoved;
     std::string   folder;
-    folder += "Data//";
+    folder += "Data//";  // literal: OBSERVED; length folded
     for (std::uint32_t i = 0; i < a_names.size(); ++i) {
         BSString    file(a_names[i]);
         std::string path = folder + MakeLower(file);

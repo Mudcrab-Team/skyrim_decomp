@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, with declarations of the merged headers named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); written here as Value571400 because no merged GFxValue has both the text access and the destructor that cannot throw
-// Function571400, Value571400, Table571400, Entry571400, View571400, GetText, HasIndirectText, Find, Set, Consume, g_requests32049c0, g_nameMember571400, g_resultMember571400, g_doneFunction571400, all other members and parameters: GUESS(low)
+// Function571400, Value571400, Table571400, Entry571400, View571400, GetText, g_requests32049c0, g_nameMember571400, g_resultMember571400, g_doneFunction571400, all other members and parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>

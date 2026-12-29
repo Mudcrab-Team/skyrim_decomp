@@ -1,11 +1,11 @@
 // Source exposure: mixed (sibling game-code names and bodies, 2013 map names, CrashLogger PDB names, the image's type information and community headers, through BSTArray_ce0a20.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. The meaning of the low bit and the order of points and times follow the merged FreeFunction_5400c0.h, which reads such a track.
+// Code origin: original reconstruction from the pinned image listing. The order of points and times follow the merged FreeFunction_5400c0.h, which reads such a track.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArray: from BSTArray_ce0a20.h, labelled there
 // ConstructItems: SYMBOLS(tesv-2013-map); as in BSTArray_ce0a20.h
 // NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there
 // Quaternion_540550, TrackKey_540550, PackedTrack_540550, MotionClip_540550, MotionClips_540550: GUESS(low)
-// PackTime_540550, IsStartingAtZero, Points, Times, taggedPoints, count, size, time, value, translations, rotations, duration, x, y, z, w, keys, times, points, clip, i, a_other, a_keys, a_start, a_count, a_time, a_duration, a_translations, a_rotations: GUESS(low)
+// PackTime_540550, IsMarked, SetMarked, a_marked, Points, Times, taggedPoints, count, size, time, value, translations, rotations, duration, x, y, z, w, keys, times, points, clip, i, a_other, a_keys, a_start, a_count, a_time, a_duration, a_translations, a_rotations: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,6 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/MemoryManager.h"
-#include "../../gamebryo/nimain/NiPoint3_7ab700.h"
 #include "../../gamebryo/nimain/NiPoint3_7ab700.h"
 
 struct Quaternion_540550
@@ -40,7 +39,7 @@ using TrackKeys_540550 = BSTArray<TrackKey_540550<T>, BSScrapArrayAllocator>;
 // Packs a time into 16 bits.
 std::uint16_t PackTime_540550(float a_time);  // callee at 0xfde800
 
-// The values of a track in one block, followed by their packed times. The low bit of the address says that the track starts at zero.
+// The values of a track in one block, followed by their packed times. The low bit of the address is a mark; the constructor sets it for every track with keys.
 template <class T>
 class PackedTrack_540550
 {
@@ -58,14 +57,19 @@ public:
                 times[i] = PackTime_540550(a_keys.QItems()[i].time);
                 points[i] = a_keys.QItems()[i].value;
             }
-            if (!IsStartingAtZero()) {
-                ++taggedPoints;
-            }
+            SetMarked(true);
         }
     }
     ~PackedTrack_540550();  // callee at 0x541090 for points
 
-    bool IsStartingAtZero() const { return (reinterpret_cast<std::uintptr_t>(taggedPoints) & 1) != 0; }
+    bool IsMarked() const { return (reinterpret_cast<std::uintptr_t>(taggedPoints) & 1) != 0; }
+
+    void SetMarked(bool a_marked)
+    {
+        if (a_marked != IsMarked()) {
+            taggedPoints += a_marked ? 1 : -1;
+        }
+    }
 
     // The values without the low bit.
     T* Points() const { return reinterpret_cast<T*>(reinterpret_cast<std::uintptr_t>(taggedPoints) & ~std::uintptr_t(1)); }

@@ -23,6 +23,5 @@ ThreadSlots_3c9480* Function3c9480()
                 reinterpret_cast<void* volatile*>(&g_threadSlotsList31e0460), g_threadSlots_tls_0x668, expected));
         } while (found != expected);
     }
-    ThreadSlotsNode_3c9480* const node = g_threadSlots_tls_0x668;
-    return node ? &node->slots : nullptr;
+    return ThreadSlotsNode_3c9480::SlotsOf(g_threadSlots_tls_0x668);
 }
