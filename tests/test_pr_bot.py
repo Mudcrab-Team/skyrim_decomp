@@ -2426,6 +2426,14 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertTrue(sub['symbols'].startswith('reports/b/unit-symbols/'))
         self.assertEqual([c[2] for c in self.seen('wine_confirm.py')], ['--unit'])
 
+    def test_every_function_the_record_step_leaves_out_has_a_reason(self):
+        self.bind_code = 1
+        _, failed = self.build((0x10, 0x30))
+        self.assertEqual(failed, {0x10, 0x30})
+        why = pr_bot.int_keys(self.state.get('record_why'))
+        self.assertEqual(why, {0x10: "its unit's symbol map could not be bound",
+                               0x30: 'no compare task of this run holds it'})
+
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
         plain = self.fake_run
