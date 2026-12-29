@@ -20,10 +20,10 @@
 class ContentStorea6cb10
 {
 public:
-    ~ContentStorea6cb10();  // compared callee: 0xa6cb10
+    ~ContentStorea6cb10();  // callee at 0xa6cb10
 
     // Returns the text recorded for an id, or null when the id is unknown.
-    const char* Functiona6d280(Capture584b00 a_id);  // compared callee: 0xa6d280
+    const char* Functiona6d280(Capture584b00 a_id);  // callee at 0xa6d280
 
     std::uint64_t unk000;  // 000
     std::uint64_t unk008;  // 008
@@ -74,7 +74,7 @@ struct ContentEntrya76e60
 };
 
 // Returns the entry with a name, or null.
-ContentEntrya76e60* Functiona76e60(const char* a_name, const BSTArray<ContentEntrya76e60*, BSTArrayHeapAllocator>& a_entries);  // compared callee: 0xa76e60
+ContentEntrya76e60* Functiona76e60(const char* a_name, const BSTArray<ContentEntrya76e60*, BSTArrayHeapAllocator>& a_entries);  // callee at 0xa76e60
 
 class ContentManagera67f20
 {

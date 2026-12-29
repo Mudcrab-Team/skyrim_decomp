@@ -25,7 +25,7 @@
 // currentFade, unk128 to unk156: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::SetName, BSLight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CloneTable, capacity, free, good, sentinel, entries, ClearProcessTable20aea0, ClearCloneTable20ade0, NiObject::Clone, NiCloningProcess, scale, refCount, TESObjectLIGH::GenDynamic: GUESS(low)
-// GetFormFlag, SetFormFlag4_1e6030, HasModel, kCloneContext, kCopiedFlagBit: GUESS(low)
+// GetFormFlag, SetFormFlag4_1e6030, kCloneContext, kCopiedFlagBit: GUESS(low)
 // g_defaultCopyType331c600, g_defaultAppendChar20cedf4, g_cloneSentinel2079518, g_processSentinel2079514: GUESS(low)
 // childrenTable, childrenData, childrenCapacity, childrenFreeIdx, childrenSize, childrenGrowth: GUESS(low); one array member in the PDB
 // unk00, unk08, unk0C, unk10, unk20, unk2C, unk3C, unk10A, unk10C, object: GUESS(low)

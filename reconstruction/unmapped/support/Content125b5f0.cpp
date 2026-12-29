@@ -13,6 +13,6 @@
 Content125b5f0::Content125b5f0(int a_kind, std::uint32_t a_flags, std::int64_t a_id)
 {
     BSString name;
-    name.Format("%lld", a_id);
+    name.Format(g_contentNumberFormat125b5f0, a_id);
     Function125b7a0(a_kind, a_flags, name.c_str());
 }

@@ -164,3 +164,13 @@ public:
 };
 static_assert(offsetof(bhkCharacterPointCollector, CollisionA) == 0x228, "bhkCharacterPointCollector::CollisionA offset");
 static_assert(sizeof(bhkCharacterPointCollector) == 0x240, "bhkCharacterPointCollector size");
+
+// Lets go of the bodies the collected contacts belong to.
+inline bhkCharacterPointCollector::~bhkCharacterPointCollector()
+{
+    AutoMemContext context(kCollectorMemoryContext);
+    for (auto collision = CollisionA.begin(); collision != CollisionA.end(); ++collision) {
+        collision->point.rootCollidableB->GetOwner()->removeReference();
+    }
+    CollisionA.clear();
+}

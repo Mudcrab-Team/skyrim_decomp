@@ -8,7 +8,7 @@
 // SpecificItemCollector::minHitFraction: SYMBOLS(fo4-pdb)
 // kLayerMask, kInvalidShapeKey, unk0C, unk1C, unk44, unk58, unk78: GUESS(low)
 // a_layer, a_actor, kFirstCustomLayer, kDefaultLayer, kBaseLayers, g_instance21a3e00: GUESS(low)
-// SpecificItemCollector::Init: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
+// SpecificItemCollector::Init, SpecificItemCollector::SetLayerCollisions: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // Community source: hkpShapeRayCastCollectorOutput::Reset resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/H/hkpShapeRayCastCollectorOutput.h:14 (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:24354 resembles hkpShapeRayCastCollectorOutput::Reset (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // Community source: hkpRayHitCollector::Reset resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/H/hkpRayHitCollector.h:20 (found by the origin check after drafting; nothing was adapted from it; MIT)
@@ -129,8 +129,18 @@ private:
         minHitFraction = 0.0f;
         filter = a_filter;
     }
+
+    // Sets the layers a custom layer collides with; the fixed layers keep their rules.
+    static void SetLayerCollisions(std::int32_t a_layer, std::uint64_t a_layers);
 };
 static_assert(sizeof(SpecificItemCollector) == 0x80, "SpecificItemCollector size");
 static_assert(offsetof(SpecificItemCollector, minHitFraction) == 0x74, "SpecificItemCollector::minHitFraction offset");
 
 extern void* g_instance21a3e00;  // the collision filter of the game's Havok worlds; the name of the merged BhkCollisionFilter_107f300.h
+
+inline void SpecificItemCollector::SetLayerCollisions(std::int32_t a_layer, std::uint64_t a_layers)
+{
+    if (a_layer >= kFirstCustomLayer) {
+        static_cast<bhkCollisionFilter*>(g_instance21a3e00)->layerBitfields[a_layer] = a_layers;
+    }
+}

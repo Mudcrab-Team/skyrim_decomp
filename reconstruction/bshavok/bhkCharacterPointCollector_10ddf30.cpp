@@ -9,13 +9,3 @@
 
 // emission helper, not compared: a constructor makes the compiler emit the deleting destructor compared here.
 bhkCharacterPointCollector::bhkCharacterPointCollector() {}
-
-// Lets go of the bodies the collected contacts belong to.
-bhkCharacterPointCollector::~bhkCharacterPointCollector()
-{
-    AutoMemContext context(kCollectorMemoryContext);
-    for (auto collision = CollisionA.begin(); collision != CollisionA.end(); ++collision) {
-        collision->point.rootCollidableB->GetOwner()->removeReference();
-    }
-    CollisionA.clear();
-}

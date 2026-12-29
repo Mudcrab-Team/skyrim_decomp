@@ -18,8 +18,6 @@ SpecificItemCollector::SpecificItemCollector(std::int32_t a_layer, Actor690be0* 
 
         const std::int32_t layer = a_layer >= kFirstCustomLayer ? a_layer : kDefaultLayer;
         const std::uint64_t layers = kBaseLayers | (std::uint64_t{ 1 } << (actorFilter.value & kLayerMask));
-        if (layer >= kFirstCustomLayer) {
-            static_cast<bhkCollisionFilter*>(g_instance21a3e00)->layerBitfields[layer] = layers;
-        }
+        SetLayerCollisions(layer, layers);
     }
 }
