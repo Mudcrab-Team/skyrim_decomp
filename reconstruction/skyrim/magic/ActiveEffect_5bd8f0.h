@@ -17,7 +17,6 @@
 // SkillUsageData::unk11, SkillUsageData::unk12, SkillUsageData::unk14, EffectSettingData::unk1A, EffectSettingData::unk1C, EffectSettingData::unk2C, Effect::unk0C, Effect::unk1C, ActiveEffect::unk86, ActiveEffect::unk8C, BSSoundHandle::unk05, BSSoundHandle::unk06: GUESS(low); filler words, called pad there in the community headers
 // Adapted bodies: ActiveEffect::CheckSkillUseConditions, GetCasterHandle, IsFlag80000Set and EffectArchetypes::IsFlagSet, from f4blk_140c50000_0_f4.cpp:1095 and the merged skyrim/magic/ActiveEffect_5bdb00.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14113b090.cpp:94 resembles IsFlagSet (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// MagicItem::GetCostliestEffectItem, Delivery, Delivery::kTotal, a_delivery, a_positiveArea, ActiveEffect::GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect::GetMagnitude, ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESObjectREFR, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValue, NiPoint3: from bsscript/Actor_6c5220.h, labelled there
 // BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer: declared and labelled in the included headers
@@ -60,10 +59,6 @@ struct Effect;
 namespace MagicSystem
 {
     enum class CastingSource : std::uint32_t;
-    enum class Delivery : std::int32_t
-    {
-        kTotal = 5
-    };
     enum class CastingType : std::int32_t
     {
         kConcentration = 2
@@ -199,7 +194,6 @@ public:
 
     void Preload();  // compared: 0x150b80
 
-    Effect*        GetCostliestEffectItem(MagicSystem::Delivery a_delivery, bool a_positiveArea) const;  // callee at 0x151a00
     EffectSetting* SetCostliestEffect();                                 // callee at 0x150aa0; finds and keeps avEffectSetting
     void           Function150df0(bool a_flag);                          // callee at 0x150df0
     void           Function150e80(PreloadableVisitor& a_visitor) const;  // callee at 0x150e80
@@ -343,7 +337,6 @@ public:
     void DoStandardCustomSkillUsage(float a_secondsElapsed);  // compared: 0x5bd8f0
 
     const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090
-    float                GetMagnitude() const;   // callee at 0x5bb0a0
 
     // The handle of the caster, by value.
     BSPointerHandle<Actor> GetCasterHandle() const { return caster; }
