@@ -4,11 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:416 (the body of RestartPath without a name; CC0-1.0)
 // Adapted bodies: RestartPath from the sibling above; ClearArray_11d3c00 follows BSTArray::clear in bscore/BSScrapArray.h
 // MovementPathManagerArbiter, IMovementSetGoal_11d3c00, IMovementQueryPathingState_11d3c00, IMovementState: EXE_RTTI STANDIN
-// BSPathingStart, location, tangent: CRASHLOGGER_PDB(59818@2026.10.24)
 // MessageQueue_11d3c00, MessageQueuePointer_11d3c00: STANDIN GUESS(low); the merged queue and its pointer with the functions that stay out of line here
 // ClearPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementPathManagerArbiter_11d4470.h
 // agents, registerInterface, pathingState, request, path, messageQueue, id, dataTracker: GUESS(medium); the members of the sibling class without their prefixes, as in that merged header
-// RestartPath, GetRequest, GetPathingLocation, GetMovementHeading, ClearArray_11d3c00, GetStart, PathingState, kState_Idle, kState_Following, kClientData1, Slot01, unk4C, unk74, unk34, lock: GUESS(low)
+// RestartPath, GetRequest, GetPathingLocation, GetMovementHeading, ClearArray_11d3c00, GetStart, PathingState, kState_Idle, kState_Following, kClientData1, Slot01, unk4C, unk74, lock: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,15 +15,6 @@
 
 #include "../../../skyrim_shared/pathfinding/BSPathingNode.h"
 #include "../../../unmapped/support/MovementPathManagerArbiter_11d4470.h"
-
-// Where a path starts and which way the mover faces there.
-struct BSPathingStart
-{
-    BSPathingLocation location;  // 00
-    float             tangent;   // 30
-    std::uint32_t     unk34;     // 34
-};
-static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
 
 // What moves an actor; tells where it is.
 class IMovementState : public IMovementInterface
@@ -113,8 +103,8 @@ private:
     // guess: one value of the client data of a start location.
     static constexpr std::uint8_t kClientData1 = 1;
 
-    // Where the present request starts; there has to be one. The merged request has only bytes at this place.
-    BSPathingStart& GetStart() const { return *reinterpret_cast<BSPathingStart*>(request.ptr->unk10); }
+    // Where the present request starts; there has to be one.
+    BSPathingStart& GetStart() const { return request.ptr->start; }
 };
 static_assert(offsetof(MovementPathManagerArbiter, pathingState) == 0x48, "pathingState offset");
 static_assert(offsetof(MovementPathManagerArbiter, lock) == 0x68, "lock offset");
