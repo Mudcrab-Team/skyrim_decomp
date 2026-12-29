@@ -20,7 +20,7 @@ void BShkbUtils::SetResourceIDs(const char* a_path, const hkbCharacter& a_charac
         FilePathUtilities::Join(a_path, GetText(project->animationPath), animationFolder);
 
         // The list must have one entry for each animation. A character may leave out the second list of file names.
-        // NOTE: original also tests whether the number of animations is negative, which it never is.
+        // The number of animations is signed; a negative one, as from a damaged file, is refused.
         const std::int32_t numAnimations = strings->animationNames._size;
         if (numAnimations >= 0 &&
             (strings->animationFilenames._size == 0 || a_files.iSize == static_cast<std::uint32_t>(strings->animationFilenames._size)) &&
