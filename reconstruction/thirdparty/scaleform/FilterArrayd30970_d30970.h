@@ -9,12 +9,14 @@
 // GFxPlaceObjectUnpackedData::FilterType, kDropShadow, kBlur, kGlow, kBevel, kAdjustColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FilterStorage_d30970, FilterArrayd30970, FilterArrayd7c720: STANDIN GUESS(low); two copies of one array class of which the second holds the resize inline
 // GFxPlaceObjectUnpackedData::Filter::operator=, GPoint::GPoint, GPoint::operator=, GPoint::SetPoint, GRenderer::BlurFilterParams::BlurFilterParams, GFxPlaceObjectUnpackedData::Filter::Filter, Resized36ed0, unk01, unk06, a_other, a_x, a_y, a_first, i: GUESS(low)
+// GFxPlaceObjectUnpackedData::Filter::GetOffset, radians, length, result: GUESS(low)
 // Cxformd6dcf0: from unmapped/support/Cxformd6dcf0.h, labelled there
 // Adapted bodies: ResizeNoConstruct and Resize from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 and include/RE/G/GArrayData.h:38 (MIT); Filter::operator=, GPoint::operator= and SetPoint from thirdparty/scaleform/GFxPlaceObjectUnpackedData_dde680 of the open pull request 4082 (commit 94f73a4b0a, same contributor, MIT).
 #pragma once
 
 #include "../../unmapped/support/Cxformd6dcf0.h"
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <new>
@@ -141,6 +143,16 @@ struct GFxPlaceObjectUnpackedData
                 colorMatrix[i] = a_other.colorMatrix[i];
             }
             return *this;
+        }
+
+        // How far the effect is moved, in pixels. The distance is kept in twentieths of a pixel, the angle in tenths of a degree.
+        GPointF GetOffset() const
+        {
+            const float radians = static_cast<float>(static_cast<std::int16_t>(angle)) * 3.1415927F / 1800.0F;
+            const float length = static_cast<float>(static_cast<std::int16_t>(distance));
+            GPointF     result;
+            result.SetPoint(cosf(radians) * length * 0.05F, sinf(radians) * length * 0.05F);
+            return result;
         }
 
         std::uint8_t                filterType;        // 00

@@ -6,8 +6,7 @@
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
 // SetColorKeepAlpha, ToAlpha, SetInner, a_color, a_rgb, a_opacity, a_inner, alpha: GUESS(low)
-// Cosine_15a98e8, Sine_15a98ee: OBSERVED; the image imports them from the C runtime as cosf and sinf
-// Options, kKnockout, kHideObject, UpdateOffset, SetDistance, SetAngle, SetKnockout, SetHideObject, a_distance, a_knockout, a_hideObject, a_angle, record, tenths, twentieths, radians, length: GUESS(low); named after the script properties and the filter modes that go with them
+// Options, kKnockout, kHideObject, SetKnockout, SetHideObject, a_knockout, a_hideObject: GUESS(low); named after the filter modes that go with them
 #pragma once
 
 #include <cstddef>
@@ -15,10 +14,6 @@
 
 #include "FilterArrayd30970_d30970.h"
 #include "GASFnCall_d0c840.h"
-
-// The cosine and the sine of the math library; the merged unmapped/support/FreeFunction_10c0e0.h declares the sine the same way.
-float Cosine_15a98e8(float a_angle);  // callee at 0x15a98e8
-float Sine_15a98ee(float a_angle);    // callee at 0x15a98ee
 
 extern const char g_blurXName_1a29b68[];     // 0x1a29b68, the script name of the width of the blur
 extern const char g_blurYName_1a29b70[];     // 0x1a29b70, the script name of the height of the blur
@@ -57,36 +52,6 @@ public:
 
     GASBitmapFilterObject(GASEnvironment* a_environment, std::uint32_t a_filterType, std::uint32_t a_mode);  // compared: 0xddd540
     ~GASBitmapFilterObject() override;
-
-    // Works out the offset of the effect in pixels. The angle is kept in tenths of a degree, the distance in twentieths of a pixel.
-    // forced inline: the image has these steps in place wherever a filter gets its distance or its angle: ten times in the constructors of the drop shadow, the glow and the bevel.
-    __forceinline void UpdateOffset()
-    {
-        const GFxPlaceObjectUnpackedData::Filter& record = filter;
-        const std::int16_t tenths = static_cast<std::int16_t>(record.angle);
-        const std::int16_t twentieths = static_cast<std::int16_t>(record.distance);
-        const float radians = static_cast<float>(tenths) * 3.1415927F / 1800.0F;
-        const float length = static_cast<float>(twentieths);
-        const float x = Cosine_15a98e8(radians) * length * 0.05F;
-        const float y = Sine_15a98ee(radians) * length * 0.05F;
-        filter.blurFilterParams.offset.SetPoint(x, y);
-    }
-
-    // Sets how far the effect is moved, in twentieths of a pixel. The offset is kept in step.
-    // forced inline: as above
-    __forceinline void SetDistance(std::uint16_t a_distance)
-    {
-        filter.distance = a_distance;
-        UpdateOffset();
-    }
-
-    // Sets the direction the effect is moved in, in tenths of a degree. The offset is kept in step.
-    // forced inline: as above
-    __forceinline void SetAngle(std::uint16_t a_angle)
-    {
-        filter.angle = a_angle;
-        UpdateOffset();
-    }
 
     // Sets whether the effect lies inside the area of the object.
     void SetInner(bool a_inner)
