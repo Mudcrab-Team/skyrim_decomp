@@ -43,10 +43,8 @@
 // AIProcess::GetCharController, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::unk048, AIProcess::processLevel (all six in ActorProcess here), ActorPackage, ActorPackage::package: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::SetPlantedExplosiveFlag, a_set: GUESS(low); as in the merged units for these addresses
 // ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_commanderHandle, a_commanded: GUESS(low)
-// TESObjectREFR::Function2e4920, TESObjectREFR::Function2e6a40, TESObjectREFR::Function2f3980: GUESS(low); the names of the merged units for these addresses
-// TESObjectREFR::GetOwner, TESObjectREFR::GetLinkedRef, a_keyword, BGSKeyword, ActorPackage::data, ActorPackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function2e6a40, TESObjectREFR::Function2f3980: GUESS(low); the names of the merged units for these addresses
 // ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk18: GUESS(low)
 // ObjectRefHandlePtr, ReferencePtr: GUESS(low); short names for the shared smart pointer over the two copies of the lookup
 // g_actor31df300, g_player3230778: GUESS(low); as in the merged units skyrim/ai/FleePackage_7ba6b0.h and bsscript/Actor_a02de0.h
 // unk70 to unk200, unk11, unk12, unk14, unk9C, unk0F4, Unk_01 to Unk_127: GUESS(low)
@@ -68,8 +66,6 @@
 
 class ActiveEffect;
 class Actor;
-class ActorPackageData;
-class BGSKeyword;
 class BGSLocation;
 class BSLight;
 class BipedAnim;
@@ -184,9 +180,6 @@ public:
     TESWorldSpace*    GetWorldSpace() const;        // callee at 0x2f3e00
     std::int32_t      GetShieldObjectSlot();        // callee at 0x2e5ba0
     void              Function2e7570(NiLight* a_light);  // callee at 0x2e7570
-    TESForm*          GetOwner() const;             // callee at 0x300440
-    TESObjectREFR*    GetLinkedRef(BGSKeyword* a_keyword);  // callee at 0x302050
-    void              Function2e4920(bool a_set);   // callee at 0x2e4920
     bool              Function2e6a40() const;       // callee at 0x2e6a40
     void              Function2f3980();             // callee at 0x2f3980
     void              VisitWorn5d5af0();            // callee at 0x5d5af0, does something for each worn item
@@ -257,8 +250,7 @@ struct ActorPackage
 {
     std::uint64_t unk00;     // 00
     TESPackage*   package;   // 08
-    ActorPackageData* data;  // 10
-    std::uint64_t unk18[3];  // 18
+    std::uint64_t unk10[4];  // 10
 };
 static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 
