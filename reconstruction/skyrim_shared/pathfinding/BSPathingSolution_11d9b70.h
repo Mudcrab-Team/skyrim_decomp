@@ -29,8 +29,9 @@ public:
     }
 };
 
-// The shared NiPoint3 has a subtraction but no addition and no scaling. The three that are needed here are written alike, each on
-// a copy of the first point, as the sibling has them.
+// The shared NiPoint3 has no addition and no scaling. It has a subtraction, but one that builds its result from the three
+// differences; the original works on a copy of the first point here, as the subtraction of the sibling does. The other two are
+// written alike.
 
 // Gives the vector from the second point to the first.
 inline NiPoint3 Subtract(const NiPoint3& a_left, const NiPoint3& a_right)

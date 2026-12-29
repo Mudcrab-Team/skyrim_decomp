@@ -30,7 +30,8 @@ public:
 };
 
 // A behavior that runs threads of its own. That it is a base class is a guess: CombatBehaviorSpawnParallel starts with the same
-// two members at the same places, and the nodes of both behaviors call the same Update.
+// two members at the same places, and the nodes of both behaviors call the same Update. Update itself stays in
+// CombatBehaviorParallel below, because the sibling names it so.
 class CombatBehaviorThreadGroup : public CombatBehavior
 {
 public:
