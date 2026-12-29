@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers, and through unmapped/support/Value.h, JsonCpp)
+// Source exposure: mixed (the pinned image listing; through the included bscore/BSFixedString_eb1040.h, bscore/BSStringT_10d660.h, bscore/BSUserContent_584ba0.h, bscore/ContentArray5b5ff0.h, bscore/MemoryManager.h, unmapped/support/ContentManagera67f20.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h, unmapped/support/FreeFunction_a6e0b0.h and unmapped/support/Value.h, JsonCpp, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
 // Code origin: written from the pinned image listing, except the bodies of the header that are listed under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa6f1c0 Functiona6f1c0
