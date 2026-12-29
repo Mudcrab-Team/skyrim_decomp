@@ -2,14 +2,16 @@
 // Code origin: adapted from the cited sibling body and a merged unit, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_f_o2.cpp:266 NavMesh::FixPortalsFromNavMeshDeletion
-// Adapted bodies: BSNavmeshInfo::GetAdjacentMeshID, from the merged skyrim_shared/pathfinding/NavMeshInfoMap_4c5190.h; the sibling has a longer one at line 147 of the cited file (CC0-1.0)
+// Adapted bodies: NavmeshPtr from the second cited sibling line (CC0-1.0); BSNavmeshInfo::GetAdjacentMeshID, from the merged skyrim_shared/pathfinding/NavMeshInfoMap_4c5190.h; the sibling has a longer one at line 147 of the cited file (CC0-1.0)
 // NavMesh, BSNavmesh and their methods: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h; BSPathingCell, BSPathingDoor, Pathing: from skyrim_shared/pathfinding/PathingDoor_4e1950.h; labelled there
+// NavmeshPtr, NavmeshPtr::pointer, previous: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_f_o2.cpp:226 NavmeshPtr (CC0-1.0)
 // TESForm, NiPoint3, BSTSmartPointer: from bsscript/Actor_6c5220.h; OwningArray5b6ed0: from bscore/OwningArray5b6ed0.h; labelled there
 // BSNavmeshInfo, navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the merged headers with this class bring another TESForm or NiPoint3
 // BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // NavMeshInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetAdjacentMeshID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_index, unk43: GUESS(low)
+// a_index, a_mesh, unk43: GUESS(low)
 // RemoveAdjacentMeshByIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unmapped/support/FreeFunction_11eabd0.h has it as the free function Function11eabd0 with a stand-in for the object
 // NavMeshInfoMap, BSNavmeshInfoMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, a_id, a_results: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -28,6 +30,48 @@
 #include "skyrim_shared/pathfinding/PathingDoor_4e1950.h"
 
 struct BSCompressedNavmeshBounds;
+
+// Keeps a loaded mesh alive while it is changed. The shared BSTSmartPointer has no assignment from a plain pointer.
+template <class T>
+class NavmeshPtr
+{
+public:
+    NavmeshPtr() :
+        pointer(nullptr)
+    {}
+
+    ~NavmeshPtr()
+    {
+        if (pointer) {
+            BSTSmartPointerIntrusiveRefCount<T>::Release(pointer);
+        }
+    }
+
+    NavmeshPtr(const NavmeshPtr&) = delete;
+    NavmeshPtr& operator=(const NavmeshPtr&) = delete;
+
+    // Holds another mesh, then lets go of the one before.
+    NavmeshPtr& operator=(T* a_mesh)
+    {
+        if (a_mesh != pointer) {
+            T* const previous = pointer;
+            if (a_mesh) {
+                BSTSmartPointerIntrusiveRefCount<T>::Acquire(a_mesh);
+            }
+            pointer = a_mesh;
+            if (previous) {
+                BSTSmartPointerIntrusiveRefCount<T>::Release(previous);
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return pointer; }
+    explicit operator bool() const { return pointer != nullptr; }
+
+private:
+    T* pointer;  // 00
+};
 
 // What the game knows about a navigation mesh that need not be loaded.
 class BSNavmeshInfo

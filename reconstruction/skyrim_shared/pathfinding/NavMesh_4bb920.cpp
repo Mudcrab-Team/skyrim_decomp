@@ -26,7 +26,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion(NavMeshInfo* apNavmeshInfo)
             BSNavmeshInfoMap* const infoMap = g_navmeshInfoMap31ecc58;
             // Taking an entry out puts another one at this index, so only the other branch goes on.
             if (infoMap->GetNavmeshInfo(adjacentInfo->GetAdjacentMeshID(adjacentIndex)) == apNavmeshInfo) {
-                BSTSmartPointer<NavMesh> adjacentMesh;
+                NavmeshPtr<NavMesh> adjacentMesh;
                 adjacentMesh = static_cast<NavMesh*>(adjacentInfo->navMesh);
                 if (!adjacentInfo->navMesh) {
                     // The info does not know the mesh; the game may still have it as a form.
