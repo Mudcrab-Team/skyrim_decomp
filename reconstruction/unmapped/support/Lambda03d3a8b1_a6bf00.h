@@ -1,10 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies, labelled there).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bscore/BSUserContent_584ba0.h and unmapped/support/Objecta69f30_a686f0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies).
 // Code origin: written from the pinned image listing, except Objecta69f30::Find, which has the body of the merged unmapped/support/NodeFinder_a6b3e0.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // IsSameContent, GetFirstParent, a_key, a_record, a_records, a_text, a_flag, record, i, j: GUESS(low)
 // Finda76d00, FindByName, Functiona76bb0: GUESS(low); the merged bscore/FreeFunction_a76d00.h and unmapped/support/Ownera76ee0_a76ee0.h have the first two, unmapped/support/NodeRemover_a6b4e0.h the third, each with a record and a list of its own
-// ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, ContentRecord_a75d30, BSPlatform::BSContentId, BSPlatform::TextPair, BSPlatform::TextPairKey, operator==, DestructItems, MoveItems, QItems, QSize, iSize, a_id, a_index, a_other, entries, first, others, records, size, text, unk00, unk08, unk30: from the included headers, labelled there
+// BSPlatform, BSUserContent, TextPair, TextPairKey, GetKey, first, unk00, a_other: from bscore/BSUserContent_584ba0.h, labelled there
+// ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, Functiona6b590, Functiona6b9c0, Lambda03d3a8b1, RemoveKey, a_id, a_index, others, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
+// ContentRecord_a75d30, BSContentId, operator==, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, unk08, unk30: from the headers behind that one, labelled there
 // Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp
 #pragma once
 

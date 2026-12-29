@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies, labelled there).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included unmapped/support/Lambda03d3a8b1_a6bf00.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies).
 // Code origin: written from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -6,7 +6,7 @@
 // 0xa6bf00 Lambda03d3a8b1::operator()
 // CI hash: 0xa6bf00 ??RLambda03d3a8b1@@QEBAXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z
 // missing, key: GUESS(low)
-// a_result, a_contents, owner, ids, store, records, record, GetKey and the other names: from the included headers, labelled there
+// a_result, a_contents, owner, ids, store, records, record, GetKey and the other names: from the included header and those behind it, labelled there
 // Adapted bodies: none
 #include "Lambda03d3a8b1_a6bf00.h"
 
