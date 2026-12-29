@@ -56,6 +56,8 @@
 // CI hash: 0x1103bd0 ?CreateClone@bhkPointToPathConstraint@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 #include "bhkLimitedHingeConstraint_108faa0.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 #include "../bscore/AutoMemContext.h"
 
 // The allocation context of the constraint wrappers, and the alignment of a settings record.

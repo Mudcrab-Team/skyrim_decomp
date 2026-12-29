@@ -27,7 +27,7 @@
 // hkpMaterial::hkpMaterial, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, a_shape: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
-// bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkConstraint::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
@@ -797,6 +797,14 @@ class bhkConstraint : public bhkSerializable
 {
 public:
     bhkConstraint() { ++objectCount; }
+    // Builds the Havok object from its settings, then counts the new wrapper.
+    explicit bhkConstraint(bhkCinfo& a_cinfo)
+    {
+        Unk_2E(&a_cinfo);
+        ++objectCount;
+    }
+
+    void Unk_2E(bhkCinfo* a_cinfo) override;  // 2E, callee at 0x1092200
 
     void CopyMembers(bhkConstraint* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1091ca0
     void CopyConstraintCinfo(hkConstraintCinfo* a_info);                    // callee at 0x1092320

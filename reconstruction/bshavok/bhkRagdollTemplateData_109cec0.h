@@ -1,24 +1,23 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
+// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the names Unk_2E and Unk_2F are CommonLibSSE-NG's (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
-// bhkRagdollTemplateData, bhkCapsuleShape, bhkMalleableConstraint, bhkRagdollConstraint, bhkLimitedHingeConstraint, bhkHingeConstraint, bhkBallAndSocketConstraint: EXE_RTTI
-// hkpConstraintData, hkpCapsuleShape, hkSerializableCinfo, hkConstraintCinfo, hkMalleableConstraintCinfo, hkRagdollConstraintCinfo, hkLimitedHingeConstraintCinfo, hkHingeConstraintCinfo, hkBallAndSocketConstraintCinfo: EXE_RTTI
-// bhkConstraint_109cec0: EXE_RTTI STANDIN; the image's name without the suffix; the merged bhkConstraint in bshavok/bhkRigidBody.h has no constructor that takes settings
+// bhkRagdollTemplateData, bhkCapsuleShape: EXE_RTTI
+// hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
-// ApplyScale: SYMBOLS(tesv-2013-map)
-// CloneConstraintData, SetConstraintData, createdData, priority, entityA, entityB: GUESS(low); as in the merged bshavok/NiAVObject_10527f0.h
+// CloneConstraintData: GUESS(low); as in the merged bshavok/NiAVObject_10527f0.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN EXE_RTTI; BSTArrayHeapAllocator, BSTArrayBase and BSTArray in the image; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
 // ObjectReference_109cec0: STANDIN EXE_RTTI; NiPointer in the image; the merged NiPointer behind bhkRigidBody.h copies in another way
 // AddUninitialized, QBuffer, QAllocSize, Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
 // removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
-// Free, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, objectCount, item, index, i: GUESS(low)
+// FreeBlock, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, bhkCapsuleShape::objectCount, item, index, i: GUESS(low)
 // Function109cec0, Function1088c00, RemoveConstraint_1059170, GetFirst, GetSecond, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
 // name, infos, kinds, mass, restitution, friction, radius, material, vertexA, vertexB, shape: GUESS(low)
-// a_data, a_scale, a_info, a_cinfo, a_created, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
+// a_data, a_scale, a_cinfo, a_created, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
 // BSFixedString, NiCloningProcess, NiObject, array_reserve, IAllocatorFunctor, BSTArrayAllocatorFunctor, NiAVObject, bhkConvexShape, bhkSerializable, bhkRigidBody, bhkConstraint, bhkCinfo, NiPointer, hkReferencedObject, hkpShape, hkpEntity, hkVector4, referencedObject, IncRefCount, DecRefCount: from the included headers, labelled there
+// hkConstraintCinfo, SetConstraintData, ApplyScale, createdData, unk18, and the settings and wrappers of the five kinds of constraint: from bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h
 #pragma once
 
@@ -31,6 +30,7 @@
 #include "../unmapped/represented/BSTArrayReserve.h"
 #include "NiAVObject_1054aa0.h"
 #include "bhkBoxShape_2f7b70.h"
+#include "bhkLimitedHingeConstraint_108faa0.h"
 
 extern const hkVector4 g_zeroVector;  // data at 0x19ba670
 
@@ -44,140 +44,10 @@ public:
 // Makes a new object from the given constraint data; the caller holds the only reference.
 hkpConstraintData* CloneConstraintData(const hkpConstraintData* a_data, NiCloningProcess& a_cloning);  // callee at 0x10cf530
 
-// Settings with the Havok data that was made from them.
-struct hkSerializableCinfo : bhkCinfo
-{
-    hkpConstraintData* createdData;  // 00
-};
-
-// The settings of a constraint: its Havok data and the two bodies.
-struct hkConstraintCinfo : hkSerializableCinfo
-{
-    virtual ~hkConstraintCinfo();  // 00
-
-    void SetConstraintData(hkpConstraintData* a_data);  // callee at 0x1091250
-
-    std::uint32_t priority;  // 10
-    hkpEntity*    entityA;   // 18
-    hkpEntity*    entityB;   // 20
-};
-static_assert(sizeof(hkConstraintCinfo) == 0x28, "hkConstraintCinfo size");
-
-// The settings of each kind of constraint. ApplyScale changes the lengths in the Havok data of that kind.
-struct hkMalleableConstraintCinfo : hkConstraintCinfo
-{
-    static void ApplyScale(float a_scale, hkpConstraintData* a_data);  // callee at 0x1090200
-};
-
-struct hkRagdollConstraintCinfo : hkConstraintCinfo
-{
-    static void ApplyScale(float a_scale, hkpConstraintData* a_data);  // callee at 0x10b9670
-};
-
-struct hkLimitedHingeConstraintCinfo : hkConstraintCinfo
-{
-    static void ApplyScale(float a_scale, hkpConstraintData* a_data);  // callee at 0x108f800
-};
-
-struct hkHingeConstraintCinfo : hkConstraintCinfo
-{
-    static void ApplyScale(float a_scale, hkpConstraintData* a_data);  // callee at 0x109fe20
-};
-
-struct hkBallAndSocketConstraintCinfo : hkConstraintCinfo
-{
-    static void ApplyScale(float a_scale, hkpConstraintData* a_data);  // callee at 0x10b5ab0
-};
-
-// The wrapper of a Havok constraint.
-// RULE-EXCEPTION: R1, bhkConstraint of bhkRigidBody.h has no constructor that takes settings, which bhkBallAndSocketConstraint needs because it
-// builds before it counts, and no Unk_2E of its own for the constructors to call.
-class bhkConstraint_109cec0 : public bhkSerializable
-{
-public:
-    // Counts a new wrapper that has no Havok object yet.
-    bhkConstraint_109cec0() { ++bhkConstraint::objectCount; }
-
-    // Builds the Havok object from its settings, then counts the new wrapper.
-    explicit bhkConstraint_109cec0(hkConstraintCinfo& a_info)
-    {
-        Unk_2E(&a_info);
-        ++bhkConstraint::objectCount;
-    }
-
-    void Unk_2E(bhkCinfo* a_cinfo) override;  // 2E, callee at 0x1092200
-};
-static_assert(sizeof(bhkConstraint_109cec0) == 0x20, "bhkConstraint_109cec0 size");
-
-// The wrappers of the five kinds of constraint a ragdoll template knows. Each one builds its Havok object and counts itself.
-class bhkMalleableConstraint : public bhkConstraint_109cec0
-{
-public:
-    explicit bhkMalleableConstraint(hkConstraintCinfo& a_info)
-    {
-        Unk_2E(&a_info);
-        ++objectCount;
-    }
-
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x1090450
-
-    static std::uint32_t objectCount;
-};
-
-class bhkRagdollConstraint : public bhkConstraint_109cec0
-{
-public:
-    explicit bhkRagdollConstraint(hkConstraintCinfo& a_info)
-    {
-        Unk_2E(&a_info);
-        ++objectCount;
-    }
-
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x10b9a10
-
-    static std::uint32_t objectCount;
-};
-
-class bhkLimitedHingeConstraint : public bhkConstraint_109cec0
-{
-public:
-    explicit bhkLimitedHingeConstraint(hkConstraintCinfo& a_info)
-    {
-        Unk_2E(&a_info);
-        ++objectCount;
-    }
-
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x108faa0
-
-    static std::uint32_t objectCount;
-};
-
-class bhkHingeConstraint : public bhkConstraint_109cec0
-{
-public:
-    explicit bhkHingeConstraint(hkConstraintCinfo& a_info)
-    {
-        Unk_2E(&a_info);
-        ++objectCount;
-    }
-
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x10a0070
-
-    static std::uint32_t objectCount;
-};
-
-class bhkBallAndSocketConstraint : public bhkConstraint_109cec0
-{
-public:
-    // Unlike the other kinds it leaves the building to the constructor of the base.
-    explicit bhkBallAndSocketConstraint(hkConstraintCinfo& a_info) : bhkConstraint_109cec0(a_info) { ++objectCount; }
-
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x10b5fe0
-
-    static std::uint32_t objectCount;
-};
-
 // The Havok shape of a line with a radius.
+// RULE-EXCEPTION: R1, bhkCapsuleShape_10885f0.h and bhkCapsuleShape_1088490.h have this class and the next one, but on
+// bhkRigidBody_10568d0.h, whose NiCloningProcess is a run of bytes and one scale. Function109cec0 makes a whole one, which
+// gamebryo/nimain/NiCloningProcess_21ff50.h declares, and one file cannot hold both declarations of that class.
 class hkpCapsuleShape : public hkpShape
 {
 public:
@@ -238,8 +108,7 @@ public:
     }
 
     // Shares the object of another pointer.
-    // NOTE: original stores the pointer twice: the constructor starts with it, and Attach, which belongs to the assignment as well, counts the
-    // new owner and stores it again.
+    // NOTE: original: the pointer is stored twice, here and in Attach, as in AttachedReference of the merged bscore/CountedReference.h, whose copies are compared.
     explicit ObjectReference_109cec0(const NiPointer<T>& a_other) : object(a_other.get()) { Attach(a_other.get()); }
 
     // Gives the reference back.
@@ -273,7 +142,7 @@ public:
     ArrayStorage_109cec0();   // callee at 0xce0cb0
     ~ArrayStorage_109cec0();  // callee at 0xce0f30
 
-    void Free();  // callee at 0xce0ed0
+    void FreeBlock();  // callee at 0xce0ed0
 
     // The start of the block, or null.
     void* QBuffer() const { return data; }
@@ -324,7 +193,7 @@ public:
     {
         if (QItems()) {
             DestructItems(0, QSize());
-            Free();
+            FreeBlock();
             size = 0;
         }
     }
@@ -371,6 +240,9 @@ enum class ConstraintKind : std::uint32_t
 void RemoveConstraint_1059170(bhkRigidBody* a_body, bhkConstraint* a_constraint);  // callee at 0x1059170
 
 // What a ragdoll template holds for one node: the body's values and the settings of its constraints.
+// RULE-EXCEPTION: R1, bhkRagdollTemplateData_109e720.h has this class on the NiObject that gamebryo/nianimation/NiInterpolator.h declares.
+// bhkRigidBody.h brings the NiObject of gamebryo/nimain/NiObject.h, and one file cannot hold both declarations. That class names the
+// settings, the kinds and the five numbers by their size only.
 class bhkRagdollTemplateData : public NiObject
 {
 public:

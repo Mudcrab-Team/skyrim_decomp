@@ -9,7 +9,7 @@
 // SetFriction, SetRestitution, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
 // a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object: GUESS(low)
 // havokBody, collidable, world, copy, context, collision, body, current, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
-// AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint_109cec0, ConstraintKind: from the included headers, labelled there
+// AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
 #include "bhkRagdollTemplateData_109cec0.h"
 
@@ -42,7 +42,7 @@ inline bhkWorld* GetGameWorld(bhkRigidBody& a_body)
 // Builds a constraint of one kind into a_built. The Havok data of the settings is scaled for that and scaled back at the end. Unless the scale
 // is about zero, the settings get a copy of the scaled data in place of it; without memory for the copy they keep the first data.
 template <class Settings, class Wrapper>
-inline void BuildScaled(bhkConstraint_109cec0*& a_built, hkConstraintCinfo& a_info, hkpConstraintData* a_data, float a_scale, NiCloningProcess& a_cloning)
+inline void BuildScaled(bhkConstraint*& a_built, hkConstraintCinfo& a_info, hkpConstraintData* a_data, float a_scale, NiCloningProcess& a_cloning)
 {
     Settings::ApplyScale(a_scale, a_data);
     a_built = new Wrapper(a_info);
@@ -90,19 +90,19 @@ void bhkRagdollTemplateData::Function109cec0(NiAVObject* a_object, float a_scale
     oldShape->DecRefCount();
 
     ReferenceArray_109cec0<bhkConstraint>         replaced(body->constraints.size);
-    ReferenceArray_109cec0<bhkConstraint_109cec0> added(body->constraints.size);
+    ReferenceArray_109cec0<bhkConstraint> added(body->constraints.size);
     for (std::uint32_t i = 0; i < infos.size; ++i) {
         if (bhkConstraint* const constraint = body->constraints[i].get()) {
             // NOTE: original does not use created, which Unk_2F fills in.
             bool                           created;
             const hkConstraintCinfo* const old = static_cast<hkConstraintCinfo*>(constraint->Unk_2F(created));
             hkConstraintCinfo* const       info = GetInfo(i);
-            info->entityA = old->entityA;
-            info->entityB = old->entityB;
+            info->unk18 = old->unk18;  // the first body
+            info->unk20 = old->unk20;  // the second body
 
-            bhkConstraint_109cec0*   built = nullptr;
+            bhkConstraint*   built = nullptr;
             NiCloningProcess         cloning;
-            hkpConstraintData* const data = info->createdData;
+            hkpConstraintData* const data = static_cast<hkpConstraintData*>(info->createdData);
             // NOTE: original has no case for another kind, and the loops below would use the null that stays then; a template has these five.
             switch (GetKind(i)) {
             case ConstraintKind::kMalleable:
