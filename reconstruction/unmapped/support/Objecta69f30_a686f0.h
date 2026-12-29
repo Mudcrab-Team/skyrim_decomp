@@ -30,7 +30,7 @@
 #include "unmapped/support/ContentRecord_a75d30.h"
 #include "unmapped/support/FreeFunction_604cb0.h"
 
-// An array of identifiers that can be copied. It ends its identifiers with itself, which the included array class leaves to its users.
+// An array of identifiers that can be copied. Its destructor also destroys the identifiers, which the included array class leaves to its users.
 class ContentIds_a686f0 : public BSTArray<BSPlatform::BSContentId, BSTArrayHeapAllocator>
 {
 public:

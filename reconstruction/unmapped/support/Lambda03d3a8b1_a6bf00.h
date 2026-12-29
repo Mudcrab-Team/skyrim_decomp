@@ -36,7 +36,8 @@ inline const char* GetFirstParent(const ContentRecord_a75d30& a_record)
     return a_record.unk30.entries[0].text;
 }
 
-// Looks in the first list. A parent is looked up there too; if it is missing, the second list is searched for the identifier itself.
+// Looks for the record of the identifier in the first list. When that record has parents, the first of them is looked up there in its place.
+// The second list is asked for the identifier only when the record is in the first list and its parent is not there.
 // inline: the included header only declares it; Lambda03d3a8b1::operator() contains it, and its separate copy is at 0xa6b3e0.
 inline ContentRecord_a75d30* Objecta69f30::Find(BSPlatform::BSContentId a_id) const
 {
@@ -52,7 +53,8 @@ inline ContentRecord_a75d30* Objecta69f30::Find(BSPlatform::BSContentId a_id) co
     return record;
 }
 
-// Removes the identifier at an index. The rest keeps its order, and the storage stays.
+// Removes the identifier at an index. The rest keeps its order, and the storage stays. The branch for one element is the array's own, as in
+// BSTArray::Remove of bscore/BSTArray_ce0a20.h.
 inline void ContentIds_a686f0::RemoveAt(std::uint32_t a_index)
 {
     if (QSize() == 1) {

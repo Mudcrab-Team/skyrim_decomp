@@ -10,8 +10,8 @@
 // Adapted bodies: none
 #include "Lambda03d3a8b1_a6bf00.h"
 
-// Removes the content that was asked for and is not in the answer: its groups in the store and its record. An answer with an error removes
-// nothing.
+// Removes the content that was asked for and is not in the answer: its groups in the store and its record. This is done only when the result
+// is zero, which stands for success; what the other values mean is not known.
 void Lambda03d3a8b1::operator()(BSPlatform::BNetResult a_result, std::uint64_t, const BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>& a_contents) const
 {
     if (a_result == 0) {
