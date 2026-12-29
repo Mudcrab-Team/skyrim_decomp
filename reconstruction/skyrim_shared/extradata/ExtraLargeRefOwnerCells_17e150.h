@@ -1,0 +1,22 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names and sibling names through the included headers; run-time type information; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the search follows OwnerCellArray::Find of ExtraLargeRefOwnerCells_17fb50.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: FindOwnerCell from OwnerCellArray::Find of the merged ExtraLargeRefOwnerCells_17fb50.h (MIT)
+// ExtraLargeRefOwnerCells, ownerCells, Function17e150, g_ownerCellLock219e580, BSTArray, BSSpinLockGuard, TESForm, TESObjectCELL: from ExtraDataList_1631a0.h and the headers it includes, labelled there
+// FindOwnerCell, a_cells, a_cell, index, total, i: GUESS(low)
+#pragma once
+
+#include <cstdint>
+
+#include "ExtraDataList_1631a0.h"
+
+// The index of the first element equal to a_cell, or -1.
+inline std::uint32_t FindOwnerCell(const BSTArray<TESForm*>& a_cells, const TESForm* a_cell)
+{
+    std::uint32_t index = static_cast<std::uint32_t>(-1);
+    const std::uint32_t total = a_cells.QSize();
+    for (std::uint32_t i = 0; i < total && index == static_cast<std::uint32_t>(-1); ++i) {
+        index = a_cells[i] != a_cell ? static_cast<std::uint32_t>(-1) : i;
+    }
+    return index;
+}
