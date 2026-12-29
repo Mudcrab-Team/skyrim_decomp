@@ -2579,6 +2579,9 @@ class SmallFixTests(Replay):
         result, said = self.run_pr()
         self.assertEqual((self.asked, self.merged(7)), ([], False), (result, said))
         self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'fail:precheck'}, said)
+        comment = self.w.github.comments[7][-1]['body']
+        self.assertIn('Nothing was merged. Matched: 0x1000.', comment)
+        self.assertNotIn('Merged and recorded', comment)
 
     def test_a_review_rejection_is_offered_after_land_for_a_precheck_refusal(self):
         self.refuse_until_fixed()

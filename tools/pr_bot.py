@@ -3040,7 +3040,9 @@ def outcome_body(sha, decision, leak_codes=()):
         lines.append('Note, not a block: origin similarity to an admitted sibling body, correctly labelled, in '
                      + ', '.join(decision['origin_permitted']) + '.')
     done = [r for r, v in decision['verdicts'].items() if v == 'matched']
-    if done:
+    if done and decision.get('merge') is False:  # a held head: its matched functions are accepted on main already
+        lines.append('Nothing was merged. Matched: ' + ', '.join(f'0x{r:x}' for r in sorted(done)) + '.')
+    elif done:
         lines.append('Merged and recorded: ' + ', '.join(f'0x{r:x}' for r in sorted(done)) + '.')
         if len(done) >= BIG_PR_FUNCTIONS:
             lines.append(BIG_PR_THANKS)
