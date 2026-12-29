@@ -104,6 +104,20 @@ class FlowTests(unittest.TestCase):
         out = bot.process(PR)
         self.assertEqual(out['verdicts']['0x10'], 'matched')
         self.assertEqual(out['verdicts']['0x20'], 'fail:review')
+        self.assertFalse(out['merge'])
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+        self.assertIn('Nothing was merged. Matched: 0x10.', bot.comments[0]['body'])
+
+    def test_an_approved_changed_function_still_merges_beside_a_rejected_one(self):
+        mixed = json.dumps({'leak': 'no', 'functions': {'0x20': {'verdict': 'approve', 'ground': 'none'},
+                                                        '0x30': {'verdict': 'reject', 'ground': 'plausibility'}}})
+        hosts = {0x10: 'pass', 0x20: 'pass', 0x30: 'pass'}
+        bot = FakeBot(self.work, h1=hosts, h2=hosts, review=mixed)
+        bot.units = lambda files: {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]}
+        bot.unchanged = {0x10}
+        out = bot.process(PR)
+        self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'fail:review'})
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 1)
 
     def test_a_precheck_refusal_of_the_changed_function_is_kept_and_the_unchanged_one_is_not_refused(self):
         bot = FakeBot(self.work)
