@@ -4,10 +4,10 @@
 // hkLifoAllocator, hkMemoryAllocator: EXE_RTTI
 // Allocate, Free, a_block, next, taken: from bshavok/hkLifoAllocator_bf6460.h, labelled there; the merged view of this class that has both functions
 // Adapted bodies: hkLifoAllocator::Allocate and hkLifoAllocator::Free, from the merged bshavok/hkLifoAllocator_bf6460.h
-// sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24); with a_ptr from bshavok/hkMemoryAllocator_aa3a70.h, labelled there
+// sub_1409C7AF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // ~hkMemoryAllocator, BlockAlloc, BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
-// Implementation::unk00, largeAllocCount, hkLifoAllocator::unk14, AllocateFromNewSlab, a_numBytes, Functionaa32e0, Functionaa3480, sizeBytes, block, alignedBytes: GUESS(low)
+// Implementation::unk00, largeAllocCount, hkLifoAllocator::unk14, AllocateFromNewSlab, a_numBytes, a_ptr, Functionaa32e0, Functionaa3480, sizeBytes, block, alignedBytes: GUESS(low)
 #pragma once
 
 #include <cstdint>

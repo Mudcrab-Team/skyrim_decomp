@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community headers; through bshavok/hkLocalBuffer_36d590.h and bshavok/hkbGenerator_bb1150.h, CrashLogger PDB names, sibling declarations and the sources named there; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community headers; the public Fallout 4 sibling decompilation; CrashLogger PDB names; through bshavok/hkLocalBuffer_36d590.h and bshavok/hkbGenerator_bb1150.h, CrashLogger PDB names, sibling declarations and the sources named there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbRagdollDriver, hkaSkeletonMapper: EXE_RTTI STANDIN; only what these functions need is declared

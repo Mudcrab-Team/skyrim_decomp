@@ -3,9 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_e_f4.cpp:73
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:55 resembles BSStaticStringT::~BSStaticStringT (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141700000_4_o2.cpp:99
-// BSStaticStringT::GetLength, BSStaticStringT::SetAt, index, character: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Adapted bodies: BSStaticStringT::GetLength and BSStaticStringT::SetAt, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141700000_4_o2.cpp:99 (CC0-1.0)
 // BSStaticStringT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BSStaticStringT::Set, BSStaticStringT::GetText, BSStaticStringT::cBuffer, BSStaticStringT::pString, BSStaticStringT::sLen, BSStaticStringT::sMaxLen, FilePath, FilePathUtilities, BShkbHkxDB, AnimationSystemUtils, AnimationFiles, AnimationFiles::Data, AnimationFiles::operator[], AnimationFiles::data, AnimationFiles::capacity, AnimationFiles::count: GUESS(low)
 // BSFixedString, BSFixedString::operator=, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,7 +15,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 
 // A string that keeps its characters in the object, as long as they fit.
 template <std::uint32_t N>
@@ -39,17 +35,6 @@ public:
     {
         // literal: OBSERVED; empty string
         return pString ? pString : "";
-    }
-
-    // The length of the text; one that does not fit in 16 bits is counted.
-    std::uint32_t GetLength() const { return sLen == 0xFFFF ? static_cast<std::uint32_t>(std::strlen(pString)) : sLen; }
-
-    // Changes one character; places behind the text are left alone.
-    void SetAt(std::uint32_t index, char character)
-    {
-        if (pString && index < GetLength()) {
-            pString[index] = character;
-        }
     }
 
     char          cBuffer[N];  // 000

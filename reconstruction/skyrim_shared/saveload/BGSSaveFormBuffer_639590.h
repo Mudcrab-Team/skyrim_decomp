@@ -5,8 +5,8 @@
 // unk08: GUESS(low); the members are named by offset
 // form, TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // FormHeader, PackedId, byte0, byte1, byte2, header, unk00, unk03, unk07: GUESS(low)
-// GetChangeFlags: GUESS(low); the merged BGSSaveFormBuffer_6397e0.h calls the word unk03 changeFlags
-// SetHeader, a_formID, a_changeFlags, a_formType, a_version, BGSChangeFlags, ENUM_FORM_ID: from the merged BGSSaveFormBuffer_6397e0.h, labelled there
+// GetChangeFlags, a_formID, a_changeFlags, a_formType, a_version: GUESS(low); as in the merged BGSSaveFormBuffer_6397e0.h, which calls the word unk03 changeFlags
+// SetHeader, BGSChangeFlags, ENUM_FORM_ID: from the merged BGSSaveFormBuffer_6397e0.h, labelled there
 #pragma once
 
 #include <cstddef>
