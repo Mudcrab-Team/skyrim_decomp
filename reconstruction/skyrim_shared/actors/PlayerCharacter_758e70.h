@@ -7,6 +7,7 @@
 // CrimeGoldTraits, CrimeGoldTable, Find, SetAt, CrimeGoldEvent, CrimeGoldEventSource, SendEvent, GetCrimeGoldEventSource, SendCrimeGoldEvent: GUESS(low)
 // faction, currentGold, earlierGold, a_key, a_value, a_event, a_crimeGold, a_earlierGold, hash, entry, noPrevious, unk000: GUESS(low)
 // KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// ModCrimeGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -104,6 +105,7 @@ inline void SendCrimeGoldEvent(TESFaction* a_faction, const CrimeGoldStruct& a_c
 class PlayerCharacter_758e70
 {
 public:
+    void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);   // compared: 0x759040
     void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);  // B5, compared: 0x758e70
     void ClearAllCrimeGold(TESFaction* a_faction);                                         // 12D, compared: 0x759aa0
 
