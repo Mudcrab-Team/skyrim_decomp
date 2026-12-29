@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
 // Code origin: written from the pinned image listing; the classes come from the included headers, the shape of Setup follows bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none.
+// Adapted bodies: the form of a pass in ImageSpaceEffectFullScreenBlur::Setup, after ImageSpaceEffectDepthOfField::Setup of bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp (this project, MIT)
 // 0x1583fa0 ImageSpaceEffectFullScreenBlur::Setup
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x1583fa0 ?Setup@ImageSpaceEffectFullScreenBlur@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z
@@ -60,11 +60,11 @@ void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceManager* a_manager, ImageSp
     effectParams.SetAt(kPass8, param);
     Function1554270(kPass8, kSecondTexture, kFlagSet);
 
-    Function1554150(kPass9, a_manager->effects.GetAt(kCopyShader), nullptr, kOutputTexture);
+    Function1554150(kPass9, a_manager->effects.GetAt(kCopy), nullptr, kOutputTexture);
     effectParams.SetAt(kPass9, nullptr);
     Function1554270(kPass9, kInputTexture, kNoFlags);
 
-    Function1554150(kPass10, a_manager->effects.GetAt(kCopyShaderDynamicFetchDisabled), nullptr, kOutputTexture);
+    Function1554150(kPass10, a_manager->effects.GetAt(kCopyDynamicFetchDisabled), nullptr, kOutputTexture);
     effectParams.SetAt(kPass10, nullptr);
     Function1554270(kPass10, kInputTexture, kNoFlags);
 }

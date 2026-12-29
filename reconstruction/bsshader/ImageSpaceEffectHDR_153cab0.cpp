@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
 // Code origin: written from the pinned image listing; the classes come from the included headers, the shape of Setup follows bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none.
+// Adapted bodies: the form of a pass in ImageSpaceEffectHDR::Setup, after ImageSpaceEffectDepthOfField::Setup of bsshader/ImageSpaceEffectDepthOfField_1550d20.cpp (this project, MIT)
 // 0x153cab0 ImageSpaceEffectHDR::Setup
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x153cab0 ?Setup@ImageSpaceEffectHDR@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z
@@ -47,13 +47,13 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectPa
     effectParams.SetAt(kPass8, param);
 
     param = new ImageSpaceShaderParam();
-    shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kTonemapShader));
+    shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRTonemapBlendCinematic));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
     Function1554150(kPass2, shader, param, kOutputTexture);
     effectParams.SetAt(kPass2, param);
 
     param = new ImageSpaceShaderParam();
-    shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kTonemapFadeShader));
+    shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRTonemapBlendCinematicFade));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
     Function1554150(kPass3, shader, param, kOutputTexture);
     effectParams.SetAt(kPass3, param);
