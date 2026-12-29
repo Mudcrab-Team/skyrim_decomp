@@ -1,5 +1,6 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
-// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; community headers; the Fallout 4 sibling).
+// Code origin: original, from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryManager, BGSStoryManager::Revert: CRASHLOGGER_PDB(59818@2026.10.24)
 // StoryManagerSubobject, VSlot00, VSlot01, VSlot02, VSlot03, VSlot04: GUESS(low)
 // unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40: GUESS(low)

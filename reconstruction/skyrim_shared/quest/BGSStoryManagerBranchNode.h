@@ -1,5 +1,5 @@
 // Code origin: original declarations with the labelled community layouts and member names.
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, the Fallout 4 sibling).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryManagerBranchNode, ::QChildCount, ::GetChild, ::InitItemImpl, ::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerBranchNode::SetFormFlag: GUESS(low); a non-virtual TESForm helper at 0x1e60b0 taking this and a bool, called at the end of InitItemImpl; declared here because TESForm.h has no such member (header-gap TESForm)
