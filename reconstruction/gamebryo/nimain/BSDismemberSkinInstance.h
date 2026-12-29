@@ -1,6 +1,6 @@
 // Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
+// Adapted bodies: NiBinaryStream::write adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp (MIT).
 // BSDismemberSkinInstance, BSDismemberSkinInstance::RegisterStreamables: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinInstance, NiSkinInstance::RegisterStreamables: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base step is called out of line
 // NiStream, NiStream::iStr, NiBinaryStream, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
