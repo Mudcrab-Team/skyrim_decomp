@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bscore/BSUserContent_584ba0.h and unmapped/support/Objecta69f30_a686f0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies).
-// Code origin: written from the pinned image listing, except Objecta69f30::Find, which has the body of the merged unmapped/support/NodeFinder_a6b3e0.cpp; names as labelled below
+// Code origin: written from the pinned image listing, except Objecta69f30::Find and ContentIds_a686f0::RemoveAt, which have the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // IsSameContent, GetFirstParent, a_key, a_record, a_records, a_text, a_flag, record, i, j: GUESS(low)
@@ -7,7 +7,7 @@
 // BSPlatform, BSUserContent, TextPair, TextPairKey, GetKey, first, unk00, a_other: from bscore/BSUserContent_584ba0.h, labelled there
 // BNetResult, ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, Functiona6b590, Functiona6b9c0, Lambda03d3a8b1, RemoveKey, a_id, a_index, others, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
 // ContentRecord_a75d30, BSContentId, Matches, operator==, BSTArray, BSTArrayHeapAllocator, Add, Clear, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, unk08, unk30: from the headers behind that one, labelled there
-// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp
+// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp; ContentIds_a686f0::RemoveAt, from BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h
 #pragma once
 
 #include <cstdint>
@@ -19,8 +19,8 @@ ContentRecord_a75d30* Finda76d00(BSPlatform::BSContentId a_id, const ContentReco
 ContentRecord_a75d30* FindByName(const char* a_text, const ContentRecords_a686f0& a_records);            // callee at 0xa76ee0
 void Functiona76bb0(ContentRecord_a75d30* a_record, ContentRecords_a686f0& a_records, bool a_flag);      // callee at 0xa76bb0; it takes a record out of the list
 
-// Copies the key of a piece of content.
-// inline: the included header only declares it; Lambda03d3a8b1::operator() contains it, and its separate copy is at 0x584b00.
+// Copies a key: both numbers and both texts. A key has a copy constructor and a destructor of its own, which the included header only
+// declares; this is the body of the first.
 inline BSPlatform::TextPairKey::TextPairKey(const TextPairKey& a_other) : TextPair(a_other) {}
 
 // Tells whether the key of a piece of content and an identifier stand for the same content. Like BSContentId::Matches this compares the first
@@ -38,7 +38,7 @@ inline const char* GetFirstParent(const ContentRecord_a75d30& a_record)
 
 // Looks for the record of the identifier in the first list. When that record has parents, the first of them is looked up there in its place.
 // The second list is asked for the identifier only when the record is in the first list and its parent is not there.
-// inline: the included header only declares it; Lambda03d3a8b1::operator() contains it, and its separate copy is at 0xa6b3e0.
+// The included header only declares it; the body is that of the merged unmapped/support/NodeFinder_a6b3e0.cpp, which has it in another class.
 inline ContentRecord_a75d30* Objecta69f30::Find(BSPlatform::BSContentId a_id) const
 {
     ContentRecord_a75d30* record = Finda76d00(a_id, records);
@@ -53,8 +53,8 @@ inline ContentRecord_a75d30* Objecta69f30::Find(BSPlatform::BSContentId a_id) co
     return record;
 }
 
-// Removes the identifier at an index. The rest keeps its order, and the storage stays. The branch for one element is the array's own, as in
-// BSTArray::Remove of bscore/BSTArray_ce0a20.h.
+// Removes the identifier at an index; the ones behind it move down, and the storage stays. The steps are those of BSTArray::RemoveAt in the
+// merged bscore/BSTArray_ce0a20.h.
 inline void ContentIds_a686f0::RemoveAt(std::uint32_t a_index)
 {
     if (QSize() == 1) {

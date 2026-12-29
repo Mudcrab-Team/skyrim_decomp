@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included unmapped/support/Lambda03d3a8b1_a6bf00.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling game-code names and bodies).
-// Code origin: written from the pinned image listing, except Objecta69f30::Find of the included header, which has the body of the merged unmapped/support/NodeFinder_a6b3e0.cpp; names as labelled in the header
+// Code origin: written from the pinned image listing, except Objecta69f30::Find and ContentIds_a686f0::RemoveAt of the included header, which have the bodies named under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,7 +7,7 @@
 // CI hash: 0xa6bf00 ??RLambda03d3a8b1@@QEBAXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z
 // missing, key: GUESS(low)
 // a_result, a_contents, owner, ids, store, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
-// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp, through the included header
+// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp, and ContentIds_a686f0::RemoveAt, from BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, both through the included header
 #include "Lambda03d3a8b1_a6bf00.h"
 
 // Removes the content that was asked for and is not in the answer: its groups in the store and its record. This is done only when the result
