@@ -51,6 +51,7 @@ void Function11daaf0(const HermiteSegment_11da7e0* segment, CurveTest_11da7e0 te
         previousT = nextT;
         span = step;
         nextT += step;
+        // Keeps the parameter on the curve, from 0 to 1. It only grows here, so only the upper end is ever reached.
         if (nextT > 1.0f) {
             nextT = 1.0f;
         } else if (nextT < 0.0f) {

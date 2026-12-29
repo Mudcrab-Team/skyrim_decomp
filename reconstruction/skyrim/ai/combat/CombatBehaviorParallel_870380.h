@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:294
 // CombatBehaviorParallel, CombatBehaviorParallel::Update, CombatFlagsT, CombatFlagsT::flags, CombatFlagsT::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatBehavior, CombatBehaviorThread, BSTArray, BSTArrayHeapAllocator: from CombatBehaviorSpawnParallel_8708a0.h and the headers that it includes, labelled there
-// CombatBehaviorThreadGroup, CombatBehaviorThreadGroup::threads, CombatBehaviorParallel::flags, CombatFlagsT::IsSet, T, a_flags, kWaitForAll, kAborted: GUESS(low)
+// CombatBehaviorThreadGroup, CombatBehaviorThreadGroup::threads, CombatBehaviorThreadGroup::flags, CombatFlagsT::IsSet, T, a_flags, kWaitForAll, kAborted: GUESS(low)
 // Adapted bodies: CombatFlagsT::Set
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_9_f5_mbstarray-bsuntypedpointerhandle-nipoint3copy-nipoint3ops-nipoint3.cpp:189 resembles CombatFlagsT::IsSet (found by the origin check; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -29,14 +29,15 @@ public:
     T flags;  // 00
 };
 
-// A behavior that runs threads of its own. That the threads are in a base class is a guess: CombatBehaviorSpawnParallel starts with
-// the same array, and the nodes of both behaviors call the same Update.
+// A behavior that runs threads of its own. That it is a base class is a guess: CombatBehaviorSpawnParallel starts with the same
+// two members at the same places, and the nodes of both behaviors call the same Update.
 class CombatBehaviorThreadGroup : public CombatBehavior
 {
 public:
     BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator> threads;  // 00
+    CombatFlagsT<std::uint32_t>                            flags;    // 18
 };
-static_assert(sizeof(CombatBehaviorThreadGroup) == 0x18, "CombatBehaviorThreadGroup size");
+static_assert(sizeof(CombatBehaviorThreadGroup) == 0x20, "CombatBehaviorThreadGroup size");
 
 // Runs every child of its node at once, each in a thread of its own.
 // The merged unmapped/support/CombatBehaviorParallel870250.h has the function that starts the threads, and CombatBehaviorSavedData.h
@@ -49,7 +50,5 @@ public:
     static constexpr std::uint32_t kAborted = 1u << 31;    // the threads have been told to stop
 
     void Update();  // compared: 0x870380
-
-    CombatFlagsT<std::uint32_t> flags;  // 18
 };
 static_assert(offsetof(CombatBehaviorParallel, flags) == 0x18, "CombatBehaviorParallel::flags offset");

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and CrashLogger names through the included header).
 // Code origin: the class is in the included header; the helpers follow the cited sibling and were checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2.cpp:146
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2.cpp:165 (PathPoint)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_0_f2_mbstarrayheap-nipoint3copy-nipoint3ops-nipoint3.cpp:74 resembles Length (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Subtract, Scale and Length follow PathPoint::operator-, PathPoint::scale and PathPoint::length of the cited file (CC0-1.0); Add is written like Subtract.
 // BSPathingSolution, BSVirtualPathingNode, BSPathingLocation, BSPathingCell, BSTSmartPointer, NiPoint3: from the included header, labelled there
@@ -13,7 +13,8 @@
 
 #include "BSPathingSolution_11d9080.h"
 
-// A counted pointer to a pathing cell that can be copied from another one, which the shared BSTSmartPointer cannot.
+// A counted pointer to a pathing cell that can be made from another one. The shared BSTSmartPointer leaves its copy to the
+// compiler, which takes the pointer but does not count the new holder.
 class PathingCellReference : public BSTSmartPointer<BSPathingCell>
 {
 public:
@@ -27,6 +28,9 @@ public:
         }
     }
 };
+
+// The shared NiPoint3 has a subtraction but no addition and no scaling. The three that are needed here are written alike, each on
+// a copy of the first point, as the sibling has them.
 
 // Gives the vector from the second point to the first.
 inline NiPoint3 Subtract(const NiPoint3& a_left, const NiPoint3& a_right)

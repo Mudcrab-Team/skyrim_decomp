@@ -2,7 +2,7 @@
 // Code origin: declarations as labelled below, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_9_f4.cpp:376
-// PathingRequestFly: EXE_RTTI; the size as in the merged skyrim_shared/pathfinding/PathingRequestFly_4f50b0.h
+// PathingRequestFly: STANDIN EXE_RTTI; the size as in the merged skyrim_shared/pathfinding/PathingRequestFly_4f50b0.h, which brings a PathingRequest of its own and cannot stand beside the one used here
 // PathingRequestFly::PathingRequestFly, hConditionSubject, unk104: GUESS(low); the first two as in the merged movement/ActorMover_78fd60.h
 // PathingRequestFly::Function4f5400: GUESS(low); the name of the merged unit skyrim_shared/pathfinding/PathingRequestFly_4f5400.h
 // IMovementQueryPathingState: EXE_RTTI STANDIN; as in the merged movement/ActorMover_791210.h, which calls the slot 03 GetRequestResult

@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community declarations; the image's run-time type information; merged units; the sources of the included headers).
 // Code origin: declarations as labelled below; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400a0000_1_o2.cpp:127
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400a0000_1_o2.cpp:50 (IsDeleted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400a0000_1_o2.cpp:154 (GetLoadFlag5 and SetLoadFlag5)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403bb0b0.cpp:40 resembles IsDeleted (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:42933 resembles IsDeleted (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: GetLoadFlag5, SetLoadFlag5 and IsDeleted follow the members of BGSLoadFormData and TESForm with these names in the cited file (CC0-1.0).
