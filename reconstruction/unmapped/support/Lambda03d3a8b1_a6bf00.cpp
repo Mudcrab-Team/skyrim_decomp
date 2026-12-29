@@ -6,7 +6,7 @@
 // 0xa6bf00 Lambda03d3a8b1::operator()
 // CI hash: 0xa6bf00 ??RLambda03d3a8b1@@QEBAXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z
 // missing, key: GUESS(low)
-// a_result, a_contents, owner, ids, store, records, record, GetKey and the other names: from the included header and those behind it, labelled there
+// a_result, a_contents, owner, ids, store, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
 // Adapted bodies: none
 #include "Lambda03d3a8b1_a6bf00.h"
 
