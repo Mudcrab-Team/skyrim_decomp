@@ -1,4 +1,4 @@
-// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; names from a sibling symbol file; CrashLogger PDB names and layouts through NiStream_ee3980.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; names from a sibling symbol file; included declarations carry their own labels through NiStream_ee3980.h; the pinned image listing).
 // Code origin: adapted from the sibling bodies cited below; the declarations and the layout come from the labelled sources and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMorphData: EXE_RTTI
@@ -7,6 +7,7 @@
 // a_size, a_numVerts, operator new[]: GUESS(low)
 // NiMorphData::IsEqual, NiMorphData::MorphTarget::IsEqual, a_object, a_other, a_vertexCount: GUESS(low)
 // NiObject::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); base virtual signature for the derived override
+// NiMorphData::MorphTarget::MorphTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_f_f4.cpp:166
 // Adapted bodies: NiMorphData::MorphTarget::MorphTarget
 #pragma once

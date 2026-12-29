@@ -21,6 +21,23 @@
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/f81680.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a plain indexed loop after self-review removed unreachable bounds tests"
+      ],
+      "still_differs": "the plain indexed loop is shorter than the target and omits its additional target-access checks; the component comparison schedule also differs",
+      "suspected_cause": "the target likely uses a reusable bounded target accessor rather than plain indexing",
+      "best_similarity": 17.0,
+      "similarity_basis": "public draft aligned matching bytes 43 of 253",
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/f81680.cpp"
       }

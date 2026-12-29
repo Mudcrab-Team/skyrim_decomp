@@ -1,4 +1,4 @@
-// Near miss: 68.77% | register-schedule
+// Near miss: 17.0% | control-flow
 // Source exposure: mixed (community headers; symbol-file names through NiMorphData_f81210.h; accepted reconstructions 0xf81c20 and 0xf814b0; the pinned image listing; an authorized sibling structural lead).
 // Code origin: original outer reconstruction from the pinned image listing; the inline helper is adapted from the accepted 0xf81c20 with the merged point and string types. No sibling body is adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -37,13 +37,10 @@ bool NiMorphData::IsEqual(NiObject* a_object)
         m_bRelativeTargets != other->m_bRelativeTargets) {
         return false;
     }
-    const std::uint32_t numTargets = m_uiNumTargets;
-    const std::uint32_t otherNumTargets = other->m_uiNumTargets;
-    const std::uint32_t numVerts = m_uiNumVertsPerTarget;
-    for (std::uint32_t i = 0; i < numTargets; ++i) {
-        MorphTarget* const that = i < otherNumTargets ? &other->m_aMorphTargets[i] : nullptr;
-        MorphTarget* const thiz = i < numTargets ? &m_aMorphTargets[i] : nullptr;
-        if (!thiz->IsEqual(*that, numVerts)) {
+    for (std::uint32_t i = 0; i < m_uiNumTargets; ++i) {
+        MorphTarget& that = other->m_aMorphTargets[i];
+        MorphTarget& thiz = m_aMorphTargets[i];
+        if (!thiz.IsEqual(that, m_uiNumVertsPerTarget)) {
             return false;
         }
     }
