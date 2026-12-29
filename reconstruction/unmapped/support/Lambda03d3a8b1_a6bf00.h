@@ -5,8 +5,8 @@
 // IsSameContent, GetFirstParent, a_key, a_record, a_records, a_text, a_flag, record, i, j: GUESS(low)
 // Finda76d00, FindByName, Functiona76bb0: GUESS(low); the merged bscore/FreeFunction_a76d00.h and unmapped/support/Ownera76ee0_a76ee0.h have the first two, unmapped/support/NodeRemover_a6b4e0.h the third, each with a record and a list of its own
 // BSPlatform, BSUserContent, TextPair, TextPairKey, GetKey, first, unk00, a_other: from bscore/BSUserContent_584ba0.h, labelled there
-// ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, Functiona6b590, Functiona6b9c0, Lambda03d3a8b1, RemoveKey, a_id, a_index, others, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
-// ContentRecord_a75d30, BSContentId, operator==, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, unk08, unk30: from the headers behind that one, labelled there
+// BNetResult, ContentIds_a686f0, RemoveAt, ContentRecords_a686f0, Objecta69f30, Find, Functiona6b590, Functiona6b9c0, Lambda03d3a8b1, RemoveKey, a_id, a_index, others, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
+// ContentRecord_a75d30, BSContentId, Matches, operator==, BSTArray, BSTArrayHeapAllocator, Add, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, unk08, unk30: from the headers behind that one, labelled there
 // Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp
 #pragma once
 
