@@ -9,17 +9,11 @@
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_2_o2.cpp:1282 holds the same helper as BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 holds the same helper as NiRefObject::~NiRefObject (found by the origin check; CC0-1.0)
-// BSInstanceTriShape::CopyMembers: GUESS(low); the merged BSSubIndexTriShape_ff60a0.h declares this callee for BSTriShape, of which this class is a view
-// CreateClone, a_cloning, a_copy, operator new: GUESS(low); CreateClone by the name of the slot in BSMultiIndexTriShape_1574e40.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-#include "../../bscore/MemoryManager.h"
-
-class NiCloningProcess;
 
 // Slots 00 to 1E are not called here; they only hold the places of other virtuals.
 class ShapeRenderer
@@ -123,8 +117,6 @@ class BSInstanceTriShape
 {
 public:
     BSInstanceTriShape();
-    // Copies what the shape types share into a clone.
-    void CopyMembers(BSInstanceTriShape* a_copy, NiCloningProcess& a_cloning);  // callee at 0xef1ba0
     virtual ~BSInstanceTriShape();
 
     std::uint8_t unk08[0x148];  // 008
@@ -149,10 +141,7 @@ public:
     };
     static_assert(sizeof(InstanceGroup) == 0x58, "InstanceGroup size");
 
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
     BSMultiStreamInstanceTriShape();            // compared: 0xfe2380
-    BSMultiStreamInstanceTriShape* CreateClone(NiCloningProcess& a_cloning);  // compared: 0xfe21f0
     ~BSMultiStreamInstanceTriShape() override;  // compared: 0xfe2610
 
     GroupArray<InstanceGroup*> instanceGroups;        // 160

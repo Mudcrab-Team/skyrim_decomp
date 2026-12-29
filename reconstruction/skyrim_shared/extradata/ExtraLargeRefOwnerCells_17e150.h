@@ -3,9 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FindOwnerCell from OwnerCellArray::Find of the merged ExtraLargeRefOwnerCells_17fb50.h (MIT)
 // ExtraLargeRefOwnerCells, ownerCells, Function17e150, g_ownerCellLock219e580: from skyrim_shared/extradata/ExtraDataList_1631a0.h, labelled there
-// BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h, labelled there
-// BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
-// TESForm, TESObjectCELL: from bsscript/Actor_6c5220.h, labelled there
+// BSTArray, BSSpinLockGuard, TESForm, TESObjectCELL: from bssystem/QueuedPromoteQuestTask_3e0a50.h, bscore/BSSpinLockGuard_54a2a0.h and bsscript/Actor_6c5220.h, labelled there
 // FindOwnerCell, a_cells, a_cell, index, total, i: GUESS(low)
 #pragma once
 
