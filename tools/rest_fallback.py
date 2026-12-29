@@ -18,7 +18,7 @@ ACTOR = '{ __typename login }'
 PULL = f'''number title body state isDraft url createdAt updatedAt author {ACTOR}
   headRefName headRefOid headRepository {{ nameWithOwner }} baseRefName baseRefOid baseRepository {{ nameWithOwner }}'''
 ITEM = f'''number title body state url createdAt updatedAt author {ACTOR}
-  assignees(first: 20) {{ nodes {{ login }} }} comments {{ totalCount }}'''
+  assignees(first: 20) {{ nodes {{ login }} }} labels(first: 20) {{ nodes {{ name }} }} comments {{ totalCount }}'''
 # The event types whose time `claims.activity` can count toward a claim's age: one left out could make a live
 # claim look lapsed. The project-board types (ConvertedFromDraftEvent is one) are left out: reading them needs
 # the read:project scope, which a plain `gh auth login` does not ask for, and moving a card is no work on a claim.
@@ -81,7 +81,8 @@ def state(node):
 def item(node, pull):
     row = dict(number=node['number'], title=node['title'], body=node['body'], state=state(node), html_url=node['url'],
                user=actor(node['author']), assignees=[dict(login=a['login']) for a in node['assignees']['nodes']],
-               created_at=node['createdAt'], updated_at=node['updatedAt'], comments=node['comments']['totalCount'])
+               created_at=node['createdAt'], updated_at=node['updatedAt'], comments=node['comments']['totalCount'],
+               labels=[dict(name=label['name']) for label in node['labels']['nodes']])
     return dict(row, pull_request={}) if pull else row
 
 
@@ -274,6 +275,12 @@ class Fallback:
     def repo(self):
         return dict(permissions=dict(push=self.repository('viewerPermission')['viewerPermission'] in PUSH))
 
+    def label(self, name):
+        found = self.repository('label(name: $label) { name }', ', $label: String!', label=name)['label']
+        if found is None:
+            raise Unavailable('GitHub has no such label (HTTP 404)')
+        return found
+
     def main_tree(self):
         tree = self.repository('it: object(expression: "main:") { ... on Tree { entries { name oid type } } }')['it']
         return dict(tree=[dict(path=e['name'], sha=e['oid'], type=e['type']) for e in tree['entries']])
@@ -315,6 +322,7 @@ ROUTES = (
     ('REPO', {}, 'repo', None),
     ('REPO/git/trees/main', {}, 'main_tree', None),
     ('REPO/issues', {'state': 'open'}, 'open_items', ''),
+    (r'REPO/labels/([\w-]+)', {}, 'label', None),
     (r'REPO/issues/(\d+)', {}, 'one_item', None),
     (r'REPO/issues/(\d+)/timeline', {}, 'timeline', ''),
     (r'REPO/issues/(\d+)/comments', {}, 'comments', ''),

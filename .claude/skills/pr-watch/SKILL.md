@@ -23,7 +23,7 @@ description: Use /pr-watch to check maintainer access, start or verify the Skyri
    slug from `tools/repo_slug.py` for GitHub requests. Check open PRs' current heads
    and maintainer-authored intake stickies. Summarize PRs waiting on self-review
    and recent bot verdicts. Report unavailable or stale status as such.
-3. Follow the [watcher runbook](../../../docs/watcher.md). Claims lapse after 24 hours
+3. Follow the [watcher runbook](../../../docs/watcher.md). PR claims lapse after 24 hours
    without holder activity. Verify a ready self-review under
    [AGENTS.md](../../../AGENTS.md#self-review-before-any-review) before any review.
    If it is missing, stale, or not ready, point the author to the self-review

@@ -19,6 +19,7 @@ class FakeGitHub:
     """Issues, comments and pull requests, answered as GraphQL answers them."""
 
     def __init__(self):
+        self.made = set()
         self.now, self.issues, self.pulls, self.reads, self.writes, self.next_id = T0, {}, [], 0, [], 5_000_000_000
 
     def issue(self, number, login, title, body='', labels=()):
@@ -45,6 +46,7 @@ class FakeGitHub:
             return dict(base, head=dict(totalCount=len(it['comments']), nodes=it['comments'][:5]),
                         tail=dict(nodes=it['comments'][-50:]))
         return dict(base, title=it['title'], body=it['body'], createdAt=it['created'], updatedAt=it['created'],
+                    lastEditedAt=it.get('edited'),
                     assignees=dict(nodes=[]), labels=dict(nodes=[dict(name=x) for x in it['labels']]))
 
     def run(self, *args, body=None, stdin=None):
@@ -60,6 +62,7 @@ class FakeGitHub:
             return json.dumps(dict(data=dict(repository=dict(list=dict(
                 nodes=rows, pageInfo=dict(hasNextPage=False, endCursor=None))))))
         self.writes.append(args[:3])
+        self.made.add(args[:3])
         if args[:2] == ('issue', 'edit'):
             self.issues[args[2]]['labels'].add(args[-1])
         elif args[:2] == ('issue', 'close'):
@@ -70,6 +73,10 @@ class FakeGitHub:
 
     def api(self, path):
         self.reads += 1
+        if '/labels/' in path:
+            if ('label', 'create', cl.LABEL) not in self.made:
+                raise RuntimeError('no such label')
+            return {}
         number = int(path.split('/issues/')[1].split('/')[0])
         page = int(path.rsplit('=', 1)[1])
         return [dict(id=int(c['fullDatabaseId']), user=c['author'], created_at=c['createdAt'],
@@ -116,6 +123,20 @@ class SyncTests(unittest.TestCase):
         self.start(1, 'alice', 0x1000, 0x1010)
         self.assertEqual(self.ledger().held(), {0x1000, 0x1010})
         self.assertIn(cl.LABEL, self.gh.issues[1]['labels'])
+
+    def test_the_text_of_a_new_issue_is_its_first_request_and_is_read_once(self):
+        self.gh.issue(1, 'alice', f'{cl.TITLE} alice', cl.render_command('claim', BUILD, [(0x1000, 0x1001), (0x5, 0x6)]))
+        self.sync()
+        self.assertEqual(self.ledger().held(), {0x1000})
+        self.assertIn('not a claimable function: 0x5', self.gh.issues[1]['comments'][-1]['body'])
+        self.gh.ask(1, 'alice', 'release', 0x1000)
+        self.gh.issues[1]['body'] = cl.render_command('claim', BUILD, [(0x1100, 0x1101)])
+        self.sync(1)
+        self.assertEqual({rva: row.state for rva, row in self.ledger().rows.items()}, {0x1000: 'released'})
+
+    def test_the_label_is_made_before_the_first_ledger(self):
+        self.sync()
+        self.assertEqual(self.gh.writes, [('label', 'create', cl.LABEL)])
 
     def test_a_quiet_pass_is_three_reads_and_no_write_however_many_ledgers(self):
         for number in range(1, 31):
@@ -212,7 +233,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(self.sync()['told'], [])
         self.assertEqual(len(self.sync(1, sunset=end)['told']), cl.SUNSET_BATCH)
         self.assertEqual(len(self.sync(2, sunset=end)['told']), 10)
-        self.assertEqual((self.sync(3, sunset=end)['told'], self.gh.reads, self.gh.writes), ([], 3, []))
+        self.assertEqual((self.sync(3, sunset=end)['told'], self.gh.reads, self.gh.writes), ([], 4, []))  # 4: is there a label
         self.assertEqual(len(self.sync(48, sunset=end)['closed']), cl.SUNSET_BATCH)
         self.assertEqual(len(self.sync(49, sunset=end)['closed']), 10)
         self.assertEqual([n for n, it in self.gh.issues.items() if it['state'] == 'OPEN'], [7])

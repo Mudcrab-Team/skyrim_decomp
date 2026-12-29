@@ -1,0 +1,22 @@
+name: Open your claim ledger
+description: One issue that holds all the functions you claim. Open it once; later claims are comments on it
+title: "claim-ledger: <your login>"
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        `./sr claim` opens this issue for you and writes the request. The PR bot answers within about five minutes
+        in its own comment, which lists what you hold. Each function is yours for 24 hours from the request. To ask
+        for more, or give functions back (`action=release`), post the same text as a comment. Paste only
+        addresses, never game files, bytes, listings or private paths.
+  - type: textarea
+    id: body
+    attributes:
+      label: Request
+      description: Paste the text `./sr claim` printed. This field's prefill ID is body.
+      placeholder: |
+        <!-- skyrim-claim-cmd-v1 action=claim build=sse-steam-1-7-104 -->
+        0x<RVA>
+        0x<RVA>
+    validations:
+      required: true

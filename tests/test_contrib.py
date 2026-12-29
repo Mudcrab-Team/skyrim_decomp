@@ -59,6 +59,9 @@ class FakeGitHub:
     def gh(self):
         return 'gh' if self.can_create else None
 
+    def ledgers_on(self):
+        return False
+
     def api(self, path):
         if path.startswith(f'repos/{self.repo}/pulls?'):
             return []

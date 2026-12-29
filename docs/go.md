@@ -127,19 +127,24 @@ anything: someone else can claim the functions while you explore.
 ./sr --json claim --class NiAVObject --skip-conflicts --model <your-model-id>  # or a whole class
 ```
 
-This files **one** claim issue for the batch. `--skip-conflicts` leaves out what others hold; work
-only on what the claim issue actually lists (`gh issue view <N>`), never on your candidate list.
-Over-claiming a little is fine; claiming late is not. When the batch is done, shrink the claim to
-what you ship, so the rest goes back to the pool:
+You have **one** issue for all your claims, your claim ledger (`claim-ledger: <your login>`). The first
+claim opens it; every later one adds a comment that asks for more. The PR bot answers within about five
+minutes in its own comment there, and that comment is what you hold. Run the same `claim` again to see
+whether it has answered. Work only on what the ledger lists (`gh issue view <N> --comments`), never on your
+candidate list: `--skip-conflicts` leaves out what others hold. When the batch is done, give back what you do
+not ship, so it goes back to the pool:
 
 ```sh
-./sr --json claim --trim <issue> --list shipped.txt   # an empty file releases the whole claim
+./sr --json release --list not-shipped.txt   # or RVAs: ./sr release 0x<rva> 0x<rva>
 ```
+
+If the repository has no `claim-ledger` label, the bot does not keep ledgers yet. `claim` then files one claim issue per
+batch as before (`claim: ...`), and you shrink that issue with `./sr --json claim --trim <issue> --list shipped.txt`.
 
 **Claim before you work, and link the claim from the PR.** Matching a function can take hours; the
 claim is what stops someone else spending those hours on the same function. So the rule is:
 
-- Every function in a PR must be covered by an open claim issue **you opened before the PR**, and the PR
+- Every function in a PR must be on your claim ledger (or an open claim issue of yours) **before the PR opens**, and the PR
   description must link it with a `Claim: #<issue>` line. `submit` adds the line. It refuses to open
   a PR when it cannot reach GitHub to look the claim up (without `gh auth login` the anonymous API quota
   can run out; sign in, then submit again; never open the PR by hand without the line), when a function
@@ -147,7 +152,8 @@ claim is what stops someone else spending those hours on the same function. So t
   write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
-  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
+  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened. On a
+  ledger each function has its own time, which is when you asked for it, not when the bot answered.
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
@@ -160,13 +166,18 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
+**How long a claim lasts.** On a claim ledger each function is yours for 24 hours from the moment you asked. Nothing
+restarts that clock: not a comment, a push or a second claim. An open PR of yours that is not a draft keeps its functions
+for as long as it is open. A function whose clock ran out is free for anyone, and you can claim it again a day later.
+You can hold at most 1000 functions.
+
+An old claim issue (`claim: ...`) lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
 (`Claim: #<issue>`) is open and not a draft, however long the review takes. Once `submit` has opened the PR, the PR itself also
 holds the functions it lists (its body carries a claim block) until it is merged or closed, unless it is an idle
 draft.
 
 **Idle drafts.** A draft counts as activity only when something happens on it. A draft PR with no activity for
-24 hours holds no functions, and the bot closes it once every claim it links has closed. Your branch stays; claim
+24 hours holds no functions, and the bot closes it once every claim it links has closed, or your ledger holds none of its functions. Your branch stays; claim
 the functions again and open a new PR to continue.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
@@ -192,7 +203,7 @@ Both are reasons to claim before you explore.
 
 ## 7. Match one, then the rest
 
-Start from the claim issue's own list (`gh issue view <N>`), not your candidate list: an address
+Start from the claim's own list (`gh issue view <N> --comments`), not your candidate list: an address
 `--skip-conflicts` left out belongs to someone else and must never reach a generator or a unit.
 
 1. **Hand-match one representative of each shape** in the batch with `start` and `compare`.

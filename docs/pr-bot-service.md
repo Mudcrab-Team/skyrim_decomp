@@ -229,8 +229,12 @@ says `released N claim(s) on PRs waiting for their author`. The author's next pu
 
 `SR_CLAIM_LEDGERS=1` makes the bot keep one claim ledger issue per contributor (`tools/claim_ledger.py` states the
 rules) in a pass every five minutes. `SR_CLAIM_SUNSET=<ISO date with zone>` also tells every old `claim:` issue once that
-it closes then, and closes it. Leave both unset until `./sr claim`, `./sr next` and the claim check of the bot read
-ledgers: until then a pull request that links one is held for a missing claim. Set the date at least two days ahead.
+it closes then, and closes it. Set the date at least two days ahead.
+
+The first pass creates the `claim-ledger` label, and `./sr claim` files ledgers in place of claim issues from the moment the
+label exists. A clone whose `tools/` is older keeps filing claim issues, which count until the closing date. To go back, unset
+both variables and rename the label (`gh label edit claim-ledger --name claim-ledger-off`): `./sr claim` files claim issues
+again. Every reader ignores the ledgers then, so what they hold is free until its owner claims it again.
 
 Each bot sticky comment also carries a `<!-- pr-state ... -->` footer naming the head, outcome kind and bot
 revision. Before claiming an unassigned PR whose head is new to its local state, a running bot checks the live
