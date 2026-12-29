@@ -106,9 +106,7 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
             Init();
         }
         if (old != pString && old) {
-            // The destructor of the object gives the block back.
-            // NOTE: original has an object with a destructor here, not a plain call: where the string is new, so that this branch falls away, the
-            // exception data of 0xa6f1c0 keeps the empty state of the object. A plain call leaves no such state.
+            // NOTE: original gives the old block back through the destructor of an object and not with a plain call.
             const OldBlocka6f1c0 oldBlock(old);
         }
     }
