@@ -5,8 +5,8 @@
 // ImageSpaceEffectFullScreenBlur: STANDIN EXE_RTTI; its virtual table holds the compared Setup in slot 2
 // Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kBlur3, kBlur5, kBlur9, kBlur11, kBlur13, kBlur15, kCopyShader, kCopyShaderDynamicFetchDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kBlur7, kHDRDownSample4, kPass1, kPass2, kPass3, kPass4, kTexture3, kFlagSet, kDepthOfFieldConstant, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
-// kBlurPassCount, kPass5, kPass6, kPass7, kPass8, kPass9, kPass10, a_manager, param, shader: GUESS(low)
+// kBlur7, kHDRDownSample4, kPass1, kPass2, kPass3, kPass4, kTexture3, kFlagSet, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
+// kBlurConstant, kBlurPassCount, kPass5, kPass6, kPass7, kPass8, kPass9, kPass10, a_manager, param, shader: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -31,6 +31,9 @@ constexpr std::uint32_t kPass7 = 7;
 constexpr std::uint32_t kPass8 = 8;
 constexpr std::uint32_t kPass9 = 9;
 constexpr std::uint32_t kPass10 = 10;
+
+// The first pixel constant of the shader parameters that is set here.
+constexpr std::int32_t kBlurConstant = 2;
 
 // The full screen blur effect of the image space: eleven passes.
 class ImageSpaceEffectFullScreenBlur : public ImageSpaceEffect

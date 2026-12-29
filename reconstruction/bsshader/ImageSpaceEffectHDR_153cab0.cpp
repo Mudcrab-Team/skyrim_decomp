@@ -18,7 +18,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectPa
     param->Function152b1e0();
     BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample4));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kDepthOfFieldConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
+    param->Function152b1b0(kHDRConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
     Function1554150(kPass4, shader, param, kOutputTexture);
     effectParams.SetAt(kPass4, param);
 
@@ -26,7 +26,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectPa
     param->Function152b1e0();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample4RGB2Lum));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kDepthOfFieldConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
+    param->Function152b1b0(kHDRConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
     Function1554150(kPass5, shader, param, kOutputTexture);
     effectParams.SetAt(kPass5, param);
 
@@ -34,7 +34,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectPa
     param->Function152b1e0();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample16Lum));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kDepthOfFieldConstant, g_hdrParams20d7450, sizeof(g_hdrParams20d7450));
+    param->Function152b1b0(kHDRConstant, g_hdrParams20d7450, sizeof(g_hdrParams20d7450));
     Function1554150(kPass6, shader, param, kOutputTexture);
     effectParams.SetAt(kPass6, param);
 
@@ -42,7 +42,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectPa
     param->Function152b1e0();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample16LightAdapt));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kHDRConstant, g_hdrParams20d7450, sizeof(g_hdrParams20d7450));
+    param->Function152b1b0(kHDRAdaptConstant, g_hdrParams20d7450, sizeof(g_hdrParams20d7450));
     Function1554150(kPass8, shader, param, kOutputTexture);
     effectParams.SetAt(kPass8, param);
 

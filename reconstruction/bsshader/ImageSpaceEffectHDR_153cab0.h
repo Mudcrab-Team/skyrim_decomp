@@ -5,8 +5,8 @@
 // ImageSpaceEffectHDR: STANDIN EXE_RTTI; its virtual table holds the compared Setup in slot 2
 // Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kTonemapShader, kTonemapFadeShader, kHDRDownSample16Lum, kHDRDownSample4RGB2Lum, kHDRDownSample16LightAdapt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHDRDownSample4, kPass2, kPass3, kPass4, kDepthOfFieldConstant, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
-// g_hdrParams20d7450, kHDRConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, param, shader: GUESS(low)
+// kHDRDownSample4, kPass2, kPass3, kPass4, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
+// g_hdrParams20d7450, kHDRConstant, kHDRAdaptConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, param, shader: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -29,13 +29,14 @@ constexpr std::uint32_t kHDRDownSample4RGB2Lum = 60;
 constexpr std::uint32_t kHDRDownSample16LightAdapt = 64;
 
 // The number of passes and of textures, the passes that are not named in the included header, and the first pixel
-// constant of the last parameters.
+// constants of the parameters.
 constexpr std::uint32_t kHDRPassCount = 9;
 constexpr std::uint32_t kHDRTextureCount = 3;
 constexpr std::uint32_t kPass5 = 5;
 constexpr std::uint32_t kPass6 = 6;
 constexpr std::uint32_t kPass8 = 8;
-constexpr std::int32_t kHDRConstant = 4;
+constexpr std::int32_t kHDRConstant = 2;
+constexpr std::int32_t kHDRAdaptConstant = 4;
 
 // The high dynamic range effect of the image space.
 class ImageSpaceEffectHDR : public ImageSpaceEffect

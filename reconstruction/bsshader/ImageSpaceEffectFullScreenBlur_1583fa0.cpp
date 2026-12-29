@@ -18,7 +18,7 @@ void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceManager* a_manager, ImageSp
     param->Function152b1e0();
     BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample4));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kDepthOfFieldConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
+    param->Function152b1b0(kBlurConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
     Function1554150(kFirstPass, shader, param, kSecondTexture);
     effectParams.SetAt(kFirstPass, param);
     Function1554270(kFirstPass, kInputTexture, kFlagSet);
@@ -55,7 +55,7 @@ void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceManager* a_manager, ImageSp
     param->Function152b1e0();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample4));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(kDepthOfFieldConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
+    param->Function152b1b0(kBlurConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
     Function1554150(kPass8, shader, param, kOutputTexture);
     effectParams.SetAt(kPass8, param);
     Function1554270(kPass8, kSecondTexture, kFlagSet);
