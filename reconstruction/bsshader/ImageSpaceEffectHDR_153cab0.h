@@ -14,7 +14,7 @@
 #include "ImageSpaceEffectDepthOfField_1550d20.h"
 
 // noinline: own body at 0x150b8f0; the image calls it out of line
-// unmapped/support/FreeFunction_150b8f0.cpp compares that body as a free function.
+// That body is compared in its own unit in unmapped/support.
 template <>
 void NiTPrimitiveArray<ImageSpaceTexture*>::SetSize(std::uint32_t a_newSize);  // callee at 0x150b8f0
 

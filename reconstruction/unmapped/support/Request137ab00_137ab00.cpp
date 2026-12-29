@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: StoreError and MoveMessage, from ResponseError::operator= in unmapped/support/FailingRequest_134ae70.h (this project, CC0-1.0).
 // 0x137ab00 Request137ab00::Function137ab00
+// CI hash: 0x137ab00 ?Function137ab00@Request137ab00@@QEAA?AUHandle137aa60@@PEAXAEBUReply137ab00@@@Z
 #include "Request137ab00_137ab00.h"
 
 #include <utility>

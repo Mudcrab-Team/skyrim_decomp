@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: StoreError and MoveMessage, from ResponseError::operator= in unmapped/support/FailingRequest_134ae70.h (this project, CC0-1.0).
 // Owner137aa60, Handle137aa60, Callback1309e30, Make, Get, unk1a8, provider, ptr, deleter: from unmapped/support/Owner137aa60_137aa60.h, labelled there
-// The separate copy of the destructor of Handle137aa60 is the accepted body at 0x12dc8c0 (unmapped/support/Holder12dc8c0.cpp), a view of the same pair of pointer and release callback.
+// The separate copy of the destructor of Handle137aa60 is the accepted body at 0x12dc8c0 in unmapped/support, a view of the same pair of pointer and release callback.
 // ServiceReply, GetText_13e07b0, unk00C, unk010, ResponseError, FixedMessage, code, unk04, message, detail, UnescapeText, MapError13796b0: from the included headers, labelled there
 // Request137ab00, Function137ab00, Reply137ab00, unk014, unk1E30, Response137ab00, unk000, errorCode, error, TimerScope137ab00, times, kind, bytes, CheckedCopy_137b7d0, MoveMessage, StoreError, a_times, a_kind, a_to, a_from, a_destination, a_destinationSize, a_source, a_count, a_arg, a_reply, received, result: GUESS(low) STANDIN; only what the function reads and writes is declared
 #pragma once
@@ -32,12 +32,12 @@ struct Response137ab00
 };
 static_assert(offsetof(Response137ab00, error) == 0x98, "Response137ab00 error offset");
 
-// The accepted copy of memcpy_s at 0x137b7d0 (unmapped/buffers/CheckedCopy137b7d0.h declares it as a static class
+// The accepted copy of memcpy_s at 0x137b7d0 (its unit in unmapped/buffers declares it as a static class
 // function); a C library function, so it has C linkage here.
 extern "C" int CheckedCopy_137b7d0(void* a_destination, std::size_t a_destinationSize, const void* a_source, std::size_t a_count);  // callee at 0x137b7d0
 
 // Moves one message of an error over another.
-// noexcept: a move between two buffers of one fixed size cannot fail
+// noexcept: a move between two buffers of one fixed size cannot fail; the exception data has a terminate state around it
 inline void MoveMessage(FixedMessage& a_to, FixedMessage& a_from) noexcept
 {
     a_to = static_cast<FixedMessage&&>(a_from);
@@ -52,8 +52,8 @@ inline void StoreError(ResponseError& a_to, ResponseError&& a_from)
     MoveMessage(a_to.detail, a_from.detail);
 }
 
-// A scope that times one kind of work on the owner's statistics while it is alive. unmapped/support/FreeFunction_140bb60.h
-// and unmapped/support/FreeFunction_140bd80.h compare its two ends as free functions.
+// A scope that times one kind of work on the owner's statistics while it is alive. units in unmapped/support
+// compare its two ends, at 0x140bb60 and 0x140bd80.
 class TimerScope137ab00
 {
 public:
@@ -69,6 +69,7 @@ public:
 class Request137ab00 : public Owner137aa60
 {
 public:
-    // Asks the provider for a response, records the reply's error in it and returns it.
+    // Asks the provider for a response while a scope over the owner's word is alive, stores the reply's codes and unescaped
+    // text in it, adds the mapped error code when there is one, and hands the response out with the fixed release callback.
     Handle137aa60 Function137ab00(void* a_arg, const Reply137ab00& a_reply);  // compared: 0x137ab00
 };
