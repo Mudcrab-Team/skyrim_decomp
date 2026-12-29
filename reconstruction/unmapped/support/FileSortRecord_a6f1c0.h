@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
 // Code origin: written from the pinned image listing; the record comes from the merged std/FileSortRecord_a73e60.h, which now includes this header; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FileSortRecord, GetFile: GUESS(low) STANDIN; the names that std/FileSortRecord_a73e60.h gave them
+// FileSortRecord, GetFile: GUESS(low) STANDIN; made up after the sort of the records by their files; the real names are not known
 // id, number, name, files, size, time, isAchievementSafe: GUESS(low); after the names of the values that Functiona6f1c0 puts there
 // ContentIda6f1c0, NumberedTexta6f1c0, FileNamea6f1c0, FileLista6f1c0, RecordNamea6f1c0, RecordFilesa6f1c0, ContentRecordsa6f1c0, Add: GUESS(low) STANDIN; classes of main with the functions that are called on them
 // Functiona70130, Function125af80, Function125b030, Functionce7e80, a_id, a_kind, a_text, a_number, a_name, a_files, a_size, a_time, a_isAchievementSafe, a_index, a_count, a_record, a_other, index: GUESS(low)
