@@ -102,7 +102,7 @@ def assemble_record(root, task, unit, fn, report, build, ci):
 
 def lint_findings(root, closure, build):
     """The source-lint findings of a unit's files, also printed: the refusal has fixed words, which the PR bot quotes,
-    and its fault report shows the lines above them."""
+    and the bot reads the findings from stderr for its log and fault report (`pr_bot.lint_lines`)."""
     import lint_reconstruction
     found = [line for name in closure for line in lint_reconstruction.lint_file(root, name, build)]
     if found:
