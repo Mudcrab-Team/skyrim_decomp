@@ -1,12 +1,18 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, PlayerCharacter::DestroyMouseSprings, grabSpring, grabbedObject, grabObjectWeight, grabType, shouldUpdateCrosshair: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Character::UpdateCachedValueData, Character::UpdateMovementSpeed, GetScriptEventSourceHolder, hkpUnaryAction::entity, hkpRigidBody::Activate: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, BSHandleRefObject, NiPointer, BSPointerHandle, TESGrabReleaseEvent, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// AutoMemContext: from bscore/AutoMemContext.h; BSTEventSource and BSTEventSink: from leaves/BSTEventSource.h and declarations/BSTEventSink.h; labelled there
+// PlayerCharacter::DestroyMouseSprings, grabSpring, grabbedObject, grabObjectWeight, grabType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCharacter, Character, Actor, TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSHandleRefObject, NiPointer, BSPointerHandle, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator, bhkWorld, hkpRigidBody, hkpAction, hkpWorld, ahkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// PlayerFlags, PlayerCharacter::playerFlags, PlayerFlags::travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, sleeping, greetingPlayer, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, isInThirdPersonMode, target3DDistant, isInCombat, attemptedYieldInCurrentCombat, isLoading, shouldUpdateCrosshair, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, isSprinting, isSungazing, dragonRideTargetLocked, everModded, servingJailTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, AsReference2, BSHandleRefObject::DeleteThis, IncRefCount, DecRefCount, kRefCountMask, refCount, BSPointerHandle::handle, BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles is a plain pointer in this partial view
+// TESGrabReleaseEvent, TESGrabReleaseEvent::ref, grabbed, ScriptEventSourceHolder, ScriptEventSourceHolder::grabReleaseEvent, BSEventNotifyControl, BSAnimationGraphEvent, ProcessEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// bhkMouseSpringAction::SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, DecRefCount, _refCount, hkpAction::world, island, userData, name, hkpRigidBody::world, hkReferencedObject, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // _capacity, _local, _data, data, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, worldLock, LockForWrite, UnlockForWrite: GUESS(low)
+// Character::UpdateCachedValueData, Character::UpdateMovementSpeed, GetScriptEventSourceHolder, hkpUnaryAction::entity, hkpRigidBody::Activate: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkMouseSpringAction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpMouseSpringAction: STANDIN EXE_RTTI
+// AutoMemContext: from bscore/AutoMemContext.h; BSTEventSource and BSTEventSink: from leaves/BSTEventSource.h and declarations/BSTEventSink.h; labelled there
+// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, isWrite, worldLock, LockForWrite, UnlockForWrite, bhkMouseSpringAction::cinfo: GUESS(low)
 // Unk_*, Slot-like virtual declarations, unk*, a_*: GUESS(low); only the slots and members this unit uses have signatures
 #pragma once
 
@@ -44,6 +50,7 @@ struct BSTSmallArrayHeapAllocator
         std::uint8_t local[InlineBytes];
     };
 
+    // Returns the inline elements or the heap block.
     void* data() { return _local ? static_cast<void*>(_data.local) : _data.heap; }
 
     std::uint32_t _capacity : 31;  // 00
@@ -58,6 +65,7 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * Count>, publ
     using Allocator = BSTSmallArrayHeapAllocator<sizeof(T) * Count>;
 
 public:
+    // Returns the first element.
     T* data() { return static_cast<T*>(Allocator::data()); }
     void Clear(bool a_free);  // callee at 0x76a620
 };
@@ -70,11 +78,13 @@ public:
     virtual ~BSHandleRefObject();  // 00
     virtual void DeleteThis();     // 01
 
+    // Takes one reference.
     void IncRefCount()
     {
         _InterlockedIncrement(&refCount);
     }
 
+    // Releases one reference and deletes the object after the last one.
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
@@ -94,8 +104,10 @@ template <class T>
 class NiPointer
 {
 public:
+    // Constructs an empty pointer.
     NiPointer() : ptr(nullptr) {}
 
+    // Takes a reference to a raw object when one is supplied.
     explicit NiPointer(T* a_object) : ptr(a_object)
     {
         if (a_object) {
@@ -103,11 +115,13 @@ public:
         }
     }
 
+    // Takes a reference to the other pointer's object.
     NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
     {
         ptr = Retain(a_other.ptr);
     }
 
+    // Releases the referenced object when one is present.
     ~NiPointer()
     {
         if (ptr) {
@@ -115,11 +129,15 @@ public:
         }
     }
 
+    // Returns the raw pointer.
     T* get() const { return ptr; }
+    // Returns the raw pointer for member access.
     T* operator->() const { return ptr; }
+    // Tests whether the pointer is nonnull.
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
+    // Takes a reference when the object is nonnull and returns it.
     static T* Retain(T* a_object)
     {
         if (a_object) {
@@ -154,8 +172,15 @@ public:
     virtual void Unk_2B();
     virtual const TESObjectREFR* AsReference2() const;  // 2C
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08; plain pointer in this partial view
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The animation-graph base carried by every reference.
@@ -185,6 +210,7 @@ bool ResolveHandle17ebe0(BSPointerHandle<TESObjectREFR>& a_handle, NiPointer<TES
 // The event sent when the player grabs or releases a reference.
 struct TESGrabReleaseEvent
 {
+    // Retains the reference and records whether it was grabbed.
     TESGrabReleaseEvent(const NiPointer<TESObjectREFR>& a_ref, bool a_grabbed) : ref(a_ref), grabbed(a_grabbed) {}
 
     NiPointer<TESObjectREFR> ref;  // 00
@@ -223,6 +249,7 @@ static_assert(offsetof(bhkWorld, worldLock) == 0x430, "bhkWorld::worldLock offse
 // Holds the world write lock for one activation.
 struct bhkWorldWriteLockGuard
 {
+    // Acquires the world write lock when one is present.
     explicit bhkWorldWriteLockGuard(bhkWorld* a_world) : world(a_world), isWrite(1)
     {
         if (world && world->worldLock) {
@@ -230,10 +257,16 @@ struct bhkWorldWriteLockGuard
         }
     }
 
+    // Releases the lock and marks the guard released.
     ~bhkWorldWriteLockGuard()
     {
-        if (world && world->worldLock) {
-            world->worldLock->UnlockForWrite();
+        if (world) {
+            bhkWorldLock* const lock = world->worldLock;
+            if (isWrite == 1 && lock) {
+                lock->UnlockForWrite();
+            }
+            world = nullptr;
+            isWrite = 2;
         }
     }
 
@@ -249,8 +282,9 @@ public:
     virtual ~hkReferencedObject();  // 00
     virtual void DeleteThis();      // 01
 
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
 };
 static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 
@@ -305,6 +339,7 @@ public:
     virtual bool MoveToWorld(bhkWorld* a_world);                     // 29
     virtual void RemoveFromCurrentWorld();                           // 2A
 
+    // Releases one reference and deletes the action after the last one.
     void DecRefCount()
     {
         if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&_refCount), -1) == 1) {

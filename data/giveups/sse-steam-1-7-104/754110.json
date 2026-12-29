@@ -10,11 +10,12 @@
         "Tested a shared reference for the final array slot",
         "Tested smart-pointer copy and default-construction forms",
         "Tested accessor address expressions and a scoped array alias",
-        "Tested explicit null-body initialization"
+        "Tested explicit null-body initialization",
+        "Tested the lock guard's released-state destructor transition"
       ],
-      "still_differs": "Register assignment, loop-address lifetime and event-cleanup code generation remain different; the best candidate is 659 bytes versus 665",
+      "still_differs": "Register assignment, loop-address lifetime and event-cleanup code generation remain different; the candidate is 675 bytes versus 665 and matches 248 of 665 aligned bytes",
       "suspected_cause": "Local live ranges around the inlined small-array accessor produce a different register schedule; the scoped alias also made inlining worse",
-      "best_distance": 48.85,
+      "best_distance": 48.5,
       "model": "mistral-5-0-flash",
       "harness": "sr",
       "lane": "contributor",
