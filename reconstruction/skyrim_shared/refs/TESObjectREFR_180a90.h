@@ -41,7 +41,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_2_f2.cpp:288
 // EndSequence: SYMBOLS(fnv-x360-pdb)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:7308
-// LOADED_REF_DATA::underwaterCount, LOADED_REF_DATA::handleList, LOADED_REF_DATA::data3D, kHavokMoved: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LOADED_REF_DATA::underwaterCount, LOADED_REF_DATA::data3D, kHavokMoved: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LOADED_REF_DATA::handleList: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6709c0.h
 // LOADED_REF_DATA::unk2C: GUESS(low)
 // NiControllerManager, NiControllerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once

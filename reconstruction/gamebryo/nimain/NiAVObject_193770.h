@@ -20,7 +20,7 @@
 // AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_arg2, a_cloning, a_firstAvail, a_flag, a_func, a_group, a_idx, a_name, a_needsUpdate, a_object, a_parent, a_process, a_property, a_rigid, a_selectiveUpdate, a_selectiveUpdateTransforms, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, BSDynamicTriShape, BSFadeNode, BSFixedString, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAlphaProperty, NiCloningProcess, NiControllerManager, NiCullingProcess, NiGeometry, NiObjectGroup, NiParticles, NiRTTI, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
-// SetMotionType, MotionType, kDynamic: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject_104cb90.h and NiAVObject_10808b0.h
+// SetMotionType, MotionType, kDynamic: CRASHLOGGER_PDB(59818@2026.10.24)
 // top, motionType, includeChildren, force, activate: GUESS(low); the parameter names of the merged NiAVObject_104cb90.h
 // NiUpdateData::kDirty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

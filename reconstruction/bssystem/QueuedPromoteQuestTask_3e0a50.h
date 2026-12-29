@@ -47,8 +47,7 @@
 // kEnabled, kKeepInstance: GUESS(low); after QuestFlag in CommonLibSSE-NG
 // TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CompleteQuest: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/quest/TESQuest_3d8590.h
-// SetFailed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ForwardToCurrent3d8bd0, a_complete, a_failed, a_stage: GUESS(low); as in the merged TESQuest_3d8590.h, TESQuest_3d03d0.h and TESQuest_3d8bd0.h, a_stage and a_item are a_value and a_flag there
+// SetFailed, ForwardToCurrent3d8bd0, a_complete, a_failed, a_stage: GUESS(low); as in the merged TESQuest_3d8590.h, TESQuest_3d03d0.h and TESQuest_3d8bd0.h, a_stage and a_item are a_value and a_flag there
 #pragma once
 
 #include <cstddef>
