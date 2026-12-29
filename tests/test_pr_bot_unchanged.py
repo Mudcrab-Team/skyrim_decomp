@@ -108,6 +108,18 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
         self.assertIn('Nothing was merged. Matched: 0x10.', bot.comments[0]['body'])
 
+    def test_an_untouched_function_only_the_credit_comparison_locates_does_not_merge_beside_a_rejected_one(self):
+        bad = json.dumps({'leak': 'no', 'functions': {'0x10': {'verdict': 'approve', 'ground': 'none'},
+                                                      '0x20': {'verdict': 'reject', 'ground': 'plausibility'}}})
+        bot = FakeBot(self.work, review=bad)
+        bot.unchanged_accepted = lambda base, files, units, credit_beyond=None: (
+            set() if credit_beyond is None else {0x10})
+        out = bot.process(PR)
+        self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'fail:review'})
+        self.assertEqual(bot.seen('review'), [['review', [0x10, 0x20]]])
+        self.assertFalse(out['merge'])
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+
     def test_an_approved_changed_function_still_merges_beside_a_rejected_one(self):
         mixed = json.dumps({'leak': 'no', 'functions': {'0x20': {'verdict': 'approve', 'ground': 'none'},
                                                         '0x30': {'verdict': 'reject', 'ground': 'plausibility'}}})

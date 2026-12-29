@@ -6829,7 +6829,8 @@ class Bot:
         member of a class template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
-        finds unchanged. That list only decides who gets the credit, never what may skip a review.
+        finds unchanged. That list decides who gets the credit and which approvals cannot merge a head beside a
+        failure, never what may skip a review.
         """
         from check_source_digest import fresh_closure as include_closure
         tree = self.tree
@@ -8903,8 +8904,10 @@ class Bot:
                           leak_evidence=evidence_kinds, refused=set(refused))
         # When the review approved none of the functions it was given, or did not run, only untouched accepted ones can
         # be `matched`. Recording those again must not merge a PR whose own functions failed: the squash carries the
-        # whole head, so the rejected source would land on main.
-        if (not any(decision['verdicts'].get(r) == 'matched' for r in passed)
+        # whole head, so the rejected source would land on main. An untouched one that the review comparison could
+        # not locate was reviewed again; the credit comparison still knows it, so it does not count here.
+        credited = set(state.get('credit-unchanged' + sfx) or ())
+        if (not any(decision['verdicts'].get(r) == 'matched' and r not in credited for r in passed)
                 and any(v.startswith('fail:') for v in decision['verdicts'].values())):
             decision['merge'] = False
         if author_must_merge and all(r in behind for r, v in decision['verdicts'].items() if v == 'fail:precheck'):
