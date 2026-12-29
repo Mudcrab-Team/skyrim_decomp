@@ -76,7 +76,7 @@ def resolve(path, target, fileset):
 
 
 def includes_of(root, path, fileset):
-    """[(line index, prefix, target, suffix, resolved, tier)] for the file's include lines."""
+    """Return text, quoted include lines with resolved targets, and root-relative angle includes."""
     text = (Path(root) / path).read_bytes().decode('utf-8')
     found = []
     for index, line in enumerate(text.split('\n')):
@@ -84,13 +84,14 @@ def includes_of(root, path, fileset):
         if m:
             resolved, tier = resolve(path, m.group(2), fileset)
             found.append((index, m.group(1), m.group(2), m.group(3), resolved, tier))
-    wanted = [t for kind, t in v1.quoted_includes(text.encode(), path) if kind == '"']
+    includes = v1.quoted_includes(text.encode(), path)
+    wanted = [t for kind, t in includes if kind == '"']
     if wanted != [f[2] for f in found]:
         raise Refusal(f'{path}: an include line this tool cannot rewrite safely')
     for found_line in found:
         if found_line[4] is None:
             raise Refusal(f'{path}: include "{found_line[2]}" is not a file of the tree')
-    return text, found
+    return text, found, [posixpath.normpath(posixpath.join(BASE, t)) for kind, t in includes if kind == '<']
 
 
 def match_records(root):
@@ -125,7 +126,9 @@ def pin_closure(root, pins, files, fileset):
             continue
         pinned.add(f)
         work += sorted(by_stem[(posixpath.dirname(f), posixpath.splitext(posixpath.basename(f))[0])])
-        work += [r for *_x, r, _t in includes_of(root, f, fileset)[1]]
+        _, found, angles = includes_of(root, f, fileset)
+        work += [r for *_x, r, _t in found]
+        work += [r for r in angles if r in fileset]
     return pinned
 
 
@@ -201,21 +204,51 @@ def make_plan(root, pins, extra_pins=()):
     return {'files': files, 'pinned': sorted(pinned), 'new_of': new_of, 'tagged': tagged}
 
 
-def rewritten_text(root, path, new_of, fileset, destinations):
-    """The file's text with every include path rewritten for the new places, and whether it changed."""
-    text, found = includes_of(root, path, fileset)
+def projected_dirs(sources, new_of, destinations):
+    """Every directory that can participate in a quoted lookup after moving the files."""
+    dirs = {p: {posixpath.dirname(new_of.get(p, p)), *v1.INCLUDE_ROOTS} for p in sources}
+    edges = {}
+    for path, (_, found, angles) in sources.items():
+        edges[path] = {resolved for *_, resolved, _tier in found}
+        for rooted in angles:
+            if rooted in new_of or (rooted in sources) != (rooted in destinations):
+                raise Refusal(f'{path}: move would change an angle include of {rooted}')
+            if rooted in sources:
+                edges[path].add(rooted)
+    # A spelling must resolve directly and have no other hit on any includer chain.
+    # Propagate the union of ancestor directories to a fixed point, including cycles.
+    work = list(sources)
+    while work:
+        parent = work.pop()
+        for child in edges[parent]:
+            if not dirs[parent] <= dirs[child]:
+                dirs[child].update(dirs[parent])
+                work.append(child)
+    return dirs
+
+
+def rewritten_text(path, source, new_of, destinations, dirs):
+    """Keep the original spelling whenever it resolves uniquely in the projected tree."""
+    text, found, _angles = source
     lines = text.split('\n')
-    new_path = new_of.get(path, path)
-    here = posixpath.dirname(new_path)
+    here = posixpath.dirname(new_of.get(path, path))
+
+    def unique(base, spelling, expected):
+        if posixpath.normpath(posixpath.join(base, spelling)) != expected:
+            return False
+        for directory in dirs:
+            hit = posixpath.normpath(posixpath.join(directory, spelling))
+            if hit in destinations and hit != expected:
+                return False
+        return True
+
     for index, prefix, target, suffix, resolved, tier in found:
         new_target = new_of.get(resolved, resolved)
-        if resolve(new_path, target, destinations)[0] == new_target:
+        base = BASE if tier == 'root' else here
+        if unique(base, target, new_target):
             continue
-        if tier == 'root':
-            spelled = posixpath.relpath(new_target, BASE)
-        else:
-            spelled = posixpath.relpath(new_target, here)
-        if resolve(new_path, spelled, destinations)[0] != new_target:
+        spelled = posixpath.relpath(new_target, base)
+        if not unique(base, spelled, new_target):
             raise Refusal(f'{path}: rewritten include "{spelled}" would resolve to another file')
         lines[index] = f'{prefix}"{spelled}"{suffix}'
     out = '\n'.join(lines)
@@ -259,8 +292,10 @@ def apply_plan(root, plan, dry=False):
     fileset = set(files)
     destinations = {new_of.get(f, f) for f in files}
     edits, records = {}, {}
-    for old in files:
-        text, differs = rewritten_text(root, old, new_of, fileset, destinations)
+    sources = {path: includes_of(root, path, fileset) for path in files}
+    dirs = projected_dirs(sources, new_of, destinations)
+    for old, source in sources.items():
+        text, differs = rewritten_text(old, source, new_of, destinations, dirs[old])
         if differs or old in new_of:
             edits[old] = text
     for path, before in match_records(root):

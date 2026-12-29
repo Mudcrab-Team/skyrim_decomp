@@ -217,6 +217,37 @@ class MigrationTests(unittest.TestCase):
             b'../../forms/TESForm.h', b'../forms/TESForm_200.h'))
         self.assertEqual(ml.load_units(self.root)[0][new], {0x200, 0x300})
 
+    def test_move_resolves_ambiguity_from_a_moved_includer(self):
+        self.put('magic', 'Actor', ['ActiveEffect.h'])
+        self.put('magic', 'ActiveEffect', ['../magic/SomeEffect.h'], only_header=True)
+        self.put('magic', 'SomeEffect', only_header=True)
+        self.put('skyrim_shared/magic', 'SomeEffect', only_header=True)
+        old = 'reconstruction/magic/Actor.cpp'
+        before = self.digests()[old]
+        plan = ml.make_plan(self.root, [])
+        ml.apply_plan(self.root, plan, dry=True)
+        ml.apply_plan(self.root, plan)
+        self.assertEqual(self.digests()[plan['new_of'][old]], before)
+        moved = plan['new_of']['reconstruction/magic/ActiveEffect.h']
+        self.assertIn('#include "SomeEffect.h"', (self.root / moved).read_text())
+
+    def test_chain_and_root_shadowing_refuse_before_any_write(self):
+        self.put('magic', 'Actor')
+        actor = self.root / 'reconstruction/magic/Actor.h'
+        actor.write_text('#include <declarations/Bridge.h>\n' + actor.read_text())
+        self.put('declarations', 'Bridge', ['../magic/ActiveEffect.h'], only_header=True)
+        self.put('magic', 'ActiveEffect', ['../magic/SomeEffect.h'], only_header=True)
+        self.put('magic', 'SomeEffect', only_header=True)
+        self.put('skyrim_shared/magic', 'SomeEffect', only_header=True)
+        self.put('', 'SomeEffect', only_header=True)
+        before = self.digests()
+        plan = ml.make_plan(self.root, [])
+        for dry in (True, False):
+            with self.assertRaisesRegex(ml.Refusal, 'ActiveEffect.h.*SomeEffect.h'):
+                ml.apply_plan(self.root, plan, dry=dry)
+            self.assertEqual(ml.tree_files(self.root), plan['files'])
+            self.assertEqual(self.digests(), before)
+
     def test_move_cannot_shadow_an_include_from_the_root(self):
         self.put('forms', 'TESForm', ['declarations/Shared.h'])
         self.put('declarations', 'Shared', only_header=True)
