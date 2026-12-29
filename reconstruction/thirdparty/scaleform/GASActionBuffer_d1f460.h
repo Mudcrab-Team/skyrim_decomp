@@ -100,22 +100,22 @@ template <class T>
 class GPtr
 {
 public:
-	// Initializes an empty smart pointer.
-	GPtr() : object(nullptr) {}
+	// Empty pointer; forced inline: one store
+	__forceinline GPtr() : object(nullptr) {}
 
-	// Retains a non-null target pointer.
-	GPtr(T* a_ptr) : object(a_ptr)
+	// Retains a non-null target; forced inline: small ref-count step
+	__forceinline GPtr(T* a_ptr) : object(a_ptr)
 	{
 		if (object != nullptr) {
 			object->AddRef();
 		}
 	}
 
-	// Releases any held object on destruction.
-	~GPtr() { ReleaseObject(); }
+	// Releases the held object; forced inline: small ref-count step
+	__forceinline ~GPtr() { ReleaseObject(); }
 
 	// Replaces the held pointer, retaining the new object before releasing the old one.
-	// forced inline: hot-path ref-counted smart pointer assignment
+	// forced inline: small ref-counted assignment
 	__forceinline GPtr& operator=(T* a_ptr)
 	{
 		if (a_ptr != nullptr) {
@@ -127,7 +127,7 @@ public:
 	}
 
 	// Replaces the held pointer from another GPtr of the same type.
-	// forced inline: ref-counted copy, kept alike with the raw pointer assignment
+	// forced inline: small ref-counted copy
 	__forceinline GPtr& operator=(const GPtr& a_other)
 	{
 		if (a_other.object != nullptr) {
@@ -138,8 +138,8 @@ public:
 		return *this;
 	}
 
-	// Releases the held object without clearing the pointer.
-	void ReleaseObject()
+	// Releases without clearing the pointer; forced inline: small ref-count step
+	__forceinline void ReleaseObject()
 	{
 		if (object != nullptr) {
 			object->Release();
@@ -147,21 +147,21 @@ public:
 	}
 
 	// Adopts an already-retained pointer after releasing any previous object.
-	// forced inline: small ref-counted hand-over, used to clear a held object in hot handlers
+	// forced inline: small ref-counted hand-over
 	__forceinline void SetPtr(T* a_ptr)
 	{
 		ReleaseObject();
 		object = a_ptr;
 	}
 
-	// Dereferences the managed pointer.
-	T* operator->() const { return object; }
+	// Dereferences the pointer; forced inline: one-line accessor
+	__forceinline T* operator->() const { return object; }
 
-	// Returns the raw pointer.
-	T* GetPtr() const { return object; }
+	// Returns the raw pointer; forced inline: one-line accessor
+	__forceinline T* GetPtr() const { return object; }
 
-	// Converts to raw pointer for null and equality checks.
-	operator T*() const { return object; }
+	// Converts for null and equality checks; forced inline: one-line accessor
+	__forceinline operator T*() const { return object; }
 
 	T* object;  // 00
 };
@@ -321,8 +321,8 @@ public:
 	static constexpr std::uint8_t kLocalFrameInternal = 0x01;
 	static constexpr std::uint8_t kFunctionInternal = 0x02;
 
-	// Initializes a function reference from an optional function object.
-	GASFunctionRef(GASFunctionObject* a_func = nullptr)
+	// Binds an optional function object; forced inline: pairs with the destructor
+	__forceinline GASFunctionRef(GASFunctionObject* a_func = nullptr)
 	{
 		flags = 0;
 		function = a_func;
@@ -686,6 +686,7 @@ static_assert(offsetof(GASSuperObject, savedProto) == 0x70, "GASSuperObject::sav
 
 // Returns the `super` proxy this interface belongs to; only valid when IsSuper() is true.
 // GASObject lays its interface base right after GRefCountBaseGC, so the object starts one base earlier.
+// A static_cast<GASSuperObject*>(this) means the same, but Execute does not match with it.
 inline GASSuperObject* GASObjectInterface::ToSuperObject()
 {
 	return static_cast<GASSuperObject*>(reinterpret_cast<GRefCountBaseGC*>(this) - 1);
@@ -823,7 +824,7 @@ public:
 	virtual void          SetPlayState(unsigned int a_state);     // 52 (+0x290)
 
 	// Returns true when the character is queued for unload (bit 4 of flags).
-	bool IsUnloadQueued() const { return (flags & 0x10u) != 0; }
+	bool IsUnloadQueued() const { return (flags & 0x10u) ? true : false; }
 
 	// Returns true when the character is unloading or unloaded (bit 8 of flags).
 	bool IsUnloading() const { return unloading != 0; }
@@ -1030,14 +1031,14 @@ public:
 	void Pop3();                          // callee at 0xd2c850
 	void Pop(unsigned int a_count);       // callee at 0xd2c8d0
 
-	// Returns a pointer to the top stack element.
-	T* Top0() const { return current; }
+	// Returns the top element; forced inline: one-line accessor
+	__forceinline T* Top0() const { return current; }
 
-	// Returns a pointer to the element one below the top.
-	T* Top1() const { return (current > pageStart) ? (current - 1) : prevPageTop; }
+	// Returns the element below the top; forced inline: short accessor
+	__forceinline T* Top1() const { return (current > pageStart) ? (current - 1) : prevPageTop; }
 
-	// Returns the zero-based bottom index of the top stack element.
-	unsigned int TopIndex() const
+	// Zero-based index of the top element, from the bottom; forced inline: short accessor
+	__forceinline unsigned int TopIndex() const
 	{
 		return static_cast<unsigned int>((static_cast<int>(pagesSize) * static_cast<int>(PageSize) - static_cast<int>(PageSize)) +
 										 static_cast<int>(current - pageStart));
@@ -1067,8 +1068,8 @@ public:
 		new (current) T(a_val);
 	}
 
-	// Destroys the top stack element without leaving its page.
-	void DropTop()
+	// Destroys the top element, page unchanged; forced inline: shared pop step
+	__forceinline void DropTop()
 	{
 		current->~T();
 		--current;
@@ -1264,11 +1265,11 @@ public:
 	virtual ~GASEnvironment();
 	virtual bool IsVerboseActionErrors() const;  // 01 (+0x08)
 
-	// Returns the operand stack.
-	GASPagedStack<GASValue>& GetStack() { return stack; }
+	// Returns the operand stack; forced inline: one-line accessor
+	__forceinline GASPagedStack<GASValue>& GetStack() { return stack; }
 
-	// Returns a pointer to the top operand stack value.
-	GASValue* Top0() { return GetStack().Top0(); }
+	// Returns the top operand stack value; forced inline: one-line forwarder
+	__forceinline GASValue* Top0() { return GetStack().Top0(); }
 
 	// Returns a pointer to the value one below the top of the operand stack.
 	// forced inline: hot-path operand access of the two-operand opcodes
@@ -1294,11 +1295,11 @@ public:
 	// forced inline: one-line forwarder to the two-value operand stack pop
 	__forceinline void Pop2() { GetStack().Pop2(); }
 
-	// Pops three values from the operand stack.
-	void Pop3() { stack.Pop3(); }
+	// Pops three values; forced inline: one-line forwarder
+	__forceinline void Pop3() { stack.Pop3(); }
 
-	// Pops `a_count` values from the operand stack.
-	void Pop(unsigned int a_count) { stack.Pop(a_count); }
+	// Pops `a_count` values; forced inline: one-line forwarder
+	__forceinline void Pop(unsigned int a_count) { stack.Pop(a_count); }
 
 	// Returns the zero-based bottom index of the top stack element.
 	unsigned int GetTopIndex() const { return stack.TopIndex(); }
@@ -1318,7 +1319,8 @@ public:
 	bool IsCaseSensitive() const { return stringContext.IsCaseSensitive(); }
 	// forced inline: one-line forwarder for string literals and pushed constants
 	__forceinline GASString CreateString(const char* a_str) { return stringContext.CreateString(a_str); }
-	GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
+	// forced inline: one-line forwarder for wide strings
+	__forceinline GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
 
 	// Returns the shared movie global context.
 	GASGlobalContext* GetGC() const { return stringContext.globalContext; }
@@ -1332,14 +1334,14 @@ public:
 	void            LogScriptError(const char* a_fmt, ...) const;                                              // callee at 0xd2b910
 	bool            NeedTermination(GASActionBuffer::ExecuteType a_execType) const;
 	void            ClearException();                                                                          // callee at 0xd1ed10
-	void            CheckTryBlocks(int a_pc, int* a_pTryBlockCount);                                           // callee at 0xd1ea00
+	void            CheckTryBlocks(int a_pc, int* a_pTryBlockCount);
 	int             CheckExceptions(
 		GASActionBuffer*                a_buf,
 		int                             a_nextPc,
 		int*                            a_pTryBlockCount,
 		GASValue*                       a_retval,
 		const GASWithStackArray*        a_withStack,
-		GASActionBuffer::ExecuteType    a_execType);                                                           // callee at 0xd1e1b0
+		GASActionBuffer::ExecuteType    a_execType);
 	void            PushCatchFrame();
 	void            DeclareCatchVariable(const GASString& a_name);
 	GASValue        PrimitiveToTempObject(unsigned int a_index);                                               // callee at 0xd2cce0
@@ -1468,6 +1470,13 @@ public:
 	~GASExecutionContext()
 	{
 		env->scriptLog = savedLog;
+	}
+
+	// Moves both program counters to the end of the actions, so nothing more runs.
+	void SkipToEnd()
+	{
+		nextPc = stopPc;
+		pc = stopPc;
 	}
 
 	void SetTargetOpCode();                                            // callee at 0xd2e570

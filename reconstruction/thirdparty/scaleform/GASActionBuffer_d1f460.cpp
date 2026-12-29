@@ -7,8 +7,16 @@
 // Adapted bodies: none in this file; in GASActionBuffer_d1f460.h: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
 #include "GASActionBuffer_d1f460.h"
 
-// GASEnvironment::NeedTermination, CheckTryBlocks and CheckExceptions are defined in this file
-// for Execute, their only caller in this file.
+// Raw storage for one object, aligned for its type.
+template <class T>
+struct GASStorage
+{
+	alignas(T) char bytes[sizeof(T)];
+};
+
+// The GASEnvironment helpers Execute works with are defined in this file: NeedTermination before
+// it, CheckTryBlocks and CheckExceptions after it, since CheckExceptions calls Execute again.
+// Only Execute is compared.
 
 // Returns true when the target was unloaded, or is about to be, so execution has to stop.
 inline bool GASEnvironment::NeedTermination(GASActionBuffer::ExecuteType a_execType) const
@@ -70,13 +78,13 @@ void GASActionBuffer::Execute(
 		std::uint64_t timerMs;
 		double        nargsNum;
 	} scratch;
-	std::uint64_t valueBufferC[sizeof(GASValue) / sizeof(std::uint64_t)];  // 8-byte aligned storage for placement-constructed GASValue
-	char stringBufferA[sizeof(GASString)];
-	char valueBufferA[sizeof(GASValue)];
-	char stringBufferB[sizeof(GASString)];
-	char fnCallBuffer[sizeof(GASFnCall)];
-	char valueBufferB[sizeof(GASValue)];
-	char funcRefBuffer[sizeof(GASFunctionRef)];
+	GASStorage<GASValue> valueBufferC;  // wrapped, so the stack-cookie layout keeps it apart from the plain arrays; the match needs that
+	alignas(GASString) char stringBufferA[sizeof(GASString)];
+	alignas(16) char valueBufferA[sizeof(GASValue)];
+	alignas(GASString) char stringBufferB[sizeof(GASString)];
+	alignas(16) char fnCallBuffer[sizeof(GASFnCall)];
+	alignas(16) char valueBufferB[sizeof(GASValue)];
+	alignas(GASFunctionRef) char funcRefBuffer[sizeof(GASFunctionRef)];
 	GPtr<GASObject> objHolder;  // object the current handler works on
 
 	while (execCtx.pc < execCtx.stopPc) {
@@ -100,8 +108,7 @@ void GASActionBuffer::Execute(
 
 			switch (actionId) {
 			case 0x00:  // ActionEnd
-				execCtx.nextPc = execCtx.stopPc;
-				execCtx.pc = execCtx.stopPc;
+				execCtx.SkipToEnd();
 				goto after_finally;
 
 			case 0x04:  // ActionNextFrame
@@ -575,7 +582,7 @@ void GASActionBuffer::Execute(
 				scratch.nargsNum = a_env->Top1()->ToNumber(a_env);
 				int nargs = !GASNumberUtil::IsNaNOrInfinity(scratch.nargsNum) ? static_cast<int>(scratch.nargsNum) : 0;
 
-				GASValue* result = new (valueBufferC) GASValue();
+				GASValue* result = new (&valueBufferC) GASValue();
 				if (validCall) {
 					GASObjectInterface* thisObj = thisValue->ToObjectInterface(a_env);
 					GASFunctionRef*     funcRef = new (funcRefBuffer) GASFunctionRef(function->ToFunction(a_env));
@@ -622,8 +629,7 @@ void GASActionBuffer::Execute(
 					*a_retval = *a_env->Top0();
 				}
 				a_env->Pop1();
-				execCtx.nextPc = execCtx.stopPc;
-				execCtx.pc = execCtx.stopPc;
+				execCtx.SkipToEnd();
 				goto finish_loop;
 
 			case 0x3F:  // ActionModulo
@@ -970,7 +976,7 @@ void GASActionBuffer::Execute(
 				if (methodTop->IsUndefined() || methodName->IsEmpty()) {
 					GASValue* funcVal = new (valueBufferB) GASValue(*a_env->Top1());
 					objHolder.SetPtr(nullptr);
-					GASValue* thisVal = new (valueBufferC) GASValue();
+					GASValue* thisVal = new (&valueBufferC) GASValue();
 					bool      handledSuper = false;
 					if (funcVal->IsObject()) {
 						objHolder = funcVal->ToObject(a_env);
@@ -1075,7 +1081,7 @@ void GASActionBuffer::Execute(
 						GASValue* tempObjVal = new (valueBufferB) GASValue(a_env->PrimitiveToTempObject(1u));
 						if (tempObjVal->IsObject()) {
 							thisObj = tempObjVal->ToObject(a_env);
-							GASValue* methodVal = new (valueBufferC) GASValue();
+							GASValue* methodVal = new (&valueBufferC) GASValue();
 							if (a_env->GetMember(thisObj, *methodName, methodVal) &&
 								methodVal->GetType() == GASValue::kFunction) {
 								GASFunctionRef* funcRef = new (funcRefBuffer) GASFunctionRef(
@@ -1135,13 +1141,13 @@ void GASActionBuffer::Execute(
 				GASValue*  ctorVal = nullptr;
 				if (!methodNameVal->IsUndefined() &&
 					!(methodNameVal->IsString() && methodName->IsEmpty())) {
-					ctorVal = new (valueBufferC) GASValue();
+					ctorVal = new (&valueBufferC) GASValue();
 					if (GASObjectInterface* pobj = objVal->ToObjectInterface(a_env)) {
 						a_env->GetMember(pobj, *methodName, ctorVal);
 					}
 				} else {
 					GASFunctionRef* fnRef = new (funcRefBuffer) GASFunctionRef(objVal->ToFunction(a_env));
-					ctorVal = new (valueBufferC) GASValue(*fnRef);
+					ctorVal = new (&valueBufferC) GASValue(*fnRef);
 					fnRef->~GASFunctionRef();
 				}
 
@@ -1621,12 +1627,12 @@ finish_loop:
 			if (curTop > td.savedStackTop) {
 				a_env->Pop(curTop - td.savedStackTop);
 			}
-			if ((td.tryData[0] & 2u) != 0) {
-				int trySize = static_cast<int>(td.tryData[1]) | (static_cast<int>(td.tryData[2]) << 8);
-				int catchSize = static_cast<int>(td.tryData[3]) | (static_cast<int>(td.tryData[4]) << 8);
+			if (td.HasFinally()) {
+				int trySize = td.GetTrySize();
+				int catchSize = td.GetCatchSize();
 				execCtx.pc = td.afterTryPc + catchSize + trySize;
 				a_env->isInFinally = true;
-				int finallySize = static_cast<int>(td.tryData[5]) | (static_cast<int>(td.tryData[6]) << 8);
+				int finallySize = td.GetFinallySize();
 				Execute(a_env, execCtx.pc, finallySize, a_retval, execCtx.withStack.pWithStack, a_execType);
 				a_env->isInFinally = false;
 			}
@@ -1648,6 +1654,7 @@ after_finally:
 	a_env->stringContext.version = static_cast<std::uint8_t>(execCtx.originalTarget->GetVersion());
 }
 
+
 // Drops the `try` blocks that no longer contain the current instruction.
 inline void GASEnvironment::CheckTryBlocks(int a_pc, int* a_pTryBlockCount)
 {
@@ -1655,7 +1662,7 @@ inline void GASEnvironment::CheckTryBlocks(int a_pc, int* a_pTryBlockCount)
 	if (remaining <= 0) {
 		return;
 	}
-	// NOTE: original off-by-one, the count may reach zero here and still remove one more block.
+	// `remaining` may be zero on the last pass, which then removes one block more than was counted.
 	while (tryBlocks.size != 0 && remaining >= 0) {
 		const TryDescr&    top = tryBlocks.data[tryBlocks.size - 1];
 		const unsigned int pc = static_cast<unsigned int>(a_pc);
