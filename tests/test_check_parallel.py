@@ -459,5 +459,145 @@ class EvidenceLookups(unittest.TestCase):
             self.assertEqual([found[n] for n in ('reports/b/0x40000.json', 'reports/b/0x50000.json')], [True, False])
 
 
+class LintJobsAndStagedBackground(unittest.TestCase):
+    def test_lint_jobs_scales_on_fork_and_spawn_when_uncapped(self):
+        big = ['reconstruction/a.cpp'] * check._SPAWN_MIN
+        small = ['reconstruction/a.cpp'] * (check._SPAWN_MIN - 1)
+        for method in ('fork', 'spawn'):
+            with self.subTest(method=method), mock.patch.object(check, '_start_method', lambda: method), \
+                    mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '24', 'SR_LOCAL_MAX_HEAVY': 'off'}):
+                self.assertEqual(check._lint_jobs(big), 8)
+                self.assertEqual(check._lint_jobs(small), 1)
+            with self.subTest(method=method, capped=True), mock.patch.object(check, '_start_method', lambda: method), \
+                    mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '24', 'SR_LOCAL_MAX_HEAVY': '8'}):
+                self.assertEqual(check._lint_jobs(big), 1)
+
+    def test_staged_load_runs_lint_and_progress_svg_in_background(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 'a@example.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'a'], cwd=root, check=True)
+            (root / 'data').mkdir()
+            (root / 'builds').mkdir()
+            (root / 'reconstruction' / 'misc').mkdir(parents=True)
+            (root / 'data' / 'progress.json').write_text('{"functions": []}\n', encoding='utf-8')
+            (root / 'builds' / 'target.json').write_text('{"build_id": "toy"}\n', encoding='utf-8')
+            (root / 'reconstruction' / 'misc' / 'Unit.cpp').write_text('// stub\n', encoding='utf-8')
+            subprocess.run(['git', 'add', '--all'], cwd=root, check=True)
+
+            recorded = []
+            real_background = check.background
+
+            def capture_background(calls, spawn=False):
+                recorded.append((list(calls), spawn))
+                return real_background(calls, spawn=spawn)
+
+            def fake_lint(*_a):
+                return None
+
+            def fake_svg(*_a):
+                return None
+
+            with mock.patch.object(check, 'ROOT', root), \
+                    mock.patch.object(check, 'background', capture_background), \
+                    mock.patch.object(check, 'inventory_document', lambda text: {'functions': []}), \
+                    mock.patch.object(check, 'validate', lambda data, target, r, staged=False: data), \
+                    mock.patch.object(check, 'lint', fake_lint), \
+                    mock.patch.object(check, 'check_index', lambda r, d: None), \
+                    mock.patch.object(check, 'check_costs', lambda r, d: None), \
+                    mock.patch.object(check, 'check_contributor_ledger', lambda r: None), \
+                    mock.patch.object(check, 'check_progress_svg', fake_svg), \
+                    mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '1'}):
+                self.assertEqual(check._load_uncached(staged=True), {'functions': []})
+            self.assertEqual(len(recorded), 1)
+            calls, spawn = recorded[0]
+            self.assertFalse(spawn)
+            self.assertEqual([fn for fn, _ in calls], [fake_lint, fake_svg])
+            lint_root, lint_names, lint_skeleton, lint_jobs = calls[0][1]
+            self.assertNotEqual(lint_root, root)
+            self.assertEqual(lint_names, ['reconstruction/misc/Unit.cpp'])
+            self.assertEqual(lint_skeleton, ())
+            self.assertEqual(lint_jobs, 1)
+
+    def test_staged_load_enumerates_exported_tree_not_live_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 'a@example.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'a'], cwd=root, check=True)
+            (root / 'data').mkdir()
+            (root / 'builds').mkdir()
+            (root / 'reconstruction' / 'misc').mkdir(parents=True)
+            (root / 'data' / 'progress.json').write_text('{"functions": []}\n', encoding='utf-8')
+            (root / 'builds' / 'target.json').write_text('{"build_id": "toy"}\n', encoding='utf-8')
+            (root / 'reconstruction' / 'misc' / 'Unit.cpp').write_text('// stub\n', encoding='utf-8')
+            subprocess.run(['git', 'add', '--all'], cwd=root, check=True)
+
+            real_check_call = subprocess.check_call
+
+            def export_then_unstage(cmd, *args, **kwargs):
+                real_check_call(cmd, *args, **kwargs)
+                if cmd[:2] == ['git', 'checkout-index']:
+                    # Remove the staged source from the live index after checkout-index exported it.
+                    subprocess.run(['git', 'rm', '--cached', '-q', 'reconstruction/misc/Unit.cpp'],
+                                   cwd=root, check=True)
+
+            seen_names = []
+
+            def capture_lint(_root, names=None, _skeleton=(), _jobs=1):
+                seen_names.append(list(names))
+
+            with mock.patch.object(check, 'ROOT', root), \
+                    mock.patch.object(check.subprocess, 'check_call', side_effect=export_then_unstage), \
+                    mock.patch.object(check, 'inventory_document', lambda text: {'functions': []}), \
+                    mock.patch.object(check, 'validate', lambda data, target, r, staged=False: data), \
+                    mock.patch.object(check, 'lint', capture_lint), \
+                    mock.patch.object(check, 'check_index', lambda r, d: None), \
+                    mock.patch.object(check, 'check_costs', lambda r, d: None), \
+                    mock.patch.object(check, 'check_contributor_ledger', lambda r: None), \
+                    mock.patch.object(check, 'check_progress_svg', lambda r: None), \
+                    mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '1'}):
+                check._load_uncached(staged=True)
+            self.assertEqual(seen_names, [['reconstruction/misc/Unit.cpp']])
+
+    def test_staged_load_multi_job_propagates_child_failure_and_cleans_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 'a@example.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'a'], cwd=root, check=True)
+            (root / 'data').mkdir()
+            (root / 'builds').mkdir()
+            (root / 'reconstruction' / 'misc').mkdir(parents=True)
+            (root / 'data' / 'progress.json').write_text('{"functions": []}\n', encoding='utf-8')
+            (root / 'builds' / 'target.json').write_text('{"build_id": "toy"}\n', encoding='utf-8')
+            (root / 'reconstruction' / 'misc' / 'Unit.cpp').write_text('// stub\n', encoding='utf-8')
+            subprocess.run(['git', 'add', '--all'], cwd=root, check=True)
+
+            exported_dirs = []
+
+            def record_validate(data, target, r, staged=False):
+                exported_dirs.append(Path(r))
+                return data
+
+            def failing_lint(_root, _names=None, _skeleton=(), _jobs=1):
+                raise ValueError('staged child lint failed')
+
+            with mock.patch.object(check, 'ROOT', root), \
+                    mock.patch.object(check, 'inventory_document', lambda text: {'functions': []}), \
+                    mock.patch.object(check, 'validate', record_validate), \
+                    mock.patch.object(check, 'lint', failing_lint), \
+                    mock.patch.object(check, 'check_index', lambda r, d: None), \
+                    mock.patch.object(check, 'check_costs', lambda r, d: None), \
+                    mock.patch.object(check, 'check_contributor_ledger', lambda r: None), \
+                    mock.patch.object(check, 'check_progress_svg', lambda r: None), \
+                    mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '4', 'SR_LOCAL_MAX_HEAVY': 'off'}):
+                with self.assertRaisesRegex(ValueError, 'staged child lint failed'):
+                    check._load_uncached(staged=True)
+            self.assertEqual(len(exported_dirs), 1)
+            self.assertFalse(exported_dirs[0].exists())
+
+
 if __name__ == '__main__':
     unittest.main()
