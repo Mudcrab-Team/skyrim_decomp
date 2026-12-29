@@ -549,6 +549,9 @@ record.build_match_records(sys.argv[1], json.load(sys.stdin), sys.argv[2])
 """
 
 
+HASH_ERROR_TITLE = 'hash check could not complete'  # tools/ci_target_hash_check.py ERROR_TITLE
+
+
 def refusal_reason(raw):
     """The record step's own reason for a refusal, safe for a PR comment, or ''. Only a plain sentence of an
     exception is kept: no digits or path characters, so no address, byte or host path can pass."""
@@ -7141,7 +7144,8 @@ class Bot:
                     # fails on a current base has another cause.
                     if state is not None and not state.get('old_base_merges'):
                         self.merge_newer_main(dict(number=number, headRefOid=head), state)
-                    raise Stop('hash check left no result')
+                    why = self.hash_error(run)
+                    raise Stop(f'hash check left no result: {why}' if why else 'hash check left no result')
                 elif probed_at is None:
                     # Another run on this head would use the same old rules and fail the same way.
                     if (run.get('conclusion') == 'failure' and state is not None and not state.get('old_base_merges')
@@ -7393,6 +7397,17 @@ class Bot:
         mine = [r for r in runs if r['name'] in names and r['head_sha'] == head
                 and r.get('id', r.get('details_url')) not in unusable]
         return max(mine, key=lambda r: r.get('started_at') or '', default=None)
+
+    def hash_error(self, run):
+        """The error line the failed hash job annotated its check run with, censored for a status, or ''."""
+        try:
+            rows = self.gh_json('api', f'repos/{REPOSITORY}/check-runs/{run["id"]}/annotations')
+            line = next((row['message'] for row in rows
+                         if row.get('title') == HASH_ERROR_TITLE), '')
+            return leakgrep.censor_line(' '.join(line.split())).replace('`', "'")[:400]
+        except (GhFailure, Stop, OSError, ValueError, KeyError, TypeError, AttributeError,
+                subprocess.SubprocessError):
+            return ''  # the stop stands without it
 
     def download_hash_result(self, run_id, target):
         """hash-result.json files of a finished run; [] only when the run has no such artifact.
@@ -10797,21 +10812,25 @@ class Bot:
         refresh = state.get('stale') or state.get('companions')
         read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
-        def fallback():
+        def fallback(why):
+            # `why` goes into the public fault issue: fixed words, function addresses and `refusal_reason` only.
             if refresh:
+                print(f'{stamp()} pr {number}: not landed with its records: {why}', file=sys.stderr, flush=True)
                 state.drop('done')
-                raise Stop('could not land refreshed acceptance records with the source, blocking merge for retry')
+                raise Stop(f'could not land refreshed acceptance records with the source ({why}), '
+                           'blocking merge for retry')
             return False
 
         number, head = pr['number'], pr['headRefOid']
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
-            self.refuse_unread_main(number, head, state, read)
-            return fallback()
+            why = 'no records or review file for this head'
+            self.refuse_unread_main(number, head, state, read, why)
+            return fallback(why)
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
         if live.get('headRefOid') != head or live.get('state') != 'OPEN':
-            return fallback()
+            return fallback('the PR changed')
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
         squash_only = self.history_problem(base, head)
         tree = self.tree
@@ -10819,13 +10838,18 @@ class Bot:
         def git(*args, check=True, pr_number=None):
             return self.run(['git', *args], cwd=tree, check=check, pr_number=pr_number)
 
-        def abandon(*, prepared=False):
+        def abandon(why='', *, prepared=False):
             git('checkout', '--quiet', '--force', 'HEAD', check=False)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
-            return False if prepared else fallback()
+            return False if prepared else fallback(why)
+
+        def refusals(done):
+            return '; '.join(f'record step refused {rva}: {refusal_reason(str(reason).encode()) or "details in the bot log"}'
+                             for rva, reason in sorted(refused_by_record(done.stdout).items())[:3])
 
         task_id = f'pr-bot-{number}-{head[:8]}'
         credits = None
+        lost = 'main could not be pushed'
         for attempt in range(3):
             self.step(number, head, 'land-again' if attempt else 'land-build')
             git('fetch', '--quiet', 'origin', 'main')
@@ -10841,10 +10865,10 @@ class Bot:
                 return None
             if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
                                         check=False).returncode:
-                return abandon()
+                return abandon('the PR did not merge into main')
             names = git('diff', '--cached', '--name-only', '-z').stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
-                return abandon()
+                return abandon('the merged tree changes a file out of scope')
             if main != state.get('compared_main') and self.stale_since_compare(state):
                 abandon(prepared=True)
                 self.compare_again(pr, state)
@@ -10872,13 +10896,15 @@ class Bot:
                 if done.returncode:
                     print(f'{stamp()} pr {number}: record step in squash failed: {record_failure(done)}',
                           file=sys.stderr, flush=True)
-                    return abandon()
+                    return abandon(refusals(done) or 'record step failed')
                 if refused_by_record(done.stdout):
-                    return abandon()
+                    print(f'{stamp()} pr {number}: record step refused in squash: {record_failure(done)}',
+                          file=sys.stderr, flush=True)
+                    return abandon(refusals(done))
                 try:
                     files = json.loads((done.stdout or b'').decode(errors='replace').strip().splitlines()[-1])['files']
                 except (ValueError, KeyError, IndexError):
-                    return abandon()
+                    return abandon('record step printed no file list')
             for batch in bounded_run.batches(files):
                 git('add', '--', *batch)
             if squash_only:
@@ -10886,12 +10912,12 @@ class Bot:
                 return abandon(prepared=True)
             self.collect_cookbook_hits(number, records)
             if git('commit', '--quiet', '-m', f'{subject}\n\n{body}', check=False).returncode:
-                return abandon()
+                return abandon('the squash commit failed')
             squash = git('rev-parse', 'HEAD').stdout.decode().strip()
             for _ in range(CHART_RACES):
                 now = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
                 if now.get('headRefOid') != head or now.get('state') != 'OPEN':
-                    return abandon()
+                    return abandon('the PR changed')
                 self.merge_ours(f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
                                 f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
                                 f'merged and leaves the tree as it is.', head)
@@ -10903,7 +10929,11 @@ class Bot:
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
-                if newer == main or not keeps_records([name for name in moved.split('\0') if name], tree):
+                if newer == main:
+                    lost = 'the push was refused though main had not moved'
+                    break
+                lost = 'main moved before each push'
+                if not keeps_records([name for name in moved.split('\0') if name], tree):
                     break
                 git('checkout', '--quiet', '--force', '-B', 'land', newer)
                 if git('cherry-pick', squash, check=False).returncode:
@@ -10911,10 +10941,10 @@ class Bot:
                     break
                 main = checked_main = newer
         abandon(prepared=True)
-        self.refuse_unread_main(number, head, state, read)
-        return fallback()
+        self.refuse_unread_main(number, head, state, read, lost)
+        return fallback(lost)
 
-    def refuse_unread_main(self, number, head, state, read):
+    def refuse_unread_main(self, number, head, state, read, why):
         """Before GitHub's own squash: raise when main moved past `read` and this PR can make records stale.
 
         That squash lands on whatever main is by then, with no scan. Only a change to a file under reconstruction/
@@ -10927,7 +10957,8 @@ class Bot:
                          'reconstruction'], cwd=self.tree, check=False, pr_number=number)
         if done.returncode or done.stdout.strip():
             self.forget_compare(state)
-            raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again')
+            raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again '
+                       f'({why})')
 
     @staticmethod
     def forget_compare(state):

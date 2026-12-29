@@ -1660,7 +1660,7 @@ class SquashWithRecordsTests(Replay):
         with mock.patch.object(pr_bot.Bot, 'rebind_unit_maps', lambda *a: None):
             log = self.w.poll(self.bot)
         self.assertEqual(self.w.github.merges, [], log)
-        self.assertIn('could not land refreshed acceptance records', log)
+        self.assertIn('could not land refreshed acceptance records with the source (record step refused 0x1000: ', log)
         self.assertEqual(git(self.w.origin, 'rev-parse', 'main'), before)
         state = self.w.state(self.bot, 7)
         self.assertFalse(state.get('merged') or state.get('recorded') or state.get('done'))
