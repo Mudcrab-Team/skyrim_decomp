@@ -88,7 +88,7 @@ public:
     // Stores the speaker if it is a character; returns whether one was stored.
     bool GetSpeakerAsCharacter(Character*& characterOut);  // compared: 0x5f0a50
 
-    std::uint8_t unk00[0x68];
+    std::uint8_t  unk00[0x68];
     // 68
     std::uint32_t speaker;
     std::uint32_t unk6C;
