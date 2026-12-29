@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // bhkRagdollTemplateData, hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration, which the .cpp calls
-// CloneConstraintData: GUESS(low); as in the merged bshavok/NiAVObject_10527f0.h
+// CloneConstraintData: GUESS(low); as in the merged bshavok/hkConstraintCinfo.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN EXE_RTTI; BSTArrayHeapAllocator, BSTArrayBase and BSTArray in the image; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
 // ObjectReference_109cec0: STANDIN EXE_RTTI; NiPointer in the image; the merged NiPointer behind bhkRigidBody.h copies in another way
 // AddUninitialized, QBuffer, QAllocSize, Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
@@ -34,6 +34,8 @@
 extern const hkVector4 g_zeroVector;  // data at 0x19ba670
 
 // The Havok data of a constraint.
+// RULE-EXCEPTION: R1, hkConstraintCinfo.h has this class and the next function, but it defines hkConstraintCinfo in another way than
+// bhkLimitedHingeConstraint_108faa0.h, whose settings and wrappers are used here, so one file cannot include both.
 class hkpConstraintData : public hkReferencedObject
 {
 public:
