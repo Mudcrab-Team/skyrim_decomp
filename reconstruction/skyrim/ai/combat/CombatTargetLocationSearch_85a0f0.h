@@ -6,7 +6,7 @@
 // result, array1, array2, target, target_formid, P, r, me_r, field_68, field_6C: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout of the location search
 // searcher: GUESS(low); the name the merged unit CombatCoverSearch_816350.h gives the member that CrashLogger calls actor
 // SearchPlace85a0f0, SearchValues85a0f0, values, unk00, unk04, unk08, unk10, unk14: STANDIN GUESS(low); the elements of the second array, whose class is not known
-// SaveGame, a_buffer, count, pointer, i: GUESS(low)
+// SearchPlace85a0f0::SaveGame, SearchValues85a0f0::SaveGame, a_buffer, count, pointer, i: GUESS(low)
 // ActorPointer18ff80: GUESS(low); the name of the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // SavePoint, SaveObject854fa0, CombatObject, NiPoint3, BSTArray, _size, _data, ARRAY_SIZE_OR_ZERO, get, BGSSaveGameBuffer, ActorHandle, SaveVariable, SaveValue, SaveForm, SaveFormID: from CombatCoverSearchData_813d70.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // Adapted bodies: the array loops from CombatCoverSearch::SaveGame in CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the two actor blocks from BGSSaveGameBuffer::SaveActorReference in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.cpp (MIT)
