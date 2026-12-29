@@ -21,9 +21,11 @@ struct NiPoint2
 
 struct NiPoint3
 {
+    // Construct or copy a point by its three coordinates.
     NiPoint3() = default;
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
     NiPoint3(const NiPoint3& a_p) : x(a_p.x), y(a_p.y), z(a_p.z) {}
+    // Copy all three coordinates into an existing point.
     NiPoint3& operator=(const NiPoint3& a_p)
     {
         x = a_p.x;
@@ -37,6 +39,7 @@ struct NiPoint3
 
 struct NiMatrix3
 {
+    // Read one matrix column as a basis vector.
     void GetColumn(unsigned a_index, NiPoint3& a_result) const
     {
         a_result.x = entry[0][a_index];

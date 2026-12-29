@@ -1,4 +1,4 @@
-// Near miss: 80.75% | register-schedule
+// Near miss: 80.33% | register-schedule
 // Source exposure: mixed (community declarations through merged units, pinned image listing and project cookbook).
 // Code origin: original reconstruction from the pinned listing, guided by the 4b10e0 cookbook note.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "include/4b10e0/BSTempEffectSimpleDecal_4b10e0.h"
 
+// Clear the matrix on a failed inversion.
 inline void NiMatrix3::MakeZero()
 {
     entry[0][0] = 0.0f;
@@ -48,6 +49,7 @@ inline bool NiMatrix3::Inverse(NiMatrix3& a_out) const
     return false;
 }
 
+// Apply the left matrix to each column of the right matrix.
 inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& a_rhs) const
 {
     NiMatrix3 result;
@@ -62,7 +64,8 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& a_rhs) const
     return result;
 }
 
-static bool IsKindOf(const NiRTTI* a_type, const NiObject* a_object)
+// Look for the requested type along the runtime type chain of the object.
+static inline bool IsKindOf(const NiRTTI* a_type, const NiObject* a_object)
 {
     if (a_object) {
         for (auto type = static_cast<const NiRTTI*>(a_object->GetRTTI()); type; type = type->base) {
@@ -74,6 +77,7 @@ static bool IsKindOf(const NiRTTI* a_type, const NiObject* a_object)
     return false;
 }
 
+// Project a decal onto a shape and build the clipped mesh and texture coordinates.
 bool BSTempEffectSimpleDecal::ProjectOnto(BSTriShape* a_shape)
 {
     ContextScope_4b0f70 scope;
@@ -110,7 +114,6 @@ bool BSTempEffectSimpleDecal::ProjectOnto(BSTriShape* a_shape)
         origin2 = projected;
     } else {
         origin2 = origin1;
-        direction2 = direction1;
     }
 
     // Width and height span the box. Depth measures from the center to each end.

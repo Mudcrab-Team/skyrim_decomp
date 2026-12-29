@@ -13,7 +13,7 @@
 
 In this draft the node caches success once the node and every non-null child pass the check. A failed child test returns the cached flag. The compiler tests the count on entry and again on the back edge instead of sharing the test at the loop head.
 
-The prepared task reproduced 88/102. Standalone draft replay scored 78/102 with the same compiled code digest. The standalone comparison left two references unresolved and the prepared task left none. Before promoting this draft, check the base layout and the const declaration in the shared animation graph holder header. The draft uses a partial base and a non-const declaration.
+The prepared task reproduced 88/102. Standalone draft replay scored 78/102 with the same compiled code digest. The standalone comparison left two references unresolved and the prepared task left none. The draft now uses the shared animation graph holder and its const graph check. The prepared score stayed the same after this correction.
 
 ## Spellings tried that did not help
 

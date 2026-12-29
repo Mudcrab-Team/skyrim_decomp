@@ -1,20 +1,14 @@
-// Source exposure: mixed (the pinned image listing, CrashLogger names and StatsNode_980710.h in this project).
+// Source exposure: mixed (the pinned image listing, CrashLogger names, StatsNode_980710.h and the shared animation graph holder declarations).
 // Code origin: original reconstruction from the pinned image listing, layout checked against StatsNode_980710.h.
-// SPDX-License-Identifier: CC0-1.0
-// StatsNode::sub_1408C8ED0, SimpleAnimationGraphManagerHolder::sub_1404F37B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// StatsNode, SimpleAnimationGraphManagerHolder, children, count, ready, unknown00, unknown18, unknown30, unknown3C, unknown61: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// StatsNode::sub_1408C8ED0: CRASHLOGGER_PDB(59818@2026.10.24)
+// StatsNode, children, count, ready, unknown18, unknown30, unknown3C, unknown61: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class SimpleAnimationGraphManagerHolder
-{
-public:
-    bool sub_1404F37B0();  // 0x5564e0
-
-    std::uint8_t unknown00[0x18];
-};
+#include "../../../../reconstruction/gamebryo/nianimation/SimpleAnimationGraphManagerHolder.h"
 
 class StatsNode : public SimpleAnimationGraphManagerHolder
 {
