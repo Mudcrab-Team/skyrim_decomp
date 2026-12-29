@@ -15,7 +15,7 @@ bool ContentStorea6cb10::Functiona6f1c0(const char* a_id, Json::Value& a_value)
     bool changed = false;
     if (!a_value.isNull()) {
         Json::Value value = a_value[g_version19b3de0];
-        // literal: OBSERVED; copied inline
+        // literal: OBSERVED; copied inline: its length and its characters are used directly; an extern array in its place was tried and does not match
         Texta6f1c0 version("0");
         if (HasContent(value)) {
             version = Texta6f1c0(a_value[g_version19b3de0].asCString());
@@ -23,7 +23,7 @@ bool ContentStorea6cb10::Functiona6f1c0(const char* a_id, Json::Value& a_value)
         NumberedTexta6f1c0 number(0);
         number.Functionce7e80(version.QString());
 
-        // literal: OBSERVED; copied inline
+        // literal: OBSERVED; empty string
         Texta6f1c0 title("");
         value = a_value[g_title19b3de8];
         if (HasContent(value)) {

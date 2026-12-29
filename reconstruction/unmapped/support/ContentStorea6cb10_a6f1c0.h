@@ -58,6 +58,7 @@ inline void FreeBlocka6f1c0(void* a_block) noexcept
 class OldBlocka6f1c0
 {
 public:
+    // Keeps the block until the end of the scope.
     explicit OldBlocka6f1c0(void* a_block) : block(a_block) {}
     // Gives the block back.
     ~OldBlocka6f1c0() { FreeBlocka6f1c0(block); }
@@ -116,7 +117,12 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
 class Texta6f1c0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:
+    // Starts with a copy of a text.
     explicit Texta6f1c0(const char* a_text) { Set(a_text); }
+
+    // One text has one owner; it is assigned, never copied.
+    Texta6f1c0(const Texta6f1c0&) = delete;
+
     // Gives the characters back.
     ~Texta6f1c0()
     {
@@ -125,6 +131,7 @@ public:
         }
     }
 
+    // Takes over a copy of the characters.
     Texta6f1c0& operator=(const Texta6f1c0& a_other)
     {
         Set(a_other);

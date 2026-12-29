@@ -16,7 +16,7 @@
 #include "../../bscore/BSStringT_10d660.h"
 #include "../../bscore/BSUserContent_584ba0.h"
 
-// The id of a piece of content: two numbers and two texts.
+// The id of a piece of content. The base holds its numbers and texts.
 struct ContentIda6f1c0 : BSPlatform::TextPair
 {
     explicit ContentIda6f1c0(const char* a_text);     // callee at 0x125ac30
@@ -49,12 +49,14 @@ public:
 };
 using FileLista6f1c0 = BSTArray<FileNamea6f1c0, BSTArrayHeapAllocator>;
 
-// The title in a record; the merged BSStringT declares no destructor.
+// The title in a record; the merged BSStringT declares no destructor. A copy of a title has its own characters: the copy constructor of the
+// base takes them over with Set.
 class RecordNamea6f1c0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:
     ~RecordNamea6f1c0();  // callee at 0x10d6a0
 
+    // Takes over a copy of the characters.
     RecordNamea6f1c0& operator=(const BSStringT& a_other)
     {
         Set(a_other);
