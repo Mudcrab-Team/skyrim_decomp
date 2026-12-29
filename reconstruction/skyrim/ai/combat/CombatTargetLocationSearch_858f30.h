@@ -177,7 +177,8 @@ struct CombatTargetLocationData
 static_assert(sizeof(CombatTargetLocationData) == 0x20, "CombatTargetLocationData size");
 
 // Looks for a free place to fight a target from. Partial view: the bases and the members after the state are left out. The
-// merged views of this class leave the elements of its arrays open or keep them private.
+// merged views of this class have other names for the arrays and their elements, or leave the elements open; the names here
+// are those of the cited sibling.
 class CombatTargetLocationSearch
 {
 public:

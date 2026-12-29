@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body and from merged units; layouts, offsets and callees follow the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_2_f4.cpp:223
-// QueuedReference, QueuedReference::DoAttach3D, TESObjectREFR and their members: from QueuedReference_193770.h and the headers it includes, labelled there
+// QueuedReference, QueuedReference::DoAttach3D, TESObjectREFR and their members: from QueuedReference_193770.h and the headers it includes, labelled there; the merged unmapped/support/QueuedTree_198480.h calls the same function FinishReference
 // LoadAddonNodes, apRef, apNode, DecQueuedDistantRefCount, BGSLargeRefData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESBoundObject, NiExtraData, NiExtraData::name, BSXFlags, BSXFlags::value, TESObjectCELL, TESWorldSpace, TESWorldSpace::largeRefData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ModelLoader: STANDIN SYMBOLS(tesv-2013-map); as in the merged bscore/ModelLoader.h

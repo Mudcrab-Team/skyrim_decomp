@@ -12,7 +12,8 @@
 #include "skyrim_shared/forms/TESIdleForm_3b7390.h"
 
 // The members begin and end of the array have the same bodies but hand out a constant position, and RemoveFast needs this
-// one. QBegin and QEnd hand out the right type by way of QItemPtr, with an index.
+// one, which begin and end of the array hand out in the cited sibling. QBegin and QEnd hand out the right type too, but go by
+// way of an index.
 
 // The first position, or nothing for an empty array.
 template <class T>
