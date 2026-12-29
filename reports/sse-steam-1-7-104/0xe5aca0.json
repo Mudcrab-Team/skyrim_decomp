@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "306e76dc2fef50497a32f239104bee359c54e71bbbfb3679290aaa9199512360",
+        "object_sha256": "41ca994bc8edaaa58f64dea29be43f5bbd883cdc2ecb415eaa93fa53e6e6cfb6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
@@ -34,6 +34,7 @@
           "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
           "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.h",
           "reconstruction/thirdparty/scaleform/GPtr.h",
+          "reconstruction/thirdparty/scaleform/GPtr_df3430.h",
           "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
           "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
           "reconstruction/thirdparty/scaleform/GString.h",
@@ -45,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3f0004bdc85642b1b41082df6a94dec39102cc9a",
+    "base_sha": "b0ba75dbe1b6366c4e8a12e02eba9f30d9df8aa4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "469c48f0792821e120d78372f539d54e93e81c9c",
+    "head_sha": "4e0706ec2515ddfa5b3236a9df528b8e8f8cb22b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52255476939,
+    "run_id": 52500726170,
     "rva": "0xe5aca0",
     "schema": 2,
-    "source_sha256": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868",
+    "source_sha256": "dcdbc0a56d6778feb6fa7156dc3db80f15227e0568761c8eb7a5624d1e5681bc",
     "status": "pass",
     "symbols": [
       "?Assign@?$GHashSetBase_e5aca0@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBV1@@Z"
@@ -101,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "60c8d54cbc2a0958ca021f7ee96934098598d5e42a4ab77de55801c6cf2f0ccb",
           "code_sections": 1,
-          "object_sha256": "306e76dc2fef50497a32f239104bee359c54e71bbbfb3679290aaa9199512360"
+          "object_sha256": "41ca994bc8edaaa58f64dea29be43f5bbd883cdc2ecb415eaa93fa53e6e6cfb6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
-          "source_revision": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868"
+          "source_revision": "dcdbc0a56d6778feb6fa7156dc3db80f15227e0568761c8eb7a5624d1e5681bc"
         },
         "symbol_map_sha256": "ea4f93376d4d3c0cc2c56bbe7ea2f19474a29610aaef22bcbfb0ed92e8869363",
         "target": {
@@ -183,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
-    "digest": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868",
+    "digest": "dcdbc0a56d6778feb6fa7156dc3db80f15227e0568761c8eb7a5624d1e5681bc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
@@ -192,6 +193,7 @@
       "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
       "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.h",
       "reconstruction/thirdparty/scaleform/GPtr.h",
+      "reconstruction/thirdparty/scaleform/GPtr_df3430.h",
       "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
       "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
       "reconstruction/thirdparty/scaleform/GString.h",
