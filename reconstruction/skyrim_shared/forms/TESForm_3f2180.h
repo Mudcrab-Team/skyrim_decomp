@@ -15,7 +15,7 @@
 // fullName, model, textures, addons, numTextures, numAddons, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSKeywordForm::LoadKeywords, a_mod: GUESS(low); as in the merged TESFullName_3c8410.h
-// TESForm::LookupByID, a_formID, FormType::Keyword, FormType::Hazard, TESForm::IsInitialized, TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::LookupByID, a_formID, FormType::Keyword, TESForm::IsInitialized, TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormID, TESForm::kInitializedBit, TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 // FormType::Location, FormType::LightingMaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -48,7 +48,6 @@ using FormID = std::uint32_t;
 enum class FormType : std::uint8_t
 {
     Keyword = 0x04,
-    Hazard = 0x33,
     ActorCharacter = 0x3E,
     Package = 0x4F,
     FormList = 0x5B,

@@ -46,7 +46,7 @@
 // ClearFurniture: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6d2a40.h
 // DidPathingFail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim/ai/ActorProcess_7016d0.h
 // GetPathingRequest6a5bc0, a_request: GUESS(low); as in the merged skyrim/ai/ActorProcess_6f5b00.h
-// SetTarget, a_target, SetCurrentActionComplete, a_complete: GUESS(low); as in the merged skyrim/ai/ActorProcess_6e9330.h
+// SetTarget, a_target, SetCurrentActionComplete, a_complete: GUESS(low); as in the merged skyrim/ai/ActorProcess_6e9330.h, but SetTarget takes the handle by value as in the merged skyrim/ai/ActorProcess_3ac6e0.h
 // Function725300, Function2ff700, Function2ffa40, a_ignoreReservations: GUESS(low); the names of the merged units at these addresses
 // BSPathingRequest, BSTSmartPointer: declared only; the types are in the header of the unit that uses them
 // Slot001 through Slot0E4, unk*, a_*, event, killer, dying, kNoMarker: GUESS(low); undeclared virtual functions, unknown ranges, parameter and local names

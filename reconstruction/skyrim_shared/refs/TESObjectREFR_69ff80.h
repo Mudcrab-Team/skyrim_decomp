@@ -16,8 +16,6 @@
 // TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::RemoveItem, TESObjectREFR::GetMagicTarget, TESObjectREFR::Set3D, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::MoveHavok, TESObjectREFR::GetSaveParentCell, TESObjectREFR::IsDead, TESObjectREFR::GetObjectReference, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_queue3DTasks, a_firstPerson, a_forceRec, a_notEssential, a_object, a_mount, ITEM_REMOVE_REASON, kRemove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units bsscript/GameFunctions_34d850.h and skyrim_shared/refs/TESObjectREFR.h
-// TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/refs/TESObjectREFR.h
-// TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // TESObjectREFR::GetShieldObjectSlot: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under Actor
 // TESObjectREFR::AsActor, TESObjectREFR::Function2e7570, TESObjectREFR::VisitWorn5d5af0, a_light, lock90: GUESS(low); as in the merged units TESObjectREFR_2e7310.h, TESObjectREFR_2e7570.h, TESObjectREFR_5d5af0.h and TESObjectREFR_17fcd0.h
 // BGSLocation, BipedAnim, BSTSmartPointer, InventoryChanges, NiAVObject, NiLight, BSLight, TESObjectCELL, TESObjectWEAP, TESRace, HighProcessData, MiddleHighProcessData, CombatController, bhkCharacterController, RefrInteraction, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, ActiveEffect, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
@@ -82,7 +80,6 @@ class TESObjectREFR;
 class TESObjectWEAP;
 class TESPackage;
 class TESRace;
-class TESWorldSpace;
 class bhkCharacterController;
 struct ReferencePositionInSpace;
 struct BSAnimationGraphEvent;
@@ -177,7 +174,6 @@ public:
 
     ObjectRefHandle   CreateRefHandle();            // callee at 0x2f60c0
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0; the merged body has a FormType parameter it does not use
-    TESWorldSpace*    GetWorldSpace() const;        // callee at 0x2f3e00
     std::int32_t      GetShieldObjectSlot();        // callee at 0x2e5ba0
     void              Function2e7570(NiLight* a_light);  // callee at 0x2e7570
     bool              Function2e6a40() const;       // callee at 0x2e6a40
