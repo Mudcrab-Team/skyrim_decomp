@@ -93,6 +93,7 @@ static_assert(offsetof(VATS, target) == 0x98, "VATS::target offset");
 extern VATS* g_vats31a5720;   // 0x31a5720
 extern float g_scale3275608;  // 0x3275608; the frame time in seconds
 
+// Tests one bit of a flag word.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

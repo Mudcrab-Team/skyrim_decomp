@@ -12,11 +12,11 @@
 // GetRTTI at virtual slot 2: GUESS(low); the merged gamebryo/nimain/BSFadeNode_14e5a60.h calls a_object->GetRTTI() and this unit's image calls slot 2
 // g_rttiBillboardNode331d828: GUESS(low); named for the class the merged gamebryo/nimain/BSFadeNode_14e5a60.h assigns to the RTTI record at 0x331d828
 // TESForm, TESBoundObject, TESObjectREFR, Actor, PlayerCharacter, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// OBJ_REFR::angle, OBJ_REFR::position: GUESS(low); the merged skyrim_shared/actors/PlayerCharacter_757700.h keeps these bytes as padding
+// OBJ_REFR::angle, OBJ_REFR::position: GUESS(low); the merged skyrim_shared/actors/PlayerCharacter_757700.h keeps these bytes as unknown storage
 // Actor::Function675310: GUESS(low); pointer form as in the merged bsscript/GameFunctions_35ea50.h and skyrim_shared/actors/Actor_73c5c0.h, whose integer stand-in in Actor_674b70.h has the same bytes
-// NiPick::field40, flag48, flag49, flag4A, flag4B, unk4C, Functionf1fb50, Function10663f0, bhkCharacterController, kEyeHeightScale, kProbeOffset, dir, x, y, z, pos, origins, rec, n, parent: GUESS(low)
+// NiPick::unk16, field40, flag48, flag49, flag4A, flag4B, unk4C, Functionf1fb50, Function10663f0, bhkCharacterController, kEyeHeightScale, kProbeOffset, dir, x, y, z, pos, origins, rec, n, parent: GUESS(low)
 // kEyeHeightScale and kProbeOffset values: OBSERVED; 0.25f and 24.0f in the public literal-symbol records
-// TESForm and TESObjectREFR members, Actor and PlayerCharacter padding: GUESS(low)
+// TESForm and TESObjectREFR members, Actor and PlayerCharacter unknown storage: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -93,7 +93,7 @@ public:
     bool         returnSmoothNormal;  // 13
     bool         returnTexture;    // 14
     bool         returnColor;      // 15
-    std::uint16_t pad16;           // 16
+    std::uint8_t  unk16[2];        // 16
     NiPointer<NiAVObject> root;    // 18
     Results      pickResults;      // 20
     void*        field40;          // 40
@@ -138,7 +138,7 @@ struct OBJ_REFR
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR spans 0x20 bytes");
 
-// A placed reference; the counted base between the form part and the data is padding here.
+// A placed reference; the counted base between the form part and the data is unknown storage here.
 class TESObjectREFR : public TESForm
 {
 public:
