@@ -6,7 +6,8 @@
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
 // SetColorKeepAlpha, ToAlpha, SetInner, a_color, a_rgb, a_opacity, a_inner, alpha: GUESS(low)
-// Options, kKnockout, kHideObject, UpdateOffset, SetDistance, SetAngle, SetKnockout, SetHideObject, a_distance, a_knockout, a_hideObject, Cosine_15a98e8, Sine_15a98ee, a_angle, record, tenths, twentieths, radians, length: GUESS(low); named after the script properties and the filter modes that go with them
+// Cosine_15a98e8, Sine_15a98ee: OBSERVED; the image imports them from the C runtime as cosf and sinf
+// Options, kKnockout, kHideObject, UpdateOffset, SetDistance, SetAngle, SetKnockout, SetHideObject, a_distance, a_knockout, a_hideObject, a_angle, record, tenths, twentieths, radians, length: GUESS(low); named after the script properties and the filter modes that go with them
 #pragma once
 
 #include <cstddef>
@@ -58,7 +59,7 @@ public:
     ~GASBitmapFilterObject() override;
 
     // Works out the offset of the effect in pixels. The angle is kept in tenths of a degree, the distance in twentieths of a pixel.
-    // forced inline: guess: scripts change the distance and the angle while an effect moves, so the library keeps such a change free of calls.
+    // forced inline: the image has these steps in place wherever a filter gets its distance or its angle: ten times in the constructors of the drop shadow, the glow and the bevel.
     __forceinline void UpdateOffset()
     {
         const GFxPlaceObjectUnpackedData::Filter& record = filter;
