@@ -1,8 +1,12 @@
 // Source exposure: mixed (community declarations; the pinned image listing; accepted project units used as references).
 // Code origin: original reconstruction from the pinned image listing; names and local views as labelled below.
-// Adapted bodies: none
+// Adapted bodies: none known.
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount) and src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount) (MIT; found during provenance review; local intrinsics rewrites, not verbatim copies).
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (NiPointer helpers) and include/RE/B/BSTSmartPointer.h (BSTSmartPointer helpers) (MIT; found during provenance review; local target-bound views, not verbatim copies).
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:489,493,497 (ObjectiveArray750450::begin, end and empty) (MIT; found during provenance review; local target-bound view, not a verbatim copy).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::FinishLoadGame, Character::FinishLoadGame, TESObjectREFR::FinishLoadGame, TESForm::FinishLoadGame, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inherited name and prototype
+// PlayerCharacter::FinishLoadGame, Character::FinishLoadGame, TESObjectREFR::FinishLoadGame, TESForm::FinishLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inherited name and prototype
+// BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and prototype only, flat partial target-bound view
 // Character, Actor, TESObjectREFR, TESForm, BaseFormComponent, BSHandleRefObject, NiPointer, BSPointerHandle, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial target-bound views
 // AIProcess, TESWorldSpace, TESObjectCELL, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial target-bound views
 // LoadObject, ExtraBase38, HandleNode, Global31A5478, Global3223E18: STANDIN GUESS(low) OBSERVED; local partial views
@@ -14,7 +18,8 @@
 // scaleWord98, movementFlagsCC, currentProcessF8, objectives590, speedA28, grabbedObject8D8, value8E0, grabTypeB04, flagsBE8, flagsBEB, flags40, type50, flagB0, ownerCell60, extra38, field28, fieldB8, fieldD0, flags340, next48, handle68: GUESS(low) OBSERVED; accessed members at listing offsets
 // ObjectiveArray750450, empty, begin, end: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound BSTArray view and accessor names
 // ObjectiveArray750450::entries, capacity, count: GUESS(low) OBSERVED; local storage names at listing offsets
-// TESQuest, BGSQuestObjective, BGSInstancedQuestObjective, ownerQuest, objective, instanceID, OwningQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound views
+// TESQuest, BGSQuestObjective, BGSInstancedQuestObjective, ownerQuest, objective, instanceID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound views
+// OwningQuest: STANDIN GUESS(low) OBSERVED; local accessor name
 // currentId50, BGSInstancedQuestObjective::RefreshState: GUESS(low) OBSERVED; local names for observed data and the callee
 // g_*: GUESS(low) OBSERVED; data addresses are recorded in the declarations
 // unk*, a_*: GUESS(low); untouched partial-view storage and argument names
