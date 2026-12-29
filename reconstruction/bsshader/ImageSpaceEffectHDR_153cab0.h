@@ -6,7 +6,7 @@
 // Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kTonemapShader, kTonemapFadeShader, kHDRDownSample16Lum, kHDRDownSample4RGB2Lum, kHDRDownSample16LightAdapt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHDRDownSample4, kPass2, kPass3, kPass4, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
-// g_hdrParams20d7450, kHDRConstant, kHDRAdaptConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, param, shader: GUESS(low)
+// g_hdrParams20d7450, kHDRConstant, kHDRAdaptConstant, kHDRPassCount, kHDRTextureCount, kPass5, kPass6, kPass8, a_manager, a_param, a_newSize: GUESS(low)
 #pragma once
 
 #include <cstdint>

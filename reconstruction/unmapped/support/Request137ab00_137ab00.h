@@ -5,7 +5,7 @@
 // Owner137aa60, Handle137aa60, Callback1309e30, Make, Get, unk1a8, provider, ptr, deleter: from unmapped/support/Owner137aa60_137aa60.h, labelled there
 // The separate copy of the destructor of Handle137aa60 is the accepted body at 0x12dc8c0 (unmapped/support/Holder12dc8c0.cpp), a view of the same pair of pointer and release callback.
 // ServiceReply, GetText_13e07b0, unk00C, unk010, ResponseError, FixedMessage, code, unk04, message, detail, UnescapeText, MapError13796b0: from the included headers, labelled there
-// Request137ab00, Function137ab00, Reply137ab00, unk014, unk1E30, Response137ab00, unk000, errorCode, error, TimerScope137ab00, times, kind, bytes, CheckedCopy_137b7d0, MoveMessage, StoreError, a_times, a_kind, a_to, a_from, a_destination, a_destinationSize, a_source, a_count, a_arg, a_reply: GUESS(low) STANDIN; only what the function reads and writes is declared
+// Request137ab00, Function137ab00, Reply137ab00, unk014, unk1E30, Response137ab00, unk000, errorCode, error, TimerScope137ab00, times, kind, bytes, CheckedCopy_137b7d0, MoveMessage, StoreError, a_times, a_kind, a_to, a_from, a_destination, a_destinationSize, a_source, a_count, a_arg, a_reply, received, result: GUESS(low) STANDIN; only what the function reads and writes is declared
 #pragma once
 
 #include <cstddef>

@@ -6,7 +6,7 @@
 // Setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kBlur3, kBlur5, kBlur9, kBlur11, kBlur13, kBlur15, kCopyShader, kCopyShaderDynamicFetchDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kBlur7, kHDRDownSample4, kPass1, kPass2, kPass3, kPass4, kTexture3, kFlagSet, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
-// kBlurConstant, kBlurPassCount, kPass5, kPass6, kPass7, kPass8, kPass9, kPass10, a_manager, param, shader: GUESS(low)
+// kBlurConstant, kBlurPassCount, kPass5, kPass6, kPass7, kPass8, kPass9, kPass10, a_manager, a_param: GUESS(low)
 #pragma once
 
 #include <cstdint>
