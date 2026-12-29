@@ -10,15 +10,28 @@ tools/accept_function.py rewrites it. The output holds no time stamp, so it chan
 data does.
 """
 import argparse
+from contextlib import ExitStack
+import multiprocessing
+import os
 import re
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import ROOT, _json_or_none, acceptance_staleness, review_record_path  # noqa: E402
+from check import (  # noqa: E402
+    ROOT,
+    _json_or_none,
+    _start_method,
+    acceptance_staleness,
+    read_once,
+    review_record_path,
+    staleness_scope,
+)
 
 from check_source_digest import source_digest_cache  # noqa: E402
+import local_load  # noqa: E402
 import progress_io  # noqa: E402
+import record_store  # noqa: E402
 
 INDEX = 'reconstruction/INDEX.md'
 HEADER = """# Reconstruction index
@@ -64,11 +77,66 @@ def row(fn, root):
             f'{"`" + cell(fn["report"]) + "`" if record is not None else "-"} | {status} | {kind} | {names} |\n')
 
 
+_PARALLEL_MIN = 512
+_SPAWN_MIN = 8192
+_RENDER_ROOT = None
+_SPAWN_SCOPES = None
+
+
+def _shard_key(fn):
+    report = fn.get('report')
+    return record_store.shard_key(Path(report))[0] if isinstance(report, str) else ''
+
+
+def _shard_groups(functions):
+    groups = {}
+    for index, fn in enumerate(functions):
+        groups.setdefault(_shard_key(fn), []).append((index, fn))
+    return sorted(groups.values(), key=len, reverse=True)
+
+
+def _render_group(group):
+    root = _RENDER_ROOT
+    return [(index, row(fn, root)) for index, fn in group]
+
+
+def _fork_init(root):
+    global _RENDER_ROOT
+    _RENDER_ROOT = root
+
+
+def _spawn_init(root):
+    global _RENDER_ROOT, _SPAWN_SCOPES
+    _RENDER_ROOT = root
+    _SPAWN_SCOPES = ExitStack()
+    for scope in (read_once, staleness_scope, source_digest_cache):
+        _SPAWN_SCOPES.enter_context(scope())
+
+
+@read_once()
+@staleness_scope()
 @source_digest_cache()
 def render_index(data, root=ROOT):
     root = Path(root)
     functions = sorted(data['functions'], key=lambda fn: (fn['build_id'], fn['rva']))
-    return HEADER + ''.join(row(fn, root) for fn in functions)
+    jobs = int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1)
+    method = _start_method()
+    threshold = _PARALLEL_MIN if method == 'fork' else _SPAWN_MIN
+    if jobs < 2 or len(functions) < threshold:
+        return HEADER + ''.join(row(fn, root) for fn in functions)
+    groups = _shard_groups(functions)
+    if len(groups) < 2:
+        return HEADER + ''.join(row(fn, root) for fn in functions)
+    with local_load.heavy('build_index', want=jobs, foreground=False) as granted:
+        if granted < 2:
+            return HEADER + ''.join(row(fn, root) for fn in functions)
+        rendered = [''] * len(functions)
+        init = _spawn_init if method == 'spawn' else _fork_init
+        with multiprocessing.get_context(method).Pool(granted, init, (root,)) as pool:
+            for batch in pool.imap_unordered(_render_group, groups):
+                for index, line in batch:
+                    rendered[index] = line
+        return HEADER + ''.join(rendered)
 
 
 def write_index(data, root=ROOT):
