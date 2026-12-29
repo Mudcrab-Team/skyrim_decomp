@@ -7,6 +7,8 @@
 // Adapted bodies: none; same change as 0x10b3fa0 (reconstruction/bshavok/bhkTransformShape_10b3fa0.cpp).
 #include "bhkConvexTransformShape_10ad170.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 // Scales the translation, or asks the child shape whether it needs a clone; then gives the description the cloned child and copies the rest.
 void bhkConvexTransformShape_10ad170::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning)
 {

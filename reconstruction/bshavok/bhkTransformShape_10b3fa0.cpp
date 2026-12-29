@@ -7,6 +7,8 @@
 // Adapted bodies: none.
 #include "bhkTransformShape_10b3fa0.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 // Scales the translation, or asks the child shape whether it needs a clone; then gives the description the cloned child and copies the rest.
 void bhkTransformShape::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning)
 {

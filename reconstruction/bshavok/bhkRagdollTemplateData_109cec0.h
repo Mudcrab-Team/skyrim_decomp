@@ -1,10 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkBoxShape_2f7b70.h, bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
-// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the names Unk_2E and Unk_2F are CommonLibSSE-NG's (MIT).
+// Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkCapsuleShape_1088490.h, bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the name Unk_2F is CommonLibSSE-NG's (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
-// bhkRagdollTemplateData, bhkCapsuleShape: EXE_RTTI
-// hkpConstraintData, hkpCapsuleShape: EXE_RTTI
-// Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
+// bhkRagdollTemplateData, hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // CloneConstraintData: GUESS(low); as in the merged bshavok/NiAVObject_10527f0.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN EXE_RTTI; BSTArrayHeapAllocator, BSTArrayBase and BSTArray in the image; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
 // ObjectReference_109cec0: STANDIN EXE_RTTI; NiPointer in the image; the merged NiPointer behind bhkRigidBody.h copies in another way
@@ -12,11 +10,11 @@
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
 // removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
-// FreeBlock, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, bhkCapsuleShape::objectCount, item, index, i: GUESS(low)
-// Function109cec0, Function1088c00, RemoveConstraint_1059170, GetFirst, GetSecond, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
+// FreeBlock, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, item, index, i: GUESS(low)
+// Function109cec0, RemoveConstraint_1059170, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
 // name, infos, kinds, mass, restitution, friction, radius, material, vertexA, vertexB, shape: GUESS(low)
-// a_data, a_scale, a_cinfo, a_created, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
-// BSFixedString, NiCloningProcess, NiObject, array_reserve, IAllocatorFunctor, BSTArrayAllocatorFunctor, NiAVObject, bhkConvexShape, bhkSerializable, bhkRigidBody, bhkConstraint, bhkCinfo, NiPointer, hkReferencedObject, hkpShape, hkpEntity, hkVector4, referencedObject, IncRefCount, DecRefCount: from the included headers, labelled there
+// a_data, a_scale, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
+// BSFixedString, NiCloningProcess, NiObject, array_reserve, IAllocatorFunctor, BSTArrayAllocatorFunctor, NiAVObject, bhkCapsuleShape, Function1088c00, GetFirst, GetSecond, objectCount, bhkSerializable, Unk_2F, bhkRigidBody, bhkConstraint, bhkCinfo, NiPointer, hkReferencedObject, hkpShape, hkpEntity, hkVector4, referencedObject, IncRefCount, DecRefCount: from the included headers, labelled there
 // hkConstraintCinfo, hkMalleableConstraintCinfo, hkRagdollConstraintCinfo, hkLimitedHingeConstraintCinfo, hkHingeConstraintCinfo, hkBallAndSocketConstraintCinfo, bhkMalleableConstraint, bhkRagdollConstraint, bhkLimitedHingeConstraint, bhkHingeConstraint, bhkBallAndSocketConstraint, SetConstraintData, ApplyScale, createdData, unk18: from bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h
 #pragma once
@@ -29,7 +27,7 @@
 #include "../gamebryo/nimain/NiCloningProcess_21ff50.h"
 #include "../unmapped/represented/BSTArrayReserve.h"
 #include "NiAVObject_1054aa0.h"
-#include "bhkBoxShape_2f7b70.h"
+#include "bhkCapsuleShape_1088490.h"
 #include "bhkLimitedHingeConstraint_108faa0.h"
 
 extern const hkVector4 g_zeroVector;  // data at 0x19ba670
@@ -45,8 +43,8 @@ public:
 hkpConstraintData* CloneConstraintData(const hkpConstraintData* a_data, NiCloningProcess& a_cloning);  // callee at 0x10cf530
 
 // The Havok shape of a line with a radius.
-// RULE-EXCEPTION: R1, bhkCapsuleShape_10885f0.h and bhkCapsuleShape_1088490.h have this class and the next one, but on
-// bhkRigidBody_10568d0.h, whose NiCloningProcess is a run of bytes and one scale. Function109cec0 makes a whole one, which
+// RULE-EXCEPTION: R1, bhkCapsuleShape_10885f0.h has this class, but it includes CinfoTransform.h, which works with the scratch heap of
+// bhkRigidBody_10568d0.h. The NiCloningProcess of that header is a run of bytes and one scale. Function109cec0 makes a whole one, which
 // gamebryo/nimain/NiCloningProcess_21ff50.h declares, and one file cannot hold both declarations of that class.
 class hkpCapsuleShape : public hkpShape
 {
@@ -57,38 +55,23 @@ public:
 };
 static_assert(offsetof(hkpCapsuleShape, vertexA) == 0x30, "hkpCapsuleShape::vertexA offset");
 
-// The game's side of a capsule.
-class bhkCapsuleShape : public bhkConvexShape
+inline bhkCapsuleShape::bhkCapsuleShape(const hkVector4& a_first, const hkVector4& a_second, float a_radius)
 {
-public:
-    // Builds the Havok shape between two points.
-    bhkCapsuleShape(const hkVector4& a_first, const hkVector4& a_second, float a_radius)
-    {
-        ++objectCount;
-        Function1088c00(a_first, a_second, a_radius);
-    }
+    ++objectCount;
+    Function1088c00(a_first, a_second, a_radius);
+}
 
-    void      Unk_2E(bhkCinfo* a_cinfo) override;    // 2E, callee at 0x1088790
-    bhkCinfo* Unk_2F(bool& a_created) override;  // 2F, callee at 0x10885f0
+inline const hkVector4& bhkCapsuleShape::GetFirst() const
+{
+    const hkpCapsuleShape* shape = static_cast<const hkpCapsuleShape*>(referencedObject);
+    return shape ? shape->vertexA : g_zeroVector;
+}
 
-    void Function1088c00(const hkVector4& a_first, const hkVector4& a_second, float a_radius);  // callee at 0x1088c00
-
-    // The first end of the line; the origin while there is no Havok shape.
-    const hkVector4& GetFirst() const
-    {
-        const hkpCapsuleShape* shape = static_cast<const hkpCapsuleShape*>(referencedObject);
-        return shape ? shape->vertexA : g_zeroVector;
-    }
-
-    // The second end of the line; the origin while there is no Havok shape.
-    const hkVector4& GetSecond() const
-    {
-        const hkpCapsuleShape* shape = static_cast<const hkpCapsuleShape*>(referencedObject);
-        return shape ? shape->vertexB : g_zeroVector;
-    }
-
-    static std::uint32_t objectCount;
-};
+inline const hkVector4& bhkCapsuleShape::GetSecond() const
+{
+    const hkpCapsuleShape* shape = static_cast<const hkpCapsuleShape*>(referencedObject);
+    return shape ? shape->vertexB : g_zeroVector;
+}
 static_assert(sizeof(bhkCapsuleShape) == 0x28, "bhkCapsuleShape size");
 
 // One owner of an object.

@@ -7,6 +7,8 @@
 // Adapted bodies: none.
 #include "bhkCompressedMeshShape_10a9ca0.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 // Scales the settings, shares the mesh with the clone and copies the members of the base.
 void bhkCompressedMeshShape_10a9ca0::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning)
 {
