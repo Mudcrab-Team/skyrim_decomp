@@ -1427,6 +1427,54 @@ class PoolTests(WorkDir):
         self.assertEqual(self.stuck_on(3, fault.format('d')), [])
         self.assertEqual([c[0] for c in self.stuck_on(4, 'HostFailure: another fault')], ['create'])
 
+    def test_a_fault_report_names_stage_pr_error_and_the_failing_commands_output(self):
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(2)[0]
+        script = 'import sys; print("fatal: the real cause at C:/Users/Ann/x", file=sys.stderr); sys.exit(3)'
+
+        def process(pr):
+            bot.stage_now = 'land-push'
+            bot.run([sys.executable, '-c', script], check=False)
+            raise pr_bot.Stop('could not land', detail='Missing: review file')
+        bot.process = process
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(pr_bot.Stop):
+            bot.attempt(pr)
+        report = pr_bot.State(bot.state_dir, 2, pr['headRefOid']).get('fault_report')
+        for text in ('Stage: land-push', 'PR: #2', 'Error: Stop: could not land', 'Missing: review file',
+                     'exit 3', 'fatal: the real cause'):
+            self.assertIn(text, report)
+            self.assertIn(text, err.getvalue())
+        self.assertNotIn('Users', report)
+
+    def test_a_long_fault_report_keeps_the_last_command(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        noise = b'\n'.join(b'line %d ' % n + b'y ' * 400 for n in range(60))
+        bot.failed_commands = [('git one', 'exit 1', noise, noise), ('git two', 'exit 2', b'the last words', b'')]
+        report = bot.fault_report(self.prs(2)[0], pr_bot.Stop('x'))
+        self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+        self.assertIn('the last words', report)
+
+    def test_an_issue_filed_without_a_report_gets_one(self):
+        self.stuck_on(2, 'Stop: no disk')
+        saved = pr_bot.State(self.work / 'state', 2, f'{2:040x}')
+        saved.set('fault_report', 'Stage: land-push')
+        calls = self.stuck_on(2, 'Stop: no disk')
+        self.assertEqual([c[0] for c in calls], ['edit'])
+        self.assertIn('Stage: land-push', calls[0][1])
+        self.assertEqual(self.stuck_on(2, 'Stop: no disk'), [])
+
+    def test_fault_times_stay_while_a_pr_runs_or_still_has_a_failure(self):
+        bot, pr = self.pool_bot(lambda *a: [], lambda pr, tree: None), self.prs(2)[0]
+        key = f'2 {pr["headRefOid"]}'
+        for name, inflight, saved in (('running', {2: None}, None),
+                                      ('failed', {}, dict(signature='Stop: x', count=1))):
+            with self.subTest(name):
+                if saved:
+                    pr_bot.State(bot.work / 'state', 2, pr['headRefOid']).set('failure', saved)
+                since = {key: 1}
+                pr_bot.fault_holders(bot, {}, [pr], 2, since, bot.work / 'state', inflight)
+                self.assertEqual(since, {key: 1})
+
     def test_the_issue_quotes_the_whole_stop_line_from_the_ledger(self):
         line = 'hash check left no result: ValueError: ' + 'x ' * 100 + 'A_75adf0.h is ambiguous'
         fault = pr_bot.error_signature(pr_bot.Stop(line))
