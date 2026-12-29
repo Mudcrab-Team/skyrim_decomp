@@ -4,7 +4,7 @@
 // GASEnvironment, GASObject: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 // GFxPlaceObjectUnpackedData, GRenderer and their members: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
-// Options, kKnockout, kHideObject, UpdateOffset, SetKnockout, SetHideObject, a_knockout, a_hideObject, Cosine_15a98e8, Sine_15a98ee, a_angle, record, tenths, twentieths, radians, length: GUESS(low); named after the script properties and the filter modes that go with them
+// Options, kKnockout, kHideObject, UpdateOffset, SetDistance, SetAngle, SetKnockout, SetHideObject, a_distance, a_knockout, a_hideObject, Cosine_15a98e8, Sine_15a98ee, a_angle, record, tenths, twentieths, radians, length: GUESS(low); named after the script properties and the filter modes that go with them
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,7 @@ public:
     ~GASBitmapFilterObject() override;
 
     // Works out the offset of the effect in pixels. The angle is kept in tenths of a degree, the distance in twentieths of a pixel.
-    // __forceinline: guess: the library wants this short calculation without a call
+    // forced inline: the image expands these steps at every change of the distance or the angle, in the functions of other filters too.
     __forceinline void UpdateOffset()
     {
         const GFxPlaceObjectUnpackedData::Filter& record = filter;
@@ -47,6 +47,22 @@ public:
         const float x = Cosine_15a98e8(radians) * length * 0.05F;
         const float y = Sine_15a98ee(radians) * length * 0.05F;
         filter.blurFilterParams.offset.SetPoint(x, y);
+    }
+
+    // Sets how far the effect is moved, in twentieths of a pixel. The offset is kept in step.
+    // forced inline: as above
+    __forceinline void SetDistance(std::uint16_t a_distance)
+    {
+        filter.distance = a_distance;
+        UpdateOffset();
+    }
+
+    // Sets the direction the effect is moved in, in tenths of a degree. The offset is kept in step.
+    // forced inline: as above
+    __forceinline void SetAngle(std::uint16_t a_angle)
+    {
+        filter.angle = a_angle;
+        UpdateOffset();
     }
 
     // Sets whether the effect leaves out the area of the object.

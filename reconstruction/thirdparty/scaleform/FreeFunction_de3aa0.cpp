@@ -23,6 +23,13 @@ inline std::uint8_t ToAlpha(float a_opacity)
     return static_cast<std::uint8_t>(a_opacity * 255.0F);
 }
 
+// The script name of the option that turns the bevel inward.
+inline const char* GetInnerName()
+{
+    // literal: OBSERVED; compared inline, character by character; an extern array in its place was tried and does not match
+    return "inner";
+}
+
 // Makes a bevel filter, or sets up the one the script is making, and returns it. Four pixels at 45 degrees are the default.
 void Functionde3aa0(const GASFnCall& a_call)
 {
@@ -38,11 +45,10 @@ void Functionde3aa0(const GASFnCall& a_call)
     a_call.result->SetAsObject_d0d6d0(object.get());
 
     object->filter.blurFilterParams.passes = 1;
-    // NOTE: original quirk: a new object has no angle yet when its offset is worked out here; the next one replaces it.
-    object->filter.distance = 80;
-    object->UpdateOffset();
-    object->filter.angle = 450;
-    object->UpdateOffset();
+    // NOTE: original sets the distance before the angle, so the offset of a new object is worked out once without an angle; SetAngle
+    // works it out again.
+    object->SetDistance(80);
+    object->SetAngle(450);
 
     // NOTE: original quirk: the highlight starts out black and the shadow white.
     GColor& highlight = object->filter.blurFilterParams.color;
@@ -57,13 +63,12 @@ void Functionde3aa0(const GASFnCall& a_call)
     object->filter.blurFilterParams.blurY = 4.0F;
     object->filter.blurFilterParams.strength = 1.0F;
 
-    // Each argument that is given replaces a setting: distance, angle, highlight, shadow, blur, strength, passes, kind, knockout.
+    // Each argument that is given replaces a setting: distance, angle, color and opacity of the highlight, color and opacity of the
+    // shadow, width and height of the blur, strength, passes, whether the bevel lies inside, knockout.
     if (a_call.argCount > 0) {
-        object->filter.distance = static_cast<std::uint16_t>(a_call.Arg(0).ToInt32_d0dfc0(a_call.env) * 20);
-        object->UpdateOffset();
+        object->SetDistance(static_cast<std::uint16_t>(a_call.Arg(0).ToInt32_d0dfc0(a_call.env) * 20));
         if (a_call.argCount > 1) {
-            object->filter.angle = static_cast<std::uint16_t>(a_call.Arg(1).ToInt32_d0dfc0(a_call.env) * 10);
-            object->UpdateOffset();
+            object->SetAngle(static_cast<std::uint16_t>(a_call.Arg(1).ToInt32_d0dfc0(a_call.env) * 10));
             if (a_call.argCount > 2) {
                 SetColorKeepAlpha(highlight, a_call.Arg(2).ToUInt32_d0eff0(a_call.env));
                 if (a_call.argCount > 3) {
@@ -82,8 +87,7 @@ void Functionde3aa0(const GASFnCall& a_call)
                                             object->filter.blurFilterParams.passes = static_cast<std::uint32_t>(a_call.Arg(9).ToNumber_d0e090(a_call.env));
                                             if (a_call.argCount > 10) {
                                                 const ASConstString type = a_call.Arg(10).ToString(a_call.env);
-                                                // literal: OBSERVED; compared inline
-                                                if (strcmp(type.GetText(), "inner") == 0) {
+                                                if (strcmp(type.GetText(), GetInnerName()) == 0) {
                                                     object->filter.blurFilterParams.mode |= GRenderer::Filter_Inner;
                                                 } else {
                                                     object->filter.blurFilterParams.mode &= ~GRenderer::Filter_Inner;
@@ -113,8 +117,7 @@ void Functionde3aa0(const GASFnCall& a_call)
     object->SetConstMember(context, g_blurYName_1a29b70, 5, GASValue(GASValue::kType0A));
     object->SetConstMember(context, g_strengthName_1a3a218, 8, GASValue(GASValue::kType0A));
     object->SetConstMember(context, g_knockoutName_1a3a208, 8, GASValue(GASValue::kType0A));
-    // literal: OBSERVED; compared inline
-    object->SetConstMember(context, "inner", 5, GASValue(GASValue::kType0A));
+    object->SetConstMember(context, GetInnerName(), 5, GASValue(GASValue::kType0A));
     object->SetConstMember(context, g_typeName_19739bc, 4, GASValue(GASValue::kType0A));
     object->SetConstMember(context, g_qualityName_1842938, 7, GASValue(GASValue::kType0A));
 }
