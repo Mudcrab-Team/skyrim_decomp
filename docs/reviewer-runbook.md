@@ -110,7 +110,10 @@ blocks; list what you find as `naming_findings` and still approve.
      directly on a member, are still a reject (`docs/code-rules.md`; #5827);
    - an unused second request or an unused, never filled local object, with no effect of its own, is dead code whatever
      its `// NOTE` says. A self-test whose comparisons are gone is plain calls with one `// NOTE: original ...` where each
-     call does something observable, not an invented assertion macro (`docs/code-rules.md`; #5827);
+     call does something observable, not an invented assertion macro; calls that only compute answers nobody uses are
+     dead code (`docs/code-rules.md`; #5827);
+   - a null test on a getter that only returns the address of a member is the refused test on a member (#5827). Code
+     on main with no record, or that passed review by a miss, is not precedent;
    - named unknown members (for example `std::uint64_t unk10;`) at their offsets are acceptable for
      regions the reviewed function does not access. Reject only when a field the function reads or
      writes is hidden in opaque storage, a byte array or filler, or when one big array stands in for

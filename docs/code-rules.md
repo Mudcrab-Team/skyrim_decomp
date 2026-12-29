@@ -104,7 +104,8 @@ code bytes, such as `noinline` with no own body at its own RVA, is still steerin
 ([matching-cookbook rule 27](matching-cookbook.md#rule-27)).
 
 A function whose match needs a dead test, branch, read or statement is set aside until the end (#5164); a
-`// NOTE` does not change that. Rulings on single forms (#5827):
+`// BUG:` or `// NOTE: original ...` comment does not change that. R41's element helpers are unchanged. Rulings on
+single forms (#5827):
 
 - A second, unused request with no effect of its own, and an unused local object that nothing fills and whose
   construction and destruction do nothing when it is empty: set aside.
