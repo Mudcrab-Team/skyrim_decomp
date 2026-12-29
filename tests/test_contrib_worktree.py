@@ -254,6 +254,18 @@ class UnitIndexTests(unittest.TestCase):
                 self.assertEqual(contrib.unit_files(tmp, cls, index=index), contrib.unit_files(tmp, cls))
             self.assertEqual(contrib.unit_files(tmp, 'Dup')[0], 'forms/A')
 
+    def test_duplicate_stem_preserves_windows_path_tie_break(self):
+        from pathlib import PurePosixPath, PureWindowsPath
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in ('skyrim/ai/Zed.cpp', 'skyrim/ai/combat/Zed.cpp'):
+                path = Path(tmp) / 'reconstruction' / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('')
+            win_index = contrib.unit_index(tmp, _path_cls=PureWindowsPath)
+            self.assertEqual(win_index['Zed'], 'skyrim/ai/combat')
+            posix_index = contrib.unit_index(tmp, _path_cls=PurePosixPath)
+            self.assertEqual(posix_index['Zed'], 'skyrim/ai')
+
 
 if __name__ == '__main__':
     unittest.main()
