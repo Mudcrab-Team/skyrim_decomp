@@ -1,15 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; Skyrim LE symbol map; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the helper bodies below are adapted from CommonLibSSE-NG.
+// Code origin: original reconstruction from the pinned image listing; the helper bodies named under "Adapted bodies" stand in GASActionBuffer_d1f460.h and are adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xd1f460 GASActionBuffer::Execute
 // CI hash: 0xd1f460 ?Execute@GASActionBuffer@@QEAAXPEAVGASEnvironment@@HHPEAVGASValue@@PEBUGASWithStackArray@@W4ExecuteType@1@@Z
-// Adapted bodies: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
+// Adapted bodies: none in this file; in GASActionBuffer_d1f460.h: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
 #include "GASActionBuffer_d1f460.h"
 
-// GASEnvironment::NeedTermination, CheckTryBlocks and CheckExceptions are defined inline here
-// so Execute sees their full definitions (the first two are already matched in their own units;
-// CheckExceptions is not separately compared).
+// GASEnvironment::NeedTermination, CheckTryBlocks and CheckExceptions are defined in this file
+// for Execute, which expands or calls them.
 
 // Returns true when the target was unloaded, or is about to be, so execution has to stop.
 inline bool GASEnvironment::NeedTermination(GASActionBuffer::ExecuteType a_execType) const
@@ -62,7 +61,11 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// The handlers build their temporaries in this shared storage and destroy them explicitly.
+	// The handlers share this storage. They build their temporaries in it with placement new and
+	// destroy them explicitly, as the game does: it runs each class's deleting destructor with the
+	// free flag clear, and GASFnCall's through the vtable. The compiler emits that for an explicit
+	// destructor call, while a scoped local gets a direct call of the plain destructor.
+	// The four scalars share one slot, and objHolder keeps its object from one handler to the next.
 	union
 	{
 		char          charBuf[2];
@@ -140,22 +143,14 @@ void GASActionBuffer::Execute(
 				break;
 
 			case 0x0B:  // ActionSubtract
-			{
-				GASValue* top0 = a_env->Top0();
-				GASValue* top1 = a_env->Top1();
-				top1->SetNumberInline(top1->ToNumber(a_env) - top0->ToNumber(a_env));
+				a_env->Top1()->Sub(a_env, *a_env->Top0());
 				a_env->Pop1();
 				break;
-			}
 
 			case 0x0C:  // ActionMultiply
-			{
-				GASValue* top0 = a_env->Top0();
-				GASValue* top1 = a_env->Top1();
-				top1->SetNumberInline(top1->ToNumber(a_env) * top0->ToNumber(a_env));
+				a_env->Top1()->Mul(a_env, *a_env->Top0());
 				a_env->Pop1();
 				break;
-			}
 
 			case 0x0D:  // ActionDivide
 				a_env->Top1()->Div(a_env, *a_env->Top0());
@@ -449,7 +444,7 @@ void GASActionBuffer::Execute(
 				scratch.charBuf[0] = static_cast<char>(a_env->Top0()->ToInt32(a_env));
 				scratch.charBuf[1] = 0;
 				GASString str(a_env->CreateString(scratch.charBuf));
-				a_env->Top0()->SetStringInline(str.node);
+				a_env->Top0()->SetString(str);
 				break;
 			}
 
@@ -487,7 +482,7 @@ void GASActionBuffer::Execute(
 				scratch.wcharBuf[0] = static_cast<wchar_t>(a_env->Top0()->ToUInt32(a_env));
 				scratch.wcharBuf[1] = 0;
 				GASString str(a_env->CreateString(scratch.wcharBuf));
-				a_env->Top0()->SetStringInline(str.node);
+				a_env->Top0()->SetString(str);
 				break;
 			}
 
@@ -808,8 +803,7 @@ void GASActionBuffer::Execute(
 			{
 				GFxASCharacter* ch = a_env->Top0()->ToCharacter(a_env);
 				if (ch != nullptr) {
-					GFxCharacterHandle* handle = ch->GetCharacterHandle();
-					a_env->Top0()->SetString(handle->namePath);
+					a_env->Top0()->SetString(ch->GetCharacterHandle()->namePath);
 				} else {
 					a_env->Top0()->SetUndefined();
 				}
@@ -858,9 +852,9 @@ void GASActionBuffer::Execute(
 				GASValue*           objVal = a_env->Top1();
 				GASObjectInterface* pobj = objVal->ToObjectInterface(a_env);
 				if (pobj == nullptr) {
-					GASValue*  tempVal = new (valueBufferA) GASValue(a_env->PrimitiveToTempObject(1u));
-					GASObject* tempObj = tempVal->ToObject(a_env);
-					if (tempObj != nullptr && static_cast<GASObjectInterface*>(tempObj) != nullptr) {
+					GASValue*           tempVal = new (valueBufferA) GASValue(a_env->PrimitiveToTempObject(1u));
+					GASObjectInterface* tempObj = tempVal->ToObject(a_env);
+					if (tempObj != nullptr) {
 						GASString* propName = new (stringBufferA) GASString(propVal->ToString(a_env));
 						if (!a_env->GetMember(tempObj, *propName, objVal)) {
 							objVal->SetUndefined();
@@ -1059,7 +1053,7 @@ void GASActionBuffer::Execute(
 						}
 						methodVal->~GASValue();
 					} else if (a_env->Top1()->IsFunction()) {
-						GASValue*  thisTop = a_env->Top1();
+						GASValue* thisTop = a_env->Top1();
 						thisObj = thisTop->ToObject(a_env);
 						if (thisObj != nullptr) {
 							GASValue* methodVal = new (valueBufferB) GASValue();
@@ -1083,16 +1077,16 @@ void GASActionBuffer::Execute(
 					} else {
 						GASValue* tempObjVal = new (valueBufferB) GASValue(a_env->PrimitiveToTempObject(1u));
 						if (tempObjVal->IsObject()) {
-							GASObjectInterface* boxObj = tempObjVal->ToObject(a_env);
-							GASValue*           methodVal = new (valueBufferC) GASValue();
-							if (a_env->GetMember(boxObj, *methodName, methodVal) &&
+							thisObj = tempObjVal->ToObject(a_env);
+							GASValue* methodVal = new (valueBufferC) GASValue();
+							if (a_env->GetMember(thisObj, *methodName, methodVal) &&
 								methodVal->GetType() == GASValue::kFunction) {
 								GASFunctionRef* funcRef = new (funcRefBuffer) GASFunctionRef(
 									methodVal->ToFunction(a_env));
 								if (funcRef->function != nullptr) {
 									GASFnCall* fn = new (fnCallBuffer) GASFnCall(
 										result,
-										boxObj,
+										thisObj,
 										a_env,
 										nargs,
 										static_cast<int>(a_env->GetTopIndex()) - 3);
@@ -1102,7 +1096,7 @@ void GASActionBuffer::Execute(
 								funcRef->~GASFunctionRef();
 							}
 							methodVal->~GASValue();
-							thisObj = nullptr;
+							thisObj = nullptr;  // the boxed object is temporary, so the unload check below skips it
 						}
 						tempObjVal->~GASValue();
 					}
@@ -1305,10 +1299,9 @@ void GASActionBuffer::Execute(
 
 			case 0x83:  // ActionGetURL
 			{
-				const char*       url = reinterpret_cast<const char*>(&execCtx.pdata[execCtx.pc + 3]);
-				const std::size_t urlLen = strlen(url);
-				const char*       target = reinterpret_cast<const char*>(
-					&execCtx.pdata[static_cast<unsigned int>(execCtx.pc) + 4u + static_cast<unsigned int>(urlLen)]);
+				const char* url = reinterpret_cast<const char*>(&execCtx.pdata[execCtx.pc + 3]);
+				const char* target = reinterpret_cast<const char*>(
+					&execCtx.pdata[static_cast<unsigned int>(execCtx.pc) + 4u + static_cast<unsigned int>(strlen(url))]);
 				if (strncmp(url, g_fsCommandPrefix, 10) == 0) {
 					GFxMovieRoot*      root = a_env->GetTarget()->GetMovieRoot();
 					GFxAmpProfileFrame ampFrame(root->advanceStats, 1u, 20u, 0u);
@@ -1604,7 +1597,7 @@ void GASActionBuffer::Execute(
 				GFxASCharacter* tgt = a_env->GetTarget();
 				unsigned int    frame = 0u;
 				if (ResolveFrameNumber(a_env, *a_env->Top0(), &tgt, &frame)) {
-					GFxASCharacter* resolved = tgt;
+					GFxASCharacter* resolved = tgt;  // read once: tgt had its address taken above, so GotoFrame could change it
 					resolved->GotoFrame(frame + bias);
 					resolved->SetPlayState(playState);
 				}
@@ -1733,4 +1726,3 @@ inline int GASEnvironment::CheckExceptions(
 	} while (wasCaught);
 	return static_cast<int>(a_buf->data->size);
 }
-

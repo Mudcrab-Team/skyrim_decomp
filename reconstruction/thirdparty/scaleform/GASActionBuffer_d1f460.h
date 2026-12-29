@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; Skyrim LE symbol map; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the helper bodies below are adapted from CommonLibSSE-NG.
+// Code origin: original reconstruction from the pinned image listing; the helper bodies named on the next line are adapted from CommonLibSSE-NG.
 // Adapted bodies: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, GMemoryHeap::Alloc, GMemoryHeap::Free, GNewOverrideBase, GRefCountImplCore, GRefCountNTSImpl, GPtr, GArrayDataBase, GRefCountBaseGC, GASStringManager, GASGlobalContext, GASStringContext, GASObjectInterface, GASObject, GASEnvironment, GASActionBufferData, GFxCharacter, GFxASCharacter, GFxSprite, GFxMovieRoot, GFxLogBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASActionBuffer, GASStringNode, GASStringNode::ReleaseNode, GASValue, GASValue::DropRefs, GASValue::ToBool, GASValue::ToCharacter, GASValue::ToUInt32, GFxActionLogger, GFxActionLogger::LogScriptWarning: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASActionBuffer::Execute, GASActionBuffer::ExecuteType, GASActionBuffer::ProcessDeclDict, GASActionBuffer::ResolveFrameNumber, GASExecutionContext, GASExecutionContext::WithStackHolder, GASWithStackEntry, GASNumberUtil, GASValueGuard, GASFnCall, GASFunctionRef, GASLocalFrame, GASSuperObject, GASPagedStack, GASValue::Add, GASValue::Div, GASValue::Compare, GASValue::IsEqual, GASValue::ConvertToNumber, GASValue::ConvertToStringVersioned, GASValue::StringConcat, GASValue::SetAsObject, GASValue::ToFunction, GASValue::ToInt32, GASValue::ToNumber, GASValue::ToObject, GASValue::ToObjectInterface, GASValue::ToStringImpl, GASValue::ToStringVersioned, GASEnvironment::GetVarParams, GASEnvironment::LogScriptError, GASEnvironment::NeedTermination, GASEnvironment::OperatorNew, GASEnvironment::PrimitiveToTempObject, GASEnvironment::FindOwnerOfMember, GASEnvironment::FindTarget, GASEnvironment::FindTargetByValue, GASEnvironment::FindVariable, GASEnvironment::GetMember, GASEnvironment::GetVariable, GASEnvironment::SetVariable, GASEnvironment::SetLocal, GASEnvironment::FindLocal, GASEnvironment::AddLocal, GASEnvironment::LocalRegisterPtr, GASEnvironment::SetTarget, GASEnvironment::SetInvalidTarget, GASEnvironment::CheckTryBlocks, GASEnvironment::CheckExceptions, GASEnvironment::TryDescr, GASObjectInterface::ToASCharacter, GASObjectInterface::Get__constructor__, GASObjectInterface::IsSuper, GFxActionLogger::IsVerboseActionErrors: SYMBOLS(tesv-2013-map)
-// g_globalHeap, g_removeClipWarning, g_invalidFuncError, g_fsCommandPrefix, g_emptyText, GASWithStackArray, GASFunctionObject, GASArrayObject, GFxCharacterHandle, GFxAmpStats, GFxAmpProfileFrame, GASStringSubstring, GASGlobalTrace, GASDeclareArray, NextRandomU32, GASPropFlags, GFxFSCommandHandler, GFxStateBag, GASPagedStack::DropTop, GRefCountBaseGC::IncrementCount, GRefCountBaseGC::DecrementCount, GASObjectInterface::ToSuperObject, GASEnvironment::LocalFrameArray, GASEnvironment::PushCatchFrame, GASEnvironment::DeclareCatchVariable, GASEnvironment::TryDescr::HasCatch, GASEnvironment::TryDescr::HasFinally, GASEnvironment::TryDescr::IsCatchInRegister, GASEnvironment::TryDescr::GetTrySize, GASEnvironment::TryDescr::GetCatchSize, GASEnvironment::TryDescr::GetFinallySize, GASEnvironment::TryDescr::GetCatchRegister, GASEnvironment::TryDescr::GetCatchName: GUESS(low)
+// GASActionBuffer, GASStringNode, GASStringNode::ReleaseNode, GASValue, GASValue::DropRefs, GASValue::ToBool, GASValue::ToCharacter, GASValue::ToUInt32, GFxActionLogger, GFxActionLogger::LogScriptWarning, GASExecutionContext::EnumerateOpCode: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASActionBuffer::Execute, GASActionBuffer::ExecuteType, GASActionBuffer::ProcessDeclDict, GASActionBuffer::ResolveFrameNumber, GASExecutionContext, GASExecutionContext::WithStackHolder, GASNumberUtil, GASValueGuard, GASFnCall, GASFunctionRef, GASLocalFrame, GASSuperObject, GASPagedStack, GASValue::Add, GASValue::Div, GASValue::Compare, GASValue::IsEqual, GASValue::ConvertToNumber, GASValue::ConvertToStringVersioned, GASValue::StringConcat, GASValue::SetAsObject, GASValue::ToFunction, GASValue::ToInt32, GASValue::ToNumber, GASValue::ToObject, GASValue::ToObjectInterface, GASValue::ToStringImpl, GASValue::ToStringVersioned, GASEnvironment::GetVarParams, GASEnvironment::LogScriptError, GASEnvironment::NeedTermination, GASEnvironment::OperatorNew, GASEnvironment::PrimitiveToTempObject, GASEnvironment::FindOwnerOfMember, GASEnvironment::FindTarget, GASEnvironment::FindTargetByValue, GASEnvironment::FindVariable, GASEnvironment::GetMember, GASEnvironment::GetVariable, GASEnvironment::SetVariable, GASEnvironment::SetLocal, GASEnvironment::FindLocal, GASEnvironment::AddLocal, GASEnvironment::LocalRegisterPtr, GASEnvironment::SetTarget, GASEnvironment::SetInvalidTarget, GASEnvironment::CheckTryBlocks, GASEnvironment::CheckExceptions, GASEnvironment::TryDescr, GASObjectInterface::ToASCharacter, GASObjectInterface::Get__constructor__, GASObjectInterface::IsSuper, GFxActionLogger::IsVerboseActionErrors, GASString, GASString::CompareBuiltIn_CaseInsensitive, GASString::GetCharAt, GASString::GetLength, GRefCountBaseGC::ReleaseInternal, GASStringManager::CreateStringNode, GASExecutionContext::SetTargetOpCode, GASExecutionContext::StartDragOpCode, GASExecutionContext::CastObjectOpCode, GASExecutionContext::ImplementsOpCode, GASExecutionContext::InstanceOfOpCode, GASExecutionContext::ExtendsOpCode, GASExecutionContext::WaitForFrameOpCode, GASExecutionContext::Function2OpCode, GASExecutionContext::Function1OpCode, GASValue::Sub, GASValue::Mul, GASValue::SetInt, GASValue::SetNumber, GASValue::SetString, GASObjectInterface::FindOwner, GASObjectInterface::ToSprite, GFxASCharacter::GetStandardMember, GFxASCharacter::SetStandardMember, GFxASCharacter::CreateCharacterHandle, GFxASCharacter::CloneDisplayObject, GFxASCharacter::RemoveDisplayObject, GFxSprite::ExecuteFrameTags, GFxSprite::GotoLabeledFrame, GFxMovieRoot::ParseLevelName, GASPagedStack::PopPage, GASPagedStack::PushPage, GASPagedStack::Pop, GASPagedStack::Pop3, GASFunctionObject, GASArrayObject, GFxCharacterHandle, GFxAmpProfileFrame, GASPropFlags, GFxFSCommandHandler, GFxStateBag, GASArrayObject::SetElementSafe, GFxFSCommandHandler::Callback: SYMBOLS(tesv-2013-map)
+// g_globalHeap, g_removeClipWarning, g_invalidFuncError, g_fsCommandPrefix, g_emptyText, GASWithStackArray, GFxAmpStats, GASStringSubstring, GASGlobalTrace, GASDeclareArray, NextRandomU32, GASPagedStack::DropTop, GRefCountBaseGC::IncrementCount, GRefCountBaseGC::DecrementCount, GASObjectInterface::ToSuperObject, GASEnvironment::LocalFrameArray, GASEnvironment::PushCatchFrame, GASEnvironment::DeclareCatchVariable, GASEnvironment::TryDescr::HasCatch, GASEnvironment::TryDescr::HasFinally, GASEnvironment::TryDescr::IsCatchInRegister, GASEnvironment::TryDescr::GetTrySize, GASEnvironment::TryDescr::GetCatchSize, GASEnvironment::TryDescr::GetFinallySize, GASEnvironment::TryDescr::GetCatchRegister, GASEnvironment::TryDescr::GetCatchName, GASWithStackEntry, GASString::HasPathChars, GASString::IsNotPath, GASObjectInterface::GetMemberEnv, GFxASCharacter::IsUnloadQueued, GFxASCharacter::GetCharacterHandle, GFxMovieRoot::GetTimerMs, GFxMovieRoot::LoadUrl, GFxMovieRoot::LoadVariables, GFxMovieRoot::StopDrag, GASEnvironment::ClearException, GASEnvironment::TryDescrArray, GFxStateBag::GetFSCommandHandler: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -115,7 +115,7 @@ public:
 	~GPtr() { ReleaseObject(); }
 
 	// Replaces the held pointer, retaining the new object before releasing the old one.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: retain, release and store are expanded at every assignment of an object pointer
 	__forceinline GPtr& operator=(T* a_ptr)
 	{
 		if (a_ptr != nullptr) {
@@ -127,7 +127,7 @@ public:
 	}
 
 	// Replaces the held pointer from another GPtr of the same type.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: the prototype swap in ActionCallMethod expands this copy three times
 	__forceinline GPtr& operator=(const GPtr& a_other)
 	{
 		if (a_other.object != nullptr) {
@@ -147,7 +147,7 @@ public:
 	}
 
 	// Adopts an already-retained pointer after releasing any previous object.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: every handler that clears its held object expands the release and the store
 	__forceinline void SetPtr(T* a_ptr)
 	{
 		ReleaseObject();
@@ -308,6 +308,12 @@ public:
 	virtual void Invoke(const GASFnCall& a_fn, GASLocalFrame* a_frame, const char* a_methodName);  // 0A (+0x50)
 };
 
+// Activation record of a running function. Only its reference counting is used here, so its own
+// members and size are not modelled.
+class GASLocalFrame : public GRefCountBaseGC
+{
+};
+
 // ActionScript function reference pairing a function object with its captured local frame.
 class GASFunctionRef
 {
@@ -327,15 +333,15 @@ public:
 	}
 
 	// Releases non-internal references to the function object and local frame.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: both conditional releases are expanded where a call handler drops its function reference
 	__forceinline ~GASFunctionRef()
 	{
 		if ((flags & kFunctionInternal) == 0 && function != nullptr) {
 			function->Release();
 		}
 		function = nullptr;
-		if ((flags & kLocalFrameInternal) == 0 && reinterpret_cast<GRefCountBaseGC*>(localFrame) != nullptr) {
-			reinterpret_cast<GRefCountBaseGC*>(localFrame)->Release();
+		if ((flags & kLocalFrameInternal) == 0 && localFrame != nullptr) {
+			localFrame->Release();
 		}
 		localFrame = nullptr;
 	}
@@ -424,9 +430,19 @@ public:
 		boolValue = a_val;
 	}
 
-	// Sets the value to a floating-point number, releasing counted payloads when needed.
-	// forced inline: hot path in the ActionScript VM dispatch loop
-	__forceinline void SetNumberInline(double a_val)
+	// Sets the value to a string, dropping any earlier reference and retaining the new node. Callee at 0xd2e4b0.
+	void SetString(const GASString& a_str)
+	{
+		if (type >= kString) {
+			DropRefs();
+		}
+		type = kString;
+		stringNode = a_str.node;
+		stringNode->AddRef();
+	}
+
+	// Sets the value to a floating-point number after dropping any earlier reference. Callee at 0xd2e430.
+	void SetNumber(double a_val)
 	{
 		if (type >= kString) {
 			DropRefs();
@@ -435,16 +451,16 @@ public:
 		numberValue = a_val;
 	}
 
-	// Sets the value to a string inline, releasing counted payloads when needed.
-	// forced inline: hot path in the ActionScript VM dispatch loop
-	__forceinline void SetStringInline(GASStringNode* a_node)
+	// Subtracts another value from this one, both converted to numbers.
+	void Sub(GASEnvironment* a_env, const GASValue& a_other)
 	{
-		if (type >= kString) {
-			DropRefs();
-		}
-		type = kString;
-		stringNode = a_node;
-		a_node->AddRef();
+		SetNumber(ToNumber(a_env) - a_other.ToNumber(a_env));
+	}
+
+	// Multiplies this value by another, both converted to numbers.
+	void Mul(GASEnvironment* a_env, const GASValue& a_other)
+	{
+		SetNumber(ToNumber(a_env) * a_other.ToNumber(a_env));
 	}
 
 	// Returns true when the value represents undefined or unset.
@@ -456,10 +472,7 @@ public:
 	// Returns true when both values have the same type, treating the two number types as one.
 	bool TypesMatch(const GASValue& a_other) const
 	{
-		if (GetType() == a_other.GetType() || (IsNumber() && a_other.IsNumber())) {
-			return true;
-		}
-		return false;
+		return GetType() == a_other.GetType() || (IsNumber() && a_other.IsNumber());
 	}
 
 	bool IsUnset() const { return GetType() == kUnset; }
@@ -481,8 +494,6 @@ public:
 	void                StringConcat(GASEnvironment* a_env, const GASString& a_str);                // callee at 0xd0dba0
 	void                SetAsObject(GASObject* a_obj);                                              // callee at 0xd0d6d0
 	void                SetInt(int a_val);                                                          // callee at 0xd2e0d0
-	void                SetNumber(double a_val);                                                    // callee at 0xd2e430
-	void                SetString(const GASString& a_str);                                          // callee at 0xd2e4b0
 	GFxASCharacter*     ToCharacter(const GASEnvironment* a_env) const;                             // callee at 0xd0dda0
 	bool                ToBool(const GASEnvironment* a_env) const;                                  // callee at 0xd0dde0
 	GASFunctionRef      ToFunction(const GASEnvironment* a_env) const;                              // callee at 0xd0df40
@@ -495,7 +506,7 @@ public:
 	GASString           ToStringVersioned(GASEnvironment* a_env, unsigned int a_version) const;     // callee at 0xd0ef80
 
 	// Converts the value to a string with default precision.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: a thin wrapper, so every handler calls ToStringImpl directly
 	__forceinline GASString ToString(GASEnvironment* a_env) const { return ToStringImpl(a_env, -1, false); }
 
 	std::uint8_t type;  // 00
@@ -673,8 +684,10 @@ public:
 static_assert(offsetof(GASSuperObject, superProto) == 0x68, "GASSuperObject::superProto offset");
 static_assert(offsetof(GASSuperObject, savedProto) == 0x70, "GASSuperObject::savedProto offset");
 
-// Returns the `super` proxy this interface belongs to. The interface sits right after the
-// reference-counted base of the object.
+// Returns the `super` proxy this interface belongs to; the caller has checked IsSuper(). GASObject
+// lays its interface base right after GRefCountBaseGC, so the object starts one such base earlier.
+// This is not a static_cast because the compiler adds a null check to a downcast of an adjusted
+// base, for the pointer and the reference form alike, and the game has no such check here.
 inline GASSuperObject* GASObjectInterface::ToSuperObject()
 {
 	return static_cast<GASSuperObject*>(reinterpret_cast<GRefCountBaseGC*>(this) - 1);
@@ -902,7 +915,7 @@ public:
 	std::uint8_t         unk24E8[0x6F8];   // 24E8
 	GFxAmpStats*         advanceStats;     // 2BE0
 };
-static_assert(offsetof(GFxMovieRoot, stateBag) == 0x158, "GFxMovieRoot::fsCommandHandler offset");
+static_assert(offsetof(GFxMovieRoot, stateBag) == 0x158, "GFxMovieRoot::stateBag offset");
 static_assert(offsetof(GFxMovieRoot, currentDragChar) == 0x24E0, "GFxMovieRoot::currentDragChar offset");
 static_assert(offsetof(GFxMovieRoot, advanceStats) == 0x2BE0, "GFxMovieRoot::advanceStats offset");
 
@@ -1046,7 +1059,7 @@ public:
 
 	// Pushes and constructs a new value on top of the stack.
 	template <class V>
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: the page check and the construction are expanded for each pushed type
 	__forceinline void Push(const V& a_val)
 	{
 		++current;
@@ -1064,7 +1077,7 @@ public:
 	}
 
 	// Destroys and pops the top stack element.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: only the page change is a call, the common pop stays in the handler
 	__forceinline void Pop1()
 	{
 		DropTop();
@@ -1074,7 +1087,7 @@ public:
 	}
 
 	// Destroys and pops the top two stack elements.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: binary operators pop two operands in place, a call only for a page change
 	__forceinline void Pop2()
 	{
 		if ((current - 2) < pageStart) {
@@ -1257,30 +1270,31 @@ public:
 	GASPagedStack<GASValue>& GetStack() { return stack; }
 
 	// Returns a pointer to the top operand stack value.
-	GASValue* Top0() { return GetStack().Top0(); }
+	// forced: operand access is one load of the stack pointer, the same for Top0, Top1 and Top
+	__forceinline GASValue* Top0() { return GetStack().Top0(); }
 
 	// Returns a pointer to the value one below the top of the operand stack.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: operand access without a page lookup, the same for Top0, Top1 and Top
 	__forceinline GASValue* Top1() { return GetStack().Top1(); }
 
 	// Returns a pointer to the value `a_offset` below the top of the operand stack.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: calls the paged stack directly, the same for Top0, Top1 and Top
 	__forceinline GASValue* Top(unsigned int a_offset) { return stack.Top(a_offset); }
 
 	// Pushes a value onto the operand stack.
 	template <class V>
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: forwards to the stack's push, which each handler expands
 	__forceinline void Push(const V& a_val)
 	{
 		stack.Push(a_val);
 	}
 
 	// Pops one value from the operand stack.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: forwards to the stack's one-value pop, which each handler expands
 	__forceinline void Pop1() { GetStack().Pop1(); }
 
 	// Pops two values from the operand stack.
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: forwards to the stack's two-value pop, which each handler expands
 	__forceinline void Pop2() { GetStack().Pop2(); }
 
 	// Pops three values from the operand stack.
@@ -1305,9 +1319,10 @@ public:
 	GASStringContext* GetSC() { return &stringContext; }
 
 	bool IsCaseSensitive() const { return stringContext.IsCaseSensitive(); }
-	// forced inline: hot path in the ActionScript VM dispatch loop
+	// forced: literals and pushed strings reach the string manager without a wrapper call
 	__forceinline GASString CreateString(const char* a_str) { return stringContext.CreateString(a_str); }
-	GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
+	// forced: the wide-character form of the wrapper above, expanded the same way
+	__forceinline GASString CreateString(const wchar_t* a_str) { return stringContext.CreateString(a_str); }
 
 	// Returns the shared movie global context.
 	GASGlobalContext* GetGC() const { return stringContext.globalContext; }
