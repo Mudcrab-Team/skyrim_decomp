@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's run-time type information; the pinned image listing; the sources of the included headers and of the merged units named below; the sibling f4_decomp, for the names, GetNext adaptation and resemblances cited below).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveAt from the merged NavMeshInfoMap_4c5700.h; the iterator of NavMeshInfoTable_4c5d80 (operator++, operator!=, begin, end), after CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT); GetNext adapted from BSTHashMapBase::GetNext in the sibling source below, sharing the value copy with GetAt; Find and GetAt, adapted from standard scatter-table lookup; BSTSmartPointer_4c5d80 with TryAttach and TryDetach, after include/RE/B/BSTSmartPointer.h there (MIT), its Acquire, Release and assignment from the merged bscore/BSTSmartPointer_194880.h; BSWriteLockGuard, after src/RE/B/BSAtomic.cpp there (MIT), by way of the merged bscore/BSReadWriteLock.h; the constructor, destructor, data, operator[], Add with ConstructItems, and clear of ScrapArray_4c5d80, after the included bscore/BSScrapArray.h
+// Adapted bodies: RemoveAt from the merged NavMeshInfoMap_4c5700.h; the iterator of NavMeshInfoTable_4c5d80 (operator++, operator!=, begin, end), after CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT); GetNext adapted from BSTHashMapBase::GetNext in the sibling source below, sharing the value copy with GetAt; Find and GetAt, adapted from standard scatter-table lookup; IncRef, DecRef and the layers of atomic_ref_4c5d80, after CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h and include/SKSE/Impl/PCH.h (MIT); BSTSmartPointer_4c5d80 with TryAttach and TryDetach, after include/RE/B/BSTSmartPointer.h there (MIT), its Acquire, Release and assignment from the merged bscore/BSTSmartPointer_194880.h; BSWriteLockGuard, after src/RE/B/BSAtomic.cpp there (MIT), by way of the merged bscore/BSReadWriteLock.h; the constructor, destructor, data, operator[], Add with ConstructItems, and clear of ScrapArray_4c5d80, after the included bscore/BSScrapArray.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (GetNext, CC0-1.0)
 // BSTHashMapBase::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074fd80.cpp:248 resembles NavMeshInfo::GetNavMesh; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_d_f4_mbsscraparray-bstarray.cpp:102 resembles NavMesh::IsDeleted; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles InfoIterator::operator++; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (all found by the origin check after the unit was written; the first two were opened only then, to look at the resemblance, the other two were not opened; nothing was adapted from them; CC0-1.0)
@@ -37,11 +37,13 @@
 // ScrapArray_4c5d80, kNoRoom, Add, data, clear, a_deallocate, a_pos: GUESS(low); a stand-in for BSScrapArray of the included bscore/BSScrapArray.h, whose sized constructor does not clear the count, as in the merged NavMeshInfoMap_4c45c0.h
 // NavMeshInfoScrapArray_4c5d80, NavMeshInfoScrapArray_4c5d80::Find, Contains, ConstructItems, kNotFound, a_room, a_item, a_start, a_count, index, functor: GUESS(low)
 // NavMeshInfoLookupTable_4c5d80, GetLast: GUESS(low)
+// BSIntrusiveRefCounted_4c5d80, IncRef, DecRef, _refCount, myRefCount, atomic_ref_4c5d80: GUESS(low); the community classes of those names without the suffix, with their member names, the operators written out here
+// AtomicStorage_4c5d80, AtomicRefBase_4c5d80, _target, a_target: GUESS(low); they stand in for the standard library's atomic reference and its storage, which the community class derives from
 // BSTSmartPointer_4c5d80, BSTSmartPointerIntrusiveRefCount_4c5d80, RefManager, Acquire, Release, TryAttach, TryDetach, _ptr, get: GUESS(low); the community classes of those names without the suffix, with their member names
 // held, old, a_rhs, a_object: GUESS(low)
 // g_navmeshInfoMap: GUESS(low); the engine's pointer to the one info map
 // unk00, unk08, unk14, unk28, unk30, unk43: GUESS(low)
-// AutoMemContext, BSIntrusiveRefCounted, BSScrapArrayAllocator, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArray, BSTScatterTable, BSFixedString, BaseFormComponent, TESForm, TESChildCell, BSPointerHandle, BSHandleRefObject, NiPointer: from the included headers, labelled there
+// AutoMemContext, BSScrapArrayAllocator, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArray, BSTScatterTable, BSFixedString, BaseFormComponent, TESForm, TESChildCell, BSPointerHandle, BSHandleRefObject, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -92,6 +94,63 @@ public:
 private:
     BSReadWriteLock* _lockObject;  // 00
 };
+
+// Where an atomic number lives: the storage below the standard library's atomic reference.
+template <class T>
+class AtomicStorage_4c5d80
+{
+public:
+    // Remembers the number.
+    explicit AtomicStorage_4c5d80(T& a_target) : _target(&a_target) {}
+
+protected:
+    T* _target;  // 00
+};
+
+// Counts up and down atomically on a number that lives elsewhere, like the standard library's atomic reference.
+template <class T>
+class AtomicRefBase_4c5d80 : public AtomicStorage_4c5d80<T>
+{
+public:
+    // Remembers the number to count on.
+    explicit AtomicRefBase_4c5d80(T& a_target) : AtomicStorage_4c5d80<T>(a_target) {}
+
+    // atomic: the count is shared between threads
+    T operator++() const { return _InterlockedIncrement(this->_target); }
+
+    // atomic: the count is shared between threads
+    T operator--() const { return _InterlockedDecrement(this->_target); }
+};
+
+// The atomic reference that the counted classes use, a thin class over the standard one.
+template <class T>
+class atomic_ref_4c5d80 : public AtomicRefBase_4c5d80<T>
+{
+public:
+    // Remembers the number to count on.
+    explicit atomic_ref_4c5d80(T& a_target) : AtomicRefBase_4c5d80<T>(a_target) {}
+};
+
+// The reference count that shared engine objects carry as a base class.
+struct BSIntrusiveRefCounted_4c5d80
+{
+    // Adds one holder and returns the new count.
+    long IncRef()
+    {
+        atomic_ref_4c5d80<long> myRefCount(_refCount);
+        return ++myRefCount;
+    }
+
+    // Drops one holder and returns how many are left.
+    long DecRef()
+    {
+        atomic_ref_4c5d80<long> myRefCount(_refCount);
+        return --myRefCount;
+    }
+
+    long _refCount;  // 00
+};
+static_assert(sizeof(BSIntrusiveRefCounted_4c5d80) == 0x4, "BSIntrusiveRefCounted size");
 
 // How a smart pointer counts the holders of an object.
 template <class T>
@@ -159,7 +218,7 @@ private:
 
     T* _ptr;  // 00
 };
-static_assert(sizeof(BSTSmartPointer_4c5d80<BSIntrusiveRefCounted>) == 0x8, "BSTSmartPointer size");
+static_assert(sizeof(BSTSmartPointer_4c5d80<BSIntrusiveRefCounted_4c5d80>) == 0x8, "BSTSmartPointer size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
@@ -200,7 +259,7 @@ public:
 static_assert(sizeof(PathingCell) == 0x18, "PathingCell size");
 
 // The connection of a navigation mesh through a door.
-class BSPathingDoor : public BSIntrusiveRefCounted
+class BSPathingDoor : public BSIntrusiveRefCounted_4c5d80
 {
 public:
     virtual ~BSPathingDoor();                                                    // 00
@@ -287,7 +346,7 @@ struct BSNavmeshTriangleDoorPortal
 static_assert(sizeof(BSNavmeshTriangleDoorPortal) == 0x10, "BSNavmeshTriangleDoorPortal size");
 
 // The engine's side of a navigation mesh. Partial view up to its doors.
-class BSNavmesh : public BSIntrusiveRefCounted
+class BSNavmesh : public BSIntrusiveRefCounted_4c5d80
 {
 public:
     virtual ~BSNavmesh();  // 00
