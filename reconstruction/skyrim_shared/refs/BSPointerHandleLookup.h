@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same declarations as the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h, here with a visible lookup body
 // BSHandleRefObject::refCount, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: STANDIN GUESS(low)
+// NiPointer::Acquire: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_object: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // HandleManager17ebe0: STANDIN GUESS(low); the image looks some handles up through 0x17ebe0, a second copy of the lookup; the merged units skyrim_shared/pathfinding/Pathing_4d7130.h and skyrim/ai/HandleOwner71fc90_71fc90.h use the same name
 // HandleManager17ebe0::GetSmartPointer: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
@@ -48,6 +51,9 @@ public:
             a_rhs->IncRefCount();
         }
     }
+
+    // Shares the object another pointer holds.
+    NiPointer(const NiPointer& a_rhs) : ptr(Acquire(a_rhs.ptr)) {}
 
     ~NiPointer()
     {
@@ -100,6 +106,15 @@ public:
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
+    // Counts this pointer in at an object, if there is one.
+    static T* Acquire(T* a_object)
+    {
+        if (a_object) {
+            a_object->IncRefCount();
+        }
+        return a_object;
+    }
+
     T* ptr;  // 00
 };
 

@@ -38,6 +38,8 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const
+// BSTArrayBase::InsertUninitialized, Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/combat/CombatInventory_824bb0.h
+// a_data, inserted: GUESS(low)
 // BSTArrayHeapAllocator::Free: GUESS(low); as in bscore/BSTArray.h. The merged unit skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h defines the function as Clear of a keyword array
 // BSTSmartPointer::operator=, Functionce0c10, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
 #pragma once
@@ -218,6 +220,8 @@ public:
 
     bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_room, std::uint32_t a_elemSize);  // callee at 0xce09f0
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
+    // Opens a gap for one element in front of a_pos and grows the storage when it is full; false when there is no memory.
+    bool InsertUninitialized(const IAllocatorFunctor& a_functor, void* a_data, std::uint32_t a_capacity, std::uint32_t a_pos, std::uint32_t a_elemSize);  // callee at 0xce0ab0
     // Gives the array room for a number of elements, never less than it holds; false when there is no memory. The
     // solved unit unmapped/support/FreeFunction_ce0c10.h calls it Reserve_ce0c10.
     bool Functionce0c10(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_wanted, std::uint32_t a_elemSize);  // callee at 0xce0c10
@@ -363,6 +367,16 @@ public:
             new (data() + index) T(a_item);
         }
         return index;
+    }
+
+    // Puts a copy of an element in front of the one at a_pos; false when there is no memory.
+    bool Insert(std::uint32_t a_pos, const T& a_item)
+    {
+        const bool inserted = InsertUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), _data, _capacity, a_pos, sizeof(T));
+        if (inserted) {
+            new (data() + a_pos) T(a_item);
+        }
+        return inserted;
     }
 
     // Destroys the elements in order and empties the array; the storage goes back only when asked for.
