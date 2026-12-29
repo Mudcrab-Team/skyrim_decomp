@@ -7,6 +7,7 @@
 // kBlur3, kBlur5, kBlur9, kBlur11, kBlur13, kBlur15, kCopyShader, kCopyShaderDynamicFetchDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kBlur7, kHDRDownSample4, kPass1, kPass2, kPass3, kPass4, kTexture3, kFlagSet, g_dofParams20d7410: from bsshader/ImageSpaceEffectDepthOfField_1550d20.h, labelled there
 // kBlurConstant, kBlurPassCount, kPass5, kPass6, kPass7, kPass8, kPass9, kPass10, a_manager, a_param: GUESS(low)
+// Function152b1b0, Function152b1e0, Function1553df0, Function1554150, Function1554270, Function1554310, GetAt, GetPixelConstantCount, GetVertexConstantCount, ImageSpaceEffectParam, ResizeConstantGroup, SetAt, effectParams, effects, kFirstPass, kInputTexture, kNoFlags, kOutputTexture, kSecondTexture: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>
