@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x754110 PlayerCharacter::DestroyMouseSprings
-// Adapted bodies: none
+// Adapted bodies: bhkWorldWriteLockGuard in the included header follows WorldLock in reconstruction/bshavok/bhkRigidBody.h (MIT), specialized to write mode.
 #include "include/754110/PlayerCharacter_754110.h"
 
 // Releases every grab spring, clears the grabbed reference and tells listeners that the release happened.

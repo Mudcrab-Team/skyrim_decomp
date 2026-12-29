@@ -1,18 +1,24 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sources of the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; guard adaptation named below.
+// Adapted bodies: bhkWorldWriteLockGuard follows WorldLock in reconstruction/bshavok/bhkRigidBody.h (MIT), specialized to write mode.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::DestroyMouseSprings, grabSpring, grabbedObject, grabObjectWeight, grabType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCharacter::DestroyMouseSprings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::grabSpring, PlayerCharacter::grabbedObject, PlayerCharacter::grabObjectWeight, PlayerCharacter::grabType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN OBSERVED; community names, local partial storage views adapted from the listing
 // PlayerCharacter, Character, Actor, TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSHandleRefObject, NiPointer, BSPointerHandle, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator, bhkWorld, hkpRigidBody, hkpAction, hkpWorld, ahkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // PlayerFlags, PlayerCharacter::playerFlags, PlayerFlags::travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, sleeping, greetingPlayer, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, isInThirdPersonMode, target3DDistant, isInCombat, attemptedYieldInCurrentCombat, isLoading, shouldUpdateCrosshair, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, isSprinting, isSungazing, dragonRideTargetLocked, everModded, servingJailTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, AsReference2, BSHandleRefObject::DeleteThis, IncRefCount, DecRefCount, kRefCountMask, refCount, BSPointerHandle::handle, BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles is a plain pointer in this partial view
-// TESGrabReleaseEvent, TESGrabReleaseEvent::ref, grabbed, ScriptEventSourceHolder, ScriptEventSourceHolder::grabReleaseEvent, BSEventNotifyControl, BSAnimationGraphEvent, ProcessEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// bhkMouseSpringAction::SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, DecRefCount, _refCount, hkpAction::world, island, userData, name, hkpRigidBody::world, hkReferencedObject, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::AsReference2, BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, sourceFiles is a plain pointer in this partial view
+// BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, inline bodies reconstructed from the listing
+// BSHandleRefObject::refCount, BSPointerHandle::handle: STANDIN GUESS(low) OBSERVED; local names and storage views adapted from the listing
+// TESGrabReleaseEvent, TESGrabReleaseEvent::ref, TESGrabReleaseEvent::grabbed, ScriptEventSourceHolder, BSEventNotifyControl, BSAnimationGraphEvent, ProcessEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ScriptEventSourceHolder::grabReleaseEvent: STANDIN GUESS(low) OBSERVED; local member name for the event source at 0x580
+// bhkMouseSpringAction::SetReferencedObject, bhkMouseSpringAction::AdjustRefCount, bhkMouseSpringAction::GetWorld1, bhkMouseSpringAction::GetWorld2, bhkMouseSpringAction::MoveToWorld, bhkMouseSpringAction::RemoveFromCurrentWorld, bhkMouseSpringAction::DecRefCount, hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name, hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, partial views
+// bhkMouseSpringAction::_refCount, bhkMouseSpringAction::referencedObject, hkpRigidBody::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN OBSERVED; community names, local storage and raw pointer views adapted from the listing
 // _capacity, _local, _data, data, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Character::UpdateCachedValueData, Character::UpdateMovementSpeed, GetScriptEventSourceHolder, hkpUnaryAction::entity, hkpRigidBody::Activate: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkMouseSpringAction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpMouseSpringAction: STANDIN EXE_RTTI
 // AutoMemContext: from bscore/AutoMemContext.h; BSTEventSource and BSTEventSink: from leaves/BSTEventSource.h and declarations/BSTEventSink.h; labelled there
-// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, isWrite, worldLock, LockForWrite, UnlockForWrite, bhkMouseSpringAction::cinfo: GUESS(low)
+// RemoveTracked, ResolveHandle17ebe0, Clear, Retain, LocalData, Allocator, NiPointer::ptr, PlayerFlags::general, PlayerFlags::movement, kActionMemoryContext, g_invalidHandle219e55c, bhkWorldLock, bhkWorldWriteLockGuard, bhkWorldWriteLockGuard::world, bhkWorldWriteLockGuard::mode, WorldLockMode, kWrite, kReleased, worldLock, LockForWrite, UnlockForWrite, bhkMouseSpringAction::cinfo: GUESS(low); mode names as in the merged bshavok/bhkRigidBody.h
 // Unk_*, Slot-like virtual declarations, unk*, a_*: GUESS(low); only the slots and members this unit uses have signatures
 #pragma once
 
@@ -115,7 +121,8 @@ public:
         }
     }
 
-    // Takes a reference to the other pointer's object.
+    // NOTE: original quirk (R36): the pointer is stored before its reference is counted and once more after that;
+    // matched caller 0x772a90 uses this same copy form.
     NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
     {
         ptr = Retain(a_other.ptr);
@@ -229,7 +236,7 @@ static_assert(offsetof(ScriptEventSourceHolder, grabReleaseEvent) == 0x580, "gra
 
 ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
-// noinline: the pinned image calls the instance at 0x76dd70, compared in leaves/EventSourceSend_02.cpp
+// noinline: matched caller 0x772a90 binds this same TESGrabReleaseEvent SendEvent to 0x76dd70 in its public unit-symbols report; the pinned image makes the same call here
 extern template void BSTEventSource<TESGrabReleaseEvent>::SendEvent(const TESGrabReleaseEvent* a_event);
 
 // The lock of a physics world.
@@ -246,32 +253,38 @@ struct bhkWorld
 };
 static_assert(offsetof(bhkWorld, worldLock) == 0x430, "bhkWorld::worldLock offset");
 
+enum class WorldLockMode : std::uint32_t
+{
+    kWrite = 1,
+    kReleased = 2
+};
+
 // Holds the world write lock for one activation.
 struct bhkWorldWriteLockGuard
 {
     // Acquires the world write lock when one is present.
-    explicit bhkWorldWriteLockGuard(bhkWorld* a_world) : world(a_world), isWrite(1)
+    explicit bhkWorldWriteLockGuard(bhkWorld* a_world) : world(a_world), mode(WorldLockMode::kWrite)
     {
         if (world && world->worldLock) {
             world->worldLock->LockForWrite();
         }
     }
 
-    // Releases the lock and marks the guard released.
+    // Releases the lock and records the released state; original quirk (R36), as in the merged WorldLock guards.
     ~bhkWorldWriteLockGuard()
     {
         if (world) {
             bhkWorldLock* const lock = world->worldLock;
-            if (isWrite == 1 && lock) {
+            if (mode == WorldLockMode::kWrite && lock) {
                 lock->UnlockForWrite();
             }
             world = nullptr;
-            isWrite = 2;
+            mode = WorldLockMode::kReleased;
         }
     }
 
-    bhkWorld*      world;    // 00
-    std::uint32_t  isWrite;  // 08
+    bhkWorld*      world;  // 00
+    WorldLockMode  mode;   // 08
 };
 static_assert(sizeof(bhkWorldWriteLockGuard) == 0x10, "world lock guard size");
 
