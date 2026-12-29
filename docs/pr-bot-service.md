@@ -227,6 +227,11 @@ A PR the bot has finished with and that waits on its author (a conflict, a faile
 finding, a missing self-review) gives its claim back, so the claim cap only counts PRs that need the bot; the log
 says `released N claim(s) on PRs waiting for their author`. The author's next push claims it again.
 
+`SR_CLAIM_LEDGERS=1` makes the bot keep one claim ledger issue per contributor (`tools/claim_ledger.py` states the
+rules) in a pass every five minutes. `SR_CLAIM_SUNSET=<ISO date with zone>` also tells every old `claim:` issue once that
+it closes then, and closes it. Leave both unset until `./sr claim`, `./sr next` and the claim check of the bot read
+ledgers: until then a pull request that links one is held for a missing claim. Set the date at least two days ahead.
+
 Each bot sticky comment also carries a `<!-- pr-state ... -->` footer naming the head, outcome kind and bot
 revision. Before claiming an unassigned PR whose head is new to its local state, a running bot checks the live
 sticky from peer maintainer bots and adopts an already-settled or held status instead of claiming, re-running or
