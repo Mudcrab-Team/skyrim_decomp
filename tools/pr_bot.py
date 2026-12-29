@@ -7404,7 +7404,7 @@ class Bot:
             rows = self.gh_json('api', f'repos/{REPOSITORY}/check-runs/{run["id"]}/annotations')
             line = next((row['message'] for row in rows
                          if row.get('title') == HASH_ERROR_TITLE), '')
-            return leakgrep.censor_line(' '.join(line.split())).replace('`', "'")[:400]
+            return leakgrep.censor_line(leakgrep.censor_line(' '.join(line.split())).replace('`', "'")[:500])
         except (GhFailure, Stop, OSError, ValueError, KeyError, TypeError, AttributeError,
                 subprocess.SubprocessError):
             return ''  # the stop stands without it
@@ -7418,6 +7418,7 @@ class Bot:
         listing = self.gh_json('api', f'repos/{REPOSITORY}/actions/runs/{run_id}/artifacts?per_page=100')
         listed = isinstance(listing, dict) and any(
             a.get('name') == 'hash-result' and not a.get('expired') for a in listing.get('artifacts', []))
+        cause = ''
         for attempt in range(3 if listed else 1):
             shutil.rmtree(target, ignore_errors=True)
             target.mkdir(parents=True, exist_ok=True)
@@ -7430,6 +7431,13 @@ class Bot:
                 lacking = re.search(r'"error": "(toolset [\d.]+ not installed)"', report.read_text())
                 if lacking:
                     raise HostFailure(f'hash job: {lacking[1]}')
+                try:
+                    cause = str(json.loads(report.read_text()).get('error') or '')
+                except (ValueError, AttributeError):
+                    pass
+            if cause:  # the job failed before it wrote a result: its report says why, a retry would not
+                cause = leakgrep.censor_line(' '.join(cause.split())).replace('`', "'")[:500]
+                raise Stop(f'hash check left no result: {leakgrep.censor_line(cause)}')
             if listed and attempt < 2:
                 time.sleep(self.config.get('download_retry_wait', 5))
         if listed:
@@ -10813,7 +10821,7 @@ class Bot:
         read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
         def fallback(why):
-            # `why` goes into the public fault issue: fixed words, function addresses and `refusal_reason` only.
+            # `why` goes into the public fault issue: fixed words, function addresses and `publishable_error` only.
             if refresh:
                 print(f'{stamp()} pr {number}: not landed with its records: {why}', file=sys.stderr, flush=True)
                 state.drop('done')
@@ -10844,8 +10852,12 @@ class Bot:
             return False if prepared else fallback(why)
 
         def refusals(done):
-            return '; '.join(f'record step refused {rva}: {refusal_reason(str(reason).encode()) or "details in the bot log"}'
-                             for rva, reason in sorted(refused_by_record(done.stdout).items())[:3])
+            refused = sorted(refused_by_record(done.stdout).items())
+            for rva, reason in refused:  # `record_failure` keeps only the start of the JSON line that holds these
+                print(f'{stamp()} pr {number}: record step refused {rva} in squash: {safe_line(reason, 1000)}',
+                      file=sys.stderr, flush=True)
+            return '; '.join(f'record step refused {rva}: {self.publishable_error(str(reason).encode())}'
+                             for rva, reason in refused[:3])
 
         task_id = f'pr-bot-{number}-{head[:8]}'
         credits = None
@@ -10896,7 +10908,8 @@ class Bot:
                 if done.returncode:
                     print(f'{stamp()} pr {number}: record step in squash failed: {record_failure(done)}',
                           file=sys.stderr, flush=True)
-                    return abandon(refusals(done) or 'record step failed')
+                    return abandon(refusals(done) or
+                                   f'record step failed: {self.publishable_error(done.stderr, done.stdout)}')
                 if refused_by_record(done.stdout):
                     print(f'{stamp()} pr {number}: record step refused in squash: {record_failure(done)}',
                           file=sys.stderr, flush=True)
@@ -10922,15 +10935,22 @@ class Bot:
                                 f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
                                 f'merged and leaves the tree as it is.', head)
                 self.step(number, head, 'land-push')
-                if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
+                pushed = git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number)
+                if pushed.returncode == 0:
                     return True
+                said = [line.strip() for line in (pushed.stderr or b'').decode(errors='replace').splitlines()
+                        if line.strip()]
+                print(f'{stamp()} pr {number}: push to main refused: {safe_line(" | ".join(said), 1000)}',
+                      file=sys.stderr, flush=True)
                 # Lost the race to another push. The finished commit only moves onto a main whose new files the records
                 # do not depend on (`keeps_records`); after anything else they are built again on the new main.
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
                 if newer == main:
-                    lost = 'the push was refused though main had not moved'
+                    # Every line: git ends on a generic one, and the reason stands above it.
+                    errors = ' | '.join(self.publishable_error(line.encode()) for line in said[:6])
+                    lost = f'the push was refused though main had not moved: {errors}'
                     break
                 lost = 'main moved before each push'
                 if not keeps_records([name for name in moved.split('\0') if name], tree):
@@ -11886,8 +11906,12 @@ def announce_fault(bot, pr, state, fault, held):
         if url and not known:
             also += f'\n- Filed before as {url}'
         named = ', '.join(f'#{n}' for n in held[:CAP_LINE_NUMBERS])
+        # A Stop's signature is cut short and has its numbers removed; the ledger keeps the whole line.
+        said = fault
+        if ledger.startswith(f'{Stop.__name__}: ') and error_signature(Stop(ledger.partition(': ')[2])) == fault:
+            said = ledger
         body = FAULT_ISSUE.format(
-            login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(fault), also=also,
+            login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(said), also=also,
             count=count, code=(bot.code_sha or 'unknown')[:10], held=len(held), named=named,
             more=' and more' if len(held) > CAP_LINE_NUMBERS else '')
         if known:

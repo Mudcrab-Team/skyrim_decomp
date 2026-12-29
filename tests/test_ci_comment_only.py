@@ -250,10 +250,15 @@ class CommentOnlyTests(unittest.TestCase):
         import pr_bot
         self.assertEqual(pr_bot.HASH_ERROR_TITLE, ci.ERROR_TITLE)
         error = json.loads(out.read_text())['error']
-        self.assertIn('ValueError: <work>/source/reconstruction/misc/A.h: #include "B.h" is ambiguous', error)
+        self.assertIn('ValueError: work/source/reconstruction/misc/A.h: #include "B.h" is ambiguous', error)
         self.assertNotIn(digest, error)
         self.assertNotIn('secret', error)
         self.assertIn(f'::error title={ci.ERROR_TITLE}::{error}', output.getvalue())
+
+    def test_a_failed_command_says_why_before_the_command_is_cut(self):
+        boom = subprocess.CalledProcessError(128, ['git'] + ['a-long-argument'] * 60, stderr=b'fatal: bad object')
+        self.assertTrue(ci.error_line(boom).startswith('CalledProcessError: fatal: bad object | '))
+        self.assertEqual(ci.error_line(ValueError('mov eax, 1')), 'ValueError: <asm-mnemonic>')
 
     def commit_files(self, **files):
         for name, text in files.items():
