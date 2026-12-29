@@ -44,6 +44,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& a_contex
 {
     Actor* const actor = a_context.params->actor;
     actor->boolBits &= ~Actor::kShouldRotateToTrack;
+    // The package counts as new only until it has run once.
     if (newPackage) {
         newPackage = false;
     }
