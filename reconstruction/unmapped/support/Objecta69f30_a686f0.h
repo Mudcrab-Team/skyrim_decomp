@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; through the included headers: community headers, 2013 map names, sibling game-code names and bodies, labelled there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; a sibling game-code name, by way of a merged header; through the included headers: community headers, 2013 map names, sibling game-code names and bodies, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -16,7 +16,8 @@
 // InstalledContent: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_platform31e0138, g_installedContentSingleton, a_ids, a_callback, a_path, a_owner, a_result, a_request, a_contents, a_id, a_other, id, record: GUESS(low)
 // RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, whose class is a view of this store with the groups only
-// RemoveAt, FreeBlock, ContentRecords_a686f0, a_index: GUESS(low)
+// RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, labelled there; the body stands in Lambda03d3a8b1_a6bf00.h
+// FreeBlock, ContentRecords_a686f0, a_index: GUESS(low)
 // Function604cb0, BSTArray, BSTArrayHeapAllocator, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
 #pragma once
 

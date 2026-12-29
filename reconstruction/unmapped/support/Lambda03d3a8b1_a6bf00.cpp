@@ -7,7 +7,7 @@
 // CI hash: 0xa6bf00 ??RLambda03d3a8b1@@QEBAXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z
 // missing, key: GUESS(low)
 // a_result, a_contents, owner, ids, store, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
-// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp, and ContentIds_a686f0::RemoveAt, from BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, both through the included header
+// Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp, and ContentIds_a686f0::RemoveAt, from BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h (there after momusdigital/f4_decomp@ac7151ed, CC0-1.0), both through the included header
 #include "Lambda03d3a8b1_a6bf00.h"
 
 // Removes the content that was asked for and is not in the answer: its groups in the store and its record. This is done only when the result
