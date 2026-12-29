@@ -1,10 +1,10 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; repository declarations; the executable's RTTI; the pinned image listing; sibling names through the included header).
+// Source exposure: mixed (the executable's RTTI; the pinned image listing; sibling names through IMovementSetGoal; the sources of the included skyrim_shared/actors/ActorMover_791b50.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the method stands beside ActorMover::Function7918b0 of ActorMover_7918b0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7919f0 ActorMover::Function7919f0
 // CI hash: 0x7919f0 ?Function7919f0@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VRequest3350988@@@@PEA_N@Z
 // Adapted bodies: ActorMover::Function7918b0 of reconstruction/skyrim_shared/actors/ActorMover_7918b0.cpp (the whole method but the step for another request).
-// Labels: in the header of this unit and in ActorMover_7918b0.h.
+// Labels: in the header of this unit.
 #include "ActorMover_7919f0.h"
 
 namespace

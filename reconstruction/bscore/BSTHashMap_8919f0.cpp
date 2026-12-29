@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the sources of the included headers, community headers and sibling game code, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of the included bscore/BSTHashMap_7c7eb0.h and of the headers it includes, labelled there).
 // Code origin: original, written from the pinned image listing; the compared bodies are the templates of the included bscore/BSTHashMap_7c7eb0.h
 // SPDX-License-Identifier: GPL-3.0-or-later (the included header holds bodies under that licence; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

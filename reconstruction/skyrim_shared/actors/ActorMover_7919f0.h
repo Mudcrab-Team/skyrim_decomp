@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; repository declarations; the executable's RTTI; the pinned image listing; sibling names through the class named below).
+// Source exposure: mixed (the executable's RTTI; the pinned image listing; sibling names through IMovementSetGoal; the sources of the included skyrim_shared/actors/ActorMover_791b50.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the method stands beside ActorMover::Function7918b0 of ActorMover_7918b0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_c_f4.cpp:283
 // ActorMover::Function7919f0, g_movementInterfaceKey3350980, a_request: GUESS(low)
 // a_outFlag, current, first, kYes, second, setGoal, target: GUESS(low)
+// CurrentMovementController, Query01, Query03, Query04, QueryInterface, _ptr: from skyrim_shared/actors/ActorMover_791b50.h, labelled there
 #pragma once
 
 #include "ActorMover_791b50.h"
