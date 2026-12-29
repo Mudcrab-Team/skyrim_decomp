@@ -5,6 +5,7 @@
 // 0xd1f460 GASActionBuffer::Execute
 // CI hash: 0xd1f460 ?Execute@GASActionBuffer@@QEAAXPEAVGASEnvironment@@HHPEAVGASValue@@PEBUGASWithStackArray@@W4ExecuteType@1@@Z
 // Adapted bodies: none in this file; in GASActionBuffer_d1f460.h: GPtr::GPtr and GPtr::~GPtr from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:14 and :78, GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:82 to 94, GFxLogBase::~GFxLogBase and GFxLogBase::IsVerboseActionErrors from include/RE/G/GFxLogBase.h:11 and :14 (MIT).
+// GASStorage: GUESS(low)
 #include "GASActionBuffer_d1f460.h"
 
 // Raw storage for one object, aligned for its type.
@@ -69,8 +70,7 @@ void GASActionBuffer::Execute(
 	execCtx.pc = a_startPc;
 	execCtx.stopPc = a_startPc + maxBytes;
 
-	// Storage shared by all handlers, so the frame holds one slot per kind of temporary and not one
-	// per handler. A handler constructs its temporaries here and destroys them before it ends.
+	// Shared temporary storage reused across opcode handlers with placement new and explicit ~T() calls.
 	union
 	{
 		char          charBuf[2];
@@ -91,6 +91,7 @@ void GASActionBuffer::Execute(
 		if (execCtx.withStack.pWithStack != nullptr) {
 			std::size_t wsSize = execCtx.withStack.pWithStack->size;
 			std::size_t trimCount = 0;
+			// NOTE: original quirk; once the top entry expires, Back() stays on the same element so the loop drains the stack.
 			while (trimCount < wsSize) {
 				if (execCtx.pc < execCtx.withStack.pWithStack->Back().GetBlockEndPc()) {
 					break;

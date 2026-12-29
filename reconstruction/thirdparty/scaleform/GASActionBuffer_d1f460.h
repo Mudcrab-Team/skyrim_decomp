@@ -5,7 +5,7 @@
 // GMemoryHeap, GMemoryHeap::Alloc, GMemoryHeap::Free, GNewOverrideBase, GRefCountImplCore, GRefCountNTSImpl, GPtr, GArrayDataBase, GRefCountBaseGC, GASStringManager, GASGlobalContext, GASStringContext, GASObjectInterface, GASObject, GASEnvironment, GASActionBufferData, GFxCharacter, GFxASCharacter, GFxSprite, GFxMovieRoot, GFxLogBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASActionBuffer, GASStringNode, GASStringNode::ReleaseNode, GASValue, GASValue::DropRefs, GASValue::ToBool, GASValue::ToCharacter, GASValue::ToUInt32, GFxActionLogger, GFxActionLogger::LogScriptWarning, GASExecutionContext::EnumerateOpCode: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASActionBuffer::Execute, GASActionBuffer::ExecuteType, GASActionBuffer::ProcessDeclDict, GASActionBuffer::ResolveFrameNumber, GASExecutionContext, GASExecutionContext::WithStackHolder, GASNumberUtil, GASValueGuard, GASFnCall, GASFunctionRef, GASLocalFrame, GASSuperObject, GASPagedStack, GASValue::Add, GASValue::Div, GASValue::Compare, GASValue::IsEqual, GASValue::ConvertToNumber, GASValue::ConvertToStringVersioned, GASValue::StringConcat, GASValue::SetAsObject, GASValue::ToFunction, GASValue::ToInt32, GASValue::ToNumber, GASValue::ToObject, GASValue::ToObjectInterface, GASValue::ToStringImpl, GASValue::ToStringVersioned, GASEnvironment::GetVarParams, GASEnvironment::LogScriptError, GASEnvironment::NeedTermination, GASEnvironment::OperatorNew, GASEnvironment::PrimitiveToTempObject, GASEnvironment::FindOwnerOfMember, GASEnvironment::FindTarget, GASEnvironment::FindTargetByValue, GASEnvironment::FindVariable, GASEnvironment::GetMember, GASEnvironment::GetVariable, GASEnvironment::SetVariable, GASEnvironment::SetLocal, GASEnvironment::FindLocal, GASEnvironment::AddLocal, GASEnvironment::LocalRegisterPtr, GASEnvironment::SetTarget, GASEnvironment::SetInvalidTarget, GASEnvironment::CheckTryBlocks, GASEnvironment::CheckExceptions, GASEnvironment::TryDescr, GASObjectInterface::ToASCharacter, GASObjectInterface::Get__constructor__, GASObjectInterface::IsSuper, GFxActionLogger::IsVerboseActionErrors, GASString, GASString::CompareBuiltIn_CaseInsensitive, GASString::GetCharAt, GASString::GetLength, GRefCountBaseGC::ReleaseInternal, GASStringManager::CreateStringNode, GASExecutionContext::SetTargetOpCode, GASExecutionContext::StartDragOpCode, GASExecutionContext::CastObjectOpCode, GASExecutionContext::ImplementsOpCode, GASExecutionContext::InstanceOfOpCode, GASExecutionContext::ExtendsOpCode, GASExecutionContext::WaitForFrameOpCode, GASExecutionContext::Function2OpCode, GASExecutionContext::Function1OpCode, GASValue::Sub, GASValue::Mul, GASValue::SetInt, GASValue::SetNumber, GASValue::SetString, GASObjectInterface::FindOwner, GASObjectInterface::ToSprite, GFxASCharacter::GetStandardMember, GFxASCharacter::SetStandardMember, GFxASCharacter::CreateCharacterHandle, GFxASCharacter::CloneDisplayObject, GFxASCharacter::RemoveDisplayObject, GFxSprite::ExecuteFrameTags, GFxSprite::GotoLabeledFrame, GFxMovieRoot::ParseLevelName, GASPagedStack::PopPage, GASPagedStack::PushPage, GASPagedStack::Pop, GASPagedStack::Pop3, GASFunctionObject, GASArrayObject, GFxCharacterHandle, GFxAmpProfileFrame, GASPropFlags, GFxFSCommandHandler, GFxStateBag, GASArrayObject::SetElementSafe, GFxFSCommandHandler::Callback: SYMBOLS(tesv-2013-map)
-// g_globalHeap, g_removeClipWarning, g_invalidFuncError, g_fsCommandPrefix, g_emptyText, GASWithStackArray, GFxAmpStats, GASStringSubstring, GASGlobalTrace, GASDeclareArray, NextRandomU32, GASPagedStack::DropTop, GRefCountBaseGC::IncrementCount, GRefCountBaseGC::DecrementCount, GASObjectInterface::ToSuperObject, GASEnvironment::LocalFrameArray, GASEnvironment::PushCatchFrame, GASEnvironment::DeclareCatchVariable, GASEnvironment::TryDescr::HasCatch, GASEnvironment::TryDescr::HasFinally, GASEnvironment::TryDescr::IsCatchInRegister, GASEnvironment::TryDescr::GetTrySize, GASEnvironment::TryDescr::GetCatchSize, GASEnvironment::TryDescr::GetFinallySize, GASEnvironment::TryDescr::GetCatchRegister, GASEnvironment::TryDescr::GetCatchName, GASWithStackEntry, GASString::HasPathChars, GASString::IsNotPath, GASObjectInterface::GetMemberEnv, GFxASCharacter::IsUnloadQueued, GFxASCharacter::GetCharacterHandle, GFxMovieRoot::GetTimerMs, GFxMovieRoot::LoadUrl, GFxMovieRoot::LoadVariables, GFxMovieRoot::StopDrag, GASEnvironment::ClearException, GASEnvironment::TryDescrArray, GFxStateBag::GetFSCommandHandler: GUESS(low)
+// g_globalHeap, g_removeClipWarning, g_invalidFuncError, g_fsCommandPrefix, g_emptyText, GASWithStackArray, GFxAmpStats, GASStringSubstring, GASGlobalTrace, GASDeclareArray, NextRandomU32, GASPagedStack::DropTop, GRefCountBaseGC::IncrementCount, GRefCountBaseGC::DecrementCount, GRefCountBaseGC::HasRefs, GASObjectInterface::ToSuperObject, GASFunctionObject::Invoke, GASActionBufferData::GetBufferPtr, GASExecutionContext::SkipToEnd, GASEnvironment::DeclareLocal, GASEnvironment::LocalFrameArray, GASEnvironment::PushCatchFrame, GASEnvironment::DeclareCatchVariable, GASEnvironment::TryDescr::HasCatch, GASEnvironment::TryDescr::HasFinally, GASEnvironment::TryDescr::IsCatchInRegister, GASEnvironment::TryDescr::GetTrySize, GASEnvironment::TryDescr::GetCatchSize, GASEnvironment::TryDescr::GetFinallySize, GASEnvironment::TryDescr::GetCatchRegister, GASEnvironment::TryDescr::GetCatchName, GASWithStackEntry, GASString::HasPathChars, GASString::IsNotPath, GASObjectInterface::GetMemberEnv, GFxASCharacter::IsUnloadQueued, GFxASCharacter::GetCharacterHandle, GFxMovieRoot::GetTimerMs, GFxMovieRoot::LoadUrl, GFxMovieRoot::LoadVariables, GFxMovieRoot::StopDrag, GASEnvironment::ClearException, GASEnvironment::TryDescrArray, GFxStateBag::GetFSCommandHandler: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -100,19 +100,19 @@ template <class T>
 class GPtr
 {
 public:
-	// Empty pointer; forced inline: one store
-	__forceinline GPtr() : object(nullptr) {}
+	// Initializes an empty smart pointer.
+	GPtr() : object(nullptr) {}
 
-	// Retains a non-null target; forced inline: small ref-count step
-	__forceinline GPtr(T* a_ptr) : object(a_ptr)
+	// Retains a non-null target pointer.
+	GPtr(T* a_ptr) : object(a_ptr)
 	{
 		if (object != nullptr) {
 			object->AddRef();
 		}
 	}
 
-	// Releases the held object; forced inline: small ref-count step
-	__forceinline ~GPtr() { ReleaseObject(); }
+	// Releases any held object on destruction.
+	~GPtr() { ReleaseObject(); }
 
 	// Replaces the held pointer, retaining the new object before releasing the old one.
 	// forced inline: small ref-counted assignment
