@@ -78,7 +78,7 @@ void GASActionBuffer::Execute(
 		std::uint64_t timerMs;
 		double        nargsNum;
 	} scratch;
-	GASStorage<GASValue> valueBufferC;  // wrapped, so the stack-cookie layout keeps it apart from the plain arrays; the match needs that
+	GASStorage<GASValue> valueBufferC;  // aligned raw storage for temporary GASValue
 	alignas(GASString) char stringBufferA[sizeof(GASString)];
 	alignas(16) char valueBufferA[sizeof(GASValue)];
 	alignas(GASString) char stringBufferB[sizeof(GASString)];

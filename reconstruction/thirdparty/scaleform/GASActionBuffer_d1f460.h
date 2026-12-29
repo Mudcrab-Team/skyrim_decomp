@@ -686,7 +686,7 @@ static_assert(offsetof(GASSuperObject, savedProto) == 0x70, "GASSuperObject::sav
 
 // Returns the `super` proxy this interface belongs to; only valid when IsSuper() is true.
 // GASObject lays its interface base right after GRefCountBaseGC, so the object starts one base earlier.
-// A static_cast<GASSuperObject*>(this) means the same, but Execute does not match with it.
+// RULE-EXCEPTION: R4, a plain static_cast<GASSuperObject*>(this) does not reproduce the compiled code of Execute.
 inline GASSuperObject* GASObjectInterface::ToSuperObject()
 {
 	return static_cast<GASSuperObject*>(reinterpret_cast<GRefCountBaseGC*>(this) - 1);
