@@ -16,6 +16,8 @@
 // TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::RemoveItem, TESObjectREFR::GetMagicTarget, TESObjectREFR::Set3D, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::MoveHavok, TESObjectREFR::GetSaveParentCell, TESObjectREFR::IsDead, TESObjectREFR::GetObjectReference, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_queue3DTasks, a_firstPerson, a_forceRec, a_notEssential, a_object, a_mount, ITEM_REMOVE_REASON, kRemove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units bsscript/GameFunctions_34d850.h and skyrim_shared/refs/TESObjectREFR.h
+// TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/refs/TESObjectREFR.h
+// TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // TESObjectREFR::GetShieldObjectSlot: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under Actor
 // TESObjectREFR::AsActor, TESObjectREFR::Function2e7570, TESObjectREFR::VisitWorn5d5af0, a_light, lock90: GUESS(low); as in the merged units TESObjectREFR_2e7310.h, TESObjectREFR_2e7570.h, TESObjectREFR_5d5af0.h and TESObjectREFR_17fcd0.h
 // BGSLocation, BipedAnim, BSTSmartPointer, InventoryChanges, NiAVObject, NiLight, BSLight, TESObjectCELL, TESObjectWEAP, TESRace, HighProcessData, MiddleHighProcessData, CombatController, bhkCharacterController, RefrInteraction, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, ActiveEffect, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
@@ -41,7 +43,10 @@
 // AIProcess::GetCharController, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::unk048, AIProcess::processLevel (all six in ActorProcess here), ActorPackage, ActorPackage::package: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::SetPlantedExplosiveFlag, a_set: GUESS(low); as in the merged units for these addresses
 // ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_commanderHandle, a_commanded: GUESS(low)
+// TESObjectREFR::Function2e4920, TESObjectREFR::Function2e6a40, TESObjectREFR::Function2f3980: GUESS(low); the names of the merged units for these addresses
+// TESObjectREFR::GetOwner, TESObjectREFR::GetLinkedRef, a_keyword, BGSKeyword, ActorPackage::data, ActorPackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk18: GUESS(low)
 // ObjectRefHandlePtr, ReferencePtr: GUESS(low); short names for the shared smart pointer over the two copies of the lookup
 // g_actor31df300, g_player3230778: GUESS(low); as in the merged units skyrim/ai/FleePackage_7ba6b0.h and bsscript/Actor_a02de0.h
 // unk70 to unk200, unk11, unk12, unk14, unk9C, unk0F4, Unk_01 to Unk_127: GUESS(low)
@@ -63,6 +68,8 @@
 
 class ActiveEffect;
 class Actor;
+class ActorPackageData;
+class BGSKeyword;
 class BGSLocation;
 class BSLight;
 class BipedAnim;
@@ -79,6 +86,7 @@ class TESObjectREFR;
 class TESObjectWEAP;
 class TESPackage;
 class TESRace;
+class TESWorldSpace;
 class bhkCharacterController;
 struct ReferencePositionInSpace;
 struct BSAnimationGraphEvent;
@@ -173,8 +181,14 @@ public:
 
     ObjectRefHandle   CreateRefHandle();            // callee at 0x2f60c0
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0; the merged body has a FormType parameter it does not use
+    TESWorldSpace*    GetWorldSpace() const;        // callee at 0x2f3e00
     std::int32_t      GetShieldObjectSlot();        // callee at 0x2e5ba0
     void              Function2e7570(NiLight* a_light);  // callee at 0x2e7570
+    TESForm*          GetOwner() const;             // callee at 0x300440
+    TESObjectREFR*    GetLinkedRef(BGSKeyword* a_keyword);  // callee at 0x302050
+    void              Function2e4920(bool a_set);   // callee at 0x2e4920
+    bool              Function2e6a40() const;       // callee at 0x2e6a40
+    void              Function2f3980();             // callee at 0x2f3980
     void              VisitWorn5d5af0();            // callee at 0x5d5af0, does something for each worn item
     static ReferencePositionInSpace& GetReferencePositionInSpace(const TESObjectREFR& a_ref, ReferencePositionInSpace& a_out);  // callee at 0x2f0b70
 
@@ -243,7 +257,8 @@ struct ActorPackage
 {
     std::uint64_t unk00;     // 00
     TESPackage*   package;   // 08
-    std::uint64_t unk10[4];  // 10
+    ActorPackageData* data;  // 10
+    std::uint64_t unk18[3];  // 18
 };
 static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 

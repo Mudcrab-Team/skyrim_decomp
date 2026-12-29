@@ -5,6 +5,7 @@
 // knots, count, cubic, quadratic, linear, origin, displacement, inversePlanarLengthSquared, position, tangent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Function11da7e0: GUESS(low); the name is our own
 // CurvePath_11da7e0, HermiteSegment_11da7e0, CurveKnot_11da7e0, CurveTest_11da7e0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
+// Function11b6510, a_time, a_result: GUESS(low); as in the merged unmapped/support/Obj11b5370_11b5370.h, which declares the same function on its own view of the curve piece
 // NiPoint3: from unmapped/support/NiPoint3_11ec460.h, labelled there
 // g_pointOrigin331c458, g_unsetPoint20ced88: from unmapped/support/Bounds_11ec460.h, labelled there
 // Function190410, Function11daaf0, kStopDistance_11da7e0, kSearchSteps_11da7e0, unk0C, unk44, unk00, unk98: GUESS(low); the two globals keep the names project headers use, the others are chosen here
@@ -25,6 +26,9 @@ struct HermiteSegment_11da7e0
         : cubic(g_pointOrigin331c458), quadratic(g_pointOrigin331c458), linear(g_pointOrigin331c458), origin(g_pointOrigin331c458),
           displacement(g_pointOrigin331c458), inversePlanarLengthSquared(FLT_MAX)
     {}
+
+    // Gives the point of the piece at a parameter.
+    void Function11b6510(float a_time, NiPoint3& a_result) const;  // external: 0x11b6510
 
     NiPoint3 cubic;                       // 00
     NiPoint3 quadratic;                   // 0C
