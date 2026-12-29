@@ -8,12 +8,13 @@
       "tried": [
         "modeled the objective array with null begin and end accessors",
         "read the current objective through its owning quest",
-        "used byte-width movement mask comparisons",
-        "tested a shared load flag and a typed resolved-reference local"
+        "tested and reverted byte-width movement casts because independent type evidence was missing",
+        "tested a shared load flag and a typed resolved-reference local",
+        "used a plain conditional store for the final flag"
       ],
       "still_differs": "The remaining source-level cause has not been isolated",
       "suspected_cause": "Unknown; the current evidence does not establish a causal explanation",
-      "best_distance": 42.75,
+      "best_distance": 45.75,
       "model": "mistral-5-0-flash",
       "harness": "sr",
       "lane": "contributor",

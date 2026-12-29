@@ -1,4 +1,4 @@
-// Near miss: 42.75 alignment distance | other
+// Near miss: 45.75 alignment distance | other
 // Source exposure: mixed (community declarations; the pinned image listing; accepted project units used as references).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -64,9 +64,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a_buf)
         }
     }
 
-    const std::uint32_t flags = movementFlagsCC;
-    if (static_cast<std::uint8_t>(flags & 0xE0) == 0x40 ||
-        static_cast<std::int8_t>(flags & 0xE0) == -0x60) {
+    if ((movementFlagsCC & 0xE0) == 0x40 || (movementFlagsCC & 0xE0) == 0xA0) {
         speedA28 = g_float20B7320;
     }
 
@@ -104,7 +102,9 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a_buf)
         TESForm* const form = Function154440(0x16A);
         if (form) {
             const int result = form->Function320140(g_actor3230778->Function2F3E00());
-            g_byte3244A83 = result >= 0 ? 1 : g_byte3244A83;
+            if (result >= 0) {
+                g_byte3244A83 = 1;
+            }
         }
     }
 }

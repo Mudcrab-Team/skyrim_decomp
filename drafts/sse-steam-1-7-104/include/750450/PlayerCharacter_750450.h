@@ -4,10 +4,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter::FinishLoadGame, Character::FinishLoadGame, TESObjectREFR::FinishLoadGame, TESForm::FinishLoadGame, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inherited name and prototype
 // Character, Actor, TESObjectREFR, TESForm, BaseFormComponent, BSHandleRefObject, NiPointer, BSPointerHandle, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial target-bound views
+// AIProcess, TESWorldSpace, TESObjectCELL, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial target-bound views
+// LoadObject, ExtraBase38, HandleNode, Global31A5478, Global3223E18: STANDIN GUESS(low) OBSERVED; local partial views
+// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
+// LoadObject::DecRefCount, ExtraBase38::GetLoadObject, NiPointer::ptr, BSTSmartPointer::ptr, refCount: STANDIN GUESS(low) OBSERVED; local names and partial views
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names and offsets corroborated by accepted public declarations
 // PlayerCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) OBSERVED; partial layout, size 0xBF0
 // Function*, Unk_*, TestBit, ResolveHandle17EBE0, GetSmartPointer17ED00, SetBlendCollisionFieldVisitor: GUESS(low) STANDIN OBSERVED; local names for observed calls and slots
-// scaleWord98, movementFlagsCC, currentProcessF8, objectives590, speedA28, grabbedObject8D8, value8E0, grabTypeB04, flagsBE8, flagsBEB, flags40, type50, flagB0: GUESS(low) OBSERVED; accessed members at listing offsets
-// ObjectiveArray750450: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound BSTArray view
+// scaleWord98, movementFlagsCC, currentProcessF8, objectives590, speedA28, grabbedObject8D8, value8E0, grabTypeB04, flagsBE8, flagsBEB, flags40, type50, flagB0, ownerCell60, extra38, field28, fieldB8, fieldD0, flags340, next48, handle68: GUESS(low) OBSERVED; accessed members at listing offsets
+// ObjectiveArray750450, empty, begin, end: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound BSTArray view and accessor names
+// ObjectiveArray750450::entries, capacity, count: GUESS(low) OBSERVED; local storage names at listing offsets
 // TESQuest, BGSQuestObjective, BGSInstancedQuestObjective, ownerQuest, objective, instanceID, OwningQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; partial target-bound views
 // currentId50, BGSInstancedQuestObjective::RefreshState: GUESS(low) OBSERVED; local names for observed data and the callee
 // g_*: GUESS(low) OBSERVED; data addresses are recorded in the declarations
@@ -101,8 +107,16 @@ public:
 
     int Function320140(TESWorldSpace* a_world);
 
-    std::uint8_t unknown08[0x18];  // 08
+    void* sourceFiles;              // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t formType;          // 1A
+    std::uint8_t unk1B;             // 1B
+    std::uint32_t unk1C;            // 1C
 };
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm form ID offset");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm form type offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSHandleRefObject
@@ -111,6 +125,7 @@ public:
     virtual ~BSHandleRefObject();  // 00
     virtual void DeleteThis();     // 01
 
+    // Drops one reference and deletes the object after the last one.
     void DecRefCount()
     {
         // Atomic: the reference count is shared across threads.
@@ -128,7 +143,9 @@ template <class T>
 class NiPointer
 {
 public:
+    // Starts with no referenced object.
     NiPointer() : ptr(nullptr) {}
+    // Releases the referenced object when one is held.
     ~NiPointer()
     {
         if (ptr) {
@@ -136,8 +153,11 @@ public:
         }
     }
 
+    // Returns the referenced object.
     T* get() const { return ptr; }
+    // Accesses a member of the referenced object.
     T* operator->() const { return ptr; }
+    // Tests whether an object is referenced.
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
@@ -156,6 +176,7 @@ class LoadObject
 public:
     virtual ~LoadObject();  // 00
 
+    // Releases one load-object reference and deletes it after the last one.
     void DecRefCount()
     {
         // Atomic: the reference count is shared across threads.
@@ -177,7 +198,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Starts with no owned object.
     BSTSmartPointer() : ptr(nullptr) {}
+    // Releases the owned object when one is held.
     ~BSTSmartPointer()
     {
         if (ptr) {
@@ -185,6 +208,7 @@ public:
         }
     }
 
+    // Accesses a member of the owned object.
     T* operator->() const { return ptr; }
 
 private:
@@ -377,6 +401,7 @@ public:
 
 struct BGSInstancedQuestObjective
 {
+    // Returns the quest that owns this objective instance.
     TESQuest* OwningQuest() const { return objective->ownerQuest; }
     void RefreshState();  // callee at 0x391bd0
 
@@ -389,8 +414,11 @@ static_assert(offsetof(BGSInstancedQuestObjective, instanceID) == 0x08, "objecti
 
 struct ObjectiveArray750450
 {
+    // Tests whether the array has no entries.
     bool empty() const { return count == 0; }
+    // Returns the first entry, or null for an empty array.
     BGSInstancedQuestObjective* begin() { return empty() ? nullptr : entries; }
+    // Returns the end sentinel, or null for an empty array.
     BGSInstancedQuestObjective* end() { return empty() ? nullptr : entries + count; }
 
     BGSInstancedQuestObjective* entries;  // 00
@@ -602,6 +630,7 @@ extern float g_float20B7164;              // data at 0x20b7164
 extern const float g_float20B7320;        // data at 0x20b7320
 extern std::uint8_t g_byte3244A83;       // data at 0x3244a83
 
+// Tests whether one bit is set in a flag word.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
