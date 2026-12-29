@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, FreeFunction_a23d20.h, FreeFunction_a24ad0.h, FreeFunction_a25500.h, FreeFunction_a25590.h, FreeFunction_a25070.h, Obja24de0.h, FreeFunction_a250e0.h, FreeFunction_a25100.h, FreeFunction_a251d0.h, FreeFunction_a251f0.h, FreeFunction_a25210.h, FreeFunction_a25230.h, FreeFunction_a25250.h, FreeFunction_a25270.h, FreeFunction_a252a0.h, FreeFunction_a252c0.h, FreeFunction_a255f0.h, FreeFunction_a2ad40.h, FreeFunction_a2ad70.h, FreeFunction_a2adb0.h: labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: RegisterGameNatives is written from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; adapted from this project's files: the static dispatchers of NativeFunction0 (bsscript/NativeFunction0_a21930.cpp and bsscript/NativeFunction0_a2b320.h), LocalNoneVariable (bsscript/NativeFunction2_a62090.h), Functiona252a0 (unmapped/wrappers/FreeFunction_a252a0.cpp) and Functiona252c0 (unmapped/wrappers/FreeFunction_a252c0.cpp).
+// Code origin: RegisterGameNatives is written from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; adapted from this project's files: the static dispatchers of NativeFunction0 (bsscript/NativeFunction0_a2b320.h), Functiona252a0 (unmapped/wrappers/FreeFunction_a252a0.cpp) and Functiona252c0 (unmapped/wrappers/FreeFunction_a252c0.cpp).
 // 0xa25a70 RegisterGameNatives
 // CI hash: 0xa25a70 ?RegisterGameNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
-// Adapted bodies: the static dispatchers of NativeFunction0, LocalNoneVariable, Functiona252a0 and Functiona252c0 in FreeFunction_a25a70.h, from the files named above; RegisterGameNatives is not adapted.
+// Adapted bodies: the static dispatchers of NativeFunction0, Functiona252a0 and Functiona252c0 in FreeFunction_a25a70.h, from the files named above; RegisterGameNatives is not adapted.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a25a70.h"
 
