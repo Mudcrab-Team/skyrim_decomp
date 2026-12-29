@@ -5,8 +5,8 @@
 // bhkRagdollTemplateData, hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration, which the .cpp calls
 // CloneConstraintData: GUESS(low); as in the merged bshavok/hkConstraintCinfo.h
-// ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN EXE_RTTI; BSTArrayHeapAllocator, BSTArrayBase and BSTArray in the image; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
-// ObjectReference_109cec0: STANDIN EXE_RTTI; NiPointer in the image; the merged NiPointer behind bhkRigidBody.h copies in another way
+// ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN GUESS(low); they stand for the BSTArrayHeapAllocator, the BSTArrayBase and the BSTArray of the game; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
+// ObjectReference_109cec0: STANDIN GUESS(low); it stands for the NiPointer of the game; the merged NiPointer behind bhkRigidBody.h copies in another way
 // AddUninitialized, QBuffer, QAllocSize, Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h

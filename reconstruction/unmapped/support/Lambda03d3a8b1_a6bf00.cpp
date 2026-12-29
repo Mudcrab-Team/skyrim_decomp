@@ -15,6 +15,7 @@
 void Lambda03d3a8b1::operator()(BSPlatform::BNetResult a_result, std::uint64_t, const BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>& a_contents) const
 {
     if (a_result == 0) {
+        // A list of its own, because what the answer holds is taken out of it.
         ContentIds_a686f0 missing;
         for (std::uint32_t i = 0; i < ids.QSize(); ++i) {
             missing.Add(ids.QItems()[i]);
