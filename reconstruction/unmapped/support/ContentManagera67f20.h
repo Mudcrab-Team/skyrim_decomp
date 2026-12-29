@@ -32,7 +32,7 @@ public:
     const char* Functiona6d280(Capture584b00 a_id);  // callee at 0xa6d280
 
     // The record with this id, or null.
-    FileSortRecord* Functiona6ff20(ContentIda6f1c0 a_id);  // callee at 0xa6ff20; the merged unmapped/support/FreeFunction_a6ff20.h has it as a free function
+    FileSortRecord* Functiona6ff20(ContentIda6f1c0 a_id);  // callee at 0xa6ff20; its own unit, unmapped/support/FreeFunction_a6ff20.cpp, takes the store as the first argument
     bool            Functiona6f1c0(const char* a_id, Json::Value& a_value);  // compared: 0xa6f1c0
 
     std::uint64_t unk000;  // 000

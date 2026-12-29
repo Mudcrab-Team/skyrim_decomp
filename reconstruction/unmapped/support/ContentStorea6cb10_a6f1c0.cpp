@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included bscore/BSFixedString_eb1040.h, bscore/BSStringT_10d660.h, bscore/BSUserContent_584ba0.h, bscore/ContentArray5b5ff0.h, bscore/MemoryManager.h, unmapped/support/ContentManagera67f20.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h, unmapped/support/FreeFunction_a6e0b0.h and unmapped/support/Value.h, JsonCpp, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers)
 // Code origin: written from the pinned image listing, except the bodies of the header that are listed under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xa6f1c0 Functiona6f1c0
+// 0xa6f1c0 ContentStorea6cb10::Functiona6f1c0
 // CI hash: 0xa6f1c0 ?Functiona6f1c0@ContentStorea6cb10@@QEAA_NPEBDAEAVValue@Json@@@Z
 // changed, value, version, title, i, fileName, added, record: GUESS(low)
 // Adapted bodies: in the header, BSStringT::Set, AllocateBlocka6f1c0, ClampLengtha6f1c0 and FreeBlocka6f1c0, after the merged bscore/BSStringT_10d710.h, with its two bounded copies as calls; Texta6f1c0::~Texta6f1c0, after the merged unmapped/support/Request610c00_610c00.h; Functiona6e0b0, after the merged unmapped/support/FreeFunction_a6e0b0.cpp
@@ -14,6 +14,7 @@ bool ContentStorea6cb10::Functiona6f1c0(const char* a_id, Json::Value& a_value)
 {
     bool changed = false;
     if (!a_value.isNull()) {
+        // NOTE: original looks each entry up twice: once for the test, and again for the value when the test has passed.
         Json::Value value = a_value[g_version19b3de0];
         // literal: OBSERVED; copied inline: its length and its characters are used directly; an extern array in its place was tried and does not match
         Texta6f1c0 version("0");
@@ -78,7 +79,8 @@ bool ContentStorea6cb10::Functiona6f1c0(const char* a_id, Json::Value& a_value)
         } else {
             record->number = number;
             record->name = title;
-            Function581c10(files, record->files);
+            // NOTE: original does not use the result of this call.
+            files.CopyTo(record->files);
             record->size = size;
             record->time = time;
             record->isAchievementSafe = isAchievementSafe;
