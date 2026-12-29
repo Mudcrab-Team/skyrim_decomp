@@ -8,7 +8,7 @@
 // SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there
 // SetFriction, SetRestitution, SetSurface, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
 // a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object, a_template: GUESS(low)
-// havokBody, collidable, world, copy, context, collision, body, surface, shape, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
+// havokBody, collidable, world, copy, context, collision, body, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
 // AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
 #include "bhkRagdollTemplateData_109cec0.h"
