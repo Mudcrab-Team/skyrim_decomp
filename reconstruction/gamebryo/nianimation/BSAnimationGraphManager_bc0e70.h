@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Labels: in BSAnimationGraphManager_bc0fc0.h.
+// a_arg1, a_channels, added, bound, channels: GUESS(low)
+// BSAnimationGraphManager, boundChannels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "BSAnimationGraphManager_bc0fc0.h"

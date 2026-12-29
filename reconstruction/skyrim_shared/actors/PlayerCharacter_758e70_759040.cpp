@@ -1,13 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community declarations; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; through the included PlayerCharacter_758e70.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the steps are those of PlayerCharacter_758e70::SetCrimeGoldValue in PlayerCharacter_758e70.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Labels: in the header of this unit.
-#include "PlayerCharacter_759040.h"
+// Recipe: reconstruction/recipes/
 // 0x759040 PlayerCharacter_758e70::ModCrimeGoldValue
 // CI hash: 0x759040 ?ModCrimeGoldValue@PlayerCharacter_758e70@@QEAAXPEAVTESFaction@@_NH@Z
 // Adapted bodies: PlayerCharacter_758e70::ModCrimeGoldValue after PlayerCharacter_758e70::SetCrimeGoldValue of the merged PlayerCharacter_758e70.cpp (MIT)
-// ModCrimeGoldValue, PlayerCharacter_758e70, CrimeGoldStruct, violentCur, nonViolentCur, violentInfamy, nonViolentInfamy, crimeGoldMap, Find, SetAt, SendCrimeGoldEvent: from PlayerCharacter_758e70.h, labelled there
-// AddBounty, a_current, a_infamy, a_amount, sum, a_faction, a_violent, crimeGold, earlierGold: GUESS(low)
+// Labels: in the header of this unit.
+#include "PlayerCharacter_758e70_759040.h"
 
 namespace
 {

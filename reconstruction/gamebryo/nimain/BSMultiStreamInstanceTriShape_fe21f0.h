@@ -5,6 +5,7 @@
 // BSMultiStreamInstanceTriShape, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount, type, kMultiStreamInstanceType, CopyMembers: from BSMultiStreamInstanceTriShape_fe2380.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // kCloneContext, clone, context, a_cloning: GUESS(low)
+// NiCloningProcess: from gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.h, labelled there
 #pragma once
 
 #include "BSMultiStreamInstanceTriShape_fe2380.h"
