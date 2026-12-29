@@ -322,15 +322,20 @@ def config_path(ctx):
     return ctx.private / 'config.json'
 
 
+def read_config(path):
+    # Windows can refuse an open that lands during another process's replacement.
+    return json.loads(flow_state.retry_shared(path.read_text))
+
+
 def load_config(ctx):
     try:
-        return json.loads(config_path(ctx).read_text())
+        return read_config(config_path(ctx))
     except (OSError, ValueError):
         pass
     # A worktree with a .local of its own but no config reads the main checkout's.
     for base in main_local_fallback(ctx):
         try:
-            return json.loads((base / 'contrib' / 'config.json').read_text())
+            return read_config(base / 'contrib' / 'config.json')
         except (OSError, ValueError):
             continue
     return {}
