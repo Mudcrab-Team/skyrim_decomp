@@ -7,7 +7,7 @@
 // SortByFile_a73e60: from std/FileSortRecord_a73e60.h, labelled there
 // QSize, QItems, entry: from bscore/BSTArray_ce0a20.h and bscore/BSFixedString_eb1040.h, labelled there
 // Accepts_60ba90, a_file, file, i: GUESS(low); the merged unit of 0x60ba90 declares that function as Obj60ba90::Function60ba90, a static member that takes a pointer to its own class; the merged unit of 0xa6e040 called it with a text, as here
-// Adapted bodies: FileSortRecord::operator= follows Functiona6de20 and FileSortRecord::GetFile follows Functiona6e040 of the two merged units that this unit replaces (CC0-1.0); in the included headers, the copy constructor of BSTArray for FileNamea6f1c0 follows the one of the merged bscore/BSTArray_ce0a20.h, and that header has BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems after ConstructDefaultItems from src/BSCore/BSTArray.h:427 of the same.
+// Adapted bodies: FileSortRecord::operator= follows Functiona6de20 and FileSortRecord::GetFile follows Functiona6e040 of the two merged units that this unit replaces (CC0-1.0); the included bscore/BSTArray_ce0a20.h has BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems after ConstructDefaultItems from src/BSCore/BSTArray.h:427 of the same.
 #pragma once
 
 #include "../unmapped/support/FileSortRecord_a6f1c0.h"

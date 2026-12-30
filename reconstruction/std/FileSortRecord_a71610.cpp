@@ -16,7 +16,7 @@
 // 0xa6e040 FileSortRecord::GetFile
 // CI hash: 0xa6e040 ?GetFile@FileSortRecord@@QEBAPEBDXZ
 // Labels: in the headers.
-// Adapted bodies: FileSortRecord::operator= follows Functiona6de20 and FileSortRecord::GetFile follows Functiona6e040 of the two merged units that this unit replaces (CC0-1.0); in the included headers, the copy constructor of BSTArray for FileNamea6f1c0 follows the one of the merged bscore/BSTArray_ce0a20.h, and that header has BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems after ConstructDefaultItems from src/BSCore/BSTArray.h:427 of the same.
+// Adapted bodies: FileSortRecord::operator= follows Functiona6de20 and FileSortRecord::GetFile follows Functiona6e040 of the two merged units that this unit replaces (CC0-1.0); the included bscore/BSTArray_ce0a20.h has BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems after ConstructDefaultItems from src/BSCore/BSTArray.h:427 of the same.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FileSortRecord_a71610.h"
 
