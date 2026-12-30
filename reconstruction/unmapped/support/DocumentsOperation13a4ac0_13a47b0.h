@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the constructor, from that of DocumentsOperation13a4ac0 at 0x13a4ac0 (unmapped/support/DocumentsOperation13a4ac0_13a4ac0.cpp, this project, CC0-1.0).
 // Source14242a0: GUESS(low) STANDIN; the merged QueryRequest14242a0.h has only the name; Derived_1303b60 is a merged view of it
-// DocumentsRequest14242a0: GUESS(low) STANDIN; the merged QueryRequest14242a0 (QueryRequest14242a0.h) is a view of the same request on the bases of bssystem/WebRequest_1353b50.h
+// DocumentsRequest14242a0: GUESS(low) STANDIN; the merged QueryRequest14242a0 (QueryRequest14242a0.h) is a view of the same request on the bases of bssystem/WebRequest_1353b50.h, which cannot be included together with Callback.h: each has a constant kInvalidRequest of its own
 // DestroyDocumentsHandler_13a5c00, Object1303b60, unk08, unk18, a_ref, a_source, a_second, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler: GUESS(low) STANDIN
-// DocumentsOperation13a4ac0, DocumentsCallback, DocumentsHandler, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, Response13b0ab0, ServiceRequest, Referent13190e0, InlineText14242a0, Unk_03, Unk_04: from unmapped/support/DocumentsOperation13a4ac0_13a4ac0.h, labelled there
+// DocumentsOperation13a4ac0, DocumentsCallback, DocumentsHandler, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, Response13b0ab0, ServiceRequest, Referent13190e0, InlineText14242a0, Unk_03, Unk_04, queues, callback, progress, unk164, isStopped, pending, params, requestId, GetId, Slot00, HandleReply_13a59a0, MakeRequestJob_13e55a0, MakeUnique, CallbackQueues, bnet::UniquePtr, Base, Function, ICopyableCallable, Params: from unmapped/support/DocumentsOperation13a4ac0_13a4ac0.h and the headers it includes, labelled there
 // InstanceCounted, Counted33513f0: from unmapped/support/InstanceCounted.h and unmapped/support/Counted33513f0.h, labelled there
 #pragma once
 
@@ -18,7 +18,6 @@
 struct Object1303b60;
 
 // What the request reads its two numbers from: a counted object with the shared object it was made from and a second one.
-// The merged QueryRequest14242a0.h only declares the name.
 class Source14242a0 : public InstanceCounted<Counted33513f0>
 {
 public:
@@ -28,8 +27,7 @@ public:
     std::shared_ptr<Object1303b60>   unk18;  // 18
 };
 
-// The other request that the operation can send. The merged QueryRequest14242a0.h has its constructor for a class on the bases of
-// bssystem/WebRequest_1353b50.h, which cannot be included together with Callback.h: each has a constant kInvalidRequest of its own.
+// The other request that the operation can send. The label line says why it is declared here.
 class DocumentsRequest14242a0 : public ServiceRequest<Response13b0ab0>
 {
 public:
