@@ -82,9 +82,9 @@ struct GraphManagerPtr_734b90
 class IAnimationGraphManagerHolder_734b90
 {
 public:
-    // Fills the first virtual slot. Not compared here.
+    // Keeps the first virtual slot in place. Not compared here.
     virtual void Unk00();
-    // Fills the second virtual slot. Not compared here.
+    // Keeps the second virtual slot in place. Not compared here.
     virtual void Unk01();
     // Hands the manager of the holder out and returns whether there is one.
     virtual bool GetAnimationGraphManagerImpl(GraphManagerPtr_734b90& a_out) const;

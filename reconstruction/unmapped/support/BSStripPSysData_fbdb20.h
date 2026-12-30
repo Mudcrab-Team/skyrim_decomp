@@ -21,22 +21,12 @@
 // Partial view of NiPoint3: x, y and z.
 struct NiPoint3_fbdb20
 {
-    // Leaves the numbers unset.
-    NiPoint3_fbdb20()
-    {}
     // Builds a point from three numbers.
     NiPoint3_fbdb20(float fX, float fY, float fZ)
     {
         x = fX;
         y = fY;
         z = fZ;
-    }
-    // Copies the three numbers.
-    NiPoint3_fbdb20(const NiPoint3_fbdb20& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
     }
     // Copies the three numbers from the other point.
     NiPoint3_fbdb20& operator=(const NiPoint3_fbdb20& pt)
