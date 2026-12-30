@@ -7,11 +7,11 @@
 // LegData, legs, solver, unk00, unk10, unk20, setUpLegs, a_context, a_skeleton: GUESS(low)
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // g_footIkInterface: GUESS(low); the name in the merged unit named below
-// GetScale, Slot01, GetInterfaceScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
+// GetScale, Slot01, GetInterfaceScale, interfaceScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
 // hkbFootIkDriverInfo and its members, hkaSkeleton, hkVector4, hkArray, hkBool, hkReferencedObject: from the included header, labelled there
 // hkaFootPlacementIkSolver: EXE_RTTI STANDIN; as in bshavok/hkaFootPlacementIkSolver_a9dd40.h
 // hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
-// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, keepSourceFootEndAboveGround: GUESS(low); named after the values that are copied into them
+// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, unk74: GUESS(low); named after the values that are copied into them
 // hkaFootPlacementIkSolver::setup, a_setup, unk90, unkA0, unkB0, unkB4, unkC0, unkD0, unkE0: GUESS(low); offsets from the listing
 #pragma once
 
@@ -50,7 +50,7 @@ public:
         float              cosineMinKneeAngle;            // 68
         float              raycastDistanceUp;             // 6C
         float              raycastDistanceDown;           // 70
-        hkBool             keepSourceFootEndAboveGround;  // 74
+        hkBool             unk74;                         // 74
     };
 
     explicit hkaFootPlacementIkSolver(const Setup& a_setup);
@@ -109,6 +109,19 @@ public:
     virtual float GetScale() const;          // 02
 };
 extern BGSFootIkRaycastInterfaceDB* g_footIkInterface;  // 0x325bb88
+
+// The factor that the game asks for on top of the scale of the character; one without an interface.
+inline float GetInterfaceScale()
+{
+    float interfaceScale = 1.0f;
+    if (g_footIkInterface) {
+        interfaceScale = g_footIkInterface->GetScale();
+    }
+    return interfaceScale;
+}
+
+// What a foot placement is given in degrees, the solver takes as a cosine.
+constexpr float kRadiansPerDegree = 0.017453292f;
 
 class hkbFootIkDriver : public hkReferencedObject
 {

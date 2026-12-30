@@ -9,21 +9,9 @@
 #include <intrin.h>
 #include <math.h>
 
-// The factor that the game asks for on top of the scale of the character; one without an interface.
-inline float GetInterfaceScale()
-{
-    float interfaceScale = 1.0f;
-    if (g_footIkInterface) {
-        interfaceScale = g_footIkInterface->GetScale();
-    }
-    return interfaceScale;
-}
-
 // Makes one foot placement solver for every leg of the description whose bones are all set.
 void hkbFootIkDriver::setUpLegs(const hkbContext& a_context, const hkaSkeleton* a_skeleton)
 {
-    constexpr float kRadiansPerDegree = 0.017453292f;
-
     float scale = a_context.character->worldFromModel->scale.quad.m128_f32[0];
     scale *= GetInterfaceScale();
     const hkbFootIkDriverInfo* info = a_context.character->setup->data->footIkDriverInfo;
@@ -52,7 +40,7 @@ void hkbFootIkDriver::setUpLegs(const hkbContext& a_context, const hkaSkeleton* 
             setup.cosineMinKneeAngle = cosf(infoLegs[i].minKneeAngleDegrees * kRadiansPerDegree);
             setup.raycastDistanceUp = scale * info->raycastDistanceUp;
             setup.raycastDistanceDown = scale * info->raycastDistanceDown;
-            setup.keepSourceFootEndAboveGround = static_cast<bool>(info->keepSourceFootEndAboveGround);  // hkBool is set from a plain bool
+            setup.unk74 = static_cast<bool>(info->unk40);  // hkBool is set from a plain bool
 
             legs[i].solver = new hkaFootPlacementIkSolver(setup);
             legs[i].unk00.quad = _mm_setzero_ps();  // all four lanes are zero
