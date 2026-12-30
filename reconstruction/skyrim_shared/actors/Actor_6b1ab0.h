@@ -17,7 +17,8 @@
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// Actor::Function6b13d0: GUESS(low); BShkbAnimationGraph::GetGraphVariableBool, a_variableName, a_out: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::Function6b13d0: GUESS(low)
+// BShkbAnimationGraph::GetGraphVariableBool, a_variableName, a_out: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
