@@ -66,6 +66,6 @@ class MovementArbitrationVectorAdd
 {
 public:
     virtual void Unk_00();  // 00
-    // Adds up the weighted movements and writes the angles and speed of the sum; when the sum equals those three values, hands over to the other function.
+    // Adds up the weighted movements and writes the angles and speed of the sum; when the sum equals the values in g_unk331c458 to g_unk331c460, hands over to the other function.
     virtual bool Arbitrate(WeightedModifierVisitor_12509b0& aVisitor, MovementVector_12509b0& aRetValue);  // 01
 };

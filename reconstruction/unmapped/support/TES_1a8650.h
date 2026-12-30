@@ -4,7 +4,7 @@
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// _InterlockedIncrement, _InterlockedDecrement: the compiler's own intrinsics
+// _InterlockedIncrement, _InterlockedDecrement: declared in the included header intrin.h
 // BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); the origin check reports a similar sibling body for each, not opened; nothing was adapted from it
 // unk55, unk000, unk170, object, old, held, get, size, block, count, i, kBloodEffectsMemoryContext, kBloodEffectsPriority, kTexturePathSize, kLocalStorage, parent, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
 // BSTask, IOTask, QueuedFile, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSAutoQueuedResourceCollection, BSResource, BSResource::EntryDB, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, BSModelDB, BSModelDB::DBTraits, BSModelDB::QueuedHandles, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
@@ -337,7 +337,7 @@ public:
 
     // Clears the output texture, then loads the named texture into it unless the load fails.
     // inline: the compared PreloadBloodEffects contains it; the separate copy, at 0x1a44d0, is compared by the
-    // merged bsmain/TES_1a4170.cpp. arg3 is not read.
+    // merged unit in bsmain. arg3 is not read.
     void CreateTextureImage(const char* path, NiPointer<NiSourceTexture>& texture, bool arg3, bool noCache)
     {
         texture = static_cast<NiSourceTexture*>(nullptr);
