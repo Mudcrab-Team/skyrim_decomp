@@ -6,8 +6,7 @@
 // GRefCountImpl, GRefCountImpl::Release: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, declared again because the merged thirdparty/scaleform/GRefCountImplCore.h, which has it, defines GMemoryHeap and GPtr again
 // SharedStateddcc60: GUESS(low) STANDIN; a view of GASGlobalContext with the flag that follows its members, as the merged unmapped/support/FreeFunction_db0e10.h has one
 // GetServerString_ddc6a0, EqualsIgnoringCase, HasState, IsCaseSensitive, kLastCaseInsensitive, GetMovieViewport, states, state, viewport, a_context, a_left, a_right, unk08, extensions: GUESS(low)
-// GASCapabilitiesCtorFunction, GetMemberRaw, a_env, a_name, a_value: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, labelled there
-// g_text1a397fc, g_text1a39958, g_text1a39970, g_text1a39988: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h, labelled there
+// GASCapabilitiesCtorFunction, GetMemberRaw, a_env, a_name, a_value, g_text1a397fc, g_text1a39958, g_text1a39970, g_text1a39988: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h and thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h, labelled there
 // GASString, GASValue, GASObject, GASStringContext, GASGlobalContext, node, text, lowercase, version, globalContext, stringManager, Intern, ResolveLowercase_d0aa20: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
 // GASEnvironment, GetMovieRoot_d27d70, stringContext: from thirdparty/scaleform/ImeListenerCall_dd1d80.h, labelled there
 // GFxMovieView, GViewport, bufferWidth, bufferHeight, GetViewport, GetControllerCount: from bsscaleform/GFxMovieView_907130.h, labelled there
