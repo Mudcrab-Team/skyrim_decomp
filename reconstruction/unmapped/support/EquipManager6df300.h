@@ -21,7 +21,7 @@
 #include "skyrim_shared/forms/BGSEquipSlot.h"
 
 // How far a drawn weapon or readied magic has come.
-// RULE-EXCEPTION: R1, skyrim_shared/actors/PlayerCharacter_760e00.h declares a TESForm of its own and cannot be included here
+// RULE-EXCEPTION: R1, main's enum with a signed base is in skyrim_shared/actors/PlayerCharacter_760e00.h, which brings a second TESForm; its other copies have an unsigned base
 enum class WEAPON_STATE
 {
     kSheathed = 0,
@@ -273,7 +273,7 @@ struct Actor6df300
     WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((drawState >> 5) & 7); }
     // Whether the weapon is out, one being put away included.
     bool IsWeaponDrawn() const { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
-    // Whether the weapon is on its way out.
+    // Whether the weapon is being drawn.
     bool IsWeaponDrawing() const { return GetWeaponState() == WEAPON_STATE::kDrawing; }
 
     unsigned char unk08[0xC0];
