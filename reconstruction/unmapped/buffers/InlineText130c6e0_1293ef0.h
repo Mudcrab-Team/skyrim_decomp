@@ -2,7 +2,7 @@
 // Code origin: the assignments are written from the pinned image listing; the append steps are adapted from unmapped/buffers/InlineText1270cc0.cpp of this project (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Append1293ef0, AppendText1293ef0, FitReport1293ef0, Report, a_to, a_text, a_fits, a_message, a_count, blockSize, oldLength, newLength, room, count: GUESS(low)
-// InlineText130c6e0, Clear, Data, TextCapacity, heap, length, inlineText: from InlineText130c6e0.h, labelled there
+// InlineText130c6e0, Clear, Data, TextCapacity, heap, length, inlineText, a_other: from InlineText130c6e0.h, labelled there
 // Text13fc410, Text1270cc0: from InlineText130c6e0.cpp, labelled there
 // CheckedCopy1296c70, InlineTextShared, GuardedLogEmitters1, WRITE_WARNING_LOG: from CheckedCopy1296c70.h, InlineTextShared.h, GuardedLogEmitters1.h and WarningLog12586a0.h, labelled there
 // Adapted bodies: Append1293ef0 and AppendText1293ef0, from InlineText1270cc0::Append and InlineText1270cc0::AppendText (unmapped/buffers/InlineText1270cc0.cpp, this project, CC0-1.0).

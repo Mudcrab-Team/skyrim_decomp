@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // WideText141ffa0, NarrowText141ffa0, AssignMultibyte, Text_1420bd0: GUESS(low) STANDIN; the original owners are unknown; the accepted Obj1420bd0 of Text_1420bd0 is a view of the same narrow text
 // Clear, Data, HeapCapacity, Resize, kInlineCapacity, heap, heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low); as in WideText141fc80.h
+// a_text, a_count, a_length, used, oldSize, oldLength, addedSize, wideLength, source, kError: GUESS(low)
 // HeapBlock_126e430, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from WideText12fd9f0.h, labelled there
 // CheckedCopy1421070: from CheckedCopy1421070.h, labelled there
 // Adapted bodies: Data, Clear, HeapCapacity and Resize, from the classes of unmapped/support/WideText141fc80.h.
@@ -23,8 +24,10 @@ public:
     // Starts with a_count characters of a_text.
     NarrowText141ffa0(const char* a_text, std::size_t a_count);  // callee at 0x141cf80
 
-    // The current text, as a function of its own and as the inline form.
+    // The current text. This one is a function of its own.
     const char* Text_1420bd0() const;  // callee at 0x1420bd0
+
+    // The current text: from the heap block when there is one, from inside the object otherwise.
     const char* Data() const
     {
         const std::size_t used = heap.Capacity();
