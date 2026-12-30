@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the sources of the included skyrim_shared/forms/BGSConstructWorldSpacesMap_1f9bb0.h, community headers, names from a sibling symbol file and sibling bodies among them, labelled there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSConstructWorldSpacesMap::~BGSConstructWorldSpacesMap follows the same destructor of the merged BGSConstructWorldSpacesMap_1f9bb0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_7_f4.cpp:628
 // BGSConstructWorldSpacesMap::~BGSConstructWorldSpacesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSConstructWorldSpacesMap_1f9bb0.cpp
