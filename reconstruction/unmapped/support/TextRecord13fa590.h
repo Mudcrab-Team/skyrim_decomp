@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from the included headers).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedText1259dd0.h, InlineText130c6e0.h, FixedVector13fa000.h, MovableOptional13fb6b0.h and TextRecord134b7b0.h).
 // Code origin: written from the pinned image listing; the row class follows FixedVector13fa000.h, the bounded text BoundedText13fb1e0 of TextRecord13fb1e0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the move of the row class, from FixedVector13fa000 of FixedVector13fa000.h; the move of the bounded text, from BoundedText13fb1e0 of TextRecord13fb1e0.h.
@@ -92,7 +92,7 @@ public:
     }
 
     // Destroys the items held in place.
-    void DestroyItems();  // callee at 0x13fc6a0; the merged ItemRow_137e1f0.cpp names it for a view of the row
+    void DestroyItems();  // callee at 0x13fc6a0; a merged unit in unmapped/support names it for a view of the row
 
     // Builds the item at a_index in place from a_value.
     void emplace(std::size_t a_index, T&& a_value)

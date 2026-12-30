@@ -8,8 +8,8 @@
 // Names as labelled in the header.
 #include "TextRecord13fb6b0.h"
 
-// The image has these as functions of their own, at 0x137c470, 0x12a3210 and 0x1274470. Owner12a3210.cpp names 0x12a3210 and
-// FixedVector1281c90_1274470.cpp names 0x1274470 for views of the same list.
+// The image has these as functions of their own, at 0x137c470, 0x12a3210 and 0x1274470. Merged units in unmapped/support name
+// 0x12a3210 and 0x1274470 for views of the same list.
 extern template RecordText1364860<0x40>::RecordText1364860(RecordText1364860<0x40>&&) noexcept;
 extern template void std::vector<RecordText1364860<0x40>, bnet::impl::StdAllocator<RecordText1364860<0x40>>>::_Destroy(
     RecordText1364860<0x40>*, RecordText1364860<0x40>*);

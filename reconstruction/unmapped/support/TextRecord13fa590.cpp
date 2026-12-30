@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from the included headers).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedText1259dd0.h, InlineText130c6e0.h, FixedVector13fa000.h, MovableOptional13fb6b0.h and TextRecord134b7b0.h).
 // Code origin: written from the pinned image listing; the row class follows FixedVector13fa000.h, the bounded text BoundedText13fb1e0 of TextRecord13fb1e0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the move of the row class, from FixedVector13fa000 of FixedVector13fa000.h; the move of the bounded text, from BoundedText13fb1e0 of TextRecord13fb1e0.h.
@@ -9,8 +9,8 @@
 #include "TextRecord13fa590.h"
 
 // The image has these as functions of their own, at 0x13f99c0, 0x13f9910, 0x13f9700, 0x130c6e0, 0x137c470, 0x13fa3f0, 0x13fa300, 0x13fa000,
-// 0x137bde0, 0x137e850 and 0x13fc6a0. MovableVector1390360.cpp names 0x13fa3f0 and 0x13fa300, Element137bde0.cpp names 0x137bde0 and
-// ItemRow_137e1f0.cpp names 0x13fc6a0 for views of the same list.
+// 0x137bde0, 0x137e850 and 0x13fc6a0. Merged units in unmapped/support name 0x13fa3f0, 0x13fa300, 0x137bde0 and 0x13fc6a0 for views of
+// the same list.
 extern template InlineText130c6e0<0x7F, Text1271510>::InlineText130c6e0(InlineText130c6e0&&) noexcept;
 extern template InlineText130c6e0<0x3F, Text1270cc0>::InlineText130c6e0(InlineText130c6e0&&) noexcept;
 extern template InlineText130c6e0<0xFF, Text1270500>::InlineText130c6e0(InlineText130c6e0&&) noexcept;
