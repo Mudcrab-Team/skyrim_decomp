@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Item13f9120.h and unmapped/support/HookAllocator139b460.h, labelled there).
 // Code origin: the vector is the compiler's standard header template with the allocator of HookAllocator139b460.h; the item is Item13f9120 of Item13f9120.h; std::allocator::construct repeats the one step of the standard library's member.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1429b0000_e_o2.cpp:527 resembles std::allocator::construct (CC0-1.0); nothing was adapted from it
 // Item13f9120: GUESS(low) STANDIN; from Item13f9120.h, labelled there
 // HookAllocator139b460, HookedVector139b460: from unmapped/support/HookAllocator139b460.h, labelled there
 // item: GUESS(low)
-// std::allocator, std::allocator::construct: the standard library's own names; that 0x13f9120 is this member is a guess, from the first argument it is given and does not read
+// std::allocator, std::allocator::construct: GUESS(low); the standard library's own names; that 0x13f9120 is this member is a guess, from the first argument it is given and does not read
 #pragma once
 
 #include <memory>

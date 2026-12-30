@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Item13f9120.h and unmapped/support/HookAllocator139b460.h, labelled there).
 // Code origin: the vector is the compiler's standard header template with the allocator of HookAllocator139b460.h; the item is Item13f9120 of Item13f9120.h; std::allocator::construct repeats the one step of the standard library's member.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1429b0000_e_o2.cpp:527 resembles std::allocator::construct (CC0-1.0); nothing was adapted from it
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x13f5940 std::vector<Item13f9120, HookAllocator139b460<Item13f9120>>::_Emplace_reallocate<>
 // CI hash: 0x13f5940 ??$_Emplace_reallocate@$$V@?$vector@UItem13f9120@@V?$HookAllocator139b460@UItem13f9120@@@@@std@@QEAAPEAUItem13f9120@@QEAU2@@Z
