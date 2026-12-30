@@ -1,12 +1,13 @@
-// Source exposure: mixed (thirdparty/scaleform/GASFnCall_d0c840.h and FilterArrayd30970_d30970.h, labelled there; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASFnCall_d0c840.h and FilterArrayd30970_d30970.h, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // GASEnvironment, GASObject: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
+// Scaleform, Render, Color, Channel: from unmapped/support/Color_e753f0.h, labelled there
 // GFxPlaceObjectUnpackedData, GRenderer and their members: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
 // SetColorKeepAlpha, ToAlpha, SetInner, a_color, a_rgb, a_opacity, a_inner, alpha: GUESS(low)
-// FromAlpha, a_alpha, kRgbMask, GetDistanceInPixels, GetAngleInDegrees, GetBlurX, GetBlurY, GetStrength, GetColorValue, GetShadowColorValue, GetOpacity, GetShadowOpacity, GetPasses, IsInner, IsKnockout, HidesObject: GUESS(low); what a script gets when it reads the settings
+// kRgbMask, GetDistanceInPixels, GetAngleInDegrees, GetBlurX, GetBlurY, GetStrength, GetColorValue, GetShadowColorValue, GetOpacity, GetShadowOpacity, GetPasses, IsInner, IsKnockout, HidesObject: GUESS(low); what a script gets when it reads the settings
 // SetDistance, SetAngle, SetDistanceInPixels, SetAngleInDegrees, a_distance, a_angle, a_pixels, a_degrees: GUESS(low); the units are those of the filter record and those a script uses
 // Options, kKnockout, kHideObject, SetKnockout, SetHideObject, a_knockout, a_hideObject: GUESS(low); named after the filter modes that go with them
 #pragma once
@@ -14,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../unmapped/support/Color_e753f0.h"
 #include "FilterArrayd30970_d30970.h"
 #include "GASFnCall_d0c840.h"
 
@@ -39,12 +41,6 @@ inline std::uint8_t ToAlpha(float a_opacity)
 
 // The red, green and blue values of a color, which is what a script sees of it.
 constexpr std::uint32_t kRgbMask = 0xFFFFFF;
-
-// Turns the alpha value of a color into an opacity from zero to one.
-inline float FromAlpha(std::uint8_t a_alpha)
-{
-    return a_alpha == 0 ? 0.0F : a_alpha / 255.0F;
-}
 
 // The script object that the objects of the filter classes (blur, glow, drop shadow and so on) share.
 // The merged constructors unmapped/support/FreeFunction_de1d90.h and FreeFunction_de5090.h call this one through
@@ -117,10 +113,10 @@ public:
     std::uint32_t GetShadowColorValue() const { return filter.blurFilterParams.color2.colorData.raw; }
 
     // Gives the opacity of the effect, for a bevel the one of its highlight, from zero to one.
-    float GetOpacity() const { return FromAlpha(filter.blurFilterParams.color.colorData.channels.alpha); }
+    float GetOpacity() const { return Scaleform::Render::Color::Channel(filter.blurFilterParams.color.colorData.channels.alpha); }
 
     // Gives the opacity of the shadow of a bevel from zero to one.
-    float GetShadowOpacity() const { return FromAlpha(filter.blurFilterParams.color2.colorData.channels.alpha); }
+    float GetShadowOpacity() const { return Scaleform::Render::Color::Channel(filter.blurFilterParams.color2.colorData.channels.alpha); }
 
     // Gives how often the blur is repeated.
     std::uint32_t GetPasses() const { return filter.blurFilterParams.passes; }

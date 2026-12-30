@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/GASColorMatrixFilterObject_de6140.h and through it the headers included there, labelled there; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASColorMatrixFilterObject_de6140.h and through it the headers included there, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
 // Code origin: declarations only, all of them in the included header; the body in GASColorMatrixFilterObject_de5630.cpp is an original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // name, order, array, i: GUESS(low)
