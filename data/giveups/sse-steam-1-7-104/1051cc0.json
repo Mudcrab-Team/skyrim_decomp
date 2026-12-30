@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1051cc0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "inline fallback selection; helper-selected target with null guard"
+      ],
+      "still_differs": "separate fallback form lost 5 bytes; helper form passed 63/63 B but still has unreachable null check",
+      "suspected_cause": "target has an unreachable null branch after dereferencing self",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

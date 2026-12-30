@@ -2,12 +2,15 @@
 // Function1526e70: GUESS(low); the plain destructor, emitted out of line
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
+// 0x1526f70 BSLightingShaderMaterialFacegenTint::ComputeCRC32: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x1526fc0 BSLightingShaderMaterialFacegenTint::GetFeature
 // 0x1526e30 BSLightingShaderMaterialFacegenTint::Ctor
 // 0x1526f20 BSLightingShaderMaterialFacegenTint::CopyMembers
 // 0x1528ec0 BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint
 // Code origin: existing unit text, declarations after CommonLibSSE-NG names; this change only adds the origin line.
+#include <cstring>
 #include <new>
 #include "BSLightingShaderMaterialFacegenTint.h"
 
@@ -36,4 +39,25 @@ void BSLightingShaderMaterialFacegenTint::CopyMembers(BSShaderMaterial* a_other)
 
 BSLightingShaderMaterialFacegenTint::~BSLightingShaderMaterialFacegenTint()
 {
+}
+
+struct FacegenTintHash
+{
+    BSShaderPair pair;
+    std::uint32_t fieldA8;
+    std::uint8_t unknown0C[4];
+    std::uint32_t baseCRC;
+};
+
+unsigned BSLightingShaderMaterialBaseComputeCRC32(BSLightingShaderMaterialBase* self, unsigned seed);
+void BSLightingShaderMaterialBaseHash(unsigned* result, const void* data, unsigned size);
+
+std::uint32_t BSLightingShaderMaterialFacegenTint::ComputeCRC32(unsigned seed)
+{
+    FacegenTintHash data;
+    std::memcpy(&data.pair, &fieldA0, sizeof(fieldA0) + sizeof(fieldA8));
+    data.baseCRC = BSLightingShaderMaterialBaseComputeCRC32(this, seed);
+    unsigned result;
+    BSLightingShaderMaterialBaseHash(&result, &data, sizeof(data));
+    return result;
 }

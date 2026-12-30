@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffcec0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read full listing, mapped branches, helpers and guard; wrote structure notes"
+      ],
+      "still_differs": "no edit; middle needs unknown local-struct layouts",
+      "suspected_cause": "large register-heavy multi-branch function",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
