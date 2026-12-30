@@ -9,5 +9,6 @@
 // CI hash: 0x2ce1f0 ??$ForEachImpl@V?$Shim@V?$MapMarkerCollector@V?$BSScrapArray@VObjectRefHandle@@@@@@@CellReferenceTable@@@CellReferenceTable@@QEBA?AW4ForEachResult@BSContainer@@AEAV?$Shim@V?$MapMarkerCollector@V?$BSScrapArray@VObjectRefHandle@@@@@@@0@@Z
 #include "CellReferenceTable_2ce040.h"
 
+// Collects the handles of the map markers among the references of a cell: first into a heap array, then into a scratch array.
 template BSContainer::ForEachResult CellReferenceTable::ForEachImpl<CellReferenceTable::Shim<MapMarkerCollector<BSTArray<ObjectRefHandle>>>>(CellReferenceTable::Shim<MapMarkerCollector<BSTArray<ObjectRefHandle>>>& a_visit) const;
 template BSContainer::ForEachResult CellReferenceTable::ForEachImpl<CellReferenceTable::Shim<MapMarkerCollector<BSScrapArray<ObjectRefHandle>>>>(CellReferenceTable::Shim<MapMarkerCollector<BSScrapArray<ObjectRefHandle>>>& a_visit) const;

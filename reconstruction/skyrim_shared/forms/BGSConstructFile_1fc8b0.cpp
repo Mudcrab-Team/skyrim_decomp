@@ -8,4 +8,5 @@
 // CI hash: 0x1fc8b0 ??$KillTable@UHashMapDeleter@@@?$BSTScatterTableBase@IPEAVBGSConstructFile@@@@QEAAXAEAUHashMapDeleter@@_N@Z
 #include "BGSConstructFile_1fc8b0.h"
 
+// Destroys what each used entry holds, marks the entry free and gives the block back when asked.
 template void BSTScatterTableBase<std::uint32_t, BGSConstructFile*>::KillTable<HashMapDeleter>(HashMapDeleter&, bool);
