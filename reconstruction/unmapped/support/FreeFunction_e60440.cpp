@@ -20,11 +20,10 @@ void Functione60440(const Records_e60440::Collection* source, Stream_e620d0* str
     WriteValue_e620d0(stream, static_cast<unsigned>(names.Size()));
     for (Records_e60d00::Table::NameIterator it = names.Begin(); !it.Done(); it.Advance()) {
         WriteValue_e620d0(stream, it.Get().key);
-        const auto& text = it.Get().details->text;
-        WriteValue_e620d0(stream, static_cast<unsigned>(Functioncfeb40(&text)));
-        for (std::size_t i = 0; i < Functioncfeb40(&text); ++i) {
-            const auto* record = reinterpret_cast<const Records_e60d00::TextHeader*>(text & ~std::uintptr_t(3));
-            WriteValue_e620d0(stream, record->Characters()[i]);
+        const GString& text = Records_e60440::Text(*it.Get().details);
+        WriteValue_e620d0(stream, static_cast<unsigned>(text.GetLength()));
+        for (std::size_t i = 0; i < text.GetLength(); ++i) {
+            WriteValue_e620d0(stream, text.GetText()[i]);
         }
         WriteValue_e620d0(stream, it.Get().details->kind);
         WriteValue_e620d0(stream, it.Get().details->id);

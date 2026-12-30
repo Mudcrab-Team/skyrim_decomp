@@ -13,10 +13,24 @@
 // IsHandEquipSlot, ContainsSlot: GUESS(low)
 // currentProcess, race: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // Extra, data: GUESS(low) STANDIN
+// WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, GetWeaponState, IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsWeaponDrawing: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include "skyrim_shared/forms/BGSEquipSlot.h"
+
+// How far a drawn weapon or readied magic has come.
+// RULE-EXCEPTION: R1, skyrim_shared/actors/PlayerCharacter_760e00.h declares a TESForm of its own and cannot be included here
+enum class WEAPON_STATE
+{
+    kSheathed = 0,
+    kWantToDraw = 1,
+    kDrawing = 2,
+    kDrawn = 3,
+    kWantToSheathe = 4,
+    kSheathing = 5
+};
 
 struct Type6df300
 {
@@ -254,6 +268,13 @@ struct Actor6df300
     void Function6c9110();
     void RevertSelectedSpell(int, TESForm*);  // callee at 0x6d6d40
     void SetSelectedPower(TESForm*);  // callee at 0x6d6e90
+
+    // Reads bits 5 to 7 of the draw state word.
+    WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((drawState >> 5) & 7); }
+    // Whether the weapon is out, one being put away included.
+    bool IsWeaponDrawn() const { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
+    // Whether the weapon is on its way out.
+    bool IsWeaponDrawing() const { return GetWeaponState() == WEAPON_STATE::kDrawing; }
 
     unsigned char unk08[0xC0];
     unsigned attackState;          // C8

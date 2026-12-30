@@ -5,7 +5,7 @@
 // TESPackage, Actor, DialoguePackage, g_player3230778: from TESPackage_499cf0.h, labelled there
 // ObjectRefHandlePtr, RefPtr17ebe0: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 // TESPackage::GetSecondLocationWorld: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); follows GetLocationWorld in TESPackage_499cf0.cpp
-// a_actor, location, world: GUESS(low) STANDIN
+// a_actor, location, world: GUESS(low)
 #pragma once
 
 #include "TESPackage_499cf0.h"

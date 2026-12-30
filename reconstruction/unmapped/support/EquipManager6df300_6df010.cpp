@@ -37,7 +37,7 @@ void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquip
         if (BGSEquipSlot::IsHandEquipSlot(slot)) {
             actor->Function67e8d0(slot);
             if (!g_slotBeingReplaced_tls_0x680) {
-                actor->UpdateHands((actor->drawState & 0xE0) >= 0x60 || (static_cast<std::uint8_t>(actor->drawState) & 0xE0) == 0x40);
+                actor->UpdateHands(actor->IsWeaponDrawn() || actor->IsWeaponDrawing());
                 if (slot->ContainsSlot(Function38fa30()) && slot->ContainsSlot(Function38fa40()) &&
                     actor == g_player31df300) {
                     both = true;
@@ -98,7 +98,7 @@ void EquipManager6df300::RemoveShout(Actor6df300* actor, TESForm* form, BGSEquip
         if (BGSEquipSlot::IsHandEquipSlot(slot)) {
             actor->Function67e8d0(slot);
             if (!g_slotBeingReplaced_tls_0x680) {
-                actor->UpdateHands((actor->drawState & 0xE0) >= 0x60 || (static_cast<std::uint8_t>(actor->drawState) & 0xE0) == 0x40);
+                actor->UpdateHands(actor->IsWeaponDrawn() || actor->IsWeaponDrawing());
                 if (slot->ContainsSlot(Function38fa30()) && slot->ContainsSlot(Function38fa40()) &&
                     actor == g_player31df300) {
                     both = true;

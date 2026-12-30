@@ -31,7 +31,8 @@ namespace
 
 // Passes the code of the request to the entry that its text names. Without such an entry the text, its size
 // and the code go to the global owner.
-// inline: the compared 0x582850 contains it; the separate copy, at 0x582fe0, is compared in its own unit.
+// inline: a small step of the class that this function contains in place. The accepted body stands in a .cpp file
+// that cannot be included, and the game has it as a function of its own too, at 0x582fe0.
 inline void RequestReport582fe0::Run()
 {
     const std::uint32_t code = request->code;
