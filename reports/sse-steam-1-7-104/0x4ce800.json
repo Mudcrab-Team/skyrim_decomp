@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ddba3c6537d34b87cf87a31c6816f0a0d3dce17f169a951fa19f50d4f482ff77",
+        "object_sha256": "d8070dbc4d22bfe15618c44ae71fc29321c081a8efe8c926e57547d1dc0a05ac",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x4ce800",
     "schema": 2,
-    "source_sha256": "1f810cfd4c8955a937089ecbfd5765fe108a598bbe118108519b3e57e1096527",
+    "source_sha256": "a85830fb0894c01d849049823020cfee1d50bc13b0f58962611f2d4d451515bd",
     "status": "pass",
     "symbols": [
       "?AttachObstacleTask@NavMeshObstacleManager@@QEAA_NPEAVObstacleTaskData@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "a48c679ba3af80c5d5c63c4318deebc62d3194558c6aa9f32570bc0ae4126857",
           "code_sections": 3,
-          "object_sha256": "ddba3c6537d34b87cf87a31c6816f0a0d3dce17f169a951fa19f50d4f482ff77"
+          "object_sha256": "d8070dbc4d22bfe15618c44ae71fc29321c081a8efe8c926e57547d1dc0a05ac"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4ce800.cpp",
-          "source_revision": "1f810cfd4c8955a937089ecbfd5765fe108a598bbe118108519b3e57e1096527"
+          "source_revision": "a85830fb0894c01d849049823020cfee1d50bc13b0f58962611f2d4d451515bd"
         },
         "symbol_map_sha256": "0fe1b1ba5f497ed6d879ca26fb2e24ba6a8d5bbe4f9357e87a27645f198f525e",
         "target": {
@@ -196,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4ce800.cpp",
-    "digest": "1f810cfd4c8955a937089ecbfd5765fe108a598bbe118108519b3e57e1096527",
+    "digest": "a85830fb0894c01d849049823020cfee1d50bc13b0f58962611f2d4d451515bd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",

@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "14da97b7083ceb0fe602ef34a9872120586131e638aa7b415a7b5b4f477adeb4",
+        "object_sha256": "165b5d4249e9c9ab7bfd4a52f990f656a6aebbddd01bef42124de50c32d65d62",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x4cb130",
     "schema": 2,
-    "source_sha256": "7dcec73920466a0bd977e28eee6b5a12b30fbd553175b553d785302ed670ab33",
+    "source_sha256": "3ef3f2f8ad4109a54e317d191db90caa0fdc4334f63bbab29fee78a4697a7341",
     "status": "pass",
     "symbols": [
       "?ProcessActivatedObstacles@NavMeshObstacleManager@@QEAAXXZ"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "5af13018649aafeafbf1e932b52a487488273e07c2945629bb51bb8c468bf864",
           "code_sections": 4,
-          "object_sha256": "14da97b7083ceb0fe602ef34a9872120586131e638aa7b415a7b5b4f477adeb4"
+          "object_sha256": "165b5d4249e9c9ab7bfd4a52f990f656a6aebbddd01bef42124de50c32d65d62"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cb130.cpp",
-          "source_revision": "7dcec73920466a0bd977e28eee6b5a12b30fbd553175b553d785302ed670ab33"
+          "source_revision": "3ef3f2f8ad4109a54e317d191db90caa0fdc4334f63bbab29fee78a4697a7341"
         },
         "symbol_map_sha256": "529b4695be880649f75c38ce69f885ba1f9f06917b1f00a06a917338399a768c",
         "target": {
@@ -220,7 +220,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cb130.cpp",
-    "digest": "7dcec73920466a0bd977e28eee6b5a12b30fbd553175b553d785302ed670ab33",
+    "digest": "3ef3f2f8ad4109a54e317d191db90caa0fdc4334f63bbab29fee78a4697a7341",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

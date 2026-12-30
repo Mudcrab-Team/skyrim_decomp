@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "10793ddb46a600c38734666f61051af5c16b10e258bc23c808492c5b324b9464",
+        "object_sha256": "31643dd5c8c8e6720f8249ad701e5cb0c7c02c922b3c2b1be01a45fcc8bee9f9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x11780d0",
     "schema": 2,
-    "source_sha256": "6bef0a10a8f2c5c9f3c08f196446179e7cd0eae24fa8dbcb291c8bb8e069d538",
+    "source_sha256": "85a81ee825b7cbfdaddff853e24f0c107eefdb9f3ad884eda9681bee2c982c30",
     "status": "pass",
     "symbols": [
       "??0DebugText@@QEAA@XZ"
@@ -85,9 +85,16 @@
     "unit": "reconstruction/unmapped/support/DebugText_11780d0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x11780d0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -105,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "72aeb17646805eb1420f8a794293586983b3fd13f899d3e571ef9ca28ac47a2d",
           "code_sections": 6,
-          "object_sha256": "10793ddb46a600c38734666f61051af5c16b10e258bc23c808492c5b324b9464"
+          "object_sha256": "31643dd5c8c8e6720f8249ad701e5cb0c7c02c922b3c2b1be01a45fcc8bee9f9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -209,7 +216,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/DebugText_11780d0.cpp",
-          "source_revision": "6bef0a10a8f2c5c9f3c08f196446179e7cd0eae24fa8dbcb291c8bb8e069d538"
+          "source_revision": "85a81ee825b7cbfdaddff853e24f0c107eefdb9f3ad884eda9681bee2c982c30"
         },
         "symbol_map_sha256": "ffad3468279260f49289509a370f7d20848fba5c750acc85be8a1657ca90a241",
         "target": {
@@ -222,7 +229,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/DebugText_11780d0.cpp",
-    "digest": "6bef0a10a8f2c5c9f3c08f196446179e7cd0eae24fa8dbcb291c8bb8e069d538",
+    "digest": "85a81ee825b7cbfdaddff853e24f0c107eefdb9f3ad884eda9681bee2c982c30",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
@@ -235,7 +242,7 @@
       "reconstruction/unmapped/support/FreeFunction_1178b40.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/ffad3468279260f49289509a370f7d20848fba5c750acc85be8a1657ca90a241.json",
     "sha256": "ffad3468279260f49289509a370f7d20848fba5c750acc85be8a1657ca90a241"

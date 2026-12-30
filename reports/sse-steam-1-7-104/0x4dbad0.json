@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e2076296cadc7a05f0f5bcb466220bb68d0cdd6217976a1b6a5a336427da7424",
+        "object_sha256": "b406cf04221ef10989e0ba869141ff689ab48f43faa918bf32128c48b00acd7b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSIntrusiveRefCounted.h",
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
@@ -50,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +75,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52793033290,
     "rva": "0x4dbad0",
     "schema": 2,
-    "source_sha256": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d",
+    "source_sha256": "a5aac05ba09705cf63a6a37367c5b482c9a55db054e08313ab2455dda02a725a",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@Pathing@@UEAA?AW4BSEventNotifyControl@@PEBUCellAttachDetachEvent@@PEAV?$BSTEventSource@UCellAttachDetachEvent@@@@@Z"
@@ -113,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "764c3d3dc5086b7b1a711291d8911cdf449258f60eda021b069457b1efb59ebf",
           "code_sections": 4,
-          "object_sha256": "e2076296cadc7a05f0f5bcb466220bb68d0cdd6217976a1b6a5a336427da7424"
+          "object_sha256": "b406cf04221ef10989e0ba869141ff689ab48f43faa918bf32128c48b00acd7b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
-          "source_revision": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d"
+          "source_revision": "a5aac05ba09705cf63a6a37367c5b482c9a55db054e08313ab2455dda02a725a"
         },
         "symbol_map_sha256": "78dbb6b6d78339a3cb1f1034cb95037635456e4c8d65567184c6e467f0658195",
         "target": {
@@ -213,10 +214,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
-    "digest": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d",
+    "digest": "a5aac05ba09705cf63a6a37367c5b482c9a55db054e08313ab2455dda02a725a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSIntrusiveRefCounted.h",
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
