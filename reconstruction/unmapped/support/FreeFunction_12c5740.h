@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: UpdateCollection_12c5740 follows CreateCollection_12c51e0 of the merged FreeFunction_12c51e0.cpp
 // UpdateCollection_12c5740, SendUpdateCollection: GUESS(low); named after the request name that the function records
-// Handler_1ae03e0: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
+// Handler_1ae03e0: GUESS(low) STANDIN; a lambda, which the run-time type information names only by a number
 // UpdateCollectionInfo, unk000, unk118, unk180, unk2A8, unk3D0, unk4F8, unk500, unk502, unk508, unk6B0, unk720, FillUpdateCollectionInfo_12770e0, Destroy_12cbb60, gRequestName_1adfe10: GUESS(low); the members are named by offset
 // ContentId12c5740, GetText, unk00, unk04, unk08, unk18, a_pair: GUESS(low) STANDIN; the members are those of BSContentId in the merged BSContentId.h
 // a_agent, a_info, a_params, a_callback, a_callable, a_contentID, a_service, number, params, proxy, Function, Params: GUESS(low)
@@ -51,6 +51,7 @@ static_assert(sizeof(UpdateCollectionInfo) == 0x800, "UpdateCollectionInfo size"
 // RULE-EXCEPTION: R1, the merged header with this class has a string class whose copy constructor is only declared.
 struct ContentId12c5740
 {
+    // RULE-EXCEPTION: R19, the pair declares its texts with another string class than the one whose copy is written out here.
     explicit ContentId12c5740(const BSPlatform::TextPair& a_pair) :
         unk00(a_pair.unk00),
         unk04(a_pair.unk04),

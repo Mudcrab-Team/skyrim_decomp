@@ -1,18 +1,20 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_bdc8b0.h and bscore/AutoScrapBuffer_117f070.h, community headers, CrashLogger PDB names and sibling symbol names among them, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_bdc8b0.h, unmapped/support/BlockQueuebe4290.h and bscore/AutoScrapBuffer_117f070.h, community headers, CrashLogger PDB names and sibling symbol names among them, labelled there).
 // Code origin: written from the pinned image listing; the local array of children and its blocks come from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // hkbNodeWalker, Next, metNodes, slots, waiting, waitingTail, flags: STANDIN GUESS(low); partial view of hkbNodeWalker in the merged bshavok/BehaviorFileLoader_be5b10.h
-// MetNodeQueue_be0960, Allocate, unk00, MetNode_be0960, nextWaiting, nextInBucket, node, PopWaiting, Meet, kBuckets, HashKeyce25f0, a_child, a_key, a_hash, entry, hash, index, bucket, result, current, info, i: GUESS(low)
+// MetNode_be0960, nextWaiting, nextInBucket, node, PopWaiting, Meet, kBuckets, HashKeyce25f0, a_child, a_key, a_hash, entry, hash, index, bucket, result, current, info, i: GUESS(low)
 // hkbNode_bdc8b0, GetChildLimit, GetChildren, LocalChildArray_bdc8b0, ChildrenInfo_bdc8b0, children, count: from unmapped/support/FreeFunction_bdc8b0.h, labelled there
 // AutoScrapBuffer, QPtr: from bscore/AutoScrapBuffer_117f070.h, labelled there
 // hkbNode: from bshavok/hkbBehaviorGraph.h, labelled there
+// BlockQueuebe4290, PushBack: GUESS(low); from unmapped/support/BlockQueuebe4290.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoScrapBuffer_117f070.h"
+#include "unmapped/support/BlockQueuebe4290.h"
 #include "unmapped/support/FreeFunction_bdc8b0.h"
 
 void HashKeyce25f0(std::uint32_t& a_hash, const void* a_key);  // callee at 0xce25f0
@@ -26,14 +28,9 @@ struct MetNode_be0960
 };
 static_assert(sizeof(MetNode_be0960) == 0x18, "MetNode_be0960 size");
 
-// The storage of the entries.
-class MetNodeQueue_be0960
-{
-public:
-    MetNode_be0960* Allocate();  // callee at 0xbe4290
-
-    std::uint8_t unk00[0x40];  // 00
-};
+// callee at 0xbe4290; the merged unit of BlockQueuebe4290 compares this body for another item type of the same size.
+template <>
+MetNode_be0960* BlockQueuebe4290<MetNode_be0960, 32>::PushBack();
 
 // Walks the nodes of a behavior graph, level by level, and gives each one out once.
 // RULE-EXCEPTION: R1, the merged header of hkbNodeWalker defines an hkbBehaviorGraph that clashes with the one of the child array.
@@ -67,7 +64,7 @@ public:
             entry = entry->nextInBucket;
         }
         if (!entry) {
-            entry = metNodes.Allocate();
+            entry = metNodes.PushBack();
             entry->nextInBucket = bucket;
             entry->node = a_child;
             *waitingTail = entry;
@@ -76,10 +73,10 @@ public:
         }
     }
 
-    MetNodeQueue_be0960 metNodes;     // 00
-    AutoScrapBuffer     slots;        // 40; the chains of met nodes by hash
-    MetNode_be0960*     waiting;      // 48; first met first
-    MetNode_be0960**    waitingTail;  // 50
-    std::uint32_t       flags;        // 58
+    BlockQueuebe4290<MetNode_be0960, 32> metNodes;     // 00; the entries of the met nodes
+    AutoScrapBuffer                      slots;        // 40; the chains of met nodes by hash
+    MetNode_be0960*                      waiting;      // 48; first met first
+    MetNode_be0960**                     waitingTail;  // 50
+    std::uint32_t                        flags;        // 58
 };
 static_assert(offsetof(hkbNodeWalker, flags) == 0x58, "hkbNodeWalker::flags offset");

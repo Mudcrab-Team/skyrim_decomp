@@ -18,7 +18,7 @@
 // callee at 0x1fc460, which main declares as BGSConstructCellsMap::DeleteMaps.
 void DeleteMaps1fc460(BSTHashMap<std::uint32_t, BGSConstructFormsMap*>& a_map, bool a_freeMemory);
 
-// inline: the compared BGSConstructFile destructor contains it; the separate copy, at 0x1f9bb0, is compared in its own unit.
+// inline: the compared KillTable contains it, through the destructor of BGSConstructFile; the separate copy, at 0x1f9bb0, is compared in its own unit.
 inline BGSConstructWorldSpacesMap::~BGSConstructWorldSpacesMap()
 {
     HashMapDeleter functor;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included bssystem/QueuedPromoteQuestTask_3e0a50.h, bscore/BSSpinLockGuard_54a2a0.h and bscore/AutoMemContext.h, community headers, CrashLogger PDB names, sibling game code and Fallout 4 symbol names among them, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the sources of the included bssystem/QueuedPromoteQuestTask_3e0a50.h, bscore/BSSpinLockGuard_54a2a0.h, bscore/AutoMemContext.h and skyrim_shared/extradata/BSExtraData.h, community headers, CrashLogger PDB names, sibling game code and Fallout 4 symbol names among them, labelled there).
 // Code origin: written from the pinned image listing; the steps under the lock are those of ExtraLargeRefOwnerCells::Function17e150 in the merged ExtraLargeRefOwnerCells_17e150.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: ExtraPromotedRef::AddOwner_188e00 follows ExtraLargeRefOwnerCells::Function17e150 of the merged ExtraLargeRefOwnerCells_17e150.cpp

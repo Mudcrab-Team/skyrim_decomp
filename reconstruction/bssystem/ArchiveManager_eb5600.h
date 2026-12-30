@@ -23,7 +23,8 @@ constexpr std::uint32_t kArchiveTypeFromPath = 0xFFFF;
 // callee at 0xec44d0, which main declares with a hash type of its own.
 void MakeDirAndFile_ec44d0(const char* a_path, BSHash& a_dirHash, BSHash& a_fileHash);
 
-// Whether the archive holds files of one of the wanted types.
+// Whether the archive holds files of one of the wanted types. The types have the width of Archive::archiveType:
+// only the low 16 bits of the wanted value count.
 inline bool HoldsType(const Archive& a_archive, std::uint16_t a_types)
 {
     return (a_archive.archiveType & a_types) != 0;

@@ -12,10 +12,10 @@
 void AIProcess::ClearHeadTrackTargets()
 {
     if (pHigh) {
-        for (std::uint32_t i = 0; i < 6; ++i) {
+        for (std::int32_t i = 0; i < kHeadTrackTypes; ++i) {
             pHigh->handles[i] = g_invalidHandle_71ea00;
         }
-        for (std::uint32_t i = 0; i < 6; ++i) {
+        for (std::int32_t i = 0; i < kHeadTrackTypes; ++i) {
             pHigh->active[i] = false;
         }
         UpdateHeadTrackTarget_6fec80(pHigh);

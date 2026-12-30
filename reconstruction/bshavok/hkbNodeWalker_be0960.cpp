@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_bdc8b0.h and bscore/AutoScrapBuffer_117f070.h, community headers, CrashLogger PDB names and sibling symbol names among them, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_bdc8b0.h, unmapped/support/BlockQueuebe4290.h and bscore/AutoScrapBuffer_117f070.h, community headers, CrashLogger PDB names and sibling symbol names among them, labelled there).
 // Code origin: written from the pinned image listing; the local array of children and its blocks come from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

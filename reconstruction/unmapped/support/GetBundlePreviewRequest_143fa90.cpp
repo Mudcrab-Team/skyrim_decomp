@@ -23,7 +23,7 @@ FinishedResponse GetBundlePreviewRequest_143fa90::Read(ServiceReply& a_reply)
     ObjectOwner<Obj12a1310> value = MakeZeroedPreview(&GuardedDestroyCallbacks::Destroy143f500);
     JsonFieldExtractors1JsonErrorState state;
     JsonMessage message;
-    // The merged unit of the converter describes the same object as BundlePreview_1453fd0.
+    // RULE-EXCEPTION: R19, the merged unit of the converter describes the same object as BundlePreview_1453fd0.
     ConvertGetBundlePreview_1454d20(json, reinterpret_cast<BundlePreview_1453fd0*>(value.data), &state, message.Get());
     if (state.code != 0) {
         SetResponseText(message.text);
