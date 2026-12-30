@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing, merged FreeFunction_e60d00.h and the headers it includes)
+// Source exposure: mixed (pinned image listing; through merged unmapped/support/FreeFunction_e60d00.h and the headers it includes, what their label lines record)
 // Code origin: stream writer from the pinned image listing, using the string table of merged FreeFunction_e60d00
 // SPDX-License-Identifier: CC0-1.0
 // Functione60440, Records_e60440, Collection, Element, Functione626f0, Functione601b0, unk00, unk10, items, count, unk28, names: GUESS(low)
@@ -30,5 +30,5 @@ static_assert(offsetof(Collection, names) == 0x30, "Records_e60440::Collection::
 }
 
 void Functione626f0(Stream_e620d0* a_stream, const void* a_name);                                              // callee at 0xe626f0
-void Functione601b0(const Records_e60440::Element* a_element, Stream_e620d0* a_stream, unsigned a_version);  // callee at 0xe601b0
-void Functione60440(const Records_e60440::Collection* source, Stream_e620d0* stream, unsigned version);      // compared: 0xe60440
+void Functione601b0(const Records_e60440::Element* a_element, Stream_e620d0* a_stream, unsigned int a_version);  // callee at 0xe601b0
+void Functione60440(const Records_e60440::Collection* source, Stream_e620d0* stream, unsigned int version);      // compared: 0xe60440
