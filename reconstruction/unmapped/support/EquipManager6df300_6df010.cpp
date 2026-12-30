@@ -9,7 +9,8 @@
 // Adapted bodies: dual wield and slot checks as in merged EquipManager6df300_6df300.
 #include "EquipManager6df300_6df010.h"
 
-// Unequip the spell, clear the matching selection and restore both saved items if the player freed both hands.
+// Unequips the spell and clears the selection that belongs to its slot. When restoreHands is set and the player
+// freed both hands, the two remembered hand items are equipped again.
 void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquipSlot*& usedSlot)
 {
     if (actor == g_player31df300 && actor->attackState >= kAttackStateLimit &&
@@ -45,14 +46,14 @@ void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquip
         }
     }
 
-    // NOTE: original tests the actor here although it uses it without the test at the end.
+    // NOTE: original tests the actor here, but calls through it at the end without a test.
     if (actor && usedSlot) {
         if (usedSlot->ContainsSlot(Function38fa30())) {
-            actor->Function6d6d40(0, nullptr);
+            actor->RevertSelectedSpell(0, nullptr);
         } else if (usedSlot->ContainsSlot(Function38fa40())) {
-            actor->Function6d6d40(1, nullptr);
+            actor->RevertSelectedSpell(1, nullptr);
         } else if (usedSlot->ContainsSlot(Function38fa60())) {
-            actor->Function6d6e90(nullptr);
+            actor->SetSelectedPower(nullptr);
         }
         if (!g_slotBeingReplaced_tls_0x680 && actor == g_player31df300) {
             PlaySound(g_magicUnselectSound191e218);
@@ -69,7 +70,8 @@ void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquip
     actor->Function6c9110();
 }
 
-// Unequip the shout, clear the selected power and restore both saved items if the player freed both hands.
+// Unequips the shout and clears the selected power. When restoreHands is set and the player freed both hands,
+// the two remembered hand items are equipped again.
 void EquipManager6df300::RemoveShout(Actor6df300* actor, TESForm* form, BGSEquipSlot*& usedSlot)
 {
     if (actor == g_player31df300 && actor->attackState >= kAttackStateLimit &&
@@ -105,9 +107,9 @@ void EquipManager6df300::RemoveShout(Actor6df300* actor, TESForm* form, BGSEquip
         }
     }
 
-    // NOTE: original tests the actor here although it uses it without the test at the end.
+    // NOTE: original tests the actor here, but calls through it at the end without a test.
     if (actor) {
-        actor->Function6d6e90(nullptr);
+        actor->SetSelectedPower(nullptr);
         if (!g_slotBeingReplaced_tls_0x680 && actor == g_player31df300) {
             PlaySound(g_magicUnselectSound191e218);
         }

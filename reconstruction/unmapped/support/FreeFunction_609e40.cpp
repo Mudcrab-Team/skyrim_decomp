@@ -7,7 +7,7 @@
 // Adapted bodies: the search loop as in merged FreeFunction_a78760.
 #include "FreeFunction_609e40.h"
 
-// Returns the first item with this key from either list, or null when there is none.
+// Returns the first item with this key, looking in the first list and then in the second; null when there is none.
 Item_a78760* Function609e40(Owner_609e40* a_owner, Key_a6ff20 a_key)
 {
     for (std::uint32_t i = 0; i < a_owner->first.QSize(); ++i) {

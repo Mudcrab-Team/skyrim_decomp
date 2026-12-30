@@ -16,7 +16,7 @@ namespace
     constexpr std::uint32_t kMessageList = 0x2C;
     constexpr std::uint32_t kMessageRequest = 0x3B;
 
-    // The first entry of the global list with a name, or null.
+    // The first entry of the global list that matches the name, or null.
     inline Item582c40* FindItem582fe0(const char* a_name)
     {
         for (auto it = g_items3210e40.begin(); it != g_items3210e40.end(); ++it) {
@@ -29,7 +29,8 @@ namespace
     }
 }
 
-// Passes the code of the request to the entry that its text names. Without such an entry the text goes to the global owner.
+// Passes the code of the request to the entry that its text names. Without such an entry the text, its size
+// and the code go to the global owner.
 // inline: the compared 0x582850 contains it; the separate copy, at 0x582fe0, is compared in its own unit.
 inline void RequestReport582fe0::Run()
 {

@@ -6,7 +6,9 @@
 // FindEquipType1d7310, RememberHandItem778cd0, Function38fa30, Function38fa40, g_slotBeingReplaced_tls_0x680: GUESS(low)
 // g_player31df300, g_hands3230778, UpdateHands, RemoveObject: GUESS(low)
 // Function6c8830, Function67e8d0, Function6c9110, Function6eb260, Function778d60, Function6dd7b0, Function6de040: GUESS(low)
-// RemoveSpell, RemoveShout, Function38fa60, Function6d6d40, Function6d6e90: GUESS(low)
+// RemoveSpell, RemoveShout, Function38fa60: GUESS(low)
+// RevertSelectedSpell: CRASHLOGGER_PDB(59818@2026.10.24); the name of skyrim/ai/Actor_6a9e50.h
+// SetSelectedPower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only, as in skyrim/ai/Actor_6a9e50.h
 // BGSEquipSlot, TESForm, parentSlots, flags, formType, kCanDualWield, kWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsHandEquipSlot, ContainsSlot: GUESS(low)
 // currentProcess, race: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
@@ -28,7 +30,7 @@ struct Type6df300
 Type6df300* FindEquipType1d7310(TESForm* form);
 BGSEquipSlot* Function38fa30();
 BGSEquipSlot* Function38fa40();
-BGSEquipSlot* Function38fa60();  // callee at 0x38fa60
+BGSEquipSlot* Function38fa60();  // callee at 0x38fa60; accepted on main as BGSDefaultObjectManager::GetVoiceEquip
 
 extern __declspec(thread) BGSEquipSlot* g_slotBeingReplaced_tls_0x680;
 
@@ -250,8 +252,8 @@ struct Actor6df300
     void Function6c8830();
     void Function67e8d0(BGSEquipSlot*);
     void Function6c9110();
-    void Function6d6d40(int, TESForm*);  // callee at 0x6d6d40
-    void Function6d6e90(TESForm*);  // callee at 0x6d6e90
+    void RevertSelectedSpell(int, TESForm*);  // callee at 0x6d6d40
+    void SetSelectedPower(TESForm*);  // callee at 0x6d6e90
 
     unsigned char unk08[0xC0];
     unsigned attackState;          // C8

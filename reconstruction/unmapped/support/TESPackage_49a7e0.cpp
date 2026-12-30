@@ -8,7 +8,7 @@
 // Adapted bodies: TESPackage::GetSecondLocationWorld follows TESPackage::GetLocationWorld of the merged unit TESPackage_499cf0 (from the sibling source above).
 #include "TESPackage_49a7e0.h"
 
-// Returns the worldspace of the second location in which an actor carries out this package.
+// Returns the worldspace for the second location of this package as it applies to the actor, or null when none is found.
 TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* a_actor)
 {
     TESWorldSpace*   world = nullptr;
