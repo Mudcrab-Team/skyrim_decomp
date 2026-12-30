@@ -1,4 +1,4 @@
-// Source exposure: mixed (bsscaleform/GFxMovieView_907130.h and thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h with the headers included there, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB names labelled below; the pinned image listing).
+// Source exposure: mixed (bsscaleform/GFxMovieView_907130.h, thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h and thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h with the headers included there, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB names labelled below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, declarations as labelled; no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxState, GFxState::StateType, kIMEManager, GFxStateBag, GetStateBagImpl, SetState, GetStateAddRef, GFxMovieRoot, GASEnvironment, a_stateType, a_state: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -15,6 +15,7 @@
 
 #include "../../bsscaleform/GFxMovieView_907130.h"
 #include "GASCapabilitiesCtorFunction_ddbb60.h"
+#include "GASCapabilitiesCtorFunction_ddd050.h"
 
 // NOTE: the state classes, GFxMovieRoot and GASEnvironment are declared again, because the merged headers that have them build on other views of the classes in GASPrototypeBase.h.
 class GRefCountImpl
