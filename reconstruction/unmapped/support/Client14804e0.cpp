@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing; the included unmapped/support/Callback.h, FreeFunction_14810d0.h, FreeFunction_147b3c0.h and Object1481a20.h, labelled there).
 // Code origin: the failed branches are adapted from FailRequest in unmapped/support/FreeFunction_12e1aa0.h; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.

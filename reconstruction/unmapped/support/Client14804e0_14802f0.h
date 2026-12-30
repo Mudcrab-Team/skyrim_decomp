@@ -5,7 +5,9 @@
 // Function14802f0, a_range, a_queues, a_callback, callback, client: GUESS(low)
 // Client14804e0, Target14804e0, Queues14804e0, Range14804e0, Callback14804e0, Operation1480fc0, CanStart14804e0: from unmapped/support/Client14804e0.h, labelled there
 // DeleteOperation_147e2c0, kNotConnected14804e0, target, flag1268, unk1A0, unk1B0, unk1C0, unk1D8, unk208, Launch: from unmapped/support/Client14804e0.h, labelled there
-// bnet::AsyncOperationProxy, bnet::UniquePtr, Add, Clone, params, requestId, result, unk08: from unmapped/support/Client14804e0.h, labelled there
+// bnet::AsyncOperationProxy, Add: from unmapped/support/Client14804e0.h, labelled there
+// bnet::UniquePtr, Clone, params, requestId, result: from unmapped/support/Callback.h, labelled there
+// unk08: from unmapped/support/Object130a390.h, labelled there
 #pragma once
 
 #include "Client14804e0.h"

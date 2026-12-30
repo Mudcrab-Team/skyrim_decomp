@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing; the included unmapped/support/Callback.h, FreeFunction_14810d0.h, FreeFunction_147b3c0.h and Object1481a20.h, labelled there).
 // Code origin: the failed branches are adapted from FailRequest in unmapped/support/FreeFunction_12e1aa0.h; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.
@@ -9,7 +9,10 @@
 // Launch, CanStart14804e0, DeleteOperation_147e2c0, kNotConnected14804e0, Function14804e0, Function147ff10, Function14802f0: GUESS(low)
 // target, flag1250, flag1268, unk1A0, unk1B0, unk1C0, unk1D8, unk208, unk00E0, unk01A8, unk01B8, unk1251, unk148, queues, low, high, link: GUESS(low)
 // a_operation, a_result, callback, client, node: GUESS(low)
-// every other name is from the included headers and labelled there
+// bnet::BaseCallback, bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr, Clone, params, requestId, result: from unmapped/support/Callback.h, labelled there
+// Composite_14810d0, Node_14810d0: from unmapped/support/FreeFunction_14810d0.h, labelled there
+// Function147b3c0: from unmapped/support/FreeFunction_147b3c0.h, labelled there
+// PeerLink1481a20: from unmapped/support/Object1481a20.h, labelled there
 // a_range, a_queues, a_callback, a_progress, a_release, a_rest, operation, proxy, memory, a_unk1A0, a_unk1B0, a_unk1C0, a_unk1D8, a_unk208, a_target, a_other: GUESS(low)
 #pragma once
 
