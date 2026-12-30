@@ -4,7 +4,7 @@
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// _InterlockedIncrement, _InterlockedDecrement: declared in the included header intrin.h
+// _InterlockedIncrement, _InterlockedDecrement: compiler intrinsics of intrin.h, which the included NiPointer.h uses too
 // BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); the origin check reports a similar sibling body for each, not opened; nothing was adapted from it
 // unk55, unk000, unk170, object, old, held, get, size, block, count, i, kBloodEffectsMemoryContext, kBloodEffectsPriority, kTexturePathSize, kLocalStorage, parent, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
 // BSTask, IOTask, QueuedFile, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSAutoQueuedResourceCollection, BSResource, BSResource::EntryDB, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, BSModelDB, BSModelDB::DBTraits, BSModelDB::QueuedHandles, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
