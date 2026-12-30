@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from InlineText130c6e0.h, FixedVector13fa000.h, FixedVector13fa000_13fa0f0.h, FixedVector_1404890.h, InlineArray13f9db0.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, StdAllocator.h and TextRecord13fb1e0.h, labelled there).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedVector13fa000.h, FixedVector13fa000_13fa0f0.h, FixedVector_1404890.h, InlineArray13f9db0.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, MovedText.h, StdAllocator.h and TextRecord13fb1e0.h, labelled there).
 // Code origin: written from the pinned image listing; the texts, the lists and the values that may be absent are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.

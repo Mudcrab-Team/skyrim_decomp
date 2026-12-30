@@ -1,12 +1,12 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from InlineText130c6e0.h, FixedVector13fa000.h, FixedVector13fa000_13fa0f0.h, FixedVector_1404890.h, InlineArray13f9db0.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, StdAllocator.h and TextRecord13fb1e0.h, labelled there).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedVector13fa000.h, FixedVector13fa000_13fa0f0.h, FixedVector_1404890.h, InlineArray13f9db0.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, MovedText.h, StdAllocator.h and TextRecord13fb1e0.h, labelled there).
 // Code origin: written from the pinned image listing; the texts, the lists and the values that may be absent are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // TextRecord13fa590: GUESS(low) STANDIN; Obj1353c00 of the merged Obj134d980_134d980.h is the same record with its constructor and members that cannot be moved; Element13f6210.h, FreeFunction_13f25a0.h and std/StdVector1403a80.h declare this move under names of their own
-// IdText13fa590, ShortText13fa590, LongText13fa590, OtherText13fa590, WideText13fa590, Numbers13fa590, Text1270740, Text1271510, Text1270cc0, Text1270500, Text1270a00: GUESS(low); the names that begin with Text are tags that keep the texts apart, as in InlineText130c6e0.cpp
+// IdText13fa590, ShortText13fa590, LongText13fa590, OtherText13fa590, WideText13fa590, Numbers13fa590: GUESS(low); the merged InlineText130c6e0 is a view of these texts and owns their five moves under that name
 // IdTexts13fa590, WideTexts13fa590, BoundedTexts13fa590, ShortTexts13fa590: GUESS(low); the merged InlineArray13f9c80 and InlineArray13f9db0 are views of the first three with one item; ItemRow, Element137bde0 and BufferDestroyClearFreeWrappers own the three steps of the last one that are called below
 // text0000, unk0048, unk0050, unk0058, values0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0, a_other, unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C5, unk07C6, unk07C7, unk07C8, unk07C9, unk07CA, unk07CB, list07D0, list0910, list0BB0, values0D50, record0DB8, unk1360, unk1368, text1370, list1410, unk5430, list5740, unk59A0: GUESS(low)
-// InlineText130c6e0, FixedVector13fa000, List13fa000, Element13fb480, MovedText13f9db0, BoundedText13fb1e0, MovableVector1390360, Numbers13fb1e0, bnet::impl::FixedVector, destroyLocal, bnet::impl::StdAllocator, MovableList13fb6b0, MovableOptional13fb6b0: from the included headers, labelled there; the merged TextRecord134b7b0 is the part Element13fb480 with its members
+// MovedText, kSilentGrowth, FixedVector13fa000, List13fa000, Element13fb480, MovedText13f9db0, BoundedText13fb1e0, MovableVector1390360, Numbers13fb1e0, bnet::impl::FixedVector, destroyLocal, bnet::impl::StdAllocator, MovableList13fb6b0, MovableOptional13fb6b0: from the included headers, labelled there; the merged TextRecord134b7b0 is the part Element13fb480 with its members
 #pragma once
 
 #include <cstddef>
@@ -14,28 +14,23 @@
 #include <memory>
 #include <vector>
 
-#include "../buffers/InlineText130c6e0.h"
 #include "FixedVector13fa000.h"
 #include "FixedVector13fa000_13fa0f0.h"
 #include "FixedVector_1404890.h"
 #include "InlineArray13f9db0.h"
 #include "MovableList13fb6b0.h"
 #include "MovableOptional13fb6b0.h"
+#include "MovedText.h"
 #include "StdAllocator.h"
 #include "TextRecord13fb1e0.h"
 
-struct Text1270740;
-struct Text1271510;
-struct Text1270cc0;
-struct Text1270500;
-struct Text1270a00;
-
-// Texts with room for 39, 63, 255, 63 and 127 characters in place. The two with room for 63 are different types.
-using IdText13fa590 = InlineText130c6e0<0x27, Text1270740>;
-using ShortText13fa590 = InlineText130c6e0<0x3F, Text1270cc0>;
-using LongText13fa590 = InlineText130c6e0<0xFF, Text1270500>;
-using OtherText13fa590 = InlineText130c6e0<0x3F, Text1270a00>;
-using WideText13fa590 = InlineText130c6e0<0x7F, Text1271510>;
+// Texts with room for 39, 63, 255, 63 and 127 characters in place. The two with room for 63 differ in whether they
+// report that a text moves to a block.
+using IdText13fa590 = MovedText<0x28>;
+using ShortText13fa590 = MovedText<0x40, kSilentGrowth>;
+using LongText13fa590 = MovedText<0x100, kSilentGrowth>;
+using OtherText13fa590 = MovedText<0x40>;
+using WideText13fa590 = MovedText<0x80>;
 
 // Up to 18 numbers in place.
 using Numbers13fa590 = MovableVector1390360<std::uint32_t, 18>;
@@ -47,15 +42,15 @@ using BoundedTexts13fa590 = MovableList13fb6b0<MovedText13f9db0, 4>;
 using ShortTexts13fa590 = MovableList13fb6b0<ShortText13fa590, 6>;
 
 // noinline: 0x13fa590 calls this move at 0x130c6e0
-extern template IdText13fa590::InlineText130c6e0(IdText13fa590&&) noexcept;  // noexcept: as the included header declares it
+extern template IdText13fa590::MovedText(IdText13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x13f9910
-extern template ShortText13fa590::InlineText130c6e0(ShortText13fa590&&) noexcept;  // noexcept: as the included header declares it
+extern template ShortText13fa590::MovedText(ShortText13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x13f9700
-extern template LongText13fa590::InlineText130c6e0(LongText13fa590&&) noexcept;  // noexcept: as the included header declares it
+extern template LongText13fa590::MovedText(LongText13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x137c470
-extern template OtherText13fa590::InlineText130c6e0(OtherText13fa590&&) noexcept;  // noexcept: as the included header declares it
+extern template OtherText13fa590::MovedText(OtherText13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x13f99c0
-extern template WideText13fa590::InlineText130c6e0(WideText13fa590&&) noexcept;  // noexcept: as the included header declares it
+extern template WideText13fa590::MovedText(WideText13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x13fa3f0
 extern template Numbers13fa590::MovableVector1390360(Numbers13fa590&&) noexcept;  // noexcept: as the included header declares it
 // noinline: 0x13fa590 calls this move at 0x13fa300
