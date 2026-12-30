@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; Fallout 4 sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
