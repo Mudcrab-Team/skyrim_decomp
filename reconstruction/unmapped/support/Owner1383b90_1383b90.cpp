@@ -1,0 +1,16 @@
+// Source exposure: binary-analysis (the pinned image listing; declarations of unmapped/support/FreeFunction_13837b0.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
+// 0x1383b90 Owner1383b90::Fill
+#include "Owner1383b90_1383b90.h"
+
+// Sets the name, the word and the number of the record at a_index.
+void Owner1383b90::Fill(std::int32_t a_index, const char* a_text, std::uint16_t a_word, std::int32_t a_number)
+{
+    Entry_1383b90& entry = entries[a_index];
+    AssignFixedString13837b0(entry.name, a_text);
+    entry.unk920 = a_word;
+    entry.unk924 = a_number;
+}
