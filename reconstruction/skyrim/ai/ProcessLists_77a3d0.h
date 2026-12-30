@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (CC0-1.0); nothing was adapted from it
 // ProcessLists: STANDIN GUESS(low); partial view of the class of the same name in skyrim/ai/ProcessLists_219e570.h
 // ProcessLists::movementSync, ProcessLists::unk028: GUESS(low); the merged header declares the two words as movementSyncSema
 // ProcessLists::highActorHandles, ProcessLists::lowActorHandles, ProcessLists::middleHighActorHandles, ProcessLists::middleLowActorHandles, ProcessLists::allProcesses, ProcessLists::globalCrimes, ProcessLists::globalTempEffects, ProcessLists::globalEffectsLock, ProcessLists::magicEffects, ProcessLists::magicEffectsLock, ProcessLists::interfaceEffects, ProcessLists::interfaceEffectsLock, ProcessLists::tempShouldMoves, ProcessLists::aliveActorList, ProcessLists::initPackageLocationsQueue, ProcessLists::packageLocationsQueueLock, ProcessLists::initAnimPositionQueue, ProcessLists::syncPositionQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header
