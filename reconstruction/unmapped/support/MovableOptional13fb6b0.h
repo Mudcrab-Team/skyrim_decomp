@@ -1,35 +1,47 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; the two members and the split into two classes follow the merged CheckedOptional.h.
+// Code origin: the move is written from the pinned image listing; the destructor is adapted from MaybeValue134e120 of the merged unmapped/support/Owner134e120_134e120.h; the split into two classes follows the merged CheckedOptional.h.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none.
-// MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h is a view of such a value without a move
-// storage, hasData, a_other, T: GUESS(low)
+// Adapted bodies: the destructor, from MaybeValue134e120 of unmapped/support/Owner134e120_134e120.h (this project, CC0-1.0)
+// MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h, Optional.h and MaybeValue134e120 (Owner134e120_134e120.h) are views of such a value without a move
+// value, hasData, a_other, T: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include <memory>
 #include <new>
 #include <utility>
 
-// The flag and the room of a value that may be absent.
+// A value, which only exists while the flag is set.
 template <class T>
 class MovableOptionalBase13fb6b0
 {
 public:
-    // Takes the value of a_other, if it has one, and leaves a_other without it.
-    // NOTE: original only takes the flag from a_other; what is left of the value there is not destroyed.
+    // Takes the value of a_other, if it has one, and marks it there as absent.
+    // NOTE: original does not destroy what the move leaves of the value in a_other.
     MovableOptionalBase13fb6b0(MovableOptionalBase13fb6b0&& a_other) :
         hasData(a_other.hasData)
     {
         if (a_other.hasData)
         {
-            ::new (static_cast<void*>(storage)) T(std::move(*reinterpret_cast<T*>(a_other.storage)));
+            ::new (static_cast<void*>(std::addressof(value))) T(std::move(a_other.value));
             a_other.hasData = false;
         }
     }
 
-    alignas(T) std::uint8_t storage[sizeof(T)];  // 00
-    bool                    hasData;             // sizeof(T)
+    // Destroys the value if there is one, and marks it as absent.
+    ~MovableOptionalBase13fb6b0()
+    {
+        if (hasData)
+        {
+            value.~T();
+            hasData = false;
+        }
+    }
+
+    union
+    {
+        T value;  // 00
+    };
+    bool hasData;  // directly after the value
 };
 
 // A value that may be absent and that hands itself over to another one.

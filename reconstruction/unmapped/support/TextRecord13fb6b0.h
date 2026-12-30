@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // TextRecord13fb6b0: GUESS(low) STANDIN; the merged FixedVector13fa000.h declares the same move as Element13fb6b0 and TextRecord1452890.h as Entry1452890, both without the members
-// Part13fb6b0, unk000, unk008, unk010, unk018, unk020, text028, unk110, unk118, values120, unk138, unk140, unk148, unk158, part160, texts240, text00, text30, unk60, text68, a_other: GUESS(low)
+// Part13fb6b0, unk000, unk008, unk010, unk018, unk020, text028, unk110, unk118, values120, unk138, unk140, unk148, unk158, part160, texts240, text00, text30, unk60, text68, a_other, _Destroy: GUESS(low)
 // ShortText13fb6b0, ShortString13fb6b0, ListText13fb6b0, TextList13fb6b0: GUESS(low); the merged InlineText13f9a70, InlineText130c6e0, FixedVector1281c90 and Owner12a3210 are views of the short string, the text, the list and its vector, and own the four callees below under those names; InlineText12718b0 and InlineText1271060 are views of the two longer texts of the entry and own their append
 // MovedText, kSilentGrowth, String, bnet::impl::FixedString, bnet::impl::FixedVector, clear, bnet::impl::StdAllocator, MovableList13fb6b0, MovableOptional13fb6b0: from the included headers, labelled there
 #pragma once
@@ -25,9 +25,9 @@ using ListText13fb6b0 = MovedText<0x40>;
 using TextList13fb6b0 = MovableList13fb6b0<ListText13fb6b0, 3>;
 
 // noinline: 0x13fb6b0 calls this move of the string itself at 0x13f9a70
-extern template ShortString13fb6b0::FixedString(ShortString13fb6b0&&) noexcept;  // noexcept: as the included header declares it
+extern template ShortString13fb6b0::FixedString(ShortString13fb6b0&&) noexcept;  // noexcept: the included header defines this move so, and an instance has to repeat it
 // noinline: 0x13fb6b0 calls this move at 0x137c470
-extern template ListText13fb6b0::MovedText(ListText13fb6b0&&) noexcept;  // noexcept: as the included header declares it
+extern template ListText13fb6b0::MovedText(ListText13fb6b0&&) noexcept;  // noexcept: the included header defines this move so, and an instance has to repeat it
 // noinline: 0x13fb6b0 calls this step of the list at 0x1274470
 extern template void bnet::impl::FixedVector<ListText13fb6b0, 3, 1, 1, bnet::impl::StdAllocator<ListText13fb6b0>>::clear();
 // noinline: 0x13fb6b0 calls this step of the library's vector at 0x12a3210
@@ -58,8 +58,7 @@ public:
     MovedText<0xC8>                       text028;   // 028
     std::uint64_t                         unk110;    // 110
     std::uint64_t                         unk118;    // 118
-    // guess: only that three pointers are taken over is known, not what the elements are.
-    std::vector<std::uint64_t, bnet::impl::StdAllocator<std::uint64_t>> values120;  // 120
+    std::vector<std::uint64_t, bnet::impl::StdAllocator<std::uint64_t>> values120;  // 120, guess: the type of the elements
     std::uint64_t                         unk138;    // 138
     std::uint32_t                         unk140;    // 140
     MovableOptional13fb6b0<std::uint64_t> unk148;    // 148
