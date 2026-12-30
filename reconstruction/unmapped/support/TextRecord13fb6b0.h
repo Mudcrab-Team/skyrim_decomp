@@ -1,15 +1,11 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB names through the included MovableList13fb6b0.h).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedVector_1404890.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, MovedText.h and StdAllocator.h, labelled there).
 // Code origin: written from the pinned image listing; the text, the list and the value that may be absent are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // TextRecord13fb6b0: GUESS(low) STANDIN; the merged FixedVector13fa000.h declares the same move as Element13fb6b0 and TextRecord1452890.h as Entry1452890, both without the members
 // Part13fb6b0, unk000, unk008, unk010, unk018, unk020, text028, unk110, unk118, values120, unk138, unk140, unk148, unk158, part160, texts240, text00, text30, unk60, text68, a_other: GUESS(low)
 // ShortText13fb6b0, ShortString13fb6b0, ListText13fb6b0, TextList13fb6b0: GUESS(low); the merged InlineText13f9a70, InlineText130c6e0, FixedVector1281c90 and Owner12a3210 are views of the short string, the text, the list and its vector, and own the four callees below under those names
-// MovedText, kSilentGrowth, String: from MovedText.h, labelled there
-// MovableList13fb6b0: from MovableList13fb6b0.h, labelled there
-// bnet::impl::FixedVector, clear: from FixedVector_1404890.h, labelled there
-// MovableOptional13fb6b0: from MovableOptional13fb6b0.h, labelled there
-// bnet::impl::FixedString, bnet::impl::StdAllocator: EXE_RTTI; defined and labelled in the included headers
+// MovedText, kSilentGrowth, String, bnet::impl::FixedString, bnet::impl::FixedVector, clear, bnet::impl::StdAllocator, MovableList13fb6b0, MovableOptional13fb6b0: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

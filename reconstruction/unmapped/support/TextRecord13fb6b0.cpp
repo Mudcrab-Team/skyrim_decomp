@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB names through the included MovableList13fb6b0.h).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedVector_1404890.h, MovableList13fb6b0.h, MovableOptional13fb6b0.h, MovedText.h and StdAllocator.h, labelled there).
 // Code origin: written from the pinned image listing; the text, the list and the value that may be absent are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
@@ -9,5 +9,5 @@
 #include "TextRecord13fb6b0.h"
 
 // Takes over the lists and the texts and copies the numbers.
-// noexcept: as in the class.
+// noexcept: the exception data of 0x13fb6b0 has a terminate state over all calls made here.
 TextRecord13fb6b0::TextRecord13fb6b0(TextRecord13fb6b0&& a_other) noexcept = default;
