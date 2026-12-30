@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing; the included unmapped/support/Callback.h, FreeFunction_14810d0.h, FreeFunction_147b3c0.h and Object1481a20.h, labelled there).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing; the included unmapped/support/Callback.h, FreeFunction_14810d0.h, FreeFunction_147b3c0.h, Object1481a20.h and SocketJob147f2e0.h, labelled there).
 // Code origin: the failed branches are adapted from FailRequest in unmapped/support/FreeFunction_12e1aa0.h; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.
@@ -7,7 +7,9 @@
 // Operation14804e0: GUESS(low) STANDIN; partial view of Obj_14810d0 (unmapped/support/FreeFunction_14810d0.h)
 // Operation1480fc0: GUESS(low) STANDIN; partial view; the merged unit of the constructor at 0x1480fc0 has another
 // Launch, CanStart14804e0, DeleteOperation_147e2c0, kNotConnected14804e0, Function14804e0, Function147ff10, Function14802f0: GUESS(low)
-// target, flag1250, flag1268, unk1A0, unk1B0, unk1C0, unk1D8, unk208, unk00E0, unk01A8, unk01B8, unk1251, unk148, queues, low, high, link: GUESS(low)
+// target, flag1250, flag1268, unk1A0, unk1B0, unk1C0, unk1D8, unk208, unk00E0, unk01A8, unk01B8, unk1F0, unk1228, unk1251, unk148, unk00, unk08, unk10, queues, low, high, link: GUESS(low)
+// Registration14804e0: GUESS(low) STANDIN; that the client's members at 0x1C0 and 0x1D8 are of this type is a guess
+// ByteQueue147f2e0: from unmapped/support/SocketJob147f2e0.h, labelled there; that the member at 0x208 is one is a guess
 // a_operation, a_result, callback, client, node: GUESS(low)
 // bnet::BaseCallback, bnet::Callback, bnet::HttpResponseInfo, Clone, params, requestId, result, bnet::UniquePtr, Composite_14810d0, Node_14810d0, Function147b3c0, PeerLink1481a20: from unmapped/support/Callback.h, unmapped/support/UniquePtr.h, unmapped/support/FreeFunction_14810d0.h, unmapped/support/FreeFunction_147b3c0.h, unmapped/support/Object1481a20.h, labelled there
 // a_range, a_queues, a_callback, a_progress, a_release, a_rest, operation, proxy, memory, a_unk1A0, a_unk1B0, a_unk1C0, a_unk1D8, a_unk208, a_target, a_other: GUESS(low)
@@ -23,6 +25,7 @@
 #include "FreeFunction_14810d0.h"
 #include "FreeFunction_147b3c0.h"
 #include "Object1481a20.h"
+#include "SocketJob147f2e0.h"
 
 namespace bnet
 {
@@ -71,6 +74,16 @@ struct Range14804e0
     std::uint64_t high;  // 08
 };
 
+// guess: a registration with a source of events: two numbers, all bits set while there is none, and the source. The
+// destructor at 0x1481dc0 gives it back through the source.
+struct Registration14804e0
+{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    void*         unk10;  // 10
+};
+static_assert(sizeof(Registration14804e0) == 0x18, "Registration14804e0 size");
+
 // The client that runs the operations. Partial view. It takes new ones through its second base.
 class Target14804e0 : public CompositeBase130a390
 {
@@ -93,9 +106,11 @@ public:
     std::uint8_t      unk01A8[0x8];     // 01A8
     std::uint64_t     unk1B0;           // 01B0
     std::uint8_t      unk01B8[0x8];     // 01B8
-    std::uint8_t      unk1C0[0x18];     // 01C0
-    std::uint8_t      unk1D8[0x30];     // 01D8
-    std::uint8_t      unk208[0x1048];   // 0208
+    Registration14804e0 unk1C0;         // 01C0
+    Registration14804e0 unk1D8;         // 01D8
+    std::uint8_t      unk1F0[0x18];     // 01F0
+    ByteQueue147f2e0  unk208;           // 0208
+    std::uint8_t      unk1228[0x28];    // 1228
     std::atomic<bool> flag1250;         // 1250
     std::uint8_t      unk1251[0x17];    // 1251
     std::atomic<bool> flag1268;         // 1268
@@ -112,8 +127,8 @@ static_assert(offsetof(Target14804e0, flag1268) == 0x1268, "Target14804e0::flag1
 class Operation14804e0 : public Composite_14810d0, public Node_14810d0
 {
 public:
-    Operation14804e0(const Owner147b3e0& a_unk1A0, std::uint64_t a_unk1B0, const std::uint8_t* a_unk1C0, const std::uint8_t* a_unk1D8,
-        const std::uint8_t* a_unk208, Range14804e0 a_range, const Queues14804e0& a_queues, const Callback14804e0& a_callback,
+    Operation14804e0(const Owner147b3e0& a_unk1A0, std::uint64_t a_unk1B0, const Registration14804e0& a_unk1C0, const Registration14804e0& a_unk1D8,
+        const ByteQueue147f2e0& a_unk208, Range14804e0 a_range, const Queues14804e0& a_queues, const Callback14804e0& a_callback,
         const Progress14804e0& a_progress);  // callee at 0x14810d0
     ~Operation14804e0() override;
     void AsyncSlot00() override;
@@ -131,8 +146,8 @@ void DeleteOperation_147e2c0(Operation14804e0* a_operation);  // callee at 0x147
 class Operation1480fc0 : public Composite_14810d0, public Node_14810d0
 {
 public:
-    Operation1480fc0(const Owner147b3e0& a_unk1A0, std::uint64_t a_unk1B0, const std::uint8_t* a_unk1C0, const std::uint8_t* a_unk1D8,
-        const std::uint8_t* a_unk208, Range14804e0 a_range, const Queues14804e0& a_queues, const Callback14804e0& a_callback);  // callee at 0x1480fc0
+    Operation1480fc0(const Owner147b3e0& a_unk1A0, std::uint64_t a_unk1B0, const Registration14804e0& a_unk1C0, const Registration14804e0& a_unk1D8,
+        const ByteQueue147f2e0& a_unk208, Range14804e0 a_range, const Queues14804e0& a_queues, const Callback14804e0& a_callback);  // callee at 0x1480fc0
     ~Operation1480fc0() override;
     void AsyncSlot00() override;
     float AsyncSlot01() override;

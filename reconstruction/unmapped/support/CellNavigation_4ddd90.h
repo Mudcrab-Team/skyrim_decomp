@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the append step is the one of the included unmapped/support/List6b7650.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// CellNavigation_4ddd90: GUESS(low) STANDIN; partial view of CellNavigation (skyrim/ai/Pathing_4d6dc0.h), which declares no member and calls the list that both functions are given an event
+// CellNavigation_4ddd90: GUESS(low) STANDIN; partial view of CellNavigation (skyrim/ai/Pathing_4d6dc0.h), which declares no member and declares the argument of both functions as an event, not a list
 // Update05, Update06: GUESS(low); the names that header gives the two functions
 // Form4ddd90, NavMesh4ddd90, NavMeshPointer4ddd90, NavMeshArray4ddd90, NavMeshCollector4ddd90: GUESS(low) STANDIN
-// IsDeleted, Acquire, ForEach, First, Last, navmeshes, list, flags, unk08, unk14, Allocator, Function, a_navmesh, a_other, a_function, a_list, guard, item, last, pointer: GUESS(low)
+// IsDeleted, Acquire, ForEach, First, Last, navmeshes, list, flags, unk08, unk14, Allocator, Function, a_navmesh, a_object, a_other, a_function, a_list, guard, item, last, pointer: GUESS(low)
 // List6b7650, Add: GUESS(low); from unmapped/support/List6b7650.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, iSize, pBuffer: EXE_RTTI; from bscore/BSTArray_3aa130.h, labelled there
 // BSScrapArrayAllocator: EXE_RTTI; from bscore/BSTArray_4e9760.h, labelled there
@@ -60,10 +60,7 @@ public:
     // Refers to the object of a_other and adds a reference to it, if there is one.
     NavMeshPointer4ddd90(const NavMeshPointer4ddd90& a_other) : BSTSmartPointer<BSNavmesh_4dd310>(a_other)
     {
-        if (a_other.ptr) {
-            // Interlocked, as the step that gives a reference back is.
-            _InterlockedIncrement(&a_other.ptr->refCount);
-        }
+        Acquire(ptr);
     }
 
 private:
@@ -73,6 +70,15 @@ private:
         if (a_navmesh) {
             // Interlocked, as the step that gives a reference back is.
             _InterlockedIncrement(&a_navmesh->refCount);
+        }
+    }
+
+    // Adds a reference to a_object, if there is one.
+    static void Acquire(BSNavmesh_4dd310* a_object)
+    {
+        if (a_object) {
+            // Interlocked, as the step that gives a reference back is.
+            _InterlockedIncrement(&a_object->refCount);
         }
     }
 };

@@ -23,9 +23,9 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* a_items, std::uint32_t a_coun
         delete[] a_out;
         a_out = newData;
     } else {
+        // BUG: original makes room for a_count items only and then writes from the old count on.
         a_out = new BGSHeadPart*[a_count];
     }
-    // The index is added up in the width of a pointer, so that it cannot wrap at 32 bits.
     for (std::uint32_t i = 0; i < a_count; ++i) {
         a_out[std::size_t{ oldCount } + i] = a_items[i];
     }
