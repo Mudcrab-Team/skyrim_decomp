@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bshavok/bhkRagdollTemplateData_109cec0.h, bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/NiAVObject_1054670.h, bshavok/bhkCapsuleShape_1088490.h, bshavok/bhkLimitedHingeConstraint_108faa0.h and bscore/AutoMemContext.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
-// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the included header takes two names from CommonLibSSE-NG (MIT).
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the included header takes the name Unk_2F from CommonLibSSE-NG (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

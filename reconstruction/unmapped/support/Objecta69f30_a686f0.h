@@ -39,7 +39,8 @@ public:
     ContentIds_a686f0() {}
     ContentIds_a686f0(const ContentIds_a686f0& a_other);  // callee at 0x584950
 
-    // Destroys the identifiers and gives the storage back; the array is empty afterwards.
+    // Destroys the identifiers and gives the storage back.
+    // NOTE: original notes the size as zero here too, as its arrays do whenever they give their storage back.
     ~ContentIds_a686f0()
     {
         if (QItems()) {
