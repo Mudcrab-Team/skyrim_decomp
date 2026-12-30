@@ -23,6 +23,7 @@ using ByteArray6e3f40 = BSScrapArray<std::uint8_t>;
 // Orders two bytes from low to high.
 struct ByteQuickSortFunctor
 {
+    // Gives 1, -1 or 0 as the left byte is above, below or equal to the right one.
     int operator()(const std::uint8_t& a_left, const std::uint8_t& a_right) const
     {
         if (a_left > a_right) {

@@ -5,14 +5,14 @@
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // NiPointer, NiRefObject, _InterlockedIncrement, _InterlockedDecrement: from gamebryo/nimain/NiPointer.h, labelled there
 // BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); a sibling body resembles each, nothing was adapted from it
-// unk55, unk000, unk170, object, old, held, get, size, block, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
+// unk55, unk000, unk170, object, old, held, get, size, block, count, i, kBloodEffectsMemoryContext, kBloodEffectsPriority, kTexturePathSize, kLocalStorage, parent, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
 // BSTask, IOTask, QueuedFile, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSAutoQueuedResourceCollection, BSResource, BSResource::EntryDB, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, BSModelDB, BSModelDB::DBTraits, BSModelDB::QueuedHandles, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
 // TES::PreloadBloodEffects, TES::CreateTextureImage, QueuedFile::QueuedFile, TES::bloodDecalTexture, TES::queuedBloodSprayWaterSplashHandle, QueuedFile::BeginProcessing, BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase, sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES, NiSourceTexture, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSModelDB::DBTraits::ArgsType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTask::IncRef, BSTask::DecRef, BSTask::taskRefs, BSTask::data0C, BSTask::data10, QueuedFile::data18, BSQueuedResourceCollectionBase::unk40, BSQueuedResourceCollectionBase::unk48, BSQueuedResourceCollectionBase::unk50, BSQueuedResourceCollectionBase::unk54, BSQueuedResourceCollectionBase::unk56: GUESS(low)
-// BSTSmartPointer::ptr, BSTSmallArrayHeapAllocator::capacityAndFlag, BSTSmallArrayHeapAllocator::storage, BSTSmallArrayHeapAllocator::kLocalStorage, BSTArrayBase::count, QueuedEntry, QueuedEntry::unk00, QueuedEntry::unk08, BSQueuedResourceCollection::entries, BSQueuedResourceCollection::EntryArray: GUESS(low)
-// BSAutoQueuedResourceCollection::Queue, BSAutoQueuedResourceCollection::collection, BSAutoQueuedResourceCollection::parent, BSAutoQueuedResourceCollection::priority, BSModelDB::QueuedHandles::QueueModel, ArgsType::unk00, ArgsType::unk04, ArgsType::unk08, ArgsType::unk09, ArgsType::unk0A, ArgsType::unk0B, PostFlushNotify::Slot00: GUESS(low)
-// TES::kBloodEffectsMemoryContext, TES::kBloodEffectsPriority, Functionfd39a0, g_bloodSprayModel20a66b0, g_waterSplashModel20a94e8, g_bloodDecalTexture20a66f8, g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8: GUESS(low)
+// BSTSmartPointer::ptr, BSTSmallArrayHeapAllocator::capacityAndFlag, BSTSmallArrayHeapAllocator::storage, QueuedEntry, QueuedEntry::unk00, QueuedEntry::unk08, BSQueuedResourceCollection::entries, BSQueuedResourceCollection::EntryArray: GUESS(low)
+// BSAutoQueuedResourceCollection::Queue, BSAutoQueuedResourceCollection::collection, BSAutoQueuedResourceCollection::priority, BSModelDB::QueuedHandles::QueueModel, ArgsType::unk00, ArgsType::unk04, ArgsType::unk08, ArgsType::unk09, ArgsType::unk0A, ArgsType::unk0B, PostFlushNotify::Slot00: GUESS(low)
+// Functionfd39a0, g_bloodSprayModel20a66b0, g_waterSplashModel20a94e8, g_bloodDecalTexture20a66f8, g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (CC0-1.0); nothing was adapted from it
@@ -28,7 +28,7 @@
 #include "../../gamebryo/nimain/NiPointer.h"
 
 // The global sized release that a failed task construction calls; not compared here.
-void operator delete(void* block, std::size_t size) noexcept;
+void operator delete(void* block, std::size_t size);
 
 // Holds one reference to a shared task object.
 // RULE-EXCEPTION: R1, the merged smart pointer headers bind the count to other classes than BSTask.
@@ -36,8 +36,10 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Starts with no object held.
     BSTSmartPointer() : ptr(nullptr) {}
 
+    // Gives the reference back and deletes the object when it was the last one.
     ~BSTSmartPointer()
     {
         T* held = ptr;
@@ -46,6 +48,7 @@ public:
         }
     }
 
+    // Takes a reference to the new object, then gives back the one that was held.
     BSTSmartPointer& operator=(T* object)
     {
         T* old = ptr;
@@ -61,8 +64,11 @@ public:
         return *this;
     }
 
+    // Tells whether an object is held.
     explicit operator bool() const { return ptr != nullptr; }
+    // The held object.
     T* get() const { return ptr; }
+    // Access to the held object.
     T* operator->() const { return ptr; }
 
     T* ptr;  // 00
@@ -72,6 +78,7 @@ public:
 class BSTask
 {
 public:
+    // Takes the memory of a task from the memory manager.
     static void* operator new(std::size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -79,6 +86,7 @@ public:
 
     virtual ~BSTask();
 
+    // Takes one more reference.
     void IncRef()
     {
         // Counts are changed atomically across task threads.
@@ -191,6 +199,7 @@ public:
     // the top bit marks storage that still sits inside the owner
     static constexpr std::uint32_t kLocalStorage = 0x80000000;
 
+    // Starts on the storage inside the owner.
     BSTSmallArrayHeapAllocator() : capacityAndFlag(kLocalStorage) {}
 
     std::uint32_t capacityAndFlag;           // 00
@@ -213,6 +222,7 @@ public:
         ~EntryArray();
     };
 
+    // Passes the priority and the parent task to the base.
     BSQueuedResourceCollection(std::uint32_t priority, QueuedFile* parent) : BSQueuedResourceCollectionBase(priority, parent) {}
     ~BSQueuedResourceCollection() override;
 
@@ -225,6 +235,7 @@ namespace BSModelDB
     class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
     {
     public:
+        // Passes the priority and the parent task to the collection.
         QueuedHandles(std::uint32_t priority, QueuedFile* parent) : BSQueuedResourceCollection(priority, parent) {}
         ~QueuedHandles() override;
 
@@ -240,6 +251,7 @@ namespace TESModelDB
     class TESQueuedHandles : public BSModelDB::QueuedHandles
     {
     public:
+        // Passes the priority and the parent task to the base.
         TESQueuedHandles(std::uint32_t priority, QueuedFile* parent) : QueuedHandles(priority, parent) {}
         ~TESQueuedHandles() override;
     };
@@ -250,11 +262,13 @@ template <class T>
 class BSAutoQueuedResourceCollection
 {
 public:
+    // Keeps the parent task and the priority for the collection it creates later.
     BSAutoQueuedResourceCollection(QueuedFile* parentTask, std::uint32_t taskPriority) :
         parent(parentTask),
         priority(taskPriority)
     {}
 
+    // Starts the collection, if one was made.
     virtual ~BSAutoQueuedResourceCollection()
     {
         if (collection) {
@@ -262,6 +276,7 @@ public:
         }
     }
 
+    // Queues one model, creating the collection on the first call.
     void Queue(const char* const& modelPath, const BSModelDB::DBTraits::ArgsType& args)
     {
         if (!collection) {
@@ -311,6 +326,8 @@ public:
     static constexpr std::uint32_t kBloodEffectsMemoryContext = 0x5F;
     // queue priority of the preload tasks
     static constexpr std::uint32_t kBloodEffectsPriority = 5;
+    // room for the path of the blood decal texture
+    static constexpr std::size_t kTexturePathSize = 0x104;
 
     // Once per game: queues the blood spray and water splash models under one parent task, then loads the blood
     // decal texture when one is named.

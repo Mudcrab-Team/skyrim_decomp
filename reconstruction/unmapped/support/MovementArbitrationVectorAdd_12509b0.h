@@ -1,10 +1,10 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, unmapped/support/FreeFunction_120e310.h, labelled there; the pinned image listing and its type information).
+// Source exposure: mixed (names and declarations from the sibling decompilation; gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, unmapped/support/FreeFunction_120e310.h, labelled there; the pinned image listing and its run-time type information).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: MovementArbitrationVectorAdd::Arbitrate, from src/f4staging/f4blk_142560000_a_f2.cpp (0x14256a320) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_a_f2.cpp:8
 // MovementArbitrationVectorAdd: EXE_RTTI
-// Arbitrate, WeightedModifierVisitor_12509b0, MovementVector_12509b0, WeightedModifier_12509b0, angles, fSpeed, fWeight, Value, GetFirst, GetNext, aVisitor, aRetValue, aY, aX, direction, modifier, delta, horizontal, pitch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Arbitrate, WeightedModifierVisitor_12509b0, MovementVector_12509b0, WeightedModifier_12509b0, angles, fSpeed, fWeight, Value, GetFirst, GetNext, aVisitor, aRetValue, direction, modifier, delta, horizontal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Point_12509b0, x, y, z, sum, Unk_00, Function1250bf0, hasSpeed, aModifier: GUESS(low)
 // g_unk331c458, g_unk331c45c, g_unk331c460: from gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, labelled there
 // Function120e310, Vec3_120e310, x00, y04, z08: from unmapped/support/FreeFunction_120e310.h, labelled there

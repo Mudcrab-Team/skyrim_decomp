@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, unmapped/support/FreeFunction_120e310.h, labelled there; the pinned image listing and its type information).
+// Source exposure: mixed (names and declarations from the sibling decompilation; gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, unmapped/support/FreeFunction_120e310.h, labelled there; the pinned image listing and its run-time type information).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: MovementArbitrationVectorAdd::Arbitrate, from src/f4staging/f4blk_142560000_a_f2.cpp (0x14256a320) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

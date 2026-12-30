@@ -25,7 +25,7 @@ void TES::PreloadBloodEffects()
     }
 
     if (*g_bloodDecalTexture20a66f8) {
-        char path[0x104];
+        char path[kTexturePathSize];
         sprintf_s(path, sizeof(path), g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8, g_bloodDecalTexture20a66f8);
         CreateTextureImage(path, bloodDecalTexture, false, false);
     }
