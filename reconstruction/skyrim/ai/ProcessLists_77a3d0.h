@@ -9,10 +9,7 @@
 // ProcessLists::unk000, BSTSingletonSDM, BSTSingletonSDM::singleton: GUESS(low)
 // Crime, Crime::unk00, CrimeList: GUESS(low); partial view of the class in skyrim/ai/Crime.h
 // BSTempEffect, SyncQueueObj, MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Entry3245568, Entry3245568::unk00, g_array3245568: GUESS(low)
-// BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item: from bscore/BSSimpleList.h, labelled there
-// g_array3245540: from bscore/BSTArray_1748790.h, labelled there
-// BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free: from bscore/BSTArray_585690.h, labelled there
-// BSSemaphore: from skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
+// BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTArray_585690.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
 // DestroyElements, ReleaseElements, DropHeadCrime, a_array, a_list, count, item, i, crime, list: GUESS(low)
 #pragma once
 
