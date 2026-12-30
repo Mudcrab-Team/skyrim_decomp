@@ -1,6 +1,7 @@
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from the local instruction listings of the
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
 // 0x1e0b10 TESContainer::GetItemCount
+// CI hash: 0x1e1160 ??_GTESContainer@@UEAAPEAXI@Z
 #include "TESContainer.h"
 
 std::int32_t TESContainer::GetItemCount(TESBoundObject* a_object) const
@@ -17,4 +18,9 @@ std::int32_t TESContainer::GetItemCount(TESBoundObject* a_object) const
 // TESContainer::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 void TESContainer::InitializeDataComponent()
 {
+}
+
+TESContainer::~TESContainer()
+{
+	FreeObjectList();
 }

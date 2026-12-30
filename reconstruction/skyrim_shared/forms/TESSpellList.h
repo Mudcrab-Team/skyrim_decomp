@@ -12,14 +12,18 @@
 class BaseFormComponent
 {
 public:
-    virtual ~BaseFormComponent() = default;
+    virtual ~BaseFormComponent();
 };
+inline BaseFormComponent::~BaseFormComponent() {}
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 class TESSpellList : public BaseFormComponent
 {
 public:
+    TESSpellList();
+    ~TESSpellList() override { FreeSpellList(); }
     virtual void InitializeDataComponent();  // compared: 0x1f0ad0
+    void FreeSpellList();
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

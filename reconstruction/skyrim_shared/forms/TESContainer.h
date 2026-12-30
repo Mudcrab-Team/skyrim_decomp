@@ -14,6 +14,8 @@
 #include "../forms/BaseFormComponent.h"
 #include "../forms/TESForm.h"
 
+inline BaseFormComponent::~BaseFormComponent() {}
+
 
 // The object a container entry, a reference and an inventory entry point at. This stand-in, shared by refs/TESObjectREFR.h and
 // inventory/InventoryChanges.h, and the TESBoundObject of forms/TESBoundObject.h are still two models of one class: that
@@ -60,6 +62,7 @@ public:
 
 	// GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); signature derived from the listing
 	std::int32_t GetItemCount(TESBoundObject* a_object) const;
+	void FreeObjectList();
 
 	// containerObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	ContainerObject** containerObjects;  // 08

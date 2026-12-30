@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x25cd90 BGSArtObject::BGSArtObject
 // CI hash: 0x25cd90 ??0BGSArtObject@@QEAA@XZ
+// 0x25d700 BGSArtObject::`scalar deleting destructor'
+// CI hash: 0x25d700 ??_GBGSArtObject@@UEAAPEAXI@Z
 // Adapted bodies: none.
 #include "BGSArtObject_25cd90.h"
 
@@ -13,3 +15,4 @@ BGSArtObject::BGSArtObject()
     formType = 0x7D;
     data_raw = 0;
 }
+
