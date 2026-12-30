@@ -1,4 +1,4 @@
-// Source exposure: mixed (the run-time type information of the pinned image; CrashLogger PDB names; community headers; the pinned image listing; the merged bsmain/TES_1a4170.cpp; an FO4 PDB name via the shared AutoMemContext header; sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (the run-time type information of the pinned image; CrashLogger PDB names; community headers; the pinned image listing; the merged bsmain/TES_1a4170.cpp; an FO4 PDB name via the shared AutoMemContext header; bscore/MemoryManager.h, gamebryo/nimain/NiPointer.h and bscore/AutoMemContext.h, labelled there; sibling bodies named by the origin check only, not opened).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp

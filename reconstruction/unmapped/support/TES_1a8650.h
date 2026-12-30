@@ -1,8 +1,11 @@
-// Source exposure: mixed (the run-time type information of the pinned image; CrashLogger PDB names; community headers; the pinned image listing; the merged bsmain/TES_1a4170.cpp; an FO4 PDB name via the shared AutoMemContext header; sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (the run-time type information of the pinned image; CrashLogger PDB names; community headers; the pinned image listing; the merged bsmain/TES_1a4170.cpp; an FO4 PDB name via the shared AutoMemContext header; bscore/MemoryManager.h, gamebryo/nimain/NiPointer.h and bscore/AutoMemContext.h, labelled there; sibling bodies named by the origin check only, not opened).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// NiPointer, NiRefObject, _InterlockedIncrement, _InterlockedDecrement: from gamebryo/nimain/NiPointer.h, labelled there
+// BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); a sibling body resembles each, nothing was adapted from it
+// unk55, unk000, unk170, object, old, held, get, size, block, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
 // BSTask, IOTask, QueuedFile, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSAutoQueuedResourceCollection, BSResource, BSResource::EntryDB, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, BSModelDB, BSModelDB::DBTraits, BSModelDB::QueuedHandles, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
 // TES::PreloadBloodEffects, TES::CreateTextureImage, QueuedFile::QueuedFile, TES::bloodDecalTexture, TES::queuedBloodSprayWaterSplashHandle, QueuedFile::BeginProcessing, BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase, sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES, NiSourceTexture, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSModelDB::DBTraits::ArgsType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,9 +14,9 @@
 // BSAutoQueuedResourceCollection::Queue, BSAutoQueuedResourceCollection::collection, BSAutoQueuedResourceCollection::parent, BSAutoQueuedResourceCollection::priority, BSModelDB::QueuedHandles::QueueModel, ArgsType::unk00, ArgsType::unk04, ArgsType::unk08, ArgsType::unk09, ArgsType::unk0A, ArgsType::unk0B, PostFlushNotify::Slot00: GUESS(low)
 // TES::kBloodEffectsMemoryContext, TES::kBloodEffectsPriority, Functionfd39a0, g_bloodSprayModel20a66b0, g_waterSplashModel20a94e8, g_bloodDecalTexture20a66f8, g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (CC0-1.0); nothing was adapted from it
 #pragma once
 
 #include <cstddef>
@@ -191,7 +194,7 @@ public:
     BSTSmallArrayHeapAllocator() : capacityAndFlag(kLocalStorage) {}
 
     std::uint32_t capacityAndFlag;           // 00
-    alignas(8) std::uint8_t storage[SIZE];   // 08
+    std::uint64_t storage[SIZE / 8];         // 08
 };
 
 struct QueuedEntry
@@ -300,7 +303,7 @@ extern const char g_texturePathFormat17f41f0[];
 extern const char g_dataFolder17f41e4[];
 extern const char g_texturesFolder17f41d8[];
 
-// RULE-EXCEPTION: R1, partial view: the merged bsmain/TES_1a4170.h does not name the two members used here.
+// RULE-EXCEPTION: R1, partial view: the merged TES class of bsmain does not name the two members used here.
 class TES
 {
 public:
@@ -309,7 +312,8 @@ public:
     // queue priority of the preload tasks
     static constexpr std::uint32_t kBloodEffectsPriority = 5;
 
-    // Queues the blood spray and water splash models once and loads the blood decal texture.
+    // Once per game: queues the blood spray and water splash models under one parent task, then loads the blood
+    // decal texture when one is named.
     void PreloadBloodEffects();  // compared: 0x1a8650
 
     // Clears the output texture, then loads the named texture into it unless the load fails.
