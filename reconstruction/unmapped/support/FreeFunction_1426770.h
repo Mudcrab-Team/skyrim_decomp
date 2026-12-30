@@ -1,14 +1,12 @@
 // Source exposure: mixed (the pinned image listing; through unmapped/support/FreeFunction_1426420.h, unmapped/support/FixedVector_1404890.h and std/HookAllocator12655f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1426420.cpp of this project (CC0-1.0), the same function for floating point numbers; the changes for whole numbers are written from the pinned image listing.
-// Adapted bodies: none in this header.
 // Function1426770, NumberList1426770, GetInteger1426770, a_root, a_path, a_out, a_node, a_value, a_text, a_count, node, child, result, value, digits: GUESS(low)
 // atoi_13da7d0: GUESS(low); named after the library function it calls. unmapped/support/FreeFunction_aa5af0.h declares it without arguments; here it takes a text and gives the number in it.
 // kListNode1426420, kNumberNode1426420, kNotANumber1426420, NumberText1426420: from unmapped/support/FreeFunction_1426420.h, labelled there
 // ConfigNode, childCount, children, text, textLength, type, Function13e6be0: from unmapped/support/FreeFunction_13f2020.h, labelled there
 // bnet, impl, FixedVector, clear, reserve, emplace_back: from unmapped/support/FixedVector_1404890.h, labelled there
-// FixedString, append, data: from unmapped/support/FixedString_1349f30.h, labelled there
-// HookAllocator12655f0: from std/HookAllocator12655f0.h, labelled there
+// FixedString, append, data, HookAllocator12655f0: from unmapped/support/FixedString_1349f30.h and std/HookAllocator12655f0.h, labelled there
 #pragma once
 
 #include <cstddef>
