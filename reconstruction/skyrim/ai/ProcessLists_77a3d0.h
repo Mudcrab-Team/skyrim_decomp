@@ -7,7 +7,8 @@
 // ProcessLists::movementSync, ProcessLists::unk028: GUESS(low); the merged header declares the two words as movementSyncSema
 // ProcessLists::highActorHandles, ProcessLists::lowActorHandles, ProcessLists::middleHighActorHandles, ProcessLists::middleLowActorHandles, ProcessLists::allProcesses, ProcessLists::globalCrimes, ProcessLists::globalTempEffects, ProcessLists::globalEffectsLock, ProcessLists::magicEffects, ProcessLists::magicEffectsLock, ProcessLists::interfaceEffects, ProcessLists::interfaceEffectsLock, ProcessLists::tempShouldMoves, ProcessLists::aliveActorList, ProcessLists::initPackageLocationsQueue, ProcessLists::packageLocationsQueueLock, ProcessLists::initAnimPositionQueue, ProcessLists::syncPositionQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header
 // ProcessLists::muzzleFlashes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header
-// ProcessLists::unk000, BSTSingletonSDM, BSTSingletonSDM::singleton: GUESS(low)
+// BSTSingletonSDM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessLists::unk000, BSTSingletonSDM::singleton: GUESS(low)
 // Crime, Crime::unk00, CrimeList: GUESS(low); partial view of the class in skyrim/ai/Crime.h
 // BSTempEffect, SyncQueueObj, MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Entry3245568, Entry3245568::unk00, g_array3245568: GUESS(low)
 // BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTArray_585690.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
@@ -37,7 +38,7 @@ static_assert(sizeof(Crime) == 0x78, "Crime size");
 
 using CrimeList = BSSimpleList<Crime*>;
 
-// A counted pointer whose destructor gives its count back.
+// guess: a counted pointer whose destructor gives its count back.
 template <class T>
 struct CountedPointer77a3d0
 {
@@ -46,7 +47,7 @@ struct CountedPointer77a3d0
     T* pointer;  // 00
 };
 
-// An element of the second array that is emptied here.
+// An element of the second array, whose storage the destructor of ProcessLists gives back.
 struct Entry3245568
 {
     ~Entry3245568();  // callee at 0x78b870
@@ -62,12 +63,10 @@ inline void DestroyElements(BSTArray<T>& a_array)
 {
     if (a_array.data) {
         const std::uint32_t count = a_array.size;
-        if (count) {
-            T* item = static_cast<T*>(a_array.data);
-            for (std::uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
+        T* item = static_cast<T*>(a_array.data);
+        for (std::uint32_t i = 0; i < count; ++i) {
+            item->~T();
+            ++item;
         }
         a_array.size = 0;
     }
@@ -89,10 +88,10 @@ inline void ReleaseElements(BSTArray<T>& a_array)
     }
 }
 
-// noinline: own body at 0x78b620; the image calls it out of line
+// noinline: own body at 0x78b620, compared by the merged unit unmapped/support/Func_78b620.cpp
 template <>
 BSSimpleList<std::uint32_t>::~BSSimpleList();
-// noinline: own body at 0x78b740; the image calls it out of line
+// noinline: own body at 0x78b740, compared by the merged unit leaves/EhBSTArraySmartDtor.cpp
 template <>
 BSTArray<CountedPointer77a3d0<SyncQueueObj>>::~BSTArray();
 
