@@ -1,6 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from the included headers).
 // Code origin: written from the pinned image listing; the texts and the list use the declarations of TextRecord13fb1e0.h, the second text InlineText13f9a70.h.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x13fb6b0 TextEntry13fb6b0::TextEntry13fb6b0(TextEntry13fb6b0&&)
 // CI hash: 0x13fb6b0 ??0TextEntry13fb6b0@@QEAA@$$QEAV0@@Z

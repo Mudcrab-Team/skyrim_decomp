@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: written from the pinned image listing; the layout follows CheckedOptional.h.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none.
 // MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h is a view of such a value without a move
 // storage, hasData, a_other, T: GUESS(low)
 #pragma once

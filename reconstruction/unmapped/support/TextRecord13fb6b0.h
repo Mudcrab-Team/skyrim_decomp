@@ -1,6 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from the included headers).
 // Code origin: written from the pinned image listing; the texts and the list use the declarations of TextRecord13fb1e0.h, the second text InlineText13f9a70.h.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none.
 // TextEntry13fb6b0: GUESS(low) STANDIN; the merged FixedVector13fa000.h declares the same move as Element13fb6b0 and TextRecord1452890.h as Entry1452890, both without the members
 // MovableOptional13fb6b0: from MovableOptional13fb6b0.h, labelled there
 // Part13fb6b0, Name13fb6b0, unk000, unk008, unk010, unk018, unk020, text028, unk110, unk118, values120, unk138, unk140, unk148, unk158, part160, texts240: GUESS(low)
