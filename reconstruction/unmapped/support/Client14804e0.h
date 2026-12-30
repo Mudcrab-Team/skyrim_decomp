@@ -34,8 +34,9 @@ class AsyncOperationProxy : public impl::AsyncOperation
 public:
     explicit AsyncOperationProxy(impl::AsyncOperation* a_operation);  // callee at 0x12ed4b0; takes over the operation's number
     explicit AsyncOperationProxy(std::uint64_t a_result);             // callee at 0x12ed530; for an operation that is done already
-    // noexcept: declared only here. At the call in Function14804e0 the other proxy waits for its clean-up and the exception
-    // data has no terminate state or other entry for the call; a merged unit compares this constructor as noexcept.
+    // The merged unmapped/support/AsyncOperationProxy_12b3440.cpp defines this constructor as noexcept. At the call in
+    // Function14804e0 the other proxy waits for its clean-up, and the call after it has its exception entry.
+    // noexcept: declared only here; the callee moves members and counts a reference under a lock, nothing in it can throw.
     AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept;      // callee at 0x12b3440
 
     void AsyncSlot00() override;

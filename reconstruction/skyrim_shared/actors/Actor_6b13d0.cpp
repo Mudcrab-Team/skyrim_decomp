@@ -20,7 +20,9 @@ bool Actor::Function6b13d0()
     bool result = g_animationQueryEnabled6b13d0 && actorState1.sitSleepState == SIT_SLEEP_STATE::kNormal;
 
     BSTSmartPointer<BSAnimationGraphManager> manager;
-    // NOTE: original holds a graph reference that is never set.
+    // NOTE: original quirk (R36): this pointer is made and released but never set or read. The merged
+    // gamebryo/nianimation/BSAnimationGraphManager_bc0680.cpp and skyrim_shared/actors/Actor_6b1ab0.cpp have the same
+    // leftover.
     BSTSmartPointer<BShkbAnimationGraph> graph;
     if (result && GetAnimationGraphManagerImpl(manager)) {
         bool                           found = false;

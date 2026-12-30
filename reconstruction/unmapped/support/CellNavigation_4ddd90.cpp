@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, bscore/BSTArray_4e9760.h, bscore/BSTSmartPointer.h, unmapped/support/FreeFunction_4dd310.h, bscore/BSReadWriteLock_ef20.h, skyrim/ai/Pathing_4d6dc0.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of unmapped/support/List6b7650.h, bscore/BSTArray_3aa130.h, bscore/BSTArray_4e9760.h, bscore/BSTSmartPointer.h, unmapped/support/FreeFunction_4dd310.h, bscore/BSReadWriteLock_ef20.h, labelled there; the class and function names follow the merged declaration of CellNavigation, which is not included).
 // Code origin: original reconstruction from the pinned image listing; the append step is the one of the included unmapped/support/List6b7650.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

@@ -24,7 +24,7 @@ bnet::AsyncOperationProxy Client14804e0::Function14804e0(const Range14804e0& a_r
     }
 
     Target14804e0* client = target;
-    // NOTE: original reads the second flag (flag1268) and does not use what it read.
+    // guess: synchronize with the thread that published the client's second flag.
     client->flag1268.load();
     return client->Launch<Operation14804e0>(&DeleteOperation_147e2c0, client->unk1A0, client->unk1B0, client->unk1C0, client->unk1D8, client->unk208,
         a_range, a_queues, a_callback, a_progress);
@@ -44,7 +44,7 @@ bnet::AsyncOperationProxy Client14804e0::Function147ff10(const Range14804e0& a_r
     }
 
     Target14804e0* client = target;
-    // NOTE: original reads the second flag (flag1268) and does not use what it read.
+    // guess: synchronize with the thread that published the client's second flag.
     client->flag1268.load();
     return client->Launch<Operation1480fc0>(&DeleteOperation_147e2c0, client->unk1A0, client->unk1B0, client->unk1C0, client->unk1D8, client->unk208,
         a_range, a_queues, a_callback);
