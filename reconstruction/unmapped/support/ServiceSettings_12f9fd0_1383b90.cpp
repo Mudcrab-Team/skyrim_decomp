@@ -4,15 +4,15 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a10000_4_o2.cpp:19 resembles BSTOptional::operator= (CC0-1.0); nothing was adapted from it
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
-// 0x1383b90 Owner1383b90::Fill
-// CI hash: 0x1383b90 ?Fill@Owner1383b90@@QEAAXHPEBDGH@Z
-#include "Owner1383b90_1383b90.h"
+// 0x1383b90 ServiceSettings_12f9fd0::Fill
+// CI hash: 0x1383b90 ?Fill@ServiceSettings_12f9fd0@@QEAAXHPEBDGH@Z
+#include "ServiceSettings_12f9fd0_1383b90.h"
 
-// Sets the name, the word and the number of the record at a_index.
-void Owner1383b90::Fill(std::int32_t a_index, const char* a_text, std::uint16_t a_word, std::int32_t a_number)
+// Sets the name, the port and the number of the service at a_index.
+void ServiceSettings_12f9fd0::Fill(std::int32_t a_index, const char* a_text, std::uint16_t a_port, std::int32_t a_number)
 {
-    Entry_1383b90& entry = entries[a_index];
-    AssignFixedString13837b0(entry.name, a_text);
-    entry.unk920 = a_word;
-    entry.unk924 = a_number;
+    ServiceSetting_12fa000& setting = services[a_index];
+    AssignFixedString13837b0(setting.name, a_text);
+    setting.port = a_port;
+    setting.unk924 = a_number;
 }
