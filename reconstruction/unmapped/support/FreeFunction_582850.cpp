@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; through unmapped/support/RequestReport582fe0_582fe0.h and its includes, community headers and sibling decompilation code, as their label lines record).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; through unmapped/support/RequestReport582fe0_582fe0.h, bscore/BSString_60b4f0.h and their includes, community headers and sibling decompilation code, as their label lines record).
+// Code origin: the dispatch is written from the pinned image listing; the report steps are those of the merged unit unmapped/support/RequestReport582fe0_582fe0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x582850 Function582850
