@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in included headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing).
 // Code origin: the failed branches are adapted from FailRequest in unmapped/support/FreeFunction_12e1aa0.h; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.
@@ -33,6 +33,8 @@ class AsyncOperationProxy : public impl::AsyncOperation
 public:
     explicit AsyncOperationProxy(impl::AsyncOperation* a_operation);  // callee at 0x12ed4b0; takes over the operation's number
     explicit AsyncOperationProxy(std::uint64_t a_result);             // callee at 0x12ed530; for an operation that is done already
+    // noexcept: the exception data of this move constructor at 0x12b3440 lets no exception out, as the merged
+    // AsyncOperationProxy_12ed570.h says, and the callers' records have no entry for the call.
     AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept;      // callee at 0x12b3440
 
     void AsyncSlot00() override;

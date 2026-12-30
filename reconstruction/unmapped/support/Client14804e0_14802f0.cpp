@@ -1,10 +1,10 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names, only in included headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, only in included headers; the pinned image listing).
 // Code origin: the failed branches are adapted from FailRequest in unmapped/support/FreeFunction_12e1aa0.h; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x14802f0 Client14804e0::Function14802f0
-#include "Operations14804e0.h"
+#include "Client14804e0_14802f0.h"
 
 // Does what Function147ff10 does.
 bnet::AsyncOperationProxy Client14804e0::Function14802f0(const Range14804e0& a_range, const Queues14804e0& a_queues,
