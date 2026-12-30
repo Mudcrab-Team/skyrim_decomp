@@ -1,10 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: the move is written from the pinned image listing; the destructor is adapted from MaybeValue134e120 of the merged unmapped/support/Owner134e120_134e120.h, and Reset from Optional::Reset of the merged unmapped/support/Optional.h; the split into two classes follows the merged CheckedOptional.h.
+// Code origin: the bodies are written from the pinned image listing; the declarations follow merged classes, the value in a union MaybeValue134e120 of unmapped/support/Owner134e120_134e120.h and the split into two classes CheckedOptional.h.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the destructor, from MaybeValue134e120 of unmapped/support/Owner134e120_134e120.h (this project, CC0-1.0)
-// Adapted bodies: Reset, from Optional::Reset of unmapped/support/Optional.h (this project, CC0-1.0)
-// MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h, Optional.h and MaybeValue134e120 (Owner134e120_134e120.h) are views of such a value without a move
-// Reset, value, hasData, a_other, T: GUESS(low)
+// Adapted bodies: none.
+// MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low) STANDIN; the merged CheckedOptional.h, Optional.h and MaybeValue134e120 (Owner134e120_134e120.h) are views of such a value without a move; MaybeValue.h, Optional1277fb0.h and OptionalValue143d140 (TextRecord143d140.h) have a move that assigns to a value which is always there, while the texts held here are made in place
+// value, hasData, a_other, T: GUESS(low)
 #pragma once
 
 #include <memory>
@@ -28,21 +27,9 @@ public:
         }
     }
 
-    // Destroys the value if there is one.
-    ~MovableOptionalBase13fb6b0()
-    {
-        if (hasData)
-        {
-            Reset();
-        }
-    }
-
-    // Destroys the value and marks it as absent.
-    void Reset()
-    {
-        value.~T();
-        hasData = false;
-    }
+    // Destroying the value is no part of the moves compared here; the merged MaybeValue134e120 shows that step. The class has to
+    // declare it, because a union does not destroy its member by itself.
+    ~MovableOptionalBase13fb6b0();  // declared only
 
     union
     {
