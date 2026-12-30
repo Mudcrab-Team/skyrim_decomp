@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR::HasEffectKeyword: CRASHLOGGER_PDB(59818@2026.10.24); the PDB gives the function no parameter and no result, but the listing takes a keyword and hands back what the magic target answers
 // TESObjectREFR, TESObjectREFR::GetMagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slot this unit calls has its name
-// Unk_00 to Unk_5C, a_keyword: GUESS(low)
+// Unk_00 to Unk_5C, a_keyword: GUESS(low); the slot and parameter spellings agree with the approved community header, but this unit takes neither declaration from it
 // BGSKeyword, MagicTarget, MagicTarget::HasMagicEffectWithKeyword: from skyrim_shared/magic/MagicTarget_5d1760.h, labelled there
 #pragma once
 

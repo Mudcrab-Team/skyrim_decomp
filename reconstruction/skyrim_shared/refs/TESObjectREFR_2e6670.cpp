@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6670 TESObjectREFR::HasEffectKeyword
 // CI hash: 0x2e6670 ?HasEffectKeyword@TESObjectREFR@@QEAA_NPEAVBGSKeyword@@@Z
-// Adapted bodies: none
+// Adapted bodies: none; the reconstructed function is in this published change
 #include "TESObjectREFR_2e6670.h"
 
 // Whether a magic effect with the keyword is active on the object; false for an object that magic cannot target.
