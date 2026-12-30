@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; merged units of this project; CrashLogger PDB function boundaries through GuardedLogEmitters1.h).
+// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/WarningLog12586a0.h, unmapped/buffers/CheckedCopy1296c70.h, unmapped/buffers/InlineText130c6e0.h and unmapped/buffers/InlineTextShared.h, labelled there; CrashLogger PDB function boundaries through unmapped/wrappers/GuardedLogEmitters1.h).
 // Code origin: the assignments are written from the pinned image listing; the append steps are adapted from unmapped/buffers/InlineText1270cc0.cpp of this project (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

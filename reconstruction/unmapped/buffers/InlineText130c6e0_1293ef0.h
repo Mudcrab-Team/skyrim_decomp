@@ -1,10 +1,13 @@
-// Source exposure: mixed (the pinned image listing; merged units of this project; CrashLogger PDB function boundaries through GuardedLogEmitters1.h).
+// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/WarningLog12586a0.h, unmapped/buffers/CheckedCopy1296c70.h, unmapped/buffers/InlineText130c6e0.h and unmapped/buffers/InlineTextShared.h, labelled there; CrashLogger PDB function boundaries through unmapped/wrappers/GuardedLogEmitters1.h).
 // Code origin: the assignments are written from the pinned image listing; the append steps are adapted from unmapped/buffers/InlineText1270cc0.cpp of this project (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Append1293ef0, AppendText1293ef0, FitReport1293ef0, Report, a_to, a_text, a_fits, a_message, a_count, blockSize, oldLength, newLength, room, count: GUESS(low)
 // InlineText130c6e0, Clear, Data, TextCapacity, heap, length, inlineText, a_other: from InlineText130c6e0.h, labelled there
 // Text13fc410, Text1270cc0: from InlineText130c6e0.cpp, labelled there
-// CheckedCopy1296c70, InlineTextShared, GuardedLogEmitters1, WRITE_WARNING_LOG: from CheckedCopy1296c70.h, InlineTextShared.h, GuardedLogEmitters1.h and WarningLog12586a0.h, labelled there
+// GuardedLogEmitters1, Wrap1271e50, Wrap1271f50, Text_1acd380: from unmapped/wrappers/GuardedLogEmitters1.h, labelled there
+// CheckedCopy1296c70, Copy: from CheckedCopy1296c70.h, labelled there
+// InlineTextShared, Reserve1268070, text1acd350: from InlineTextShared.h, labelled there
+// WRITE_WARNING_LOG: from unmapped/support/WarningLog12586a0.h, labelled there
 // Adapted bodies: Append1293ef0 and AppendText1293ef0, from InlineText1270cc0::Append and InlineText1270cc0::AppendText (unmapped/buffers/InlineText1270cc0.cpp, this project, CC0-1.0).
 #pragma once
 

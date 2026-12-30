@@ -1,4 +1,4 @@
-// Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
+// Source exposure: mixed (declarations of unmapped/support/WideText12fd9f0.h and unmapped/buffers/CheckedCopy1421070.h, labelled there; the pinned image listing).
 // Code origin: adapted from unmapped/support/WideText141fc80.cpp of this project (CC0-1.0), which does the same for a text of another length.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
