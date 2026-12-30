@@ -23,6 +23,7 @@ public:
     TESSpellList();
     ~TESSpellList() override { FreeSpellList(); }
     virtual void InitializeDataComponent();  // compared: 0x1f0ad0
+    // TESSpellList::FreeSpellList: SIBLING(fo4-private@1b765c70, author-permission); taken from the merged TESSpellList_1f0a90.h
     void FreeSpellList();
 
     // TODO members: replace part of the padding with the members the bodies read,

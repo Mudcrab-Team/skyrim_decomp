@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tescontainer.cpp:105 resembles TESContainer::~TESContainer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:23535 resembles TESContainer::~TESContainer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x1e0b10 TESContainer::GetItemCount
+// 0x1e1160 TESContainer::`scalar deleting destructor'
 // CI hash: 0x1e1160 ??_GTESContainer@@UEAAPEAXI@Z
 #include "TESContainer.h"
 

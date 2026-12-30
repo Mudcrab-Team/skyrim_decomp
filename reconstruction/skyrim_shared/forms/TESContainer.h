@@ -62,6 +62,7 @@ public:
 
 	// GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); signature derived from the listing
 	std::int32_t GetItemCount(TESBoundObject* a_object) const;
+	// TESContainer::FreeObjectList: SIBLING(fo4-private@1b765c70, author-permission); taken from the merged TESContainer_1e0000.h
 	void FreeObjectList();
 
 	// containerObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

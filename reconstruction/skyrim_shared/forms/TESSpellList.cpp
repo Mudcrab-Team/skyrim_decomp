@@ -12,7 +12,7 @@ void TESSpellList::InitializeDataComponent()
 {
 }
 
-
+// emission helper, not compared
 TESSpellList::TESSpellList()
 {
 }
