@@ -76,6 +76,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "switch with default early return plus negated lower-bound early return: 58 bytes, 50/58 matching bytes",
+        "early-return clamp variants, ternaries, assignments, zero local, default arm setting one"
+      ],
+      "still_differs": "the 1.0 copy is after the second mode compare instead of before it; the lower zero return uses xorps instead of movaps from the comparison register",
+      "suspected_cause": "statement arrangement around the default/upper shared return and clamp spelling changes instruction scheduling and zero-return register choice",
+      "best_similarity": 86.21,
+      "similarity_basis": "aligned matching bytes of last compare (50/58)",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
