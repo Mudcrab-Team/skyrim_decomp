@@ -5,8 +5,7 @@
 // a_path, a_dirHash, a_fileHash, path, found, last, it, end, dirHash, fileHash, dirIndex, fileIndex: GUESS(low)
 // ArchiveManager, FindArchiveWithFile, a_archiveType, Archive, FindFile, FindDirectory, a_dirIndex, a_fileIndex, a_fileName, BSHash, archiveType, GetArchiveTypeFromPath, gArchiveArray, empty, begin, end, NiPointer, get: from bssystem/Archive_eb4ba0.h, labelled there
 // NiPointer_2fbd10: from gamebryo/nimain/NiPointer_2fbd10.h, labelled there
-// g_lastArchive33017e8: from bssystem/Archive_e4970.h, labelled there
-// Functionec4a80: from unmapped/support/FreeFunction_ec4a80.h, labelled there
+// g_lastArchive33017e8, Functionec4a80: from bssystem/Archive_e4970.h and unmapped/support/FreeFunction_ec4a80.h, labelled there
 // HoldsType, a_archive, a_types: GUESS(low)
 // MakeDirAndFile_ec44d0: GUESS(low); the name the merged bscore/FreeFunction_ec44d0.h gives the callee
 #pragma once
