@@ -1,6 +1,6 @@
-// Source exposure: mixed (thirdparty/scaleform/GASCapabilitiesCtorFunction_ddcc60.h and the headers included there, labelled there; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASCapabilitiesCtorFunction_ddcc60.h and the headers included there, labelled there, with their CommonLibSSE-NG declarations and CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xddcc60 GASCapabilitiesCtorFunction::GetMemberRaw
 // CI hash: 0xddcc60 ?GetMemberRaw@GASCapabilitiesCtorFunction@@UEAA_NPEAVGASEnvironment@@AEBUGASString@@PEAVGASValue@@@Z
