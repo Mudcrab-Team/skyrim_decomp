@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x6b13d0 Actor::Function6b13d0
+// CI hash: 0x6b13d0 ?Function6b13d0@Actor@@QEAA_NXZ
 #include "Actor_6b13d0.h"
 
 // Reads one of the graph's boolean variables into a_out.
