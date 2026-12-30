@@ -9,7 +9,7 @@
 // GMemoryHeap, GMemoryHeap::Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Adapted bodies: SDBMHash, from GFixedSizeHash::SDBM_Hash in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFixedSizeHash.h (MIT)
 // GASValue::kNumber, GASValue::number, a_number: GUESS(low)
-// GASStringNode::ResolveLowercase_d0aa20, GASObjectInterface::GetMemberRaw, GASGlobalContext::extensions, GASValue::operator=, a_env: GUESS(low)
+// GASStringNode::ResolveLowercase_d0aa20, GASObjectInterface::GetMemberRaw, GASValue::operator=, a_env: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -528,14 +528,12 @@ public:
     GASObject*        bitmapPackage;            // 540
     GASObject*        filterPackage;            // 548
     ScriptPtr<GASObject> globalObject;          // 550
-    std::uint8_t         extensions;            // 558
 };
 static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "stringManager offset");
 static_assert(offsetof(GASGlobalContext, classes) == 0x510, "classes offset");
 static_assert(offsetof(GASGlobalContext, movieRoot) == 0x518, "movieRoot offset");
 static_assert(offsetof(GASGlobalContext, heap) == 0x520, "heap offset");
 static_assert(offsetof(GASGlobalContext, globalObject) == 0x550, "globalObject offset");
-static_assert(offsetof(GASGlobalContext, extensions) == 0x558, "extensions offset");
 
 template <std::size_t Size>
 void GASObjectInterface::SetNamedMember(GASStringContext* a_context, const char (&a_name)[Size], const GASValue& a_value)

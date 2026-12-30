@@ -53,7 +53,7 @@ bool GASCapabilitiesCtorFunction::GetMemberRaw(GASEnvironment* a_env, const GASS
         }
     }
     // literal: OBSERVED; comparison selected by length
-    if (a_env->stringContext.globalContext->extensions == 1 && std::strcmp(a_name.node->text, "numControllers") == 0) {
+    if (static_cast<SharedStateddcc60*>(a_env->stringContext.globalContext)->extensions == 1 && std::strcmp(a_name.node->text, "numControllers") == 0) {
         *a_value = GASValue(static_cast<std::int32_t>(a_env->GetMovieRoot_d27d70()->GetControllerCount()));
         return true;
     }

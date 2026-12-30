@@ -4,10 +4,10 @@
 // GFxState, GFxStateBag, GFxMovieRoot, GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxState::StateType, kIMEManager, GetStateBagImpl, SetState, GetStateAddRef, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::Release: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// GetServerString_ddc6a0, EqualsIgnoringCase, HasState, IsCaseSensitive, kLastCaseInsensitive, GetMovieRoot_d27d70, GASEnvironment::GetViewport, stringContext, states, state, viewport, a_left, a_right, unk000, unk08: GUESS(low)
+// GetServerString_ddc6a0, EqualsIgnoringCase, HasState, IsCaseSensitive, kLastCaseInsensitive, GetMovieRoot_d27d70, GASEnvironment::GetViewport, stringContext, states, state, viewport, a_left, a_right, unk000, unk08, SharedStateddcc60, extensions: GUESS(low)
 // GASCapabilitiesCtorFunction, GetMemberRaw, a_env, a_name, a_value: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, labelled there
 // g_text1a397fc, g_text1a39958, g_text1a39970, g_text1a39988: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h, labelled there
-// GASString, GASValue, GASObject, GASStringContext, node, text, lowercase, version, globalContext, stringManager, extensions, Intern, ResolveLowercase_d0aa20: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
+// GASString, GASValue, GASObject, GASStringContext, GASGlobalContext, node, text, lowercase, version, globalContext, stringManager, Intern, ResolveLowercase_d0aa20: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
 // GFxMovieView, GViewport, bufferWidth, bufferHeight, GetControllerCount: from bsscaleform/GFxMovieView_907130.h, labelled there
 #pragma once
 
@@ -63,6 +63,14 @@ public:
     GFxStateBag   states;  // 10
 };
 static_assert(offsetof(GFxMovieRoot, states) == 0x10, "states offset");
+
+// The shared state of the movie with the flag for the extensions of the player.
+class SharedStateddcc60 : public GASGlobalContext
+{
+public:
+    std::uint8_t extensions;  // 558
+};
+static_assert(offsetof(SharedStateddcc60, extensions) == 0x558, "extensions offset");
 
 class GASEnvironment
 {
