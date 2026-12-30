@@ -7,7 +7,7 @@
 // CI hash: 0x5d1ae0 ?ReportResults@ResultsCollector@MagicTarget@@QEAAXXZ
 #include "MagicTarget_5d1ae0.h"
 
-// The longest message the screen takes, with its terminator.
+// The size of the message buffer, with its terminator.
 static constexpr std::size_t kMessageSize = 1024;
 
 // Shows a message when the target resisted every part that counts of a spell the player cast. A spell of the plain kind

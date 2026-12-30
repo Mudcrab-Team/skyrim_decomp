@@ -8,8 +8,9 @@
 // BufAlloc: CRASHLOGGER_PDB(59818@2026.10.24); the slot name of the included hkMemoryAllocator_aaa830.h
 // a_reqNumBytesInOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Allocate10e3660, a_bytes, a_got, HandleFailedAllocation_cdde40, a_manager, a_heap, a_attempt, a_retry, GetBlockSize_cddb50, a_block, a_aligned: GUESS(low); as in the merged bhkThreadMemorySource_10e1ae0.h
-// hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; BSCriticalSection, BSAutoLock: from bscore/BSCriticalSection_5eec80.h; MemoryManager: from bscore/MemoryManager.h; labelled there
-// GetAllocatedSize, a_obj, a_numBytes: as in bshavok/hkMemoryAllocator_aaa830.h
+// hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; BSCriticalSection, BSAutoLock: from bscore/BSCriticalSection_5eec80.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; labelled there
+// GetAllocatedSize: CRASHLOGGER_PDB(59818@2026.10.24); the name of the slot in bshavok/hkMemoryAllocator_aaa830.h
+// a_obj, a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkMemoryAllocator_aaa830.h
 // unk38, regionBegin, unk80, regionEnd: GUESS(low)
 #pragma once
 
