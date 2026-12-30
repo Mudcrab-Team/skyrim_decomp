@@ -17,6 +17,8 @@ import re
 
 # The one range of the image the VS 2005 compiler is admitted for (docs/authorizations.md).
 XAPOBASE_RANGE = range(0x1000, 0x7870)
+# The two ranges of the pad library that VS 2017 15.4 is admitted for; a function lies wholly in one.
+PAD_RANGES = (range(0xe7b0d0, 0xe7bf50), range(0xea2910, 0xea7fe0))
 ADDR = r'0x[0-9a-fA-F]+'
 SIZE_RECORD = re.compile(rf'\bRVA\s+({ADDR})\s*[,;]?\s*\d+\s+bytes?\b')
 COMPARED_AT = re.compile(rf'\b[Cc]ompared(?:\s+at)?\s+RVAs?\s+({ADDR}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){ADDR})*)')
