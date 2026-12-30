@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its type information; community declarations through bshavok/hkVector4.h).
+// Source exposure: mixed (the pinned image listing and its type information; 2013 map names; community declarations through bshavok/hkVector4.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
@@ -13,6 +13,7 @@ void hkpBoxShape::convertVertexIdsToVertices(const std::uint16_t* a_ids, std::in
         const std::int32_t id = *a_ids++;
         const hkVector4* signs = static_cast<const hkVector4*>(
             AddByteOffset(g_boxVertexSigns19e6c70, id * static_cast<std::int32_t>(sizeof(hkVector4))));
+        // All four lanes are multiplied at once.
         _mm_store_ps(a_verticesOut->quad, _mm_mul_ps(_mm_load_ps(signs->quad), _mm_load_ps(halfExtents.quad)));
         SetIntW(*a_verticesOut, id);
         ++a_verticesOut;
