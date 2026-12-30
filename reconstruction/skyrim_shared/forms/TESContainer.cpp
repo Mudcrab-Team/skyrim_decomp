@@ -1,5 +1,6 @@
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from the local instruction listings of the
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
+// Code origin: original reconstruction from the pinned image listing; the destructor follows the merged unit reconstruction/skyrim_shared/forms/TESContainer_1e1160.h.
 // 0x1e0b10 TESContainer::GetItemCount
 // CI hash: 0x1e1160 ??_GTESContainer@@UEAAPEAXI@Z
 #include "TESContainer.h"
