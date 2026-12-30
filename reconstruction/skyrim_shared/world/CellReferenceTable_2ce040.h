@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, kContinue, NiPointer, TESForm, TESBoundObject, TESObjectREFR, objectReference, data, TESObjectREFR::GetMapMarkerData, TESObjectREFR::CreateRefHandle, ForEachImpl, get, a_visit: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 // BSTArray, BSScrapArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity: from bscore/BSScrapArray.h, labelled there
-// ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); STANDIN, only the number it holds is declared
+// ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the number it holds is declared
 // handle, AppendMarker, GetBaseObject, MapMarkerCollector, markers, g_mapMarkerBase31df280, a_array, a_handle, a_ref, index, Array: GUESS(low)
 #pragma once
 
