@@ -6,6 +6,7 @@
 // a_text, a_count, a_length, used, oldSize, oldLength, addedSize, wideLength, source, kError: GUESS(low)
 // HeapBlock_126e430, Capacity, begin, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from WideText12fd9f0.h, labelled there
 // CheckedCopy1421070, Copy: from CheckedCopy1421070.h, labelled there
+// LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12586a0, LogSinkEn_128c1a0, LogSink_12586e0, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there, included through WideText12fd9f0.h
 // Adapted bodies: Data, Clear, HeapCapacity and Resize, from the classes of unmapped/support/WideText141fc80.h.
 #pragma once
 

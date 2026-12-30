@@ -41,6 +41,7 @@ std::uint64_t Function133fbb0(std::int32_t a_status, std::int32_t a_serviceCode,
     case 100019:
         error = 0x0010000000000009ULL;
         break;
+    // guess: the same failure as in the first group, reported by several areas of the service.
     case 100103:
     case 100201:
     case 100301:

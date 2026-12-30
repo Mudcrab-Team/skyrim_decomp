@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_0_o2.cpp:755
 // Adapted bodies: BGSMessage::InsertButton, from EntryOwner_317820::InsertAfter (unmapped/support/EntryOwner_317820.cpp) and the sibling body named above.
-// BGSMessage, BGSMessage::InsertButton, a_button, a_after, MESSAGEBOX_BUTTON, menuButtons: from BGSMessage_3237c0.h, labelled there
+// BGSMessage::InsertButton: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// BGSMessage, a_button, a_after, MESSAGEBOX_BUTTON, menuButtons: from BGSMessage_3237c0.h, labelled there
 // BSSimpleList, IsEmpty, AddHead, AddTail, m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
 // node, next, inserted: GUESS(low)
 #pragma once

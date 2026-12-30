@@ -23,6 +23,9 @@ struct Text1270cc0;
 using FitReport1293ef0 = void (*)(void* a_text, bool a_fits, const char* a_message);
 
 // Adds a_count characters at the end of a_to. The text moves to the heap block once it no longer fits in place.
+// inline: the assignments at 0x1293ef0 and 0x12940b0 contain this step and Append1293ef0. The same step, with its checks
+// for a missing text and an empty run, is an accepted function of its own at 0x13fc410 (for 39 characters) and at
+// 0x1270cc0 (for 63 characters).
 template <FitReport1293ef0 Report, std::size_t Capacity, class Tag>
 inline void AppendText1293ef0(InlineText130c6e0<Capacity, Tag>& a_to, const char* a_text, std::size_t a_count)
 {

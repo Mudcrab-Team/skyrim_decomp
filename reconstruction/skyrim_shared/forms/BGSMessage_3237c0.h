@@ -1,12 +1,11 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h; the project's earlier draft; the FO4 sibling f4_decomp, for InsertButton; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h; the project's earlier draft; the pinned image listing).
 // Code origin: adapted from the project's earlier draft of 0x3237c0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSMessage::Load, from the project's earlier draft of 0x3237c0 (drafts/sse-steam-1-7-104).
 // BGSMessage: EXE_RTTI; class name and base list as the image's type descriptors give them
 // MESSAGEBOX_BUTTON, text, conditions, icon, ownerQuest, menuButtons, flags, displayTime, BGSMenuIcon, TESQuest, TESCondition, head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); text is a plain BSFixedString there
 // BGSMessage::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSMessage::InsertButton: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling only has an address, the name is chosen here
-// a_button, a_after: GUESS(low)
+// BGSMessage::InsertButton, a_button, a_after: GUESS(low)
 // BGSLocalizedString, BGSLocalizedString::data, LoadLocalizedString, LoadConditions, kButtonContext, a_mod, a_size, button, buffer, context, editorID, questID, iconID, chunkID, kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD: GUESS(low)
 // TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // AutoScrapBuffer, QPtr, kScratchAlignment, AutoMemContext, ByteOrder, Swap, BSSimpleList, AddTail, MemoryManager, Instance, Allocate: from bscore/AutoScrapBuffer_117f070.h and bscore/AutoMemContext.h and bscore/ByteOrder.h and bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
