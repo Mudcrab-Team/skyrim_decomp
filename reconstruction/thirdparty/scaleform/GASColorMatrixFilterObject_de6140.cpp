@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xde6140 GASColorMatrixFilterObject::SetMemberRaw
 // CI hash: 0xde6140 ?SetMemberRaw@GASColorMatrixFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z
-// name, places, array, i, arrayPrototype: GUESS(low)
+// name, order, array, i, arrayPrototype: GUESS(low)
 // Adapted bodies: none.
 #include "GASColorMatrixFilterObject_de6140.h"
 
@@ -20,11 +20,10 @@ bool GASColorMatrixFilterObject::SetMemberRaw(GASEnvironment* a_env, const ASCon
         if (array) {
             const GASObject* const arrayPrototype = a_env->stringContext.globalContext->FindPrototyped27de0(kArrayPrototype);
             if (array->IsPrototypeOf(a_env, arrayPrototype, true)) {
-                // Where each element of the script array goes in the matrix of the renderer: the added values of each row go last.
-                const std::uint32_t places[kMatrixSize] = { 0, 1, 2, 3, 16, 4, 5, 6, 7, 17, 8, 9, 10, 11, 18, 12, 13, 14, 15, 19 };
+                const ScriptMatrixOrder order;
                 // BUG: original does not limit the count: a longer array writes behind the matrix.
                 for (std::int32_t i = 0; i < array->GetCount(); ++i) {
-                    filter.colorMatrix[places[i]] = static_cast<float>(array->GetElement(i)->ToNumber_d0e090(a_env));
+                    filter.colorMatrix[order.places[i]] = static_cast<float>(array->GetElement(i)->ToNumber_d0e090(a_env));
                 }
             }
         }

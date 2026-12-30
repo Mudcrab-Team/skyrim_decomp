@@ -10,17 +10,17 @@
 #include <cstring>
 
 // Gives the value of one setting of a color matrix filter to a script; any other name is an ordinary member.
+// NOTE: original also answers the names of the glow settings, which the function that sets a member of this filter does not take.
 bool GASColorMatrixFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASConstString& a_name, GASValue* a_value)
 {
     const char* const name = a_name.GetText();
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "matrix") == 0) {
-        // Where each element of the script array goes in the matrix of the renderer: the added values of each row go last.
-        const std::uint32_t places[kMatrixSize] = { 0, 1, 2, 3, 16, 4, 5, 6, 7, 17, 8, 9, 10, 11, 18, 12, 13, 14, 15, 19 };
+        const ScriptMatrixOrder order;
         CollectedPtr<GASArrayObject> array(new (a_env->stringContext.globalContext->heap) GASArrayObject(a_env));
-        array->Resize_d6d6a0(kMatrixSize);
-        for (std::int32_t i = 0; i < kMatrixSize; ++i) {
-            array->SetElement_d6d860(i, GASValue(filter.colorMatrix[places[i]]));
+        array->Resize_d6d6a0(kColorMatrixSize);
+        for (std::int32_t i = 0; i < kColorMatrixSize; ++i) {
+            array->SetElement_d6d860(i, GASValue(filter.colorMatrix[order.places[i]]));
         }
         a_value->SetAsObject_d0d6d0(array);
         return true;
