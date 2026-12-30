@@ -11,10 +11,10 @@
 Stats_e57a40::Stats_e57a40()
 {
     using namespace ProfileRecords_e57e60;
-    Adopt(graph108, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
-    Adopt(graph110, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
-    Adopt(graph118, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
-    Adopt(entries, ::new (AutoHeap_e57a40{ this }) NamedGroup<Entries_e57a40>());
-    Adopt(items, ::new (AutoHeap_e57a40{ this }) NamedGroup<Items_e57a40>());
-    Adopt(tree, ::new (AutoHeap_e57a40{ this }) Tree());
+    Transfer(graph108, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
+    Transfer(graph110, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
+    Transfer(graph118, ::new (AutoHeap_e57a40{ this }) Graph_e57a40());
+    Transfer(entries, ::new (AutoHeap_e57a40{ this }) NamedGroup<Entries_e57a40>());
+    Transfer(items, ::new (AutoHeap_e57a40{ this }) NamedGroup<Items_e57a40>());
+    Transfer(tree, ::new (AutoHeap_e57a40{ this }) Tree());
 }

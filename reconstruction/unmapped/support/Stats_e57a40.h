@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the collection classes and the text member come from the included merged headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// Stats_e57a40, Graph_e57a40, Items_e57a40, Entries_e57a40, AutoHeap_e57a40, operator new, Adopt, items, tree, entries, graph108, graph110, graph118, name, values, owner, unk10, unk18, unk1C, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk120, unk128, unk130, a_destination, a_heap, a_size, a_value, info: GUESS(low)
+// Stats_e57a40, Graph_e57a40, Items_e57a40, Entries_e57a40, AutoHeap_e57a40, operator new, items, tree, entries, graph108, graph110, graph118, name, values, owner, unk10, unk18, unk1C, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk120, unk128, unk130, a_heap, a_size, info: GUESS(low)
 // The class: an accepted unit in unmapped/support views the same object as counters followed by plain bytes; it is declared here because the constructor needs typed members.
-// ProfileRecords_e57e60, Name, NamedGroup, Tree: from unmapped/support/Profile_e57e60.h, labelled there
-// GRefCountImpl, GPtr, GArrayData, GAllocDebugInfo, g_globalHeap, AllocAutoHeap, Release, _ptr: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
+// ProfileRecords_e57e60, Name, NamedGroup, Tree, Transfer: from unmapped/support/Profile_e57e60.h, labelled there
+// GRefCountImpl, GPtr, GArrayData, GAllocDebugInfo, g_globalHeap, AllocAutoHeap: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -42,16 +42,6 @@ inline void* operator new(std::size_t a_size, AutoHeap_e57a40 a_heap)
 {
     const GAllocDebugInfo info = { 2 };
     return g_globalHeap->AllocAutoHeap(a_heap.owner, a_size, &info);
-}
-
-// Takes over the reference of a new object and gives up the old one.
-template <class T>
-inline void Adopt(GPtr<T>& a_destination, T* a_value)
-{
-    if (a_destination._ptr) {
-        a_destination._ptr->Release();
-    }
-    a_destination._ptr = a_value;
 }
 
 // The collections of one profile, all empty at the start.

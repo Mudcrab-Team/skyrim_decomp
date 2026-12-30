@@ -1,36 +1,20 @@
-// Source exposure: mixed (CrashLogger PDB names; the sources named in bscore/BSTScatterTable.h and unmapped/support/SynchronizedClipGenVisitor_552120.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the sources named in bscore/BSTScatterTable.h, unmapped/support/FreeFunction_bdf060.h and unmapped/support/SynchronizedClipGenVisitor_552120.h; the pinned image listing).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SynchronizedClipNameVisitor, SynchronizedClipNameVisitor::vfunc_1: CRASHLOGGER_PDB(59818@2026.10.24)
-// ClipName_bdc370, KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, GetEmptyString, table, context, flags, found, names, unk00, a_next, a_key, a_text, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
+// KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, table, context, flags, found, names, unk00, a_next, a_key, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
 // SynchronizedClipGenVisitorContext, SynchronizedClipGenVisitorType, SynchronizedClipGenVisitorIterator, Name, Next, Type, entries, graph: from unmapped/support/SynchronizedClipGenVisitor_552120.h, labelled there
-// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// NonNullFixedString_bdf060: from unmapped/support/FreeFunction_bdf060.h, labelled there
 // BSTScatterTable, ScatterTableCRCHash, ScatterTableHeapStorage, NoOpPreviousValueFunctor, SetAtImpl, GetKey, Assign, KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
-// Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h; ClipName_bdc370 follows NonNullFixedString of bscore/NonNullFixedString_bda0f0.h (MIT)
+// Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSTScatterTable.h"
+#include "FreeFunction_bdf060.h"
 #include "SynchronizedClipGenVisitor_552120.h"
-
-// The string without characters that stands in for a missing name.
-const BSFixedString& GetEmptyString();  // callee at 0x17eed0
-
-// A string that is never null: a missing text gives the empty string. The set of this unit holds the string class of
-// BSFixedString.h, so it is derived from that one.
-class ClipName_bdc370 : public BSFixedString
-{
-public:
-    explicit ClipName_bdc370(const char* a_text) :
-        BSFixedString(a_text)
-    {
-        if (!a_text) {
-            Copy(GetEmptyString());
-        }
-    }
-};
 
 // One place of a table that stores keys only and takes the key again as the value.
 struct KeyEntry_bdc370

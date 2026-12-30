@@ -18,7 +18,7 @@ int SynchronizedClipNameVisitor::vfunc_1(void* a_root)
             auto* node = list->entries[static_cast<int>(i)].node;
             if (node && node->Type() == SynchronizedClipGenVisitorType()) {
                 if (node->Name()) {
-                    const ClipName_bdc370 name(node->Name());
+                    const NonNullFixedString_bdf060 name(node->Name());
                     NoOpPreviousValueFunctor previous;
                     found->names.SetAtImpl(name, name, previous);
                 }
@@ -29,7 +29,7 @@ int SynchronizedClipNameVisitor::vfunc_1(void* a_root)
         while (auto* node = iterator.Next()) {
             if (node->Type() == SynchronizedClipGenVisitorType()) {
                 if (node->Name()) {
-                    const ClipName_bdc370 name(node->Name());
+                    const NonNullFixedString_bdf060 name(node->Name());
                     NoOpPreviousValueFunctor previous;
                     found->names.SetAtImpl(name, name, previous);
                 }
