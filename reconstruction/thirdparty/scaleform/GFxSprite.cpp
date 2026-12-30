@@ -109,7 +109,7 @@ std::uint32_t GFxSprite::Functiond5d550(std::uint8_t b)
     }
     if (value != 0) {
         if (!blocked) {
-            GASEvent event = {2u, 0u, 0xFF000000u, {0, 0}};
+            GASEvent event(2u);
             if (Functiond62d50(&event) != 0) {
                 goto done;
             }
@@ -117,7 +117,7 @@ std::uint32_t GFxSprite::Functiond5d550(std::uint8_t b)
         return 0xFFFFFFFFu;
     }
     if (!blocked) {
-        GASEvent event = {2u, 0u, 0xFF000000u, {0, 0}};
+        GASEvent event(2u);
         if (Functiond62d50(&event) != 0) {
             result = 1;
         }
@@ -302,7 +302,7 @@ void GFxSprite::OnGettingKeyboardFocus(std::uint32_t key)
         std::uint32_t mode = (root->flags25E0 >> 0x1C) & 3u;
         mode = (mode == 3u) ? 0xFFFFFFFFu : mode;
         if (mode != 1u) {
-            GASEvent event = {0x2000u, 0u, 0xFF000000u, {0, 0}};
+            GASEvent event(0x2000u);
             Slot42(&event);
         }
     }
@@ -319,7 +319,7 @@ bool GFxSprite::OnLosingKeyboardFocus(void* event, std::uint32_t key)
             std::uint32_t mode = (root2->flags25E0 >> 0x1C) & 3u;
             mode = (mode == 3u) ? 0xFFFFFFFFu : mode;
             if (mode != 1u) {
-                GASEvent event2 = {0x4000u, 0u, 0xFF000000u, {0, 0}};
+                GASEvent event2(0x4000u);
                 Slot42(&event2);
             }
         }
@@ -662,6 +662,7 @@ bool GFxSprite::ReplaceChildCharacter(GFxSprite* a_old, GFxSprite* a_new)
     return true;
 }
 
+// guess: advances the clip frame state and dispatches its frame event.
 void GFxSprite::Functiond5d020(bool a_flag)
 {
     if ((flagsE8 & 0x0Cu) != 0 || (flags96 & 0x100u) != 0 || depth < -1) {
@@ -700,13 +701,13 @@ void GFxSprite::Functiond5d020(bool a_flag)
         }
         if (currentFrame != previousFrame) {
             Functiond5e1a0(this, currentFrame);
-            Slot20(GFxEventId(2u));
+            Slot20(GASEvent(2u));
             Functiond5dff0(this, currentFrame);
         } else {
-            Slot20(GFxEventId(2u));
+            Slot20(GASEvent(2u));
         }
     } else {
-        Slot20(GFxEventId(2u));
+        Slot20(GASEvent(2u));
     }
     if (currentFrame == 0) {
         Functiond3bd30(&children);
@@ -714,6 +715,7 @@ void GFxSprite::Functiond5d020(bool a_flag)
     Functioncf3270(this);
 }
 
+// Stores a sprite in a reference slot, releasing the previous one.
 inline void SetSpriteRef(GFxSprite* a_sprite, GFxSprite*& a_slot)
 {
     ++a_sprite->refCount;
@@ -722,6 +724,7 @@ inline void SetSpriteRef(GFxSprite* a_sprite, GFxSprite*& a_slot)
     }
     a_slot = a_sprite;
 }
+// Releases the reference in a slot and clears it.
 inline void ClearRef(void*& a_slot)
 {
     if (a_slot) {
@@ -729,7 +732,8 @@ inline void ClearRef(void*& a_slot)
     }
     a_slot = nullptr;
 }
-inline void SetSpriteAction(GFxSprite* a_sprite, QueuedAction* a_action, GFxEventId a_event)
+// Fills a queued action with an event for the sprite.
+inline void SetSpriteAction(GFxSprite* a_sprite, QueuedAction* a_action, GASEvent a_event)
 {
     a_action->type = QueuedAction::kEvent;
     SetSpriteRef(a_sprite, a_action->character);
@@ -737,31 +741,28 @@ inline void SetSpriteAction(GFxSprite* a_sprite, QueuedAction* a_action, GFxEven
     a_action->event = a_event;
 }
 
+// guess: removes the clip from the movie's owned objects and queues its event actions.
 bool GFxSprite::Functiond64010()
 {
     Functiond36b90(this, movie);
     GFxMovieRoot* ownedRoot = movie;
     if (unk330 != nullptr) {
-        std::uint32_t index = 0;
-        bool found = false;
-        while (static_cast<std::uint64_t>(index) < ownedRoot->ownedObjects.size) {
-            if (ownedRoot->ownedObjects.data[index].object == this) {
-                found = true;
+        std::int32_t foundIndex = -1;
+        for (std::uint32_t i = 0; i < ownedRoot->ownedObjects.size; ++i) {
+            if (ownedRoot->ownedObjects.data[i].object == this) {
+                foundIndex = static_cast<std::int32_t>(i);
                 break;
             }
-            ++index;
         }
-        if (found) {
-            if (static_cast<std::int32_t>(index) > -1) {
-                ownedRoot->ownedObjects.RemoveEntry(static_cast<std::int32_t>(index));
-            }
+        if (foundIndex > -1) {
+            ownedRoot->ownedObjects.RemoveEntry(static_cast<std::uint64_t>(foundIndex));
         }
     }
     movie->flags25E0 |= 0x400u;
     bool result = Functiond3ba70(&children);
     if (result) {
-        GFxEventId event(4u);
-        if (Functiond62d50(reinterpret_cast<GASEvent*>(&event)) == 0) {
+        GASEvent event(4u);
+        if (Functiond62d50(&event) == 0) {
             return result;
         }
         result = false;
@@ -773,12 +774,10 @@ bool GFxSprite::Functiond64010()
             SetSpriteAction(this, action, 1u);
         }
     }
-    {
-        GFxMovieRoot* root = Slot15();
-        QueuedAction* action = root->actionQueue.AddAction(4);
-        if (action) {
-            SetSpriteAction(this, action, 4u);
-        }
+    GFxMovieRoot* root = Slot15();
+    QueuedAction* action = root->actionQueue.AddAction(4);
+    if (action) {
+        SetSpriteAction(this, action, 4u);
     }
     return result;
 }

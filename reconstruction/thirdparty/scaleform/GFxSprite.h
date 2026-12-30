@@ -5,14 +5,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxSprite: EXE_RTTI
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, GASGlobalContext::builtins, TestBit, ItemList, ItemValue, Functiond09c80, gLogGotoLabelErrorFmt: GUESS(low)
+// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASEvent::GASEvent, GASEvent::id, GASEvent::wcharCode, GASEvent::keyCode, GASEvent::asciiCode, GASEvent::controllerIndex, GASEvent::rollOverCnt, GASEvent::keysState, GASValue, GASObject, GASGlobalContext::builtins, TestBit, ItemList, ItemValue, Functiond09c80, gLogGotoLabelErrorFmt: GUESS(low)
 // GFxSprite::Functiond62c30: GUESS(low); community placeholder name, x64 index carries shape signatures only
 // GFxSprite::GetRelativeTarget, GFxSprite::ReplaceChildCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite::GASObjectInterface_Func10: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxSprite::Functiond5d020, GFxSprite::Functiond64010: GUESS(low); address names
-// GFxEventId, GFxEventId::GFxEventId, GFxEventId::id, GFxEventId::wcharCode, GFxEventId::keyCode, GFxEventId::asciiCode, GFxEventId::controllerIndex, GFxEventId::rollOverCnt, GFxEventId::keysState, QueuedAction, QueuedAction::kEvent, QueuedAction::type, QueuedAction::character, QueuedAction::script, QueuedAction::event, MovieActionQueue, MovieActionQueue::ActionList, MovieActionQueue::AddAction, MovieActionQueue::lists, MovieActionQueue::changeCount, MovieActionQueue::freeActions, MovieActionQueue::currentId, MovieActionQueue::freeCount, MovieActionQueue::unkA8, MovieActionQueue::heap, ScaleformReference, ScaleformReference::object, OwnedObjectArray, OwnedObjectArray::data, OwnedObjectArray::size, OwnedObjectArray::unk10, OwnedObjectArray::RemoveEntry, GFxMovieRoot::pendingCount, GFxMovieRoot::unkA6C, GFxMovieRoot::actionQueue, GFxMovieRoot::ownedObjects: GUESS(low) STANDIN; partial views as in MovieActionQueue_d45490.h and OwnedObjectArray_d64e40.h
+// QueuedAction, QueuedAction::ActionType, QueuedAction::kEvent, QueuedAction::unk00, QueuedAction::type, QueuedAction::unk0C, QueuedAction::character, QueuedAction::script, QueuedAction::event, MovieActionQueue, MovieActionQueue::ActionList, MovieActionQueue::ActionList::first, MovieActionQueue::ActionList::lastAdded, MovieActionQueue::ActionList::last, MovieActionQueue::AddAction, MovieActionQueue::lists, MovieActionQueue::changeCount, MovieActionQueue::freeActions, MovieActionQueue::currentId, MovieActionQueue::freeCount, MovieActionQueue::unkA8, MovieActionQueue::heap, ScaleformReference, ScaleformReference::object, OwnedObjectArray, OwnedObjectArray::data, OwnedObjectArray::size, OwnedObjectArray::unk10, OwnedObjectArray::RemoveEntry, GFxMovieRoot::pendingCount, GFxMovieRoot::unkA6C, GFxMovieRoot::actionQueue, GFxMovieRoot::ownedObjects: GUESS(low) STANDIN; partial views as in MovieActionQueue_d45490.h and OwnedObjectArray_d64e40.h
 #pragma once
 
 #include <cstddef>
@@ -130,16 +130,25 @@ public:
 };
 static_assert(sizeof(GASValue) == 0x18, "GASValue size");
 
-#pragma pack(push, 2)
 struct GASEvent
 {
-    std::uint32_t id;
-    std::uint32_t unk04;
-    std::uint32_t unk08;
-    std::uint8_t  unk0C[2];
+    // Builds an event with no special keys and the neutral controller.
+    GASEvent(std::uint32_t a_id, std::int16_t a_keyCode = 0, std::uint8_t a_asciiCode = 0,
+             std::uint32_t a_wcharCode = 0)
+        : id(a_id), wcharCode(a_wcharCode), keyCode(a_keyCode), asciiCode(a_asciiCode),
+          controllerIndex(-1), rollOverCnt(0), keysState(0)
+    {
+    }
+
+    std::uint32_t id;             // 00
+    std::uint32_t wcharCode;      // 04
+    std::int16_t  keyCode;        // 08
+    std::uint8_t  asciiCode;      // 0A
+    std::int8_t   controllerIndex;// 0B
+    std::uint8_t  rollOverCnt;    // 0C
+    std::uint8_t  keysState;      // 0D
 };
-#pragma pack(pop)
-static_assert(sizeof(GASEvent) == 0x0E, "GASEvent size");
+static_assert(sizeof(GASEvent) == 0x10, "GASEvent size");
 
 class GFxAllocator
 {
@@ -305,26 +314,6 @@ struct ItemValue
 };
 static_assert(sizeof(ItemValue) == 0x18, "ItemValue size");
 
-struct GFxEventId
-{
-    GFxEventId(std::uint32_t a_id, std::int16_t a_keyCode = 0, std::uint8_t a_asciiCode = 0,
-               std::uint32_t a_wcharCode = 0)
-        : id(a_id), wcharCode(a_wcharCode), keyCode(a_keyCode), asciiCode(a_asciiCode),
-          rollOverCnt(0), keysState(0)
-    {
-        controllerIndex = -1;
-    }
-
-    std::uint32_t id;             // 00
-    std::uint32_t wcharCode;      // 04
-    std::int16_t  keyCode;        // 08
-    std::uint8_t  asciiCode;      // 0A
-    std::int8_t   controllerIndex;// 0B
-    std::uint8_t  rollOverCnt;    // 0C
-    std::uint8_t  keysState;      // 0D
-};
-static_assert(sizeof(GFxEventId) == 0x10, "GFxEventId size");
-
 struct QueuedAction
 {
     enum ActionType : std::int32_t
@@ -337,7 +326,7 @@ struct QueuedAction
     std::uint32_t unk0C;      // 0C
     GFxSprite*    character;  // 10
     void*         script;     // 18
-    GFxEventId    event;      // 20
+    GASEvent      event;      // 20
 };
 static_assert(offsetof(QueuedAction, event) == 0x20, "QueuedAction event offset");
 
@@ -613,7 +602,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void Slot20(const GFxEventId& a_event);
+    virtual void Slot20(const GASEvent& a_event);
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
