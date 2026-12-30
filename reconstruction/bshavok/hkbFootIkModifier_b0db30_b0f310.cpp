@@ -36,13 +36,13 @@ bool hkbFootIkModifier_b0db30::FitDirection(const hkVector4* a_points, std::int3
     const float height = inverse10 * right[0] + inverse11 * right[1];
     // Two points of the line, one unit apart along the forward axis.
     hkVector4 start;
-    start.quad = _mm_mul_ps(_mm_set1_ps(height), a_up.quad);  // scales all lanes at once
+    start.quad = _mm_mul_ps(_mm_set1_ps(height), a_up.quad);  // the height of the line where the forward axis begins
     hkVector4 end;
-    end.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(slope + height), a_up.quad), a_forward.quad);  // works on all lanes at once
-    a_direction.quad = _mm_sub_ps(end.quad, start.quad);  // subtracts all lanes at once
+    end.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(slope + height), a_up.quad), a_forward.quad);  // one unit forward, at the height that the line has there
+    a_direction.quad = _mm_sub_ps(end.quad, start.quad);  // from the first point to the second
     Normalize3(a_direction);
     if (DotProduct3(a_direction.quad, a_forward.quad) < 0.0f) {
-        a_direction.quad = _mm_mul_ps(_mm_set1_ps(-1.0f), a_direction.quad);  // turns the direction round
+        a_direction.quad = _mm_mul_ps(_mm_set1_ps(-1.0f), a_direction.quad);  // turned round, so that it points forward
     }
     return true;
 }

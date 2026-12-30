@@ -2,8 +2,8 @@
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SynchronizedClipNameVisitor, SynchronizedClipNameVisitor::vfunc_1: CRASHLOGGER_PDB(59818@2026.10.24)
-// KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, table, context, flags, found, names, unk00, a_next, a_key, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
-// SynchronizedClipGenVisitorContext, SynchronizedClipGenVisitorType, SynchronizedClipGenVisitorIterator, Name, Next, Type, entries, graph: from unmapped/support/SynchronizedClipGenVisitor_552120.h, labelled there
+// KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, NodeAt, a_list, a_index, table, context, flags, found, names, unk00, a_next, a_key, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
+// SynchronizedClipGenVisitorContext, SynchronizedClipGenVisitorList, SynchronizedClipGenVisitorNode, SynchronizedClipGenVisitorType, SynchronizedClipGenVisitorIterator, Name, Next, Type, entries, graph: from unmapped/support/SynchronizedClipGenVisitor_552120.h, labelled there
 // BSFixedString, NonNullFixedString_bdf060: from bscore/BSFixedString.h and unmapped/support/FreeFunction_bdf060.h, labelled there
 // BSTScatterTable, ScatterTableCRCHash, ScatterTableHeapStorage, NoOpPreviousValueFunctor, SetAtImpl, GetKey, Assign, KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h
@@ -18,6 +18,7 @@
 // One place of a table that stores keys only and takes the key again as the value.
 struct KeyEntry_bdc370
 {
+    // Stores the key; the table hands every entry a value too, which is the same key here and is not kept.
     KeyEntry_bdc370(KeyEntry_bdc370* a_next, const BSFixedString& a_key, const BSFixedString&) :
         Key(a_key), pNext(a_next)
     {}
@@ -47,6 +48,12 @@ struct ClipNameSet_bdc370
     std::uint64_t                                  unk00;  // 00
     BSTScatterTable<ClipNameTraits_bdc370> names;  // 08
 };
+
+// The node at one place of a graph's list of active nodes. Havok's arrays take a place as an int.
+inline SynchronizedClipGenVisitorNode* NodeAt(const SynchronizedClipGenVisitorList& a_list, int a_index)
+{
+    return a_list.entries[a_index].node;
+}
 
 // Collects the names of the synchronized clips below a node of a behavior graph.
 class SynchronizedClipNameVisitor

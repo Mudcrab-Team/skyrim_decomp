@@ -15,7 +15,7 @@ int SynchronizedClipNameVisitor::vfunc_1(void* a_root)
         auto* list = context->graph->list;
         unsigned count = list->count;
         for (unsigned i = 0; i < count; ++i) {
-            auto* node = list->entries[static_cast<int>(i)].node;
+            auto* node = NodeAt(*list, i);
             if (node && node->Type() == SynchronizedClipGenVisitorType()) {
                 if (node->Name()) {
                     const NonNullFixedString_bdf060 name(node->Name());

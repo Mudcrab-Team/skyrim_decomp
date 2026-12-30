@@ -12,9 +12,9 @@
 #include "VectorDirection.h"
 #include "bshavok/hkpRagdollConstraintData_b64e80.h"
 
-// Scales a column of a frame by the reciprocal of its length over three lanes; a column of no length stays zero.
+// Divides a column of a frame by the length of its first three components; a column of no length becomes zero.
 inline void NormalizeColumn(hkVector4& a_vector)
 {
     const __m128 value = a_vector.quad;
-    a_vector.quad = _mm_mul_ps(value, PackedVector::InverseLength(PackedVector::SumOfThree(_mm_mul_ps(value, value))));  // scales all lanes
+    a_vector.quad = _mm_mul_ps(value, PackedVector::InverseLength(PackedVector::SumOfThree(_mm_mul_ps(value, value))));  // the column divided by its length
 }

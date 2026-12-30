@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, merged GRefCountImplCore.h and FreeFunction_e5c8f0.cpp)
 // Code origin: original reconstruction from the pinned image, following GRefCountImplCore.h and FreeFunction_e5c8f0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Profile_e57e60, ProfileRecords_e57e60, Name, Group, Record, NamedGroup, Item, Index, Tree, Node, Transfer, Create, Event, FunctionItem, LineItem: GUESS(low)
+// Profile_e57e60, ProfileRecords_e57e60, Name, Group, Record, NamedGroup, Item, Index, Tree, Node, Create, Event, FunctionItem, LineItem: GUESS(low)
 // bits, records, names, name, children, destination, owner, info, memory, value, id, frame, title, unk28, events, functions, lines, tree, GAllocDebugInfo, g_globalHeap: GUESS(low)
 // GRefCountImpl, GPtr, GArrayData, _ptr, Release, AllocAutoHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); via GRefCountImplCore.h
 // Adapted bodies: allocation and handover follow FreeFunction_e5c8f0.cpp
@@ -36,23 +36,17 @@ struct Tree : GRefCountImpl
     struct Index* names = nullptr;
 };
 
-// Release what the pointer holds and transfer the initial reference of a new object.
-template<class T>
-inline void Transfer(GPtr<T>& destination, T* value)
-{
-    if (destination._ptr) {
-        destination._ptr->Release();
-    }
-    destination._ptr = value;
-}
-
 // Allocate a collection on the owner's heap and transfer its initial reference.
 template<class T>
 inline void Create(GPtr<T>& destination, const void* owner)
 {
     const GAllocDebugInfo info = { 2 };
     void* memory = g_globalHeap->AllocAutoHeap(owner, sizeof(T), &info);
-    Transfer(destination, memory ? ::new (memory) T() : nullptr);
+    T* value = memory ? ::new (memory) T() : nullptr;
+    if (destination._ptr) {
+        destination._ptr->Release();
+    }
+    destination._ptr = value;
 }
 }
 

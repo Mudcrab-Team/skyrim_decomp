@@ -10,10 +10,10 @@
 #include "PackedVector_b4fba0.h"
 #include "hkbFootIkModifier_b0db30.h"
 
-// The dot product of the first three lanes as a number.
+// The dot product of two vectors over their first three components.
 inline float DotProduct3(const __m128& a_first, const __m128& a_second)
 {
     float result;
-    _mm_store_ss(&result, PackedVector::SumOfThree(_mm_mul_ps(a_first, a_second)));  // multiplies all lanes, adds three and keeps the first
+    _mm_store_ss(&result, PackedVector::SumOfThree(_mm_mul_ps(a_first, a_second)));  // the dot product of the first three components
     return result;
 }
