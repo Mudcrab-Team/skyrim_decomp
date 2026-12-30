@@ -1,10 +1,9 @@
-// Source exposure: mixed (thirdparty/scaleform/GASDropShadowFilterObject_ddfc30.h and through it the headers named there, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers and below.
+// Source exposure: mixed (thirdparty/scaleform/GASDropShadowFilterObject_ddfc30.h and through it the headers included there, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xddfc30 GASDropShadowFilterObject::SetMemberRaw
 // CI hash: 0xddfc30 ?SetMemberRaw@GASDropShadowFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z
-// name: GUESS(low)
 // Adapted bodies: none.
 #include "GASDropShadowFilterObject_ddfc30.h"
 
