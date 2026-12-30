@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the merged unmapped/support/FreeFunction_4bec80.cpp, which follows the public Fallout 4 sibling decompilation; community declarations through bscore/BSTArray.h).
 // Code origin: the bodies are those of the merged unit for the scratch-heap array of numbers, taken over for an array of bytes and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: ArrayQuickSortRecursive, ArrayPartitionRecursive, Swap, At and ByteQuickSortFunctor::operator(), from the merged unmapped/support/FreeFunction_4bec80.cpp and FreeFunction_4bebd0.h, which took them from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: ArrayQuickSortRecursive, ArrayPartitionRecursive, Swap and At, from the merged unmapped/support/FreeFunction_4bec80.cpp, and ByteQuickSortFunctor::operator(), from the merged skyrim_shared/pathfinding/FreeFunction_11ddf30.h; those units took them from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:15
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_9_f4.cpp:136
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_e_o2.cpp:265
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160a6a0.cpp:97
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6e3f40 ArrayQuickSortRecursive
 #include "FreeFunction_6e3f40.h"
