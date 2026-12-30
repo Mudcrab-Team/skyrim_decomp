@@ -4,7 +4,7 @@
 // SynchronizedClipNameVisitor, SynchronizedClipNameVisitor::vfunc_1: CRASHLOGGER_PDB(59818@2026.10.24)
 // KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, table, context, flags, found, names, unk00, a_next, a_key, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
 // SynchronizedClipGenVisitorContext, SynchronizedClipGenVisitorType, SynchronizedClipGenVisitorIterator, Name, Next, Type, entries, graph: from unmapped/support/SynchronizedClipGenVisitor_552120.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h; NonNullFixedString_bdf060: from unmapped/support/FreeFunction_bdf060.h; labelled there
+// BSFixedString, NonNullFixedString_bdf060: from bscore/BSFixedString.h and unmapped/support/FreeFunction_bdf060.h, labelled there
 // BSTScatterTable, ScatterTableCRCHash, ScatterTableHeapStorage, NoOpPreviousValueFunctor, SetAtImpl, GetKey, Assign, KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h
 #pragma once
