@@ -1,30 +1,38 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from FixedText1259dd0.h, InlineText130c6e0.h, FixedVector13fa000.h, MovableOptional13fb6b0.h and TextRecord134b7b0.h).
-// Code origin: written from the pinned image listing; the row class follows FixedVector13fa000.h, the bounded text BoundedText13fb1e0 of TextRecord13fb1e0.h.
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB names through the included FixedVector13fa000_13fa0f0.h, MovableList13fb6b0.h and TextRecord13fb1e0.h).
+// Code origin: written from the pinned image listing; the texts, the lists and the values that may be absent are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the move of the row class, from FixedVector13fa000 of FixedVector13fa000.h; the move of the bounded text, from BoundedText13fb1e0 of TextRecord13fb1e0.h.
-// TextRecord13fa590: GUESS(low) STANDIN; the merged Element13f6210.h, FreeFunction_13f25a0.h and std/StdVector1403a80.h declare this move under names of their own, without the members
-// Rows13f9c80, Rows13f9ed0, Rows13f9db0: GUESS(low) STANDIN; the merged InlineArray13f9c80.h, InlineArray13f9c80_13f9ed0.h and InlineArray13f9db0.h are views of these lists that declare one item only
-// BoundedText13fa590, TextRow13fa590, Block13fa590: GUESS(low); BoundedText13fb1e0 of TextRecord13fb1e0.h is a view of the text, which cannot be included beside TextRecord134b7b0.h
-// clear, DestroyItems, emplace, local, heap, count, storage, a_other, a_index, a_value, Room, T, i: GUESS(low)
-// text0000, unk0048, unk0050, unk0058, values0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0: GUESS(low)
-// unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C5, unk07C6, unk07C7, unk07C8, unk07C9, unk07CA, unk07CB, list07D0, list0910, list0BB0, values0D50, record0DB8, unk1360, unk1368, text1370, list1410, block5430, row5740, unk59A0, unk000, unk00: GUESS(low)
-// Text1270740, Text1271510, Text1270cc0, Text1270500, Text1270a00: GUESS(low); tags as in InlineText130c6e0.cpp
-// InlineText130c6e0, TextRecord134b7b0, MovableOptional13fb6b0, FixedText1259dd0, Append, length, text: from the included headers of those names, labelled there
-// FixedVector13fa000, List13fa000, Element13f2d00, HookAllocator1281c90: from FixedVector13fa000.h, labelled there
+// Adapted bodies: none.
+// TextRecord13fa590: GUESS(low) STANDIN; Obj1353c00 of the merged Obj134d980_134d980.h is the same record with its constructor and members that cannot be moved; Element13f6210.h, FreeFunction_13f25a0.h and std/StdVector1403a80.h declare this move under names of their own
+// Text1270740, Text1271510, Text1270cc0, Text1270500, Text1270a00: GUESS(low); tags that keep the texts apart, as in InlineText130c6e0.cpp
+// IdText13fa590, ShortText13fa590, LongText13fa590, OtherText13fa590, WideText13fa590, Numbers13fa590: GUESS(low)
+// IdTexts13fa590, WideTexts13fa590, BoundedTexts13fa590, ShortTexts13fa590: GUESS(low); the merged InlineArray13f9c80 and InlineArray13f9db0 are views of the first three with one item; ItemRow, Element137bde0 and BufferDestroyClearFreeWrappers own the three steps of the last one that are called below
+// text0000, unk0048, unk0050, unk0058, values0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0, a_other: GUESS(low)
+// unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C5, unk07C6, unk07C7, unk07C8, unk07C9, unk07CA, unk07CB, list07D0, list0910, list0BB0, values0D50, record0DB8, unk1360, unk1368, text1370, list1410, unk5430, list5740, unk59A0: GUESS(low)
+// InlineText130c6e0: from InlineText130c6e0.h, labelled there
+// Element13fb480: from FixedVector13fa000_13fa0f0.h, labelled there; the merged TextRecord134b7b0 is the same part with its members
+// FixedVector13fa000, List13fa000: from FixedVector13fa000.h, labelled there
+// MovedText13f9db0: from InlineArray13f9db0.h, labelled there
+// MovableList13fb6b0: from MovableList13fb6b0.h, labelled there
+// bnet::impl::FixedVector, destroyLocal: from FixedVector_1404890.h, labelled there
+// MovableOptional13fb6b0: from MovableOptional13fb6b0.h, labelled there
+// BoundedText13fb1e0, MovableVector1390360, Numbers13fb1e0: from TextRecord13fb1e0.h, labelled there
+// bnet::impl::StdAllocator: EXE_RTTI; defined and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
-#include <type_traits>
-#include <utility>
+#include <memory>
 #include <vector>
 
-#include "../buffers/FixedText1259dd0.h"
 #include "../buffers/InlineText130c6e0.h"
 #include "FixedVector13fa000.h"
+#include "FixedVector13fa000_13fa0f0.h"
+#include "FixedVector_1404890.h"
+#include "InlineArray13f9db0.h"
+#include "MovableList13fb6b0.h"
 #include "MovableOptional13fb6b0.h"
-#include "TextRecord134b7b0.h"
+#include "StdAllocator.h"
+#include "TextRecord13fb1e0.h"
 
 struct Text1270740;
 struct Text1271510;
@@ -32,175 +40,111 @@ struct Text1270cc0;
 struct Text1270500;
 struct Text1270a00;
 
-// A text of bounded length that hands its characters over.
-class BoundedText13fa590 : public FixedText1259dd0
-{
-public:
-    // Copies the characters of a_other and leaves it empty; its first member is not moved.
-    // noexcept: a move of a text must not throw; the exception data of 0x13fa590 has a terminate state over the call made here.
-    BoundedText13fa590(BoundedText13fa590&& a_other) noexcept
-    {
-        length = 0;
-        text[0] = 0;
-        Append(a_other.text, a_other.length);
-        a_other.length = 0;
-        a_other.text[0] = 0;
-    }
-};
+// Texts with room for 39, 63, 255, 63 and 127 characters in place. The two with room for 63 are different types.
+using IdText13fa590 = InlineText130c6e0<0x27, Text1270740>;
+using ShortText13fa590 = InlineText130c6e0<0x3F, Text1270cc0>;
+using LongText13fa590 = InlineText130c6e0<0xFF, Text1270500>;
+using OtherText13fa590 = InlineText130c6e0<0x3F, Text1270a00>;
+using WideText13fa590 = InlineText130c6e0<0x7F, Text1271510>;
 
-// Keeps up to Room elements in place; more elements than that live in the heap part.
-template <class T, std::size_t Room>
-class TextRow13fa590
-{
-public:
-    // noexcept: a move of the row must not throw; the exception data of 0x13fa590 has only terminate states.
-    TextRow13fa590(TextRow13fa590&& a_other) noexcept :
-        heap(),
-        count(0)
-    {
-        *this = std::move(a_other);
-    }
+// Up to 18 numbers in place.
+using Numbers13fa590 = MovableVector1390360<std::uint32_t, 18>;
 
-    // Drops the items held so far, then moves the ones a_other keeps in place or takes over its heap block.
-    // noexcept: a move of the row must not throw; the exception data of 0x13fa590 has a terminate state of its own over the calls made here.
-    TextRow13fa590& operator=(TextRow13fa590&& a_other) noexcept
-    {
-        clear();
-        if (a_other.heap.empty()) {
-            for (std::size_t i = 0; i < a_other.count; ++i) {
-                emplace(i, std::move(a_other.local()[i]));
-            }
-            count = a_other.count;
-            a_other.clear();
-        } else {
-            heap = std::move(a_other.heap);
-            count = a_other.count;
-            a_other.count = 0;
-        }
-        return *this;
-    }
+// Lists of texts with room for four, and one with room for six.
+using IdTexts13fa590 = MovableList13fb6b0<IdText13fa590, 4>;
+using WideTexts13fa590 = MovableList13fb6b0<WideText13fa590, 4>;
+using BoundedTexts13fa590 = MovableList13fb6b0<MovedText13f9db0, 4>;
+using ShortTexts13fa590 = MovableList13fb6b0<ShortText13fa590, 6>;
 
-    // Destroys all items, wherever they are.
-    void clear()
-    {
-        if (heap.empty()) {
-            DestroyItems();
-        } else {
-            heap.clear();
-        }
-        count = 0;
-    }
-
-    // Destroys the items held in place.
-    void DestroyItems();  // callee at 0x13fc6a0; a merged unit in unmapped/support names it for a view of the row
-
-    // Builds the item at a_index in place from a_value.
-    void emplace(std::size_t a_index, T&& a_value)
-    {
-        ::new (static_cast<void*>(&local()[a_index])) T(std::move(a_value));
-    }
-
-    // Returns the items held in place.
-    T* local()
-    {
-        return reinterpret_cast<T*>(storage);
-    }
-
-    std::vector<T, HookAllocator1281c90<T>> heap;                 // 00
-    std::size_t count;                                            // 18
-    std::aligned_storage_t<sizeof(T), alignof(T)> storage[Room];  // 20
-};
-
-// A list of the merged class with room for four items in place; that class declares one of them.
-// The lists of texts that 0x13f9c80, 0x13f9ed0 and 0x13f9db0 move.
-struct Rows13f9c80
-{
-    Rows13f9c80(Rows13f9c80&& a_other) noexcept;  // callee at 0x13f9c80
-    ~Rows13f9c80();                               // declared only
-
-    std::uint64_t unk000[0x28];  // 000
-};
-
-struct Rows13f9ed0
-{
-    Rows13f9ed0(Rows13f9ed0&& a_other) noexcept;  // callee at 0x13f9ed0
-    ~Rows13f9ed0();                               // declared only
-
-    std::uint64_t unk000[0x54];  // 000
-};
-
-struct Rows13f9db0
-{
-    Rows13f9db0(Rows13f9db0&& a_other) noexcept;  // callee at 0x13f9db0
-    ~Rows13f9db0();                               // declared only
-
-    std::uint64_t unk000[0x34];  // 000
-};
-
-// Plain data that is copied as it stands.
-struct Block13fa590
-{
-    std::uint8_t unk00[0x310];  // 000
-};
+// noinline: 0x13fa590 calls this move at 0x130c6e0
+extern template IdText13fa590::InlineText130c6e0(IdText13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f9910
+extern template ShortText13fa590::InlineText130c6e0(ShortText13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f9700
+extern template LongText13fa590::InlineText130c6e0(LongText13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x137c470
+extern template OtherText13fa590::InlineText130c6e0(OtherText13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f99c0
+extern template WideText13fa590::InlineText130c6e0(WideText13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13fa3f0
+extern template Numbers13fa590::MovableVector1390360(Numbers13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13fa300
+extern template Numbers13fb1e0::MovableVector1390360(Numbers13fb1e0&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f9c80
+extern template IdTexts13fa590::MovableList13fb6b0(IdTexts13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f9ed0
+extern template WideTexts13fa590::MovableList13fb6b0(WideTexts13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13f9db0
+extern template BoundedTexts13fa590::MovableList13fb6b0(BoundedTexts13fa590&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this move at 0x13fa000
+extern template List13fa000::FixedVector13fa000(List13fa000&&) noexcept;  // noexcept: as the included header declares it
+// noinline: 0x13fa590 calls this step of the last list at 0x13fc6a0
+extern template void bnet::impl::FixedVector<ShortText13fa590, 6, 1, 1, bnet::impl::StdAllocator<ShortText13fa590>>::destroyLocal();
+// noinline: 0x13fa590 calls this step of the library's vector at 0x137bde0
+extern template void std::_Destroy_range<bnet::impl::StdAllocator<ShortText13fa590>>(ShortText13fa590*, ShortText13fa590*, bnet::impl::StdAllocator<ShortText13fa590>&);
+// noinline: 0x13fa590 calls this step of the library's vector at 0x137e850
+extern template void std::vector<ShortText13fa590, bnet::impl::StdAllocator<ShortText13fa590>>::_Tidy();
 
 // Texts, lists of texts and numbers.
 class TextRecord13fa590
 {
 public:
-    // noexcept: a move of the record must not throw; the exception data of 0x13fa590 has only terminate states.
+    // noexcept: the exception data of 0x13fa590 has only terminate states.
     TextRecord13fa590(TextRecord13fa590&& a_other) noexcept;  // compared: 0x13fa590
 
-    InlineText130c6e0<0x27, Text1270740>                       text0000;   // 0000
-    std::uint64_t                                              unk0048;    // 0048
-    std::uint64_t                                              unk0050;    // 0050
-    std::uint32_t                                              unk0058;    // 0058
-    FixedVector13fa000<std::uint32_t, 18>                      values0060; // 0060
-    BoundedText13fa590                                         text00C8;   // 00C8
-    InlineText130c6e0<0x3F, Text1270cc0>                       text01D8;   // 01D8
-    InlineText130c6e0<0xFF, Text1270500>                       text0238;   // 0238
-    InlineText130c6e0<0xFF, Text1270500>                       text0358;   // 0358
-    InlineText130c6e0<0x3F, Text1270cc0>                       text0478;   // 0478
-    InlineText130c6e0<0xFF, Text1270500>                       text04D8;   // 04D8
-    InlineText130c6e0<0x3F, Text1270a00>                       text05F8;   // 05F8
-    std::uint64_t                                              unk0658;    // 0658
-    InlineText130c6e0<0x27, Text1270740>                       text0660;   // 0660
-    InlineText130c6e0<0x27, Text1270740>                       text06A8;   // 06A8
-    MovableOptional13fb6b0<InlineText130c6e0<0x27, Text1270740>> text06F0; // 06F0
-    MovableOptional13fb6b0<InlineText130c6e0<0x27, Text1270740>> text0740; // 0740
-    std::uint64_t                                              unk0790;    // 0790
-    std::uint64_t                                              unk0798;    // 0798
-    MovableOptional13fb6b0<std::uint64_t>                      unk07A0;    // 07A0
-    MovableOptional13fb6b0<std::uint64_t>                      unk07B0;    // 07B0
-    bool                                                       unk07C0;    // 07C0
-    bool                                                       unk07C1;    // 07C1
-    bool                                                       unk07C2;    // 07C2
-    bool                                                       unk07C3;    // 07C3
-    bool                                                       unk07C4;    // 07C4
-    bool                                                       unk07C5;    // 07C5
-    bool                                                       unk07C6;    // 07C6
-    bool                                                       unk07C7;    // 07C7
-    bool                                                       unk07C8;    // 07C8
-    bool                                                       unk07C9;    // 07C9
-    bool                                                       unk07CA;    // 07CA
-    bool                                                       unk07CB;    // 07CB
-    Rows13f9c80 list07D0;   // 07D0
-    Rows13f9ed0 list0910;   // 0910
-    Rows13f9db0 list0BB0;   // 0BB0
-    FixedVector13fa000<std::uint64_t, 9>                       values0D50; // 0D50
-    TextRecord134b7b0                                          record0DB8; // 0DB8
-    std::uint64_t                                              unk1360;    // 1360
-    std::uint64_t                                              unk1368;    // 1368
-    InlineText130c6e0<0x7F, Text1271510>                       text1370;   // 1370
-    List13fa000                                                list1410;   // 1410
-    Block13fa590                                               block5430;  // 5430
-    TextRow13fa590<InlineText130c6e0<0x3F, Text1270cc0>, 6>    row5740;    // 5740
-    std::uint64_t                                              unk59A0;    // 59A0
+    IdText13fa590                         text0000;    // 0000
+    std::uint64_t                         unk0048;     // 0048
+    std::uint64_t                         unk0050;     // 0050
+    std::uint32_t                         unk0058;     // 0058
+    Numbers13fa590                        values0060;  // 0060
+    BoundedText13fb1e0                    text00C8;    // 00C8
+    ShortText13fa590                      text01D8;    // 01D8
+    LongText13fa590                       text0238;    // 0238
+    LongText13fa590                       text0358;    // 0358
+    ShortText13fa590                      text0478;    // 0478
+    LongText13fa590                       text04D8;    // 04D8
+    OtherText13fa590                      text05F8;    // 05F8
+    std::uint64_t                         unk0658;     // 0658
+    IdText13fa590                         text0660;    // 0660
+    IdText13fa590                         text06A8;    // 06A8
+    MovableOptional13fb6b0<IdText13fa590> text06F0;    // 06F0
+    MovableOptional13fb6b0<IdText13fa590> text0740;    // 0740
+    std::uint64_t                         unk0790;     // 0790
+    std::uint64_t                         unk0798;     // 0798
+    MovableOptional13fb6b0<std::uint64_t> unk07A0;     // 07A0
+    MovableOptional13fb6b0<std::uint64_t> unk07B0;     // 07B0
+    bool                                  unk07C0;     // 07C0
+    bool                                  unk07C1;     // 07C1
+    bool                                  unk07C2;     // 07C2
+    bool                                  unk07C3;     // 07C3
+    bool                                  unk07C4;     // 07C4
+    bool                                  unk07C5;     // 07C5
+    bool                                  unk07C6;     // 07C6
+    bool                                  unk07C7;     // 07C7
+    bool                                  unk07C8;     // 07C8
+    bool                                  unk07C9;     // 07C9
+    bool                                  unk07CA;     // 07CA
+    bool                                  unk07CB;     // 07CB
+    IdTexts13fa590                        list07D0;    // 07D0
+    WideTexts13fa590                      list0910;    // 0910
+    BoundedTexts13fa590                   list0BB0;    // 0BB0
+    Numbers13fb1e0                        values0D50;  // 0D50
+    Element13fb480                        record0DB8;  // 0DB8
+    std::uint64_t                         unk1360;     // 1360
+    std::uint64_t                         unk1368;     // 1368
+    WideText13fa590                       text1370;    // 1370
+    List13fa000                           list1410;    // 1410
+    std::uint64_t                         unk5430[98]; // 5430, all cleared by the constructor of the record; guess: numbers
+    ShortTexts13fa590                     list5740;    // 5740
+    std::uint64_t                         unk59A0;     // 59A0
 };
-static_assert(offsetof(TextRecord13fa590, text00C8) == 0xC8, "text00C8");
-static_assert(offsetof(TextRecord13fa590, text06F0) == 0x6F0, "text06F0");
-static_assert(offsetof(TextRecord13fa590, list07D0) == 0x7D0, "list07D0");
-static_assert(offsetof(TextRecord13fa590, list0BB0) == 0xBB0, "list0BB0");
-static_assert(offsetof(TextRecord13fa590, record0DB8) == 0xDB8, "record0DB8");
-static_assert(offsetof(TextRecord13fa590, list1410) == 0x1410, "list1410");
-static_assert(offsetof(TextRecord13fa590, row5740) == 0x5740, "row5740");
-static_assert(sizeof(TextRecord13fa590) == 0x59A8, "size");
+static_assert(offsetof(TextRecord13fa590, text00C8) == 0xC8, "TextRecord13fa590::text00C8 offset");
+static_assert(offsetof(TextRecord13fa590, text06F0) == 0x6F0, "TextRecord13fa590::text06F0 offset");
+static_assert(offsetof(TextRecord13fa590, list07D0) == 0x7D0, "TextRecord13fa590::list07D0 offset");
+static_assert(offsetof(TextRecord13fa590, list0910) == 0x910, "TextRecord13fa590::list0910 offset");
+static_assert(offsetof(TextRecord13fa590, list0BB0) == 0xBB0, "TextRecord13fa590::list0BB0 offset");
+static_assert(offsetof(TextRecord13fa590, record0DB8) == 0xDB8, "TextRecord13fa590::record0DB8 offset");
+static_assert(offsetof(TextRecord13fa590, list1410) == 0x1410, "TextRecord13fa590::list1410 offset");
+static_assert(offsetof(TextRecord13fa590, unk5430) == 0x5430, "TextRecord13fa590::unk5430 offset");
+static_assert(offsetof(TextRecord13fa590, list5740) == 0x5740, "TextRecord13fa590::list5740 offset");
+static_assert(sizeof(TextRecord13fa590) == 0x59A8, "TextRecord13fa590 size");

@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing).
-// Code origin: written from the pinned image listing; the layout follows CheckedOptional.h.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: written from the pinned image listing; the two members and the split into two classes follow the merged CheckedOptional.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h is a view of such a value without a move
@@ -17,9 +17,8 @@ class MovableOptionalBase13fb6b0
 {
 public:
     // Takes the value of a_other, if it has one, and leaves a_other without it.
-    // noexcept: a move that cannot throw, so that a defaulted move over it can be noexcept; terminate state 0 of the exception data of
-    // 0x13fb6b0 covers the calls made here.
-    MovableOptionalBase13fb6b0(MovableOptionalBase13fb6b0&& a_other) noexcept :
+    // NOTE: original only takes the flag from a_other; what is left of the value there is not destroyed.
+    MovableOptionalBase13fb6b0(MovableOptionalBase13fb6b0&& a_other) :
         hasData(a_other.hasData)
     {
         if (a_other.hasData)
@@ -38,8 +37,7 @@ template <class T>
 class MovableOptional13fb6b0 : public MovableOptionalBase13fb6b0<T>
 {
 public:
-    // noexcept: a move that cannot throw, so that a defaulted move over it can be noexcept; terminate state 0 of the exception data of
-    // 0x13fb6b0 covers the calls made here.
+    // noexcept: the exception data of 0x13fb6b0 has a terminate state over the calls made here.
     MovableOptional13fb6b0(MovableOptional13fb6b0&& a_other) noexcept :
         MovableOptionalBase13fb6b0<T>(std::move(a_other))
     {
