@@ -4,6 +4,7 @@
 // Adapted bodies: none.
 // BSFaceGenModel, BSFaceGenModel::ApplyRaceMorph: CRASHLOGGER_PDB(59818@2026.10.24)
 // FaceGenMorphData, FaceGenMorphDataPtr, FaceGenEntry, FaceGenEntryPtr, FaceGenLookupKey, FaceGenCache, FaceGenProvider, FaceGenMesh, FaceGenMeshHolder, FaceGenModelData, DeleteThis, ApplyMorph, AcquireEntry, P01, P02, P03, GetCache, refCount, ptr, morphData58, vertexCount, flag4, flag5, vertexCount15A, mesh, morphData20, modelData10: GUESS(low) STANDIN
+// BSFaceGenModel::CanMorph4352c0, BSFaceGenModel::ApplyMorphIfUsable, FaceGenMorphSource4354b0, a_holder, a_morphName, a_source, a_weight: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -117,6 +118,8 @@ struct FaceGenModelData {
 };
 static_assert(offsetof(FaceGenModelData, morphData20) == 0x20, "morphData20 offset mismatch");
 
+struct FaceGenMorphSource4354b0;
+
 class BSFaceGenModel {
 public:
     bool ApplyRaceMorph(
@@ -125,6 +128,12 @@ public:
         FaceGenMeshHolder* a_holder,
         float a_weight,
         bool a_flag);
+
+    // Says whether the mesh of the holder can take a morph.
+    bool CanMorph4352c0(FaceGenMeshHolder* a_holder);  // callee at 0x4352c0
+
+    bool ApplyMorphIfUsable(const char* a_morphName, FaceGenMorphSource4354b0* a_source, FaceGenMeshHolder* a_holder,
+        float a_weight);  // compared: 0x4354b0
 
     std::uint8_t unk00[0x10];
     FaceGenModelData* modelData10;
