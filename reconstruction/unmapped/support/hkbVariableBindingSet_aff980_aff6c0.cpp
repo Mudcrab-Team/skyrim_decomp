@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_6_o2.cpp:98
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xaff6c0 hkbVariableBindingSet_aff980::addBinding
-#include "hkbVariableBindingSet_aff6c0.h"
+#include "hkbVariableBindingSet_aff980_aff6c0.h"
 
 // Appends a binding of the member at memberPath to the variable; the binding named "enable" is remembered by its index.
 void hkbVariableBindingSet_aff980::addBinding(

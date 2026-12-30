@@ -5,9 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_6_o2.cpp:98
 // hkbVariableBindingSet_aff980::addBinding, binding, memberPath, variableIndex, bindingType, bitIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkbVariableBindingSet_aff980, Binding, BindingArray, m_bindings, m_data, m_size, m_capacityAndFlags, m_indexOfBindingToEnable and the members of Binding: from unmapped/support/hkbVariableBindingSet_aff980.h, labelled there
-// hkArrayUtil, _reserveMore, kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
-// hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
-// Functionaa58f0: from unmapped/support/FreeFunction_aa58f0.h, labelled there
+// hkArrayUtil, _reserveMore, kCapacityMask, hkContainerHeapAllocator, getAllocator, Functionaa58f0: from bshavok/hkArrayUtil.h, bshavok/hkContainerHeapAllocator.h and unmapped/support/FreeFunction_aa58f0.h, labelled there
 // g_enableMemberPath, PushBack, a_array, a_value: GUESS(low)
 #pragma once
 
