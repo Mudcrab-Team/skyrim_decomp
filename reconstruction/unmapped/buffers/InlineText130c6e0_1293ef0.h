@@ -38,8 +38,8 @@ struct ReportOfFit1293ef0<Text1270cc0>
     static constexpr FitReport1293ef0 kReport = &GuardedLogEmitters1::Wrap1271f50;
 };
 
-// Adds the characters of a_text that still fit in the place inside the object; the same step as the accepted
-// FixedText1258a30::AppendText, which cuts a text that is too long.
+// Adds the characters of a_text that still fit in the place inside the object. The accepted fixed texts have the same
+// step, which cuts a text that is too long.
 // inline: the assignments at 0x1293ef0 and 0x12940b0 contain this step.
 template <FitReport1293ef0 Report, std::size_t Capacity, class Tag>
 inline void AppendInPlace1293ef0(InlineText130c6e0<Capacity, Tag>& a_to, const char* a_text, std::size_t a_count, bool a_fits)
