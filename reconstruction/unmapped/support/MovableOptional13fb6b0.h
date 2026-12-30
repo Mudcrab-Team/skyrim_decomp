@@ -17,7 +17,8 @@ class MovableOptionalBase13fb6b0
 {
 public:
     // Takes the value of a_other, if it has one, and leaves a_other without it.
-    // noexcept: a move that cannot throw, so that the defaulted move of the entry below can be declared noexcept.
+    // noexcept: a move that cannot throw, so that a defaulted move over it can be noexcept; the exception data of 0x13fb6b0 has a terminate
+    // state over the calls made here.
     MovableOptionalBase13fb6b0(MovableOptionalBase13fb6b0&& a_other) noexcept :
         hasData(a_other.hasData)
     {
@@ -37,7 +38,8 @@ template <class T>
 class MovableOptional13fb6b0 : public MovableOptionalBase13fb6b0<T>
 {
 public:
-    // noexcept: a move that cannot throw, so that the defaulted move of the entry below can be declared noexcept.
+    // noexcept: a move that cannot throw, so that a defaulted move over it can be noexcept; the exception data of 0x13fb6b0 has a terminate
+    // state over the calls made here.
     MovableOptional13fb6b0(MovableOptional13fb6b0&& a_other) noexcept :
         MovableOptionalBase13fb6b0<T>(std::move(a_other))
     {

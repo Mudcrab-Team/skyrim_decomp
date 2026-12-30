@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from the included headers).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; declarations from InlineText13f9a70.h, MovableOptional13fb6b0.h and TextRecord13fb1e0.h).
 // Code origin: written from the pinned image listing; the texts and the list use the declarations of TextRecord13fb1e0.h, the second text InlineText13f9a70.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
