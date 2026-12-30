@@ -3,12 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Functione60440, Records_e60440, Collection, Functione626f0, Functione601b0, unk00, name, items, count, unk28, names: GUESS(low)
 // a_stream, a_name, a_node, a_version, source, stream, version, i, it, text, TextRecord, a_text: GUESS(low)
-// Records_e60d00, Table, NameIterator, Begin, Done, Advance, Get, Size, Details, details, key, kind, id, start, end: from unmapped/support/FreeFunction_e60d00.h, labelled there
+// Records_e60d00, Table, NameIterator, Begin, Done, Advance, Get, Size, Details, details, key, kind, id, start, end, TextHeader, Characters: from unmapped/support/FreeFunction_e60d00.h, labelled there
 // GString: from thirdparty/scaleform/GString_e56050.h, labelled there
-// TextHeader, Characters: from unmapped/support/FreeFunction_e60d00.h, labelled there
-// Functioncfeb40: from unmapped/support/FreeFunction_cfeb40.h, labelled there
 // Node_e601b0: GUESS(low); the class name main uses for these nodes, only forward-declared here
-// Stream_e620d0, WriteValue_e620d0: from the headers of unmapped/support/FreeFunction_e60d00.h, labelled there
+// Stream_e620d0, WriteValue_e620d0, Functioncfeb40: from the headers of unmapped/support/FreeFunction_e60d00.h, labelled there
 #pragma once
 
 #include <cstddef>
