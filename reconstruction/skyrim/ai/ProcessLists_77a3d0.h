@@ -1,16 +1,19 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Source exposure: mixed (the pinned image listing; community declarations; sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTSingletonSDM.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
+// Code origin: the steps over the two global arrays are adapted from the merged bscore/BSTArray_585690.h; the rest is an original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: ReleaseElements and DestroyElements, from BSTArray::~BSTArray in the merged bscore/BSTArray_585690.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (CC0-1.0); nothing was adapted from it
-// ProcessLists: STANDIN GUESS(low); partial view of the class of the same name in skyrim/ai/ProcessLists_219e570.h
+// ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class of the same name in skyrim/ai/ProcessLists_219e570.h
 // ProcessLists::movementSync, ProcessLists::unk028: GUESS(low); the merged header declares the two words as movementSyncSema
 // ProcessLists::highActorHandles, ProcessLists::lowActorHandles, ProcessLists::middleHighActorHandles, ProcessLists::middleLowActorHandles, ProcessLists::allProcesses, ProcessLists::globalCrimes, ProcessLists::globalTempEffects, ProcessLists::globalEffectsLock, ProcessLists::magicEffects, ProcessLists::magicEffectsLock, ProcessLists::interfaceEffects, ProcessLists::interfaceEffectsLock, ProcessLists::tempShouldMoves, ProcessLists::aliveActorList, ProcessLists::initPackageLocationsQueue, ProcessLists::packageLocationsQueueLock, ProcessLists::initAnimPositionQueue, ProcessLists::syncPositionQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header
 // ProcessLists::muzzleFlashes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header
-// BSTSingletonSDM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessLists::unk000, BSTSingletonSDM::singleton: GUESS(low)
-// Crime, Crime::unk00, CrimeList: GUESS(low); partial view of the class in skyrim/ai/Crime.h
-// BSTempEffect, SyncQueueObj, MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Entry3245568, Entry3245568::unk00, g_array3245568: GUESS(low)
+// BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: from bscore/BSTSingletonSDM.h, labelled there
+// ProcessLists::unk001: GUESS(low)
+// Crime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class in skyrim/ai/Crime.h
+// Crime::unk00, CrimeList: GUESS(low)
+// BSTempEffect, SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/ProcessLists_219e570.h; only named here
+// Obj78b870, Obj78b870::~Obj78b870: STANDIN GUESS(low); partial view of the class in unmapped/support/Obj78b870.h
+// MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
 // BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTArray_585690.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
 // DestroyElements, ReleaseElements, DropHeadCrime, a_array, a_list, count, item, i, crime, list: GUESS(low)
 #pragma once
@@ -20,6 +23,7 @@
 
 #include "bscore/BSSimpleList.h"
 #include "bscore/BSTArray_1748790.h"
+#include "bscore/BSTSingletonSDM.h"
 #include "skyrim_shared/quest/MoviePlayer_11b2490.h"
 
 class BSTempEffect;
@@ -47,15 +51,18 @@ struct CountedPointer77a3d0
     T* pointer;  // 00
 };
 
-// An element of the second array, whose storage the destructor of ProcessLists gives back.
-struct Entry3245568
+// One record of the second array, whose storage the destructor of ProcessLists gives back.
+// RULE-EXCEPTION: R1, partial view: the header of the class includes bscore/BSTSmartPointer.h, which clashes with the header of the arrays over BSIntrusiveRefCounted.
+class Obj78b870
 {
-    ~Entry3245568();  // callee at 0x78b870
+public:
+    ~Obj78b870();  // callee at 0x78b870
 
     std::uint8_t unk00[0x18];  // 00
 };
+static_assert(sizeof(Obj78b870) == 0x18, "Obj78b870 size");
 
-extern BSTArray<Entry3245568> g_array3245568;  // 0x3245568
+extern BSTArray<Obj78b870> g_array3245568;  // 0x3245568
 
 // Destroys the elements of an array and keeps its storage.
 template <class T>
@@ -72,7 +79,7 @@ inline void DestroyElements(BSTArray<T>& a_array)
     }
 }
 
-// Destroys the elements of an array and gives its storage back.
+// Destroys the elements of an array and gives its storage back, as the array's own destructor does.
 template <class T>
 inline void ReleaseElements(BSTArray<T>& a_array)
 {
@@ -95,23 +102,13 @@ BSSimpleList<std::uint32_t>::~BSSimpleList();
 template <>
 BSTArray<CountedPointer77a3d0<SyncQueueObj>>::~BSTArray();
 
-// The part of a singleton that forgets the object when it dies.
-template <class T>
-class BSTSingletonSDM
-{
-public:
-    ~BSTSingletonSDM() { singleton = nullptr; }
-
-    static T* singleton;
-};
-
 // RULE-EXCEPTION: R1, partial view: only the members that the destructor touches have their types.
-class ProcessLists : public BSTSingletonSDM<ProcessLists>
+class ProcessLists : public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
 {
 public:
     ~ProcessLists();  // compared: 0x77a3d0
 
-    std::uint8_t                          unk000[0x20];                   // 000
+    std::uint8_t                          unk001[0x1F];                   // 001
     BSSemaphore                           movementSync;                   // 020
     void*                                 unk028;                         // 028
     BSTArray<std::uint32_t>               highActorHandles;               // 030
