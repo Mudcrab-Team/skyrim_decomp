@@ -5,7 +5,7 @@
 // GetBundlePreviewRequest_143fa90: GUESS(low) STANDIN; after the converter that the function calls, whose messages carry its name
 // MakeZeroedPreview, Function143ffb0, a_release, block: GUESS(low) STANDIN; original names are unknown
 // a_reply, json, message, result, state, value: GUESS(low)
-// GuardedDestroyCallbacks, Destroy143f500, ConvertGetBundlePreview_1454d20, BundlePreview_1453fd0, JsonErrorState, JsonErrorText, Obj12a1310, ObjectOwner, ReplyRequest, ServiceReply, FinishedResponse, JsonFieldExtractors1JsonErrorState, JsonMessage, Text_1af2d60, Text_1af2d78, kMissingError, AsHttpResponse, Function13406c0, Get, IsError, bodyLength, data, text: declared and labelled in the included headers
+// GuardedDestroyCallbacks, Destroy143f500, ConvertGetBundlePreview_1454d20, Obj12a1310, BundlePreview_1453fd0, JsonErrorState, JsonErrorText, ObjectOwner, ReplyRequest, ServiceReply, FinishedResponse, JsonMessage, Text_1af2d60, Text_1af2d78, AsHttpResponse, Function13406c0, Get, IsError, bodyLength, data, text, JsonFieldExtractors1JsonErrorState, kMissingError: from leaves/GuardedDestroyCallbacks.h, unmapped/support/FreeFunction_1454d20.h, unmapped/support/Obj12a1310_12a1310.h, unmapped/support/ReplyRequest.h, unmapped/support/FreeFunction_1407490.h, unmapped/support/JsonText.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 #pragma once
 
 #include <cstring>
