@@ -10,8 +10,8 @@
 // The longest message the screen takes, with its terminator.
 static constexpr std::size_t kMessageSize = 1024;
 
-// Shows a message when the player cast a spell of the plain kind, or one that does not work by touch, and the target
-// resisted every part of it that counts.
+// Shows a message when the target resisted every part that counts of a spell the player cast. A spell of the plain kind
+// that works by touch shows none.
 void MagicTarget::ResultsCollector::ReportResults()
 {
     if (!pCaster) {

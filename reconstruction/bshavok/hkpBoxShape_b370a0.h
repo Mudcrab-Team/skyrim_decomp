@@ -17,7 +17,7 @@
 // guess: the signs of the eight corners of a box, one vector per vertex number.
 extern const hkVector4 g_boxVertexSigns19e6c70[];  // data at 0x19e6c70
 
-// The bits added to a number where it is kept in the fourth lane of a vector.
+// The bits added to a number where it is kept in the fourth component of a vector.
 constexpr std::uint32_t kVertexIdTag = 0x3F000000;
 
 // The object that lies a_distance bytes further on.
@@ -26,7 +26,7 @@ inline const void* AddByteOffset(const void* a_object, std::int32_t a_distance)
     return static_cast<const std::uint8_t*>(a_object) + a_distance;
 }
 
-// Keeps a whole number in the fourth lane of a_vertex.
+// Keeps a whole number in the fourth component of a_vertex.
 inline void SetIntW(hkVector4& a_vertex, std::uint32_t a_value)
 {
     reinterpret_cast<std::uint32_t&>(a_vertex.quad[3]) = a_value | kVertexIdTag;

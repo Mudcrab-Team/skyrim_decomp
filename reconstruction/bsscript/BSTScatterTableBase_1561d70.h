@@ -18,5 +18,5 @@ template <> void PassTable1561d70::ReleaseEntries();
 template <> void PassTable1561d70::KillTable() noexcept;
 
 // Called for every entry that goes; a unit in unmapped/leaves declares the function at this address without the two arguments.
-// noexcept: the callee returns at once; in the exception data the terminate state of KillTable has no further state for this call
+// noexcept: the terminate state of KillTable is live at this call; the later calls into the memory manager must have their exception-table entry; the callee returns at once, so nothing in its code can throw (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void Leaf1562020Pass(const std::uint32_t& a_key, const std::uint32_t& a_value) noexcept;  // callee at 0x1562020

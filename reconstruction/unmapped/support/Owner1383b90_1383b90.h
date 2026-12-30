@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_13837b0.h, labelled there; a sibling decompilation, only named by the origin check).
+// Source exposure: mixed (the pinned image listing; the sources of the included unmapped/support/FreeFunction_13837b0.h, labelled there; a sibling decompilation with a body that resembles BSTOptional::operator=; nothing was adapted from it).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // Owner1383b90, Fill, entries, Entry_1383b90, name, unk810, unk920, unk924, a_index, a_text, a_word, a_number, entry, AssignFixedString13837b0, a_string: GUESS(low) STANDIN
 // BSTOptional, operator=, value, hasValue, a_value: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a10000_4_o2.cpp:19 resembles BSTOptional::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a10000_4_o2.cpp:19 resembles BSTOptional::operator= (CC0-1.0); nothing was adapted from it
 // FixedString_13837b0: from unmapped/support/FreeFunction_13837b0.h, labelled there
 #pragma once
 
