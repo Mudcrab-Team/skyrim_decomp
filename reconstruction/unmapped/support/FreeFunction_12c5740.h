@@ -4,6 +4,8 @@
 // Adapted bodies: UpdateCollection_12c5740 follows CreateCollection_12c51e0 of the merged FreeFunction_12c51e0.cpp
 // UpdateCollection_12c5740, SendUpdateCollection: GUESS(low); named after the request name that the function records
 // Handler_1ae03e0: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
+// ContentId12c5740, GetText, a_pair, unk00, unk04, unk08, unk18: GUESS(low) STANDIN; the members are those of BSContentId in the merged BSContentId.h
+// BSString, TextPair: declared and labelled in the included headers
 // UpdateCollectionInfo, Destroy_12cbb60, gRequestName_1adfe10, FillUpdateCollectionInfo_12770e0 and the members: GUESS(low)
 // BSContentId, BSUserContentCollection, CollectionCallback, DoneCallback_12c51e0, RequestAgent, ContentEntryList, LongList, NumberList, InlineString, Optional: declared and labelled in the included headers
 #pragma once
