@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the sources of the included headers bscore/BSScrapArray.h and skyrim_shared/world/TESObjectCELL_2c0c70.h, community headers and sibling game code among them, labelled there).
 // Code origin: the visitor and the two appends are written from the pinned image listing; the table walk, the counted pointer and the two arrays come from the included headers.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, kContinue, NiPointer, TESForm, TESBoundObject, TESObjectREFR, objectReference, data, TESObjectREFR::GetMapMarkerData, TESObjectREFR::CreateRefHandle, get, a_visit: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
+// CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, kContinue, NiPointer, TESForm, TESBoundObject, TESObjectREFR, objectReference, data, TESObjectREFR::GetMapMarkerData, TESObjectREFR::CreateRefHandle, ForEachImpl, get, a_visit: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 // BSTArray, BSScrapArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity: from bscore/BSScrapArray.h, labelled there
-// ObjectRefHandle, handle, AppendMarker, GetBaseObject, MapMarkerCollector, markers, g_mapMarkerBase31df280, a_array, a_handle, a_ref, index, Array: GUESS(low)
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// handle, AppendMarker, GetBaseObject, MapMarkerCollector, markers, g_mapMarkerBase31df280, a_array, a_handle, a_ref, index, Array: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -14,6 +15,7 @@
 #include "skyrim_shared/world/TESObjectCELL_2c0c70.h"
 
 // Names a reference of the game by number.
+// RULE-EXCEPTION: R1, the walk's header declares the handle as a class, and the shared header skyrim_shared/refs/BSPointerHandleLookup.h has a NiPointer of its own that cannot stand beside the walk's.
 class ObjectRefHandle
 {
 public:

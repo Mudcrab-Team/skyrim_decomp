@@ -6,6 +6,8 @@
 // MakeZeroedPreview, Function143ffb0, a_release, block: GUESS(low) STANDIN; original names are unknown
 // a_reply, json, message, result, state, value: GUESS(low)
 // GuardedDestroyCallbacks, Destroy143f500, ConvertGetBundlePreview_1454d20, Obj12a1310, BundlePreview_1453fd0, JsonErrorState, JsonErrorText, ObjectOwner, ReplyRequest, ServiceReply, FinishedResponse, JsonMessage, Text_1af2d60, Text_1af2d78, AsHttpResponse, Function13406c0, Get, IsError, bodyLength, data, text, JsonFieldExtractors1JsonErrorState, kMissingError: from leaves/GuardedDestroyCallbacks.h, unmapped/support/FreeFunction_1454d20.h, unmapped/support/Obj12a1310_12a1310.h, unmapped/support/ReplyRequest.h, unmapped/support/FreeFunction_1407490.h, unmapped/support/JsonText.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// Fail, SetResponseText, SetValue, TakeResponse, unk0C, unk10, params, code, gGlobalAllocFn, HttpResponse_GetData, FindJson_13e6bd0: from unmapped/support/ReplyRequest.h, unmapped/support/Obj13e0e90.h, unmapped/support/Callback.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e05f0.h and unmapped/support/JsonText.h, labelled there
+// SetError: GUESS(low); the name unmapped/support/FailingRequest_134ae70.h gives that step
 #pragma once
 
 #include <cstring>

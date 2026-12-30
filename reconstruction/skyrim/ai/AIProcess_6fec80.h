@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e5d180.cpp:1
 // AIProcess, pHigh: STANDIN GUESS(low); partial view of AIProcess in the merged skyrim/ai/AIProcess_6ed650.h
 // AIProcess::ClearHeadTrackTargets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body of the merged skyrim/ai/AIProcess_6ed650.cpp, under the name given there
-// UpdateHeadTrackTarget_6fec80, a_high, chosen, ref, i, unk000: GUESS(low)
+// UpdateHeadTrackTarget_6fec80, kHeadTrackTypes, a_high, chosen, ref, i, unk000: GUESS(low)
 // Owner_71ea00, handles, active, position, timer, unk174, currentHandle, flag46A, g_invalidHandle_71ea00, g_defaultFloat_71ea00, RefSmartPtr_71ea00, RefObj_71ea00, GetPosition: from unmapped/support/FreeFunction_71ea00.h, labelled there
 // BSPointerHandle, handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -15,11 +15,14 @@
 
 #include "unmapped/support/FreeFunction_71ea00.h"
 
+// The number of head track targets an actor keeps, one for each type.
+constexpr std::int32_t kHeadTrackTypes = 6;
+
 // Selects the target of the highest type that is in use and, when it changed, remembers where it looks.
 inline void UpdateHeadTrackTarget_6fec80(Owner_71ea00* a_high)
 {
     BSPointerHandle<RefObj_71ea00> chosen = g_invalidHandle_71ea00;
-    for (std::int32_t i = 5; i >= 0 && chosen.handle == g_invalidHandle_71ea00.handle; --i) {
+    for (std::int32_t i = kHeadTrackTypes - 1; i >= 0 && chosen.handle == g_invalidHandle_71ea00.handle; --i) {
         if (a_high->active[i]) {
             chosen = a_high->handles[i];
         }

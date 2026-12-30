@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the sources of the included headers bscore/BSScrapArray.h and skyrim_shared/world/TESObjectCELL_2c0c70.h, community headers and sibling game code among them, labelled there).
 // Code origin: explicit instantiations of the table walk of the merged header skyrim_shared/world/TESObjectCELL_2c0c70.h for the visitor of CellReferenceTable_2ce040.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2ce040 CellReferenceTable::ForEachImpl

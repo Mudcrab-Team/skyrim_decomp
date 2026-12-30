@@ -4,6 +4,7 @@
 // Adapted bodies: BGSConstructWorldSpacesMap::~BGSConstructWorldSpacesMap follows the same destructor of the merged BGSConstructWorldSpacesMap_1f9bb0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_7_f4.cpp:628
 // BGSConstructWorldSpacesMap::~BGSConstructWorldSpacesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSConstructWorldSpacesMap_1f9bb0.cpp
+// BGSConstructCellsMap, DeleteMaps: from skyrim_shared/forms/BGSConstructWorldSpacesMap_1f9bb0.h and skyrim_shared/forms/BGSConstructCellsMap_1fc460.h, labelled there; named in a comment only
 // BGSConstructFile, pCellBlocks, pWorldSpaces, unk40, DeleteMaps1fc460, a_map, a_freeMemory: GUESS(low)
 // BSTHashMap, BSTScatterTableBase, KillTable, HashMapDeleter, BGSConstructFormsMap, BGSConstructCellBlocksMap, BGSConstructWorldSpacesMap, Clear, functor: from skyrim_shared/forms/BGSConstructWorldSpacesMap_1f9bb0.h, labelled there
 #pragma once

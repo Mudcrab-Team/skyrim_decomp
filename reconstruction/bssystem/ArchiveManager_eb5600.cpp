@@ -13,7 +13,7 @@ Archive* ArchiveManager::FindArchiveWithFile(const char* a_path, std::uint32_t a
     Archive* found = nullptr;
     if (gArchiveArray) {
         const char* const path = Functionec4a80(a_path);
-        if (a_archiveType == 0xFFFF) {
+        if (a_archiveType == kArchiveTypeFromPath) {
             a_archiveType = GetArchiveTypeFromPath(path);
         }
         BSHash dirHash;
