@@ -5,8 +5,8 @@
 // Source14242a0: GUESS(low) STANDIN; the merged QueryRequest14242a0.h has only the name; Derived_1303b60 is a merged view of it
 // DocumentsRequest14242a0: GUESS(low) STANDIN; the merged QueryRequest14242a0 (QueryRequest14242a0.h) is a view of the same request on the bases of bssystem/WebRequest_1353b50.h, which cannot be included together with Callback.h: each has a constant kInvalidRequest of its own
 // DestroyDocumentsHandler_13a5c00, Object1303b60, unk08, unk18, a_ref, a_source, a_second, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler: GUESS(low) STANDIN
-// DocumentsOperation13a4ac0, DocumentsCallback, DocumentsHandler, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, Response13b0ab0, ServiceRequest, Referent13190e0, InlineText14242a0, Unk_03, Unk_04, queues, callback, progress, unk164, isStopped, pending, params, requestId, GetId, Slot00, HandleReply_13a59a0, MakeRequestJob_13e55a0, MakeUnique, CallbackQueues, bnet::UniquePtr, Base, Function, ICopyableCallable, Params: from unmapped/support/DocumentsOperation13a4ac0_13a4ac0.h and the headers it includes, labelled there
-// InstanceCounted, Counted33513f0: from unmapped/support/InstanceCounted.h and unmapped/support/Counted33513f0.h, labelled there
+// DocumentsOperation13a4ac0, DocumentsCallback, DocumentsHandler, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, Response13b0ab0, ServiceRequest, Referent13190e0, InlineText14242a0, Unk_03, Unk_04, queues, callback, progress, unk164, isStopped, pending, GetId, HandleReply_13a59a0, MakeRequestJob_13e55a0, MakeUnique, CallbackQueues, bnet::UniquePtr, Params: from unmapped/support/DocumentsOperation13a4ac0_13a4ac0.h and the headers it includes, labelled there
+// InstanceCounted, Counted33513f0, params, requestId, Slot00, Base, Function, ICopyableCallable: from the included headers, labelled there
 #pragma once
 
 #include <memory>
