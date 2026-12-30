@@ -8,6 +8,7 @@
 // AutoMemContext, BSSpinLock, BSSpinLockGuard: from the included headers, labelled there
 // capacity, heap, local, Data, size, object, DecRef, refCount, graphs, lock, ptr, Unk00, Unk01: GUESS(low)
 // unk04, unk0C, unk58: GUESS(low); parts that are not known, named by offset
+// kMemoryContext734b90: GUESS(low)
 // _InterlockedDecrement: OBSERVED; compiler intrinsic of the reference count drop
 // Function734b90, a_holder, a_state, a_out, manager, owner, context, guard, result, i: GUESS(low)
 #pragma once
@@ -19,6 +20,9 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSpinLockGuard_14b8dd0.h"
 #include "../../unmapped/support/FreeFunction_555fd0.h"
+
+// The memory context that the graphs are visited in.
+constexpr std::uint32_t kMemoryContext734b90 = 0x3A;
 
 // RULE-EXCEPTION: R1, partial view: the merged header with this array includes bscore/BSSpinLock.h, which clashes with the guard header.
 // The small array of graphs: a negative capacity means that the entry is stored inline.

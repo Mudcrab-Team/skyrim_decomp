@@ -13,7 +13,7 @@ void Function734b90(IAnimationGraphManagerHolder_734b90* a_holder, FlagState_555
     GraphManagerPtr_734b90 manager;
     if (a_holder->GetAnimationGraphManagerImpl(manager)) {
         BSAnimationGraphManager_734b90* owner = manager.ptr;
-        AutoMemContext                  context(0x3A);
+        AutoMemContext                  context(kMemoryContext734b90);
         BSSpinLockGuard                 guard(owner->lock);
         std::uint32_t                   result = 1;
         for (std::uint32_t i = 0; i < owner->graphs.size && result == 1; ++i) {
