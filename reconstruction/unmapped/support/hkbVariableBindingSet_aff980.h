@@ -11,7 +11,7 @@
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there
 // hkbVariableBindingSet_aff980: STANDIN GUESS(low); partial view of hkbVariableBindingSet (bshavok/hkbVariableBindingSet_adfdb0.h), which lacks the members and removeBindingsByType
 // a_text, a_other, a_memberPath: GUESS(low)
-// hkbVariableBindingSet_aff980::addBinding, memberPath, variableIndex, bitIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in unmapped/support/hkbVariableBindingSet_aff980_aff6c0.cpp, declared here
+// hkbVariableBindingSet_aff980::addBinding, memberPath, variableIndex, bitIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>

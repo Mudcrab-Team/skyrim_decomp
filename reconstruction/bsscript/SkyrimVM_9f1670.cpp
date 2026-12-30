@@ -8,4 +8,4 @@
 #include "SkyrimVM_9f1670.h"
 
 template std::uint32_t BSTBinaryHeap<BSTSmartPointer<SkyrimVM::ScriptWantsUpdate>, SkyrimVM::ScriptUpdateCompare,
-    BSTArrayHeapAllocator>::MoveDown(std::uint32_t) noexcept;
+    BSTArrayHeapAllocator>::MoveDown(std::uint32_t) noexcept;  // noexcept: the merged declaration of MoveDown in bsscript/SkyrimVM_9d7450.h has it, so this must repeat it

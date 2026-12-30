@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; the 2013 symbol map; community declarations through bshavok/hkVector4.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the 2013 linker map; community declarations through bshavok/hkVector4.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

@@ -20,7 +20,7 @@ inline void PassTable1561d70::ReleaseEntries()
 
 // Passes every occupied entry to Leaf1562020Pass and gives the storage back to the heap.
 template <>
-void PassTable1561d70::KillTable() noexcept
+void PassTable1561d70::KillTable() noexcept  // noexcept: repeats the declaration in BSTScatterTableBase_1561d70.h; the evidence stands there
 {
     ClearEachImpl(Leaf1562020Pass, true);
 }
