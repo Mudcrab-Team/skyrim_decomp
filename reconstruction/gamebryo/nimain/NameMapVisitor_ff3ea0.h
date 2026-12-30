@@ -31,7 +31,7 @@ struct NameMapVisitor_ff3ea0
         void* value = object;
         if (!object->AsGeometry()) {
             NoOpPreviousValueFunctor_f004d0 previous;
-            // The table's unit names the string class of the key FixedString_f004d0.
+            // FixedString_f004d0 is the table's name for the pooled string: one pointer, as the name is. Merged factory tables cast the same way.
             owner->names.SetAtImpl(reinterpret_cast<const FixedString_f004d0&>(object->name), value, previous);
         }
         return BSVisitControl::kContinue;

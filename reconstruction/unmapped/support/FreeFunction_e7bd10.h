@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b30000_3_o2.cpp:340
 // Functione7bd10: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // g_isStarted32768f6, Lockea4a00, Unlockea4a30, CheckHandleea3c80, GetMotionFilterea4b80, SetMotionFilterea4be0, PadResult, kPadOk, kPadNotStarted, kPadFailed, kPadBadHandle: from PadMotionFilter_e7bba0.h, labelled there
-// Functionea4c10: GUESS(low); main declares the address as Objea4c10::Functionea4c10 in unmapped/support/Objea4c10.h
+// Functionea4c10: GUESS(low); main declares the address in unmapped/support/Objea4c10.h as a member of a stand-in class, whose owner it says is not identified; the call here passes the pad handle, an integer, so it is declared free
 // kFilterBitEight, kFilterOffNumber, a_handle, a_enable, a_number, filter: GUESS(low)
 #pragma once
 

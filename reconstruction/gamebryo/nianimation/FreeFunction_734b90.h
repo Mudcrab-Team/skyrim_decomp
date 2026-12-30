@@ -55,8 +55,7 @@ public:
         return _InterlockedDecrement(&refCount);
     }
 
-    // volatile: the interlocked intrinsic takes a pointer to volatile long
-    volatile long     refCount;     // 08
+    long              refCount;     // 08
     std::uint8_t      unk0C[0x34];  // 0C
     GraphArray_734b90 graphs;       // 40
     std::uint8_t      unk58[0x48];  // 58
