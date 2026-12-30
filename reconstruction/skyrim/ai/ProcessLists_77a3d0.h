@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included headers, community declarations and CrashLogger PDB names among them, labelled there; skyrim/ai/ProcessLists_219e570.h for the layout and the member names).
+// Source exposure: mixed (the pinned image listing; community declarations; Fallout 4 sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -9,6 +9,9 @@
 // ProcessLists::unk000, BSTSingletonSDM, BSTSingletonSDM::singleton: GUESS(low)
 // Crime, Crime::unk00, CrimeList: GUESS(low); partial view of the class in skyrim/ai/Crime.h
 // BSTempEffect, SyncQueueObj, MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Entry3245568, Entry3245568::unk00, g_array3245568: GUESS(low)
+// BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item: from bscore/BSSimpleList.h, labelled there
+// g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free: from bscore/BSTArray_1748790.h and its includes, labelled there
+// BSSemaphore: from skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
 // DestroyElements, ReleaseElements, DropHeadCrime, a_array, a_list, count, item, i, crime, list: GUESS(low)
 #pragma once
 
