@@ -1,17 +1,17 @@
-// Source exposure: mixed (the pinned image listing; sibling source momusdigital/f4_decomp@ac7151ed; community declarations; CrashLogger PDB names; Address Library names; through AutoMemContext.h, sibling sources and symbol-file names).
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed, adjusted to the pinned Skyrim image listing.
+// Source exposure: mixed (the pinned image listing; sibling source momusdigital/f4_decomp@ac7151ed; community declarations; CrashLogger PDB names; Address Library names; this project's unit reconstruction/unmapped/support/MemoryFile_1175420.h).
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed and reconstruction/unmapped/support/MemoryFile_1175420.h, adjusted to the pinned Skyrim image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSResource::StreamHandle::~StreamHandle, ScaleformFile::FileData::GetData, ScaleformFile::MemoryFile::MemoryFile, and GMemoryFile::GMemoryFile adapted from src/f4staging/f4blk_142110000_4_f4_mbsfixedstring.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0); ScaleformFile::DatabaseBase::Demand adapted from src/f4staging/f4blk_142110000_7_o2.cpp:1228 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: BSResource::StreamHandle::~StreamHandle, ScaleformFile::FileData::GetData, ScaleformFile::MemoryFile::MemoryFile, and GMemoryFile::GMemoryFile adapted from src/f4staging/f4blk_142110000_4_f4_mbsfixedstring.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0); ScaleformFile::DatabaseBase::Demand adapted from src/f4staging/f4blk_142110000_7_o2.cpp:1228 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); ScaleformFile::FileHandle::~FileHandle adapted from src/f4staging/f4blk_142110000_4_f4_mbsfixedstring.cpp:154 of momusdigital/f4_decomp@ac7151ed (CC0-1.0) and reconstruction/unmapped/support/MemoryFile_1175420.h:55.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_4_f4_mbsfixedstring.cpp:45
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_7_o2.cpp:1228
-// BSScaleformFileOpener, GFxFileOpenerBase, GFxState, GRefCountImplCore, GFile, GMemoryFile, GString, GFxLog, GFxLogBase, GMemoryHeap: STANDIN EXE_RTTI
+// BSScaleformFileOpener, GFxFileOpenerBase, GFxState, GRefCountImplCore, GFile, GMemoryFile, GFxLog, GFxLogBase, GMemoryHeap: STANDIN EXE_RTTI
 // BSScaleformFileOpener::OpenFile, BSScaleformFileOpener::GetFileModifyTime, BSScaleformFileOpener::OpenFileEx: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSScaleformFileOpener::OpenFileEx: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, BSResource, BSResource::ID, BSResource::ErrorCode, BSResource::Stream, BSResource::Location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSResource, BSResource::ID, BSResource::ErrorCode, BSResource::Stream, GString, GMemoryHeap::Alloc: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScaleformFile, ScaleformFile::FileData, ScaleformFile::FileEntry, ScaleformFile::MemoryFile, BSResource::EntryBase, BSResource::StreamHandle: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScaleformFile::FileHandle, ScaleformFile::FileDB, ScaleformFile::ReleaseQueue, ScaleformFile::CArgs, ScaleformFile::EntryCache, ScaleformFile::DatabaseBase, ScaleformFile::EntryRef, ScaleformFile::EntryReader: STANDIN GUESS(low)
-// g_scaleformFileDB, g_scaleformHeap, g_openFileErrorFmt, OpenStream, FindEntry, AcquireExisting, DemandEntry, Demand, RegisterStream, Push: GUESS(low)
-// unk00, unk0C, unk10, unk18, unkD0, unk110, unk111, unk1F8: GUESS(low)
+// g_scaleformFileDB, g_scaleformHeap, g_openFileErrorFmt, OpenStream, FindEntry, AcquireExisting, DemandEntry, Demand, RegisterStream, Push, GFxLogBase::LogError: GUESS(low)
+// unk00, unk0C, unk18, unk111: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,8 +23,6 @@ class BSFixedString
 public:
     explicit BSFixedString(const char* a_str);
     ~BSFixedString();
-
-    const char* c_str() const { return _data; }
 
     const char* _data;  // 00
 };
@@ -64,6 +62,7 @@ namespace BSResource
     public:
         StreamHandle() : ptr(nullptr) {}
 
+        // Releases one intrusive stream reference, deleting the stream when its count reaches zero.
         ~StreamHandle()
         {
             Stream* stream = ptr;
@@ -106,6 +105,7 @@ namespace ScaleformFile
         const char* name;      // 08
         std::uint8_t bytes[1]; // 10
 
+        // Returns the inline payload bytes when the file is non-empty, or null otherwise.
         std::uint8_t* GetData() { return size ? bytes : nullptr; }
     };
     static_assert(offsetof(FileData, name) == 0x8, "FileData::name offset");
@@ -144,6 +144,7 @@ namespace ScaleformFile
     {
         BSResource::ErrorCode DemandEntry(const char* a_name, FileEntry* a_entry, FileHandle& a_handle, const CArgs& a_args);
 
+        // Looks up or creates a cache entry for a_id and demands its loaded payload; the non-creating branch models the template's reader fallback.
         BSResource::ErrorCode Demand(const char* a_name, const BSResource::ID& a_id, FileHandle& a_handle, bool a_createIfNotExist, const CArgs& a_args)
         {
             FileEntry* entry;
@@ -169,7 +170,7 @@ namespace ScaleformFile
 
     struct ReleaseQueue
     {
-        // noexcept: the target's exception data has no terminate state covering Push (0x1177120), which only links into a spin-locked list and cannot throw
+        // noexcept: AutoMemContext cleanup is live during FileHandle teardown, later calls in OpenFileEx (Alloc and GString) keep their exception-table entries, and 0x1177120 (reconstruction/unmapped/support/Obj1177120.cpp) only takes a spin lock and appends to a linked list so nothing in its code can throw
         void Push(FileEntry* a_entry, std::uint32_t a_step) noexcept;
 
         std::uint8_t unk00[0x30];  // 00
@@ -191,6 +192,7 @@ namespace ScaleformFile
 
     extern FileDB* g_scaleformFileDB;
 
+    // Non-owning handle view passed into MemoryFile construction while FileHandle retains ownership until GString finishes.
     struct EntryRef
     {
         FileEntry* entry;  // 00
@@ -200,6 +202,7 @@ namespace ScaleformFile
     {
         FileHandle() : entry(nullptr) {}
 
+        // Drops one reference to the held entry and enqueues it for deferred release when transitioning from the last-holder state.
         ~FileHandle()
         {
             FileEntry* currentEntry = entry;
@@ -279,6 +282,7 @@ public:
 class GMemoryFile : public GFile
 {
 public:
+    // Initializes the memory-backed Scaleform file view and validates its name, buffer, and positive byte length.
     GMemoryFile(const char* a_name, std::uint8_t* a_data, std::int32_t a_size)
         : filePath(a_name)
         , fileData(a_data)
@@ -308,6 +312,7 @@ namespace ScaleformFile
     class MemoryFile : public GMemoryFile
     {
     public:
+        // Allocates a ScaleformFile::MemoryFile from the global Scaleform heap.
         static void* operator new(std::size_t a_size)
         {
             return g_scaleformHeap->Alloc(a_size, nullptr);
@@ -315,6 +320,7 @@ namespace ScaleformFile
 
         static void operator delete(void* a_ptr);
 
+        // Constructs a memory file over the entry's payload and transfers entry ownership out of a_handle once GMemoryFile construction succeeds.
         MemoryFile(EntryRef a_ref, FileHandle& a_handle)
             : GMemoryFile(a_ref.entry->data->name, a_ref.entry->data->GetData(), a_ref.entry->data->size)
             , file(a_ref.entry)
