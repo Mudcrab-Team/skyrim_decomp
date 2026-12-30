@@ -6,6 +6,7 @@
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
 // SetColorKeepAlpha, ToAlpha, SetInner, a_color, a_rgb, a_opacity, a_inner, alpha: GUESS(low)
+// FromAlpha, a_alpha, kRgbMask, GetDistanceInPixels, GetAngleInDegrees, GetBlurX, GetBlurY, GetStrength, GetPasses, IsInner, IsKnockout, HidesObject: GUESS(low); what a script gets when it reads the settings
 // SetDistance, SetAngle, SetDistanceInPixels, SetAngleInDegrees, a_distance, a_angle, a_pixels, a_degrees: GUESS(low); the units are those of the filter record and those a script uses
 // Options, kKnockout, kHideObject, SetKnockout, SetHideObject, a_knockout, a_hideObject: GUESS(low); named after the filter modes that go with them
 #pragma once
@@ -36,6 +37,15 @@ inline std::uint8_t ToAlpha(float a_opacity)
     return static_cast<std::uint8_t>(a_opacity * 255.0F);
 }
 
+// The red, green and blue values of a color, which is what a script sees of it.
+constexpr std::uint32_t kRgbMask = 0xFFFFFF;
+
+// Turns the alpha value of a color into an opacity from zero to one.
+inline float FromAlpha(std::uint8_t a_alpha)
+{
+    return a_alpha == 0 ? 0.0F : a_alpha / 255.0F;
+}
+
 // The script object that the objects of the filter classes (blur, glow, drop shadow and so on) share.
 // The merged constructors unmapped/support/FreeFunction_de1d90.h and FreeFunction_de5090.h call this one through
 // stand-ins that leave out the members and give the parameters other types. So does the merged ScriptFilter_de03d0.h, which
@@ -56,7 +66,7 @@ public:
 
     // Sets how far the effect is moved, in twentieths of a pixel. The offset follows every change of the distance or the angle.
     // NOTE: original does so for a new object too, which has no angle yet; the functions that make a filter call SetAngle next.
-    // inline: 0xddef10, 0xde0cc0 and 0xde3aa0, compared functions that contain it, are its only users.
+    // inline: 0xddef10, 0xddfc30, 0xde0cc0, 0xde3aa0 and 0xde4850, compared functions that contain it, are its only users.
     void SetDistance(std::uint16_t a_distance)
     {
         filter.distance = a_distance;
@@ -64,7 +74,7 @@ public:
     }
 
     // Sets the direction in which the effect is moved, in tenths of a degree.
-    // inline: 0xddef10, 0xde0cc0 and 0xde3aa0, compared functions that contain it, are its only users.
+    // inline: 0xddef10, 0xddfc30, 0xde0cc0, 0xde3aa0 and 0xde4850, compared functions that contain it, are its only users.
     void SetAngle(std::uint16_t a_angle)
     {
         filter.angle = a_angle;
@@ -72,18 +82,45 @@ public:
     }
 
     // Sets the distance as a script gives it, in pixels.
-    // inline: 0xddef10 and 0xde3aa0, compared functions that contain it, are its only users.
+    // inline: 0xddef10, 0xddfc30, 0xde3aa0 and 0xde4850, compared functions that contain it, are its only users.
     void SetDistanceInPixels(std::int32_t a_pixels)
     {
         SetDistance(static_cast<std::uint16_t>(a_pixels * 20));
     }
 
     // Sets the angle as a script gives it, in degrees.
-    // inline: 0xddef10 and 0xde3aa0, compared functions that contain it, are its only users.
+    // inline: 0xddef10, 0xddfc30, 0xde3aa0 and 0xde4850, compared functions that contain it, are its only users.
     void SetAngleInDegrees(std::int32_t a_degrees)
     {
         SetAngle(static_cast<std::uint16_t>(a_degrees * 10));
     }
+
+    // Gives the distance as a script gets it, in pixels.
+    std::int16_t GetDistanceInPixels() const { return static_cast<std::int16_t>(static_cast<std::int16_t>(filter.distance) / 20); }
+
+    // Gives the angle as a script gets it, in degrees.
+    std::int16_t GetAngleInDegrees() const { return static_cast<std::int16_t>(static_cast<std::int16_t>(filter.angle) / 10); }
+
+    // Gives the width of the blur.
+    float GetBlurX() const { return filter.blurFilterParams.blurX; }
+
+    // Gives the height of the blur.
+    float GetBlurY() const { return filter.blurFilterParams.blurY; }
+
+    // Gives the strength of the effect.
+    float GetStrength() const { return filter.blurFilterParams.strength; }
+
+    // Gives how often the blur is repeated.
+    std::uint32_t GetPasses() const { return filter.blurFilterParams.passes; }
+
+    // Tells whether the effect lies inside the area of the object.
+    bool IsInner() const { return (filter.blurFilterParams.mode & GRenderer::Filter_Inner) != 0; }
+
+    // Tells whether the effect leaves out the area of the object.
+    bool IsKnockout() const { return (filter.filterType & kKnockout) != 0; }
+
+    // Tells whether only the effect is drawn, without the object.
+    bool HidesObject() const { return (filter.filterType & kHideObject) != 0; }
 
     // Sets whether the effect lies inside the area of the object.
     void SetInner(bool a_inner)
