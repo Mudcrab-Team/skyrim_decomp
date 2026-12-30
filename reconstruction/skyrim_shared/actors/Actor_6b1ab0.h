@@ -17,8 +17,6 @@
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// Actor::Function6b13d0: GUESS(low)
-// BShkbAnimationGraph::GetGraphVariableBool, a_variableName, a_out: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -137,8 +135,6 @@ public:
     ~BShkbAnimationGraph() override;  // 00
 
     bool GetRagdollTransform(NiTransform& a_out) const;  // callee at 0xbd3000; guess: where the ragdoll stands
-
-    bool GetGraphVariableBool(const BSFixedString& a_variableName, bool& a_out) const;  // callee at 0xbd3350
 };
 static_assert(offsetof(BShkbAnimationGraph, _refCount) == 0x08, "BShkbAnimationGraph reference count offset");
 
@@ -342,7 +338,6 @@ public:
     BSEventNotifyControl ProcessEvent(const BSTransformDeltaEvent* a_event, BSTEventSource<BSTransformDeltaEvent>* a_source) override;  // compared: 0x6b1ab0
 
     bool IsInRagdollState() const;  // callee at 0x687c20
-    bool Function6b13d0();          // compared: 0x6b13d0
 
     // How closely the actor is simulated, or kNoProcess.
     int GetProcessLevel() const { return currentProcess ? currentProcess->processLevel : ActorProcess::kNoProcess; }

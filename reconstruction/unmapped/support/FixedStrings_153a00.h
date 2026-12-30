@@ -23,7 +23,6 @@
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // g_skinnedNodeName, g_lightOnText, g_nifRoundText, g_lightOffText: GUESS(low)
 // BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -232,9 +231,6 @@ class FixedStrings
 public:
     FixedStrings();
     ~FixedStrings();
-
-    // The shared table, built on first use.
-    static FixedStrings* GetSingleton();  // callee at 0x1544f0
 
     BSFixedString      npcRoot;                                 // 000
     BSFixedString      npc;                                     // 008
