@@ -13,8 +13,6 @@
 // Adapted bodies: the constructor of TypeInfo from f4blk_142790000_4_f4.cpp:215. Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0; found by the origin check, nothing was adapted from it)
 // Variable::PreSave is CollectSaveStrings in the CrashLogger names
 // BSFixedString, BSFixedStringCS, BSIntrusiveRefCounted, BSScrapArray, BSTSmartPointer: from the included headers, labelled there
-// GetVariableCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk_12, Unk_13, WritableTypeTable, GetWritableTypeTable: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,8 +70,6 @@ namespace BSScript
     public:
         ~ObjectTypeInfo();  // callee at 0x1491e00
 
-        std::uint32_t GetVariableCount() const;  // callee at 0x1492b90
-
         BSFixedString                   name;            // 08
         BSTSmartPointer<ObjectTypeInfo> parentTypeInfo;  // 10
         BSFixedString                   docString;       // 18
@@ -89,8 +85,6 @@ namespace BSScript
     public:
         void AddToStringTable(const BSFixedString& string);  // callee at 0x14ab2b0
     };
-
-    class WritableTypeTable;
 
     class IVMSaveLoadInterface
     {
@@ -113,9 +107,6 @@ namespace BSScript
         virtual void                 GetStackByID() = 0;             // 0F
         virtual void                 GetWritableStringTable() = 0;   // 10
         virtual WritableStringTable* GetWritableStringTable2() = 0;  // 11
-        virtual void                 Unk_12() = 0;                   // 12
-        virtual void                 Unk_13() = 0;                   // 13
-        virtual WritableTypeTable*   GetWritableTypeTable() = 0;     // 14
     };
 
     namespace Internal
