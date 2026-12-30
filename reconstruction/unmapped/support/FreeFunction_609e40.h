@@ -1,9 +1,13 @@
 // Source exposure: mixed (the pinned image listing; through unmapped/support/FreeFunction_a78760.h and bscore/BSTArray_ce0a20.h also sibling names and bodies, 2013 map names, the image's type information, CrashLogger PDB names and community declarations).
 // Code origin: from the pinned image listing, following the merged unit FreeFunction_a78760.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function609e40, Owner_609e40, first, second, unk00, a_owner, a_key: GUESS(low) STANDIN
-// Item_a78760, Matches, Key_a6ff20, BSTArray, BSTArrayHeapAllocator: from unmapped/support/FreeFunction_a78760.h and its includes, labelled there
+// Function609e40, Owner_609e40, first, second, unk00, a_owner, a_key, i, item: GUESS(low) STANDIN
+// Item_a78760, GetKey, Matches, Key_a6ff20: from unmapped/support/FreeFunction_a78760.h, labelled there
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
+
+#include <cstddef>
+#include <cstdint>
 
 #include "FreeFunction_a78760.h"
 

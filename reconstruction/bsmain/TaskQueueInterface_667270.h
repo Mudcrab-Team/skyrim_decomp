@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names and layouts of the included merged headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // RunTaken, RunAll, a_queue, a_task: GUESS(low)
 // TaskQueueInterface, Function667270, PackedTaskQueue, BSPackedTask, ThreadBitScope, BSSpinLockGuard, g_queueLock3242688: from the included header, labelled there
 #pragma once
