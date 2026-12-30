@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations; the merged skyrim_shared/actors/PlayerCharacter_758e70.cpp; through the included PlayerCharacter_758e70.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; the steps are those of PlayerCharacter_758e70::SetCrimeGoldValue in PlayerCharacter_758e70.cpp
+// Code origin: written from the pinned image listing, with the body of PlayerCharacter_758e70::SetCrimeGoldValue of the merged PlayerCharacter_758e70.cpp as the pattern (see Adapted bodies)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x759040 PlayerCharacter_758e70::ModCrimeGoldValue
 // CI hash: 0x759040 ?ModCrimeGoldValue@PlayerCharacter_758e70@@QEAAXPEAVTESFaction@@_NH@Z
-// Adapted bodies: PlayerCharacter_758e70::ModCrimeGoldValue after PlayerCharacter_758e70::SetCrimeGoldValue of the merged PlayerCharacter_758e70.cpp (MIT)
+// Adapted bodies: PlayerCharacter_758e70::ModCrimeGoldValue after PlayerCharacter_758e70::SetCrimeGoldValue of the merged PlayerCharacter_758e70.cpp (this project's own text; its names from CommonLibSSE-NG are MIT)
 // Labels: in the header of this unit.
 #include "PlayerCharacter_758e70_759040.h"
 
