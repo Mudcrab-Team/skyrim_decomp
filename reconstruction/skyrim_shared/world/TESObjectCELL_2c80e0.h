@@ -16,6 +16,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c13f0.cpp:26 resembles SeenData::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// SeenData::SetSeenBit, a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -94,6 +95,9 @@ public:
     }
 
     SeenData();
+
+    // Marks or unmarks one of the sixteen by sixteen places; says whether it was marked.
+    bool SetSeenBit(std::uint32_t a_x, std::uint32_t a_y, bool a_value);
 
     virtual ~SeenData();                               // 00
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);   // 01
