@@ -1,12 +1,12 @@
 // Source exposure: mixed (CrashLogger PDB names; the sources named in bscore/BSTScatterTable.h, unmapped/support/FreeFunction_bdf060.h and unmapped/support/SynchronizedClipGenVisitor_552120.h; the pinned image listing).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // SynchronizedClipNameVisitor, SynchronizedClipNameVisitor::vfunc_1: CRASHLOGGER_PDB(59818@2026.10.24)
-// KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, NodeAt, a_list, a_index, table, context, flags, found, names, unk00, a_next, a_key, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)
+// KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, NodeAt, a_list, a_index, table, context, flags, found, names, unk00, a_next, a_key, a_root, count, i, list, node, previous, iterator, name: GUESS(low)
 // SynchronizedClipGenVisitorContext, SynchronizedClipGenVisitorList, SynchronizedClipGenVisitorNode, SynchronizedClipGenVisitorType, SynchronizedClipGenVisitorIterator, Name, Next, Type, entries, graph: from unmapped/support/SynchronizedClipGenVisitor_552120.h, labelled there
 // BSFixedString, NonNullFixedString_bdf060: from bscore/BSFixedString.h and unmapped/support/FreeFunction_bdf060.h, labelled there
-// BSTScatterTable, ScatterTableCRCHash, ScatterTableHeapStorage, NoOpPreviousValueFunctor, SetAtImpl, GetKey, Assign, KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
-// Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h
+// BSTScatterTable, ScatterTableCRCHash, ScatterTableHeapStorage, NoOpPreviousValueFunctor, SetAtImpl, GetKey, Assign, Key, pNext, KeyType, ValueType, EntryType, HashPolicy, StorageType: from bscore/BSTScatterTable.h, labelled there
+// Adapted bodies: KeyEntry_bdc370 follows ScatterTableEntry<K, SetValue> of bscore/BSTScatterTable.h, a body of this project's own and not of CommonLibSSE-NG
 #pragma once
 
 #include <cstddef>
@@ -49,7 +49,8 @@ struct ClipNameSet_bdc370
     BSTScatterTable<ClipNameTraits_bdc370> names;  // 08
 };
 
-// The node at one place of a graph's list of active nodes. Havok's arrays take a place as an int.
+// The node at one place of a graph's list of active nodes. The list is a Havok array, and the index operator of hkArray
+// (bshavok/hkReferencedObject_af3a50.h) takes an int.
 inline SynchronizedClipGenVisitorNode* NodeAt(const SynchronizedClipGenVisitorList& a_list, int a_index)
 {
     return a_list.entries[a_index].node;
@@ -59,7 +60,7 @@ inline SynchronizedClipGenVisitorNode* NodeAt(const SynchronizedClipGenVisitorLi
 class SynchronizedClipNameVisitor
 {
 public:
-    void*                             table;    // 00
+    void*                             table;    // 00, stands for the virtual table
     SynchronizedClipGenVisitorContext* context;  // 08
     unsigned                          flags;    // 10
     ClipNameSet_bdc370*               found;    // 18

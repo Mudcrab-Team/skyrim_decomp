@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the sources named in the included header; the pinned image listing).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: SynchronizedClipNameVisitor::vfunc_1 follows SynchronizedClipGenVisitor::vfunc_1 of unmapped/support/SynchronizedClipGenVisitor_552120.cpp (CC0-1.0); the included header names those of its inline helpers
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbdc370 SynchronizedClipNameVisitor::vfunc_1
