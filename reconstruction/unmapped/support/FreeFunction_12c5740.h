@@ -13,7 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSString_10d710.h"
+#include "bscore/BSString_10d710.h"
 #include "BSUserContent.h"
 #include "ContentInfoBase.h"
 #include "FreeFunction_12c51e0.h"

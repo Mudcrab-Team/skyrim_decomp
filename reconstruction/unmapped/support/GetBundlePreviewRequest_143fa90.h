@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers, which carry their own credits).
+// Source exposure: mixed (the pinned image listing; the declarations of the included leaves/GuardedDestroyCallbacks.h, unmapped/support/FreeFunction_1454d20.h, unmapped/support/Obj12a1310_12a1310.h and unmapped/support/ReplyRequest.h, which carry their own credits).
 // Code origin: written from the pinned image listing; the steps are those of GetBundlePreviewListRequest_1440a00::Read in the merged unit, the request, response and owner classes those of ReplyRequest.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: GetBundlePreviewRequest_143fa90::Read follows GetBundlePreviewListRequest_1440a00::Read of the merged GetBundlePreviewListRequest_1440a00.cpp
@@ -10,7 +10,7 @@
 
 #include <cstring>
 
-#include "../../leaves/GuardedDestroyCallbacks.h"
+#include "leaves/GuardedDestroyCallbacks.h"
 #include "FreeFunction_1454d20.h"
 #include "Obj12a1310_12a1310.h"
 #include "ReplyRequest.h"
