@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/GASArrayProto_d67a50.h, GASBitmapFilterObject_ddd540.h and through them the headers included there, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASArrayProto_d67a50.h, GASBitmapFilterObject_ddd540.h and through them the headers included there, labelled there; sibling-derived parts reached through them; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // GASColorMatrixFilterObject: GUESS(low) STANDIN; the class is the one whose global name the merged GASColorMatrixFilterCtorFunction_de5d80.h registers

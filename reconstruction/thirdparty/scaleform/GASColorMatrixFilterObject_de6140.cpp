@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/GASColorMatrixFilterObject_de6140.h and through it the headers it names, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASColorMatrixFilterObject_de6140.h and through it the headers it names, labelled there; sibling-derived parts reached through them; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the header and below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json

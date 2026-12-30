@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/GASGlowFilterObject_de0970.h and through it the headers included there, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASGlowFilterObject_de0970.h and through it the headers included there, labelled there; sibling-derived parts reached through them; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

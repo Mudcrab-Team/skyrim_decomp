@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/FreeFunction_ddef10.h and through it the headers included there, labelled there; the sibling-derived unmapped/support/Color_e753f0.h; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/FreeFunction_ddef10.h and through it the headers included there, labelled there; sibling-derived parts reached through them; the pinned image listing).
 // Code origin: declarations only, all of them in the included header; the body in GASDropShadowFilterObject_ddeb20.cpp is an original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // name, opacity: GUESS(low)
