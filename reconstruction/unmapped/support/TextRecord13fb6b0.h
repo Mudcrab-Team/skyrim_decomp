@@ -38,7 +38,8 @@ static_assert(sizeof(Part13fb6b0) == 0xD8, "Part13fb6b0 size");
 class TextRecord13fb6b0
 {
 public:
-    // noexcept: a move of an entry must not throw; the exception data of 0x13fb6b0 marks it as a function that cannot throw.
+    // noexcept: a move of an entry must not throw; terminate state 0 of the exception data of
+    // 0x13fb6b0 covers its calls.
     TextRecord13fb6b0(TextRecord13fb6b0&& a_other) noexcept;  // compared: 0x13fb6b0
 
     std::uint64_t                                    unk000;     // 000
