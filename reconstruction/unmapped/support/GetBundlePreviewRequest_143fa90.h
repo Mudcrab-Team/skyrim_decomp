@@ -30,7 +30,7 @@ class GetBundlePreviewRequest_143fa90 : public ReplyRequest<ObjectOwner<Obj12a13
 public:
     FinishedResponse Read(ServiceReply& a_reply) override;  // 03, compared: 0x143fa90
 
-    // Called first with every reply. Compared as SetError in a unit in unmapped/support, whose class has another response
+    // Called first with every reply. guess: it keeps the codes of the reply as the error of the response. Compared as SetError in a unit in unmapped/support, whose class has another response
     // type.
     void Function143ffb0(ServiceReply& a_reply);
 };

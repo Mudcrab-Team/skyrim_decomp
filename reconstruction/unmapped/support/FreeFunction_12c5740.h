@@ -9,7 +9,7 @@
 // a_agent, a_info, a_params, a_callback, a_callable, a_contentID, a_service, number, params, proxy: GUESS(low)
 // BSString: from bscore/BSString_10d710.h, labelled there
 // BSPlatform, BSUserContentCollection, TextPair, first, second, unkB0: from unmapped/support/BSUserContent.h, labelled there
-// ContentEntryList, LongList, NumberList, InlineString, Optional, bnet, CollectionCallback, DoneCallback_12c51e0, RequestAgent, client, GetService, AsyncOperationProxy, BSAsyncRequest, RegisterRequest, NameRequest, kInvalidRequest, Service_12e8b90, Function1252f90: from unmapped/support/ContentInfoBase.h, unmapped/support/FreeFunction_12c51e0.h, unmapped/support/BSAsyncRequest.h, unmapped/support/InlineString.h, unmapped/support/Optional.h, unmapped/support/Callback.h and unmapped/support/Obj1252f90.h, labelled there
+// ContentEntryList, LongList, NumberList, InlineString, Optional, bnet, CollectionCallback, DoneCallback_12c51e0, RequestAgent, client, GetService, AsyncOperationProxy, BSAsyncRequest, RegisterRequest, NameRequest, kInvalidRequest, Service_12e8b90, Function1252f90: from unmapped/support/ContentInfoBase.h, unmapped/support/FreeFunction_12c51e0.h, unmapped/support/BSAsyncRequest.h, unmapped/support/AsyncOperationProxy.h, unmapped/support/InlineString.h, unmapped/support/Optional.h, unmapped/support/Callback.h and unmapped/support/Obj1252f90.h, labelled there
 #pragma once
 
 #include <cstddef>
