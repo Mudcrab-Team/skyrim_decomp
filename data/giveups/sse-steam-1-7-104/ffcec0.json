@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffcec0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "start, pack listing and class layout inspection only"
+      ],
+      "still_differs": "not drafted; shape excluded under cap",
+      "suspected_cause": "large multi-branch register-heavy function",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

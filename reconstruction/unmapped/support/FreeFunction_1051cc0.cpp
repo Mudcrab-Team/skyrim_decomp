@@ -1,14 +1,19 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// 0x1051cc0 Function1051cc0
+// 0x1051cc0 Function1051cc0: GUESS(low)
 // Adapted bodies: none
 #include "FreeFunction_1051cc0.h"
 
 // Resolves the active node, checks its inner kind tag, and adjusts the returned interface pointer.
+static inline Node1051cc0* SelectNode(Node1051cc0* a_node)
+{
+    return a_node->alt == nullptr ? a_node : a_node->alt;
+}
+
 void* Function1051cc0(Node1051cc0* self)
 {
-    Node1051cc0* target = self->alt == nullptr ? self : self->alt;
+    Node1051cc0* target = SelectNode(self);
     if (target != nullptr) {
         Inner1051cc0* inner = target->inner;
         if (inner->kind == 8 || inner->kind == 10) {
