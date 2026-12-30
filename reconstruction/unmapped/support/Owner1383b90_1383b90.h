@@ -33,10 +33,10 @@ struct BSTOptional
     bool hasValue;  // 04
 };
 
-// The function at 0x13837b0, which fills a_string from a_text; unmapped/support/FreeFunction_13837b0.h declares it as the constructor of the string, here it works on a string that exists.
+// Fills a_string from a_text; a unit in unmapped/support declares the function at this address as the constructor of the string, here it works on a string that exists.
 void AssignFixedString13837b0(FixedString_13837b0& a_string, const char* a_text);  // callee at 0x13837b0
 
-// RULE-EXCEPTION: R1, partial view of Host1383780 (unmapped/wrappers/FreeFunction_1383780.h): that view has the flag as a plain byte and the number inside a range of unknown bytes.
+// RULE-EXCEPTION: R1, partial view of the record that a merged unit calls Host1383780: that view has the flag as a plain byte and the number inside a range of unknown bytes.
 struct Entry_1383b90
 {
     FixedString_13837b0       name;           // 000

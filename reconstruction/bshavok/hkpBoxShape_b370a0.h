@@ -14,13 +14,13 @@
 
 #include "hkVector4.h"
 
-// The signs of the eight corners of a box, one vector per vertex number.
+// guess: the signs of the eight corners of a box, one vector per vertex number.
 extern const hkVector4 g_boxVertexSigns19e6c70[];  // data at 0x19e6c70
 
 // The bits added to a number where it is kept in the fourth lane of a vector.
 constexpr std::uint32_t kVertexIdTag = 0x3F000000;
 
-// The object a_distance bytes further on, as in the Havok array of vectors that is addressed by bytes.
+// The object that lies a_distance bytes further on.
 inline const void* AddByteOffset(const void* a_object, std::int32_t a_distance)
 {
     return static_cast<const std::uint8_t*>(a_object) + a_distance;

@@ -29,7 +29,7 @@ namespace MagicSystem
     };
 }
 
-// RULE-EXCEPTION: R1, partial view of MagicItem: the merged headers that define it declare forms of their own, which cannot stand beside bsscript/Actor_6c5220.h.
+// RULE-EXCEPTION: R1, partial view of MagicItem: the merged headers that define it declare forms of their own, which cannot stand beside the included ones.
 class MagicItem : public TESBoundObject, public TESFullName
 {
 public:

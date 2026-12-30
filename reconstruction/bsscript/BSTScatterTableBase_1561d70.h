@@ -14,9 +14,9 @@
 using PassTable1561d70 = BSTScatterTableBase<std::uint32_t, std::uint32_t>;
 
 template <> void PassTable1561d70::ReleaseEntries();
-// noexcept: The compared cleanup terminates if storage release unwinds (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
+// noexcept: the target's exception data has a terminate state covering this call
 template <> void PassTable1561d70::KillTable() noexcept;
 
-// Called for every entry that goes; unmapped/leaves/Leaf1562020.h declares the function at this address as Leaf1562020::Invoke, without the two arguments.
-// noexcept: The compared cleanup opens no separate unwind state for the entry callback (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
+// Called for every entry that goes; a unit in unmapped/leaves declares the function at this address as Leaf1562020::Invoke, without the two arguments.
+// noexcept: nothing in the callee can throw, it returns at once, and the target's exception data has no state for this call
 void Leaf1562020Pass(const std::uint32_t& a_key, const std::uint32_t& a_value) noexcept;  // callee at 0x1562020
