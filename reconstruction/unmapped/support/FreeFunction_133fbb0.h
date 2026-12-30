@@ -27,7 +27,7 @@ constexpr int           kLogLevel133fbb0 = 1;
 // Second lookup, for the codes that Function133fbb0 does not know itself.
 std::uint64_t Function1341550(std::int32_t a_status, std::int32_t a_serviceCode);  // callee at 0x1341550
 
-// Last lookup. It also looks at whether the reply has a body.
+// Last lookup. It also gets the length of the reply's body.
 std::uint64_t Function1341ed0(std::int32_t a_status, std::int32_t a_serviceCode, std::size_t a_bodyLength);  // callee at 0x1341ed0
 
 // Turns the status and the service code of a reply into one result. A code that neither lookup knows is logged, unless

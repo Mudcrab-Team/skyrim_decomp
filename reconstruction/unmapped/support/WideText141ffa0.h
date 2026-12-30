@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // WideText141ffa0, NarrowText141ffa0, AssignMultibyte, Text_1420bd0: GUESS(low) STANDIN; the original owners are unknown; the accepted Obj1420bd0 of Text_1420bd0 is a view of the same narrow text
 // Clear, Data, HeapCapacity, Resize, kInlineCapacity, heap, heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low); as in WideText141fc80.h
-// a_text, a_count, a_length, used, oldSize, oldLength, addedSize, wideLength, source, kError: GUESS(low)
+// a_text, a_count, a_length, capacity, oldSize, oldLength, addedSize, wideLength, source, kError: GUESS(low)
 // HeapBlock_126e430, Capacity, begin, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from WideText12fd9f0.h, labelled there
 // CheckedCopy1421070, Copy: from CheckedCopy1421070.h, labelled there
 // LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12586a0, LogSinkEn_128c1a0, LogSink_12586e0, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there, included through WideText12fd9f0.h
@@ -31,8 +31,8 @@ public:
     // The current text: from the heap block when there is one, from inside the object otherwise.
     const char* Data() const
     {
-        const std::size_t used = heap.Capacity();
-        return used > 0 ? heap.begin : inlineText;
+        const std::size_t capacity = heap.Capacity();
+        return capacity > 0 ? heap.begin : inlineText;
     }
 
     HeapBlock_126e430 heap;                             // 00
