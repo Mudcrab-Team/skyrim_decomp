@@ -11,7 +11,8 @@
 // BSScrapArrayAllocator: EXE_RTTI; from bscore/BSTArray_4e9760.h, labelled there
 // BSTSmartPointer, ptr, refCount: GUESS(low); from bscore/BSTSmartPointer.h, labelled there
 // BSNavmesh_4dd310: STANDIN GUESS(low); from unmapped/support/FreeFunction_4dd310.h, labelled there
-// BSReadWriteLock, BSReadLockGuard, g_lock31ecc68: from bscore/BSReadWriteLock_ef20.h, labelled there
+// BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// g_lock31ecc68: from bscore/BSReadWriteLock_ef20.h, labelled there
 #pragma once
 
 #include <cstddef>
