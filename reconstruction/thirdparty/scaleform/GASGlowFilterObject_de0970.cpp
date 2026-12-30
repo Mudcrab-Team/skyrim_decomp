@@ -15,7 +15,7 @@ bool GASGlowFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASConstStrin
     const char* const name = a_name.GetText();
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "alpha") == 0) {
-        const double opacity = FromAlpha(filter.blurFilterParams.color.colorData.channels.alpha);
+        const double opacity = GetOpacity();
         a_value->SetNumber(opacity);
         return true;
     }
@@ -31,8 +31,7 @@ bool GASGlowFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASConstStrin
     }
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "color") == 0) {
-        const std::uint32_t color = filter.blurFilterParams.color.colorData.raw;
-        a_value->SetUnsigned(color & kRgbMask);
+        a_value->SetUnsigned(GetColorValue() & kRgbMask);
         return true;
     }
     // literal: OBSERVED; compared inline

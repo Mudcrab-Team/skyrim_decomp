@@ -20,7 +20,7 @@ bool GASColorMatrixFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASCon
         CollectedPtr<GASArrayObject> array(new (a_env->stringContext.globalContext->heap) GASArrayObject(a_env));
         array->Resize_d6d6a0(kColorMatrixSize);
         for (std::int32_t i = 0; i < kColorMatrixSize; ++i) {
-            array->SetElement_d6d860(i, GASValue(filter.colorMatrix[order.places[i]]));
+            array->SetElement_d6d860(i, GASValue(GetMatrixValue(order.places[i])));
         }
         a_value->SetAsObject_d0d6d0(array);
         return true;
@@ -37,8 +37,7 @@ bool GASColorMatrixFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASCon
     }
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "color") == 0) {
-        const std::uint32_t color = filter.blurFilterParams.color.colorData.raw;
-        a_value->SetUnsigned(color & kRgbMask);
+        a_value->SetUnsigned(GetColorValue() & kRgbMask);
         return true;
     }
     // literal: OBSERVED; compared inline

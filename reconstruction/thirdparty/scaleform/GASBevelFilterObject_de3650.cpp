@@ -35,26 +35,24 @@ bool GASBevelFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASConstStri
     }
     // literal: OBSERVED; comparison selected by length
     if (std::strcmp(name, "highlightAlpha") == 0) {
-        const double opacity = FromAlpha(filter.blurFilterParams.color.colorData.channels.alpha);
+        const double opacity = GetOpacity();
         a_value->SetNumber(opacity);
         return true;
     }
     // literal: OBSERVED; comparison selected by length
     if (std::strcmp(name, "highlightColor") == 0) {
-        const std::uint32_t color = filter.blurFilterParams.color.colorData.raw;
-        a_value->SetUnsigned(color & kRgbMask);
+        a_value->SetUnsigned(GetColorValue() & kRgbMask);
         return true;
     }
     // literal: OBSERVED; comparison selected by length
     if (std::strcmp(name, "shadowAlpha") == 0) {
-        const double opacity = FromAlpha(filter.blurFilterParams.color2.colorData.channels.alpha);
+        const double opacity = GetShadowOpacity();
         a_value->SetNumber(opacity);
         return true;
     }
     // literal: OBSERVED; comparison selected by length
     if (std::strcmp(name, "shadowColor") == 0) {
-        const std::uint32_t color = filter.blurFilterParams.color2.colorData.raw;
-        a_value->SetUnsigned(color & kRgbMask);
+        a_value->SetUnsigned(GetShadowColorValue() & kRgbMask);
         return true;
     }
     // literal: OBSERVED; comparison selected by length

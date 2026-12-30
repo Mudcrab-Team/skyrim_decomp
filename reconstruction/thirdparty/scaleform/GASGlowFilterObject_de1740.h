@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // name: GUESS(low)
 // GASGlowFilterObject, SetMemberRaw, a_env, a_name, a_value, a_flags: from thirdparty/scaleform/FreeFunction_de0cc0.h, labelled there
-// GASBitmapFilterObject, filter, SetInner, SetKnockout, SetColorKeepAlpha, ToAlpha, GFxPlaceObjectUnpackedData, GColor, GASEnvironment, GASValue, ASConstString, GASObject and their members: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h and the headers it includes, labelled there
+// GASBitmapFilterObject, filter, SetKnockout, SetInner, SetColorKeepAlpha, ToAlpha: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
+// GColor, blurFilterParams, blurX, blurY, color, colorData, channels, alpha, passes, strength: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
+// GASEnvironment, GASValue, ASConstString, GASObject and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 #pragma once
 
 #include "FreeFunction_de0cc0.h"
