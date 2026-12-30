@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; the merged units of 0xa6de20 and 0xa6e040, whose functions moved here; through the included std/FileSortRecord_a73e60.h and unmapped/support/FileSortRecord_a6f1c0.h, sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names and community headers).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: mixed: FileSortRecord::operator= and FileSortRecord::GetFile follow the merged units of their addresses, which this unit replaces; the rest is explicit instantiation of the compiler's standard sort for an element and an order written from the pinned image listing; the array and its bodies come from the included bscore/BSTArray_ce0a20.h, labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: mixed: FileSortRecord::operator= and FileSortRecord::GetFile follow the merged units of their addresses, which this unit replaces (CC0-1.0); the rest is explicit instantiation of the compiler's standard sort for an element and an order written from the pinned image listing; the array and its bodies come from the included bscore/BSTArray_ce0a20.h, labelled there.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
 // 0xa71610 std::_Partition_by_median_guess_unchecked<>
@@ -26,7 +26,7 @@
 #include <utility>
 
 // Copies a record except for its last flag.
-// NOTE: original leaves isAchievementSafe as it was.
+// NOTE: original leaves isAchievementSafe as it was, and goes on when there is no memory for the copy of the files.
 FileSortRecord& FileSortRecord::operator=(const FileSortRecord& a_other)
 {
     id = a_other.id;
@@ -38,7 +38,7 @@ FileSortRecord& FileSortRecord::operator=(const FileSortRecord& a_other)
     return *this;
 }
 
-// The first file name that is the name of a plugin, or an empty text.
+// The first file name that is the name of a plugin (a guess), or an empty text.
 const char* FileSortRecord::GetFile() const
 {
     for (std::uint32_t i = 0; i < files.QSize(); ++i) {
