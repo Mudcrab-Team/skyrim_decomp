@@ -1,13 +1,17 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; the run-time type information and community declarations through the included bscore/BSString_10d710.h, unmapped/support/BSUserContent.h, unmapped/support/ContentInfoBase.h and unmapped/support/FreeFunction_12c51e0.h, labelled there).
 // Code origin: written from the pinned image listing; the request steps are those of CreateCollection_12c51e0 in the merged FreeFunction_12c51e0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: UpdateCollection_12c5740 follows CreateCollection_12c51e0 of the merged FreeFunction_12c51e0.cpp
 // UpdateCollection_12c5740, SendUpdateCollection: GUESS(low); named after the request name that the function records
 // Handler_1ae03e0: EXE_RTTI STANDIN; a lambda in the image, which has only a number for a name
-// ContentId12c5740, GetText, a_pair, unk00, unk04, unk08, unk18: GUESS(low) STANDIN; the members are those of BSContentId in the merged BSContentId.h
-// BSString, TextPair: declared and labelled in the included headers
-// UpdateCollectionInfo, Destroy_12cbb60, gRequestName_1adfe10, FillUpdateCollectionInfo_12770e0 and the members: GUESS(low)
-// BSContentId, BSUserContentCollection, CollectionCallback, DoneCallback_12c51e0, RequestAgent, ContentEntryList, LongList, NumberList, InlineString, Optional: declared and labelled in the included headers
+// UpdateCollectionInfo, unk000, unk118, unk180, unk2A8, unk3D0, unk4F8, unk500, unk502, unk508, unk6B0, unk720, FillUpdateCollectionInfo_12770e0, Destroy_12cbb60, gRequestName_1adfe10: GUESS(low); the members are named by offset
+// ContentId12c5740, GetText, unk00, unk04, unk08, unk18, a_pair: GUESS(low) STANDIN; the members are those of BSContentId in the merged BSContentId.h
+// a_agent, a_info, a_params, a_callback, a_callable, a_contentID, a_service, number, params, proxy: GUESS(low)
+// BSString: from bscore/BSString_10d710.h, labelled there
+// BSPlatform, BSUserContentCollection, TextPair, first, second, unkB0: from unmapped/support/BSUserContent.h, labelled there
+// ContentEntryList, LongList, NumberList, InlineString, bnet, Optional: from unmapped/support/ContentInfoBase.h, labelled there
+// CollectionCallback, DoneCallback_12c51e0, RequestAgent, client, GetService, AsyncOperationProxy, BSAsyncRequest, RegisterRequest, NameRequest, kInvalidRequest, Service_12e8b90, Params, Function: from unmapped/support/FreeFunction_12c51e0.h, labelled there
+// Function1252f90: from unmapped/support/FreeFunction_12c51e0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,6 +22,7 @@
 #include "ContentInfoBase.h"
 #include "FreeFunction_12c51e0.h"
 
+// What the request that changes a collection sends along.
 struct UpdateCollectionInfo
 {
     UpdateCollectionInfo() {}

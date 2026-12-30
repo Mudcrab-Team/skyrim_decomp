@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; the run-time type information and community declarations through the included bscore/BSString_10d710.h, unmapped/support/BSUserContent.h, unmapped/support/ContentInfoBase.h and unmapped/support/FreeFunction_12c51e0.h, labelled there).
 // Code origin: written from the pinned image listing; the request steps are those of CreateCollection_12c51e0 in the merged FreeFunction_12c51e0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: UpdateCollection_12c5740 follows CreateCollection_12c51e0 of the merged FreeFunction_12c51e0.cpp
