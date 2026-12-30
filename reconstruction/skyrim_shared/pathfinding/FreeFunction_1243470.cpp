@@ -1,11 +1,12 @@
-// Source exposure: mixed (Fallout 4 sibling f4_decomp; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling f4_decomp; the pinned image listing; the included skyrim_shared/pathfinding/FreeFunction_12431f0.h, labelled there).
 // Code origin: adapted from the Fallout 4 decompilation; offsets, sizes and constants are read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: IterateOverArc, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_a_o2.cpp:166 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_a_o2.cpp:166
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1243470 IterateOverArc<NodeAndTangentFunctor<WaterNodeAndTangentModifyFunctor>>
 // CI hash: 0x1243470 ??$IterateOverArc@U?$NodeAndTangentFunctor@UWaterNodeAndTangentModifyFunctor@@@@@@YA_NAEAU?$NodeAndTangentFunctor@UWaterNodeAndTangentModifyFunctor@@@@AEBUBSPathSmootherPOV@@AEBUAngleSinCosArc@@AEBUBSFastNavmeshEdgeLocation@@3M@Z
-// Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: IterateOverArc, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_a_o2.cpp:166 (CC0-1.0)
-#include "FreeFunction_12431f0.h"
+#include "FreeFunction_1243470.h"
 
 #include <cmath>
 
