@@ -7,11 +7,7 @@
 // UpdateCollectionInfo, unk000, unk118, unk180, unk2A8, unk3D0, unk4F8, unk500, unk502, unk508, unk6B0, unk720, FillUpdateCollectionInfo_12770e0, Destroy_12cbb60, gRequestName_1adfe10: GUESS(low); the members are named by offset
 // ContentId12c5740, GetText, unk00, unk04, unk08, unk18, a_pair: GUESS(low) STANDIN; the members are those of BSContentId in the merged BSContentId.h
 // a_agent, a_info, a_params, a_callback, a_callable, a_contentID, a_service, number, params, proxy: GUESS(low)
-// BSString: from bscore/BSString_10d710.h, labelled there
-// BSPlatform, BSUserContentCollection, TextPair, first, second, unkB0: from unmapped/support/BSUserContent.h, labelled there
-// ContentEntryList, LongList, NumberList, InlineString, bnet, Optional: from unmapped/support/ContentInfoBase.h, labelled there
-// CollectionCallback, DoneCallback_12c51e0, RequestAgent, client, GetService, AsyncOperationProxy, BSAsyncRequest, RegisterRequest, NameRequest, kInvalidRequest, Service_12e8b90, Params, Function: from unmapped/support/FreeFunction_12c51e0.h, labelled there
-// Function1252f90: from unmapped/support/FreeFunction_12c51e0.h, labelled there
+// BSString, BSPlatform, BSUserContentCollection, TextPair, first, second, unkB0, ContentEntryList, LongList, NumberList, InlineString, bnet, Optional, CollectionCallback, DoneCallback_12c51e0, RequestAgent, client, Function1252f90, GetService, AsyncOperationProxy, BSAsyncRequest, RegisterRequest, NameRequest, kInvalidRequest, Service_12e8b90, Params, Function: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
