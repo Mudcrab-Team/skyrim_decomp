@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the sources named in bscore/BSTScatterTable.h and unmapped/support/SynchronizedClipGenVisitor_552120.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the walk over the clips follows the merged unmapped/support/SynchronizedClipGenVisitor_552120.cpp.
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SynchronizedClipNameVisitor, SynchronizedClipNameVisitor::vfunc_1: CRASHLOGGER_PDB(59818@2026.10.24)
 // ClipName_bdc370, KeyEntry_bdc370, ClipNameTraits_bdc370, ClipNameSet_bdc370, GetEmptyString, table, context, flags, found, names, unk00, a_next, a_key, a_text, a_root, Key, pNext, count, i, list, node, previous, iterator, name: GUESS(low)

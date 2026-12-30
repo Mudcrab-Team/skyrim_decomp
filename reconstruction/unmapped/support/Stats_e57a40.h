@@ -37,7 +37,7 @@ struct AutoHeap_e57a40
     const void* owner;  // 00
 };
 
-inline void* operator new(std::size_t a_size, AutoHeap_e57a40 a_heap) noexcept  // noexcept: as the nothrow operator new of the standard header <new>, it answers a failed request with null
+inline void* operator new(std::size_t a_size, AutoHeap_e57a40 a_heap)
 {
     const GAllocDebugInfo info = { 2 };
     return g_globalHeap->AllocAutoHeap(a_heap.owner, a_size, &info);
