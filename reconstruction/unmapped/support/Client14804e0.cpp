@@ -4,7 +4,9 @@
 // Adapted bodies: the failed branches, from FailRequest in reconstruction/unmapped/support/FreeFunction_12e1aa0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x147ff10 Client14804e0::Function147ff10
+// CI hash: 0x147ff10 ?Function147ff10@Client14804e0@@QEAA?AVAsyncOperationProxy@bnet@@AEBURange14804e0@@AEBVQueues14804e0@@AEBV?$Callback@V?$UniquePtr@UReply14804e0@@@bnet@@VHttpResponseInfo@2@@3@@Z
 // 0x14804e0 Client14804e0::Function14804e0
+// CI hash: 0x14804e0 ?Function14804e0@Client14804e0@@QEAA?AVAsyncOperationProxy@bnet@@AEBURange14804e0@@AEBVQueues14804e0@@AEBV?$Callback@V?$UniquePtr@UReply14804e0@@@bnet@@VHttpResponseInfo@2@@3@AEBVProgress14804e0@@@Z
 #include "Client14804e0.h"
 
 // Starts the operation and returns the proxy for it. The callback gets an error instead when there is no client, when the

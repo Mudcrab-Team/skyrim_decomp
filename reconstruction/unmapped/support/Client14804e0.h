@@ -5,9 +5,10 @@
 // bnet::AsyncOperationProxy: EXE_RTTI STANDIN; the name and the base are the image's, the members are observed
 // Client14804e0, Target14804e0, Queues14804e0, Range14804e0, Reply14804e0, Callback14804e0, Progress14804e0: GUESS(low) STANDIN; partial views
 // Operation14804e0: GUESS(low) STANDIN; partial view of Obj_14810d0 (unmapped/support/FreeFunction_14810d0.h)
-// Operation1480fc0: GUESS(low) STANDIN; partial view of the object in unmapped/support/Obj1480fc0.h
+// Operation1480fc0: GUESS(low) STANDIN; partial view; the merged unit of the constructor at 0x1480fc0 has another
 // Launch, CanStart14804e0, DeleteOperation_147e2c0, kNotConnected14804e0, Function14804e0, Function147ff10, Function14802f0: GUESS(low)
 // target, flag1250, flag1268, unk1A0, unk1B0, unk1C0, unk1D8, unk208, unk00E0, unk01A8, unk01B8, unk1251, unk148, queues, low, high, link: GUESS(low)
+// a_operation, a_result, callback, client, node: GUESS(low)
 // every other name is from the included headers and labelled there
 // a_range, a_queues, a_callback, a_progress, a_release, a_rest, operation, proxy, memory, a_unk1A0, a_unk1B0, a_unk1C0, a_unk1D8, a_unk208, a_target, a_other: GUESS(low)
 #pragma once
@@ -33,8 +34,8 @@ class AsyncOperationProxy : public impl::AsyncOperation
 public:
     explicit AsyncOperationProxy(impl::AsyncOperation* a_operation);  // callee at 0x12ed4b0; takes over the operation's number
     explicit AsyncOperationProxy(std::uint64_t a_result);             // callee at 0x12ed530; for an operation that is done already
-    // noexcept: the exception data of this move constructor at 0x12b3440 lets no exception out, as the merged
-    // AsyncOperationProxy_12ed570.h says, and the callers' records have no entry for the call.
+    // noexcept: declared only here. At the call in Function14804e0 the other proxy waits for its clean-up and the exception
+    // data has no entry for the call; the merged AsyncOperationProxy_12ed570.h compares this constructor as noexcept.
     AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept;      // callee at 0x12b3440
 
     void AsyncSlot00() override;
