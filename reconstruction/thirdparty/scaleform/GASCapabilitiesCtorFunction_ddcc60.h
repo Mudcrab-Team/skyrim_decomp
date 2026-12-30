@@ -29,7 +29,7 @@ public:
     void Release();  // callee at 0xcf3250
 };
 
-// A setting that a movie shares with its loader.
+// guess: a setting that a movie shares with its loader.
 class GFxState : public GRefCountImpl
 {
 public:

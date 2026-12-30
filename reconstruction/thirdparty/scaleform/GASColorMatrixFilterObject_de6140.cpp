@@ -27,7 +27,7 @@ bool GASColorMatrixFilterObject::SetMemberRaw(GASEnvironment* a_env, const ASCon
                     kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kBlueAdded,
                     kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kAlphaAdded
                 };
-                // BUG: original does not limit the count: a longer array writes behind the matrix.
+                // BUG: original does not limit the count: a longer array writes behind the matrix and reads past the order table.
                 for (std::int32_t i = 0; i < array->GetCount(); ++i) {
                     filter.colorMatrix[order[i]] = static_cast<float>(array->GetElement(i)->ToNumber_d0e090(a_env));
                 }
