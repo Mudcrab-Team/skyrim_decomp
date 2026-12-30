@@ -6,7 +6,7 @@
 // FindEquipType1d7310, RememberHandItem778cd0, Function38fa30, Function38fa40, g_slotBeingReplaced_tls_0x680: GUESS(low)
 // g_player31df300, g_hands3230778, UpdateHands, RemoveObject: GUESS(low)
 // Function6c8830, Function67e8d0, Function6c9110, Function6eb260, Function778d60, Function6dd7b0, Function6de040: GUESS(low)
-// RemoveSpell, Function38fa60, Function6d6d40, Function6d6e90: GUESS(low)
+// RemoveSpell, RemoveShout, Function38fa60, Function6d6d40, Function6d6e90: GUESS(low)
 // BGSEquipSlot, TESForm, parentSlots, flags, formType, kCanDualWield, kWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsHandEquipSlot, ContainsSlot: GUESS(low)
 // currentProcess, race: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
@@ -274,6 +274,7 @@ class EquipManager6df300
 public:
     void RemoveObject(Actor6df300*, TESForm*, Params6df300&);
     void RemoveSpell(Actor6df300*, TESForm*, BGSEquipSlot*&);
+    void RemoveShout(Actor6df300*, TESForm*, BGSEquipSlot*&);
 
     void Function6de040(Actor6df300*, TESForm*, Params6df300&);
     void Function6dd7b0(Actor6df300*, TESForm*, BGSEquipSlot*);

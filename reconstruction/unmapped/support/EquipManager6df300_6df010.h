@@ -2,7 +2,7 @@
 // Code origin: from the listing, following the merged unit EquipManager6df300_6df300.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlaySound, g_magicUnselectSound191e218: GUESS(low)
-// EquipManager6df300, Actor6df300, FindEquipType1d7310, RemoveSpell, BGSEquipSlot, TESForm: from EquipManager6df300.h, labelled there
+// EquipManager6df300, Actor6df300, FindEquipType1d7310, RemoveSpell, RemoveShout, BGSEquipSlot, TESForm: from EquipManager6df300.h, labelled there
 #pragma once
 
 #include "EquipManager6df300.h"
