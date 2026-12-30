@@ -4,9 +4,10 @@
 // Adapted bodies: NameMapVisitor_ff3ea0 follows ClearCollisionFlagVisitor of the merged FreeFunction_6b8be0.h
 // TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVisitControl, kContinue: from FreeFunction_6b8be0.h, labelled there
+// NiAVObject, name, AsGeometry: from gamebryo/nimain/NiAVObject.h and NiObject.h, included through FreeFunction_6b8be0.h, labelled there
 // ScatterTable_f004d0, FixedString_f004d0, NoOpPreviousValueFunctor_f004d0, SetAtImpl: from unmapped/support/ScatterTable_f004d0.h, labelled there
 // NameMapOwner_ff3ea0, NameMapVisitor_ff3ea0: STANDIN GUESS(low)
-// unk00, names, owner, object, key, value, previous: GUESS(low)
+// unk00, names, owner, object, value, previous: GUESS(low)
 #pragma once
 
 #include <cstdint>

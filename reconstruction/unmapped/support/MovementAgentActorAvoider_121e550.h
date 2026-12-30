@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// What the code uses of Point: x, y and z.
+// What the code uses of Point_121e550: x, y and z.
 struct Point_121e550
 {
     // A new point is the origin.
@@ -30,7 +30,7 @@ struct Point_121e550
 };
 static_assert(sizeof(Point_121e550) == 0xC, "Point_121e550 size");
 
-// What the code uses of ActorMotion: the slots that give its position and radius.
+// What the code uses of ActorMotion_121e550: the slots that give its position and radius.
 class ActorMotion_121e550
 {
 public:
@@ -46,7 +46,7 @@ public:
     virtual float GetRadius();  // 09
 };
 
-// What the code uses of AvoidanceObstacle: position and radius; the unknown members only keep the places.
+// What the code uses of AvoidanceObstacle_121e550: position and radius; the unknown members only keep the places.
 struct AvoidanceObstacle_121e550
 {
     Point_121e550 position;  // 00

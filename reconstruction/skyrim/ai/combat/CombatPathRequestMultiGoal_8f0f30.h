@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the steps are those of CombatPathT_85e8c0::Start in the included CombatPathT_85e8c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatPathRequestMultiGoal::Start follows CombatPathT_85e8c0::Start of the included CombatPathT_85e8c0.h
-// CombatPathRequestMultiGoal, CombatPathDestinationLocations, CombatPathT: EXE_RTTI
+// CombatPathRequestMultiGoal, CombatPathDestinationLocations: EXE_RTTI
 // CombatPathT_85e8c0, CombatPathRef_85e8c0, CombatPathActorPtr_85e8c0, GetActorHandle, AcceptPath: from CombatPathT_85e8c0.h, labelled there
 // Start, a_path, actor, path: GUESS(low)
 #pragma once
