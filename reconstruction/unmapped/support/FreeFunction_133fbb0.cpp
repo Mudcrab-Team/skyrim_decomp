@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/FreeFunction_133f2a0.h and unmapped/support/ReplyRequest.h, labelled there; CrashLogger PDB function boundaries through unmapped/wrappers/NullCheckedLogForwarders.h).
+// Source exposure: mixed (the pinned image listing; the merged units named below; CrashLogger PDB function boundaries through unmapped/wrappers/NullCheckedLogForwarders.h, labelled there).
 // Code origin: written from the pinned image listing; the end with the log lines is adapted from unmapped/support/FreeFunction_133f2a0.cpp of this project (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
