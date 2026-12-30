@@ -354,6 +354,32 @@ class GhTests(unittest.TestCase):
         self.assertEqual(code, contrib.NETWORK)
         self.assertIn('timed out', data['error'])
 
+    def hang(self):
+        limits = []
+
+        def lost(argv, **kw):
+            if argv[0] != 'git':
+                limits.append(kw['timeout'])
+                raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return self.run_gh(argv, **kw)
+        self.ctx.runner = lost
+        return limits
+
+    def test_a_sign_in_check_that_times_out_says_so(self):
+        self.hang()
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.NETWORK)
+        self.assertIn('timed out', data['error'])
+        self.assertNotIn('gh auth', data['error'])
+        self.assertTrue(data['next'].startswith('retry later'), data['next'])
+
+    def test_the_hint_tries_once_and_leaves_gh_on(self):
+        limits = self.hang()
+        contrib.feedback_hint(self.ctx)
+        self.assertEqual(limits, list(feedback.gh_reads.TIMEOUTS[:1]))
+        self.assertIsNone(self.ctx.github()._gh)
+        self.assertEqual(self.ctx.github().limits, feedback.gh_reads.TIMEOUTS)
+
     def test_explicit_offline_does_not_call_gh(self):
         self.ctx.env['SR_CONTRIB_OFFLINE'] = '1'
         code, data = self.invoke()

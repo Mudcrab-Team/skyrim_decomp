@@ -37,6 +37,7 @@ Haiku- or Luna-class models) or `full` (full card and cookbook, for Sonnet-class
 changes what counts as a match. `python3 tools/profiles.py` prints a rough cost line for each.
 """
 import argparse
+import contextlib
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
@@ -1243,14 +1244,26 @@ class GitHub:
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
         self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
+        self.limits = gh_reads.TIMEOUTS
+
+    @contextlib.contextmanager
+    def one_short_try(self):
+        """For advisory reads: a timeout here must not turn gh off for the command that follows."""
+        self.limits = gh_reads.TIMEOUTS[:1]
+        try:
+            yield
+        finally:
+            self.limits = gh_reads.TIMEOUTS
+            if self.rest.timed_out:
+                self._gh = self.rest.timed_out = None
 
     def run_gh(self, argv):
         try:
             return gh_reads.patient(lambda seconds: self.ctx.run(
-                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds))
+                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds),
+                self.limits)
         except subprocess.TimeoutExpired:
-            raise rest_fallback.Unavailable(f'GitHub did not answer within {gh_reads.TIMEOUTS[-1]} seconds, '
-                                            'tried twice (timed out); retry later') from None
+            raise rest_fallback.TimedOut(gh_reads.timed_out(self.limits) + '); retry later') from None
         except (OSError, subprocess.SubprocessError):
             raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
@@ -1260,7 +1273,9 @@ class GitHub:
                 exe = self.ctx.which('gh')
                 ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
-                if not ok:
+                if self.rest.timed_out:
+                    self.ctx.say(f'GitHub: {self.rest.timed_out}; the claim checks use the small anonymous quota.')
+                elif not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
@@ -5663,7 +5678,8 @@ def cmd_feedback(ctx, args):
                 else ctx.github().feedback())
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         message = str(exc) if isinstance(exc, contrib_feedback.Unavailable) else 'Feedback unavailable: check the network and gh auth status.'
-        raise Stop(NETWORK, message, f'check gh auth status, then rerun {ctx.cli} feedback',
+        advice = 'retry later:' if isinstance(exc, contrib_feedback.TimedOut) else 'check gh auth status, then'
+        raise Stop(NETWORK, message, f'{advice} rerun {ctx.cli} feedback',
                    feedback_available=False) from None
     if args.pr is not None:
         if not ctx.as_json:
@@ -5902,7 +5918,9 @@ def feedback_hint(ctx):
     """An advisory read must never prevent local work or submission while offline."""
     import contrib_feedback
     try:
-        count = ctx.github().feedback()['needs_action_prs']
+        github = ctx.github()
+        with github.one_short_try():
+            count = github.feedback()['needs_action_prs']
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return
     if count:

@@ -37,6 +37,8 @@ MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['f
 
 
 class FakeGitHub:
+    one_short_try = contextlib.nullcontext
+
     def __init__(self, items=None, me='me', offline=False, can_create=True, after_create=None):
         self.items, self.me, self.offline, self.can_create = items or {}, me, offline, can_create
         self.repo, self.created, self.comments, self.closed = contrib.UPSTREAM, [], [], []

@@ -21,12 +21,19 @@ PAGED = {'--paginate', '--slurp'}
 TIMEOUTS = (30, 90)  # seconds; a slow link can need more than the first for one page of open pull requests
 
 
-def patient(run):
+def patient(run, limits=TIMEOUTS):
     """`run(seconds)` one read, once more with a longer limit when it timed out (#7327)."""
-    try:
-        return run(TIMEOUTS[0])
-    except subprocess.TimeoutExpired:
-        return run(TIMEOUTS[1])
+    for seconds in limits[:-1]:
+        try:
+            return run(seconds)
+        except subprocess.TimeoutExpired:
+            pass
+    return run(limits[-1])
+
+
+def timed_out(limits):
+    tries = 'tried twice' if len(limits) > 1 else 'tried once'
+    return f'GitHub did not answer within {limits[-1]} seconds, {tries} (timed out'
 
 
 def path_of(argv):
