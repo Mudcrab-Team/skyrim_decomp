@@ -1,20 +1,20 @@
-// Source exposure: mixed (the pinned image listing; the public sibling decompilation; the merged headers that the stand-in labels name).
+// Source exposure: mixed (the pinned image listing; the public sibling decompilation; the included gamebryo/niparticle/NiPSysEmitter_fa03b0.h, labelled there).
 // Code origin: BSStripPSysData_fbdb20::UpdatePoints is adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: BSStripPSysData_fbdb20::UpdatePoints, from src/f4staging/f4blk_141c70000_d_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp (0x141c7d930) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c70000_d_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:10
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xfbdb20 BSStripPSysData_fbdb20::UpdatePoints
-// CI hash: 0xfbdb20 ?UpdatePoints@BSStripPSysData_fbdb20@@QEAAXGMPEAUNiPoint3_fbdb20@@PEAUNiColorA_fbdb20@@@Z
+// CI hash: 0xfbdb20 ?UpdatePoints@BSStripPSysData_fbdb20@@QEAAXGMPEAUNiPoint3@@PEAUNiColorA@@@Z
 #include "BSStripPSysData_fbdb20.h"
 
 // guess: advances the particle's strip by adding or moving its newest point while the particle is alive, then retires or shortens points older than the point age.
-void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTime, NiPoint3_fbdb20* apPositions, NiColorA_fbdb20* apColors)
+void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTime, NiPoint3* apPositions, NiColorA* apColors)
 {
     StripData& strip = pStripList[ausParticle];
     StripPoint* points = strip.points;
-    const NiParticleInfo_fbdb20& particle = m_pkParticleInfo[ausParticle];
-    if (particle.m_fAge <= particle.m_fLifeSpan) {
+    const NiParticleInfo& particle = particleInfo[ausParticle];
+    if (particle.age <= particle.lifespan) {
         if ((afTime - strip.lastTime > g_number18d56d0 || strip.count < 2) && strip.count < usMaxPointCount - 1) {
             strip.lastTime = afTime;
         } else {
@@ -23,7 +23,7 @@ void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTim
         }
         // The newest point's vertices are built again from the particle's position; an empty strip starts at slot 0.
         {
-            const NiPoint3_fbdb20* pprevDir[3] = { nullptr, nullptr, nullptr };
+            const NiPoint3* pprevDir[3] = { nullptr, nullptr, nullptr };
             int last = strip.Wrap(strip.end - 1);
             if (strip.count > 0) {
                 if (strip.count > 1) {
@@ -44,7 +44,7 @@ void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTim
         // A further point is added at the end of the strip.
         {
             int index = strip.end;
-            const NiPoint3_fbdb20* pprevDir[3];
+            const NiPoint3* pprevDir[3];
             if (strip.count > 0) {
                 const StripPoint& before = points[strip.Wrap(index - 1)];
                 pprevDir[0] = &before.direction;
@@ -58,8 +58,8 @@ void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTim
             StripPoint& p = points[index];
             p.time = afTime;
             p.position = apPositions[ausParticle];
-            p.size = m_pfSizes[ausParticle];
-            p.radius = m_pfRadii[ausParticle];
+            p.size = sizes[ausParticle];
+            p.radius = radii[ausParticle];
             if (apColors) {
                 p.color = apColors[ausParticle];
             }

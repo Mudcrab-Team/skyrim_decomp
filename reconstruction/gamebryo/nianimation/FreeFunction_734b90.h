@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; the steps are those of IAnimationGraphManagerHolder_6b7b30::VisitGraphs in the merged IAnimationGraphManagerHolder_6b7b30.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Function734b90 follows IAnimationGraphManagerHolder_6b7b30::VisitGraphs of the merged IAnimationGraphManagerHolder_6b7b30.cpp
-// IAnimationGraphManagerHolder_734b90, BSAnimationGraphManager_734b90, GraphArray_734b90, GraphManagerPtr_734b90: STANDIN GUESS(low); partial views as in gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
+// IAnimationGraphManagerHolder_734b90, BSAnimationGraphManager_734b90: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views of the classes without the suffix, as in gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
+// GraphArray_734b90, GraphManagerPtr_734b90: STANDIN GUESS(low); partial views as in gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
 // GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagState_555fd0, TargetSlot_555fd0, Function555fd0: from unmapped/support/FreeFunction_555fd0.h, labelled there
 // AutoMemContext, BSSpinLock, BSSpinLockGuard: from the included headers, labelled there
