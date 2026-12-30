@@ -37,6 +37,7 @@ struct AutoHeap_e57a40
     const void* owner;  // 00
 };
 
+// Takes the storage from the heap that the owner comes from.
 inline void* operator new(std::size_t a_size, AutoHeap_e57a40 a_heap)
 {
     const GAllocDebugInfo info = { 2 };
