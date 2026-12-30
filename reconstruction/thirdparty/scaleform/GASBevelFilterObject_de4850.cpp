@@ -1,12 +1,12 @@
-// Source exposure: mixed (thirdparty/scaleform/FreeFunction_de3aa0.h and through it the headers it names, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the header and below.
+// Source exposure: mixed (thirdparty/scaleform/GASBevelFilterObject_de4850.h and through it the headers named there, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers and below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xde4850 GASBevelFilterObject::SetMemberRaw
 // CI hash: 0xde4850 ?SetMemberRaw@GASBevelFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z
 // name, type: GUESS(low)
 // Adapted bodies: none.
-#include "FreeFunction_de3aa0.h"
+#include "GASBevelFilterObject_de4850.h"
 
 #include <cstring>
 

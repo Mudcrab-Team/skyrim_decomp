@@ -1,12 +1,12 @@
-// Source exposure: mixed (thirdparty/scaleform/FreeFunction_ddef10.h and through it the headers it names, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the header and below.
+// Source exposure: mixed (thirdparty/scaleform/GASDropShadowFilterObject_ddeb20.h and through it the headers named there, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers and below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xddeb20 GASDropShadowFilterObject::GetMemberRaw
 // CI hash: 0xddeb20 ?GetMemberRaw@GASDropShadowFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@PEAVGASValue@@@Z
 // name, opacity, color: GUESS(low)
 // Adapted bodies: none.
-#include "FreeFunction_ddef10.h"
+#include "GASDropShadowFilterObject_ddeb20.h"
 
 #include <cstring>
 

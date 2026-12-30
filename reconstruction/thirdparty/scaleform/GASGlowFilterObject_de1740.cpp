@@ -1,12 +1,12 @@
-// Source exposure: mixed (thirdparty/scaleform/FreeFunction_de0cc0.h and through it the headers it names, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the header and below.
+// Source exposure: mixed (thirdparty/scaleform/GASGlowFilterObject_de1740.h and through it the headers named there, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled in the headers and below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xde1740 GASGlowFilterObject::SetMemberRaw
 // CI hash: 0xde1740 ?SetMemberRaw@GASGlowFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z
 // name: GUESS(low)
 // Adapted bodies: none.
-#include "FreeFunction_de0cc0.h"
+#include "GASGlowFilterObject_de1740.h"
 
 #include <cstring>
 
