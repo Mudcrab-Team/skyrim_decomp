@@ -99,7 +99,7 @@ public:
     std::uint64_t                         unk0798;     // 0798
     MovableOptional13fb6b0<std::uint64_t> unk07A0;     // 07A0
     MovableOptional13fb6b0<std::uint64_t> unk07B0;     // 07B0
-    // bool, as flags7C0 of Obj1353c00 in the merged Obj134d980_134d980.h.
+    // bool: the merged Obj134d980_134d980.h declares these twelve bytes of the same record as flags.
     bool                                  unk07C0;     // 07C0
     bool                                  unk07C1;     // 07C1
     bool                                  unk07C2;     // 07C2
