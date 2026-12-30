@@ -14,7 +14,7 @@
 #include <cstdint>
 
 // Deletes the maps that a map of cells holds.
-// callee at 0x1fc460, which the merged BGSConstructCellsMap_1fc460.h declares as BGSConstructCellsMap::DeleteMaps.
+// callee at 0x1fc460, which main declares as BGSConstructCellsMap::DeleteMaps.
 void DeleteMaps1fc460(BSTHashMap<std::uint32_t, BGSConstructFormsMap*>& a_map, bool a_freeMemory);
 
 // inline: the compared BGSConstructFile destructor contains it; the separate copy, at 0x1f9bb0, is compared in its own unit.

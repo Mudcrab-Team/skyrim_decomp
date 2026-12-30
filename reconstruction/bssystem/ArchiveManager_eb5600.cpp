@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included bssystem/Archive_e4970.h, bssystem/Archive_eb4ba0.h and unmapped/support/FreeFunction_ec4a80.h, community headers, CrashLogger PDB names, symbol-table names and sibling code among them, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of the included bssystem/Archive_e4970.h, bssystem/Archive_eb4ba0.h, gamebryo/nimain/NiPointer_2fbd10.h and unmapped/support/FreeFunction_ec4a80.h, community headers, CrashLogger PDB names, symbol-table names and sibling code among them, labelled there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ArchiveManager::FindArchiveWithFile follows the walk over the archives of FindOwner_eb5c00 in the merged bssystem/FreeFunction_eb5c00.cpp; Archive::FindFile follows the same function of the merged bssystem/Archive_eb4ba0.cpp
@@ -26,8 +26,8 @@ Archive* ArchiveManager::FindArchiveWithFile(const char* a_path, std::uint32_t a
             found = last.get();
         } else if (!gArchiveArray->empty()) {
             NiPointer<Archive>*       it = gArchiveArray->begin();
-            NiPointer<Archive>* const end = gArchiveArray->end();
-            for (; it != end && !found; ++it) {
+            NiPointer<Archive>* const past = gArchiveArray->end();
+            for (; it != past && !found; ++it) {
                 if (*it && it->get() != last.get() && HoldsType(**it, a_archiveType) && (*it)->FindFile(dirHash, fileHash, dirIndex, fileIndex, path)) {
                     g_lastArchive33017e8 = *it;
                     found = it->get();

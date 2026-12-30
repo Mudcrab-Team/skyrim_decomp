@@ -4,9 +4,9 @@
 // Adapted bodies: ExtraPromotedRef::AddOwner_188e00 follows ExtraLargeRefOwnerCells::Function17e150 of the merged ExtraLargeRefOwnerCells_17e150.cpp
 // ExtraPromotedRef, ExtraPromotedRef::AddOwner_188e00, promotedRefOwners: STANDIN GUESS(low); partial view of ExtraPromotedRef in the merged skyrim_shared/extradata/ExtraDataList_172fa0.h
 // g_ownerCellLock219e580: GUESS(low); as in the merged skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h
-// vtable, next, kContext, a_owner: GUESS(low)
+// vtable, next, kContext, a_owner, guard: GUESS(low)
 // TESForm, BSTArray, BSTArrayBase, kNoIndex, Add, Find: from bssystem/QueuedPromoteQuestTask_3e0a50.h, labelled there
-// BSSpinLockGuard, BSSpinLock, guard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
+// BSSpinLockGuard, BSSpinLock: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
 // AutoMemContext, context: from bscore/AutoMemContext.h, labelled there
 #pragma once
 

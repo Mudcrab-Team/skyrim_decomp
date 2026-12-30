@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included bssystem/Archive_e4970.h, bssystem/Archive_eb4ba0.h and unmapped/support/FreeFunction_ec4a80.h, community headers, CrashLogger PDB names, symbol-table names and sibling code among them, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of the included bssystem/Archive_e4970.h, bssystem/Archive_eb4ba0.h, gamebryo/nimain/NiPointer_2fbd10.h and unmapped/support/FreeFunction_ec4a80.h, community headers, CrashLogger PDB names, symbol-table names and sibling code among them, labelled there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ArchiveManager::FindArchiveWithFile follows the walk over the archives of FindOwner_eb5c00 in the merged bssystem/FreeFunction_eb5c00.cpp; Archive::FindFile follows the same function of the merged bssystem/Archive_eb4ba0.cpp
-// a_path, a_dirHash, a_fileHash, path, found, last, it, end, dirHash, fileHash, dirIndex, fileIndex: GUESS(low)
-// ArchiveManager, FindArchiveWithFile, a_archiveType, Archive, FindFile, FindDirectory, a_dirIndex, a_fileIndex, a_fileName, BSHash, archiveType, GetArchiveTypeFromPath, gArchiveArray, empty, begin, end, NiPointer, get: from bssystem/Archive_eb4ba0.h, labelled there
-// NiPointer_2fbd10: from gamebryo/nimain/NiPointer_2fbd10.h, labelled there
+// a_path, a_dirHash, a_fileHash, path, found, last, it, past, a_archiveType, a_dirIndex, a_fileIndex, a_fileName, dirHash, fileHash, dirIndex, fileIndex: GUESS(low)
+// ArchiveManager, FindArchiveWithFile, Archive, FindFile, FindDirectory, BSHash, archiveType, GetArchiveTypeFromPath, gArchiveArray, empty, begin, end: from bssystem/Archive_eb4ba0.h, labelled there
+// NiPointer, get, NiPointer_2fbd10: from gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiPointer_2fbd10.h, labelled there
 // g_lastArchive33017e8, Functionec4a80: from bssystem/Archive_e4970.h and unmapped/support/FreeFunction_ec4a80.h, labelled there
 // HoldsType, a_archive, a_types: GUESS(low)
 // MakeDirAndFile_ec44d0: GUESS(low); the name the merged bscore/FreeFunction_ec44d0.h gives the callee
@@ -17,7 +17,7 @@
 #include "gamebryo/nimain/NiPointer_2fbd10.h"
 #include "unmapped/support/FreeFunction_ec4a80.h"
 
-// callee at 0xec44d0, which the merged bscore/FreeFunction_ec44d0.h declares with a hash type of its own.
+// callee at 0xec44d0, which main declares with a hash type of its own.
 void MakeDirAndFile_ec44d0(const char* a_path, BSHash& a_dirHash, BSHash& a_fileHash);
 
 // Whether the archive holds files of one of the wanted types.

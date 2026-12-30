@@ -6,7 +6,8 @@
 // AIProcess, pHigh: STANDIN GUESS(low); partial view of AIProcess in the merged skyrim/ai/AIProcess_6ed650.h
 // AIProcess::ClearHeadTrackTargets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body of the merged skyrim/ai/AIProcess_6ed650.cpp, under the name given there
 // UpdateHeadTrackTarget_6fec80, a_high, chosen, ref, i, unk000: GUESS(low)
-// Owner_71ea00, handles, active, position, timer, unk174, currentHandle, flag46A, g_invalidHandle_71ea00, g_defaultFloat_71ea00, RefSmartPtr_71ea00, RefObj_71ea00, GetPosition, BSPointerHandle, handle: from unmapped/support/FreeFunction_71ea00.h, labelled there
+// Owner_71ea00, handles, active, position, timer, unk174, currentHandle, flag46A, g_invalidHandle_71ea00, g_defaultFloat_71ea00, RefSmartPtr_71ea00, RefObj_71ea00, GetPosition: from unmapped/support/FreeFunction_71ea00.h, labelled there
+// BSPointerHandle, handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
