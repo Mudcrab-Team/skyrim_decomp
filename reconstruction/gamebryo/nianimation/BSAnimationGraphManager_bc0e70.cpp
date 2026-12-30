@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the sources of the included gamebryo/nianimation/BSAnimationGraphManager_bc0fc0.h, CrashLogger PDB names among them, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the included header.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the merged gamebryo/nianimation/BSAnimationGraphManager_bc0fc0.cpp; the sources of the included gamebryo/nianimation/BSAnimationGraphManager_bc0fc0.h, CrashLogger PDB names among them, labelled there).
+// Code origin: written from the pinned image listing; the steps are those of BSAnimationGraphManager::Functionbc0fc0 in the merged BSAnimationGraphManager_bc0fc0.cpp; names as labelled in the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbc0e70 BSAnimationGraphManager::Functionbc0e70
 // CI hash: 0xbc0e70 ?Functionbc0e70@BSAnimationGraphManager@@QEAA_NPEAXAEBUChannelArray_bc0fc0@@@Z
-// Adapted bodies: none
+// Adapted bodies: BSAnimationGraphManager::Functionbc0e70 follows BSAnimationGraphManager::Functionbc0fc0 of the merged BSAnimationGraphManager_bc0fc0.cpp (the whole method; only the last call is another one)
 // Labels: in the header of this unit.
 #include "BSAnimationGraphManager_bc0e70.h"
 // Gathers the manager's own channels and the given ones in a scrap array and passes that on with the flag set.

@@ -105,8 +105,8 @@ inline void SendCrimeGoldEvent(TESFaction* a_faction, const CrimeGoldStruct& a_c
 class PlayerCharacter_758e70
 {
 public:
-    void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);   // compared: 0x759040
     void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);  // B5, compared: 0x758e70
+    void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);   // B7, compared: 0x759040
     void ClearAllCrimeGold(TESFaction* a_faction);                                         // 12D, compared: 0x759aa0
 
     // The map begins at 3F0, as in the merged PlayerCharacter_7591a0.h; the table class used here leaves out its first eight bytes.

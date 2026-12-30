@@ -129,6 +129,7 @@ public:
     // Asks the controller two questions about its current request; returns the first answer and stores the second if a_outFlag
     // is given. Both are true without a controller or interface, and false when a_request is not the current request.
     bool Function7918b0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag);  // compared: 0x7918b0
+    // The same question; a request that is not the current one is handed to the controller as its goal.
     bool Function7919f0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag);  // compared: 0x7919f0
 
     // 08
