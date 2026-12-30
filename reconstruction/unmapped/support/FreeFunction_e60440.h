@@ -5,7 +5,7 @@
 // a_stream, a_name, a_node, a_version, source, stream, version, i, it, text, record: GUESS(low)
 // Records_e60d00, Table, NameIterator, Begin, Done, Advance, Get, Size, TextHeader, Characters, details, key, kind, id, start, end: from unmapped/support/FreeFunction_e60d00.h, labelled there
 // GString: from thirdparty/scaleform/GString_e56050.h, labelled there
-// Node_e601b0: from unmapped/support/FreeFunction_e601b0.h, labelled there
+// Node_e601b0: GUESS(low); the class name main uses for these nodes, only forward-declared here
 // Stream_e620d0, WriteValue_e620d0, Functioncfeb40: from the headers of unmapped/support/FreeFunction_e60d00.h, labelled there
 #pragma once
 
@@ -32,9 +32,8 @@ struct Collection
 static_assert(offsetof(Collection, names) == 0x30, "Records_e60440::Collection::names offset");
 }
 
-// main declares 0xe626f0 as GStream::WriteText(const GString&) (thirdparty/scaleform/GStream_e626f0.h) and 0xe601b0
-// with a Stream_e601b0 (unmapped/support/FreeFunction_e601b0.h). Both are free functions here, taking the Stream_e620d0
-// that this writer receives.
+// main declares 0xe626f0 as GStream::WriteText(const GString&), and 0xe601b0 with a stream type of its own. Both are
+// free functions here, taking the Stream_e620d0 that this writer receives.
 void Functione626f0(Stream_e620d0* a_stream, const GString& a_name);                                // callee at 0xe626f0
 void Functione601b0(const Node_e601b0* a_node, Stream_e620d0* a_stream, unsigned int a_version);  // callee at 0xe601b0
 void Functione60440(const Records_e60440::Collection* source, Stream_e620d0* stream, unsigned int version);      // compared: 0xe60440
