@@ -1,9 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: the move is written from the pinned image listing; the destructor is adapted from MaybeValue134e120 of the merged unmapped/support/Owner134e120_134e120.h; the split into two classes follows the merged CheckedOptional.h.
+// Code origin: the move is written from the pinned image listing; the destructor is adapted from MaybeValue134e120 of the merged unmapped/support/Owner134e120_134e120.h, and Reset from Optional::Reset of the merged unmapped/support/Optional.h; the split into two classes follows the merged CheckedOptional.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the destructor, from MaybeValue134e120 of unmapped/support/Owner134e120_134e120.h (this project, CC0-1.0)
+// Adapted bodies: Reset, from Optional::Reset of unmapped/support/Optional.h (this project, CC0-1.0)
 // MovableOptional13fb6b0, MovableOptionalBase13fb6b0: GUESS(low); the merged CheckedOptional.h, Optional.h and MaybeValue134e120 (Owner134e120_134e120.h) are views of such a value without a move
-// value, hasData, a_other, T: GUESS(low)
+// Reset, value, hasData, a_other, T: GUESS(low)
 #pragma once
 
 #include <memory>
@@ -27,14 +28,20 @@ public:
         }
     }
 
-    // Destroys the value if there is one, and marks it as absent.
+    // Destroys the value if there is one.
     ~MovableOptionalBase13fb6b0()
     {
         if (hasData)
         {
-            value.~T();
-            hasData = false;
+            Reset();
         }
+    }
+
+    // Destroys the value and marks it as absent.
+    void Reset()
+    {
+        value.~T();
+        hasData = false;
     }
 
     union

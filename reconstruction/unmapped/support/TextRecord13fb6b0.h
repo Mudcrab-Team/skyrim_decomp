@@ -53,7 +53,7 @@ public:
     std::uint64_t                         unk000;    // 000
     std::uint64_t                         unk008;    // 008
     std::uint64_t                         unk010;    // 010
-    bool                                  unk018;    // 018
+    std::uint8_t                          unk018;    // 018
     std::uint64_t                         unk020;    // 020
     MovedText<0xC8>                       text028;   // 028
     std::uint64_t                         unk110;    // 110

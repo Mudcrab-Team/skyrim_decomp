@@ -37,10 +37,12 @@ public:
     void Unk_03() override;           // 03
     void Unk_04() override;           // 04
 };
+// The size of the block that the constructor allocates for one request.
 static_assert(sizeof(DocumentsRequest14242a0) == 0x23040, "DocumentsRequest14242a0 size");
 
 // Destroys a request and frees it; the one function serves both kinds.
 void DeleteDocumentsRequest_13a41f0(DocumentsRequest14242a0* a_request);  // callee at 0x13a41f0
 
-// guess: destroys the handler in the callback that keeps it.
+// guess: destroys the handler in the callback that keeps it. The other constructor passes a separate function of the same
+// kind for this, DestroyDocumentsHandler_13a5c10.
 void DestroyDocumentsHandler_13a5c00(DocumentsHandler* a_handler);  // callee at 0x13a5c00

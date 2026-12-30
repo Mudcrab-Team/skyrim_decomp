@@ -5,7 +5,7 @@
 // bnet::Legal::Document, DocumentsCallback: EXE_RTTI; the type information names the callback's template arguments, the short name for it is a guess
 // DocumentsHandler, DocumentsRequest1424430, DocumentsOperation13a4ac0, HandleReply_13a59a0, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, DestroyDocumentsHandler_13a5c10: GUESS(low) STANDIN
 // Referent13190e0: GUESS(low); only named here, as in unmapped/support/FreeFunction_13190e0.h
-// InlineText14242a0: GUESS(low); only named here, declared in unmapped/support/QueryRequest14242a0.h
+// InlineText14242a0: GUESS(low); only forward declared here, unmapped/support/QueryRequest14242a0.h defines it
 // queues, callback, progress, unk164, isStopped, pending, a_first, a_second, a_payload, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler, a_ref: GUESS(low)
 // Slot03, Slot06, AsyncSlot00, AsyncSlot01, Unk_03, Unk_04, Composite_14810d0, Node_14810d0, GetId, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, ServiceRequest, Response13b0ab0, bnet::impl::StdAllocator, bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr: from the included headers, labelled there
 // bnet::impl::FixedVector: EXE_RTTI; declared and labelled in the included header LegalDocuments.h
@@ -40,7 +40,7 @@ class Payload1319d50;
 // guess: the shared object that the source of the other request is made from.
 struct Referent13190e0;
 
-// guess: the text that the other request sends as a parameter; declared in QueryRequest14242a0.h.
+// guess: the text that the other request sends as a parameter; defined in QueryRequest14242a0.h.
 template <std::size_t N>
 struct InlineText14242a0;
 
