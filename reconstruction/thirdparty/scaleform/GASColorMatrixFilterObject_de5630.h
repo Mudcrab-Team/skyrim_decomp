@@ -5,7 +5,7 @@
 // GASColorMatrixFilterObject, GetMemberRaw, a_env, a_name, a_value, GetMatrixValue, ScriptMatrixOrder, places, kColorMatrixSize: from thirdparty/scaleform/GASColorMatrixFilterObject_de6140.h, labelled there
 // GASArrayObject, Resize_d6d6a0, SetElement_d6d860: from thirdparty/scaleform/GASArrayProto_d67a50.h, labelled there
 // GASBitmapFilterObject, GetBlurX, GetBlurY, GetStrength, GetColorValue, GetPasses, IsInner, IsKnockout, kRgbMask: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
-// GASEnvironment, GASValue, ASConstString, GASObject and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
+// GASEnvironment, GASValue, ASConstString, GASObject, GetText, stringContext, globalContext, heap, CollectedPtr, SetAsObject_d0d6d0, SetNumber, SetInteger, SetUnsigned, SetBoolean: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 #pragma once
 
 #include "GASColorMatrixFilterObject_de6140.h"

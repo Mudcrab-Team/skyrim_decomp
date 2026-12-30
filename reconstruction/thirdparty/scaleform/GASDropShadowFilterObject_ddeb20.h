@@ -4,7 +4,7 @@
 // name, opacity: GUESS(low)
 // GASDropShadowFilterObject, GetMemberRaw, a_env, a_name, a_value: from thirdparty/scaleform/FreeFunction_ddef10.h, labelled there
 // GASBitmapFilterObject, GetDistanceInPixels, GetAngleInDegrees, HidesObject, GetBlurX, GetBlurY, GetStrength, GetColorValue, GetOpacity, GetPasses, IsInner, IsKnockout, kRgbMask: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
-// GASEnvironment, GASValue, ASConstString, GASObject and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
+// GASEnvironment, GASValue, ASConstString, GASObject, GetText, SetNumber, SetInteger, SetUnsigned, SetBoolean: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 #pragma once
 
 #include "FreeFunction_ddef10.h"

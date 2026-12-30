@@ -66,6 +66,7 @@ bool GASBevelFilterObject::SetMemberRaw(GASEnvironment* a_env, const ASConstStri
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "type") == 0) {
         const ASConstString type = a_value.ToString(a_env);
+        // Any other word counts as outer.
         // literal: OBSERVED; compared inline
         if (std::strcmp(type.GetText(), "inner") == 0) {
             SetInner(true);

@@ -425,7 +425,7 @@ public:
     {
         ReleaseOld();
         type = kInteger;
-        integer = a_integer;
+        integer = static_cast<std::int32_t>(a_integer);
     }
     void SetString(const ASConstString& a_string)
     {
@@ -512,7 +512,7 @@ public:
     virtual void Slot01();
     virtual ScriptObjectType GetObjectType() const;  // 02
     virtual bool SetMemberRaw(GASEnvironment* a_env, const ASConstString& a_name, const GASValue& a_value, const std::uint8_t& a_flags);  // 03, callee at 0xd13d30
-    virtual bool GetMemberRaw(GASEnvironment* a_env, const ASConstString& a_name, GASValue* a_value);  // 04
+    virtual bool GetMemberRaw(GASEnvironment* a_env, const ASConstString& a_name, GASValue* a_value);  // 04, callee at 0xd12890: the function that GetMember_d12890 below calls directly
     virtual bool FindMember(GASStringContext* a_context, const ASConstString& a_name, MemberValue* a_member);  // 05
     virtual void Slot06();
     virtual void Slot07();
