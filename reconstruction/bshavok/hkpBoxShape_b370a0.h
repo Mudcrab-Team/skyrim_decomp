@@ -6,11 +6,11 @@
 // hkpBoxShape::convertVertexIdsToVertices: SYMBOLS(tesv-2013-map) STANDIN; the slot's name from the shapes of the library
 // AddByteOffset, a_object, a_distance: GUESS(low); as AddByteOffset in bshavok/bhkCharProxyController_10976a0.h
 // hkVector4, quad: from bshavok/hkVector4.h, labelled there
-// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, unk10, halfExtents, g_boxVertexSigns19e6c70, SetIntW, kVertexIdTag, a_vertex, a_ids, a_numIds, a_verticesOut, a_value, i, id: GUESS(low)
+// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, unk10, halfExtents, g_boxVertexSigns19e6c70, SetIntW, kVertexIdTag, a_vertex, a_ids, a_numIds, a_verticesOut, a_value, i, id, signs: GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "hkVector4.h"
 

@@ -17,6 +17,6 @@ template <> void PassTable1561d70::ReleaseEntries();
 // noexcept: the target's exception data has a terminate state covering this call
 template <> void PassTable1561d70::KillTable() noexcept;
 
-// Called for every entry that goes; a unit in unmapped/leaves declares the function at this address as Leaf1562020::Invoke, without the two arguments.
-// noexcept: nothing in the callee can throw, it returns at once, and the target's exception data has no state for this call
+// Called for every entry that goes; a unit in unmapped/leaves declares the function at this address without the two arguments.
+// noexcept: the callee returns at once; in the exception data the terminate state of KillTable has no further state for this call
 void Leaf1562020Pass(const std::uint32_t& a_key, const std::uint32_t& a_value) noexcept;  // callee at 0x1562020

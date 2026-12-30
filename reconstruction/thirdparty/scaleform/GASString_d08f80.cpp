@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xd08f80 GASString::Concat
+// CI hash: 0xd08f80 ?Concat@GASString@@QEBA?AV1@PEBD@Z
 #include "GASString_d08f80.h"
 
 // Returns a new string: this one with a_suffix behind it.

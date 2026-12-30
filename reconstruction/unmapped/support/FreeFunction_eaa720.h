@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; the sources of the included headers, community declarations among them, labelled there).
+// Source exposure: mixed (the pinned image listing and its RTTI; the cited sibling decompilation; community declarations and the sources of the included bsscaleform/GFxTextClipboard_d8dca0.h, bsscaleform/GMemoryHeap_3275ae0.h and unmapped/support/Obj120920.h, labelled there).
 // Code origin: Functioneaa720 is adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Functioneaa720, from src/f4staging/f4blk_142410000_c_o2.cpp (0x14241c400) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and the sources of the included bsscript/Actor_6c5220.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the cited sibling decompilation; community headers and the sources of the included bsscript/Actor_6c5220.h, labelled there).
 // Code origin: MagicTarget::ResultsCollector::ReportResults is adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MagicTarget::ResultsCollector::ReportResults, from src/f4staging/f4blk_140c60000_c_o2.cpp (0x140c6c330) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_c_o2.cpp:327
 // 0x5d1ae0 MagicTarget::ResultsCollector::ReportResults
+// CI hash: 0x5d1ae0 ?ReportResults@ResultsCollector@MagicTarget@@QEAAXXZ
 #include "MagicTarget_5d1ae0.h"
 
 // The longest message the screen takes, with its terminator.

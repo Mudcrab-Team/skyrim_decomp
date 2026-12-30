@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and the sources of the included bsscript/Actor_6c5220.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the cited sibling decompilation; community headers and the sources of the included bsscript/Actor_6c5220.h, labelled there).
 // Code origin: MagicTarget::ResultsCollector::ReportResults is adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MagicTarget::ResultsCollector::ReportResults, from src/f4staging/f4blk_140c60000_c_o2.cpp (0x140c6c330) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
@@ -6,8 +6,8 @@
 // MagicTarget::ResultsCollector, ReportResults, pTarget, pCaster, pSpell, usImmunities, usNonTrivials, format, actor, message, spellName, name: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem, GetSpellType, SetCastingType, GetCastingType, SetDelivery, GetDelivery, MagicSystem, SpellType, Delivery, kSpell, kTouch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicTarget, GetOwnerActor, TESBoundObject, TESFullName, GetFullNameLength, GetFullName, GetBaseObject, GetReferenceName, g_actor31df300: from bsscript/Actor_6c5220.h, labelled there
-// Function118990, ShowNotification991a30: as in the merged bsscript/Actor_9ff9b0.h, labelled there
-// GetObjectFullNameLength: GUESS(low); 0x1e8420 is declared as TESBoundObject::sub_140196DD0 without a result in skyrim_shared/forms/TESBoundObject_1e8420.h
+// Function118990, ShowNotification991a30, ResultsCollector, MagicTarget::ResultsCollector: GUESS(low); as in the merged bsscript/Actor_9ff9b0.h and bsscript/Actor_6c5220.h
+// GetObjectFullNameLength: GUESS(low); a merged unit declares this address as a method of TESBoundObject without a result
 // g_messageFormat20af908, kMessageSize, a_object, a_buf, a_size, a_fmt, a_arg1, a_arg2, a_text, a_sound, a_cancelIfAlreadyQueued, a_delivery, a_type, CastingType, Unk3B to Unk52: GUESS(low)
 #pragma once
 

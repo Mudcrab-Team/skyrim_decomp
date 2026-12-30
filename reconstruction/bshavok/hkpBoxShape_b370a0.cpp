@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb370a0 hkpBoxShape::convertVertexIdsToVertices
+// CI hash: 0xb370a0 ?convertVertexIdsToVertices@hkpBoxShape@@UEBAXPEBGHPEAUhkVector4@@@Z
 #include "hkpBoxShape_b370a0.h"
 
 // Gives each numbered vertex as the corner signs scaled by the half extents, with its number in the fourth lane.
