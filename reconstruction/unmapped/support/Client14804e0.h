@@ -26,8 +26,8 @@
 
 namespace bnet
 {
-// Stands for an operation that was started; it has the operation's number. Declared again: the merged
-// FreeFunction_12e0960.h and FreeFunction_12e1aa0.h each have one of the two constructors and neither has the move constructor.
+// Stands for an operation that was started; it has the operation's number. Declared again: two merged
+// units in unmapped/support each have one of the two constructors and neither has the move constructor.
 // RULE-EXCEPTION: R1, the merged headers with this class lack these constructors or cannot stand beside this bnet::Callback.
 class AsyncOperationProxy : public impl::AsyncOperation
 {
@@ -35,7 +35,7 @@ public:
     explicit AsyncOperationProxy(impl::AsyncOperation* a_operation);  // callee at 0x12ed4b0; takes over the operation's number
     explicit AsyncOperationProxy(std::uint64_t a_result);             // callee at 0x12ed530; for an operation that is done already
     // noexcept: declared only here. At the call in Function14804e0 the other proxy waits for its clean-up and the exception
-    // data has no entry for the call; the merged AsyncOperationProxy_12ed570.h compares this constructor as noexcept.
+    // data has no terminate state or other entry for the call; a merged unit compares this constructor as noexcept.
     AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept;      // callee at 0x12b3440
 
     void AsyncSlot00() override;
@@ -105,8 +105,8 @@ static_assert(offsetof(Target14804e0, unk208) == 0x208, "Target14804e0::unk208 o
 static_assert(offsetof(Target14804e0, flag1250) == 0x1250, "Target14804e0::flag1250 offset");
 static_assert(offsetof(Target14804e0, flag1268) == 0x1268, "Target14804e0::flag1268 offset");
 
-// The operation that the call starts. The merged FreeFunction_14810d0.h has a view of it from its constructor, with
-// numbers for the arguments.
+// The operation that the call starts. A merged unit in unmapped/support has a view of it from its
+// constructor, with numbers for the arguments.
 // RULE-EXCEPTION: R1, partial view: the merged view declares no constructor that takes these arguments and no size.
 class Operation14804e0 : public Composite_14810d0, public Node_14810d0
 {
@@ -124,7 +124,7 @@ static_assert(sizeof(Operation14804e0) == 0x1B0, "Operation14804e0 size");
 
 void DeleteOperation_147e2c0(Operation14804e0* a_operation);  // callee at 0x147e2c0
 
-// The operation that the two other calls start, without anything that is called while it runs. The merged Obj1480fc0.h has
+// The operation that the two other calls start, without anything that is called while it runs. A merged unit has
 // a view of it from its constructor, with numbers for the arguments.
 // RULE-EXCEPTION: R1, partial view: the merged view declares no constructor that takes these arguments and no size.
 class Operation1480fc0 : public Composite_14810d0, public Node_14810d0
