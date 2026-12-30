@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText130c6e0, Append, Clear, HasHeap, TakeFrom, TextCapacity, Reserve, Format, Data, BufferSize, count, a_size, a_format, a_arguments, needed, written, a_text, a_count, a_other, heap, length, inlineText: GUESS(low) STANDIN; the text classes are not identified
 // Capacity, Tag: GUESS(low) STANDIN
-// InlineText130c6e0::operator=: GUESS(low) STANDIN; the type is the one whose size check the two assignments call
+// InlineText130c6e0::operator=: GUESS(low) STANDIN; each of the two assignments is for the type whose report on the fit it calls
 // Adapted bodies: the member layout follows the merged unmapped/buffers/InlineText1270740.h (this project, CC0-1.0).
 #pragma once
 
