@@ -4,7 +4,8 @@
 // AppendText1293ef0, FitReport1293ef0, ReportOfFit1293ef0, kReport, Report, a_to, a_text, a_fits, a_message, a_count, blockSize, oldLength, newLength, room, count: GUESS(low)
 // InlineText130c6e0, Append, Clear, Data, TextCapacity, heap, length, inlineText, a_other: from InlineText130c6e0.h, labelled there
 // Text13fc410, Text1270cc0: from InlineText130c6e0.cpp, labelled there
-// GuardedLogEmitters1, Wrap1271e50, Wrap1271f50, Text_1acd328, Text_1acd380, CheckedCopy1296c70, Copy, InlineTextShared, Reserve1268070, text1acd350, WRITE_WARNING_LOG: from GuardedLogEmitters1.h, CheckedCopy1296c70.h, InlineTextShared.h and WarningLog12586a0.h, labelled there
+// GuardedLogEmitters1, Wrap1271e50, Wrap1271f50, Text_1acd380, CheckedCopy1296c70, Copy, InlineTextShared, Reserve1268070, text1acd350, WRITE_WARNING_LOG: from GuardedLogEmitters1.h, CheckedCopy1296c70.h, InlineTextShared.h and WarningLog12586a0.h, labelled there
+// Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
 // Adapted bodies: InlineText130c6e0::Append and AppendText1293ef0, from InlineText1270cc0::Append and InlineText1270cc0::AppendText (unmapped/buffers/InlineText1270cc0.cpp, this project, CC0-1.0).
 #pragma once
 
