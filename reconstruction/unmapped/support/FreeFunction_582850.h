@@ -1,0 +1,13 @@
+// Source exposure: mixed (the pinned image listing; through unmapped/support/RequestReport582fe0_582fe0.h and its includes, community headers and sibling decompilation code, as their label lines record).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Function582850, Function582ce0, a_message, a_report, kMessageList, kMessageRequest, size, code, text, item: GUESS(low)
+// RequestReport582fe0, Run, FindItem582fe0, kReportId582fe0, Item582c40, Function5835c0, g_owner32049c0, a_name, request: from unmapped/support/RequestReport582fe0_582fe0.h, labelled there
+#pragma once
+
+#include <cstdint>
+
+#include "unmapped/support/RequestReport582fe0_582fe0.h"
+
+void Function582ce0();  // callee at 0x582ce0
+bool Function582850(std::uint32_t a_message, RequestReport582fe0* a_report);  // compared: 0x582850
