@@ -95,11 +95,11 @@ public:
         SetAngle(static_cast<std::uint16_t>(a_degrees * 10));
     }
 
-    // Gives the distance as a script gets it, in pixels.
-    std::int16_t GetDistanceInPixels() const { return static_cast<std::int16_t>(static_cast<std::int16_t>(filter.distance) / 20); }
+    // Gives the distance as a script gets it, in whole pixels. The filter record keeps it as a number with a sign, see its GetOffset.
+    std::int16_t GetDistanceInPixels() const { return static_cast<std::int16_t>(filter.distance) / 20; }
 
-    // Gives the angle as a script gets it, in degrees.
-    std::int16_t GetAngleInDegrees() const { return static_cast<std::int16_t>(static_cast<std::int16_t>(filter.angle) / 10); }
+    // Gives the angle as a script gets it, in whole degrees; it has a sign too.
+    std::int16_t GetAngleInDegrees() const { return static_cast<std::int16_t>(filter.angle) / 10; }
 
     // Gives the width of the blur.
     float GetBlurX() const { return filter.blurFilterParams.blurX; }

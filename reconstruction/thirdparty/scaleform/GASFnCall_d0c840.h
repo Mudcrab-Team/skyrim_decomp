@@ -420,7 +420,7 @@ public:
         integer = a_integer;
     }
     // The same for a number without a sign.
-    // inline: 0xde0970, 0xddeb20 and 0xde5630, compared functions, contain it; the separate copy, at 0xde4c70, is compared in its own unit.
+    // inline: 0xde0970, 0xddeb20, 0xde3650 and 0xde5630, compared functions, contain it; the separate copy, at 0xde4c70, is compared in its own unit.
     void SetUnsigned(std::uint32_t a_integer)
     {
         ReleaseOld();

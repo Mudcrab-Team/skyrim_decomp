@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GASColorMatrixFilterObject: GUESS(low) STANDIN; the class is the one whose global name the merged GASColorMatrixFilterCtorFunction_de5d80.h registers
 // GASColorMatrixFilterObject::SetMemberRaw, GASColorMatrixFilterObject::GetMemberRaw, a_env, a_name, a_value, a_flags: GUESS(low); the slots of the script object interface that take a member by name
-// ColorMatrixPlace, kRedFromRed, kRedFromGreen, kRedFromBlue, kRedFromAlpha, kGreenFromRed, kGreenFromGreen, kGreenFromBlue, kGreenFromAlpha, kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kRedAdded, kGreenAdded, kBlueAdded, kAlphaAdded, kColorMatrixSize, ScriptMatrixOrder, places, kArrayPrototype, GetMatrixValue, a_place: GUESS(low); the places are named after what the twenty numbers of a color matrix do in the script class
+// ColorMatrixPlace, kRedFromRed, kRedFromGreen, kRedFromBlue, kRedFromAlpha, kGreenFromRed, kGreenFromGreen, kGreenFromBlue, kGreenFromAlpha, kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kRedAdded, kGreenAdded, kBlueAdded, kAlphaAdded, kColorMatrixSize, kArrayPrototype, GetMatrixValue, a_place: GUESS(low); the places are named after what the twenty numbers of a color matrix do in the script class
 // GASBitmapFilterObject, filter: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
 // GASArrayObject, GetCount, GetElement: from thirdparty/scaleform/GASArrayProto_d67a50.h, labelled there
 // GASEnvironment, GASValue, ASConstString, GASObject, GASGlobalContext and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
@@ -22,17 +22,6 @@ enum ColorMatrixPlace : std::uint32_t
     kRedAdded, kGreenAdded, kBlueAdded, kAlphaAdded
 };
 constexpr std::int32_t kColorMatrixSize = kAlphaAdded + 1;
-
-// The order in which a script gives the same values: a row for each part of the new color, with the added value at the end of its row.
-struct ScriptMatrixOrder
-{
-    ColorMatrixPlace places[kColorMatrixSize] = {
-        kRedFromRed, kRedFromGreen, kRedFromBlue, kRedFromAlpha, kRedAdded,
-        kGreenFromRed, kGreenFromGreen, kGreenFromBlue, kGreenFromAlpha, kGreenAdded,
-        kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kBlueAdded,
-        kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kAlphaAdded
-    };
-};
 
 // The script object of a color matrix filter.
 class GASColorMatrixFilterObject : public GASBitmapFilterObject

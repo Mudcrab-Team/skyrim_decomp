@@ -1,14 +1,17 @@
-// Source exposure: mixed (bsscaleform/GFxMovieView_907130.h, thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h and thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h with the headers included there, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB names labelled below; the pinned image listing).
+// Source exposure: mixed (bsscaleform/GFxMovieView_907130.h and, under thirdparty/scaleform, GASCapabilitiesCtorFunction_ddbb60.h, GASCapabilitiesCtorFunction_ddd050.h and ImeListenerCall_dd1d80.h, with the headers included there, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB names labelled below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, declarations as labelled; no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxState, GFxStateBag, GFxMovieRoot, GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GFxState, GFxStateBag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because the merged thirdparty/scaleform/GFxState.h, which has both, includes GRefCountImplCore.h, which defines GMemoryHeap and GPtr again
+// GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, declared again because no merged header has it with both the movie view and the state bag
 // GFxState::StateType, kIMEManager, GetStateBagImpl, SetState, GetStateAddRef, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRefCountImpl, GRefCountImpl::Release: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// GetServerString_ddc6a0, EqualsIgnoringCase, HasState, IsCaseSensitive, kLastCaseInsensitive, GetMovieRoot_d27d70, GASEnvironment::GetViewport, stringContext, states, state, viewport, a_left, a_right, unk000, unk08, SharedStateddcc60, extensions: GUESS(low)
+// GRefCountImpl, GRefCountImpl::Release: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, declared again because the merged thirdparty/scaleform/GRefCountImplCore.h, which has it, defines GMemoryHeap and GPtr again
+// SharedStateddcc60: GUESS(low) STANDIN; a view of GASGlobalContext with the flag that follows its members, as the merged unmapped/support/FreeFunction_db0e10.h has one
+// GetServerString_ddc6a0, EqualsIgnoringCase, HasState, IsCaseSensitive, kLastCaseInsensitive, GetMovieViewport, states, state, viewport, a_context, a_left, a_right, unk08, extensions: GUESS(low)
 // GASCapabilitiesCtorFunction, GetMemberRaw, a_env, a_name, a_value: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, labelled there
 // g_text1a397fc, g_text1a39958, g_text1a39970, g_text1a39988: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddbb60.h, labelled there
 // GASString, GASValue, GASObject, GASStringContext, GASGlobalContext, node, text, lowercase, version, globalContext, stringManager, Intern, ResolveLowercase_d0aa20: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
-// GFxMovieView, GViewport, bufferWidth, bufferHeight, GetControllerCount: from bsscaleform/GFxMovieView_907130.h, labelled there
+// GASEnvironment, GetMovieRoot_d27d70, stringContext: from thirdparty/scaleform/ImeListenerCall_dd1d80.h, labelled there
+// GFxMovieView, GViewport, bufferWidth, bufferHeight, GetViewport, GetControllerCount: from bsscaleform/GFxMovieView_907130.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,8 +20,9 @@
 #include "../../bsscaleform/GFxMovieView_907130.h"
 #include "GASCapabilitiesCtorFunction_ddbb60.h"
 #include "GASCapabilitiesCtorFunction_ddd050.h"
+#include "ImeListenerCall_dd1d80.h"
 
-// NOTE: the state classes, GFxMovieRoot and GASEnvironment are declared again, because the merged headers that have them build on other views of the classes in GASPrototypeBase.h.
+// An object that counts its owners.
 class GRefCountImpl
 {
 public:
@@ -72,29 +76,22 @@ public:
 };
 static_assert(offsetof(SharedStateddcc60, extensions) == 0x558, "extensions offset");
 
-class GASEnvironment
+// Up to this version of the script language upper and lower case do not count in names.
+constexpr std::uint8_t kLastCaseInsensitive = 6;
+
+// Whether two names that differ only in upper and lower case are different names here.
+inline bool IsCaseSensitive(const GASStringContext& a_context)
 {
-public:
-    // Up to this version of the script language upper and lower case do not count in names.
-    static constexpr std::uint8_t kLastCaseInsensitive = 6;
+    return a_context.version > kLastCaseInsensitive;
+}
 
-    GFxMovieRoot* GetMovieRoot_d27d70() const;  // callee at 0xd27d70
-
-    // Whether two names that differ only in upper and lower case are different names here.
-    bool IsCaseSensitive() const { return stringContext.version > kLastCaseInsensitive; }
-
-    // Where on the screen the movie is drawn.
-    GViewport GetViewport() const
-    {
-        GViewport viewport;
-        GetMovieRoot_d27d70()->GetViewport(&viewport);
-        return viewport;
-    }
-
-    std::uint8_t     unk000[0xF0];   // 000
-    GASStringContext stringContext;  // 0F0
-};
-static_assert(offsetof(GASEnvironment, stringContext) == 0xF0, "stringContext offset");
+// Where on the screen the movie of a script is drawn.
+inline GViewport GetMovieViewport(const GASEnvironment& a_env)
+{
+    GViewport viewport;
+    a_env.GetMovieRoot_d27d70()->GetViewport(&viewport);
+    return viewport;
+}
 
 // Whether two names are the same when upper and lower case do not count. The lower-case form of a name is made on first use.
 inline bool EqualsIgnoringCase(const GASString& a_left, const GASString& a_right)

@@ -13,15 +13,15 @@
 // NOTE: original has the first four names twice, once for each way to compare them. The number of controllers is known only with the extensions, and always by its exact name.
 bool GASCapabilitiesCtorFunction::GetMemberRaw(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value)
 {
-    if (a_env->IsCaseSensitive()) {
+    if (IsCaseSensitive(a_env->stringContext)) {
         // literal: OBSERVED; comparison selected by length
         if (std::strcmp(a_name.node->text, "screenResolutionX") == 0) {
-            *a_value = GASValue(a_env->GetViewport().bufferWidth);
+            *a_value = GASValue(GetMovieViewport(*a_env).bufferWidth);
             return true;
         }
         // literal: OBSERVED; comparison selected by length
         if (std::strcmp(a_name.node->text, "screenResolutionY") == 0) {
-            *a_value = GASValue(a_env->GetViewport().bufferHeight);
+            *a_value = GASValue(GetMovieViewport(*a_env).bufferHeight);
             return true;
         }
         // literal: OBSERVED; compared inline
@@ -36,11 +36,11 @@ bool GASCapabilitiesCtorFunction::GetMemberRaw(GASEnvironment* a_env, const GASS
         }
     } else {
         if (EqualsIgnoringCase(a_env->stringContext.globalContext->stringManager->Intern(g_text1a39958), a_name)) {
-            *a_value = GASValue(a_env->GetViewport().bufferWidth);
+            *a_value = GASValue(GetMovieViewport(*a_env).bufferWidth);
             return true;
         }
         if (EqualsIgnoringCase(a_env->stringContext.globalContext->stringManager->Intern(g_text1a39970), a_name)) {
-            *a_value = GASValue(a_env->GetViewport().bufferHeight);
+            *a_value = GASValue(GetMovieViewport(*a_env).bufferHeight);
             return true;
         }
         if (EqualsIgnoringCase(a_env->stringContext.globalContext->stringManager->Intern(g_text1a397fc), a_name)) {

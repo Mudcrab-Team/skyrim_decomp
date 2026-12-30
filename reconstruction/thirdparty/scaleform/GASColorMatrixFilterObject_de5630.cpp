@@ -16,11 +16,17 @@ bool GASColorMatrixFilterObject::GetMemberRaw(GASEnvironment* a_env, const ASCon
     const char* const name = a_name.GetText();
     // literal: OBSERVED; compared inline
     if (std::strcmp(name, "matrix") == 0) {
-        const ScriptMatrixOrder order;
+        // The order in which a script gives the values: a row for each part of the new color, with the added value at the end of its row.
+        const ColorMatrixPlace order[kColorMatrixSize] = {
+            kRedFromRed, kRedFromGreen, kRedFromBlue, kRedFromAlpha, kRedAdded,
+            kGreenFromRed, kGreenFromGreen, kGreenFromBlue, kGreenFromAlpha, kGreenAdded,
+            kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kBlueAdded,
+            kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kAlphaAdded
+        };
         CollectedPtr<GASArrayObject> array(new (a_env->stringContext.globalContext->heap) GASArrayObject(a_env));
         array->Resize_d6d6a0(kColorMatrixSize);
         for (std::int32_t i = 0; i < kColorMatrixSize; ++i) {
-            array->SetElement_d6d860(i, GASValue(GetMatrixValue(order.places[i])));
+            array->SetElement_d6d860(i, GASValue(GetMatrixValue(order[i])));
         }
         a_value->SetAsObject_d0d6d0(array);
         return true;

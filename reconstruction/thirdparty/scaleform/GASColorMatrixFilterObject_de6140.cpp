@@ -20,10 +20,16 @@ bool GASColorMatrixFilterObject::SetMemberRaw(GASEnvironment* a_env, const ASCon
         if (array) {
             const GASObject* const arrayPrototype = a_env->stringContext.globalContext->FindPrototyped27de0(kArrayPrototype);
             if (array->IsPrototypeOf(a_env, arrayPrototype, true)) {
-                const ScriptMatrixOrder order;
+                // The order in which a script gives the values: a row for each part of the new color, with the added value at the end of its row.
+                const ColorMatrixPlace order[kColorMatrixSize] = {
+                    kRedFromRed, kRedFromGreen, kRedFromBlue, kRedFromAlpha, kRedAdded,
+                    kGreenFromRed, kGreenFromGreen, kGreenFromBlue, kGreenFromAlpha, kGreenAdded,
+                    kBlueFromRed, kBlueFromGreen, kBlueFromBlue, kBlueFromAlpha, kBlueAdded,
+                    kAlphaFromRed, kAlphaFromGreen, kAlphaFromBlue, kAlphaFromAlpha, kAlphaAdded
+                };
                 // BUG: original does not limit the count: a longer array writes behind the matrix.
                 for (std::int32_t i = 0; i < array->GetCount(); ++i) {
-                    filter.colorMatrix[order.places[i]] = static_cast<float>(array->GetElement(i)->ToNumber_d0e090(a_env));
+                    filter.colorMatrix[order[i]] = static_cast<float>(array->GetElement(i)->ToNumber_d0e090(a_env));
                 }
             }
         }
