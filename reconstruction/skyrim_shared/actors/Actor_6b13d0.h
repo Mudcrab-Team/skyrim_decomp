@@ -4,11 +4,7 @@
 // Adapted bodies: none
 // SIT_SLEEP_STATE, kNormal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6b13d0, g_animationQueryEnabled6b13d0, result, graph, manager, found, context, lock, active, target, ReadGraphBool, a_graph, a_name, a_out: GUESS(low)
-// Actor, BShkbAnimationGraph, BSAnimationGraphManager, GetGraphVariableBool, updateLock, activeGraph, graphs: from skyrim_shared/actors/Actor_6b1ab0.h, labelled there
-// actorState1, sitSleepState: from skyrim_shared/actors/ActorState_785fe0.h, labelled there
-// BSTSmartPointer, BSSpinLockGuard, AutoMemContext: from bscore/BSTSmartPointer_739a40.h, bscore/BSSpinLockGuard_199fa0.h, bscore/AutoMemContext.h, labelled there
-// IAnimationGraphManagerHolder, kMemoryContext3A, GetAnimationGraphManagerImpl: from gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h, labelled there
-// FixedStrings, GetSingleton, bIsSynced, bSpeedSynced, bDisableInterp: from unmapped/support/FixedStrings_153a00.h, labelled there
+// Actor, BShkbAnimationGraph, BSAnimationGraphManager, GetGraphVariableBool, updateLock, activeGraph, graphs, actorState1, sitSleepState, BSTSmartPointer, BSSpinLockGuard, AutoMemContext, IAnimationGraphManagerHolder, kMemoryContext3A, GetAnimationGraphManagerImpl, FixedStrings, GetSingleton, bIsSynced, bSpeedSynced, bDisableInterp: from skyrim_shared/actors/Actor_6b1ab0.h, skyrim_shared/actors/ActorState_785fe0.h, bscore/BSTSmartPointer_739a40.h, bscore/BSSpinLockGuard_199fa0.h, bscore/AutoMemContext.h, gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h, unmapped/support/FixedStrings_153a00.h, labelled there
 #pragma once
 
 #include "Actor_6b1ab0.h"
