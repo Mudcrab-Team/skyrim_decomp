@@ -7,6 +7,6 @@
 // CI hash: 0x9f1670 ?MoveDown@?$BSTBinaryHeap@V?$BSTSmartPointer@VScriptWantsUpdate@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@UScriptUpdateCompare@SkyrimVM@@VBSTArrayHeapAllocator@@@@IEAAII@Z
 #include "SkyrimVM_9f1670.h"
 
-// noexcept: repeats the declaration in the merged bsscript/SkyrimVM_9d7450.h.
+// noexcept: repeats the declaration in the included merged header.
 template std::uint32_t BSTBinaryHeap<BSTSmartPointer<SkyrimVM::ScriptWantsUpdate>, SkyrimVM::ScriptUpdateCompare,
     BSTArrayHeapAllocator>::MoveDown(std::uint32_t) noexcept;

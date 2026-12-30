@@ -8,7 +8,7 @@
 #include "BSTScatterTableBase_1561d70.h"
 
 // Gives the entry storage back to the heap it came from. KillTable runs it: ClearEachImpl of the merged header calls it.
-// Defined here as in the merged bsscript/BSTScatterTableBase_9bb380.cpp.
+// Defined here as in the merged unit named under Adapted bodies.
 template <>
 inline void PassTable1561d70::ReleaseEntries()
 {

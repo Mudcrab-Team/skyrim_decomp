@@ -20,7 +20,7 @@ inline bool SkyrimVM::ScriptUpdateCompare::operator()(const BSTSmartPointer<Scri
 }
 
 // Moves the entry at aiIndex down the binary heap and returns where it ends up.
-// noexcept: repeats the declaration in the merged bsscript/SkyrimVM_9d7450.h; the definition has to repeat it (else error C2382).
+// noexcept: repeats the declaration in the included merged header; the definition has to repeat it (else error C2382).
 template <class T, class Compare, class Allocator>
 std::uint32_t BSTBinaryHeap<T, Compare, Allocator>::MoveDown(std::uint32_t aiIndex) noexcept
 {
