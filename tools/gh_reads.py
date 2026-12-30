@@ -18,6 +18,15 @@ KEEP_SECONDS = 2 * 86400  # an answer nobody asked for since is deleted
 MAX_PAGES = 1000
 API = 'https://api.github.com/'
 PAGED = {'--paginate', '--slurp'}
+TIMEOUTS = (30, 90)  # seconds; a slow link can need more than the first for one page of open pull requests
+
+
+def patient(run):
+    """`run(seconds)` one read, once more with a longer limit when it timed out (#7327)."""
+    try:
+        return run(TIMEOUTS[0])
+    except subprocess.TimeoutExpired:
+        return run(TIMEOUTS[1])
 
 
 def path_of(argv):

@@ -1246,8 +1246,11 @@ class GitHub:
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
-                                timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds))
+        except subprocess.TimeoutExpired:
+            raise rest_fallback.Unavailable(f'GitHub did not answer within {gh_reads.TIMEOUTS[-1]} seconds, '
+                                            'tried twice (timed out); retry later') from None
         except (OSError, subprocess.SubprocessError):
             raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
@@ -5222,7 +5225,7 @@ def submit(ctx, args):
     # the unit as it is on disk now.
     files = submission_files(ctx, base, unit)
     details = {}
-    problems = intake_problems(ctx, base, head=None, files=files, details=details)
+    problems = intake_problems(ctx, base, head=None, files=files, details=details, scope=True)
     blockers += problems
     blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -5355,7 +5358,7 @@ def submit_notes(ctx, args, branch):
     if not files or any(not auxiliary(name) for _status, name in files):
         raise Stop(USAGE, '--notes-only needs a branch containing only drafts, give-ups or lessons')
     preflight = submit_preflight(ctx, push, internal)
-    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files)
+    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files, scope=True)
     for finding in blockers:
         ctx.say(f'BLOCKED: {finding}')
     title = 'Share contributor near-miss drafts and notes'
@@ -5587,7 +5590,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
         git_with_paths(ctx, unit, 'add')
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
-    staged_problems = intake_problems(ctx, base, head=index_tree, files=files)
+    staged_problems = intake_problems(ctx, base, head=index_tree, files=files, scope=True)
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)

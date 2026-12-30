@@ -57,7 +57,11 @@ class Reader:
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds))
+        except subprocess.TimeoutExpired:
+            raise Unavailable(f'Feedback unavailable: GitHub did not answer within {gh_reads.TIMEOUTS[-1]} seconds, '
+                              'tried twice (timed out: a slow or lost connection rather than sign-in); retry later.') from None
         except (OSError, subprocess.SubprocessError):
             raise Unavailable('Feedback unavailable: GitHub could not be reached; check the network and gh auth status.') from None
 

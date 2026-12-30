@@ -237,7 +237,7 @@ class GhTests(unittest.TestCase):
             value = None
         else:
             self.assertEqual(argv[1], 'api', 'feedback must be read-only')
-            self.assertEqual(kw['timeout'], 20)
+            self.assertIn(kw['timeout'], feedback.gh_reads.TIMEOUTS)
             path = argv[2]
             if path == 'user':
                 value = dict(login='contributor')
@@ -326,6 +326,33 @@ class GhTests(unittest.TestCase):
         code, data = self.invoke()
         self.assertEqual(code, contrib.NETWORK)
         self.assertIn('install GitHub CLI', data['error'])
+
+    def test_a_slow_answer_is_asked_for_again_with_a_longer_limit(self):
+        # #7327: one page of open pull requests took 25 seconds on a slow link.
+        answer, limits = self.ctx.runner, []
+
+        def slow(argv, **kw):
+            if argv[1:2] == ['api'] and '/pulls?state=open' in argv[2]:
+                limits.append(kw['timeout'])
+                if kw['timeout'] < 40:
+                    raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return answer(argv, **kw)
+        self.ctx.runner, self.prs = slow, []
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.OK, data)
+        self.assertEqual(limits, list(feedback.gh_reads.TIMEOUTS))
+
+    def test_a_timeout_is_not_reported_as_a_sign_in_failure(self):
+        answer = self.ctx.runner
+
+        def lost(argv, **kw):
+            if argv[1:2] == ['api']:
+                raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return answer(argv, **kw)
+        self.ctx.runner = lost
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.NETWORK)
+        self.assertIn('timed out', data['error'])
 
     def test_explicit_offline_does_not_call_gh(self):
         self.ctx.env['SR_CONTRIB_OFFLINE'] = '1'
