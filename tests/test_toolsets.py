@@ -448,6 +448,22 @@ class Vs2017Installer(unittest.TestCase):
         self.assertIn('--skip-recommended', cmd)
         self.assertEqual(cmd[cmd.index('--with-default') + 1], 'no')
 
+    def test_a_clone_left_behind_is_removed_and_cloned_again(self):
+        import vs2017_toolset
+
+        class Cloned(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            left = Path(tmp) / 'msvc-wine' / '.git' / 'objects'
+            left.mkdir(parents=True)
+            (left / 'x').write_bytes(b'x')
+            (left / 'x').chmod(0o444)
+            with mock.patch.object(vs2017_toolset, 'run', side_effect=Cloned) as run, self.assertRaises(Cloned):
+                vs2017_toolset.fetch(Path(tmp))
+            self.assertEqual(run.call_args.args[0][:2], ['git', 'clone'])
+            self.assertFalse((Path(tmp) / 'msvc-wine').exists())
+
     def test_binaries_that_differ_and_a_missing_licence_flag_are_refused(self):
         import vs2017_toolset
         with tempfile.TemporaryDirectory() as tmp:

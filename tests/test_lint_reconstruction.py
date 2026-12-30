@@ -418,10 +418,10 @@ class LintTests(unittest.TestCase):
         # VS 2017 15.4 is admitted for the two pad library ranges only.
         (self.root / 'reconstruction/recipes/msvc-19.11.25548-o2.json').write_text('{}\n')
         vs2017 = vs2005.replace('msvc-14.00.50727-o1-gs', 'msvc-19.11.25548-o2')
-        for inside in ('0xe7b0d0', '0xea7fd0'):
+        for inside in ('0xe7b0d0', '0xea7eb0'):
             self.write(source=vs2017.replace('0x1000 Widget::Get', f'{inside} Widget::Get'))
             self.assertFalse(any('pad library' in p for p in self.problems()))
-        for outside in ('0x1000', '0xe7b0cf', '0xe7bf50', '0xea2900', '0xea7fe0'):
+        for outside in ('0x1000', '0xe7b0cf', '0xe7bf50', '0xea2900', '0xea7fd0'):
             self.assert_problem('pad library ranges only', source=vs2017.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
         self.write(source=vs2005)
         header = self.root / 'reconstruction/skyrim_shared/combat/Widget.h'

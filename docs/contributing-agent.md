@@ -213,7 +213,7 @@ image, which `setup` names. It reads about 11 MB of that image and needs `cabext
 C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
 
 Visual Studio 2017 15.4 (`cl` 19.11.25548) is admitted for whole functions inside the two pad library ranges,
-0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fe0, and for no other (`docs/authorizations.md`). Its recipes are
+0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fd0, and for no other (`docs/authorizations.md`). Its recipes are
 `msvc-19.11.25548-o2*`. Use `vs2017-15.4` in place of `havok` below, with `--accept-vs2017-license` (the Visual Studio
 2017 Build Tools licence, which a person reads and accepts). It needs `git`. A PR bot does not install it itself.
 

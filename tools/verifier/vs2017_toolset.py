@@ -53,8 +53,10 @@ def fetch(work):
     """The downloaded `VC/Tools/MSVC/<version>` directory, under `work`."""
     pins = source_pins()
     wine = work / 'msvc-wine'
-    if not (wine / '.git').is_dir():
-        run(['git', 'clone', '-q', pins['MSVC_WINE_URL'], str(wine)])
+    # Always a fresh clone: a removal that left Git's read-only objects behind leaves a broken `.git`.
+    if wine.exists():
+        rmtree(wine)
+    run(['git', 'clone', '-q', pins['MSVC_WINE_URL'], str(wine)])
     run(['git', '-C', str(wine), '-c', 'advice.detachedHead=false', 'checkout', '-q', pins['MSVC_WINE_COMMIT']])
     manifest = work / 'VisualStudio.vsman'
     with urllib.request.urlopen(pins['VSMAN_URL'], timeout=600) as response, open(manifest, 'wb') as out:
