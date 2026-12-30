@@ -36,20 +36,6 @@
       "best_code": {
         "kind": "none"
       }
-    },
-    {
-      "category": "other",
-      "tried": [
-        "Read structure notes and target listing"
-      ],
-      "still_differs": "No candidate was built",
-      "suspected_cause": "The body needs a large item virtual-slot stand-in and was not attempted in this batch.",
-      "model": "deepseek-v4.1-flash",
-      "harness": "sr.cmd",
-      "lane": "contributor",
-      "best_code": {
-        "kind": "none"
-      }
     }
   ]
 }
