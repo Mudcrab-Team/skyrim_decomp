@@ -12,8 +12,8 @@
 // Unequip the spell, clear the matching selection and restore both saved items if the player freed both hands.
 void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquipSlot*& usedSlot)
 {
-    if (actor == g_player31df300 && actor->attackState >= 0x10000000 &&
-        (form->formType == kWeapon || form->formType == static_cast<FormType>(42))) {
+    if (actor == g_player31df300 && actor->attackState >= kAttackStateLimit &&
+        (form->formType == kWeapon || form->formType == kAmmo)) {
         actor->Function6c8830();
     }
     auto* type = FindEquipType1d7310(form);
@@ -45,6 +45,7 @@ void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquip
         }
     }
 
+    // NOTE: original tests the actor here although it uses it without the test at the end.
     if (actor && usedSlot) {
         if (usedSlot->ContainsSlot(Function38fa30())) {
             actor->Function6d6d40(0, nullptr);
@@ -71,8 +72,8 @@ void EquipManager6df300::RemoveSpell(Actor6df300* actor, TESForm* form, BGSEquip
 // Unequip the shout, clear the selected power and restore both saved items if the player freed both hands.
 void EquipManager6df300::RemoveShout(Actor6df300* actor, TESForm* form, BGSEquipSlot*& usedSlot)
 {
-    if (actor == g_player31df300 && actor->attackState >= 0x10000000 &&
-        (form->formType == kWeapon || form->formType == static_cast<FormType>(42))) {
+    if (actor == g_player31df300 && actor->attackState >= kAttackStateLimit &&
+        (form->formType == kWeapon || form->formType == kAmmo)) {
         actor->Function6c8830();
     }
     auto* type = FindEquipType1d7310(form);
@@ -104,6 +105,7 @@ void EquipManager6df300::RemoveShout(Actor6df300* actor, TESForm* form, BGSEquip
         }
     }
 
+    // NOTE: original tests the actor here although it uses it without the test at the end.
     if (actor) {
         actor->Function6d6e90(nullptr);
         if (!g_slotBeingReplaced_tls_0x680 && actor == g_player31df300) {
