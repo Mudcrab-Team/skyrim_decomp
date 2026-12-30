@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the texts and the list use the declarations of TextRecord13fb1e0.h, the second text InlineText13f9a70.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// TextEntry13fb6b0: GUESS(low) STANDIN; the merged FixedVector13fa000.h declares the same move as Element13fb6b0 and TextRecord1452890.h as Entry1452890, both without the members
+// TextRecord13fb6b0: GUESS(low) STANDIN; the merged FixedVector13fa000.h declares the same move as Element13fb6b0 and TextRecord1452890.h as Entry1452890, both without the members
 // MovableOptional13fb6b0: from MovableOptional13fb6b0.h, labelled there
 // Part13fb6b0, Name13fb6b0, unk000, unk008, unk010, unk018, unk020, text028, unk110, unk118, values120, unk138, unk140, unk148, unk158, part160, texts240: GUESS(low)
 // text00, text, second, unk60, text68, a_other: GUESS(low)
@@ -35,11 +35,11 @@ struct Part13fb6b0
 static_assert(sizeof(Part13fb6b0) == 0xD8, "Part13fb6b0 size");
 
 // Numbers, a text, a list of values, three values that may be absent and a short list of texts.
-class TextEntry13fb6b0
+class TextRecord13fb6b0
 {
 public:
     // noexcept: a move of an entry must not throw; the exception data of 0x13fb6b0 marks it as a function that cannot throw.
-    TextEntry13fb6b0(TextEntry13fb6b0&& a_other) noexcept;  // compared: 0x13fb6b0
+    TextRecord13fb6b0(TextRecord13fb6b0&& a_other) noexcept;  // compared: 0x13fb6b0
 
     std::uint64_t                                    unk000;     // 000
     std::uint64_t                                    unk008;     // 008
@@ -57,8 +57,8 @@ public:
     MovableOptional13fb6b0<Part13fb6b0>              part160;    // 160
     MovableVector1390360<RecordText1364860<0x40>, 3> texts240;   // 240
 };
-static_assert(offsetof(TextEntry13fb6b0, unk110) == 0x110, "TextEntry13fb6b0::unk110 offset");
-static_assert(offsetof(TextEntry13fb6b0, unk148) == 0x148, "TextEntry13fb6b0::unk148 offset");
-static_assert(offsetof(TextEntry13fb6b0, part160) == 0x160, "TextEntry13fb6b0::part160 offset");
-static_assert(offsetof(TextEntry13fb6b0, texts240) == 0x240, "TextEntry13fb6b0::texts240 offset");
-static_assert(sizeof(TextEntry13fb6b0) == 0x380, "TextEntry13fb6b0 size");
+static_assert(offsetof(TextRecord13fb6b0, unk110) == 0x110, "TextRecord13fb6b0::unk110 offset");
+static_assert(offsetof(TextRecord13fb6b0, unk148) == 0x148, "TextRecord13fb6b0::unk148 offset");
+static_assert(offsetof(TextRecord13fb6b0, part160) == 0x160, "TextRecord13fb6b0::part160 offset");
+static_assert(offsetof(TextRecord13fb6b0, texts240) == 0x240, "TextRecord13fb6b0::texts240 offset");
+static_assert(sizeof(TextRecord13fb6b0) == 0x380, "TextRecord13fb6b0 size");

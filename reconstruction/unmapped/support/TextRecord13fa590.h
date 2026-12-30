@@ -2,18 +2,15 @@
 // Code origin: written from the pinned image listing; the row class follows FixedVector13fa000.h, the bounded text BoundedText13fb1e0 of TextRecord13fb1e0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the move of the row class, from FixedVector13fa000 of FixedVector13fa000.h; the move of the bounded text, from BoundedText13fb1e0 of TextRecord13fb1e0.h.
-// Record13fa590: GUESS(low) STANDIN; the merged Element13f6210.h, FreeFunction_13f25a0.h and std/StdVector1403a80.h declare this move under names of their own, without the members
+// TextRecord13fa590: GUESS(low) STANDIN; the merged Element13f6210.h, FreeFunction_13f25a0.h and std/StdVector1403a80.h declare this move under names of their own, without the members
 // Rows13f9c80, Rows13f9ed0, Rows13f9db0: GUESS(low) STANDIN; the merged InlineArray13f9c80.h, InlineArray13f9c80_13f9ed0.h and InlineArray13f9db0.h are views of these lists that declare one item only
 // BoundedText13fa590, TextRow13fa590, Block13fa590: GUESS(low); BoundedText13fb1e0 of TextRecord13fb1e0.h is a view of the text, which cannot be included beside TextRecord134b7b0.h
 // clear, DestroyItems, emplace, local, heap, count, storage, a_other, a_index, a_value, Room, T, i: GUESS(low)
 // text0000, unk0048, unk0050, unk0058, values0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0: GUESS(low)
 // unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C5, unk07C6, unk07C7, unk07C8, unk07C9, unk07CA, unk07CB, list07D0, list0910, list0BB0, values0D50, record0DB8, unk1360, unk1368, text1370, list1410, block5430, row5740, unk59A0, unk000, unk00: GUESS(low)
 // Text1270740, Text1271510, Text1270cc0, Text1270500, Text1270a00: GUESS(low); tags as in InlineText130c6e0.cpp
-// InlineText130c6e0: from ../buffers/InlineText130c6e0.h, labelled there
+// InlineText130c6e0, TextRecord134b7b0, MovableOptional13fb6b0, FixedText1259dd0, Append, length, text: from the included headers of those names, labelled there
 // FixedVector13fa000, List13fa000, Element13f2d00, HookAllocator1281c90: from FixedVector13fa000.h, labelled there
-// TextRecord134b7b0: from TextRecord134b7b0.h, labelled there
-// MovableOptional13fb6b0: from MovableOptional13fb6b0.h, labelled there
-// FixedText1259dd0, Append, length, text: from FixedText1259dd0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -40,7 +37,7 @@ class BoundedText13fa590 : public FixedText1259dd0
 {
 public:
     // Copies the characters of a_other and leaves it empty; its first member is not moved.
-    // noexcept: the exception data of 0x13cc0a0, the image's own copy of such a move, marks it as a function that cannot throw.
+    // noexcept: a move of a text must not throw; the exception data of 0x13fa590 has a terminate state over the call made here.
     BoundedText13fa590(BoundedText13fa590&& a_other) noexcept
     {
         length = 0;
@@ -65,7 +62,7 @@ public:
     }
 
     // Drops the items held so far, then moves the ones a_other keeps in place or takes over its heap block.
-    // noexcept: for the reason given at the constructor.
+    // noexcept: a move of the row must not throw; the exception data of 0x13fa590 has a terminate state of its own over the calls made here.
     TextRow13fa590& operator=(TextRow13fa590&& a_other) noexcept
     {
         clear();
@@ -97,11 +94,13 @@ public:
     // Destroys the items held in place.
     void DestroyItems();  // callee at 0x13fc6a0; the merged ItemRow_137e1f0.cpp names it for a view of the row
 
+    // Builds the item at a_index in place from a_value.
     void emplace(std::size_t a_index, T&& a_value)
     {
         ::new (static_cast<void*>(&local()[a_index])) T(std::move(a_value));
     }
 
+    // Returns the items held in place.
     T* local()
     {
         return reinterpret_cast<T*>(storage);
@@ -145,11 +144,11 @@ struct Block13fa590
 };
 
 // Texts, lists of texts and numbers.
-class Record13fa590
+class TextRecord13fa590
 {
 public:
     // noexcept: a move of the record must not throw; the exception data of 0x13fa590 has only terminate states.
-    Record13fa590(Record13fa590&& a_other) noexcept;  // compared: 0x13fa590
+    TextRecord13fa590(TextRecord13fa590&& a_other) noexcept;  // compared: 0x13fa590
 
     InlineText130c6e0<0x27, Text1270740>                       text0000;   // 0000
     std::uint64_t                                              unk0048;    // 0048
@@ -197,11 +196,11 @@ public:
     TextRow13fa590<InlineText130c6e0<0x3F, Text1270cc0>, 6>    row5740;    // 5740
     std::uint64_t                                              unk59A0;    // 59A0
 };
-static_assert(offsetof(Record13fa590, text00C8) == 0xC8, "text00C8");
-static_assert(offsetof(Record13fa590, text06F0) == 0x6F0, "text06F0");
-static_assert(offsetof(Record13fa590, list07D0) == 0x7D0, "list07D0");
-static_assert(offsetof(Record13fa590, list0BB0) == 0xBB0, "list0BB0");
-static_assert(offsetof(Record13fa590, record0DB8) == 0xDB8, "record0DB8");
-static_assert(offsetof(Record13fa590, list1410) == 0x1410, "list1410");
-static_assert(offsetof(Record13fa590, row5740) == 0x5740, "row5740");
-static_assert(sizeof(Record13fa590) == 0x59A8, "size");
+static_assert(offsetof(TextRecord13fa590, text00C8) == 0xC8, "text00C8");
+static_assert(offsetof(TextRecord13fa590, text06F0) == 0x6F0, "text06F0");
+static_assert(offsetof(TextRecord13fa590, list07D0) == 0x7D0, "list07D0");
+static_assert(offsetof(TextRecord13fa590, list0BB0) == 0xBB0, "list0BB0");
+static_assert(offsetof(TextRecord13fa590, record0DB8) == 0xDB8, "record0DB8");
+static_assert(offsetof(TextRecord13fa590, list1410) == 0x1410, "list1410");
+static_assert(offsetof(TextRecord13fa590, row5740) == 0x5740, "row5740");
+static_assert(sizeof(TextRecord13fa590) == 0x59A8, "size");
