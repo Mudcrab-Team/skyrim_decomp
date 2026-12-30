@@ -485,8 +485,15 @@ class BotHelperCompareTests(replay.Replay):
         self.assertEqual(seen, [task, retry])
         self.assertEqual(results[RVA], 'pass')
 
+    def test_an_object_isolation_refuses_twice_keeps_its_failure(self):
+        with mock.patch.object(sht, 'build', side_effect=ValueError('several static symbols')) as make:
+            results, task, _, seen = self.compare()
+        self.assertEqual(make.call_count, 2)
+        self.assertEqual(seen, [task])
+        self.assertEqual(results, {0x1000: 'pass', RVA: 'fail'})
+
     def test_a_persistent_isolation_error_is_a_host_failure(self):
-        with mock.patch.object(sht, 'build', side_effect=ValueError('private detail')) as make:
+        with mock.patch.object(sht, 'build', side_effect=OSError('private detail')) as make:
             with self.assertRaises(pr_bot.HostFailure) as caught:
                 self.compare()
         self.assertEqual(make.call_count, 2)

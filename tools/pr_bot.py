@@ -7109,9 +7109,15 @@ class Bot:
                 return retry
             except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
                 problem = f'static helper isolation failed ({retry.name}, {type(exc).__name__})'
-                if second:
+                if not second:
+                    print(f'{stamp()} {problem}, retrying', flush=True)
+                    continue
+                if isinstance(exc, OSError):
                     raise HostFailure(problem) from exc
-                print(f'{stamp()} {problem}, retrying', flush=True)
+                # The unit's own object can be what isolation refuses. As a host fault that would repeat
+                # on every run and never reach the author, so the function keeps its grouped failure.
+                print(f'{stamp()} {problem}: {str(exc)[:120]}', flush=True)
+                return None
 
     def earlier_tasks(self, tag):
         """The PR's comparator task directories of other heads, and of this one in other slots."""
