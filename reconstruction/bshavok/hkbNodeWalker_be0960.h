@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // hkbNodeWalker, Next, metNodes, slots, waiting, waitingTail, flags: STANDIN GUESS(low); partial view of hkbNodeWalker in the merged bshavok/BehaviorFileLoader_be5b10.h
-// MetNodeQueue_be0960, Allocate, unk00, MetNode_be0960, nextWaiting, nextInBucket, node, PopWaiting, Meet, kBuckets, HashKeyce25f0, a_child, a_key, a_hash, entry, hash, index, bucket, result, current, i: GUESS(low)
-// hkbNode_bdc8b0, GetChildLimit, GetChildren, LocalChildArray_bdc8b0, ChildrenInfo_bdc8b0, children, info, count: from unmapped/support/FreeFunction_bdc8b0.h, labelled there
+// MetNodeQueue_be0960, Allocate, unk00, MetNode_be0960, nextWaiting, nextInBucket, node, PopWaiting, Meet, kBuckets, HashKeyce25f0, a_child, a_key, a_hash, entry, hash, index, bucket, result, current, info, i: GUESS(low)
+// hkbNode_bdc8b0, GetChildLimit, GetChildren, LocalChildArray_bdc8b0, ChildrenInfo_bdc8b0, children, count: from unmapped/support/FreeFunction_bdc8b0.h, labelled there
 // AutoScrapBuffer, QPtr: from bscore/AutoScrapBuffer_117f070.h, labelled there
 // hkbNode: from bshavok/hkbBehaviorGraph.h, labelled there
 #pragma once

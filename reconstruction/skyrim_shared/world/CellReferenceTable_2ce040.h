@@ -2,7 +2,7 @@
 // Code origin: the visitor and the two appends are written from the pinned image listing; the table walk, the counted pointer and the two arrays come from the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, kContinue, NiPointer, TESForm, TESBoundObject, TESObjectREFR, objectReference, data, TESObjectREFR::GetMapMarkerData, TESObjectREFR::CreateRefHandle, get: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
+// CellReferenceTable, CellReferenceTable::Shim, BSContainer, BSContainer::ForEachResult, kContinue, NiPointer, TESForm, TESBoundObject, TESObjectREFR, objectReference, data, TESObjectREFR::GetMapMarkerData, TESObjectREFR::CreateRefHandle, get, a_visit: from skyrim_shared/world/TESObjectCELL_2c0c70.h, labelled there
 // BSTArray, BSScrapArray, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, capacity: from bscore/BSScrapArray.h, labelled there
 // ObjectRefHandle, handle, AppendMarker, GetBaseObject, MapMarkerCollector, markers, g_mapMarkerBase31df280, a_array, a_handle, a_ref, index, Array: GUESS(low)
 #pragma once
