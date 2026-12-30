@@ -6,6 +6,8 @@
 // FeatureDecisions_13c5570, ConvertFeatureDecisions_142fdf0, Function13c4e90, Function13c5930, DecisionState_13c5570: GUESS(low) STANDIN; original names are unknown
 // kCreateFeature_1b08a68, kInitialOptInFeature_1b08a88, Text_1b08a10: GUESS(low) STANDIN; named by address, not defined in this repository yet
 // unk00, unk08, unk10, unk18, unk20, unk000, unk008, state: GUESS(low) STANDIN; not identified
+// AsHttpResponse, Fail, FindJson_13e6bd0, FinishedResponse, Function13401a0, Get, HttpResponse_GetData, IsError, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonMessage, JsonState, LogError, MakeOwned: from unmapped/support/ReplyRequest.h and its includes, labelled there
+// ObjectOwner, ReplyRequest, RequestResponse, ServiceReply, SetResponseText, TakeResponse, Text_1af2d60, Text_1af2d78, bodyLength, code, data, isFilled, kMissingError, params, response, text, unk0C: from unmapped/support/ReplyRequest.h and its includes, labelled there
 // Read, value, message, json, result, filled, a_reply, a_json, a_value, a_state, a_message: GUESS(low) STANDIN
 #pragma once
 

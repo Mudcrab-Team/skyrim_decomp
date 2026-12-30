@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // ScatterTableTraits_1562030: GUESS(low)
+// BSTScatterTable, Rehash, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash: from bscore/BSTScatterTable.h, labelled there
+// BSBatchRenderer, PassLookupTable, GrowTable: from bsshader/BSBatchRenderer_1561b70.h, labelled there
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 

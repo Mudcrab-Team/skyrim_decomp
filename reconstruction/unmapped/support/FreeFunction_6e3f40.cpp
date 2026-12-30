@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160a6a0.cpp:97
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6e3f40 ArrayQuickSortRecursive
+// CI hash: 0x6e3f40 ?ArrayQuickSortRecursive@@YAXAEAV?$BSScrapArray@E@@AEBUByteQuickSortFunctor@@II@Z
 #include "FreeFunction_6e3f40.h"
 
 // The byte at a place of the array.
