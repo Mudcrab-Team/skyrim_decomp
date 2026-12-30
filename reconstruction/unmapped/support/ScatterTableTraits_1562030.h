@@ -4,7 +4,8 @@
 // Adapted bodies: none
 // ScatterTableTraits_1562030: GUESS(low)
 // BSTScatterTable, Rehash, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash: from bscore/BSTScatterTable.h, labelled there
-// BSBatchRenderer, PassLookupTable, GrowTable: from bsshader/BSBatchRenderer_1561b70.h, labelled there
+// BSBatchRenderer: CRASHLOGGER_PDB(59818@2026.10.24)
+// PassLookupTable, GrowTable: GUESS(low) STANDIN; as a unit in bsshader names them
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
