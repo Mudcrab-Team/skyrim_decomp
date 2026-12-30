@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b98c0.cpp:1
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x3c5960 TESNPC::CopyHeadPartsFrom
+// CI hash: 0x3c5960 ?CopyHeadPartsFrom@TESNPC@@QEAAXPEBQEAVBGSHeadPart@@IAEAPEAPEAV2@AEAI@Z
 #include "TESNPC_3c5960.h"
 
 // Appends the given head parts to the list, which moves to a larger block when it is not empty.
