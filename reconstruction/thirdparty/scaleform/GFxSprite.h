@@ -11,6 +11,8 @@
 // GFxSprite::GASObjectInterface_Func10: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxSprite::Functiond5d020, GFxSprite::Functiond64010: GUESS(low); address names
+// GFxEventId, GFxEventId::GFxEventId, GFxEventId::id, GFxEventId::wcharCode, GFxEventId::keyCode, GFxEventId::asciiCode, GFxEventId::controllerIndex, GFxEventId::rollOverCnt, GFxEventId::keysState, QueuedAction, QueuedAction::kEvent, QueuedAction::type, QueuedAction::character, QueuedAction::script, QueuedAction::event, MovieActionQueue, MovieActionQueue::ActionList, MovieActionQueue::AddAction, MovieActionQueue::lists, MovieActionQueue::changeCount, MovieActionQueue::freeActions, MovieActionQueue::currentId, MovieActionQueue::freeCount, MovieActionQueue::unkA8, MovieActionQueue::heap, ScaleformReference, ScaleformReference::object, OwnedObjectArray, OwnedObjectArray::data, OwnedObjectArray::size, OwnedObjectArray::unk10, OwnedObjectArray::RemoveEntry, GFxMovieRoot::pendingCount, GFxMovieRoot::unkA6C, GFxMovieRoot::actionQueue, GFxMovieRoot::ownedObjects: GUESS(low) STANDIN; partial views as in MovieActionQueue_d45490.h and OwnedObjectArray_d64e40.h
 #pragma once
 
 #include <cstddef>
@@ -303,23 +305,107 @@ struct ItemValue
 };
 static_assert(sizeof(ItemValue) == 0x18, "ItemValue size");
 
+struct GFxEventId
+{
+    GFxEventId(std::uint32_t a_id, std::int16_t a_keyCode = 0, std::uint8_t a_asciiCode = 0,
+               std::uint32_t a_wcharCode = 0)
+        : id(a_id), wcharCode(a_wcharCode), keyCode(a_keyCode), asciiCode(a_asciiCode),
+          rollOverCnt(0), keysState(0)
+    {
+        controllerIndex = -1;
+    }
+
+    std::uint32_t id;             // 00
+    std::uint32_t wcharCode;      // 04
+    std::int16_t  keyCode;        // 08
+    std::uint8_t  asciiCode;      // 0A
+    std::int8_t   controllerIndex;// 0B
+    std::uint8_t  rollOverCnt;    // 0C
+    std::uint8_t  keysState;      // 0D
+};
+static_assert(sizeof(GFxEventId) == 0x10, "GFxEventId size");
+
+struct QueuedAction
+{
+    enum ActionType : std::int32_t
+    {
+        kEvent = 2
+    };
+
+    std::uint8_t  unk00[8];   // 00
+    std::int32_t  type;       // 08
+    std::uint32_t unk0C;      // 0C
+    GFxSprite*    character;  // 10
+    void*         script;     // 18
+    GFxEventId    event;      // 20
+};
+static_assert(offsetof(QueuedAction, event) == 0x20, "QueuedAction event offset");
+
+class MovieActionQueue
+{
+public:
+    struct ActionList
+    {
+        QueuedAction* first;      // 00
+        QueuedAction* lastAdded;  // 08
+        QueuedAction* last;       // 10
+    };
+
+    QueuedAction* AddAction(int a_priority);  // callee at 0xd4aca0
+
+    ActionList    lists[6];      // 00
+    std::int32_t  changeCount;   // 90
+    QueuedAction* freeActions;   // 98
+    std::int32_t  currentId;     // A0
+    std::uint32_t freeCount;     // A4
+    std::uint64_t unkA8;         // A8
+    void*         heap;          // B0
+};
+static_assert(sizeof(MovieActionQueue) == 0xB8, "MovieActionQueue size");
+
+struct ScaleformReference
+{
+    GFxSprite* object;  // 00
+};
+
+class OwnedObjectArray
+{
+public:
+    void RemoveEntry(std::uint64_t a_index);  // callee at 0xd64e40
+
+    ScaleformReference* data;  // 00
+    std::uint64_t       size;  // 08
+    std::uint64_t       unk10; // 10
+};
+static_assert(sizeof(OwnedObjectArray) == 0x18, "OwnedObjectArray size");
+
 class GFxMovieRoot
 {
 public:
     std::uint8_t   unk0000[0x38];
     GFxAllocator*  allocator38;
-    std::uint8_t   unk0040[0x24A0];
+    std::uint8_t   unk0040[0xA28];
+    std::uint32_t  pendingCount;    // A68
+    std::uint32_t  unkA6C;          // A6C
+    std::uint8_t   unkA70[0x1A70];
     GFxSprite*     field24E0;
-    std::uint8_t   unk24E8[0xF8];
+    std::uint8_t   unk24E8[0x28];
+    MovieActionQueue actionQueue;   // 2510
+    std::uint8_t   unk25C8[0x18];
     std::uint32_t  flags25E0;
-    std::uint8_t   unk25E4[0xB0];
+    std::uint8_t   unk25E4[0x1C];
+    OwnedObjectArray ownedObjects;  // 2600
+    std::uint8_t   unk2618[0x7C];
     GFxLayerEntry  layers[15];
     std::uint8_t   unk2B44[8];
     std::uint8_t   inputToLayer[0x24];
     GFxSprite*     link2B70;
 };
+static_assert(offsetof(GFxMovieRoot, pendingCount) == 0xA68, "GFxMovieRoot pendingCount offset");
 static_assert(offsetof(GFxMovieRoot, field24E0) == 0x24E0, "GFxMovieRoot field24E0 offset");
+static_assert(offsetof(GFxMovieRoot, actionQueue) == 0x2510, "GFxMovieRoot actionQueue offset");
 static_assert(offsetof(GFxMovieRoot, flags25E0) == 0x25E0, "GFxMovieRoot flags25E0 offset");
+static_assert(offsetof(GFxMovieRoot, ownedObjects) == 0x2600, "GFxMovieRoot ownedObjects offset");
 static_assert(offsetof(GFxMovieRoot, layers) == 0x2694, "GFxMovieRoot layers offset");
 static_assert(offsetof(GFxMovieRoot, inputToLayer) == 0x2B4C, "GFxMovieRoot inputToLayer offset");
 static_assert(offsetof(GFxMovieRoot, link2B70) == 0x2B70, "GFxMovieRoot link2B70 offset");
@@ -527,7 +613,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void Slot20();
+    virtual void Slot20(const GFxEventId& a_event);
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -622,6 +708,7 @@ public:
     std::uint8_t             unk349[3];
     std::uint32_t            unk34C;
 
+    void          Functiond5d020(bool a_flag);
     std::uint32_t Functiond5d550(std::uint8_t b);
     void          Functiond5d6d0(GFxObjectContainer* other);
     std::uint8_t  Functiond5de50(int* event);
@@ -629,6 +716,7 @@ public:
     void          Functiond5f9b0();
     std::uint32_t Functiond60f20();
     void          Functiond623e0(void* value);
+    bool          Functiond64010();
     bool          Functiond62c30(const void* name, int frameOffset);
     std::uint8_t  Functiond62d50(GASEvent* event);
     void          Functiond62e30();

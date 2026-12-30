@@ -25,6 +25,12 @@
 // 0xd66b00 GFxSprite::Functiond66b00
 // 0xd61eb0 GFxSprite::GetRelativeTarget
 // 0xd64fa0 GFxSprite::ReplaceChildCharacter
+// 0xd5d020 GFxSprite::Functiond5d020
+// CI hash: 0xd5d020 ?Functiond5d020@GFxSprite@@QEAAX_N@Z
+// 0xd64010 GFxSprite::Functiond64010
+// CI hash: 0xd64010 ?Functiond64010@GFxSprite@@QEAA_NXZ
+// Functiond321a0, Functiond3ba70, Functiond36b90, Functiond5e1a0, Functiond5dff0: GUESS(low); address names
+// SetSpriteRef, ClearRef, SetSpriteAction: GUESS(low); local helpers
 // Adapted bodies: none
 #include "GFxSprite.h"
 #include "../../bsscaleform/GMemoryHeap_3275ae0.h"
@@ -63,6 +69,11 @@ void Functiond36b00(GFxChild* a_child, GFxMovieRoot* a_movie);
 void Functiond310b0(GFxChild* a_child, GFxMovieRoot* a_movie);
 void Functiond3aec0(void* a_children, int a_zero);
 void Functiond3bd30(void* a_children);
+void Functiond321a0(GFxSprite* a_sprite);
+bool Functiond3ba70(void* a_children);
+void Functiond36b90(GFxSprite* a_sprite, GFxMovieRoot* a_movie);
+void Functiond5e1a0(GFxSprite* a_sprite, std::uint32_t a_frame);
+void Functiond5dff0(GFxSprite* a_sprite, std::uint32_t a_frame);
 void Functiond66070(GFxSprite* a_sprite, void* a_zero);
 void Functiond599d0(GFxSprite* a_sprite, GFxMovieRoot* a_movie);
 void Functione08350(void* a_value, GFxChild* a_child);
@@ -649,4 +660,125 @@ bool GFxSprite::ReplaceChildCharacter(GFxSprite* a_old, GFxSprite* a_new)
     Functiond3b6c0(&children, index, a_new);
     movie->flags25E0 |= 0x400u;
     return true;
+}
+
+void GFxSprite::Functiond5d020(bool a_flag)
+{
+    if ((flagsE8 & 0x0Cu) != 0 || (flags96 & 0x100u) != 0 || depth < -1) {
+        return;
+    }
+    ++refCount;
+    if (movie->pendingCount > 0) {
+        Functiond321a0(this);
+    }
+    if (!a_flag) {
+        Functioncf3270(this);
+        return;
+    }
+    if (unk148 == 0) {
+        const std::uint32_t previousFrame = currentFrame;
+        ++currentFrame;
+        GFxFontSize* label = label310;
+        std::uint32_t first;
+        if (label == nullptr || label->flag28 != 0) {
+            first = spriteDef->Slot0A();
+        } else {
+            first = label->value20;
+        }
+        const std::uint32_t second = spriteDef->Slot0A();
+        if (first < second && currentFrame >= first) {
+            currentFrame = first != 0 ? first - 1 : 0;
+        } else if (currentFrame >= second) {
+            flags348 |= 2u;
+            currentFrame = 0;
+            if (second > 1) {
+                Functiond3aec0(&children, 0);
+                movie->flags25E0 |= 0x400u;
+            } else {
+                Slot52(1);
+            }
+        }
+        if (currentFrame != previousFrame) {
+            Functiond5e1a0(this, currentFrame);
+            Slot20(GFxEventId(2u));
+            Functiond5dff0(this, currentFrame);
+        } else {
+            Slot20(GFxEventId(2u));
+        }
+    } else {
+        Slot20(GFxEventId(2u));
+    }
+    if (currentFrame == 0) {
+        Functiond3bd30(&children);
+    }
+    Functioncf3270(this);
+}
+
+inline void SetSpriteRef(GFxSprite* a_sprite, GFxSprite*& a_slot)
+{
+    ++a_sprite->refCount;
+    if (a_slot) {
+        Functioncf3270(a_slot);
+    }
+    a_slot = a_sprite;
+}
+inline void ClearRef(void*& a_slot)
+{
+    if (a_slot) {
+        Functioncf3270(a_slot);
+    }
+    a_slot = nullptr;
+}
+inline void SetSpriteAction(GFxSprite* a_sprite, QueuedAction* a_action, GFxEventId a_event)
+{
+    a_action->type = QueuedAction::kEvent;
+    SetSpriteRef(a_sprite, a_action->character);
+    ClearRef(a_action->script);
+    a_action->event = a_event;
+}
+
+bool GFxSprite::Functiond64010()
+{
+    Functiond36b90(this, movie);
+    GFxMovieRoot* ownedRoot = movie;
+    if (unk330 != nullptr) {
+        std::uint32_t index = 0;
+        bool found = false;
+        while (static_cast<std::uint64_t>(index) < ownedRoot->ownedObjects.size) {
+            if (ownedRoot->ownedObjects.data[index].object == this) {
+                found = true;
+                break;
+            }
+            ++index;
+        }
+        if (found) {
+            if (static_cast<std::int32_t>(index) > -1) {
+                ownedRoot->ownedObjects.RemoveEntry(static_cast<std::int32_t>(index));
+            }
+        }
+    }
+    movie->flags25E0 |= 0x400u;
+    bool result = Functiond3ba70(&children);
+    if (result) {
+        GFxEventId event(4u);
+        if (Functiond62d50(reinterpret_cast<GASEvent*>(&event)) == 0) {
+            return result;
+        }
+        result = false;
+    }
+    if (TestBit(flags96, 5) && !TestBit(flagsE8, 12)) {
+        GFxMovieRoot* root = Slot15();
+        QueuedAction* action = root->actionQueue.AddAction(4);
+        if (action) {
+            SetSpriteAction(this, action, 1u);
+        }
+    }
+    {
+        GFxMovieRoot* root = Slot15();
+        QueuedAction* action = root->actionQueue.AddAction(4);
+        if (action) {
+            SetSpriteAction(this, action, 4u);
+        }
+    }
+    return result;
 }
