@@ -2,6 +2,9 @@
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // 0x1a8650 TES::PreloadBloodEffects
 // CI hash: 0x1a8650 ?PreloadBloodEffects@TES@@QEAAXXZ
 #include "TES_1a8650.h"

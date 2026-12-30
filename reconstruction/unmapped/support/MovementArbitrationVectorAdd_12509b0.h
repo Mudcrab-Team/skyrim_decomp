@@ -16,10 +16,10 @@
 #include <cmath>
 #include <cstdint>
 
-// A point of three floats that starts at the fixed point.
+// A point of three floats that starts as the values held in g_unk331c458, g_unk331c45c and g_unk331c460.
 struct Point_12509b0
 {
-    // Starts at the fixed point.
+    // Starts as those three values.
     Point_12509b0() : x(g_unk331c458), y(g_unk331c45c), z(g_unk331c460) {}
 
     float x;  // 00
@@ -30,7 +30,7 @@ struct Point_12509b0
 // Direction angles and a speed.
 struct MovementVector_12509b0
 {
-    // Starts at the fixed point with no speed.
+    // Starts at that point with no speed.
     MovementVector_12509b0() : fSpeed(0.0f) {}
 
     Point_12509b0 angles;  // 00
@@ -66,6 +66,6 @@ class MovementArbitrationVectorAdd
 {
 public:
     virtual void Unk_00();  // 00
-    // Adds up the weighted movements and writes the angles and speed of the sum; when the sum is the fixed point, hands over to the other function.
+    // Adds up the weighted movements and writes the angles and speed of the sum; when the sum equals those three values, hands over to the other function.
     virtual bool Arbitrate(WeightedModifierVisitor_12509b0& aVisitor, MovementVector_12509b0& aRetValue);  // 01
 };

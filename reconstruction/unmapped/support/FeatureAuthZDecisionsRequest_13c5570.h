@@ -34,7 +34,7 @@ struct DecisionState_13c5570
 };
 static_assert(sizeof(DecisionState_13c5570) == 0x1A0, "DecisionState_13c5570 size");
 
-// What the service decided about two features of the marketing preferences.
+// guess: what the service decided about two features of the marketing preferences.
 class FeatureDecisions_13c5570
 {
 public:

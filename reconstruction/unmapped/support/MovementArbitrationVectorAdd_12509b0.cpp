@@ -8,7 +8,7 @@
 // CI hash: 0x12509b0 ?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z
 #include "MovementArbitrationVectorAdd_12509b0.h"
 
-// Adds up the weighted movements and writes the angles and speed of the sum; when the sum is the fixed point, hands over to the other function.
+// Adds up the weighted movements and writes the angles and speed of the sum; when the sum equals the values in g_unk331c458 to g_unk331c460, hands over to the other function.
 bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor_12509b0& aVisitor, MovementVector_12509b0& aRetValue)
 {
     Point_12509b0 sum;

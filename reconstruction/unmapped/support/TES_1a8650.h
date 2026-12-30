@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TES::CreateTextureImage, from the merged bsmain/TES_1a4170.cpp
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// NiPointer, NiRefObject, _InterlockedIncrement, _InterlockedDecrement: from gamebryo/nimain/NiPointer.h, labelled there
-// BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); a sibling body resembles each, nothing was adapted from it
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
+// _InterlockedIncrement, _InterlockedDecrement: the compiler's own intrinsics
+// BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection: GUESS(low); the origin check reports a similar sibling body for each, not opened; nothing was adapted from it
 // unk55, unk000, unk170, object, old, held, get, size, block, count, i, kBloodEffectsMemoryContext, kBloodEffectsPriority, kTexturePathSize, kLocalStorage, parent, DB, Traits, SIZE, modelPath, models, args, parentTask, taskPriority, path, texture, loaded, context, handles, arg3, arg5, noCache, flag1, flag2, flag3, flag4, buffer, format: GUESS(low)
 // BSTask, IOTask, QueuedFile, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSAutoQueuedResourceCollection, BSResource, BSResource::EntryDB, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, BSModelDB, BSModelDB::DBTraits, BSModelDB::QueuedHandles, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
 // TES::PreloadBloodEffects, TES::CreateTextureImage, QueuedFile::QueuedFile, TES::bloodDecalTexture, TES::queuedBloodSprayWaterSplashHandle, QueuedFile::BeginProcessing, BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase, sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,9 +15,9 @@
 // BSAutoQueuedResourceCollection::Queue, BSAutoQueuedResourceCollection::collection, BSAutoQueuedResourceCollection::priority, BSModelDB::QueuedHandles::QueueModel, ArgsType::unk00, ArgsType::unk04, ArgsType::unk08, ArgsType::unk09, ArgsType::unk0A, ArgsType::unk0B, PostFlushNotify::Slot00: GUESS(low)
 // Functionfd39a0, g_bloodSprayModel20a66b0, g_waterSplashModel20a94e8, g_bloodDecalTexture20a66f8, g_texturePathFormat17f41f0, g_dataFolder17f41e4, g_texturesFolder17f41d8: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0); nothing was adapted from it
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (CC0-1.0); nothing was adapted from it
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -31,7 +32,7 @@
 void operator delete(void* block, std::size_t size);
 
 // Holds one reference to a shared task object.
-// RULE-EXCEPTION: R1, the merged smart pointer headers bind the count to other classes than BSTask.
+// RULE-EXCEPTION: R1, bscore/BSTSmartPointer.h has neither the default constructor nor the assignment used here.
 template <class T>
 class BSTSmartPointer
 {
@@ -79,6 +80,7 @@ class BSTask
 {
 public:
     // Takes the memory of a task from the memory manager.
+    // throw(): when the memory manager gives no block, new returns null and runs no constructor.
     static void* operator new(std::size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -334,7 +336,8 @@ public:
     void PreloadBloodEffects();  // compared: 0x1a8650
 
     // Clears the output texture, then loads the named texture into it unless the load fails.
-    // inline: the compared PreloadBloodEffects contains it; the separate copy, at 0x1a44d0, is compared in its own unit.
+    // inline: the compared PreloadBloodEffects contains it; the separate copy, at 0x1a44d0, is compared by the
+    // merged bsmain/TES_1a4170.cpp. arg3 is not read.
     void CreateTextureImage(const char* path, NiPointer<NiSourceTexture>& texture, bool arg3, bool noCache)
     {
         texture = static_cast<NiSourceTexture*>(nullptr);
