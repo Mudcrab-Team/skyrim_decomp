@@ -21,52 +21,56 @@ void BSStripPSysData_fbdb20::UpdatePoints(std::uint16_t ausParticle, float afTim
             strip.end = strip.Wrap(strip.end - 1);
             --strip.count;
         }
-        const NiPoint3_fbdb20* pprevDir[3];
-        pprevDir[0] = 0;
-        pprevDir[1] = 0;
-        pprevDir[2] = 0;
-        int last = strip.Wrap(strip.end - 1);
-        if (strip.count > 0) {
-            if (strip.count > 1) {
-                const StripPoint& before = points[strip.Wrap(last - 1)];
+        // The newest point's vertices are built again from the particle's position; an empty strip starts at slot 0.
+        {
+            const NiPoint3_fbdb20* pprevDir[3] = { nullptr, nullptr, nullptr };
+            int last = strip.Wrap(strip.end - 1);
+            if (strip.count > 0) {
+                if (strip.count > 1) {
+                    const StripPoint& before = points[strip.Wrap(last - 1)];
+                    pprevDir[0] = &before.direction;
+                    pprevDir[1] = &before.normals[0];
+                    pprevDir[2] = &before.normals[1];
+                }
+                PackParticleStripUtil_GetVerts_fbe3d0(pprevDir, &points[last].position, &apPositions[ausParticle], points[last].size * points[last].radius,
+                                                      points[last].vertices, points[last].normals, points[last].direction);
+                for (int i = 4; i < 8; ++i) {
+                    points[last].vertices[i] = points[last].vertices[i - 4];
+                }
+            } else {
+                pStripList[ausParticle].first = 0;
+            }
+        }
+        // A further point is added at the end of the strip.
+        {
+            int index = strip.end;
+            const NiPoint3_fbdb20* pprevDir[3];
+            if (strip.count > 0) {
+                const StripPoint& before = points[strip.Wrap(index - 1)];
                 pprevDir[0] = &before.direction;
                 pprevDir[1] = &before.normals[0];
                 pprevDir[2] = &before.normals[1];
+            } else {
+                pprevDir[0] = 0;
+                pprevDir[1] = 0;
+                pprevDir[2] = 0;
             }
-            PackParticleStripUtil_GetVerts_fbe3d0(pprevDir, &points[last].position, &apPositions[ausParticle], points[last].size * points[last].radius,
-                                                  points[last].vertices, points[last].normals, points[last].direction);
-            for (int i = 4; i < 8; ++i) {
-                points[last].vertices[i] = points[last].vertices[i - 4];
+            StripPoint& p = points[index];
+            p.time = afTime;
+            p.position = apPositions[ausParticle];
+            p.size = m_pfSizes[ausParticle];
+            p.radius = m_pfRadii[ausParticle];
+            if (apColors) {
+                p.color = apColors[ausParticle];
             }
-        } else {
-            pStripList[ausParticle].first = 0;
-        }
-        int index = strip.end;
-        if (strip.count > 0) {
-            const StripPoint& before = points[strip.Wrap(index - 1)];
-            pprevDir[0] = &before.direction;
-            pprevDir[1] = &before.normals[0];
-            pprevDir[2] = &before.normals[1];
-        } else {
-            pprevDir[0] = 0;
-            pprevDir[1] = 0;
-            pprevDir[2] = 0;
-        }
-        StripPoint& p = points[index];
-        p.time = afTime;
-        p.position = apPositions[ausParticle];
-        p.size = m_pfSizes[ausParticle];
-        p.radius = m_pfRadii[ausParticle];
-        if (apColors) {
-            p.color = apColors[ausParticle];
-        }
-        StripPoint& current = strip.points[index];
-        PackParticleStripUtil_GetVerts_fbe3d0(pprevDir, &current.position, 0, current.size * current.radius, current.vertices, current.normals,
-                                              current.direction);
-        ++strip.count;
-        strip.end = strip.Wrap(strip.end + 1);
-        if (strip.peakCount < strip.count) {
-            ++strip.peakCount;
+            StripPoint& current = strip.points[index];
+            PackParticleStripUtil_GetVerts_fbe3d0(pprevDir, &current.position, 0, current.size * current.radius, current.vertices, current.normals,
+                                                  current.direction);
+            ++strip.count;
+            strip.end = strip.Wrap(strip.end + 1);
+            if (strip.peakCount < strip.count) {
+                ++strip.peakCount;
+            }
         }
     }
     int i = strip.first;
