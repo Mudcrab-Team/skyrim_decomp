@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned listing and merged equipment, form and actor units, including community and sibling names).
+// Source exposure: mixed (pinned listing; through unmapped/support/EquipManager6df300.h community, CrashLogger PDB and sibling names, as the label lines there record).
 // Code origin: from the listing, following the merged unit EquipManager6df300_6df300.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

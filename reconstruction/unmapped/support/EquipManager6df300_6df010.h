@@ -1,9 +1,9 @@
-// Source exposure: mixed (pinned listing and merged equipment, form and actor units, including community and sibling names).
+// Source exposure: mixed (pinned listing; through unmapped/support/EquipManager6df300.h community, CrashLogger PDB and sibling names, as the label lines there record).
 // Code origin: from the listing, following the merged unit EquipManager6df300_6df300.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlaySound, g_magicUnselectSound191e218, kAttackStateLimit: GUESS(low)
 // kAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); FormType::Ammo
-// a_name, actor, form, usedSlot, type, slot, both, flags, left, right: GUESS(low)
+// a_name, actor, form, usedSlot, type, slot, both, left, right: GUESS(low)
 // EquipManager6df300, Actor6df300, FindEquipType1d7310, RemoveSpell, RemoveShout, BGSEquipSlot, TESForm, Function38fa30, Function38fa40, Function38fa60, Function67e8d0, Function6c8830, Function6c9110, Function6d6d40, Function6d6e90, Function6eb260, Function778d60, RememberHandItem778cd0, Function6dd7b0, UpdateHands, g_player31df300, g_hands3230778, g_slotBeingReplaced_tls_0x680, kCanDualWield, kWeapon, attackState, drawState, raceFlags, race, currentProcess, parentSlots, flags, formType, restoreHands, Slot04, IsHandEquipSlot, ContainsSlot: from EquipManager6df300.h, labelled there
 #pragma once
 
