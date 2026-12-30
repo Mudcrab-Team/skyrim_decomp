@@ -21,7 +21,7 @@ inline bool SkyrimVM::ScriptUpdateCompare::operator()(const BSTSmartPointer<Scri
 
 // Moves the entry at aiIndex down the binary heap and returns where it ends up.
 template <class T, class Compare, class Allocator>
-std::uint32_t BSTBinaryHeap<T, Compare, Allocator>::MoveDown(std::uint32_t aiIndex) noexcept  // noexcept: the merged declaration of MoveDown in bsscript/SkyrimVM_9d7450.h has it, so this must repeat it
+std::uint32_t BSTBinaryHeap<T, Compare, Allocator>::MoveDown(std::uint32_t aiIndex) noexcept
 {
     if (aiIndex >= (array.QSize() >> 1)) {
         return aiIndex;
