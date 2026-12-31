@@ -109,7 +109,8 @@ class TestPrBotGhCache(unittest.TestCase):
             if '/timeline?' in path:
                 return []
             if path.endswith('/pulls/999999'):
-                return dict(body='Claim: #50', user={'login': 'alice'}, created_at='2026-12-25T00:00:00Z')
+                body = f'Claim: #50\n\n```text\n{pr_bot.batch_claims.MARKER} {build}\n0x1000\n```'
+                return dict(body=body, user={'login': 'alice'}, created_at='2026-12-25T00:00:00Z')
             block = '\n'.join([f'```text\n{pr_bot.batch_claims.MARKER} {build}', *claimed, '```'])
             return dict(number=50, title=f'claim: {build} x', state='open', body=block, user={'login': 'alice'},
                         created_at='2026-12-24T00:00:00Z', updated_at='2026-12-24T00:00:00Z')
