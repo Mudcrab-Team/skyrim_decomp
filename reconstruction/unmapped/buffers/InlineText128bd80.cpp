@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing); declarations of unmapped/support/FreeFunction_128c100.h, unmapped/support/FreeFunction_128bf80.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h, unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/buffers/CheckedCopy128e660.h and unmapped/buffers/InlineTextShared.h, labelled there.
-// Code origin: adapted from the merged InlineText13e00b0::Append and InlineText13e00b0::AppendText in unmapped/buffers/InlineText13e00b0.cpp; what differs, the functions it calls and a second report, is read from the pinned image listing.
+// Code origin: adapted from the merged InlineText13e00b0::Append and InlineText13e00b0::AppendText in unmapped/buffers/InlineText13e00b0.cpp; what differs, the functions it calls, a second report and the argument of the first, is read from the pinned image listing.
 // Adapted bodies: InlineText128bd80::Append and InlineText128bd80::AppendText, from the merged unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
