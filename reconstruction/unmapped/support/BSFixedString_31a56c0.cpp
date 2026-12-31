@@ -11,8 +11,7 @@
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1792af0 (unmapped/support/LocalizedText_1792af0).
 #include "BSFixedString_31a56c0.h"
 
-// Three global tables of pooled texts. Compared are their teardowns: each lets go of every text of its table, the last one
-// first, when the program ends.
+// Compared are the functions that destroy these tables of pooled texts when the program ends.
 BSFixedString g_texts31a56c0[11];  // compared: 0x1747880
 BSFixedString g_texts3203548[4];  // compared: 0x178e340
 BSFixedString g_texts33d3dd0[18];  // compared: 0x17c1190

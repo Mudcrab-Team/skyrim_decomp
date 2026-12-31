@@ -9,6 +9,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "StringLists_322ffc0.h"
 
-// The static object. Its teardown is the compared function: one function that destroys all three lists, the last member
-// first, with a call to 0x1c6510 for unk30 and two calls to 0x62bbc0 for secondPairs and firstPairs.
+// The static object; the compared function is its teardown, which destroys the lists last member first.
 StringLists_322ffc0 g_stringLists322ffc0;
