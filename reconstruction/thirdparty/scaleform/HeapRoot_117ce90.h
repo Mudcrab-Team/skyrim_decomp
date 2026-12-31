@@ -3,6 +3,9 @@
 // Adapted bodies: Scaleform::HeapPT::HeapRoot::DestroyArena, Locker::Locker and Locker::~Locker from the cited CC0 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_3_f4.cpp:507
 // Scaleform, LockSafe, Locker, SysAllocPaged, Bookkeeper, HeapRoot, DestroyArena, ArenaIsEmpty, Free, AllocBookkeeper, RootLock, pArenas, NumArenas, LockSafe::cs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_4_f4.cpp:7
+// FreeSysDirect, SysAllocPaged::Free, pSysAlloc, Granularity, Alignment, Footprint, ptr, size, align: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SysAllocPaged::Slot01 to SysAllocPaged::Slot04: GUESS(low); slots whose purpose is unknown
 // DestroyArenas, ReleaseArena: GUESS(low); written for 0x117cd70 from the pinned image listing
 // EnterCriticalSection, LeaveCriticalSection, _RTL_CRITICAL_SECTION and its members: Windows API names
 // SPDX-License-Identifier: CC0-1.0
@@ -39,7 +42,12 @@ public:
 class SysAllocPaged
 {
 public:
-    virtual ~SysAllocPaged();
+    virtual ~SysAllocPaged();                                               // 00
+    virtual void Slot01();                                                  // 01
+    virtual void Slot02();                                                  // 02
+    virtual void Slot03();                                                  // 03
+    virtual void Slot04();                                                  // 04
+    virtual bool Free(void* ptr, std::uint64_t size, std::uint64_t align);  // 05
 };
 namespace HeapPT
 {
@@ -73,12 +81,22 @@ public:
         pArenas[arena - 1] = nullptr;
         return true;
     }
-    unsigned char unknown00[0x230];
+    // Gives a block that came straight from the system back to it.
+    void FreeSysDirect(void* ptr, std::uint64_t size);  // compared: 0x117d0a0
+    unsigned char unknown00[0x140];
+    SysAllocPaged* pSysAlloc;        // 140
+    std::uint64_t unknown148;        // 148
+    std::uint64_t Granularity;       // 150
+    std::uint64_t Alignment;         // 158
+    std::uint64_t Footprint;         // 160
+    unsigned char unknown168[0xC8];  // 168
     Bookkeeper AllocBookkeeper;
     LockSafe RootLock;
     SysAllocPaged** pArenas;
     std::uint64_t NumArenas;
 };
+static_assert(offsetof(HeapRoot, pSysAlloc) == 0x140, "pSysAlloc offset");
+static_assert(offsetof(HeapRoot, Footprint) == 0x160, "Footprint offset");
 static_assert(offsetof(HeapRoot, RootLock) == 0x888, "RootLock offset");
 static_assert(offsetof(HeapRoot, pArenas) == 0x8B0, "pArenas offset");
 }

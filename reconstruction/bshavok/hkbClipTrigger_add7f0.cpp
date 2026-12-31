@@ -7,7 +7,7 @@
 // Adapted bodies: the compared body, from its twin 0xadd830 (bshavok/hkbClipTriggerArray_add830.cpp).
 #include "hkbClipTrigger_add7f0.h"
 
-// Runs the loaded-object constructor on an object in place.
+// Runs the loaded-object constructor, the call to 0xae7360, on an object in place. Placement new leaves a null pointer alone.
 void hkbClipTrigger_add7f0::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

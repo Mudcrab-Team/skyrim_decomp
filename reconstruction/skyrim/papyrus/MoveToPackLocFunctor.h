@@ -7,6 +7,8 @@
 // created, form, formID, loaded, ref: GUESS(low)
 #pragma once
 
+#include <cstddef>
+
 #include "DelayFunctor.h"
 
 extern const char g_text19956c0[];

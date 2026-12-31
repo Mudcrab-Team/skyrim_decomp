@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; class names of gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
-// FixedStr_543cd0, Entry_543cd0, ScrapAlloc_543cd0, ArrayBase_543cd0, ScrapArray_543cd0, Self_543cd0, Visitor_543cd0, Visit_544260, Function543cd0, Deallocate_ce11f0, data00, str00, unk08, heap00, data08, capacity10, size00, unk00, field08, target00, entries08, arg10, arg18, result20: GUESS(low)
+// FixedStr_543cd0, Entry_543cd0, ScrapAlloc_543cd0, ArrayBase_543cd0, ScrapArray_543cd0, Self_543cd0, Visitor_543cd0, Visit_544260, Function543cd0, Deallocate_ce11f0, data00, str00, unk08, heap00, data08, capacity10, size00, unk00, field08, target00, entries08, arg10, arg18, result20, a_source, a_visitor, a_graph: GUESS(low)
+// BSAnimationGraphManager, BShkbAnimationGraph, BSTSmartPointer, BSContainer, ForEachResult: from gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h and the headers it includes, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h"
 
 struct FixedStr_543cd0
 {
@@ -70,6 +73,8 @@ static_assert(offsetof(Self_543cd0, field08) == 0x8, "Self_543cd0::field08");
 
 struct Visitor_543cd0
 {
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph>& a_graph);  // callee: 0x544ab0
+
     std::uint64_t*     target00;
     ScrapArray_543cd0* entries08;
     void*              arg10;
@@ -81,6 +86,6 @@ static_assert(offsetof(Visitor_543cd0, arg10) == 0x10, "Visitor_543cd0::arg10");
 static_assert(offsetof(Visitor_543cd0, arg18) == 0x18, "Visitor_543cd0::arg18");
 static_assert(offsetof(Visitor_543cd0, result20) == 0x20, "Visitor_543cd0::result20");
 
-void Visit_544260(void* a_source, Visitor_543cd0* a_visitor);  // callee: 0x544260
+void Visit_544260(const BSAnimationGraphManager* a_source, Visitor_543cd0* a_visitor);  // callee: 0x544260
 
-bool Function543cd0(Self_543cd0* a_self, void* a_source, void* a_arg2, void* a_arg3);  // compared: 0x543cd0
+bool Function543cd0(Self_543cd0* a_self, const BSAnimationGraphManager* a_source, void* a_arg2, void* a_arg3);  // compared: 0x543cd0
