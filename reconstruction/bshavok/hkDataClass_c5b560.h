@@ -20,7 +20,7 @@ class hkDataClass
 public:
     std::int32_t getNumMembers() const;  // callee at 0xc5b530
 
-    // Fills one record of the array for every member of the class, the inherited ones too; a_infos must have the room.
+    // Fills one record of the array for every member that getNumMembers counts; a_infos must have the room.
     void getAllMemberInfo(hkArray<MemberInfo>& a_infos) const;
 
     hkDataClassImpl* impl;  // 00

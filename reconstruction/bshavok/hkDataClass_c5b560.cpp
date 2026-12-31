@@ -8,7 +8,7 @@
 // CI hash: 0xc5b560 ?getAllMemberInfo@hkDataClass@@QEBAXAEAU?$hkArray@UMemberInfo@@@@@Z
 #include "hkDataClass_c5b560.h"
 
-// Fills one record of the array for every member of the class, the inherited ones too; a_infos must have the room.
+// Fills one record of the array for every member that getNumMembers counts; a_infos must have the room.
 void hkDataClass::getAllMemberInfo(hkArray<MemberInfo>& a_infos) const
 {
     const std::int32_t count = getNumMembers();

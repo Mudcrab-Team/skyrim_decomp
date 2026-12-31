@@ -15,7 +15,7 @@ using PassTable1561d70 = BSTScatterTableBase<std::uint32_t, std::uint32_t>;
 
 template <> void PassTable1561d70::ReleaseEntries();
 // The primary template in the included header declares KillTable noexcept; this declaration has to repeat it (else error C2382).
-// noexcept: the target's exception data has a terminate state covering this call.
+// noexcept: The compared cleanup terminates if storage release unwinds (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 template <> void PassTable1561d70::KillTable() noexcept;
 
 // Called for every entry that goes; a unit in unmapped/leaves declares the function at this address without the two arguments.
