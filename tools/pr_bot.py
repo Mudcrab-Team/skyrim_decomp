@@ -7762,12 +7762,11 @@ class Bot:
                    and (self.tree / cpp).is_file()]
         if not missing or self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode:
             return []
-        with check_source_digest.source_digest_cache():
-            return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+        return [cpp for cpp in missing if not self.same_sources(head, cpp)]
 
     def same_sources(self, head, cpp):
         """True when every file the unit compiles from in the bot's tree has the same bytes at `head`."""
-        names = sorted(check_source_digest.include_closure(self.tree, cpp))
+        names = sorted(check_source_digest.fresh_closure(self.tree, cpp))
         listed = self.run(['git', 'ls-tree', '-r', '-z', head, '--', *names]).stdout.decode().split('\0')
         at_head = {name: meta.split()[2] for meta, name in (row.split('\t', 1) for row in listed if row)}
         here = self.run(['git', 'hash-object', '--no-filters', '--', *(str(self.tree / n) for n in names)]).stdout
