@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: two adapted bodies from merged units, see Adapted bodies; the rest written from the pinned image listing; names as labelled in the header
 // AIProcess, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, savedAcquireObject, essentialDownTimer, deathTime, trackedDamage, followTarget, lowProcessFlags, ignoringCombat, endAlarmOnActor, escortingPlayer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the data records of the merged definitions lack most members used here
-// AIPerkData, perkData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData, runOncePackage, deadDetectList, refListChairBed, furniturePathPoint, bleedoutAttacker, wardState, commandedActors, faceNodeSkinned, activeEffects, headHeightOffset, occupiedFurniture, commandingActor, furnitureIdle, lastIdlePlayed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // currentFurnitureSubgraphID, bleedoutRate, maximumWardPower, torchEvaluationTimer, alphaMult, scriptRefractPower, currentFurnitureMarkerID, pickPocketed, beenAttacked, doNoDamage, soulTrapped, preventCombat, isFleeing, hostileGuard, killQueued: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData, healthRegenDelay, staminaRegenDelay, magickaRegenDelay, lastExtDoorActivated, reanimateCaster, reanimateSpell, headTrackTarget, headTracked, headTrackTargetTimer, lastTarget, pathLookAtTarget, cachedActorHeight, bumpTimer, bumpedState, takeBackTimer, voiceSubtitle, knowledgeArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -314,8 +313,6 @@ public:
 };
 static_assert(offsetof(bhkCharacterController, pitchAngle) == 0x24C, "bhkCharacterController::pitchAngle offset");
 
-struct AIPerkData;
-
 // What the process keeps for actors that are at least near the player.
 struct MiddleHighProcessData
 {
@@ -348,7 +345,7 @@ struct MiddleHighProcessData
     void*                        unk248;  // 248
     std::uint8_t                 unk250[0x30];  // 250
     TESIdleForm*                 lastIdlePlayed;  // 280
-    AIPerkData*                  perkData;  // 288
+    std::uint8_t                 unk288[0x8];  // 288
     std::uint32_t                unk290;  // 290
     std::uint32_t                currentFurnitureSubgraphID;  // 294
     float                        unk298;  // 298
