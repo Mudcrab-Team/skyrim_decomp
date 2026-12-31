@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c7169b213777bf62143ca4200788580bed1a0a5548cfaf62a7f9490323e1ab24",
+        "object_sha256": "f6cf735fd849f828ca40f41e631bc1ddc4c05e6d5f593b4d298e22d79e6b32e2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/CubicSplineBasis_f77110_f77880.cpp",
@@ -39,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ca1cf0271021a1fad977abb8cdf8064f0becf284",
+    "base_sha": "7b64606e173bc9d1ee527d9cfe050a5f470637c5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "e67528ca5f813f718408ee3862747fae123251bc",
+    "head_sha": "be293b1854f9904be1724448f4bf572eeeb571b3",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52270014032,
+    "run_id": 52911097645,
     "rva": "0xf77880",
     "schema": 2,
-    "source_sha256": "2583585870aea74ffeefda290e2286b0136800c44ea70d7a5e1c76ee04905094",
+    "source_sha256": "beb2a963ca73877679a9d979c6a9185c27d790234cff87f82a62e59af32fcd99",
     "status": "pass",
     "symbols": [
       "?ComputeBasisWeights@CubicSplineBasis_f77110@@QEAAXMAEAH0@Z"
@@ -95,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ad994b688d5a7e9c43e22a5b9a9951247d95c2c1c5560e3cb0d48f7029f56a1f",
           "code_sections": 1,
-          "object_sha256": "c7169b213777bf62143ca4200788580bed1a0a5548cfaf62a7f9490323e1ab24"
+          "object_sha256": "f6cf735fd849f828ca40f41e631bc1ddc4c05e6d5f593b4d298e22d79e6b32e2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/CubicSplineBasis_f77110_f77880.cpp",
-          "source_revision": "2583585870aea74ffeefda290e2286b0136800c44ea70d7a5e1c76ee04905094"
+          "source_revision": "beb2a963ca73877679a9d979c6a9185c27d790234cff87f82a62e59af32fcd99"
         },
         "symbol_map_sha256": "aa0ae7357b559098eb12537e4f6d6e389f5d6f5c3e577d53dbc80f4bbe11d844",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/CubicSplineBasis_f77110_f77880.cpp",
-    "digest": "2583585870aea74ffeefda290e2286b0136800c44ea70d7a5e1c76ee04905094",
+    "digest": "beb2a963ca73877679a9d979c6a9185c27d790234cff87f82a62e59af32fcd99",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/CubicSplineBasis_f77110_f77880.cpp",

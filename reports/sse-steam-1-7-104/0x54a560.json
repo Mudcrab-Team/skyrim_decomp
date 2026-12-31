@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8e9f4ba688720e2397f37f3efbbce8ab28ec57a0ebb0268aaf31d8dc15fa1533",
+        "object_sha256": "0d9f84af8f58806a18ea9bd3cc4a298c57a2b52ef09b892a1bc129963d5a5488",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLockGuard_54a2a0.h",
+          "reconstruction/bscore/BSTArray_301750.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/ZeroOverheadHeap.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
           "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a2a0.h",
           "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.cpp",
           "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.h"
@@ -39,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52894404806,
     "rva": "0x54a560",
     "schema": 2,
-    "source_sha256": "f695083515ad1f8cd8221dee2bb39c1023a49d045e86b88f1044003619f710e3",
+    "source_sha256": "968d6da084db2e778515fecc3fd56c102bd5083713c4a2db088c5283640f465f",
     "status": "pass",
     "symbols": [
       "?Function54a560@BGSFootIkRaycastInterfaceDB@@QEAAXPEAVTESObjectREFR@@@Z"
@@ -95,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f995e8e6ebb367d27f5d1ab9733ff2156314a025c61049de3d340a6f7f7d48ab",
           "code_sections": 3,
-          "object_sha256": "8e9f4ba688720e2397f37f3efbbce8ab28ec57a0ebb0268aaf31d8dc15fa1533"
+          "object_sha256": "0d9f84af8f58806a18ea9bd3cc4a298c57a2b52ef09b892a1bc129963d5a5488"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.cpp",
-          "source_revision": "f695083515ad1f8cd8221dee2bb39c1023a49d045e86b88f1044003619f710e3"
+          "source_revision": "968d6da084db2e778515fecc3fd56c102bd5083713c4a2db088c5283640f465f"
         },
         "symbol_map_sha256": "07e5d1543f0dac18592171bd30b6ec0a73531a9c3db2adb150b9130002f09127",
         "target": {
@@ -197,11 +200,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.cpp",
-    "digest": "f695083515ad1f8cd8221dee2bb39c1023a49d045e86b88f1044003619f710e3",
+    "digest": "968d6da084db2e778515fecc3fd56c102bd5083713c4a2db088c5283640f465f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLockGuard_54a2a0.h",
+      "reconstruction/bscore/BSTArray_301750.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/ZeroOverheadHeap.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
       "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a2a0.h",
       "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.cpp",
       "reconstruction/skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560.h"

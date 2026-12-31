@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "87444ab0351dbd130491950ba9f1fd651e17d3f7aa92bd15cb7a6bb3375168db",
+        "object_sha256": "892b5a656a5464fcae0c59de247d5216bcca52c8193871f9169d7a8894a3e857",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -35,24 +35,26 @@
           "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.cpp",
           "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.h",
           "reconstruction/skyrim/ai/combat/CombatObject_80a0b0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "144cbb97281e389b55eeca3a01152930851f581b",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ad7e1fa15cfde78ce3d03105af1152e26da8cacc",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52275020552,
+    "run_id": 52876103914,
     "rva": "0x8ee510",
     "schema": 2,
-    "source_sha256": "4aa369eac7c655234fda5008854e39863bb37d3bc98300da981c87cd1e41c712",
+    "source_sha256": "eef9d33ceca61293cc506e14323293f15c4e4e688b658e435622b5def8e73c92",
     "status": "pass",
     "symbols": [
       "?LoadGame@CombatApproachTargetSpeedController@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -97,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "96df2f3292b327e3019fa491f0f75531589ababe9fb3bb7fff5d84c595053489",
           "code_sections": 1,
-          "object_sha256": "87444ab0351dbd130491950ba9f1fd651e17d3f7aa92bd15cb7a6bb3375168db"
+          "object_sha256": "892b5a656a5464fcae0c59de247d5216bcca52c8193871f9169d7a8894a3e857"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.cpp",
-          "source_revision": "4aa369eac7c655234fda5008854e39863bb37d3bc98300da981c87cd1e41c712"
+          "source_revision": "eef9d33ceca61293cc506e14323293f15c4e4e688b658e435622b5def8e73c92"
         },
         "symbol_map_sha256": "f045c97472db0e983b78c4105aead9292da9f02d14ab4e4e6b4493a442f5231c",
         "target": {
@@ -181,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.cpp",
-    "digest": "4aa369eac7c655234fda5008854e39863bb37d3bc98300da981c87cd1e41c712",
+    "digest": "eef9d33ceca61293cc506e14323293f15c4e4e688b658e435622b5def8e73c92",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -189,6 +191,8 @@
       "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.cpp",
       "reconstruction/skyrim/ai/combat/CombatApproachTargetSpeedController_8ee510.h",
       "reconstruction/skyrim/ai/combat/CombatObject_80a0b0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
     ]
   },

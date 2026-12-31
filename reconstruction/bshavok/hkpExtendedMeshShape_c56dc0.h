@@ -8,6 +8,8 @@
 // recalculateAabbExtents, SetWeldingType, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
 // hkTransform: declared and labelled in hkTransform_aa42b0.h
 // a_shapes, a_count, a_type, a_transform: GUESS(low)
+// addTrianglesSubpart, AddEmptyTrianglesSubpart, a_part, a_index: GUESS(low); CrashLogger names 0xc573e0 hkpExtendedMeshShape::Func13
+// CountDegenerate: GUESS(low); the name that the merged MeshShapeC589b0_c589b0.h gives the function
 #pragma once
 
 #include <cstddef>
@@ -35,6 +37,8 @@ public:
         {
             materialIndexBase = nullptr;
         }
+        // A loaded subpart already has its members.
+        explicit Subpart(hkFinishLoadedObjectFlag) {}
 
         std::int8_t   type;                       // 00
         std::int8_t   materialIndexStridingType;  // 01
@@ -58,6 +62,9 @@ public:
             transform.scale = hkVector4(1.0f, 1.0f, 1.0f, 1.0f);
         }
 
+        // A loaded subpart already has its members.
+        TrianglesSubpart(hkFinishLoadedObjectFlag a_flag) : Subpart(a_flag) {}
+
         std::int32_t  numTriangleShapes;       // 28
         const void*   vertexBase;              // 30
         std::int32_t  numVertices;             // 38
@@ -76,6 +83,7 @@ public:
     {
         // Default construction leaves the child shape array empty.
         ShapesSubpart() = default;
+        ShapesSubpart(hkFinishLoadedObjectFlag a_flag);  // callee at 0xc56c60
         ShapesSubpart(hkReferencedObject* const* a_shapes, int a_count, const hkTransform& a_transform);
         ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
         ~ShapesSubpart();  // callee at 0xc56d20
@@ -94,6 +102,12 @@ public:
 
     // Makes room for one welding entry per triangle, or for none when a_type is 6.
     void SetWeldingType(std::int32_t a_type);  // compared: 0xc57980
+
+    // Adds one set of triangles and widens the bounds by it.
+    void addTrianglesSubpart(const TrianglesSubpart& a_part);  // compared: 0xc573e0; slot 0D of the class table
+
+    TrianglesSubpart& AddEmptyTrianglesSubpart();                                       // callee at 0xc58850
+    std::int32_t      CountDegenerate(const TrianglesSubpart& a_part, int a_index) const;  // callee at 0xc589b0
 
     TrianglesSubpart          embeddedTrianglesSubpart;    // 30
     hkVector4                 aabbHalfExtents;             // D0

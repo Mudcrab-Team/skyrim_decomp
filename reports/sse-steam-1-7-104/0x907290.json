@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "336ad92e170bd3712134bda2466bc3862e307e54f54fa39dd07359e3f49aab40",
+        "object_sha256": "be7bf070890607f1f55f39fb5035b755f491008c9c719dd953bafd2326a09517",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSString_10d710.h",
           "reconstruction/gamebryo/nimain/NiMatrix3_1d6580.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
@@ -50,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "519b06de97a86da6b00f3fc40adc9e091ad5a8c9",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2a3c55fcbd807595e1d3cda615cf6a3c33126396",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52215542220,
+    "run_id": 52876103914,
     "rva": "0x907290",
     "schema": 2,
-    "source_sha256": "fed4b585b523f9ba33e979ac78275af24410f2aa014b38e226653125f0cbc80b",
+    "source_sha256": "f4ab02c8638878edd7744fc5e284a1437e99381c4a81617fe1eda11bab4f13bf",
     "status": "pass",
     "symbols": [
       "?OpenBookMenu@BookMenu_907290@@SAXAEBVBSString@@PEBVExtraDataList_907290@@PEAVTESObjectREFR_907290@@PEAVTESObjectBOOK_907290@@AEBVNiPoint3@@AEBUNiMatrix3@@M_N@Z"
@@ -113,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "04df0c3275969794ae6e6afe8bb3bcfbcb14b7271f28a636bd2fc66520f626ac",
           "code_sections": 4,
-          "object_sha256": "336ad92e170bd3712134bda2466bc3862e307e54f54fa39dd07359e3f49aab40"
+          "object_sha256": "be7bf070890607f1f55f39fb5035b755f491008c9c719dd953bafd2326a09517"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -212,7 +211,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/BookMenu_907290.cpp",
-          "source_revision": "fed4b585b523f9ba33e979ac78275af24410f2aa014b38e226653125f0cbc80b"
+          "source_revision": "f4ab02c8638878edd7744fc5e284a1437e99381c4a81617fe1eda11bab4f13bf"
         },
         "symbol_map_sha256": "e3b89aad3cdac6928a96f73a83fa6c1b9ad87d768e35b5d6a7b4ad7911d78e1f",
         "target": {
@@ -225,12 +224,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/BookMenu_907290.cpp",
-    "digest": "fed4b585b523f9ba33e979ac78275af24410f2aa014b38e226653125f0cbc80b",
+    "digest": "f4ab02c8638878edd7744fc5e284a1437e99381c4a81617fe1eda11bab4f13bf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSString_10d710.h",
       "reconstruction/gamebryo/nimain/NiMatrix3_1d6580.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",

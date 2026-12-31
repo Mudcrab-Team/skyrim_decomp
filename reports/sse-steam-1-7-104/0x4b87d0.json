@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e178ab9a0256ebdb1944a7a72237a56299887b92e8744b62d5a9e16b65852f2e",
+        "object_sha256": "33355b73dea5013f69465ef9f00cd5d82ba44e0d11b4561bffa54688ee43b22b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -55,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e6f04ff0f131460eccfdf8c0422b06b769c846e5",
+    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +66,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "37a4fa528df0403caf58679818eab52c78ce53cc",
+    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52273279185,
+    "run_id": 52925747793,
     "rva": "0x4b87d0",
     "schema": 2,
-    "source_sha256": "df2ed4f0924cbfa4fea3a638535ffb42c7f0f318a6c93ccbf91f0eb6c1702018",
+    "source_sha256": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d",
     "status": "pass",
     "symbols": [
       "?AddObjectWithVelocity@PhysicsWorldHandler@@UEAAXPEAVNiAVObject@@AEBVNiPoint3@@1@Z"
@@ -118,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "087bbe4502e3390ac13d76837f3e37e77fa35c55bd42d91fb6538cf67756b73e",
           "code_sections": 1,
-          "object_sha256": "e178ab9a0256ebdb1944a7a72237a56299887b92e8744b62d5a9e16b65852f2e"
+          "object_sha256": "33355b73dea5013f69465ef9f00cd5d82ba44e0d11b4561bffa54688ee43b22b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/PhysicsWorldHandler_4b87d0.cpp",
-          "source_revision": "df2ed4f0924cbfa4fea3a638535ffb42c7f0f318a6c93ccbf91f0eb6c1702018"
+          "source_revision": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d"
         },
         "symbol_map_sha256": "1df7810894532a992d94a422fd2096473a87ef9bda1abd9113b8b85d7a2b2ef4",
         "target": {
@@ -195,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/PhysicsWorldHandler_4b87d0.cpp",
-    "digest": "df2ed4f0924cbfa4fea3a638535ffb42c7f0f318a6c93ccbf91f0eb6c1702018",
+    "digest": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",

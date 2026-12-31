@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layout; sibling-build symbol names; a sibling body named below, found by the origin check after drafting; the pinned image listing and its RTTI; sibling sources through the included shared headers).
 // Code origin: original, from the pinned image listing and its virtual tables; declarations cut down from the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: bhkRigidBodyCinfo::operator delete, from TES_HEAP_REDEFINE_NEW in include/RE/M/MemoryManager.h of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 (similar body: CFilter::GetLayer, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // bhkRigidBody, bhkRigidBody::SetLinearVelocity, bhkRigidBody::SetAngularVelocity, bhkRigidBody::SetLinearImpulse, bhkRigidBody::SetAngularImpulse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, hkpMotion, hkpRigidBody: EXE_RTTI
@@ -29,6 +30,7 @@
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
+// bhkRigidBodyCinfo::operator delete(void*), a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and body from TES_HEAP_REDEFINE_NEW in include/RE/M/MemoryManager.h, which gives a class this form and the two placement forms together
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
 // ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
@@ -324,6 +326,8 @@ struct bhkRigidBodyCinfo : bhkEntityCinfo
     // The records are built in storage the caller has already taken from a heap.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     static void operator delete(void*, void*) {}  // out-of-line copy at 0x105c8a0
+    // The placement form hides the global operator, and a class with a virtual destructor needs the usual form. It gives the memory back to the engine heap.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
     HavokBodySettings rigidBody;  // 30
 };
@@ -410,6 +414,7 @@ class hkpMaxSizeMotion : public hkpMotion
 {
 public:
     hkpMaxSizeMotion() { savedMotion = nullptr; }
+    static void* operator new(std::size_t a_size);  // from the heap of the thread; a unit that makes one defines it
 };
 static_assert(sizeof(hkpMaxSizeMotion) == 0x140, "hkpMaxSizeMotion size");
 
@@ -447,7 +452,7 @@ static_assert(sizeof(SpuCollisionCallback) == 0x10, "SpuCollisionCallback size")
 
 class hkpEntityListener;
 
-// hkpEntity; its virtual functions beyond those of hkpWorldObject are not declared yet.
+// hkpEntity; only one of its own virtual functions is declared.
 class hkpEntity : public hkpWorldObject
 {
 public:
@@ -456,6 +461,8 @@ public:
     void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
 
     explicit hkpEntity(const hkpShape* a_shape);  // compared: 0xb4b7c0
+
+    virtual void DeallocateInternalArrays();  // 06
 
     hkpMaterial                         material;                              // 0D0
     std::uint32_t                       unkDC;                                 // 0DC
@@ -492,7 +499,11 @@ static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 class hkpRigidBody : public hkpEntity
 {
 public:
+    explicit hkpRigidBody(const HavokBodySettings& a_cinfo);  // callee at 0xb4c880
+    static void* operator new(std::size_t a_size);  // from the heap of the thread; a unit that makes one defines it
+
     hkMotionState* GetMotionState() override;
+    virtual hkpRigidBody* Clone() const;  // 07, compared: 0xb4d810
     void SetMass(float a_mass);                                                                        // callee at 0xb4cdd0
     void GetCinfo(HavokBodySettings& a_cinfoOut);                                                      // callee at 0xb4cbd0
     hkpMotion* GetStoredMotion();                                                                      // callee at 0xb4d460, the stored dynamic motion or null
@@ -904,7 +915,7 @@ public:
 
     void Unk_2E(bhkCinfo* a_cinfo) override;         // 2E, not compared: 0x10572a0
     std::uint32_t Unk_2D(NiStream& a_stream) override;  // 2D, compared: 0x10575c0
-    void Unk_2B(bool a_free) override;              // 2B, not compared: 0x1058180
+    void Unk_2B(bool a_free) override;              // 2B, compared: 0x1058180
     bool MoveToWorld(bhkWorld* a_world) override;   // 29, compared: 0x10583d0
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");

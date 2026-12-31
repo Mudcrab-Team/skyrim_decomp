@@ -26,9 +26,18 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "74f2044457e2ddcca65335b71efe333a5aa86bec8922a3f580a1af4e8363bc85",
+        "object_sha256": "28c25df28fd4c3f88efeaee85d8c1bad628513d39b4e4c10841162537367a5b7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/GameFunctions_367430.cpp",
           "reconstruction/unmapped/support/GameFunctions_367430.h"
         ]
@@ -36,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "23abf6bcfdc629127bbcc3a33ad7d9d3ed7bc11c",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -47,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "defdce67fa374777ba261f2ee66e065e1382b537",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52201881699,
+    "run_id": 52897243518,
     "rva": "0x367430",
     "schema": 2,
-    "source_sha256": "3c46e27dd91de0175f9661a7467bb57d2b0911011a19a7eb305911bc1298a135",
+    "source_sha256": "d486ae33e8d89f5be4734ee6e3bed81c07e361684b602f5eebc720d6d49b2650",
     "status": "pass",
     "symbols": [
       "?GetReplacedItemType@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -97,9 +106,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "0a38248d3a20afcc417eaf9786af00f23407d9449ff3e50b89cf4a73769d8319",
+          "code_section_sha256": "5cd530bc33b830792963a13e3bb99a4268aaa57af7d770c10a45bb753d11173e",
           "code_sections": 1,
-          "object_sha256": "74f2044457e2ddcca65335b71efe333a5aa86bec8922a3f580a1af4e8363bc85"
+          "object_sha256": "28c25df28fd4c3f88efeaee85d8c1bad628513d39b4e4c10841162537367a5b7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +172,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/GameFunctions_367430.cpp",
-          "source_revision": "3c46e27dd91de0175f9661a7467bb57d2b0911011a19a7eb305911bc1298a135"
+          "source_revision": "d486ae33e8d89f5be4734ee6e3bed81c07e361684b602f5eebc720d6d49b2650"
         },
-        "symbol_map_sha256": "29da4be11f164bfdb4adde19a923150189ce595772aaea80c14b66c08edd3fa8",
+        "symbol_map_sha256": "2cf5c4b9c8d8b43ea76618479ba11e838b114cecb72b8366970783c068c2a198",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,17 +185,26 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/GameFunctions_367430.cpp",
-    "digest": "3c46e27dd91de0175f9661a7467bb57d2b0911011a19a7eb305911bc1298a135",
+    "digest": "d486ae33e8d89f5be4734ee6e3bed81c07e361684b602f5eebc720d6d49b2650",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/GameFunctions_367430.cpp",
       "reconstruction/unmapped/support/GameFunctions_367430.h"
     ]
   },
   "submitter": "donereater",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/29da4be11f164bfdb4adde19a923150189ce595772aaea80c14b66c08edd3fa8.json",
-    "sha256": "29da4be11f164bfdb4adde19a923150189ce595772aaea80c14b66c08edd3fa8"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2cf5c4b9c8d8b43ea76618479ba11e838b114cecb72b8366970783c068c2a198.json",
+    "sha256": "2cf5c4b9c8d8b43ea76618479ba11e838b114cecb72b8366970783c068c2a198"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

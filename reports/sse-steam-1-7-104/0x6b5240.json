@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "05ea67d7f6c3d82882b8afa07aa986c99914766326d2509aeef53c12e324c350",
+        "object_sha256": "aa69f6f3c5dcd54aadc97ef2816af01ba2e4251c8abc11ef7444589ffb203160",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsmain/Setting450e00.h",
           "reconstruction/bsscript/Actor_6ad970.h",
@@ -62,18 +64,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a8616cea1aaadcabd8ed200690711c4963fce238",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3d068453f09dd56dd3f8bb45a133108313ab7497",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -86,10 +88,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52318014156,
+    "run_id": 52885960046,
     "rva": "0x6b5240",
     "schema": 2,
-    "source_sha256": "279f05f244f305c9084a18d9597937f3a9105c1982016920fafa56b281205c7e",
+    "source_sha256": "58cf16d8f446580ef036b36597d9b2b7c51365715e09c8864e18c9ab41aaed2b",
     "status": "pass",
     "symbols": [
       "?Function6b5240@Character@@QEAAXXZ"
@@ -118,14 +120,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a61739e90c2c7604a15205368b9a0ee3893c7a0bd43813821cefa93f8ba79568",
           "code_sections": 6,
-          "object_sha256": "05ea67d7f6c3d82882b8afa07aa986c99914766326d2509aeef53c12e324c350"
+          "object_sha256": "aa69f6f3c5dcd54aadc97ef2816af01ba2e4251c8abc11ef7444589ffb203160"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -222,7 +224,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Character_6b5240.cpp",
-          "source_revision": "279f05f244f305c9084a18d9597937f3a9105c1982016920fafa56b281205c7e"
+          "source_revision": "58cf16d8f446580ef036b36597d9b2b7c51365715e09c8864e18c9ab41aaed2b"
         },
         "symbol_map_sha256": "6d0a90c89a6231b5bb7bb361d42a35236ecff245bc52c1b87f3a6a7b08689037",
         "target": {
@@ -235,13 +237,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Character_6b5240.cpp",
-    "digest": "279f05f244f305c9084a18d9597937f3a9105c1982016920fafa56b281205c7e",
+    "digest": "58cf16d8f446580ef036b36597d9b2b7c51365715e09c8864e18c9ab41aaed2b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsmain/Setting450e00.h",
       "reconstruction/bsscript/Actor_6ad970.h",

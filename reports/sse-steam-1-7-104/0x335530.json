@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "dfed7fbfce08f987c49b87a1b83c94e20c9372486372e88f52c9f62fb235f768",
+        "object_sha256": "65ad74838f3639b6c1ed67c22992026302d5af1d8a8598e5d898bac53d25bdfd",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsscript/Script_330e90.h",
           "reconstruction/bsscript/Script_335530.cpp",
           "reconstruction/bsscript/Script_335530.h",
@@ -43,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bc154079653c50ee324806f4da5bb8adfbb4c67b",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6406ef92b051f4e654eb3cc0131dc4058c6451d7",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52183074491,
+    "run_id": 52876103914,
     "rva": "0x335530",
     "schema": 2,
-    "source_sha256": "65d667efcc7681b5c436b47e84616a02174ec196c44e11b3a028f47eeeb8b195",
+    "source_sha256": "e14e265db03c0ea63e49802f7b53d5eaab52dd77df4a26e9bd9306db399baf45",
     "status": "pass",
     "symbols": [
       "?GetCrimeConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
@@ -106,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "dc51f835865244997bda6e2f076ca15f974d11a94fa0e15b68a1f86edbbff155",
           "code_sections": 1,
-          "object_sha256": "dfed7fbfce08f987c49b87a1b83c94e20c9372486372e88f52c9f62fb235f768"
+          "object_sha256": "65ad74838f3639b6c1ed67c22992026302d5af1d8a8598e5d898bac53d25bdfd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/Script_335530.cpp",
-          "source_revision": "65d667efcc7681b5c436b47e84616a02174ec196c44e11b3a028f47eeeb8b195"
+          "source_revision": "e14e265db03c0ea63e49802f7b53d5eaab52dd77df4a26e9bd9306db399baf45"
         },
         "symbol_map_sha256": "e0a48541d732dd5519da482fa15f4fb71689a12adfdf30e756e174ca36f748b9",
         "target": {
@@ -184,10 +183,9 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/Script_335530.cpp",
-    "digest": "65d667efcc7681b5c436b47e84616a02174ec196c44e11b3a028f47eeeb8b195",
+    "digest": "e14e265db03c0ea63e49802f7b53d5eaab52dd77df4a26e9bd9306db399baf45",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsscript/Script_330e90.h",
       "reconstruction/bsscript/Script_335530.cpp",
       "reconstruction/bsscript/Script_335530.h",

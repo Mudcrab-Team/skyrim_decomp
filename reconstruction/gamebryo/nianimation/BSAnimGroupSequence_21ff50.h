@@ -10,7 +10,12 @@
 // NiExtraData, NiTextKeyExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the members are left out
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiAVObject, NiCloningProcess and NiPointer: from the included shared headers, labelled there
+// SequenceSource, Functionf55750, a_source, a_index, a_out: GUESS(low); as in the merged gamebryo/nianimation/NiControllerManager_f4ff80.h
+// SequenceSource::Function220120, a_copy, a_size: GUESS(low); placeholder names
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 // Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
+// NiControllerSequence::Activate, NiControllerSequence::kInactive, a_easeInTime, a_partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_priority, a_startOver, a_weight: GUESS(low); the parameters of NiControllerSequence::Activate, other names in the community header
 #pragma once
 
 #include <cstddef>
@@ -19,6 +24,7 @@
 #include "../nimain/NiAVObject_193770.h"
 #include "../nimain/NiCloningProcess_21ff50.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/refs/BSPointerHandle_2e7400.h"
 
 class NiControllerManager;
@@ -41,9 +47,14 @@ public:
     struct InterpArrayItem;
     struct IDTag;
 
+    static constexpr std::uint32_t kInactive = 0;  // the value of state while the sequence does not play
+
     NiControllerSequence(const BSFixedString& a_name, std::uint32_t a_slots, std::uint32_t a_growBy);  // callee at 0xf55200
     ~NiControllerSequence() override;  // 00
     virtual bool Deactivate(float a_easeOutTime, bool a_transition);  // 25
+
+    bool Activate(std::uint8_t a_priority, bool a_startOver, float a_weight, float a_easeInTime,
+                  NiControllerSequence* a_partnerSequence, bool a_transition);  // callee at 0xf57d50
 
     void Functionf59170(NiControllerSequence* a_dest, NiCloningProcess& a_cloning);  // callee at 0xf59170, declared only; guess: copies the members
 
@@ -91,6 +102,9 @@ static_assert(sizeof(NiControllerSequence) == 0xB8, "NiControllerSequence size")
 class BSAnimGroupSequence : public NiControllerSequence
 {
 public:
+    // The engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     BSAnimGroupSequence(NiRefObject* a_group, NiControllerSequence* a_source);  // compared: 0x21ff50
     ~BSAnimGroupSequence() override;  // 00
     bool Deactivate(float a_easeOutTime, bool a_transition) override;  // 25
@@ -98,3 +112,15 @@ public:
     NiPointer<NiRefObject> animGroup;  // B8
 };
 static_assert(sizeof(BSAnimGroupSequence) == 0xC0, "BSAnimGroupSequence size");
+
+class SequenceSource;
+
+// guess: reads a sequence by its index out of a source.
+void Functionf55750(SequenceSource* a_source, std::uint32_t a_index, NiPointer<NiControllerSequence>* a_out);  // callee at 0xf55750, declared only
+
+// What sequences are read from. The merged NiControllerManager_f4ff80.h passes it on in the same way; its members are unknown.
+class SequenceSource
+{
+public:
+    void Function220120(std::uint32_t a_index, NiPointer<NiControllerSequence>& a_copy);  // compared: 0x220120
+};

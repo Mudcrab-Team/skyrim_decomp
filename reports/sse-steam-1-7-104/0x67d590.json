@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,35 +26,39 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8befe6368ff5800b20e2b49bd38f3258dfdc7f8cabf240c89488b65078d497e5",
+        "object_sha256": "1f47e526e934e87b84af81161b1d0a1b30acf59bf12c3633d63db012c777226a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bsmain/Setting_965d00.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
           "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
           "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
           "reconstruction/skyrim_shared/actors/ActorState_785fe0.h",
           "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
           "reconstruction/skyrim_shared/actors/Actor_67d590.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "c18f31353960209c0a16fbeb86efa17340e1efbf",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "bef208408ee4ecdca32c0b7f199bd6b948734951",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +71,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52310120261,
+    "run_id": 52876103914,
     "rva": "0x67d590",
     "schema": 2,
-    "source_sha256": "c0cb5ae76639bbf49fcc080c6691aa2dccfcfe694759e76baa6e8a5d1c02525d",
+    "source_sha256": "2333a0f6f1294306b43174a4d08b058eaa507d116ba0f0524bbadb93243ab842",
     "status": "pass",
     "symbols": [
       "?UpdateAnimation@Actor@@UEAAXM@Z"
@@ -99,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b9d0d329383281cefc80224daf80eb6a6b6d1af9ac61064ab6a20d9af5bf4b7d",
           "code_sections": 1,
-          "object_sha256": "8befe6368ff5800b20e2b49bd38f3258dfdc7f8cabf240c89488b65078d497e5"
+          "object_sha256": "1f47e526e934e87b84af81161b1d0a1b30acf59bf12c3633d63db012c777226a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
-          "source_revision": "c0cb5ae76639bbf49fcc080c6691aa2dccfcfe694759e76baa6e8a5d1c02525d"
+          "source_revision": "2333a0f6f1294306b43174a4d08b058eaa507d116ba0f0524bbadb93243ab842"
         },
         "symbol_map_sha256": "c9d926ac243fda363adf08d23df1f3ce07a6b6103385b452ea4dae63ece1d71e",
         "target": {
@@ -182,17 +186,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
-    "digest": "c0cb5ae76639bbf49fcc080c6691aa2dccfcfe694759e76baa6e8a5d1c02525d",
+    "digest": "2333a0f6f1294306b43174a4d08b058eaa507d116ba0f0524bbadb93243ab842",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bsmain/Setting_965d00.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
       "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
       "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
       "reconstruction/skyrim_shared/actors/ActorState_785fe0.h",
       "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
       "reconstruction/skyrim_shared/actors/Actor_67d590.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h"
     ]
   },

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "39694787d8188e6779a8205106dd4917b8a5aee66bc7c4b444478c5064f753d3",
+        "object_sha256": "2fdd31ff4726fbbe3174cf2b3c81c33d69ab4548158173a07f5a5956f6c5abd0",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BGSEquipSlot.cpp",
           "reconstruction/skyrim_shared/forms/BGSEquipSlot.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -39,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52876103914,
     "rva": "0x38f490",
     "schema": 2,
-    "source_sha256": "4c4401259646a754e4e0672a405b2a46082db2e6923db1cd818fee4cff25af8b",
+    "source_sha256": "ea53dd7ccd208af825450903247d962556fa58bd7bc962b0a9a0959c579f5c17",
     "status": "pass",
     "symbols": [
       "?ClearData@BGSEquipSlot@@UEAAXXZ"
@@ -95,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "fab20f26f8b5f32be7e633ef4036b7bf95f825c8fd55e3e3f96f8e2fac76bf9d",
+          "code_section_sha256": "cb69742448fab0e4159c4b24d69b5315193d424a683da321dd4205cc1cd448fe",
           "code_sections": 2,
-          "object_sha256": "39694787d8188e6779a8205106dd4917b8a5aee66bc7c4b444478c5064f753d3"
+          "object_sha256": "2fdd31ff4726fbbe3174cf2b3c81c33d69ab4548158173a07f5a5956f6c5abd0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,9 +178,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSEquipSlot.cpp",
-          "source_revision": "4c4401259646a754e4e0672a405b2a46082db2e6923db1cd818fee4cff25af8b"
+          "source_revision": "ea53dd7ccd208af825450903247d962556fa58bd7bc962b0a9a0959c579f5c17"
         },
-        "symbol_map_sha256": "60b4d5241840c546e63b21f5ea10ada1884245dd9bb081fb97f23e54faae233a",
+        "symbol_map_sha256": "a2375604e1adc31d37aea126b6ca21c6c81cff947f54e9c4fcb021149fd5dc40",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -192,10 +191,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSEquipSlot.cpp",
-    "digest": "4c4401259646a754e4e0672a405b2a46082db2e6923db1cd818fee4cff25af8b",
+    "digest": "ea53dd7ccd208af825450903247d962556fa58bd7bc962b0a9a0959c579f5c17",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BGSEquipSlot.cpp",
       "reconstruction/skyrim_shared/forms/BGSEquipSlot.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -204,8 +202,8 @@
   },
   "submitter": "donereater",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/60b4d5241840c546e63b21f5ea10ada1884245dd9bb081fb97f23e54faae233a.json",
-    "sha256": "60b4d5241840c546e63b21f5ea10ada1884245dd9bb081fb97f23e54faae233a"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a2375604e1adc31d37aea126b6ca21c6c81cff947f54e9c4fcb021149fd5dc40.json",
+    "sha256": "a2375604e1adc31d37aea126b6ca21c6c81cff947f54e9c4fcb021149fd5dc40"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

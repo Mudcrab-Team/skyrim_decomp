@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SetReference, MakeOwner, SetSize, SetSub, SetAdd, SetMul, SetSizeUninitialized, IsOk, NumQuads, kOwnsData, data, size, flags, AllocateElements, FreeElements: GUESS(low); offsets and sizes are from the listing
+// SetReference, MakeOwner, SetSize, SetSub, SetAdd, SetMul, SetSizeUninitialized, SetSizeAndClear, SetZero, IsOk, IsApproxEqual, a_other, a_tolerance, NumQuads, kOwnsData, data, size, flags, AllocateElements, FreeElements: GUESS(low); offsets and sizes are from the listing
 // hkVectorN: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -23,8 +23,13 @@ public:
     void SetAdd(const hkVectorN& a_first, const hkVectorN& a_second);
     void SetMul(const hkVector4& a_factor, const hkVectorN& a_in);
 
+    void SetSizeAndClear(std::int32_t a_size);
+
     void   SetSizeUninitialized(std::int32_t a_size);  // callee at 0xc46c50
+    void   SetZero();                                  // callee at 0xc46540, compared in a unit of its own
     hkBool IsOk() const;                               // callee at 0xc465c0
+
+    hkBool IsApproxEqual(const hkVectorN& a_other, float a_tolerance) const;  // compared: 0xc46210
 
     static constexpr std::int32_t kOwnsData = static_cast<std::int32_t>(0x80000000);
 

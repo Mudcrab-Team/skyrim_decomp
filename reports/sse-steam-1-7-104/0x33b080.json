@@ -26,19 +26,33 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c1772bdb27866f760cdc0bb62b337f26c76c4921526d44a5cae03f2f53eba97c",
+        "object_sha256": "fa3128532fc38fe98d48ecbcbd5012dc3040e2f47e0659e92a510d7e72c5ad8a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
           "reconstruction/skyrim_shared/conditions/Script.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/FreeFunction_33b080.cpp",
-          "reconstruction/unmapped/support/FreeFunction_33b080.h"
+          "reconstruction/unmapped/support/FreeFunction_33b080.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "bc154079653c50ee324806f4da5bb8adfbb4c67b",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +63,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6406ef92b051f4e654eb3cc0131dc4058c6451d7",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52183074491,
+    "run_id": 52909523950,
     "rva": "0x33b080",
     "schema": 2,
-    "source_sha256": "2483c2060fe2b0207c04368867ca744d39849b47407e012a084918704becf636",
+    "source_sha256": "cb843db61cf547ea5c201c79ce6a6f69bb0739a07d8a301b547f5c094142b955",
     "status": "pass",
     "symbols": [
       "?IsFurnitureAnimType@@YA_NPEAVTESObjectREFR@@_JPEAXPEAN@Z"
@@ -81,9 +95,16 @@
     "unit": "reconstruction/unmapped/support/FreeFunction_33b080.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "Whocares66-Dev (AI-assisted local reconstruction; exact self-review subagent model ID is stated in the self-review comment)",
   "function_id": "sse-steam-1-7-104-0x33b080",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "whocares66-dev"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -101,7 +122,7 @@
         "candidate": {
           "code_section_sha256": "5be11c0e6101f7d6dea029b384cf4113ec9bb8053a85e1e37ff5a6ca25cceabb",
           "code_sections": 1,
-          "object_sha256": "c1772bdb27866f760cdc0bb62b337f26c76c4921526d44a5cae03f2f53eba97c"
+          "object_sha256": "fa3128532fc38fe98d48ecbcbd5012dc3040e2f47e0659e92a510d7e72c5ad8a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_33b080.cpp",
-          "source_revision": "2483c2060fe2b0207c04368867ca744d39849b47407e012a084918704becf636"
+          "source_revision": "cb843db61cf547ea5c201c79ce6a6f69bb0739a07d8a301b547f5c094142b955"
         },
         "symbol_map_sha256": "55a148a024727c109a827533a3744140d1ebc58666163d3eb98c5bc09fc429b7",
         "target": {
@@ -178,16 +199,30 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_33b080.cpp",
-    "digest": "2483c2060fe2b0207c04368867ca744d39849b47407e012a084918704becf636",
+    "digest": "cb843db61cf547ea5c201c79ce6a6f69bb0739a07d8a301b547f5c094142b955",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
       "reconstruction/skyrim_shared/conditions/Script.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/FreeFunction_33b080.cpp",
-      "reconstruction/unmapped/support/FreeFunction_33b080.h"
+      "reconstruction/unmapped/support/FreeFunction_33b080.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "whocares66-dev",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/55a148a024727c109a827533a3744140d1ebc58666163d3eb98c5bc09fc429b7.json",
     "sha256": "55a148a024727c109a827533a3744140d1ebc58666163d3eb98c5bc09fc429b7"

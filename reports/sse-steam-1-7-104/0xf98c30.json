@@ -28,12 +28,13 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fd6432a37c30df1baae62b3b087fefb2abf076b4bb7b7c162cce75cb7b4798eb",
+        "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
@@ -43,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52887583463,
     "rva": "0xf98c30",
     "schema": 2,
-    "source_sha256": "415721cf88ef7e12ad723b224685f66b992ec62b30f5cedfe73a203d1164b4ed",
+    "source_sha256": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
     "status": "pass",
     "symbols": [
       "?CreateClone@NiParticleSystem@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -106,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "b0b6282baa4735c700a90f1294be0294d756bf45089feb7e0fbafdad3f0d8db6",
           "code_sections": 3,
-          "object_sha256": "fd6432a37c30df1baae62b3b087fefb2abf076b4bb7b7c162cce75cb7b4798eb"
+          "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-          "source_revision": "415721cf88ef7e12ad723b224685f66b992ec62b30f5cedfe73a203d1164b4ed"
+          "source_revision": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295"
         },
         "symbol_map_sha256": "d0159ffd95add7c1aa2d25f2afb23fe252cbf6c7ff5dfa143d13d600fa235664",
         "target": {
@@ -204,12 +205,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-    "digest": "415721cf88ef7e12ad723b224685f66b992ec62b30f5cedfe73a203d1164b4ed",
+    "digest": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",

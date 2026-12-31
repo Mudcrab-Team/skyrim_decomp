@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d58c7f58240382b10c5bef082f4df6aab2566d568cc5c7101eb7a224bed240d2",
+        "object_sha256": "5ad7986111ec7330f7f4bc37927cbb5abb453c0f9c2353f9e17d82d53b3aa4b2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/sky/Clouds_40d030.cpp",
           "reconstruction/skyrim_shared/sky/Clouds_40d030.h"
         ]
@@ -36,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3a2261a1509d78635658ce8b4b0ee9eacdf4ebd8",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "87c7643532e07ea967b641d255a32624c7660874",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52311260902,
+    "run_id": 52876103914,
     "rva": "0x40d030",
     "schema": 2,
-    "source_sha256": "88bb51c12bb11e78de7e10123f2eee2b8dacb98c96c8e8031319774a3159d521",
+    "source_sha256": "f014b1146cd02bb0ebde4ed71e21e08af5bf0aeea6ce2b2303a9b929c4ebe1ae",
     "status": "pass",
     "symbols": [
       "?QueueTextures@Clouds@@QEAAXPEAVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z"
@@ -92,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e8bfa88c56ddeeaecd616c4561d85fa94fb1a42cfd843ee8b63b7345d0e637a2",
           "code_sections": 3,
-          "object_sha256": "d58c7f58240382b10c5bef082f4df6aab2566d568cc5c7101eb7a224bed240d2"
+          "object_sha256": "5ad7986111ec7330f7f4bc37927cbb5abb453c0f9c2353f9e17d82d53b3aa4b2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Clouds_40d030.cpp",
-          "source_revision": "88bb51c12bb11e78de7e10123f2eee2b8dacb98c96c8e8031319774a3159d521"
+          "source_revision": "f014b1146cd02bb0ebde4ed71e21e08af5bf0aeea6ce2b2303a9b929c4ebe1ae"
         },
         "symbol_map_sha256": "cbe07d92eb9145a8685e3f3c41ba7ddde28ac011de764717c470bd8f07127b3e",
         "target": {
@@ -195,9 +197,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Clouds_40d030.cpp",
-    "digest": "88bb51c12bb11e78de7e10123f2eee2b8dacb98c96c8e8031319774a3159d521",
+    "digest": "f014b1146cd02bb0ebde4ed71e21e08af5bf0aeea6ce2b2303a9b929c4ebe1ae",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/sky/Clouds_40d030.cpp",
       "reconstruction/skyrim_shared/sky/Clouds_40d030.h"
     ]

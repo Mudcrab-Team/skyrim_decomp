@@ -26,9 +26,15 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "46e473ce6ee6e483cd6411a059987b982e2cf1528dc8149f0896c4b2587b01c5",
+        "object_sha256": "14c14cc133bc3894fe664cb115fdc5f5cad499cbb1b50ba6aeac95746c23cf01",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/Actor.h",
+          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.cpp",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.h",
@@ -38,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bc154079653c50ee324806f4da5bb8adfbb4c67b",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6406ef92b051f4e654eb3cc0131dc4058c6451d7",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52183074491,
+    "run_id": 52894241581,
     "rva": "0x330320",
     "schema": 2,
-    "source_sha256": "ce918a183e151790d837c7f36bb7147d111aaec2d545c7ee9cd8e3719df5daa5",
+    "source_sha256": "0f4aaef2d33406a5cb601d58d7dd4b1761d552deae4c5a52a1c72c2251b222ba",
     "status": "pass",
     "symbols": [
       "?GetWithinDistance@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
@@ -101,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "a166d07e9dd4efc4f3693a830a90070df6cd99b11265c3ead41e68afff6946d3",
           "code_sections": 1,
-          "object_sha256": "46e473ce6ee6e483cd6411a059987b982e2cf1528dc8149f0896c4b2587b01c5"
+          "object_sha256": "14c14cc133bc3894fe664cb115fdc5f5cad499cbb1b50ba6aeac95746c23cf01"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.cpp",
-          "source_revision": "ce918a183e151790d837c7f36bb7147d111aaec2d545c7ee9cd8e3719df5daa5"
+          "source_revision": "0f4aaef2d33406a5cb601d58d7dd4b1761d552deae4c5a52a1c72c2251b222ba"
         },
         "symbol_map_sha256": "d857999917ece48543003933d653536d4f8a043dd1fc4c805a9e4bd0b1f8be1f",
         "target": {
@@ -178,9 +184,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.cpp",
-    "digest": "ce918a183e151790d837c7f36bb7147d111aaec2d545c7ee9cd8e3719df5daa5",
+    "digest": "0f4aaef2d33406a5cb601d58d7dd4b1761d552deae4c5a52a1c72c2251b222ba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/Actor.h",
+      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.cpp",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_330320.h",

@@ -26,19 +26,33 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "85be64704fa8f67731d2d231945ddc295bb63fd50a6d6dd75c4c57ec6b69eaa7",
+        "object_sha256": "1427047c41dd1374ecae48faa85b7740f1bc7b6335db023d245e5c0774d418f4",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.cpp",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.h",
-          "reconstruction/skyrim_shared/conditions/Script.h"
+          "reconstruction/skyrim_shared/conditions/Script.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "bc154079653c50ee324806f4da5bb8adfbb4c67b",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +63,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6406ef92b051f4e654eb3cc0131dc4058c6451d7",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52183074491,
+    "run_id": 52909523950,
     "rva": "0x33b110",
     "schema": 2,
-    "source_sha256": "ebd39c76c8b0835effa869a14b309d7b1de865bbbc8da155222e4e7c6b87c7a2",
+    "source_sha256": "1aa279794c41d491116e3b40460564cdb9426a5535d5d52ccdb27ffa47a91035",
     "status": "pass",
     "symbols": [
       "?IsFurnitureEntryType@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
@@ -101,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "a89af614d37bb031243d35375d2eae6fa5082da162b6c3ed9c7fc5a8f1212236",
           "code_sections": 1,
-          "object_sha256": "85be64704fa8f67731d2d231945ddc295bb63fd50a6d6dd75c4c57ec6b69eaa7"
+          "object_sha256": "1427047c41dd1374ecae48faa85b7740f1bc7b6335db023d245e5c0774d418f4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.cpp",
-          "source_revision": "ebd39c76c8b0835effa869a14b309d7b1de865bbbc8da155222e4e7c6b87c7a2"
+          "source_revision": "1aa279794c41d491116e3b40460564cdb9426a5535d5d52ccdb27ffa47a91035"
         },
         "symbol_map_sha256": "53205e95f3acb47767fb926520aa288f413b6ded868a2e280ee4486f1fa59ecf",
         "target": {
@@ -178,13 +192,27 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.cpp",
-    "digest": "ebd39c76c8b0835effa869a14b309d7b1de865bbbc8da155222e4e7c6b87c7a2",
+    "digest": "1aa279794c41d491116e3b40460564cdb9426a5535d5d52ccdb27ffa47a91035",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.cpp",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_33b110.h",
-      "reconstruction/skyrim_shared/conditions/Script.h"
+      "reconstruction/skyrim_shared/conditions/Script.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -10,10 +10,14 @@
 // SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // SyncQueueObj::Slot01: GUESS(low); named by address or slot, purpose unknown
 // SyncQueueArray, ObjectRefHandleArray, DetachTempEffect789510, g_garbageCollector219e5d0, kProcessListsMemory, PushActorHandle78bb20, g_movedActors3246580, g_freeActors324a590, g_calendar21a05d0, g_operationsMeter31e7768, kActorJobList, g_jobName192d548, g_jobName192d578, g_jobName192d5a8, g_tickScale20ccad4, IsDueForUpdate, g_actorJobs3245528, g_activeHalf3245504, g_closeActorCounts3245508, MuzzleFlashList, g_modelLoader219e5e8, g_object3223e18, g_tempChangeLock3245558, g_actor324ea20, g_processLists219e570, g_taskQueue3242650, g_object21a3df8, g_nextEffectID20b2ea0, SaveTempEffectList78bf40, ReadHandle, ~BSScrapArrayAllocator, ForEachActor: GUESS(low)
-// TEMP_EFFECT_TYPE, TEMP_EFFECT_TYPE::kRefDefault, TEMP_EFFECT_TYPE::kMagicSummon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TEMP_EFFECT_TYPE, TEMP_EFFECT_TYPE::kParticle, TEMP_EFFECT_TYPE::kRefDefault, TEMP_EFFECT_TYPE::kMagicSummon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect, BSTempEffect::Detach, BSTempEffect::Update, BSTempEffect::GetManagerHandlesSaveLoad, BSTempEffect::GetClearWhenCellIsUnloaded, BSTempEffect::GetType, BSTempEffect::FinishLoadGame, BSTempEffect::IsInterfaceEffect, BSTempEffect::GetStackable, BSTempEffect::GetStackableMatch, BSTempEffect::Push, BSTempEffect::Pop, BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BSTempEffect::unk14, BSTempEffect::unk2C, BSTempEffect::Unk002 to BSTempEffect::Unk031: GUESS(low); purpose unknown
 // BSTempEffect::GetCell, BSTempEffect::IsReferenceEffect: GUESS(low)
+// BSTempEffectParticle, BSTempEffectParticle::particleObject, BSTempEffectParticle::spawnNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// BSTempEffectParticle::unk38: GUESS(low); not used here
+// BSTempEffectArray::RemoveRange, BSTempEffectArray::IteratorAt, BSTempEffectArray::RemoveAt, BSTempEffectArray::RemoveToGarbage: GUESS(low); after the merged bscore/NiPointerArray_202aa0.h and what they do
+// ProcessLists::Function784cc0, a_node: GUESS(low); the function is named by address, as in the merged Actor_698fd0.h
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BSTempEffectArray, BSTempEffectArray::Find, BSTempEffectArray::Add, BSTempEffectArray::Clear, BSTempEffectArray::Free, BSTempEffectArray::RemoveIf, BSTempEffectArray::RemoveUnorderedAt, BSTempEffectArray::ForEach: GUESS(low)
 // LockFreeRing2048, LockFreeRing2048::Pop, LockFreeRing2048::Push: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the free functions LockFreeRing2048Push and LockFreeRing2048Pop; the merged header bscore/LockFreeRing_78bc10.h has the ring as a template
@@ -55,6 +59,7 @@
 // ProcessLists::StopCombatAndAlarmOnActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessLists::MoveFollowersOnToPlayer, ProcessLists::GetAlarmRunningOnPlayer, ProcessLists::GetActorRefInHigh, ProcessLists::UpdateFollowerTempList, ProcessLists::GetActorTargetinganObject, ProcessLists::IsActorTargetingREFinPackage, ProcessLists::NullOutActorsPackage, ProcessLists::ChangeProcessLevel, ProcessLists::AddActorToTempChangeList, ProcessLists::SaveTempEffects, ProcessLists::LoadGame, ProcessLists::Revert, ProcessLists::AddActorToInitPackageLocationsQueue, ProcessLists::LowMovementMessages, ProcessLists::CalculateAliveActorList, ProcessLists::StopCombatandAlarmonPlayerTeammates, ProcessLists::FindOwnerSellsObject, ProcessLists::SpawnReferenceMuzzleFlash, ProcessLists::UpdateReferenceMuzzleFlashes, ProcessLists::RemoveReferenceMuzzleFlash, ProcessLists::AlertActorsToDoorOpen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ProcessLists::Function77cd80, ProcessLists::Function77df10, ProcessLists::Function781460, ProcessLists::Function785670, ProcessLists::Function7b8550, ProcessLists::Function781620, ProcessLists::Function782b50, ProcessLists::Function782fa0: GUESS(low); named by address or slot, purpose unknown
+// ProcessLists::ForgetReference: GUESS(low); from what the function does
 // ProcessLists::RemoveReference: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ProcessLists::AddTempEffect, ProcessLists::PopStackableEffects, ProcessLists::IsInInitAnimPositionQueue, ProcessLists::EndStackableEffect, ProcessLists::PushStackableEffects: GUESS(low)
 // ProcessLists::UpdateLowActorBatch, ProcessLists::UpdateNonHighActors, ProcessLists::UpdateHighActors: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -114,6 +119,7 @@ class NiAVObject;
 
 enum class TEMP_EFFECT_TYPE : std::int32_t
 {
+    kParticle = 4,
     kRefDefault = 8,
     kMagicSummon = 11
 };
@@ -194,6 +200,17 @@ public:
 };
 static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 
+// An effect that shows particles, for example on a node of a model. Partial view.
+class BSTempEffectParticle : public BSTempEffect
+{
+public:
+    NiPointer<NiAVObject> particleObject;  // 30
+    std::uint8_t          unk38[0x50];     // 38
+    NiPointer<NiAVObject> spawnNode;       // 88
+};
+static_assert(offsetof(BSTempEffectParticle, particleObject) == 0x30, "BSTempEffectParticle::particleObject offset");
+static_assert(offsetof(BSTempEffectParticle, spawnNode) == 0x88, "BSTempEffectParticle::spawnNode offset");
+
 ForEachResult DetachTempEffect789510(BSTempEffect* a_effect);                          // callee at 0x789510
 
 // Deletes objects later, when nothing uses them any more.
@@ -256,6 +273,28 @@ public:
             return End();
         }
         return Iterator(QItems() + index);
+    }
+
+    void RemoveRange(std::uint32_t a_index, std::uint32_t a_count);  // callee at 0x203b80
+
+    // The place of an index; null in an empty array.
+    Iterator IteratorAt(std::uint32_t a_index) { return Iterator(QSize() == 0 ? nullptr : QItems() + a_index); }
+
+    // Removes one effect, keeps the order of the others and returns the place of the effect that followed it.
+    Iterator RemoveAt(Iterator a_position)
+    {
+        const std::uint32_t index = IndexOf(a_position);
+        RemoveRange(index, 1);
+        return IteratorAt(index);
+    }
+
+    // The same for an effect that the garbage collector shall delete; it is held until the collector has it.
+    Iterator RemoveToGarbage(Iterator a_position, BSTempEffect* const& a_effect)
+    {
+        const NiPointer<BSTempEffect> held(a_effect);
+        const Iterator                next = RemoveAt(a_position);
+        g_garbageCollector219e5d0->Add(a_effect);
+        return next;
     }
 
     // Calls a function for each effect until it asks to stop.
@@ -548,6 +587,7 @@ class ProcessLists
 {
 public:
     void        MoveFollowersOnToPlayer();       // compared: 0x781b40
+    void        ForgetReference(TESObjectREFR* a_ref);  // compared: 0x780240
     bool        GetAlarmRunningOnPlayer();       // compared: 0x7811d0
     ActorHandle GetActorRefInHigh(TESNPC* a_npc);  // compared: 0x77fb90
     void        UpdateFollowerTempList();        // compared: 0x77b2a0
@@ -586,6 +626,7 @@ public:
     void        RemoveReferenceMuzzleFlash(TESObjectREFR* a_shooter);  // compared: 0x784960
     void        UpdateHighActors(float a_delta, bool a_arg2, JobList* a_jobs);  // compared: 0x783130
 
+    void        Function784cc0(NiAVObject* a_node);  // compared: 0x784cc0
     void        AlertActorsToDoorOpen(TESObjectREFR* a_door);  // compared: 0x786780
 
     bool IsInInitAnimPositionQueue(ActorHandle a_actor) const { return initAnimPositionQueue.Find(a_actor) != ActorHandleArray::kNoIndex; }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the symbol map tesv-2013-map; names in merged units of this repository; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, ProcessFollowOneHour_High, ProcessFollowOneHour_MiddleHigh, ProcessAmbushWait_High, ProcessDialogueActivate_MiddleHigh, LoadCharController, ProcessWander_High, ProcessTravel, SetupPathFinding, SetupNewPackage, CheckforNewPackage, ClearCurrentPackage, SetTargetForPackage, AddToProcedureIndexRunning, CurrentPackage, hTarget, pMiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -28,9 +28,14 @@
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
 // TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim/ai/Actor.h
-// ToActor, aiDelta: GUESS(low); names chosen here
+// ToActor, aiDelta, GetRunOncePackage: GUESS(low); names chosen here
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e50090.cpp:37 resembles TESPackage::IsWaiting (found by the origin check; CC0-1.0)
+// BSPathfindingTemporary::~BSPathfindingTemporary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorState, Actor::actorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::DoSetMoveMode: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::ProcessFollow_MiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
+// hkVector4: from bshavok/hkVector4_b06940.h; BSSimpleList: from bscore/BSSimpleList_183090.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // BSPathfindingTemporary: the class also stands in the merged skyrim/ai/AIProcess_7197d0.h, whose text it follows
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26, for BGSStoryEventManager::AddEvent (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BGSStoryEventManager.h:26, for BGSStoryEventManager::AddEvent (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
@@ -43,16 +48,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_d_f4.cpp:32 resembles BSPathfindingTemporary::BSPathfindingTemporary (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 resembles TESPackage::GetPackType (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// AIProcess::ProcessAcquire_MiddleHigh, AIProcess::ProcessAccompany_High, ObjectList, pObjectReference, pCurrentProcess, ePROCEDURE_TYPE, GetCurrentDestinationCoordinate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PROCESS_TYPE, PROCESS_TYPE_MIDDLE_HIGH, PTYPE_FIND, PTYPE_ESCORT: GUESS(low); the process levels and package types have these meanings in merged units
+// GetInitialTargetCount, GetProcedureIndexRunning, GetDesiredProcessLevel, DoGetMoveMode: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetCurrentProcessType: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/Actor.h
+// SetProcedureIndexRunning, SetTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetEscortValue, Function2e8440, a_index, value: GUESS(low); as in the merged units of these addresses
+// GetCurrentDestinationCell, GetCurrentDestinationWorldSpace, Function72f420, Function731f20, Function732930, SkipAcquireStep, EndAccompany, abActivate, abUnknown, arTarget, aiCount, apPackage: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSSimpleList_183090.h"
 #include "bshavok/hkVector4_b06940.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
+class AIProcess;
 class Actor;
 class BGSLocation;
 class BSPathingAvoidNodeArray;
@@ -257,12 +271,14 @@ public:
     BGSLocation* GetCurrentLocation() const;                                                                      // external: 0x2f3b70
     TESWorldSpace* GetWorldspace() const;                                                                         // external: 0x2f3e00
     float GetDistanceBetweenSquared(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const;  // external: 0x2f41e0
+    bool Function2e8440(std::uint32_t value);                                                             // external: 0x2e8440
     float GetDistanceSqFromPoint(const NiPoint3& arPoint) const;                                                  // external: 0x2f40e0
 
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 
-    std::uint64_t unk30[3];      // 30
+    std::uint64_t unk30[2];      // 30
+    TESForm* pObjectReference;   // 40
     float Angle[3];              // 48
     NiPoint3 Location;           // 54
     TESObjectCELL* pParentCell;  // 60
@@ -282,6 +298,30 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_SITTING = 3,
     SIT_SLEEP_SLEEPING = 7
 };
+
+// How closely the game follows an actor.
+enum PROCESS_TYPE
+{
+    PROCESS_TYPE_MIDDLE_HIGH = 1
+};
+
+// How an actor moves, sits and sleeps.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    // Changes nMoveMode.
+    bool DoSetMoveMode(std::uint16_t a_mode);  // external: 0x6e1490
+    std::uint16_t DoGetMoveMode() const;       // external: 0x6e14f0
+
+    std::uint32_t nMoveMode : 14;  // 08
+    std::uint32_t nSitSleepState : 4;
+    std::uint32_t unk08_18 : 14;
+    std::uint32_t unk0C_0 : 2;     // 0C
+    std::uint32_t bAmbushing : 1;
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
 // Somebody who acts on their own.
 class Actor : public TESObjectREFR
@@ -363,19 +403,21 @@ public:
     bool SetPathfindingGoal(const NiPoint3& aGoalLocation, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace, float afTargetRadius,
         BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a57e0
 
+    std::int32_t GetCurrentProcessType() const;                       // external: 0x675520
+    PROCESS_TYPE GetDesiredProcessLevel() const;                      // external: 0x688e40
+
     void SetChaseBip(bool abChase);                                   // external: 0x68f290
 
-    SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(nSitSleepState); }
-    void SetAmbushing(bool abAmbushing) { bAmbushing = abAmbushing; }
+    SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(actorState.nSitSleepState); }
+    void SetAmbushing(bool abAmbushing) { actorState.bAmbushing = abAmbushing; }
 
-    std::uint64_t unk68[12];       // 68
-    std::uint32_t nMoveMode : 14;  // C8
-    std::uint32_t nSitSleepState : 4;
-    std::uint32_t unkC8_18 : 14;
-    std::uint32_t unkCC_0 : 2;     // CC
-    std::uint32_t bAmbushing : 1;
+    std::uint64_t unk68[11];   // 68
+    ActorState    actorState;  // C0
+    std::uint64_t unkD0[5];    // D0
+    AIProcess*    pCurrentProcess;  // F8
 };
-static_assert(sizeof(Actor) == 0xD0, "the part of Actor that is declared here");
+static_assert(offsetof(Actor, pCurrentProcess) == 0xF8, "Actor::pCurrentProcess offset");
+static_assert(sizeof(Actor) == 0x100, "the part of Actor that is declared here");
 
 inline Actor* TESForm::IsActor()
 {
@@ -397,7 +439,7 @@ public:
 
     bool BlocksSleepInterrupt() const { return bBlocksSleepInterrupt; }
 
-    std::uint8_t unkD0[0xB18];   // 0D0
+    std::uint8_t unk100[0xAE8];  // 100
     std::uint8_t unkBE8_0 : 1;   // BE8
     std::uint8_t bBlocksSleepInterrupt : 1;
 };
@@ -412,7 +454,9 @@ public:
 // The kinds of packages that the code tells apart.
 enum PTYPE
 {
+    PTYPE_FIND = 0x00,
     PTYPE_FOLLOW = 0x01,
+    PTYPE_ESCORT = 0x02,
     PTYPE_IN_GAME_DIALOGUE = 0x1C
 };
 
@@ -434,6 +478,9 @@ public:
     TESWorldSpace* GetSecondLocationWorld(Actor* apActor);                    // external: 0x49a7e0
     bool IsTargetAtSecondLocation(Actor* apActor, float afRadius);            // external: 0x49c240
 
+    std::int32_t GetInitialTargetCount();                                     // external: 0x49c430
+    std::int32_t GetEscortValue() const;                                      // external: 0x49cf90
+
     PTYPE GetPackType() const { return static_cast<PTYPE>(cPackType); }
     bool IsWaiting() const { return (iPackFlags >> 16) & 1; }
     bool UsesCover() const { return bUsesCover; }
@@ -445,8 +492,11 @@ public:
     std::uint8_t unk2B[0xD];      // 2B
     PackageLocation* pPackLoc;    // 38
     PackageTarget* pPackTarg;     // 40
+    std::uint8_t unk48[0x90];     // 48
+    std::int32_t ePROCEDURE_TYPE; // D8
 };
 static_assert(offsetof(TESPackage, pPackLoc) == 0x38, "TESPackage::pPackLoc offset");
+static_assert(offsetof(TESPackage, ePROCEDURE_TYPE) == 0xD8, "TESPackage::ePROCEDURE_TYPE offset");
 
 // The package of an actor that talks to another one.
 class DialoguePackage : public TESPackage
@@ -454,7 +504,7 @@ class DialoguePackage : public TESPackage
 public:
     BSPointerHandle<Actor> GetActorStartedConversation() const;  // external: 0x7b9430
 
-    std::uint8_t unk48[0xAC];  // 48
+    std::uint8_t unkE0[0x14];  // E0
     float fEventWaitTimer;     // F4
 };
 static_assert(offsetof(DialoguePackage, fEventWaitTimer) == 0xF4, "DialoguePackage::fEventWaitTimer offset");
@@ -679,10 +729,23 @@ public:
     TESPackage* GetPackageThatIsRunning();                                           // external: 0x6e9a80
     bool SetTargetForPackage(Actor* apActor);                                        // external: 0x7200b0
     void AddToProcedureIndexRunning(Actor* apActor, std::int32_t aiDelta);  // external: 0x6e9b70
+    std::int32_t GetProcedureIndexRunning() const;                                   // external: 0x6e9ab0
+    void SetProcedureIndexRunning(std::int32_t a_index);                             // external: 0x6e9ae0
+    NiPoint3 GetCurrentDestinationCoordinate(Actor* apActor, bool abUnknown);        // external: 0x6e8920
+    TESObjectCELL* GetCurrentDestinationCell(Actor* apActor);                        // external: 0x6e8e30
+    TESWorldSpace* GetCurrentDestinationWorldSpace(Actor* apActor);                  // external: 0x6e9020
+    // Takes the handle of any reference, as the merged ActorProcess_6e9330.h does.
+    void SetTarget(Actor* apActor, const BSPointerHandle<TESObjectREFR>& arTarget);  // external: 0x6e9750
+    void Function72f420(Actor* apActor, bool abActivate);                            // external: 0x72f420
+    void Function731f20(Actor* apActor);                                             // external: 0x731f20
+    bool Function732930(Actor* apActor, std::int32_t aiCount);                       // external: 0x732930
     void ClearCurrentPackage(Actor& arActor);                                        // external: 0x6e99e0
     bool CheckforNewPackage(Actor* apActor, bool abFlag);                            // external: 0x6e8240
     void SetupNewPackage();                                                          // external: 0x6f3ef0
     void ProcessTravel(Actor* apActor, bool abFirst, bool abSecond, std::int32_t aiProcedureIndex, bool abLast);  // external: 0x6e9fd0
+
+    // The package that a process runs once before its others; a process below the middle high level has none.
+    TESPackage* GetRunOncePackage() const { return pMiddleHigh ? pMiddleHigh->RunOncePackage.pPackage : nullptr; }
 
     // Follows the target of the package while the actor is processed at the high level; the result is always false.
     bool ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex);  // compared: 0x709000
@@ -691,12 +754,20 @@ public:
     void LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer);  // compared: 0x728ae0
 
 private:
+    // Walks after the target of the package like ProcessFollowOneHour_MiddleHigh, in the given move mode.
+    void ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, std::int32_t aiMoveMode);  // compared: 0x72d040
     // Waits at the second place of the package, in cover where there is some, until somebody to attack comes by.
     void ProcessAmbushWait_High(Actor* apActor);  // compared: 0x711cc0
     // Walks after the target of the package once it has moved far enough; true when no path could be asked for.
     bool ProcessFollowOneHour_MiddleHigh(Actor* apActor, bool abInterateIndex);  // compared: 0x72d370
     // Brings an actor to the partner of its dialogue; the result is always true.
     bool ProcessDialogueActivate_MiddleHigh(Actor* apActor);  // compared: 0x732710
+    // Has an actor pick up, steal or take what its package wants, one object after the other.
+    void ProcessAcquire_MiddleHigh(Actor* apActor);  // compared: 0x72fa90
+    // Has an actor walk along with the target of the package, which is on its way to a place of its own.
+    void ProcessAccompany_High(Actor* apActor);  // compared: 0x717eb0
+    void EndAccompany(Actor* apActor);            // defined in AIProcess_717eb0.cpp
+    void SkipAcquireStep(Actor* apActor, const TESPackage* apPackage);  // defined in AIProcess_72fa90.cpp
     void ProcessWander_High(Actor* apActor, const NiPoint3* apCenter, float afRadius);  // external: 0x718dd0
     bool SetupPathFinding(Actor* apActor, const NiPoint3& arLocation, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace);  // external: 0x6eb870
 
@@ -704,7 +775,9 @@ private:
     MiddleHighProcessData* pMiddleHigh;      // 008
     HighProcessData* pHigh;                  // 010
     ActorPackage CurrentPackage;             // 018
-    std::uint64_t unk040[8];                 // 040
+    std::uint64_t unk040[4];                 // 040
+    BSSimpleList<ObjectstoAcquire*> ObjectList;  // 060
+    std::uint64_t unk070[2];                 // 070
     ObjectstoAcquire* pAcquireObject;        // 080
     std::uint8_t unk088[0x8C];               // 088
     BSPointerHandle<TESObjectREFR> hTarget;  // 114

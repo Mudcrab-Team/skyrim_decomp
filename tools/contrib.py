@@ -37,6 +37,7 @@ Haiku- or Luna-class models) or `full` (full card and cookbook, for Sonnet-class
 changes what counts as a match. `python3 tools/profiles.py` prints a rough cost line for each.
 """
 import argparse
+import contextlib
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
@@ -61,6 +62,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import flow_state
 import gh_reads
 import rest_fallback
 import rva_headers
@@ -322,15 +324,20 @@ def config_path(ctx):
     return ctx.private / 'config.json'
 
 
+def read_config(path):
+    # Windows can refuse an open that lands during another process's replacement.
+    return json.loads(flow_state.retry_shared(path.read_text))
+
+
 def load_config(ctx):
     try:
-        return json.loads(config_path(ctx).read_text())
+        return read_config(config_path(ctx))
     except (OSError, ValueError):
         pass
     # A worktree with a .local of its own but no config reads the main checkout's.
     for base in main_local_fallback(ctx):
         try:
-            return json.loads((base / 'contrib' / 'config.json').read_text())
+            return read_config(base / 'contrib' / 'config.json')
         except (OSError, ValueError):
             continue
     return {}
@@ -345,11 +352,14 @@ def main_local_fallback(ctx):
 
 
 def save_config(ctx, **changes):
-    cfg = load_config(ctx)
-    cfg.update(changes)
-    config_path(ctx).parent.mkdir(parents=True, exist_ok=True)
-    config_path(ctx).write_text(json.dumps(cfg, indent=2, sort_keys=True) + '\n')
-    return cfg
+    # Concurrent starts can share a config. Serialize the entire update and keep
+    # the previous complete JSON visible to readers until the replacement is ready.
+    path = config_path(ctx)
+    with flow_state.state_lock(path.parent):
+        cfg = load_config(ctx)
+        cfg.update(changes)
+        flow_state.atomic_write(path, (json.dumps(cfg, indent=2, sort_keys=True) + '\n').encode())
+        return cfg
 
 
 def sha256_file(path):
@@ -435,20 +445,38 @@ def function_table_rows(ctx, only=None):
     return claimable.load_table(path, only)
 
 
-def resolve_function(ctx, data, rva):
+def resolve_function(ctx, data, rva, *, missing_action=None):
     """The inventory entry, else an entry for a published function the inventory does not hold, else None.
 
     A published function is claimable without bulk mapping: record.py adds its entry when it is accepted.
+    Commands that require a result supply the next action to report if the lookup fails.
     """
     import claimable
     fn = find_function(data, rva)
     if fn is not None:
         return fn
     sizes = claimable.published_sizes(ctx.repo)
+    table = None
+    if rva in sizes:
+        table = function_table_rows(ctx, {rva})
+        fn = claimable.resolve_many(ctx.repo, data['target_build_id'], [rva], table, sizes=sizes).get(rva)
+    if fn is None and missing_action is not None:
+        raise Stop(USAGE, unresolved_function_message(rva, sizes, table), missing_action)
+    return fn
+
+
+def unresolved_function_message(rva, sizes, table):
+    """Explain a refusal using the same table and published bounds as the lookup."""
+    import claimable
     if rva not in sizes:
-        return None
-    return claimable.resolve_many(ctx.repo, data['target_build_id'], [rva],
-                                  function_table_rows(ctx, {rva}), sizes=sizes).get(rva)
+        return f'0x{rva:x} is not in data/progress.json or the published target-hash list'
+    row = (table or {}).get(rva)
+    prefix = f'0x{rva:x} has a published target hash, but the local function table '
+    if not row:
+        return prefix + 'has no entry for it'
+    if row.get('kind') not in claimable.ON_DEMAND_KINDS:
+        return prefix + 'lists an ineligible function kind'
+    return prefix + 'lists a different size'
 
 
 def community_label(name_source):
@@ -1216,11 +1244,26 @@ class GitHub:
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
         self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
+        self.limits = gh_reads.TIMEOUTS
+
+    @contextlib.contextmanager
+    def one_short_try(self):
+        """For advisory reads: a timeout here must not turn gh off for the command that follows."""
+        self.limits = gh_reads.TIMEOUTS[:1]
+        try:
+            yield
+        finally:
+            self.limits = gh_reads.TIMEOUTS
+            if self.rest.timed_out:
+                self._gh = self.rest.timed_out = None
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
-                                timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds),
+                self.limits)
+        except subprocess.TimeoutExpired:
+            raise rest_fallback.TimedOut(gh_reads.timed_out(self.limits) + '); retry later') from None
         except (OSError, subprocess.SubprocessError):
             raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
@@ -1230,7 +1273,9 @@ class GitHub:
                 exe = self.ctx.which('gh')
                 ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
-                if not ok:
+                if self.rest.timed_out:
+                    self.ctx.say(f'GitHub: {self.rest.timed_out}; the claim checks use the small anonymous quota.')
+                elif not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
@@ -1270,8 +1315,7 @@ class GitHub:
     # Timeline reads are independent calls of about a second each; this many run at once.
     TIMELINE_WORKERS = 8
     # A saved timeline result is reused while the issue's listed update time is unchanged and the result is
-    # younger than this. Comments and edits move the listed time; the one thing that does not is activity on a
-    # linked pull request, which only matters against the 24 h claim lapse.
+    # younger than this. Comments (where takeovers are written) and edits move the listed time.
     TIMELINE_REUSE_SECONDS = 3600
     TIMELINE_FIELDS = ('updated_at', 'claim_takeovers', 'claim_base_updated_at', 'claim_renewals')
 
@@ -1468,6 +1512,16 @@ class GitHub:
         q = urllib.parse.urlencode({'template': 'claim.yml', 'title': title, 'body': body})
         return f'https://github.com/{self.repo}/issues/new?{q}'
 
+    def graphql(self, query):
+        gh = self.gh()
+        if not gh:
+            raise Offline('gh is not signed in')
+        proc = self.ctx.run([gh, 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True,
+                            encoding='utf-8')
+        if proc.returncode:
+            raise Offline(proc.stderr.strip()[:200])
+        return json.loads(proc.stdout)['data']
+
     def comment(self, number, body):
         gh = self.gh()
         if gh:
@@ -1503,11 +1557,7 @@ def claim_state(items, me, now=None):
         if it.get('pull_request'):
             fresh.append(it)
             continue
-        try:
-            updated = datetime.fromisoformat(str(it.get('updated_at')).replace('Z', '+00:00'))
-        except ValueError:
-            updated = now
-        (stale if now - updated >= batch_claims.CLAIM_LAPSE else fresh).append(it)
+        (fresh if batch_claims.live(it, now) else stale).append(it)
     return mine, fresh, stale
 
 
@@ -2215,6 +2265,11 @@ SECOND_TOOLCHAINS = {
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
                         licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
+    # `bot=False`: no authorization lets a PR bot accept this licence for its owner (docs/authorizations.md).
+    '19.11.25548': dict(alias='vs2017-15.4', recipe='reconstruction/recipes/msvc-19.11.25548-o2.json',
+                        what='the Visual Studio 2017 15.4 compiler (pad library ranges)',
+                        licence='https://go.microsoft.com/fwlink/?LinkId=831113', flag='--accept-vs2017-license',
+                        installer='vs2017_toolset.py', bot=False),
 }
 
 
@@ -2263,6 +2318,8 @@ def install_second_toolchain(ctx, toolset, accept):
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
     sdk = info['installer'] == 'vs2005_sdk.py'
     unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if info['installer'] == 'vs2017_toolset.py':
+        unpacker = package = 'git'
     if not ctx.windows and not ctx.which(unpacker):
         raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
                    f'install {package} (brew install {package}, or apt install {package}) and rerun')
@@ -2275,8 +2332,8 @@ def install_second_toolchain(ctx, toolset, accept):
            '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
-            'about 1.5 GB on disk)')
+    size = '' if unpacker == 'git' else f' (about {11 if sdk else 16} MB read, about 1.5 GB on disk)'
+    ctx.say(f'reading the compiler packages from Microsoft into {dest}{size}')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
@@ -2421,7 +2478,7 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1), `vs2005` and `vs2017-15.4`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
@@ -2672,17 +2729,18 @@ def claim_selection(ctx, args, data):
         if ranges:
             raise Stop(USAGE, 'the range has no unmatched functions, so there is nothing to claim', f'{ctx.cli} next')
         raise Stop(USAGE, 'select RVAs, --class, --list or --range')
+    sizes, table = {}, None
     if missing := addresses - by_rva.keys():
         sizes = claimable.published_sizes(ctx.repo)
         if offered := missing.intersection(sizes):
-            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered,
-                                                function_table_rows(ctx, set(offered)), sizes=sizes))
+            table = function_table_rows(ctx, offered)
+            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered, table, sizes=sizes))
     ordered = sorted(addresses)
     functions = []
     for address in ordered:
         fn = by_rva.get(address)
         if fn is None:
-            raise Stop(USAGE, f'0x{address:x} is not in data/progress.json or the published target-hash list')
+            raise Stop(USAGE, unresolved_function_message(address, sizes, table))
         if fn['status'] == 'matched':
             raise Stop(USAGE, f'0x{address:x} is already matched', f'{ctx.cli} next')
         functions.append(fn)
@@ -2766,9 +2824,9 @@ def claim_trim(ctx, args):
     if outside:
         raise Stop(USAGE, f'#{number} does not hold ' + spell(outside),
                    f'keep only RVAs the claim lists: gh issue view {number}')
-    # The rewritten body is a fresh claim: it renews the issue even if it had lapsed. So it may keep only
-    # what is still yours, as `claim` would grant it: nothing taken over on this issue's timeline, and
-    # nothing another fresh claim or open pull request names.
+    # Rewriting the body does not renew the claim. It may keep only what is still yours, as `claim` would
+    # grant it: nothing taken over on this issue's timeline, and nothing another fresh claim or open pull
+    # request names.
     if keep:
         try:
             rest_fallback.again(lambda: batch_claims.activity(gh.api, gh.repo, raw))
@@ -2858,6 +2916,70 @@ def claim_trim(ctx, args):
                 'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
 
 
+def check_own_claims(ctx, gh, me, public, build, entries, addresses, skip=False):
+    """From `claims.RULES_FROM`, apply your own claims to a new one: what an open claim of yours already lists is
+    left out, what a claim of yours closed within the cooldown listed is refused (left out with `skip`), and so is
+    going past the account limit."""
+    if not batch_claims.rules_on():
+        return entries, addresses
+    import claimable
+    since = (datetime.now(timezone.utc) - batch_claims.CLAIM_LAPSE
+             - batch_claims.RECLAIM_COOLDOWN).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    def listed(query):
+        rows = []
+        for page in range(1, 101):
+            batch = gh.api(f'repos/{gh.repo}/issues?{query}&creator={me}&per_page=100&page={page}')
+            rows += [batch_claims.history_item(r) for r in batch if 'pull_request' not in r]
+            if len(batch) < 100:
+                return rows
+        return rows
+    try:
+        opened = [it for it in listed('state=open') if it['title'].startswith('claim:')
+                  and it['build_id'] in (None, build)]
+        closed = [it for it in listed(f'state=closed&since={since}') if it['title'].startswith('claim:')]
+    except (Offline, RuntimeError, TypeError, ValueError) as exc:
+        ctx.say(f'WARNING: your own claims could not be read ({exc}); the hourly sweep still applies the limits')
+        return entries, addresses
+    try:
+        batch_claims.add_revisions(gh.graphql, gh.repo, opened + closed)
+    except (Offline, RuntimeError, KeyError, TypeError, ValueError) as exc:
+        ctx.say(f'WARNING: your claims\' edit histories could not be read ({exc}); the hourly sweep still applies '
+                'the cooldown')
+    hits = batch_claims.own_claim_conflicts(entries, opened + closed, me)
+    if hits:
+        numbers = ', '.join(f'#{n}' for n in sorted({hit[0] for hit in hits}))
+        cooling = batch_claims.ClaimIntervals(e for _n, closed_at, overlap in hits if closed_at for e in overlap)
+        held = batch_claims.ClaimIntervals(e for _n, _closed, overlap in hits for e in overlap)
+        waiting = [a for a in addresses if a in cooling]
+        shown = ', '.join(f'0x{a:x}' for a in waiting[:20]) + (f' and {len(waiting) - 20} more'
+                                                               if len(waiting) > 20 else '')
+        left = [a for a in addresses if a not in held]
+        if cooling.entries and (not skip or not left):
+            raise Stop(CLAIMED, f're-claim cooldown ({numbers}): claim these again 24 hours after your claim on them '
+                       f'closed: {shown or "the requested range"}',
+                       f'{ctx.cli} claim ... --skip-conflicts to claim the rest')
+        if not left:
+            raise Stop(CLAIMED, f'these functions are already in your claim {numbers}', f'{ctx.cli} next')
+        if waiting:
+            ctx.say(f're-claim cooldown, leaving out: {shown}')
+        addresses = left
+        entries = [(a, a + 1) for a in addresses]
+        ctx.say(f'leaving out what your claim {numbers} lists')
+    offered = batch_claims.offered_starts(ctx.repo)
+    if not offered and any(b > a + 1 for it in [*opened, {'entries': entries}] for a, b in it['entries']):
+        raise Stop(FAILED, 'the published target starts cannot be read, so a claim range cannot be counted against the '
+                   'account limit', f'restore {claimable.MANIFEST} and its shards, or claim single RVAs')
+    count = batch_claims.function_counter(public, build, offered)
+    mine = [e for it in opened for e in batch_claims.live_entries(it)]
+    total = count(mine + entries)
+    if total > batch_claims.MAX_ACCOUNT_CLAIM_FUNCTIONS:
+        raise Stop(CLAIMED, f'account claim limit exceeded: {count(mine)} unmatched functions in your claims, '
+                   f'{total} with this one (limit {batch_claims.MAX_ACCOUNT_CLAIM_FUNCTIONS})',
+                   'finish or release claims before claiming more')
+    return entries, addresses
+
+
 def cmd_claim(ctx, args):
     if getattr(args, 'trim', None) is not None:
         return claim_trim(ctx, args)
@@ -2907,6 +3029,7 @@ def cmd_claim(ctx, args):
         raise Stop(USAGE, 'GitHub login is unknown; cannot tell whether an existing claim is yours',
                    f'{ctx.cli} claim 0x{first:x} --github-user <your-login>', claims=items)
     mine, fresh, stale = claim_state(items, me)
+    lapsed_mine = [it for it in mine if not it.get('pull_request') and not batch_claims.live(it)]
     blocked = fresh + ([] if args.take_over else stale)
     if blocked:
         where = claim_conflicts(index, blocked, addresses)
@@ -2930,6 +3053,9 @@ def cmd_claim(ctx, args):
     ranges_covered = all(any(a <= start and end <= b for it in mine for a, b in it.get('entries', []))
                          for start, end in entries if end > start + 1)
     if mine and ranges_covered and all(any(it in mine for it in index.get(address, [])) for address in addresses):
+        if batch_claims.rules_on() and len(lapsed_mine) == len(mine):
+            raise Stop(CLAIMED, f'your claim #{mine[0]["number"]} on this has lapsed; claim it again 24 hours after it '
+                       'closes', f'{ctx.cli} next', claims=lapsed_mine)
         save_claim(addresses, {'status': 'published', 'url': mine[0]['url']})
         ctx.say(f'already yours: {mine[0]["url"]}')
         return OK, {**{'rva': f'0x{first:x}', 'claim': mine[0]['url']}, **extra}, f'{ctx.cli} start 0x{first:x}'
@@ -2939,6 +3065,11 @@ def cmd_claim(ctx, args):
     counts = {(a, b): bisect_left(known, b) - bisect_left(known, a) for a, b in entries}
     if not any(counts.values()):
         raise Stop(USAGE, 'the claim resolves to 0 functions; no issue was opened', f'{ctx.cli} next')
+    if me:
+        entries, addresses = check_own_claims(ctx, gh, me, public, build, entries, addresses,
+                                              getattr(args, 'skip_conflicts', False))
+        first = addresses[0]
+        counts = {(a, b): bisect_left(known, b) - bisect_left(known, a) for a, b in entries}
     giveup_notice(ctx, addresses)
     plans = batch_claims.parts(build, entries, public, me, counts=counts)
     urls, links = [], []
@@ -2973,9 +3104,9 @@ def cmd_claim(ctx, args):
         for offset in range(0, len(entries), 500):
             markers = '\n'.join(f'<!-- skyrim-claim-takeover-v1 0x{a:x}-0x{b:x} -->'
                                 for a, b in entries[offset:offset + 500])
-            gh.comment(it['number'], f'Taking over overlapping functions after 24 hours without activity. '
+            gh.comment(it['number'], f'Taking over overlapping functions of this lapsed claim. '
                        f'New claim: #{issue_number(urls[0])}.\n' + markers)
-    ctx.say('claims policy: ' + batch_claims.CLAIM_RULES)
+    ctx.say('claims policy: ' + batch_claims.claim_rules())
     return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
@@ -2991,7 +3122,10 @@ def cmd_release(ctx, args):
     closed = []
     try:
         me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        # The cached list can predate a new claim or its expansion into a batch.
+        build = target_manifest(ctx.repo)['build_id']
+        index = gh.open_items(refresh=True, build=build, entries=[(rva, rva + 1)])
+        for it in index.get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
@@ -3258,6 +3392,13 @@ def pdb_fact_lines(ctx, fns):
 def pdb_warnings(ctx, task, root):
     """Advisory findings where the draft's name, signature or size disagrees with a known PDB fact."""
     import pdb_facts
+    from bind import fallback_qualified, header_declarations
+
+    # A draft can rename a function after start. Its symbol may still be unbound or decorated.
+    try:
+        declarations = header_declarations(root, task.get('compiled'))
+    except Exception:  # an unreadable or incomplete draft must not stop comparison
+        declarations = {}
     source = ''
     for rel in task.get('contrib', {}).get('unit', []) or [task['compiled']]:
         try:
@@ -3268,7 +3409,9 @@ def pdb_warnings(ctx, task, root):
     for fn in task['functions']:
         try:
             rva = parse_rva(fn['rva'])
-            name = (fn.get('name') or '') or fn.get('symbol', '')
+            symbol = fn.get('symbol') or ''
+            name = (declarations.get(rva, {}).get('name') or fn.get('name') or fn.get('community_name')
+                    or fallback_qualified(symbol) or symbol.removeprefix('unbound:'))
             out += [f'0x{rva:x}: {w}' for w in pdb_facts.agreement(Path(root), rva, name, source, fn.get('size'))]
         except Exception:  # an advisory check must never stop `compare`
             pass
@@ -3461,10 +3604,7 @@ def start(ctx, args, quiet=False):
     prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
-        fn = resolve_function(ctx, data, parse_rva(text))
-        if fn is None:
-            raise Stop(USAGE, f'{text} is not in data/progress.json or the published target-hash list',
-                       f'{ctx.cli} next')
+        fn = resolve_function(ctx, data, parse_rva(text), missing_action=f'{ctx.cli} next')
         if fn['status'] == 'matched' and not args.practice:
             raise Stop(USAGE, f'{text} is already matched; use --practice to try it as an exercise', f'{ctx.cli} next')
         fns.append(fn)
@@ -3665,6 +3805,11 @@ def start(ctx, args, quiet=False):
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
             ctx.say(line)
     if not quiet:
+        retained = functions.keys() - rvas
+        if retained and not args.practice:
+            extra = ', '.join(hex(rva) for rva in sorted(retained))
+            ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
+                    'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
             ctx.say(line)
@@ -3878,6 +4023,19 @@ def eh_field_note(diag):
         return None
     ours, theirs = (v - (1 << 32) if v >= 1 << 31 else v for v in (raw['candidate'], raw['target']))
     return f'{raw.get("field")} is {ours} in the candidate and {theirs} in the target'
+
+
+def misplaced_markers(root, task):
+    """Task markers between definitions can compare locally but be missed at intake."""
+    unit = Path(root) / task['compiled']
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace')
+             for p in (unit, unit.with_suffix('.h')) if p.is_file()]
+    missing = {parse_rva(fn['rva']) for fn in task['functions']} - rva_headers.claimed_rvas(texts)
+    if not missing:
+        return []
+    marked = {int(m[1], 16) for text in texts for line in text.splitlines()
+              if (m := rva_headers.COMPARED.match(line.lstrip()))}
+    return sorted(missing & marked)
 
 
 def uncompared_claims(root, task):
@@ -4100,7 +4258,7 @@ def helper_name_advisories(ctx, root, tdir, task, candidate):
         return []
 
 
-def count_attempts(root, task, results, history, digest):
+def count_attempts(root, task, results, history, digest, *, uncounted_changes=None):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
 
@@ -4126,6 +4284,10 @@ def count_attempts(root, task, results, history, digest):
                    and row['code_section_sha256'] != prior.get('code_section_sha256'))
         if not prior or (changed and 'attempts' in prior):
             counted.add(rva)
+        elif (uncounted_changes is not None and revision and revision == prior_revision
+              and row['code_section_sha256'] and prior.get('code_section_sha256')
+              and row['code_section_sha256'] != prior['code_section_sha256']):
+            uncounted_changes.add(rva)
         row['body_revision'] = revision
         row['attempts'] = prior.get('attempts', int(bool(prior))) + int(rva in counted)
     return counted
@@ -4320,7 +4482,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     prof = contrib_profile(ctx, task.get('contrib', {}).get('profile'))
     history = [attempt_progress.read_json(path / 'summary.json') for path in sorted(runs.glob('[0-9][0-9][0-9]')) if path != out]
     finished_at = time.time()
-    counted = count_attempts(root, task, results, history, built['digest'])
+    uncounted_changes = set()
+    counted = count_attempts(root, task, results, history, built['digest'], uncounted_changes=uncounted_changes)
     measured = [run for run in history if any('attempts' in row for row in run.get('functions', []))]
     progress = attempt_progress.update(current, measured, counted=counted, now=finished_at)
     summary = {'model': model, 'progress': progress, 'task': task['task_id'], 'run': number, 'unit': task['compiled'], 'source_revision': built['digest'],
@@ -4343,11 +4506,17 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             f'{size} (attempts: {r["attempts"]})')
         if r['result'] != 'pass':
             say(f'    hint: {r["hint"]}')
+            if r['rva'] in uncounted_changes:
+                say(f'    No attempt counted for {r["rva"]} because the function body is unchanged. '
+                    'A helper or recipe edit could explain the change in compiled code.')
         if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
             # Printed, not said: `say` keeps its lines, and they reach --json output.
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
     for line in stale_hashes:
         say(f'  FAIL {line}')
+    if own_unit and (misplaced := misplaced_markers(root, task)):
+        say(f'  warning: {", ".join(map(hex, misplaced))} marked outside the leading comment block. '
+            'Move the function markers to the top of the unit before submitting so the bot sees them.')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
@@ -4903,7 +5072,7 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     # An open pull request holds its functions until it is merged or closed (claims.live; the bot closes one left
     # waiting on its author for 24 hours, claims.CLAIM_RULES). The title names only
     # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
-    # reads; without it the PR would hold nothing and its claim issue would lapse under it.
+    # reads; from claims.RULES_FROM the PR bot asks for it (claims.prior_claim_problems), since the claim issue lapses.
     # It goes before the provenance section, inside the part submission_body marks as generated, so
     # updating an open PR (updated_body) rewrites the list along with the table.
     rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
@@ -5122,6 +5291,37 @@ def cmd_submit(ctx, args):
         return submit(ctx, args)
 
 
+def open_pr_claims(ctx, branch, preflight, me_key):
+    """{rva: claim numbers} for the functions this branch's open pull request already lists in its claim block,
+    under the claims its `Claim:` line links. The claim may have closed since the PR opened: the PR holds them, and
+    the bot accepts it, so an update needs no new claim."""
+    if not me_key or not preflight.get('authenticated') or not preflight.get('head_repo'):
+        return {}
+    gh = ctx.github()
+    try:
+        pr = open_submission(ctx, branch, preflight['head_repo'])
+        numbers = batch_claims.linked_claims(pr['body']) if pr else []
+        if not numbers or len(numbers) > batch_claims.MAX_LINKED_CLAIMS:
+            return {}
+        held = batch_claims.ClaimIntervals(batch_claims.parse_issue(dict(number=0, body=pr['body']))['entries'])
+        out = {}
+        for number in numbers:
+            raw = gh.api(f'repos/{gh.repo}/issues/{number}')
+            item = batch_claims.history_item(raw)
+            owners = {a.casefold() for a in item['assignees'] + [item['author']] if a}
+            if (item['pull_request'] or not item['title'].startswith('claim:') or me_key not in owners
+                    or item['closed_at'] and batch_claims.stamp(item['closed_at'])
+                    <= batch_claims.stamp(pr.get('created_at'))):
+                continue
+            for start, end in item['entries']:
+                for a, b in held.entries:
+                    for rva in range(max(start, a), min(end, b)):
+                        out.setdefault(rva, set()).add(number)
+        return out
+    except (Stop, Offline, RuntimeError, KeyError, TypeError, ValueError):
+        return {}  # the ordinary claim check below still applies
+
+
 def submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
@@ -5156,7 +5356,7 @@ def submit(ctx, args):
     # the unit as it is on disk now.
     files = submission_files(ctx, base, unit)
     details = {}
-    problems = intake_problems(ctx, base, head=None, files=files, details=details)
+    problems = intake_problems(ctx, base, head=None, files=files, details=details, scope=True)
     blockers += problems
     blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -5206,6 +5406,7 @@ def submit(ctx, args):
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
+            carried = None  # read once, and only when a function has no open claim
             for fn in unmatched_fns:
                 rva = parse_rva(fn['rva'])
                 prior = []
@@ -5215,7 +5416,11 @@ def submit(ctx, args):
                     who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
                     if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
                         prior.append(i)
-                if not prior:
+                if not prior and carried is None:
+                    carried = open_pr_claims(ctx, branch, preflight, me_key)
+                if not prior and rva in carried:
+                    claim_numbers.update(carried[rva])
+                elif not prior:
                     age_note = f' that is at least {need_min} min old' if need_min else ''
                     blockers.append(
                         f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '
@@ -5289,7 +5494,7 @@ def submit_notes(ctx, args, branch):
     if not files or any(not auxiliary(name) for _status, name in files):
         raise Stop(USAGE, '--notes-only needs a branch containing only drafts, give-ups or lessons')
     preflight = submit_preflight(ctx, push, internal)
-    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files)
+    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files, scope=True)
     for finding in blockers:
         ctx.say(f'BLOCKED: {finding}')
     title = 'Share contributor near-miss drafts and notes'
@@ -5521,7 +5726,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
         git_with_paths(ctx, unit, 'add')
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
-    staged_problems = intake_problems(ctx, base, head=index_tree, files=files)
+    staged_problems = intake_problems(ctx, base, head=index_tree, files=files, scope=True)
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)
@@ -5594,7 +5799,8 @@ def cmd_feedback(ctx, args):
                 else ctx.github().feedback())
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         message = str(exc) if isinstance(exc, contrib_feedback.Unavailable) else 'Feedback unavailable: check the network and gh auth status.'
-        raise Stop(NETWORK, message, f'check gh auth status, then rerun {ctx.cli} feedback',
+        advice = 'retry later:' if isinstance(exc, contrib_feedback.TimedOut) else 'check gh auth status, then'
+        raise Stop(NETWORK, message, f'{advice} rerun {ctx.cli} feedback',
                    feedback_available=False) from None
     if args.pr is not None:
         if not ctx.as_json:
@@ -5833,7 +6039,9 @@ def feedback_hint(ctx):
     """An advisory read must never prevent local work or submission while offline."""
     import contrib_feedback
     try:
-        count = ctx.github().feedback()['needs_action_prs']
+        github = ctx.github()
+        with github.one_short_try():
+            count = github.feedback()['needs_action_prs']
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return
     if count:
@@ -5848,7 +6056,8 @@ def cmd_go(ctx, args):
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
                                     accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
-                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False),
+                                    accept_vs2017_license=getattr(args, 'accept_vs2017_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -5947,9 +6156,10 @@ def cmd_lessons(ctx, args):
     rva = parse_rva(args.rva) if args.rva else None
     if rva is None and not args.tag:
         raise Stop(USAGE, 'give an RVA or at least one --tag')
-    fn = resolve_function(ctx, inventory(ctx.repo), rva) if rva is not None else None
-    if rva is not None and not fn and not args.task:
-        raise Stop(USAGE, f'{args.rva} is not in the function inventory or published target hashes; use --task')
+    fn = None
+    if rva is not None:
+        action = None if args.task else f'{ctx.cli} lessons {args.rva} --task <task-dir>'
+        fn = resolve_function(ctx, inventory(ctx.repo), rva, missing_action=action)
     tags = set(args.tag)
     if rva is not None:
         tags.update(drafter_lessons.tags_for(ctx.repo, ctx.local, rva, fn, args.task))
@@ -6040,7 +6250,9 @@ def parser():
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
                    '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
-                   'or `vs2005` (msvc-14.00.50727-*)')
+                   '`vs2005` (msvc-14.00.50727-*) or `vs2017-15.4` (msvc-19.11.25548-*)')
+    s.add_argument('--accept-vs2017-license', action='store_true',
+                   help='a person has read and accepted the VS 2017 Build Tools licence (for --toolchain vs2017-15.4)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--accept-vs2005-license', action='store_true',
@@ -6156,9 +6368,10 @@ def parser():
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
     s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
-                   'or `vs2005`')
+                   '`vs2005` or `vs2017-15.4`')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-vs2005-license', action='store_true')
+    s.add_argument('--accept-vs2017-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

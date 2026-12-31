@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a5fd219ee4c34aa6d9a1d16c77391c1c23de2795ab4d5d3e153974b311f7fbbe",
+        "object_sha256": "00a42f90df2cf235fe6cfd509926cd399290b11bba1294bc7f4e652e17682185",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/bscore/MemoryContextScope.h",
           "reconstruction/skyrim_shared/actors/BGSOutfit.cpp",
@@ -41,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f062482a6bf2478e099221f8167a006ac827d33f",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "ea2a476cc5d85769ca9ffc0bec3585616a323d6f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52167378413,
+    "run_id": 52876103914,
     "rva": "0x264820",
     "schema": 2,
-    "source_sha256": "d389fa1a491a939759e837d3cc41d66ceb12a1f4a2b41d3ae515ba8e47092a11",
+    "source_sha256": "3dc5e87faef314b9a4e543a69823602beb9b1438da8c4f49281443ad11f75e33",
     "status": "pass",
     "symbols": [
       "?ClearData@BGSOutfit@@UEAAXXZ"
@@ -104,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "5ddb274eaed03622b73cfe8b9a87e8ad8b38495db7c42756a1c4a05722cd17de",
           "code_sections": 2,
-          "object_sha256": "a5fd219ee4c34aa6d9a1d16c77391c1c23de2795ab4d5d3e153974b311f7fbbe"
+          "object_sha256": "00a42f90df2cf235fe6cfd509926cd399290b11bba1294bc7f4e652e17682185"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/BGSOutfit.cpp",
-          "source_revision": "d389fa1a491a939759e837d3cc41d66ceb12a1f4a2b41d3ae515ba8e47092a11"
+          "source_revision": "3dc5e87faef314b9a4e543a69823602beb9b1438da8c4f49281443ad11f75e33"
         },
         "symbol_map_sha256": "e75fb3bd3f7e63acd04a7027c5bc057be7d93e9ad2e609a337f8447e10992063",
         "target": {
@@ -194,10 +193,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/BGSOutfit.cpp",
-    "digest": "d389fa1a491a939759e837d3cc41d66ceb12a1f4a2b41d3ae515ba8e47092a11",
+    "digest": "3dc5e87faef314b9a4e543a69823602beb9b1438da8c4f49281443ad11f75e33",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/bscore/MemoryContextScope.h",
       "reconstruction/skyrim_shared/actors/BGSOutfit.cpp",

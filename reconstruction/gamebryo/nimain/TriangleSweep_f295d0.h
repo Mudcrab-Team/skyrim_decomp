@@ -1,16 +1,20 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; merged units of this project; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// TriangleSweep, firstVertices, firstVelocity, secondVertices, secondVelocity, displacement, relativeVelocity, firstEdge, otherFirstEdge, firstNormal, edgeProjection, secondEdge, otherSecondEdge, secondNormal, secondSideAxis, otherSecondSideAxes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TriangleSweep, firstVertices, firstVelocity, secondVertices, secondVelocity, displacement, relativeVelocity, firstEdge, otherFirstEdge, firstNormal, firstSideAxis, edgeProjection, secondEdge, otherSecondEdge, secondNormal, secondSideAxis, otherSecondSideAxes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // secondNormalSquared, faceDelta, faceOtherDelta, facePlane, faceOrigin, faceSpeed, secondOrigin, otherSecondOrigins, secondSpeed, otherSecondSpeeds, thirdEdgeDelta, fourthEdgeDelta, otherSecondEdgeDeltas: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // contact, stationaryProjection, movingProjection, stationaryOrder, movingOrder, duration, contactTime, point, side, stationary, fixedOrder, moving, order: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// firstNormalSquared, firstOrigin, otherFirstOrigins, firstSpeed, otherFirstSpeeds, firstEdgeDelta, secondEdgeDelta, otherFirstEdgeDeltas: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk<offset>: GUESS(low); not used by the compared functions
+// kSecondNormalCrossThirdEdge: GUESS(low); named after the values before it
+// lastSecondEdgeDeltas: GUESS(low); 4 and 5 of the longer otherSecondEdgeDeltas of the sibling
 // RecordContact: GUESS(low); chosen here, some after similar names of the sibling
 // a, b, c, TestSecondTriangleFaceContact, TestSecondTriangleNormalCrossEdge0, sweep, time: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SortProjections: GUESS(low); chosen here, some after similar names of the sibling
 // NiMemcpy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with apDest, apSrc and auiBytes as in the merged gamebryo/nianimation/NiBezPosKey_f8e860.h
 // g_number20cf200: GUESS(low); as in the merged unmapped/support/FreeFunction_f2bf40.h
-// ContactAxis, kSecondNormal, kSecondNormalCrossEdge, kSecondNormalCrossOtherEdge, TestInterval, speed, sorted, TestSecondTriangleNormalCrossEdge1, FindFaceContactPoint, corner, otherCorner, unk058, unk104, unk134: GUESS(low); names chosen here
+// otherFirstSideAxes, firstFaceProjection, firstFaceOrigin, firstFaceSpeed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ContactAxis, kFirstNormal, kSecondNormal, kFirstNormalCrossEdge, kFirstNormalCrossOtherEdge, kFirstNormalCrossThirdEdge, kSecondNormalCrossEdge, kSecondNormalCrossOtherEdge, TestInterval, speed, sorted, TestSecondTriangleNormalCrossEdge1, FindFaceContactPoint, corner, otherCorner, unk058: GUESS(low); names chosen here
 // NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:166 resembles NiMemcpy (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:26 resembles NiMemcpy (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -26,9 +30,14 @@
 // The axis on which two moving triangles touched; every axis that is tested has a value of its own.
 enum ContactAxis : std::uint32_t
 {
+    kFirstNormal = 0x1,
     kSecondNormal = 0x2,
+    kFirstNormalCrossEdge = 0x800,
+    kFirstNormalCrossOtherEdge = 0x1000,
+    kFirstNormalCrossThirdEdge = 0x2000,
     kSecondNormalCrossEdge = 0x4000,
-    kSecondNormalCrossOtherEdge = 0x8000
+    kSecondNormalCrossOtherEdge = 0x8000,
+    kSecondNormalCrossThirdEdge = 0x10000
 };
 
 // A dot product of an edge with a normal must be larger than this for the edge to count as crossing the plane.
@@ -85,9 +94,20 @@ struct TriangleSweep
     NiPoint3        firstEdge;                 // 0E0
     NiPoint3        otherFirstEdge;            // 0EC
     NiPoint3        firstNormal;               // 0F8
-    float           unk104[10];                // 104
+    NiPoint3        firstSideAxis;             // 104
+    NiPoint3        otherFirstSideAxes[2];     // 110
+    float           firstNormalSquared;        // 128
     float           edgeProjection[2];         // 12C
-    float           unk134[18];                // 134
+    float           firstFaceProjection;       // 134
+    float           firstFaceOrigin;           // 138
+    float           firstFaceSpeed;            // 13C
+    float           firstOrigin;               // 140, places of the second triangle's first corner along the axes of the first triangle's edges
+    float           otherFirstOrigins[2];      // 144
+    float           firstSpeed;                // 14C, its speeds along them
+    float           otherFirstSpeeds[2];       // 150
+    float           firstEdgeDelta;            // 158, lengths of the second triangle's two edges along the first of these axes
+    float           secondEdgeDelta;           // 15C
+    float           otherFirstEdgeDeltas[7];   // 160, 1 and 2 are the lengths along the second axis, 4 and 5 those along the third
     NiPoint3        secondEdge;                // 17C
     NiPoint3        otherSecondEdge;           // 188
     NiPoint3        secondNormal;              // 194
@@ -107,7 +127,9 @@ struct TriangleSweep
     float           fourthEdgeDelta;           // 1F8
     float           unk1FC;                    // 1FC
     float           otherSecondEdgeDeltas[2];  // 200
-    float           unk208[4];                 // 208
+    float           unk208;                    // 208
+    float           lastSecondEdgeDeltas[2];   // 20C, the lengths of the first triangle's two edges along the third axis
+    float           unk214;                    // 214
     std::uint32_t   contact;                   // 218
     float           stationaryProjection[3];   // 21C
     float           movingProjection[3];       // 228
@@ -117,6 +139,8 @@ struct TriangleSweep
     float           contactTime;               // 250
     NiPoint3        point;                     // 254
 };
+static_assert(offsetof(TriangleSweep, firstNormalSquared) == 0x128, "TriangleSweep firstNormalSquared");
+static_assert(offsetof(TriangleSweep, otherFirstEdgeDeltas) == 0x160, "TriangleSweep otherFirstEdgeDeltas");
 static_assert(offsetof(TriangleSweep, secondNormal) == 0x194, "TriangleSweep secondNormal");
 static_assert(offsetof(TriangleSweep, otherSecondEdgeDeltas) == 0x200, "TriangleSweep otherSecondEdgeDeltas");
 static_assert(offsetof(TriangleSweep, contact) == 0x218, "TriangleSweep contact");
@@ -126,14 +150,14 @@ static_assert(offsetof(TriangleSweep, point) == 0x254, "TriangleSweep point");
 inline void SortProjections(float a, float b, float c, float (&sorted)[3], int (&order)[3])
 {
     if (c >= b) {
-        if (a <= b) {
+        if (b >= a) {
             sorted[0] = a;
             sorted[1] = b;
             sorted[2] = c;
             order[0] = 0;
             order[1] = 1;
             order[2] = 2;
-        } else if (a <= c) {
+        } else if (c >= a) {
             sorted[0] = b;
             sorted[1] = a;
             sorted[2] = c;
@@ -149,14 +173,14 @@ inline void SortProjections(float a, float b, float c, float (&sorted)[3], int (
             order[2] = 0;
         }
     } else {
-        if (a <= c) {
+        if (c >= a) {
             sorted[0] = a;
             sorted[1] = c;
             sorted[2] = b;
             order[0] = 0;
             order[1] = 2;
             order[2] = 1;
-        } else if (a <= b) {
+        } else if (b >= a) {
             sorted[0] = c;
             sorted[1] = a;
             sorted[2] = b;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BleedoutCameraState, rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BleedoutCameraState::UpdateTranslation, BleedoutCameraState::GetTargetPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // a_translation, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_zeroPoint331c458: GUESS(low); the name most merged units use for this global
 // unk*: GUESS(low)
@@ -14,6 +14,8 @@
 // PlayerCamera, TESCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerCamera::Function8fb240, PlayerCamera::Function8fa5d0, a_target, a_position, a_flag: GUESS(low)
 // Actor, BSIntrusiveRefCounted, NiAVObject, NiMatrix3, NiNode, NiPoint3, NiPointer, NiQuaternion: from the included headers, labelled there
+// TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// a_node: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +24,7 @@
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 #include "../../skyrim_shared/actors/Actor_73c5c0.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 using RefHandle = std::uint32_t;
 
@@ -36,6 +39,9 @@ class TESCamera
 {
 public:
     virtual ~TESCamera();  // 00
+
+    // Gives the node that carries the camera; false without one.
+    bool GetNode(NiPointer<NiNode>& a_node);  // callee at 0x558e10
 };
 
 // Partial view: the empty singleton base and the members are left out.
@@ -112,7 +118,8 @@ public:
     NiPoint2      freeRotation;           // D4
     bool          freeRotationEnabled;    // DC
     bool          stateNotActive;         // DD
-    std::uint16_t unkDE;                  // DE
+    bool          unkDE;                  // DE
+    std::uint8_t  unkDF;                  // DF
     bool          toggleAnimCam;          // E0
     bool          applyOffsets;           // E1
     std::uint16_t unkE2;                  // E2
@@ -123,18 +130,13 @@ static_assert(sizeof(ThirdPersonState) == 0xE8, "ThirdPersonState size");
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
-class BSSoundHandle
-{
-public:
-    std::uint32_t soundID;        // 0
-    bool          assumeSuccess;  // 4
-    std::uint32_t state;          // 8
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 class BleedoutCameraState : public ThirdPersonState
 {
 public:
+    void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03, compared: 0x8f3d40
+
     // Finds the point the camera turns around: the animated bone, else the eyes of the camera's actor.
     void GetTargetPos(NiPoint3& a_translation) const
     {

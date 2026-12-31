@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d195b1e43f0cf73d3c89ec3ba60c60d6366074c7be774cbc5a628c525acf7892",
+        "object_sha256": "59c75a2f55b80ac1028832de65efa9f7074561ef10a0cf3571b451736126fde7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_3aa130.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c694c6acf53c5b90d66cd930fa8610acace802f9",
+    "base_sha": "b2cc60a35a15ff56e7e0955609fd4ea4bd90c5b2",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "bb2ba580b6e0e1063612b8d21ba2350290c4e213",
+    "head_sha": "80d1c286f577eb1daa14163d098ca32a357712ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52207509933,
+    "run_id": 52917123020,
     "rva": "0x185ce0",
     "schema": 2,
-    "source_sha256": "fe1e901a81e876dbd8e649ad3facb69f58c76a68611a33922809b75ba51aa500",
+    "source_sha256": "0dcc079e1ef1ab685dfa09092232e3c57e50c325261268555f6551948df05877",
     "status": "pass",
     "symbols": [
       "?Function185ce0@ExtraFactionChanges@@QEAAXPEAVTESNPC@@@Z"
@@ -85,9 +85,17 @@
     "unit": "reconstruction/skyrim_shared/extradata/ExtraFactionChanges_185ce0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "drafter_model": "Claude Code",
   "function_id": "sse-steam-1-7-104-0x185ce0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "dunwich"
+    },
+    {
+      "handle": "schmuck176"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -105,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "88489a0931dcaca9dd2c3bf62fb9305e44df604a705c1d17750a0cd0a6fbe815",
           "code_sections": 5,
-          "object_sha256": "d195b1e43f0cf73d3c89ec3ba60c60d6366074c7be774cbc5a628c525acf7892"
+          "object_sha256": "59c75a2f55b80ac1028832de65efa9f7074561ef10a0cf3571b451736126fde7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,9 +203,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/extradata/ExtraFactionChanges_185ce0.cpp",
-          "source_revision": "fe1e901a81e876dbd8e649ad3facb69f58c76a68611a33922809b75ba51aa500"
+          "source_revision": "0dcc079e1ef1ab685dfa09092232e3c57e50c325261268555f6551948df05877"
         },
-        "symbol_map_sha256": "a7dc22e3dd088015ee1aab8b1a4652ac17d84b05c3629ee493549010c538644f",
+        "symbol_map_sha256": "36cd0b66c9494b8e080c91686521665114f75181a03c38bb317d70084f910676",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -208,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/extradata/ExtraFactionChanges_185ce0.cpp",
-    "digest": "fe1e901a81e876dbd8e649ad3facb69f58c76a68611a33922809b75ba51aa500",
+    "digest": "0dcc079e1ef1ab685dfa09092232e3c57e50c325261268555f6551948df05877",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_3aa130.h",
@@ -221,10 +229,10 @@
       "reconstruction/unmapped/support/FreeFunction_202ba0.h"
     ]
   },
-  "submitter": "schmuck176",
+  "submitter": "dunwich",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/a7dc22e3dd088015ee1aab8b1a4652ac17d84b05c3629ee493549010c538644f.json",
-    "sha256": "a7dc22e3dd088015ee1aab8b1a4652ac17d84b05c3629ee493549010c538644f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/36cd0b66c9494b8e080c91686521665114f75181a03c38bb317d70084f910676.json",
+    "sha256": "36cd0b66c9494b8e080c91686521665114f75181a03c38bb317d70084f910676"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

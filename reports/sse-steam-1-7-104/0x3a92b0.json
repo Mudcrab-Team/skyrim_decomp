@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "01e79c93deb158245cec7aa0e248da2cdce7a73d388f72af6a491b71d2a6c262",
+        "object_sha256": "ed784c69ff94ca9be3cecb17f7beda75b53a0f80bec55f7bbb1ccbd03aff511e",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSScene.cpp",
@@ -39,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9a5179f192c683be2fbb3729cd4ed7c4e5f58c55",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "dfa8de8e56118fc933819208e3683f52fd1f84bb",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52191586838,
+    "run_id": 52876103914,
     "rva": "0x3a92b0",
     "schema": 2,
-    "source_sha256": "b18241e4f348c9dede7b5280a5306814a2f3bd7c3247976bb96ff6188c6bd19c",
+    "source_sha256": "ac107ad367f97887fbd034b630ac04773aafc1627813daa2e7090f0eb8de848f",
     "status": "pass",
     "symbols": [
       "?Function3a92b0@BGSScene@@QEAAXXZ"
@@ -101,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "194dd993a5a2be477a271f4ce139026cd6be7c260f01b42aa6651bccd12ab279",
           "code_sections": 1,
-          "object_sha256": "01e79c93deb158245cec7aa0e248da2cdce7a73d388f72af6a491b71d2a6c262"
+          "object_sha256": "ed784c69ff94ca9be3cecb17f7beda75b53a0f80bec55f7bbb1ccbd03aff511e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSScene.cpp",
-          "source_revision": "b18241e4f348c9dede7b5280a5306814a2f3bd7c3247976bb96ff6188c6bd19c"
+          "source_revision": "ac107ad367f97887fbd034b630ac04773aafc1627813daa2e7090f0eb8de848f"
         },
         "symbol_map_sha256": "5eb2a5760aca3f61add19934bd4664156ea9502301c38f3a6c9aae3767d0f0f5",
         "target": {
@@ -177,10 +176,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSScene.cpp",
-    "digest": "b18241e4f348c9dede7b5280a5306814a2f3bd7c3247976bb96ff6188c6bd19c",
+    "digest": "ac107ad367f97887fbd034b630ac04773aafc1627813daa2e7090f0eb8de848f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSScene.cpp",

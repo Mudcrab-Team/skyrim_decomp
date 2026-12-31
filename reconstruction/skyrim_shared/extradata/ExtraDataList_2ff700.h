@@ -7,8 +7,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ExtraDataType, kUsedMarkers, kAnimNoteReceiver, kReservedMarkers, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, a_type, ExtraDataList::Add, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
+// ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// a_eitherHand, a_leftHand: GUESS(low); as in the merged skyrim_shared/actors/Actor_68acb0.h
 // GetExtraDataUnsafe, ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsExtraDefaultforContainer, BaseExtraList_ItemsInList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetTopicData163c40, SetTopicData163b50, a_ref, a_topicData: GUESS(low); after TopicData163c40 of the merged unit skyrim_shared/extradata/ExtraDataList_163c40.h
 // RemoveCount, Function1573b0, a_wornIgnore, a_extra, locker, guard: GUESS(low); the names of the merged units of these callees
 // BSReadLockGuard, BSReadWriteLock, MemoryManager: from the included headers, labelled there
 #pragma once
@@ -19,6 +22,7 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 
+class TESObjectREFR;
 struct PresenceBitfield;
 
 // The kinds of extra data that are used here.
@@ -67,8 +71,11 @@ public:
     BSExtraData*      GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0
     BSExtraData*      Add(BSExtraData* a_extra);                       // callee at 0x17e0e0
     std::int16_t      GetCount() const;                                // callee at 0x1648f0
+    bool              IsWorn(bool a_eitherHand, bool a_leftHand) const;  // callee at 0x164630
     void              RemoveCount();                                   // callee at 0x16e870
     std::uint32_t     Function1573b0() const;                          // callee at 0x1573b0
+    void*             GetTopicData163c40(TESObjectREFR* a_ref);         // callee at 0x163c40
+    void              SetTopicData163b50(void* a_topicData);           // callee at 0x163b50
     // Whether the list holds only data every item in a container may have.
     bool IsExtraDefaultforContainer(bool a_wornIgnore) const;  // callee at 0x15f0b0
 

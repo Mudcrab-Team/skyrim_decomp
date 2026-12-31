@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f055f7bedf68550c6d2012c4107412833001ff5593119ad367ddfee8070254dd",
+        "object_sha256": "ee360b9b3ccb3c9b750bc9620c840e3252d2444928b0413b6ed6babbce07da41",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_cc9ee0.h",
           "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTScatterTableBase_1f9120.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/declarations/BSTEventSink.h",
@@ -46,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b50fcb9fc0a5b3ef9d3af3a48f8396efee39411e",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "728c4670e7c757e0a79a6c61f698f63bac5ad368",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52103122761,
+    "run_id": 52876103914,
     "rva": "0x5e9e30",
     "schema": 2,
-    "source_sha256": "4149113091270b58ca0aa87c2779809648e4b3102b1883d96ac504a45b79d5ce",
+    "source_sha256": "8f5c8b237d385023f5ca9d6d52c9ee7794870649147966d94bb54e5992c5b058",
     "status": "pass",
     "symbols": [
       "?Function5e9e30@@YAXXZ"
@@ -109,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "e947208b1e6c1e57c871903f90072c6af15275248668f9fa79255fa8e5855302",
           "code_sections": 1,
-          "object_sha256": "f055f7bedf68550c6d2012c4107412833001ff5593119ad367ddfee8070254dd"
+          "object_sha256": "ee360b9b3ccb3c9b750bc9620c840e3252d2444928b0413b6ed6babbce07da41"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_5e9e30.cpp",
-          "source_revision": "4149113091270b58ca0aa87c2779809648e4b3102b1883d96ac504a45b79d5ce"
+          "source_revision": "8f5c8b237d385023f5ca9d6d52c9ee7794870649147966d94bb54e5992c5b058"
         },
         "symbol_map_sha256": "52f1dccfcd9210879d5ddabd3eaa3f650214f669a9fb3969fd7907ed93b50695",
         "target": {
@@ -186,12 +185,11 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_5e9e30.cpp",
-    "digest": "4149113091270b58ca0aa87c2779809648e4b3102b1883d96ac504a45b79d5ce",
+    "digest": "8f5c8b237d385023f5ca9d6d52c9ee7794870649147966d94bb54e5992c5b058",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_cc9ee0.h",
       "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTScatterTableBase_1f9120.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/declarations/BSTEventSink.h",

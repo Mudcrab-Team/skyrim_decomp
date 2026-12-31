@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1e16a2ee10f9311c351d1c065732454b145e800a838b14a79d05577cea554f3b",
+        "object_sha256": "93a4935b2b96d3b3187a08b9ee7507bf3304674c0ac7f1b5c84b80c13221d63a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
@@ -42,6 +42,7 @@
           "reconstruction/unmapped/support/FreeFunction_1305850.h",
           "reconstruction/unmapped/support/FreeFunction_1305bc0.h",
           "reconstruction/unmapped/support/FreeFunction_130a840.h",
+          "reconstruction/unmapped/support/FreeFunction_13821d0.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
           "reconstruction/unmapped/support/Holder1305a60.h",
           "reconstruction/unmapped/support/LinkAccountRequest_1437200.h",
@@ -67,18 +68,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ca1cf0271021a1fad977abb8cdf8064f0becf284",
+    "base_sha": "affe6a3c2a25879fc235f18294aad1fdb4693e21",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "47ed9457867c9af6aeceaf8b8a6844f3c876b811",
+    "head_sha": "fdbacf73e953bea8156babef82b44bf6497145a6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -91,10 +92,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52269115130,
+    "run_id": 52930894208,
     "rva": "0x13c6ca0",
     "schema": 2,
-    "source_sha256": "0cfadfd0e7f0540c958363551e8dda33bfe659d20d374581ffe30ce9ea82b8a7",
+    "source_sha256": "5466d6e66a2963992aac37ae5a8172820928ca188a7531c7e68b37a6895985a7",
     "status": "pass",
     "symbols": [
       "??0Login13c6ca0@@QEAA@V?$shared_ptr@VSession@@@std@@00PEAVClientBase08@@AEBVCallbackQueues@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@bnet@@@Z"
@@ -123,14 +124,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3e6bc867fef095bdccbd19d5d1ef083f091ffcc5ce3abea0cc86786731b5c848",
           "code_sections": 10,
-          "object_sha256": "1e16a2ee10f9311c351d1c065732454b145e800a838b14a79d05577cea554f3b"
+          "object_sha256": "93a4935b2b96d3b3187a08b9ee7507bf3304674c0ac7f1b5c84b80c13221d63a"
         },
         "comparator": {
           "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
@@ -249,7 +250,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Login13c6ca0_13c6ca0.cpp",
-          "source_revision": "0cfadfd0e7f0540c958363551e8dda33bfe659d20d374581ffe30ce9ea82b8a7"
+          "source_revision": "5466d6e66a2963992aac37ae5a8172820928ca188a7531c7e68b37a6895985a7"
         },
         "symbol_map_sha256": "a2bbb0b796cc0628da3cf6e6fc35f51b15f40879ddde5b92f3632d0793802054",
         "target": {
@@ -262,7 +263,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Login13c6ca0_13c6ca0.cpp",
-    "digest": "0cfadfd0e7f0540c958363551e8dda33bfe659d20d374581ffe30ce9ea82b8a7",
+    "digest": "5466d6e66a2963992aac37ae5a8172820928ca188a7531c7e68b37a6895985a7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
@@ -278,6 +279,7 @@
       "reconstruction/unmapped/support/FreeFunction_1305850.h",
       "reconstruction/unmapped/support/FreeFunction_1305bc0.h",
       "reconstruction/unmapped/support/FreeFunction_130a840.h",
+      "reconstruction/unmapped/support/FreeFunction_13821d0.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
       "reconstruction/unmapped/support/Holder1305a60.h",
       "reconstruction/unmapped/support/LinkAccountRequest_1437200.h",

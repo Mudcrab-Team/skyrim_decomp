@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,28 +27,48 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c93bb510963c189b99eef385f1a431ec123e49d8d219543ab268097509b498fc",
+        "object_sha256": "33bd3145a95e3196f4bd7e8265ab1e243268f6fb7d89752821f33bad1ce50446",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTArray_73c7e0.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTEventSource_771060.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
           "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.cpp",
-          "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.h"
+          "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +81,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52926502525,
     "rva": "0x7dd840",
     "schema": 2,
-    "source_sha256": "7fba73919cf67f9645b70cef22685943c6e4da938295c69eb9e7d6cb32451ae3",
+    "source_sha256": "18c819d2aac90b2758376b634c3cd9f0a2b793005a6d3581b608cefa6e6063f6",
     "status": "pass",
     "symbols": [
       "?Function7dd840@PlayerCharacter@@QEAAXAEBVNiPoint3@@@Z"
@@ -80,9 +100,16 @@
     "unit": "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x7dd840",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "donereater"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -93,14 +120,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "04abb35ac77536e447fa772f6920173a21d3ac2f2014c82a3a4b21e3fae9e740",
+          "code_section_sha256": "8e78d8cdffec556a53d190c227652e9e9ba416830f1ba33923dca663daccb735",
           "code_sections": 1,
-          "object_sha256": "c93bb510963c189b99eef385f1a431ec123e49d8d219543ab268097509b498fc"
+          "object_sha256": "33bd3145a95e3196f4bd7e8265ab1e243268f6fb7d89752821f33bad1ce50446"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,9 +191,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.cpp",
-          "source_revision": "7fba73919cf67f9645b70cef22685943c6e4da938295c69eb9e7d6cb32451ae3"
+          "source_revision": "18c819d2aac90b2758376b634c3cd9f0a2b793005a6d3581b608cefa6e6063f6"
         },
-        "symbol_map_sha256": "e56266dc637f1b3bb9987a9f3092c4910c1469eb930e392a63f3724bd46e4375",
+        "symbol_map_sha256": "e2e6e38ff31d00ce0b292fbae809835b07ec0ab2c55024ed4bd523f565e267da",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -177,17 +204,37 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.cpp",
-    "digest": "7fba73919cf67f9645b70cef22685943c6e4da938295c69eb9e7d6cb32451ae3",
+    "digest": "18c819d2aac90b2758376b634c3cd9f0a2b793005a6d3581b608cefa6e6063f6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTArray_73c7e0.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTEventSource_771060.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
       "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.cpp",
-      "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.h"
+      "reconstruction/skyrim_shared/actors/PlayerCharacter_7dd840.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "donereater",
+  "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/e56266dc637f1b3bb9987a9f3092c4910c1469eb930e392a63f3724bd46e4375.json",
-    "sha256": "e56266dc637f1b3bb9987a9f3092c4910c1469eb930e392a63f3724bd46e4375"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/e2e6e38ff31d00ce0b292fbae809835b07ec0ab2c55024ed4bd523f565e267da.json",
+    "sha256": "e2e6e38ff31d00ce0b292fbae809835b07ec0ab2c55024ed4bd523f565e267da"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

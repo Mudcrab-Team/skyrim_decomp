@@ -16,6 +16,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Single exit from the chain walk, borrowed name, value and reference forms, text accessors and 113 private variants."
+      ],
+      "still_differs": "The temporary holding the input key for comparison uses a different register.",
+      "suspected_cause": "The key accessors or lifetime of the borrowed name may affect register choice.",
+      "best_similarity": 97.61,
+      "similarity_basis": "245 of 251 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms of the lookup, after about 25 for its twin 0xd7ad60"
+      ],
+      "still_differs": "the key text has another register, and the jump at the end of the chain goes elsewhere; about 5% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

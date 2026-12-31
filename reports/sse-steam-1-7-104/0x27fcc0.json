@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b341913400892fdb0c23eb4c2537551f01c777c54a8d926dc990235d21e5503a",
+        "object_sha256": "de7d7b3f8cb5d6afd0ce62c439f2100e6a9744dc1c8e97e0bf6452c66e68b1f1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/MagicItem_1f3560.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.cpp",
           "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.h"
@@ -41,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52876103914,
     "rva": "0x27fcc0",
     "schema": 2,
-    "source_sha256": "0fce758d2d3625225f770175e82c5f77e8e01f7970963f96bcb9539cfcd4a4d6",
+    "source_sha256": "369eb7895e115bdf4c6dfa57d0fd15a202fa36a768881ded623bc43a3249af6e",
     "status": "pass",
     "symbols": [
       "?InitItemImpl@TESObjectBOOK@@UEAAXXZ"
@@ -97,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4656d6c6298a341d7c41c38f7acb2c37e353dc12789ff1d61c02c78331ffa688",
           "code_sections": 1,
-          "object_sha256": "b341913400892fdb0c23eb4c2537551f01c777c54a8d926dc990235d21e5503a"
+          "object_sha256": "de7d7b3f8cb5d6afd0ce62c439f2100e6a9744dc1c8e97e0bf6452c66e68b1f1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.cpp",
-          "source_revision": "0fce758d2d3625225f770175e82c5f77e8e01f7970963f96bcb9539cfcd4a4d6"
+          "source_revision": "369eb7895e115bdf4c6dfa57d0fd15a202fa36a768881ded623bc43a3249af6e"
         },
         "symbol_map_sha256": "3babad4dda016e5852926e5d4a8161758513b18ee66c6f68f3897a8dd9e60e20",
         "target": {
@@ -181,12 +181,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.cpp",
-    "digest": "0fce758d2d3625225f770175e82c5f77e8e01f7970963f96bcb9539cfcd4a4d6",
+    "digest": "369eb7895e115bdf4c6dfa57d0fd15a202fa36a768881ded623bc43a3249af6e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/MagicItem_1f3560.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.cpp",
       "reconstruction/skyrim_shared/forms/TESObjectBOOK_27fcc0.h"

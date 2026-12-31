@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ed0be68038918b2e5881b88146998c176f4cabac10d390192842e3298526face",
+        "object_sha256": "ce27aa0137779f8afc99db40f19f16843031f9dea89869a4397d41d496e7146c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
           "reconstruction/bsscript/Actor_6ad970.h",
           "reconstruction/bsscript/Actor_6c5220.h",
           "reconstruction/bssystem/IOTask.h",
@@ -50,18 +51,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a8616cea1aaadcabd8ed200690711c4963fce238",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3d068453f09dd56dd3f8bb45a133108313ab7497",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +75,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52318014156,
+    "run_id": 52885960046,
     "rva": "0x5e3a50",
     "schema": 2,
-    "source_sha256": "e3c616a69d59999ba4eee69945afa1b19e02e9a49be5768e68c35af9d3903960",
+    "source_sha256": "49e2255bce5890654d231a59abdae93cde4e302ddc980c10db110fdd2a7cd316",
     "status": "pass",
     "symbols": [
       "?DoSummon@SummonCreatureEffect@@QEAAXXZ"
@@ -106,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7a5c7b9c2607533a13a26d651e67ac7f001da9417128768bba056417a0ec776c",
           "code_sections": 2,
-          "object_sha256": "ed0be68038918b2e5881b88146998c176f4cabac10d390192842e3298526face"
+          "object_sha256": "ce27aa0137779f8afc99db40f19f16843031f9dea89869a4397d41d496e7146c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/SummonCreatureEffect_5e3a50.cpp",
-          "source_revision": "e3c616a69d59999ba4eee69945afa1b19e02e9a49be5768e68c35af9d3903960"
+          "source_revision": "49e2255bce5890654d231a59abdae93cde4e302ddc980c10db110fdd2a7cd316"
         },
         "symbol_map_sha256": "cd40fe1fb256db4b290346b4d2cca4773610a7d9d3a0bcad0ef551aabcd3f02b",
         "target": {
@@ -213,12 +214,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/SummonCreatureEffect_5e3a50.cpp",
-    "digest": "e3c616a69d59999ba4eee69945afa1b19e02e9a49be5768e68c35af9d3903960",
+    "digest": "49e2255bce5890654d231a59abdae93cde4e302ddc980c10db110fdd2a7cd316",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
       "reconstruction/bsscript/Actor_6ad970.h",
       "reconstruction/bsscript/Actor_6c5220.h",
       "reconstruction/bssystem/IOTask.h",

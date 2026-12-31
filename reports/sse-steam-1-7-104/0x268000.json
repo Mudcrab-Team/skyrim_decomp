@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "613f1736704cd9e239d86c1d020519fce0ccd2e7105ecbe8cd00a1f132ad1740",
+        "object_sha256": "78c75ad0ea4eb460b3a12b34c8b85f4b8f3c1fd92098a288140079d487f71137",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsscript/Script_330e90.h",
           "reconstruction/bsscript/Script_3323e0.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
@@ -46,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bc154079653c50ee324806f4da5bb8adfbb4c67b",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6406ef92b051f4e654eb3cc0131dc4058c6451d7",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +69,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52183074491,
+    "run_id": 52876103914,
     "rva": "0x268000",
     "schema": 2,
-    "source_sha256": "a16a5f1206990cc457a81270622ae330494197641a3054b7a0e8bdc0c1b19130",
+    "source_sha256": "8de5ee539c40050707c88f0d5c94cae6bc5b4cc277259428e88403f94a9c599d",
     "status": "pass",
     "symbols": [
       "?IsAnOwner@DoorLock@@QEBA_NAEBVActorLockData@@_N@Z"
@@ -109,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "68b674c374424fb2e1a5595f173762c53fc36130215b4a2c783fa9ca97bd18dd",
           "code_sections": 1,
-          "object_sha256": "613f1736704cd9e239d86c1d020519fce0ccd2e7105ecbe8cd00a1f132ad1740"
+          "object_sha256": "78c75ad0ea4eb460b3a12b34c8b85f4b8f3c1fd92098a288140079d487f71137"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/DoorLock_268000.cpp",
-          "source_revision": "a16a5f1206990cc457a81270622ae330494197641a3054b7a0e8bdc0c1b19130"
+          "source_revision": "8de5ee539c40050707c88f0d5c94cae6bc5b4cc277259428e88403f94a9c599d"
         },
         "symbol_map_sha256": "22a4bdf295b48ae35d155c440008da5a91d84314037c6b391acb8a62f4cad127",
         "target": {
@@ -186,10 +185,9 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/DoorLock_268000.cpp",
-    "digest": "a16a5f1206990cc457a81270622ae330494197641a3054b7a0e8bdc0c1b19130",
+    "digest": "8de5ee539c40050707c88f0d5c94cae6bc5b4cc277259428e88403f94a9c599d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsscript/Script_330e90.h",
       "reconstruction/bsscript/Script_3323e0.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
