@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through bscore/BSTArray_ce0cb0.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations through bscore/BSTArray_ce0cb0.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; CombatActorRef_8b7a60, CombatActorLock_8b7a60 and CombatController_8b7a60::GetAttackerRef follow skyrim/ai/combat/CombatActorRef.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8b7a60 AttackContext_8b7a60::AttackContext_8b7a60

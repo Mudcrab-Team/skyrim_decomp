@@ -84,8 +84,5 @@ struct EntryHash_d06040
 
 using Table_d06040 = GHashSet<Entry_d06040, EntryHash_d06040, GlobalHashAllocator<0x2>>;
 
-// callee at 0xd08720; 0xd06040 calls it out of line
-extern template void Table_d06040::BaseType::SetRawCapacity(void*, UPInt);
-
 // The compared function is GHashSetBase::Add for this table.
 extern template void Table_d06040::BaseType::Add(void*, const Entry_d06040&);  // compared: 0xd06040

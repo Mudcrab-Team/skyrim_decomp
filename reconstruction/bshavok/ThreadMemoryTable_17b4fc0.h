@@ -39,7 +39,8 @@ struct ThreadMemoryStorage_17b4fc0
     ThreadMemoryEntry_17b4fc0* entries;             // C00
 };
 
-// A hash table that holds its entries itself. It has no constructor of its own.
+// A hash table that holds its entries itself. It has no constructor of its own, only its two
+// bases have one; the global is value-initialized, which also clears unk00.
 class ThreadMemoryTable_17b4fc0 : public ThreadMemoryCounts_17b4fc0, public ThreadMemoryStorage_17b4fc0
 {
 public:

@@ -28,7 +28,7 @@ union EventArgument5988a0
 };
 static_assert(sizeof(EventArgument5988a0) == 0x8, "EventArgument5988a0 size");
 
-// The event itself says which of its arguments are numbers. The merged FreeFunction_598760.h declares the same function
+// guess: the event itself says which of its arguments are numbers. The merged FreeFunction_598760.h declares the same function
 // for events that have only texts.
 void SendEvent5988a0(std::uint32_t a_id, std::vector<EventArgument5988a0>& a_arguments, bool a_flag);  // callee at 0x15bb460
 

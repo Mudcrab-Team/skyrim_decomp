@@ -7,5 +7,5 @@
 // Adapted bodies: GHashSetBase::Add, CheckExpand, GetEntry, and GHashsetCachedEntry from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT) through thirdparty/scaleform/GHashSetBase.h.
 #include "GHashSetBase_d06040.h"
 
-// Adds an entry to the table of loaded resources, which grows first when it is full.
+// guess: the table of loaded resources. Adds an entry to it, which grows first when it is full.
 template void Table_d06040::BaseType::Add(void*, const Entry_d06040&);
