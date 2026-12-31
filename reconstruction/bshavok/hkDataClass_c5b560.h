@@ -6,7 +6,8 @@
 // hkDataClass, getAllMemberInfo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // MemberInfo, hkDataClassImpl, GetMemberInfo: from bshavok/hkDataObjectMember_c5acb0.h, labelled there
 // hkArray, _data: from bshavok/hkArray.h, labelled there
-// getNumMembers, a_infos, impl, i, count: GUESS(low)
+// getNumMembers: GUESS(low); the merged bshavok/TagfileWriter_c6d670.h declares the function at this address as GetNumMembers, with the same result
+// a_infos, impl, i, count: GUESS(low)
 #pragma once
 
 #include <cstdint>

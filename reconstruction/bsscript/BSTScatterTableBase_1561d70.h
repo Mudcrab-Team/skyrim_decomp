@@ -18,6 +18,6 @@ template <> void PassTable1561d70::ReleaseEntries();
 // noexcept: The compared cleanup terminates if storage release unwinds (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 template <> void PassTable1561d70::KillTable() noexcept;
 
-// Called for every entry that goes; a unit in unmapped/leaves declares the function at this address without the two arguments.
+// Called for every entry that goes: ClearEachImpl of the merged header passes the key and the value. The merged unit of this address in unmapped/leaves has an empty body and is declared without the two arguments.
 // noexcept: the terminate state of KillTable is live at this call; the later calls into the memory manager must have their exception-table entry; the callee returns at once, so nothing in its code can throw (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void Leaf1562020Pass(const std::uint32_t& a_key, const std::uint32_t& a_value) noexcept;  // callee at 0x1562020
