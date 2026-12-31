@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1b6c6416647274d6e83b35d99103ce7eb09632a997546e23bc907c074325701b",
+        "object_sha256": "9c310c104349376c92c7596dc7921b37e17f68f452739589efa14c711516c9e1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52834911477,
+    "run_id": 52894404806,
     "rva": "0x301e10",
     "schema": 2,
-    "source_sha256": "6f98a7af98eef54b93a5b1b29fd0b3b71f5cce79a6e3a67e3d2f5864e78f0761",
+    "source_sha256": "98920630482b9ad9ee4ea9348f4fcc7d1cec2fd6fdec0ea591a246a2d161af81",
     "status": "pass",
     "symbols": [
       "?SetSpawnContainerHandle@TESObjectREFR@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "88bda05f585659f66cacc2d9eb468240d351918f312d0bfcdfca207c3f8ebaf7",
           "code_sections": 3,
-          "object_sha256": "1b6c6416647274d6e83b35d99103ce7eb09632a997546e23bc907c074325701b"
+          "object_sha256": "9c310c104349376c92c7596dc7921b37e17f68f452739589efa14c711516c9e1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_301e10.cpp",
-          "source_revision": "6f98a7af98eef54b93a5b1b29fd0b3b71f5cce79a6e3a67e3d2f5864e78f0761"
+          "source_revision": "98920630482b9ad9ee4ea9348f4fcc7d1cec2fd6fdec0ea591a246a2d161af81"
         },
         "symbol_map_sha256": "1667c35f5a1ccee133c2e3d032edae05aefdf5e37631b26048c1a3a696fc02cd",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_301e10.cpp",
-    "digest": "6f98a7af98eef54b93a5b1b29fd0b3b71f5cce79a6e3a67e3d2f5864e78f0761",
+    "digest": "98920630482b9ad9ee4ea9348f4fcc7d1cec2fd6fdec0ea591a246a2d161af81",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",

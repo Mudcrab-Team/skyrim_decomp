@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "85ddd5bd76f2a4c10c7d92900af23ff7fb42470df642dccc62cecd0b50383958",
+        "object_sha256": "fb26dd1464fe1cc46430a04d7fc61b2fc73ef8b044f39dc66221f2a4ad59cceb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52834911477,
+    "run_id": 52894404806,
     "rva": "0x35e520",
     "schema": 2,
-    "source_sha256": "7bd41c2719bcc9574fe77aae3e1eec05d4fc8cf993893ebdc264b8efc21d5bcb",
+    "source_sha256": "57d71941e11b53a729d259831b27cf2ea2f4f050282762bef28d1b6e54d98585",
     "status": "pass",
     "symbols": [
       "?ToggleActorsAI@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "64aac61d08e83c660596190c5de4c0dff9bfe2a8ac6425b045b7cc6132b8842f",
           "code_sections": 1,
-          "object_sha256": "85ddd5bd76f2a4c10c7d92900af23ff7fb42470df642dccc62cecd0b50383958"
+          "object_sha256": "fb26dd1464fe1cc46430a04d7fc61b2fc73ef8b044f39dc66221f2a4ad59cceb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_35e520.cpp",
-          "source_revision": "7bd41c2719bcc9574fe77aae3e1eec05d4fc8cf993893ebdc264b8efc21d5bcb"
+          "source_revision": "57d71941e11b53a729d259831b27cf2ea2f4f050282762bef28d1b6e54d98585"
         },
         "symbol_map_sha256": "1709e79b82ef2dc128d4f538a3640600bc4b64166fec444599b8474ae29ad753",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_35e520.cpp",
-    "digest": "7bd41c2719bcc9574fe77aae3e1eec05d4fc8cf993893ebdc264b8efc21d5bcb",
+    "digest": "57d71941e11b53a729d259831b27cf2ea2f4f050282762bef28d1b6e54d98585",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

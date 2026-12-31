@@ -28,23 +28,30 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e4638423a839881e6f39b184e7544646bf14da01a7ba7f40ffa824022b313ef0",
+        "object_sha256": "76778251ee77dee3e0c00a653123585aae90741e30511380ea23ccee867e16f2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/IOManager.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.cpp",
           "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/FreeFunction_1917d0.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/KeyTable_55b740.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +75,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52834911477,
+    "run_id": 52897243518,
     "rva": "0x85be50",
     "schema": 2,
-    "source_sha256": "42679b43344faa5207f84ff1bec1d7a8fdad0bd34f1bb2055c10f098989c3cbb",
+    "source_sha256": "2259685e09991725f369b60718a08092389684778c2308d2855e54cf31f5d1dc",
     "status": "pass",
     "symbols": [
       "?FindTargetReservations@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@@@IAEAUTargetAngleList85aad0@@@Z"
@@ -107,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "3da00ed2242bea840c10cec88b1fbbc663f56361884d06f243019246bbe621e2",
           "code_sections": 4,
-          "object_sha256": "e4638423a839881e6f39b184e7544646bf14da01a7ba7f40ffa824022b313ef0"
+          "object_sha256": "76778251ee77dee3e0c00a653123585aae90741e30511380ea23ccee867e16f2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,7 +211,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.cpp",
-          "source_revision": "42679b43344faa5207f84ff1bec1d7a8fdad0bd34f1bb2055c10f098989c3cbb"
+          "source_revision": "2259685e09991725f369b60718a08092389684778c2308d2855e54cf31f5d1dc"
         },
         "symbol_map_sha256": "c22b97cfffb09799b661ae779f1d81175685b8df008e34f92e44d571718418d2",
         "target": {
@@ -217,16 +224,23 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.cpp",
-    "digest": "42679b43344faa5207f84ff1bec1d7a8fdad0bd34f1bb2055c10f098989c3cbb",
+    "digest": "2259685e09991725f369b60718a08092389684778c2308d2855e54cf31f5d1dc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/IOManager.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.cpp",
       "reconstruction/skyrim/ai/combat/CombatTargetMap_85be50.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/FreeFunction_1917d0.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/KeyTable_55b740.h"
     ]
   },

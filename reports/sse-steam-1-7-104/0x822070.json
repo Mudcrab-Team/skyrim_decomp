@@ -27,20 +27,28 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2eb08b51ff1fdf3b0398679b3ce62123489e327e7493145d530732c34731b626",
+        "object_sha256": "5277ec59483eed9e863e83ad8c67e0ef4182032f3568334867c50003c637f430",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/gamebryo/nimain/NiPointer_f55f10.h",
           "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.cpp",
           "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.h",
-          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +59,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52834911477,
+    "run_id": 52897243518,
     "rva": "0x822070",
     "schema": 2,
-    "source_sha256": "e270253fc76da32ce46f56ba0566fe55641512adf3cefb385df446bb301fcf54",
+    "source_sha256": "42e2083dfc87bbb9a598165867d92b15bab3989261c15a7452740ee0452d3bf2",
     "status": "pass",
     "symbols": [
       "?Function822070@SearchDoorArray@@QEAAIPEAVTESObjectREFR@@V?$NiPointer@VTESObjectREFR@@@@@Z"
@@ -103,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "9a24f2c441846d750c157e261f301ac6c18f3dd504999e3928477b40a41cbfb9",
           "code_sections": 4,
-          "object_sha256": "2eb08b51ff1fdf3b0398679b3ce62123489e327e7493145d530732c34731b626"
+          "object_sha256": "5277ec59483eed9e863e83ad8c67e0ef4182032f3568334867c50003c637f430"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.cpp",
-          "source_revision": "e270253fc76da32ce46f56ba0566fe55641512adf3cefb385df446bb301fcf54"
+          "source_revision": "42e2083dfc87bbb9a598165867d92b15bab3989261c15a7452740ee0452d3bf2"
         },
         "symbol_map_sha256": "004766edae6d33f56fed7d4b0bc42e77afee347b49df55b8a7174f8388dd8fa4",
         "target": {
@@ -211,14 +219,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.cpp",
-    "digest": "e270253fc76da32ce46f56ba0566fe55641512adf3cefb385df446bb301fcf54",
+    "digest": "42e2083dfc87bbb9a598165867d92b15bab3989261c15a7452740ee0452d3bf2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/gamebryo/nimain/NiPointer_f55f10.h",
       "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.cpp",
       "reconstruction/skyrim/ai/combat/CombatSearchDoor_822070.h",
-      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "bencorbin91",
