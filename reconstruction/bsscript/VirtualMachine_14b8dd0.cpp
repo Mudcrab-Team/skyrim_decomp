@@ -10,7 +10,7 @@
 // Adapted bodies: BSSpinLock::Unlock, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined through bscore/BSSpinLockGuard_14b8dd0.h
 #include "VirtualMachine_14b8dd0.h"
 
-// Shares the running script with this number; false when there is none.
+// Shares the running script with this number; false when there is none. The old script of a_stack is let go first.
 bool BSScript::Internal::VirtualMachine::GetStackByID(std::uint32_t a_stackID, BSTSmartPointer<Stack>& a_stack)
 {
     BSSpinLockGuard guard(runningStacksLock);
@@ -18,7 +18,7 @@ bool BSScript::Internal::VirtualMachine::GetStackByID(std::uint32_t a_stackID, B
     return allRunningStacks.GetAt(a_stackID, a_stack);
 }
 
-// Hands every waiting tasklet to the threads.
+// Puts every waiting tasklet on the list of jobs that the threads share out, and empties the queue of tasklets.
 void BSScript::Internal::VirtualMachine::TasksToJobs(BSJobs::JobList& a_jobList)
 {
     BSSpinLockGuard guard(funcQueueLock);

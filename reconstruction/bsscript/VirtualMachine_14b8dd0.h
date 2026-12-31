@@ -55,8 +55,8 @@ namespace BSScript
     public:
         ~Stack();  // callee at 0x149e350
 
-        volatile long refCount;     // volatile: the interlocked intrinsics take a volatile long pointer
-        std::uint8_t  unk04[0x9C];  // 04
+        long         refCount;     // 00, counted with interlocked additions
+        std::uint8_t unk04[0x9C];  // 04
     };
     static_assert(sizeof(Stack) == 0xA0, "Stack size");
 

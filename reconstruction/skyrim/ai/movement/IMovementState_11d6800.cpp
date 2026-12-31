@@ -9,6 +9,8 @@
 // speeds, angles, speed, direction, walk, run, runShare, walkShare: GUESS(low); names chosen here or labelled in the header
 #include "IMovementState_11d6800.h"
 
+#include "gamebryo/nimain/NiPoint3_f23b90.h"
+
 // Brings an angle that lies outside a range of one full turn back into it.
 inline void WrapAngle(float& arAngle, float aLower, float aUpper)
 {
