@@ -13,7 +13,7 @@
 void BSStringPool::Entry::release8(const char*& a_entry)
 {
     if (a_entry) {
-        Entry* const       entry = reinterpret_cast<Entry*>(const_cast<char*>(a_entry)) - 1;
+        Entry* const       entry = FromText(a_entry);
         BucketTable* const table = BucketTable::GetSingleton();
         if (table->initialized) {
             std::uint32_t flags = entry->flags;

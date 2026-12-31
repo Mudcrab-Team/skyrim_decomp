@@ -4,7 +4,7 @@
 // BSStringPool, BSStringPool::Entry, BSStringPool::Entry::release8, BSStringPool::Entry::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/B/BSStringPool.h
 // BucketTable, BucketTable::GetSingleton, BucketTable::buckets, BucketTable::locks, BucketTable::initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BucketTable_eb2af0.h
 // BSSpinLockGuard_eb2570, BSSpinLockGuard_eb2570::lock, a_lock: GUESS(low) STANDIN
-// next, flags, unk0C, length, a_entry: GUESS(low)
+// BSStringPool::Entry::FromText, next, flags, unk0C, length, a_entry, a_text: GUESS(low)
 // SpinLock_eb0d60: from the included unmapped/support/FreeFunction_eb0d60.h, labelled there
 // MemoryManager: from the included bscore/MemoryManager.h, labelled there
 #pragma once
@@ -24,6 +24,9 @@ struct BSStringPool
         static constexpr std::uint32_t kRefCountMask = 0x7FFF;
 
         static void release8(const char*& a_entry);  // compared: 0xeb2570
+
+        // The header in front of a pooled text.
+        static Entry* FromText(const char* a_text) { return const_cast<Entry*>(reinterpret_cast<const Entry*>(a_text)) - 1; }
 
         Entry* next;  // 00
         // volatile: threads that share the string change the count without holding a lock.
