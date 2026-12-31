@@ -4,7 +4,8 @@
 // BSStringPool, BSStringPool::Entry, BSStringPool::Entry::release8, BSStringPool::Entry::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/B/BSStringPool.h
 // BucketTable, BucketTable::GetSingleton, BucketTable::buckets, BucketTable::locks, BucketTable::initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BucketTable_eb2af0.h
 // BSSpinLockGuard_eb2570, BSSpinLockGuard_eb2570::lock, a_lock: GUESS(low) STANDIN
-// BSStringPool::Entry::FromText, next, flags, unk0C, length, a_entry, a_text: GUESS(low)
+// BSStringPool::Entry::flags, BSStringPool::Entry::length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there _flags (16 bits, beside _crc) and _length (32 bits); the widths here follow the use in 0xeb2570
+// BSStringPool::Entry::FromText, next, unk0C, a_entry, a_text: GUESS(low)
 // SpinLock_eb0d60: from the included unmapped/support/FreeFunction_eb0d60.h, labelled there
 // MemoryManager: from the included bscore/MemoryManager.h, labelled there
 #pragma once
