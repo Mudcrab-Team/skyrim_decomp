@@ -46,8 +46,8 @@ public:
         std::uintptr_t formNumber;  // the number of a form or a reference as the file has it, before it is looked up
     };
 
-    explicit PackageTarget(const PackageTargetRecord& a_record);       // compared: 0x4a5840 in PackageTarget_4a5840_4a5930.cpp
-    explicit PackageTarget(const ShortPackageTargetRecord& a_record);  // compared: 0x4a5930 in PackageTarget_4a5840_4a5930.cpp
+    explicit PackageTarget(const PackageTargetRecord& a_record);       // compared: 0x4a5840 in PackageTarget_4a5840.cpp
+    explicit PackageTarget(const ShortPackageTargetRecord& a_record);  // compared: 0x4a5930 in PackageTarget_4a5840.cpp
 
     // Changes the kind of target and, when it differs, resets the target to the default of the new kind.
     void SetTargType(PACK_TARG_TYPE a_type);  // compared: 0x4a5bd0

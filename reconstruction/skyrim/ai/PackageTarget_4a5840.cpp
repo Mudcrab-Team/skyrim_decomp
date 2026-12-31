@@ -10,7 +10,7 @@
 // CI hash: 0x4a5840 ??0PackageTarget@@QEAA@AEBUPackageTargetRecord@@@Z
 // 0x4a5930 PackageTarget::PackageTarget
 // CI hash: 0x4a5930 ??0PackageTarget@@QEAA@AEBUShortPackageTargetRecord@@@Z
-#include "PackageTarget_4a5840_4a5930.h"
+#include "PackageTarget_4a5840.h"
 
 // Takes the kind, the number and the target from a record of a plugin file.
 PackageTarget::PackageTarget(const PackageTargetRecord& a_record)

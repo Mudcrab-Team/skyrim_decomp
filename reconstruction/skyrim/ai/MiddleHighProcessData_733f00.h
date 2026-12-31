@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // AIPerkData, perkEntryArrays, at, a_pos, BGSPerkEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kEntryPointCount, data: GUESS(low)
+// kEntryPointCount, data, i: GUESS(low)
 // MiddleHighProcessData, Function733f00, perkData, BSTArray, Clear: from skyrim/ai/AIProcess_6fc830.h and the headers it includes, labelled there
 #pragma once
 

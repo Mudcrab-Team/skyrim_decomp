@@ -34,7 +34,7 @@ bool BGSMovementType::Load(TESFile* a_mod)
             break;
         }
         case kSPED:
-            movementTypeData.defaultData.Load(a_mod);
+            movementTypeData.defaultData.LoadSpeeds(a_mod);
             break;
         case kVMAD:
             LoadScriptData(a_mod);
