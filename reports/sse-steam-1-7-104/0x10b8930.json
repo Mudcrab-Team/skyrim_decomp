@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b77814b82c611ba4f59734cade3231e3bf7ef7f88bd400c469374097e735682f",
+        "object_sha256": "240e5a495e5c1bb9544c4db4c87d79b213047d108dcf6409a066f1fe187a9e77",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -50,6 +50,7 @@
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/NiPointer.h"
         ]
@@ -57,18 +58,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d1eee68eb63e27b0fcb13e895022aa604a024052",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3f3a6f7563f8ec333bd21202a29946367deedf3e",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -81,10 +82,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597902450,
+    "run_id": 52974725336,
     "rva": "0x10b8930",
     "schema": 2,
-    "source_sha256": "40de7425236196906d49bbb8ce62c7a58412857d316cb33cedeb388d3652d225",
+    "source_sha256": "df7bce58b81b77f65440cd639021a6c13e1297f39ac3b614b1974477b35d60b4",
     "status": "pass",
     "symbols": [
       "?Unk_2F@bhkFixedConstraint@@UEAAPEAUbhkCinfo@@AEA_N@Z"
@@ -113,14 +114,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "db1d3c7266413d924e3fe21e0d3a3681c8d5ebcb47f540b9ff3ac2a6268570b3",
           "code_sections": 2,
-          "object_sha256": "b77814b82c611ba4f59734cade3231e3bf7ef7f88bd400c469374097e735682f"
+          "object_sha256": "240e5a495e5c1bb9544c4db4c87d79b213047d108dcf6409a066f1fe187a9e77"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkFixedConstraint_10b8930.cpp",
-          "source_revision": "40de7425236196906d49bbb8ce62c7a58412857d316cb33cedeb388d3652d225"
+          "source_revision": "df7bce58b81b77f65440cd639021a6c13e1297f39ac3b614b1974477b35d60b4"
         },
         "symbol_map_sha256": "fa10222b535fc0173d5d43dd93c60d663aa6aa13ae948ba3b5f99b601026b0f3",
         "target": {
@@ -212,7 +213,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkFixedConstraint_10b8930.cpp",
-    "digest": "40de7425236196906d49bbb8ce62c7a58412857d316cb33cedeb388d3652d225",
+    "digest": "df7bce58b81b77f65440cd639021a6c13e1297f39ac3b614b1974477b35d60b4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -235,6 +236,7 @@
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/NiPointer.h"
     ]

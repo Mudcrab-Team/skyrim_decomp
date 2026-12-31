@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140eb6810.cpp:274 resembles BSPathfindingTemporary::~BSPathfindingTemporary (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4_mbstarray-nipoint3copy-nipoint3.cpp:104 resembles BSPathingAvoidNodeArray::BSPathingAvoidNodeArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_1_o2.cpp:747 resembles ProcessLists::ForEachHighActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, TESForm, TESRace, TESObjectCELL, TESBoundObject, TESPackage, PackageLocation, MagicTarget, ActorValueOwner, ActorState, IMovementState, PlayerCharacter, IVisitProcedures, BGSAIWorldLocation: EXE_RTTI STANDIN; partial views, some bases are left out and their storage is declared as unnamed members
+// Actor, TESObjectREFR, TESRace, TESObjectCELL, TESBoundObject, TESPackage, PackageLocation, MagicTarget, ActorValueOwner, ActorState, IMovementState, PlayerCharacter, IVisitProcedures, BGSAIWorldLocation: EXE_RTTI STANDIN; partial views, some bases are left out and their storage is declared as unnamed members
 // Pathing, NavMeshSearchFitSphere, BSNavmeshSearch, PathingRequestClosePoint, BSPathfindingTemporary, BGSVisitProceduresInitActorLocation: EXE_RTTI STANDIN; partial views
 // RACE_DATA, flags, data, OBJ_REFR, objectReference, angle, OBJ_REFR::location, parentCell, GetParentCell, GetBaseObject, race, GetRace, IsDead, IsOnMount, GetMount, GetHeading, IsActorAtLocation, packLoc, a_notEssential, a_ignoreRaceSettings, BSUntypedPointerHandle, ActorHandle, ForEachHighActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, FLY_STATE, ACTOR_LIFE_STATE, KNOCK_STATE_ENUM, kNormal, kNone, kPerching, kUnconcious, kRestrained, ActorState1, sitSleepState, flyState, lifeState, knockState, meleeAttackState, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -33,6 +33,12 @@
 // InitPackageLocation693c70, IsHeldInPlace, IsImmobile, OnlySwims, Swims, Flies, Walks, IsSittingOrSleeping, GetMoverRadius, SetPositionAndController, SetAllowsWalking, SetAllowsSwimming, kCanWalk, kCanSwim, Visitor, CompareDistance: GUESS(low)
 // BGSVisitProceduresInitActorLocation::location, hasPosition, searchNearby, canPlace, GetPosition, GetCell, BGSAIWorldLocation::GetWorldSpace, BGSAIWorldLocation::GetRadius, HasHeading, the slots of BGSAIWorldLocation: GUESS(low)
 // Slot<index>, unk<offset>, and parameter names not listed above: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/AIProcess_6ee410.h
+// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); as in skyrim/ai/AIProcess_6ee410.h
+// Actor::IsPathingComplete: GUESS(low); as in skyrim/ai/AIProcess_709000.h, where the sibling name comes from comments
+// Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); as in Actor_6a58b0.h
+// ActorProcess::ProcessSandbox6ee150, Actor::Function677370, TES::Function1a2200, targetRef, pathRadius, delta, angleZ, angleX, stop: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,6 +47,7 @@
 #include "bscore/BSSpinLockGuard_9c2260.h"
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class ActorPackageData;
@@ -67,29 +74,6 @@ inline int CompareDistance(const NiPoint3& a_from, const NiPoint3& a_to, float a
     return 0;
 }
 
-// A form of the game's data. The members are the ones up to the first base after the form.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();  // 01
-    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08();  // 05
-    virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();  // 09
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10();  // 0D
-    virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();  // 11
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();  // 15
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C();  // 19
-    virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20();  // 1D
-    virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();  // 21
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();  // 25
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C();  // 29
-    virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();  // 2D
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34();  // 31
-    virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38();  // 35
-    virtual void Slot39(); virtual void Slot3A();  // 39
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // What a race can do.
@@ -292,6 +276,10 @@ public:
     // guess: lets a visitor see the procedures of a package.
     bool Function6e7dd0(Actor* a_actor, ActorPackage* a_package, IVisitProcedures* a_visitor, float a_seconds, bool a_arg5, bool a_arg6);  // callee at 0x6e7dd0
 
+    void ProcessSandbox6ee150(Actor* a_actor);  // callee at 0x6ee150
+    TESPackage* GetRunOncePackage() const;  // callee at 0x721f50
+    void AddToProcedureIndexRunning(Actor* a_actor, int delta);  // callee at 0x6e9b70
+
     ActorPackage* GetCurrentPackage();  // callee at 0x7220d0
 
     std::uint64_t unk000[3];       // 000
@@ -401,6 +389,9 @@ public:
         return movementState.GetMoverRadius();
     }
 
+    bool IsPathingComplete() const;  // callee at 0x6a6940
+    void Function677370(const NiPoint3& a_position, float angleZ, float angleX, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool stop);  // callee at 0x677370
+    void PathToReference(TESObjectREFR* targetRef, float pathRadius, void* a_arg2);  // callee at 0x6a58b0
     bool IsOnMount() const;                    // callee at 0x285a30
     bool GetMount(NiPointer<Actor>& a_mount);  // callee at 0x6d32c0
     void SetRotationZ(float a_angle);          // callee at 0x6740b0
@@ -641,6 +632,7 @@ static_assert(sizeof(NavMeshSearchFitSphere) == 0x1A0, "NavMeshSearchFitSphere s
 class TES
 {
 public:
+    bool Function1a2200(TESObjectCELL* a_cell, bool a_flag) const;  // callee at 0x1a2200
     bool Function1a2050(const NiPoint3* a_point);  // callee at 0x1a2050; guess: whether the point is in the loaded area
 };
 

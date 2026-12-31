@@ -28,13 +28,14 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1833c58aff03b9e53f8f0f282d2af47b5925c3756d1504c15742cc61dc028c09",
+        "object_sha256": "9680bb5220c7f8a423332aebcd28ea7cf604a145226350de8f7b2cfd97ec8434",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/combat/ActorMagicCaster.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatPath.h",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52975850659,
     "rva": "0x80d060",
     "schema": 2,
-    "source_sha256": "9ebf91eae95f4d9bf20a64a4e43d3be907f32f0285e16523e07813a96eecd9e5",
+    "source_sha256": "6b3907cda6824e322544ae6ff83108d0e4ca97a1fb9b8b63036690ea4ab47521",
     "status": "pass",
     "symbols": [
       "?GetOffsetAimPosition@CombatProjectileAimController@@QEAAXAEBUNiPoint3@@MAEAU2@@Z"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "f818f6d2497d473a45cca54d8b361c460767840fbe4e3848756116507d9da048",
           "code_sections": 3,
-          "object_sha256": "1833c58aff03b9e53f8f0f282d2af47b5925c3756d1504c15742cc61dc028c09"
+          "object_sha256": "9680bb5220c7f8a423332aebcd28ea7cf604a145226350de8f7b2cfd97ec8434"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatProjectileAimController_80d060.cpp",
-          "source_revision": "9ebf91eae95f4d9bf20a64a4e43d3be907f32f0285e16523e07813a96eecd9e5"
+          "source_revision": "6b3907cda6824e322544ae6ff83108d0e4ca97a1fb9b8b63036690ea4ab47521"
         },
         "symbol_map_sha256": "b8541b6a270b3724f112f96b34e648c0300d797796d4a79f32a7520c393f22db",
         "target": {
@@ -214,13 +215,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatProjectileAimController_80d060.cpp",
-    "digest": "9ebf91eae95f4d9bf20a64a4e43d3be907f32f0285e16523e07813a96eecd9e5",
+    "digest": "6b3907cda6824e322544ae6ff83108d0e4ca97a1fb9b8b63036690ea4ab47521",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/combat/ActorMagicCaster.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatPath.h",

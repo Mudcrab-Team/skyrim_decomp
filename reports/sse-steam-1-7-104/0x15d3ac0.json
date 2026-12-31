@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "17c99a97e3e9e957e51c441d615d601be30e4f2ad8daf88a2838fc1c4315938f",
+        "object_sha256": "70d72cda073cfbbd0e151510277750cb5b0a0097ce7483652b7ed729528d202f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GFxMovieRoot_d48120.h",
           "reconstruction/thirdparty/scaleform/GFxMovieRoot_d48a20.h",
+          "reconstruction/thirdparty/scaleform/GViewport_d48120.h",
           "reconstruction/unmapped/support/Obj15d3ac0.cpp",
           "reconstruction/unmapped/support/Obj15d3ac0.h",
           "reconstruction/unmapped/support/UIRenderer_15d31c0.h"
@@ -38,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "15aeddc28a99c2e524311639400707003ed0698e",
+    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ebadbfeba78049679bcd0f797f630e0d96be913d",
+    "head_sha": "c38ac373e590ef7fe75b45344a9f921aac3f3c5f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +64,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52631495352,
+    "run_id": 53014870619,
     "rva": "0x15d3ac0",
     "schema": 2,
-    "source_sha256": "694c0ab8d788bb74fd8589853045f603b87f3f9d6069cee8731038bce47a6502",
+    "source_sha256": "aaba0d97793550dbdb6333c538e0ba1da7dfcba9501215403bdc4577acc92ff2",
     "status": "pass",
     "symbols": [
       "?Function15d3ac0@Obj15d3ac0@@QEAAXAEBUGViewport@@@Z"
@@ -94,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5479c0d37e8fe22ca63587fed790e3f25e43e79fcccddfce1433ce166841d8f6",
           "code_sections": 1,
-          "object_sha256": "17c99a97e3e9e957e51c441d615d601be30e4f2ad8daf88a2838fc1c4315938f"
+          "object_sha256": "70d72cda073cfbbd0e151510277750cb5b0a0097ce7483652b7ed729528d202f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Obj15d3ac0.cpp",
-          "source_revision": "694c0ab8d788bb74fd8589853045f603b87f3f9d6069cee8731038bce47a6502"
+          "source_revision": "aaba0d97793550dbdb6333c538e0ba1da7dfcba9501215403bdc4577acc92ff2"
         },
         "symbol_map_sha256": "c9630f1cf781f4c1026d3b20e01ac10575c0688615bd4ae405c178b1ab728a24",
         "target": {
@@ -178,10 +180,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Obj15d3ac0.cpp",
-    "digest": "694c0ab8d788bb74fd8589853045f603b87f3f9d6069cee8731038bce47a6502",
+    "digest": "aaba0d97793550dbdb6333c538e0ba1da7dfcba9501215403bdc4577acc92ff2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GFxMovieRoot_d48120.h",
       "reconstruction/thirdparty/scaleform/GFxMovieRoot_d48a20.h",
+      "reconstruction/thirdparty/scaleform/GViewport_d48120.h",
       "reconstruction/unmapped/support/Obj15d3ac0.cpp",
       "reconstruction/unmapped/support/Obj15d3ac0.h",
       "reconstruction/unmapped/support/UIRenderer_15d31c0.h"

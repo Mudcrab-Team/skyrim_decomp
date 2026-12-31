@@ -1,12 +1,16 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the declarations of the merged unit unmapped/support/BSUserContent, which draw on community headers and the image's run-time type information; the included headers bscore/BSString_10d710.h and bscore/BSTArray_ce0a20.h, which draw on sibling game-code names and bodies, 2013 map names, CrashLogger PDB names and community headers, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the classes and their members are those of the merged unit unmapped/support/BSUserContent, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail, the two classes that are only named and the copy constructor are written from the pinned image listing; the element types of the arrays at 1B0, 1C8 and 228 are guesses from the way that listing copies the arrays; the copies of the arrays and strings that it runs are adapted bodies.
+// ContentRecord125cf90, a_record: GUESS(low); as in the merged unmapped/support/BSUserContent_125cf90.h
 // BSPlatform::BSUserContent: EXE_RTTI; an object made by the function at 0x584ba0 has the virtual functions of this class (0x18f0928) and copies of the members of its argument, so the function is the copy constructor
 // BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
 // unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkC8, unkD0, unkF8, unk100, unk101, unk102, unk103, unk104, unk105, unk106, unk107, unk108, unk109, unk10A, unk10B, unk10C, unk10D, unk10E, unk10F, unk110, unk111, unk112, unk114, unk118, unk120, unk130, unk140, unk148, unk150, unk170, unk178, unk180, unk188, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228, unk240, unk258: GUESS(low) STANDIN; members of BSUserContent: types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
 // fileSize, rating, ratingCount, favorites, downloads: OBSERVED; the names the image gives these values in the script entry that skyrim/interface/FreeFunction_5b1cd0.cpp makes
 // BSUserContent::GetKey, BSUserContent::GetFileSize, BSUserContent::Function125e450, BSUserContent::Function125dfb0, a_index: GUESS(low)
 // BSUserContent::GetRating, BSUserContent::GetRatingCount, BSUserContent::GetFavorites, BSUserContent::GetUnkF8, BSUserContent::GetUnk101, BSUserContent::GetUnk104, BSUserContent::GetUnk105, BSUserContent::GetUnk106, BSUserContent::GetUnk107, BSUserContent::GetUnk108, BSUserContent::GetUnk10B, BSUserContent::GetUnk10C, BSUserContent::GetUnk10F, BSUserContent::GetUnk112, BSUserContent::GetUnk180, BSUserContent::GetUnk188: GUESS(low)
+// ContentRecord125d0a0: GUESS(low); another form of the record, which the function at 0x125d0a0 takes; the merged unmapped/support/Obj125d0a0 compiles that function on a stand-in
+// CuratedListContentData_13ff800, CuratedListBundleData_13ff560, a_data: as in the merged unmapped/support/FreeFunction_13ff800.h and unmapped/support/FreeFunction_13ff560.h
+// BSUserContent::Function125e360, BSUserContent::GetUnk98, BSUserContent::GetUnk190, BSUserContent::GetUnk1A0: GUESS(low)
 // BSString: from bscore/BSString_10d710.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTArray::Add, BSTArray::ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); the bodies stand in BSTArray_ce0a20.h
@@ -23,12 +27,18 @@
 
 // User content for the units bscore/BSTArray_*.cpp that store it in an array. The merged unit unmapped/support/BSUserContent has the same
 // classes, but its header brings another BSTArray.
+struct ContentRecord125cf90;
+struct ContentRecord125d0a0;
+class CuratedListContentData_13ff800;
+class CuratedListBundleData_13ff560;
+
 namespace BSPlatform
 {
     // A number and a text.
     struct NumberedText
     {
         NumberedText(const NumberedText& a_other);  // callee at 0xce7ac0, declared only
+        ~NumberedText();                            // callee at 0xce7b10, declared only
 
         std::uint32_t number;  // 00
         BSString text;         // 08
@@ -88,6 +98,12 @@ namespace BSPlatform
     {
     public:
         BSUserContent(const BSUserContent& a_other);  // compared: 0x584ba0
+        explicit BSUserContent(const ::ContentRecord125cf90& a_record);  // callee at 0x125cf90, declared only
+        explicit BSUserContent(const ::ContentRecord125d0a0& a_record);  // callee at 0x125d0a0, declared only
+        // The content and the bundles of a curated list. The merged unmapped/support/Obj125cf40 and Obj125d050 compile the two functions on stand-ins
+        // under the names of those, so the names here differ from theirs.
+        explicit BSUserContent(const ::CuratedListContentData_13ff800& a_data);  // callee at 0x125cf40, declared only
+        explicit BSUserContent(const ::CuratedListBundleData_13ff560& a_data);   // callee at 0x125d050, declared only
         virtual ~BSUserContent();                     // declared only
         BSUserContent& operator=(const BSUserContent& a_other);  // callee at 0x125f640, declared only
 
@@ -97,6 +113,8 @@ namespace BSPlatform
         const char* Function125e450(std::uint32_t a_index) const;  // callee at 0x125e450, declared only
         // The picture with this index, or null.
         std::shared_ptr<ContentObject1B0> Function125dfb0(std::uint32_t a_index) const;  // callee at 0x125dfb0, declared only
+        // guess: the last of the pieces at 228 in the order of their times, as in the merged unmapped/support/ItemList_125e360.h.
+        std::shared_ptr<ContentObject228> Function125e360() const;  // callee at 0x125e360, declared only
         // The size of the download.
         std::uint64_t GetFileSize() const { return fileSize; }
         // Each of these returns the member it is named after.
@@ -116,6 +134,10 @@ namespace BSPlatform
         bool GetUnk112() const { return unk112; }
         std::uint64_t GetUnk180() const { return unk180; }
         std::uint64_t GetUnk188() const { return unk188; }
+        // Each of these returns a copy of the member it is named after.
+        NumberedText GetUnk98() const { return unk98; }
+        std::shared_ptr<void> GetUnk190() const { return unk190; }
+        std::shared_ptr<void> GetUnk1A0() const { return unk1A0; }
 
         BSString unk08;                                                 // 008
         BSString unk18;                                                 // 018

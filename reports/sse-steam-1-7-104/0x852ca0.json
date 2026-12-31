@@ -27,11 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "01786d8f1b5afd343813e15a34a0475e32298f415335a7b34d373940e0ffd754",
+        "object_sha256": "2ead95787fc5f20f8b902231a639be25a265cf707d9a7237a1fbe40199cad082",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
           "reconstruction/skyrim/ai/combat/CombatManager_852ca0.h",
@@ -45,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5157e92861bd0125d99edd8cbf5782ceb0051ae6",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0784275b24f1ae0d3e2e50ec00b4cc09803aacf6",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52593062285,
+    "run_id": 53008332875,
     "rva": "0x852ca0",
     "schema": 2,
-    "source_sha256": "fb7a4d1fe4a2db69ac37f1377c11c45bed13fd91e4a6af9960b43fd6ee560101",
+    "source_sha256": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb",
     "status": "pass",
     "symbols": [
       "?UpdateCombatMusic@CombatManager@@QEAAXXZ"
@@ -108,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "6a58760084ad5f73ff81fc48c6d628fb854d424ecdc2d5a2f4e133c9ec2ccf1f",
           "code_sections": 1,
-          "object_sha256": "01786d8f1b5afd343813e15a34a0475e32298f415335a7b34d373940e0ffd754"
+          "object_sha256": "2ead95787fc5f20f8b902231a639be25a265cf707d9a7237a1fbe40199cad082"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
-          "source_revision": "fb7a4d1fe4a2db69ac37f1377c11c45bed13fd91e4a6af9960b43fd6ee560101"
+          "source_revision": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb"
         },
         "symbol_map_sha256": "0e600961c7d6b2d2369a3edee822217cb11d050b2b0d00738a5dc83103314633",
         "target": {
@@ -185,11 +184,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
-    "digest": "fb7a4d1fe4a2db69ac37f1377c11c45bed13fd91e4a6af9960b43fd6ee560101",
+    "digest": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
       "reconstruction/skyrim/ai/combat/CombatManager_852ca0.h",

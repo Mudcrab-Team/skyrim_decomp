@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,12 +28,11 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1d10ce846b4cda8b0147f194434633f61355a5d702d45021c392e97346743a64",
+        "object_sha256": "d62017d7ee133979ffaa46a10d2b81370c86e9fd7604b47d86ff46814aede5ee",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArrayAllocator.h",
           "reconstruction/bscore/MemoryManager.h",
-          "reconstruction/bscore/ScrapHeap_ce01d0.h",
           "reconstruction/skyrim/ai/combat/CombatNavmeshSearchT.h",
           "reconstruction/skyrim/ai/combat/CombatPathT.h",
           "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicy.h",
@@ -44,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d960849a64fc3df45cc74a5f9a65699a6dd18302",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "8520db6246d659161cba90652a03526fd37e7af2",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +67,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52577056829,
+    "run_id": 53010932373,
     "rva": "0x8d55b0",
     "schema": 2,
-    "source_sha256": "379e7ae493eef84e1894691679da2e4658d73df022b29b1eee4eb4be38f921df",
+    "source_sha256": "10c22262f7067b6a27dc821a2ed6df883834e022ff72befe4a19d271569cdc05",
     "status": "pass",
     "symbols": [
       "?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -100,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c342de8c3d8af297b51f2e00cef52ccbe34d50d76f567353d6437837704222cb",
           "code_sections": 3,
-          "object_sha256": "1d10ce846b4cda8b0147f194434633f61355a5d702d45021c392e97346743a64"
+          "object_sha256": "d62017d7ee133979ffaa46a10d2b81370c86e9fd7604b47d86ff46814aede5ee"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicyFindCover.cpp",
-          "source_revision": "379e7ae493eef84e1894691679da2e4658d73df022b29b1eee4eb4be38f921df"
+          "source_revision": "10c22262f7067b6a27dc821a2ed6df883834e022ff72befe4a19d271569cdc05"
         },
         "symbol_map_sha256": "d0d09036cfdaffafc1e174dff6d4672a3b943e79e8680d22a87f3bdf5aacabe4",
         "target": {
@@ -202,12 +201,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicyFindCover.cpp",
-    "digest": "379e7ae493eef84e1894691679da2e4658d73df022b29b1eee4eb4be38f921df",
+    "digest": "10c22262f7067b6a27dc821a2ed6df883834e022ff72befe4a19d271569cdc05",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArrayAllocator.h",
       "reconstruction/bscore/MemoryManager.h",
-      "reconstruction/bscore/ScrapHeap_ce01d0.h",
       "reconstruction/skyrim/ai/combat/CombatNavmeshSearchT.h",
       "reconstruction/skyrim/ai/combat/CombatPathT.h",
       "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicy.h",

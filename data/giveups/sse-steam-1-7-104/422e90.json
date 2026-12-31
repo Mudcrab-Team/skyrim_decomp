@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x422e90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "30 forms of the signature and the loop"
+      ],
+      "still_differs": "the table of one call uses another place",
+      "suspected_cause": "the iterator of the array",
+      "best_similarity": 92.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 28 forms of the loops, the callees and the last call"
+      ],
+      "still_differs": "one register",
+      "suspected_cause": "the type of the last arguments",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

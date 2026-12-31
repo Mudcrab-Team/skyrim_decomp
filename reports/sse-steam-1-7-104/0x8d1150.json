@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1b76482f5459f2e12c7c715c129365d4d6492e249aa3dec1b6cb4d9f871a7b4b",
+        "object_sha256": "35a48c80ecd8c8f7f70f4b1040261be5c1639441bff04acc7e4b920398286861",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -36,6 +36,7 @@
           "reconstruction/skyrim/ai/combat/CombatBehaviorCastShout_8d1150.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorContextShout_8d0b00.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatPath.h",
@@ -45,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 53008332875,
     "rva": "0x8d1150",
     "schema": 2,
-    "source_sha256": "facdabdf88a6ddacc888e992d2fe0a8eb8be66fcc7c49f4a98c5e056d319d727",
+    "source_sha256": "5083d585212567dbcd816dc9c30626db41aa937e952f8ac4b1d07538b82e3c79",
     "status": "pass",
     "symbols": [
       "?Enter@CombatBehaviorCastShout@@QEAAXXZ"
@@ -101,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3ff68ea59e942ae3a8ee92c4b9cb6e92f3991af5f5e2ac8264b6b74274d721f2",
           "code_sections": 5,
-          "object_sha256": "1b76482f5459f2e12c7c715c129365d4d6492e249aa3dec1b6cb4d9f871a7b4b"
+          "object_sha256": "35a48c80ecd8c8f7f70f4b1040261be5c1639441bff04acc7e4b920398286861"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorCastShout_8d1150.cpp",
-          "source_revision": "facdabdf88a6ddacc888e992d2fe0a8eb8be66fcc7c49f4a98c5e056d319d727"
+          "source_revision": "5083d585212567dbcd816dc9c30626db41aa937e952f8ac4b1d07538b82e3c79"
         },
         "symbol_map_sha256": "bcbd2de9fd1dcf76cb1da7ce9765b0ca650a1f623a3784ed1b1f86a3842c5ad7",
         "target": {
@@ -221,7 +222,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorCastShout_8d1150.cpp",
-    "digest": "facdabdf88a6ddacc888e992d2fe0a8eb8be66fcc7c49f4a98c5e056d319d727",
+    "digest": "5083d585212567dbcd816dc9c30626db41aa937e952f8ac4b1d07538b82e3c79",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -231,6 +232,7 @@
       "reconstruction/skyrim/ai/combat/CombatBehaviorCastShout_8d1150.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorContextShout_8d0b00.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatPath.h",

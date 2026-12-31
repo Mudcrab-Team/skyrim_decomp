@@ -26,12 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f32902638208b53edb97bb420ffe2a9b1513aa172fb3d2309e77312aef64faab",
+        "object_sha256": "80497318cf3768f689d49f9ccddcd1cdc91d8d56106d928eba05c6afc1387470",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatPath.h",
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52975850659,
     "rva": "0x88ccf0",
     "schema": 2,
-    "source_sha256": "8187d477c35fa76579fad5a7454da0500e427f703d1599e0c0ab2fe66eeb8851",
+    "source_sha256": "0aac47d5526bfa66df173e8e5ab2266cfb6fa1dea105657a7da1a7bcc69f25f3",
     "status": "pass",
     "symbols": [
       "?Function88ccf0@Owner88ccf0@@QEAA_NXZ"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "fea51b1121ea7f407bba6ddfa142a0a0c45fed5af3d1fed30fc71e7222871873",
           "code_sections": 1,
-          "object_sha256": "f32902638208b53edb97bb420ffe2a9b1513aa172fb3d2309e77312aef64faab"
+          "object_sha256": "80497318cf3768f689d49f9ccddcd1cdc91d8d56106d928eba05c6afc1387470"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Owner88ccf0_88ccf0.cpp",
-          "source_revision": "8187d477c35fa76579fad5a7454da0500e427f703d1599e0c0ab2fe66eeb8851"
+          "source_revision": "0aac47d5526bfa66df173e8e5ab2266cfb6fa1dea105657a7da1a7bcc69f25f3"
         },
         "symbol_map_sha256": "f261ebd3fef48f61a299b55f67bcd93a8e480904bb27ac9bfacdb9ed5de8d498",
         "target": {
@@ -182,12 +183,13 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Owner88ccf0_88ccf0.cpp",
-    "digest": "8187d477c35fa76579fad5a7454da0500e427f703d1599e0c0ab2fe66eeb8851",
+    "digest": "0aac47d5526bfa66df173e8e5ab2266cfb6fa1dea105657a7da1a7bcc69f25f3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatPath.h",

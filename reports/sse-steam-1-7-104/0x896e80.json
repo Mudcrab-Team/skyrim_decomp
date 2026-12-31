@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "05fa0d5168f50709a47aba69807d20cbe62616ff93b96298312fe5bfe9a14ead",
+        "object_sha256": "d656f1ddea5bf505ccc0dc38de84aa57468bc7ccdeacf8cd05b19e168ed89acd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -34,6 +34,7 @@
           "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.cpp",
           "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatPath.h"
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52975850659,
     "rva": "0x896e80",
     "schema": 2,
-    "source_sha256": "d516b14b139d08c9d94df9eae3090b65851d04b72578a3a02ba125ba2ba702b9",
+    "source_sha256": "6694c4f9c9a2a52ddb832630587a424ac63e65b8feecc2eaf0abe2b3b6be5597",
     "status": "pass",
     "symbols": [
       "?CheckShouldStop@CombatBehaviorContextFlankingMovement@@QEAA_NM@Z"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "10671dd658be2808114fb33ddbf382f260ba0fcb66fb7c563b07b1eb80de17dc",
           "code_sections": 5,
-          "object_sha256": "05fa0d5168f50709a47aba69807d20cbe62616ff93b96298312fe5bfe9a14ead"
+          "object_sha256": "d656f1ddea5bf505ccc0dc38de84aa57468bc7ccdeacf8cd05b19e168ed89acd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.cpp",
-          "source_revision": "d516b14b139d08c9d94df9eae3090b65851d04b72578a3a02ba125ba2ba702b9"
+          "source_revision": "6694c4f9c9a2a52ddb832630587a424ac63e65b8feecc2eaf0abe2b3b6be5597"
         },
         "symbol_map_sha256": "7b8ff48c958ba20abbd4910c112a9618bad157f2461a71e9e2ed91a2dabdb914",
         "target": {
@@ -218,7 +219,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.cpp",
-    "digest": "d516b14b139d08c9d94df9eae3090b65851d04b72578a3a02ba125ba2ba702b9",
+    "digest": "6694c4f9c9a2a52ddb832630587a424ac63e65b8feecc2eaf0abe2b3b6be5597",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -226,6 +227,7 @@
       "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.cpp",
       "reconstruction/skyrim/ai/combat/CombatBehaviorContextFlankingMovement_896e80.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatPath.h"

@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkShape, bhkSphereRepShape, bhkConvexShape, bhkShapeCollection, bhkBvTreeShape, bhkHeightFieldShape, bhkCapsuleShape, bhkBoxShape, bhkSphereShape, bhkConvexTransformShape, bhkConvexTranslateShape, bhkConvexVerticesShape, bhkCylinderShape, bhkTriangleShape, bhkNiTriStripsShape, bhkPackedNiTriStripsShape, bhkTriSampledHeightFieldBvTreeShape, bhkPlaneShape, bhkMoppBvTreeShape: EXE_RTTI
 // CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB gives five of the clones the same name
-// bhkShape::CopyMembers, bhkShape::unk20, objectCount, bhkCapsuleShape::Function1088c00, bhkCapsuleShape::GetFirst, bhkCapsuleShape::GetSecond, a_first, a_second, a_radius: GUESS(low)
+// bhkShape::CopyMembers, bhkShape::unk20, objectCount, bhkCapsuleShape::Function1088c00, bhkCapsuleShape::GetFirst, bhkCapsuleShape::GetSecond: GUESS(low)
 // CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
-// Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
+// Unk_2B, Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
 // bhkShapeCinfo, bhkConvexShapeCinfo, bhkCapsuleShapeCinfo, bhkBoxShapeCinfo, bhkConvexTransformShapeCinfo, bhkConvexTranslateShapeCinfo, bhkConvexVerticesShapeCinfo, bhkCylinderShapeCinfo, bhkTriangleShapeCinfo, bhkPlaneShapeCinfo, bhkBvTreeShapeCinfo, bhkMoppBvTreeShapeCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BuildTree, a_collection, a_option: GUESS(low)
+// a_first, a_second, a_radius, a_free: GUESS(low)
 // SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); old address suffix omitted
 // a_stream: GUESS(low)
 #pragma once
@@ -208,6 +209,7 @@ public:
     bhkNiTriStripsShape() { ++objectCount; }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
+    void Unk_2B(bool a_free) override;                            // 2B
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 

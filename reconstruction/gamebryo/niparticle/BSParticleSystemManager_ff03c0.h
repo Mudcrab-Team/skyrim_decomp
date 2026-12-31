@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleSystemManager, NiNode, NiAVObject: EXE_RTTI
-// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, NiPointer, _ptr, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, _ptr, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // BSParticleSystemManager::FindChildIndex, g_sceneGraphLock332e310, guarded, unk04, unk08: GUESS(low)
 // Adapted bodies: none
 // BSReadLockGuard::BSReadLockGuard and BSReadLockGuard::~BSReadLockGuard resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:116 and :121 (MIT) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -10,6 +11,8 @@
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPointer_194880.h"
+#include "../nimain/NiTArray_150ed00.h"
 
 class BSReadWriteLock
 {
@@ -42,31 +45,6 @@ private:
     BSReadWriteLock& guarded;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* _ptr;
-};
-
-template <class T>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    // 08
-    T* _data;
-    // 10
-    std::uint16_t _capacity;
-    // 12: one past the highest slot in use
-    std::uint16_t _freeIdx;
-    // 14
-    std::uint16_t _size;
-    // 16
-    std::uint16_t _growthSize;
-};
-
 class NiAVObject
 {
 public:
@@ -80,6 +58,7 @@ class NiNode : public NiAVObject
 {
 public:
     // 110
+    // The child count uses _freeIdx, one past the highest slot in use.
     NiTArray<NiPointer<NiAVObject>> children;
 };
 static_assert(0x128 == sizeof(NiNode), "the child array ends the node");

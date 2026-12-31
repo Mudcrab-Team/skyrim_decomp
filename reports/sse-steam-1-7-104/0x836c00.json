@@ -26,10 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "abf18bdb973374c95d6fcf450ba19eefb56fa6291803e31e8aeab503bf497a69",
+        "object_sha256": "02458ec5a631120699a0539a3b2f92c2327fba84916e854a884d3a63b7afce5b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5157e92861bd0125d99edd8cbf5782ceb0051ae6",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0784275b24f1ae0d3e2e50ec00b4cc09803aacf6",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52593062285,
+    "run_id": 53008332875,
     "rva": "0x836c00",
     "schema": 2,
-    "source_sha256": "6207fa2689b1012fd6f32309b36b77083df2b9ef1d4b6bd45d0c54d64f7f0693",
+    "source_sha256": "c65eea0e265ce1949898941663890b72f9c161cf1bfec0506035c8262b6bfdbe",
     "status": "pass",
     "symbols": [
       "?CheckShouldEquip@CombatMagicCasterBoundItem@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "f3e359d221afb23ac68cc20ada210a276a02168beca465e454dbdd6c16b8feed",
           "code_sections": 3,
-          "object_sha256": "abf18bdb973374c95d6fcf450ba19eefb56fa6291803e31e8aeab503bf497a69"
+          "object_sha256": "02458ec5a631120699a0539a3b2f92c2327fba84916e854a884d3a63b7afce5b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",
-          "source_revision": "6207fa2689b1012fd6f32309b36b77083df2b9ef1d4b6bd45d0c54d64f7f0693"
+          "source_revision": "c65eea0e265ce1949898941663890b72f9c161cf1bfec0506035c8262b6bfdbe"
         },
         "symbol_map_sha256": "5012498c66926f37ff204af89993b7a7cd52409481396c1baffd97ef1fd607b7",
         "target": {
@@ -207,10 +208,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",
-    "digest": "6207fa2689b1012fd6f32309b36b77083df2b9ef1d4b6bd45d0c54d64f7f0693",
+    "digest": "c65eea0e265ce1949898941663890b72f9c161cf1bfec0506035c8262b6bfdbe",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatMagicCasterBoundItem_836c00.cpp",

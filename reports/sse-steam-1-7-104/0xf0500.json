@@ -26,10 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0c4ad9596d43662c0528ab882ed19ccd7a4c84edb309f9a14fe17dde5669bd52",
+        "object_sha256": "527e8885c8ae24312c6e95e58ddb5d505a80ea9c8b1c51296c762062a1b81457",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSString_10d710.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
           "reconstruction/unmapped/support/DebugTextData_f0500.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "04e787d1c18d08e2a4699f82fe56ce270df93534",
+    "base_sha": "4a65e2bac52d9c95610a55d7c68a061feb01b52d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "472b46203b798c70d87227704a1310f05a718db6",
+    "head_sha": "dcf31fd44f8c7166808cd5ed57d483c5cf3cdb0f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52610811212,
+    "run_id": 53016156222,
     "rva": "0xf0500",
     "schema": 2,
-    "source_sha256": "7ecded7107ad8d38526bd77bbb619956932ae0204a512459ec14c0cefd425960",
+    "source_sha256": "4b88fb2da76b33543644c09dd054bdb63c4be1f484e0696c7cf116d4145a4ac6",
     "status": "pass",
     "symbols": [
       "??__EpDebugTextList@@YAXXZ"
@@ -81,10 +82,13 @@
     "unit": "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "drafter_model": "gpt-6",
   "function_id": "sse-steam-1-7-104-0xf0500",
   "match_record_schema": 3,
   "matchers": [
+    {
+      "handle": "yn1046"
+    },
     {
       "handle": "fullclogdestroyer"
     },
@@ -113,9 +117,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "faa50111a05040fa272d6d7c69493f86c41d41b25ae5c24d0be964933db3f1cc",
+          "code_section_sha256": "125b2957b97b0e19a6fbdfc65e06c4cf5a692fde27c7ac6f19be1759390dbb26",
           "code_sections": 1,
-          "object_sha256": "0c4ad9596d43662c0528ab882ed19ccd7a4c84edb309f9a14fe17dde5669bd52"
+          "object_sha256": "527e8885c8ae24312c6e95e58ddb5d505a80ea9c8b1c51296c762062a1b81457"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -156,13 +160,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-6p7nwnbf-h5izjk5o-bituz3vq-vzld2kg6-dsihgnap-gdfbrmya-iatq",
-            "object_sha256": "0c4ad9596d43662c0528ab882ed19ccd7a4c84edb309f9a14fe17dde5669bd52",
+            "map_key": "local-mq3hmnae-3ndqhgsm-2cc6izm5-taeupmrr-fhownz2p-ts37cdqb-4okq",
+            "object_sha256": "527e8885c8ae24312c6e95e58ddb5d505a80ea9c8b1c51296c762062a1b81457",
             "section_name": ".text$di",
             "section_number": 3,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
-            "source_revision": "7ecded7107ad8d38526bd77bbb619956932ae0204a512459ec14c0cefd425960",
+            "source_revision": "4b88fb2da76b33543644c09dd054bdb63c4be1f484e0696c7cf116d4145a4ac6",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -191,9 +195,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
-          "source_revision": "7ecded7107ad8d38526bd77bbb619956932ae0204a512459ec14c0cefd425960"
+          "source_revision": "4b88fb2da76b33543644c09dd054bdb63c4be1f484e0696c7cf116d4145a4ac6"
         },
-        "symbol_map_sha256": "18e40b7064d04f766f883dedd64173cce35022b3ba361e5f61d5ebe773835b84",
+        "symbol_map_sha256": "0838ff2fa70231288bc868139d0364dbc41cdebc0e295b18bb9a58117e6c1823",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -204,19 +208,20 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
-    "digest": "7ecded7107ad8d38526bd77bbb619956932ae0204a512459ec14c0cefd425960",
+    "digest": "4b88fb2da76b33543644c09dd054bdb63c4be1f484e0696c7cf116d4145a4ac6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSString_10d710.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/unmapped/support/DebugTextData_f0500.cpp",
       "reconstruction/unmapped/support/DebugTextData_f0500.h"
     ]
   },
-  "submitter": "fullclogdestroyer",
+  "submitter": "yn1046",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/18e40b7064d04f766f883dedd64173cce35022b3ba361e5f61d5ebe773835b84.json",
-    "sha256": "18e40b7064d04f766f883dedd64173cce35022b3ba361e5f61d5ebe773835b84"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0838ff2fa70231288bc868139d0364dbc41cdebc0e295b18bb9a58117e6c1823.json",
+    "sha256": "0838ff2fa70231288bc868139d0364dbc41cdebc0e295b18bb9a58117e6c1823"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

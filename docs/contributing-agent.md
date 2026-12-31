@@ -86,7 +86,8 @@ you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks th
 `tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
 until the bot merges, and is not a contributor check. Do not move an existing
 member or change a matched function's code: either fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it.
+ships in the same PR as the units that use it; the bot refuses a PR whose changed files hold no unit
+(`.cpp`) of their own, even when accepted units include the header.
 
 The recorded symbol of a matched function may change in three ways only, and the PR description has to
 name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type
@@ -212,6 +213,11 @@ and for no other (`docs/authorizations.md`; that the range was built with VS 200
 image, which `setup` names. It reads about 11 MB of that image and needs `cabextract` on macOS/Linux. This compiler is
 C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
 
+Visual Studio 2017 15.4 (`cl` 19.11.25548) is admitted for whole functions inside the two pad library ranges,
+0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fd0, and for no other (`docs/authorizations.md`). Its recipes are
+`msvc-19.11.25548-o2*`. Use `vs2017-15.4` in place of `havok` below, with `--accept-vs2017-license` (the Visual Studio
+2017 Build Tools licence, which a person reads and accepts). It needs `git`. A PR bot does not install it itself.
+
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
    first; never pass the flag for them. It reads only the compiler packages (about 16 MB) from Microsoft's own
@@ -244,7 +250,7 @@ Ask when the helper reports these decisions; account, fork and sign-in steps als
 2. Microsoft's licence for the Visual Studio 2017 Build Tools (exit 7, `licence` field). Show
    the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The two
    VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`) and VS 2005 the
-   Windows SDK's (`--accept-vs2005-license`), asked the same way.
+   Windows SDK's (`--accept-vs2005-license`), asked the same way, as is VS 2017 15.4 (`--accept-vs2017-license`).
 3. System prompts such as Rosetta 2, a `sudo` password or winget source terms. Package installs
    themselves need no decision: pass `--yes`.
 

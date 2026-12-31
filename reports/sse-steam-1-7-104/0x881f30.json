@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0182e2b8bb4bd38b7575b5bded1c13860984f252a5d23a2a02b369815acb1998",
+        "object_sha256": "cacbe5dcc4a4e55921021ce79f5e86ff70489be5c6d9f01e0ba21da8f1824dc1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatActorRef.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode.h",
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 53008332875,
     "rva": "0x881f30",
     "schema": 2,
-    "source_sha256": "d4dee6699730861aae12417f7a55536cfac6ec1076b3145bf7b5da29451bfc95",
+    "source_sha256": "61e05d20a6b28baff532e955fb3e0df296bf9d8e5b7dc4403b8a7109412c0a7f",
     "status": "pass",
     "symbols": [
       "?Slot04@?$CombatBehaviorTreeNodeObjectBase_881f30@VCombatBehaviorBash@@@@UEAAXPEAVCombatBehaviorThread@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1cda2c0eb0b8aaa5d472b524441fcd23df0f141873f8754ef2b56f8a391f44b3",
           "code_sections": 3,
-          "object_sha256": "0182e2b8bb4bd38b7575b5bded1c13860984f252a5d23a2a02b369815acb1998"
+          "object_sha256": "cacbe5dcc4a4e55921021ce79f5e86ff70489be5c6d9f01e0ba21da8f1824dc1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881f30.cpp",
-          "source_revision": "d4dee6699730861aae12417f7a55536cfac6ec1076b3145bf7b5da29451bfc95"
+          "source_revision": "61e05d20a6b28baff532e955fb3e0df296bf9d8e5b7dc4403b8a7109412c0a7f"
         },
         "symbol_map_sha256": "4a30a04e520aea703ab7f304971969374bf892294c5cf311487fbdf428e4c95c",
         "target": {
@@ -208,11 +209,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881f30.cpp",
-    "digest": "d4dee6699730861aae12417f7a55536cfac6ec1076b3145bf7b5da29451bfc95",
+    "digest": "61e05d20a6b28baff532e955fb3e0df296bf9d8e5b7dc4403b8a7109412c0a7f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatActorRef.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode.h",

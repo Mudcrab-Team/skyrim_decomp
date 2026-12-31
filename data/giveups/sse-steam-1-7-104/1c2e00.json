@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1c2e00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "other assignments of the smart pointer",
+        "other forms of the lookup",
+        "the stream in a local"
+      ],
+      "still_differs": "who owns the stream while the archive is removed",
+      "suspected_cause": "not known",
+      "best_similarity": 38.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "removal from a hash table of smart pointers: two-level removal with a hash member and a conditional removal template",
+        "functor by reference, by const reference, named and temporary",
+        "assignment declared only, with the merged body, with direct counts and with policy functions",
+        "lock guard by pointer, by reference, in an inner scope",
+        "while, for, do-while and flag loops; helper around the loop"
+      ],
+      "still_differs": "the target calls the smart pointer assignment at 0x1c6ab0 although its body is visible, ours inlines it",
+      "suspected_cause": "the size of the inlined tree around the assignment; marking the assignment noinline closes nearly everything, but merged 0x1c3030 inlines the same one",
+      "best_similarity": 39.5,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

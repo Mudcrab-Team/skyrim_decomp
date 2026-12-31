@@ -28,13 +28,14 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "23188fab466d86cf55f311c3c164b91df7863e8c0623d7a1a61eeb4a9f48c830",
+        "object_sha256": "9b77499a1dbb7f869c94f3cd8463138c9cc294fb0ef55c3a1b4e67ce19262006",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/gamebryo/nimain/NiSpotLight_f16000.cpp",
           "reconstruction/gamebryo/nimain/NiSpotLight_f16000.h"
         ]
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7264a6f197ce2db328e8c33a85ceede4aa3175d0",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f8cf561b17a370767c19a3e8bb8edd981ab6e8bd",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630116977,
+    "run_id": 52974725336,
     "rva": "0xf16000",
     "schema": 2,
-    "source_sha256": "3c45b75a367eb1c32168114f94c91c9bb41eec18bc7456e0d45e41d1f0b4349d",
+    "source_sha256": "8508e0e4432ea4e76aa449dc38de0be5f91d3474db1f2c5ce290978ffafd6d8d",
     "status": "pass",
     "symbols": [
       "?CreateClone@NiSpotLight@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "a5e37d41b7864d681484733e0fc1335fa4028bdec6ccebe38b115cb2f2e91f07",
           "code_sections": 3,
-          "object_sha256": "23188fab466d86cf55f311c3c164b91df7863e8c0623d7a1a61eeb4a9f48c830"
+          "object_sha256": "9b77499a1dbb7f869c94f3cd8463138c9cc294fb0ef55c3a1b4e67ce19262006"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiSpotLight_f16000.cpp",
-          "source_revision": "3c45b75a367eb1c32168114f94c91c9bb41eec18bc7456e0d45e41d1f0b4349d"
+          "source_revision": "8508e0e4432ea4e76aa449dc38de0be5f91d3474db1f2c5ce290978ffafd6d8d"
         },
         "symbol_map_sha256": "2969975b166f723704db34528b350eaf1d85faf43679aaeb93e146c1f4dca751",
         "target": {
@@ -202,13 +203,14 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiSpotLight_f16000.cpp",
-    "digest": "3c45b75a367eb1c32168114f94c91c9bb41eec18bc7456e0d45e41d1f0b4349d",
+    "digest": "8508e0e4432ea4e76aa449dc38de0be5f91d3474db1f2c5ce290978ffafd6d8d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/gamebryo/nimain/NiSpotLight_f16000.cpp",
       "reconstruction/gamebryo/nimain/NiSpotLight_f16000.h"
     ]

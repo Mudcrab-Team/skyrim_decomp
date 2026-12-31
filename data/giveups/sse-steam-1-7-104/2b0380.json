@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b0380",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared both orderings of the orientation tests with shared and expanded slope calculations."
+      ],
+      "still_differs": "Compiled output differs in the order of the two orientation cases.",
+      "suspected_cause": "Selecting the unflipped case first changes the lifetime of the two slopes.",
+      "best_similarity": 92.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 100 forms of the terms and their order"
+      ],
+      "still_differs": "vector registers and one early load",
+      "suspected_cause": "the point or vector class of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

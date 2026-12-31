@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d6339c5f97cb736d14f77b2b675fb76f881f15b017e8eac6f7a66b9dd99fb1f0",
+        "object_sha256": "a7c5da08ff7ba505d767ab3e9208afb5b53f6fbc1c0ed6bc83b3fbb55a264558",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -34,6 +34,7 @@
           "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.cpp",
           "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
           "reconstruction/skyrim/ai/combat/CombatInventory.h",
           "reconstruction/skyrim/ai/combat/CombatMagicItemData.h",
@@ -43,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52975850659,
     "rva": "0x88d360",
     "schema": 2,
-    "source_sha256": "b820dcd111e36a41f4000a8e1ab9f1854b721fb102ca83184917ea27dedb7764",
+    "source_sha256": "5d6f86c16bce1b32de08561f2c0593a3cee3fa3dbe2e3973b6ab308bbbafffc5",
     "status": "pass",
     "symbols": [
       "?Enter@CombatBehaviorEquipRangedWeapon@@QEAAXXZ"
@@ -106,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "2b71d76c7797c42d2d72143e3935c73f3e194513b00c3ec434bfe217b3f81854",
           "code_sections": 3,
-          "object_sha256": "d6339c5f97cb736d14f77b2b675fb76f881f15b017e8eac6f7a66b9dd99fb1f0"
+          "object_sha256": "a7c5da08ff7ba505d767ab3e9208afb5b53f6fbc1c0ed6bc83b3fbb55a264558"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.cpp",
-          "source_revision": "b820dcd111e36a41f4000a8e1ab9f1854b721fb102ca83184917ea27dedb7764"
+          "source_revision": "5d6f86c16bce1b32de08561f2c0593a3cee3fa3dbe2e3973b6ab308bbbafffc5"
         },
         "symbol_map_sha256": "2b59364ecf60751742cf0628670b1345beded858c2da955501fbc9d729a80da6",
         "target": {
@@ -211,7 +212,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.cpp",
-    "digest": "b820dcd111e36a41f4000a8e1ab9f1854b721fb102ca83184917ea27dedb7764",
+    "digest": "5d6f86c16bce1b32de08561f2c0593a3cee3fa3dbe2e3973b6ab308bbbafffc5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -219,6 +220,7 @@
       "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.cpp",
       "reconstruction/skyrim/ai/combat/CombatBehaviorEquipRangedWeapon_88d360.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",
       "reconstruction/skyrim/ai/combat/CombatInventory.h",
       "reconstruction/skyrim/ai/combat/CombatMagicItemData.h",

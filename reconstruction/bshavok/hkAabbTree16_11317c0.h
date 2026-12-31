@@ -2,9 +2,9 @@
 // Code origin: AddLeaf follows the merged bshavok/TreeInsert_1131a70.cpp and Compress the merged unmapped/support/FreeFunction_113bc40.cpp, both checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TreeInsert_1131a70::Insert from bshavok/TreeInsert_1131a70.cpp (CC0-1.0); QueryAabb_113bc40 from unmapped/support/FreeFunction_113bc40.cpp (CC0-1.0).
-// hkAabbTree16_11317c0, AddLeaf, LinkLeaf, Compress, ToCoordinate, kGridShift, offsetMin, offsetMax, scale, inverseScale: GUESS(low) STANDIN; the merged tree with node members ends in front of the vectors, and the one with the vectors in hkAabbTree_1130b80.h does not define its nodes
-// TreeNodePool_11317c0, From, GetNode, TakeNode: GUESS(low) STANDIN; the merged pool leaves out both functions, which have compared units of their own as IndexedAccess::RecordAt_1135e20 and Owner1136120::Function1136120
-// a_box, a_value, a_out, a_point, a_manager, a_index, a_heldNode, a_heldIndex, a_rootIndex, a_leaf, a_parent, low, high, steps, largest, zero, lowPoint, highPoint, node, pool, leaf, root, parent: GUESS(low)
+// hkAabbTree16_11317c0, AddLeaf, UpdateLeaf, DetachLeaf, LinkLeaf, Compress, ToCoordinate, kGridShift, offsetMin, offsetMax, scale, inverseScale: GUESS(low) STANDIN; the merged tree with node members ends in front of the vectors, and the one with the vectors in hkAabbTree_1130b80.h does not define its nodes
+// TreeNodePool_11317c0, From, GetNode, GetNode1135e30, TakeNode: GUESS(low) STANDIN; the merged pool leaves out these three functions, which have compared units of their own as IndexedAccess::RecordAt_1135e20, Unlock1135e30::Function1135e30 and Owner1136120::Function1136120
+// a_box, a_value, a_out, a_point, a_manager, a_index, a_heldNode, a_heldIndex, a_rootIndex, a_leaf, a_parent, freedNode, low, high, steps, largest, zero, lowPoint, highPoint, node, pool, leaf, root, parent: GUESS(low)
 // CompactTree_1136290, TreeNodePool_1136290, Node, NodeManager, Aabb_113bc40, g_quantMax_113bc40, g_quantZero_113bc40: from bshavok/TreeNodePool_1136290.h, bshavok/hkAabbTree_11370b0.h and unmapped/support/FreeFunction_113bc40.h, labelled there
 #pragma once
 
@@ -15,7 +15,7 @@
 #include "../unmapped/support/FreeFunction_113bc40.h"
 #include "TreeNodePool_1136290.h"
 
-// The node pool with the two functions that the merged class leaves out.
+// The node pool with the three functions that the merged class leaves out.
 class TreeNodePool_11317c0 : public TreeNodePool_1136290
 {
 public:
@@ -28,6 +28,9 @@ public:
     // The node with this number.
     Node* GetNode(std::uint16_t a_index);  // callee at 0x1135e20
 
+    // The same lookup; the image has a second function for it.
+    Node* GetNode1135e30(std::uint16_t a_index);  // callee at 0x1135e30
+
     // Hands out an unused node and stores its number. The pool may move, so the held node is looked up again from its number.
     Node* TakeNode(Node** a_heldNode, const std::uint16_t* a_heldIndex, std::uint16_t* a_index);  // callee at 0x1136120
 };
@@ -39,9 +42,20 @@ public:
     // Adds a leaf with a box of the world and returns the number of its node.
     std::uint16_t AddLeaf(const Aabb_113bc40& a_box, std::uint64_t a_value);  // compared: 0x11317c0
 
+    // Gives a leaf another box of the world. A leaf that is not the root is taken out and joined to the tree again.
+    void UpdateLeaf(std::uint16_t a_leaf, const Aabb_113bc40& a_box);  // compared: 0x11382c0
+
 private:
     // The boxes keep the upper 16 bits of a 31-bit grid coordinate.
     static constexpr int kGridShift = 15;
+
+    // Takes a leaf out of the tree and returns the number of the node that is no longer needed.
+    std::uint16_t DetachLeaf(std::uint16_t a_leaf)
+    {
+        std::uint16_t freedNode;
+        UnlinkLeaf(a_leaf, &freedNode);
+        return freedNode;
+    }
 
     // Presumably finds the place of a new leaf and joins it there with the help of an unused node.
     void LinkLeaf(std::uint16_t a_rootIndex, std::uint16_t a_leaf, std::uint16_t a_parent);  // callee at 0x1131c00

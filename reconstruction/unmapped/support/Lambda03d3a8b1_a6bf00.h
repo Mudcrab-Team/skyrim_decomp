@@ -7,7 +7,7 @@
 // BSPlatform, BSUserContent, TextPair, TextPairKey, GetKey, first, unk00, a_other: from bscore/BSUserContent_584ba0.h, labelled there
 // RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, labelled there
 // BNetResult, ContentIds_a686f0, ContentRecords_a686f0, Objecta69f30, Find, Functiona6b590, Functiona6b9c0, Lambda03d3a8b1, RemoveKey, a_id, a_index, others, records: from unmapped/support/Objecta69f30_a686f0.h, labelled there
-// ContentRecord_a75d30, BSContentId, Matches, operator==, BSTArray, BSTArrayHeapAllocator, Add, Clear, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, unk08, unk30: from the headers behind that one, labelled there
+// ContentRecord_a75d30, BSContentId, Matches, operator==, BSTArray, BSTArrayHeapAllocator, Add, Clear, DestructItems, MoveItems, QItems, QSize, iSize, entries, size, text, value, unk08, unk30: from the headers behind that one, labelled there
 // Adapted bodies: Objecta69f30::Find, from the merged unmapped/support/NodeFinder_a6b3e0.cpp; ContentIds_a686f0::RemoveAt, from BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h (there after momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b76b0.cpp:35 BSTArray::RemoveAt (as cited in the merged bssystem/QueuedPromoteQuestTask_3e0a50.h; CC0-1.0)
 #pragma once
@@ -35,7 +35,7 @@ inline bool IsSameContent(const BSPlatform::TextPairKey& a_key, const BSPlatform
 // Gives the name of the first parent; there must be one.
 inline const char* GetFirstParent(const ContentRecord_a75d30& a_record)
 {
-    return a_record.unk30.entries[0].text;
+    return a_record.unk30.entries[0].text.value;
 }
 
 // Looks for the record of the identifier in the first list. When that record has parents, the first of them is looked up there in its place.

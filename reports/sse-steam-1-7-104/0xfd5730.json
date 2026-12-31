@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,31 +28,32 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2eebd5da0a86e20972f2a0ffda210b5018eed04912a57434078a11598a8d05fd",
+        "object_sha256": "032a03f234fd707725cce47ae84ce9837206899b400118a2d4463fc11b15bf64",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bssystem/EntryDBBase_20bd20.h",
           "reconstruction/bssystem/EntryDBBase_5207b0.cpp",
-          "reconstruction/bssystem/EntryDBBase_5207b0.h"
+          "reconstruction/bssystem/EntryDBBase_5207b0.h",
+          "reconstruction/bssystem/ID_bea4f0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "17fbcbdd6a45a63121dcd69be1dcd63b500909f1",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "3b226da236a73c4948b3be35ed3cf98235187b9d",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52641623642,
+    "run_id": 53010932373,
     "rva": "0xfd5730",
     "schema": 2,
-    "source_sha256": "c71158598c857aa2a13582d198bbe29aafd98921756834b69e06bb758b9d8fb2",
+    "source_sha256": "ad3484f9b27366f3b0bedc5d23994208a12eaa9cdc624532112e3546d0c377b8",
     "status": "pass",
     "symbols": [
       "?BeginLoad@?$EntryDBBase@UTraitsfd5730@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraitsfd5730@@@2@AEAI@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d6391c03a46d05e4a272f1796a642721ecbf54fc77c681a0ea618928ca352440",
           "code_sections": 1,
-          "object_sha256": "2eebd5da0a86e20972f2a0ffda210b5018eed04912a57434078a11598a8d05fd"
+          "object_sha256": "032a03f234fd707725cce47ae84ce9837206899b400118a2d4463fc11b15bf64"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/EntryDBBase_5207b0.cpp",
-          "source_revision": "c71158598c857aa2a13582d198bbe29aafd98921756834b69e06bb758b9d8fb2"
+          "source_revision": "ad3484f9b27366f3b0bedc5d23994208a12eaa9cdc624532112e3546d0c377b8"
         },
         "symbol_map_sha256": "975638b1d0ba9d18b006695d74cdca59146a08caa166fb74753fdc257755f857",
         "target": {
@@ -182,14 +183,15 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/EntryDBBase_5207b0.cpp",
-    "digest": "c71158598c857aa2a13582d198bbe29aafd98921756834b69e06bb758b9d8fb2",
+    "digest": "ad3484f9b27366f3b0bedc5d23994208a12eaa9cdc624532112e3546d0c377b8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bssystem/EntryDBBase_20bd20.h",
       "reconstruction/bssystem/EntryDBBase_5207b0.cpp",
-      "reconstruction/bssystem/EntryDBBase_5207b0.h"
+      "reconstruction/bssystem/EntryDBBase_5207b0.h",
+      "reconstruction/bssystem/ID_bea4f0.h"
     ]
   },
   "submitter": "david581",

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,30 +27,32 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "134ff0e451da4073d29896e069ee369414d1554bec21f3d9e5a7217cab00a124",
+        "object_sha256": "b3c2ead50ab6137e24345c3eaef116be721adaaa2ecab77a2e5a7cbf40373dfa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsshader/BSGrassShader_1522870.cpp",
           "reconstruction/bsshader/BSGrassShader_1522870.h",
           "reconstruction/bsshader/BSShader_1578980.h",
-          "reconstruction/bsshader/DeviceContext.h"
+          "reconstruction/bsshader/DeviceContext.h",
+          "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
+          "reconstruction/skyrim/ai/combat/Setting.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea74db3b887a5d0433d8b565f7c145908a83b7b4",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "e788b8e147c615ef08dd5920baea4afa00b8ba0c",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52621459405,
+    "run_id": 53008332875,
     "rva": "0x1522870",
     "schema": 2,
-    "source_sha256": "ddc9a4512d7ad314339b459252cf1d020ce21f88d66502ee8996a58701b1d358",
+    "source_sha256": "231fb620f6104cb4c0950ba03391cd3229a77204d60cc75b6b51f8957d680f35",
     "status": "pass",
     "symbols": [
       "?SetupGeometry@BSGrassShader@@UEAAXPEAVBSRenderPass@@I@Z"
@@ -95,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "0ad8d08217ae63df83bd5829521f16293d3a3c8f573d8392fef3f91763212cdb",
           "code_sections": 1,
-          "object_sha256": "134ff0e451da4073d29896e069ee369414d1554bec21f3d9e5a7217cab00a124"
+          "object_sha256": "b3c2ead50ab6137e24345c3eaef116be721adaaa2ecab77a2e5a7cbf40373dfa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSGrassShader_1522870.cpp",
-          "source_revision": "ddc9a4512d7ad314339b459252cf1d020ce21f88d66502ee8996a58701b1d358"
+          "source_revision": "231fb620f6104cb4c0950ba03391cd3229a77204d60cc75b6b51f8957d680f35"
         },
         "symbol_map_sha256": "68e2a4fb0774bf1332caac1323e0a998bd9e73ffc345142488cba1287fa01242",
         "target": {
@@ -180,13 +182,15 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSGrassShader_1522870.cpp",
-    "digest": "ddc9a4512d7ad314339b459252cf1d020ce21f88d66502ee8996a58701b1d358",
+    "digest": "231fb620f6104cb4c0950ba03391cd3229a77204d60cc75b6b51f8957d680f35",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsshader/BSGrassShader_1522870.cpp",
       "reconstruction/bsshader/BSGrassShader_1522870.h",
       "reconstruction/bsshader/BSShader_1578980.h",
-      "reconstruction/bsshader/DeviceContext.h"
+      "reconstruction/bsshader/DeviceContext.h",
+      "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
+      "reconstruction/skyrim/ai/combat/Setting.h"
     ]
   },
   "submitter": "tooandrew",

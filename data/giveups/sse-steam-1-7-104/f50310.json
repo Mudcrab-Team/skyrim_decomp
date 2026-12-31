@@ -18,6 +18,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "overloads, temporaries and holders"
+      ],
+      "still_differs": "the original ends with a jump to 0xf50460, the draft with a call; 212 against 219 bytes",
+      "suspected_cause": "the lifetime of a temporary key",
+      "best_similarity": 96.8,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 forms: result types, scopes, temporaries; lower than the earlier record"
+      ],
+      "still_differs": "the last call",
+      "suspected_cause": "a temporary that is still alive in the draft",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
