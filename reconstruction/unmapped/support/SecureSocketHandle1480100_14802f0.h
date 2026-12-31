@@ -5,6 +5,7 @@
 // Receive14802f0: GUESS(low)
 // SecureSocketHandle1480100, IsClosed, job, kSocketClosedError, DataCallback1480100, bnet::AsyncOperationProxy, result: from unmapped/support/SecureSocketHandle1480100.h, labelled there
 // ReceiveBytes14804e0, a_bytes, a_queue, a_callback, proxy, reply: from unmapped/support/SecureSocketHandle1480100_14804e0.h, labelled there
+// BufferSpan_146d810, CallbackQueue1435cf0, Add, Clone, params, requestId, unk08: from the headers named in unmapped/support/SecureSocketHandle1480100_14804e0.h, labelled there
 #pragma once
 
 #include "SecureSocketHandle1480100.h"

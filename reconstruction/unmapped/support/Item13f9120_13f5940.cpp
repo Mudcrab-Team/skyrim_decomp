@@ -6,7 +6,7 @@
 // 0x13f5940 std::vector<Item13f9120, HookAllocator139b460<Item13f9120>>::_Emplace_reallocate<>
 // CI hash: 0x13f5940 ??$_Emplace_reallocate@$$V@?$vector@UItem13f9120@@V?$HookAllocator139b460@UItem13f9120@@@@@std@@QEAAPEAUItem13f9120@@QEAU2@@Z
 // Adapted bodies: none in this file; the vector's members come from the standard header
-// std::vector, std::vector::_Emplace_reallocate: the standard library's own names
+// std::vector, std::vector::_Emplace_reallocate: the standard library's own names; the others as labelled in the header
 #include "Item13f9120_13f5940.h"
 
 // Grows a full vector: gets a larger block, makes an empty item in it, moves the old items around it, destroys the old items,

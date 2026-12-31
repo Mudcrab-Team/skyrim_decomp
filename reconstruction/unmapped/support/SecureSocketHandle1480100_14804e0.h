@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: ReceiveBytes14804e0, from SecureSocketJob1480100::Receive (unmapped/support/SecureSocketHandle1480100.h); Receive14804e0, Receive147ff10 and Receive14802f0, their refusals from SecureSocketHandle1480100::Receive1480100 (unmapped/support/SecureSocketHandle1480100.cpp).
 // ReceiveBytes14804e0, operation, proxy, a_job, a_bytes, a_queue, a_callback, a_progress, reply: GUESS(low)
-// SecureSocketHandle1480100, Receive, kSocketClosedError, result, SecureReceive1480100, Delete, SecureSocketJob1480100, socket, session, credentials, context, received, IsReady, ReleaseCheck1480100, DataCallback1480100, bnet::AsyncOperationProxy: from unmapped/support/SecureSocketHandle1480100.h, labelled there
+// SecureSocketHandle1480100, Receive14804e0, Receive147ff10, Receive, IsClosed, job, kSocketClosedError, result, SecureReceive1480100, Delete, SecureSocketJob1480100, socket, session, credentials, context, received, IsReady, ReleaseCheck1480100, DataCallback1480100, bnet::AsyncOperationProxy: from unmapped/support/SecureSocketHandle1480100.h, labelled there
 // Clone, params, requestId: from unmapped/support/Callback.h, labelled there
-// CallbackQueue1435cf0, BufferSpan_146d810, MakeOperationJob_146d810, bnet::UniquePtr: declared and labelled in the headers that one includes
+// CallbackQueue1435cf0, Add, HeapCallback, BufferSpan_146d810, MakeOperationJob_146d810, bnet::UniquePtr, Get, Slot00: declared and labelled in the headers that come in through SecureSocketHandle1480100.h
+// unk08: GUESS(low); the member of bnet::impl::AsyncOperation in unmapped/support/Object130a390.h
 #pragma once
 
 #include <utility>
