@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the merged skyrim_shared/magic/TESSpellList_1f1530.cpp and its sibling source; community headers, CrashLogger PDB names and sibling decompilation code through the included header, labelled there).
+// Source exposure: mixed (the pinned image listing; the merged skyrim_shared/magic/TESSpellList_1f1530.cpp and its sibling source; community headers, CrashLogger PDB names and sibling decompilation code through the included unmapped/support/TESSpellList_1f1ab0.h, labelled there).
 // Code origin: adapted from the merged TESSpellList::AddSpell in skyrim_shared/magic/TESSpellList_1f1530.cpp; what differs is read from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:50 (CC0-1.0), through the merged TESSpellList_1f1530.cpp

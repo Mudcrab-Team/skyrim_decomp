@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers, CrashLogger PDB names among them, labelled there).
+// Source exposure: mixed (the pinned image listing; Element1477010.h, FreeFunction_126f3f0.h, GrowthAllocator.h and TextRecord1263460.h of unmapped/support, CrashLogger PDB names among them, labelled there).
 // Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is read from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Function1263680 follows Function1263540 of the merged unmapped/support/TextRecord1263460.cpp

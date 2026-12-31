@@ -9,7 +9,7 @@
 // OwningArray_10ab140, _data, _size, _capacityAndFlags: STANDIN GUESS(low); stands for the library's array with its release written out
 // kDontDeallocate, kCapacityMask, DestroyElements, FreeElements, a_data, a_count, a_ptr, a_size, i, name: GUESS(low)
 // hkpShapeCollection, CollectionType, kCompressedMesh: from bshavok/hkpShape_c56dc0.h, labelled there
-// hkVector4, hkQsTransform, hkAabb, hkStringPtr, hkMemoryRouter: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkVector4, hkQsTransform, hkAabb, hkStringPtr, hkMemoryRouter, FreeBlock: from bshavok/hkReferencedObject_af3a50.h, labelled there
 // hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
 #pragma once
 

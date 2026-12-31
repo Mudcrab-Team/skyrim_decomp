@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, sibling source resemblances and sibling names through skyrim/ai/combat/CombatPathingGoalPolicyRetreat.h and gamebryo/nimain/Owner8141b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, sibling source resemblances and sibling names through skyrim/ai/combat/CombatNavmeshSearchT.h, skyrim/ai/combat/CombatPathingGoalPolicyRetreat.h and gamebryo/nimain/Owner8141b0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatNavmeshSearchT::Finish, the template's body in skyrim/ai/combat/CombatNavmeshSearchT.h, adapted from 0x88c3c0 (skyrim/ai/combat/CombatPathingGoalPolicyStandard.cpp)
