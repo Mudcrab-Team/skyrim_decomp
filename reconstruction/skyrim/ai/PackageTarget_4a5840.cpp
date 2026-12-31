@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; names and bodies adapted from the Fallout 4 decompilation, a sibling source; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the sources of the included skyrim/ai/PackageTarget_4a5bd0.h, CommonLibSSE-NG declarations and CrashLogger PDB names among them, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from a merged unit and the cited sibling; what differs is read from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: PackageTarget::SetTargType, after the merged skyrim/ai/PackageTarget_4a5bd0.cpp (there after momusdigital/f4_decomp@ac7151ed, CC0-1.0), but choosing the default by the argument; both PackageTarget::PackageTarget, from src/f4staging/f4blk_140720000_9_o2.cpp (0x140729220 and 0x140729300) of momusdigital/f4_decomp@ac7151ed, CC0-1.0

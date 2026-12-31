@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSMaterialType_3222c0.cpp; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the merged skyrim_shared/forms/BGSMaterialType_3222c0.cpp; the sources of the included skyrim_shared/forms/BGSMovementType_3934a0.h, CrashLogger PDB names among them, labelled there).
 // Code origin: written from the pinned image listing, except the parts named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

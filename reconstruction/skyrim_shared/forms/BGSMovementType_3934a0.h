@@ -1,10 +1,15 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the merged unmapped/support/FreeFunction_393780.cpp; the sources of the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESForm_262b20.h, CrashLogger PDB names among them, labelled there).
 // Code origin: declarations as labelled below; MovementSpeeds3934a0::LoadSpeeds is adapted from the merged Function393780 in unmapped/support/FreeFunction_393780.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MovementSpeeds3934a0::LoadSpeeds, from the merged unmapped/support/FreeFunction_393780.cpp (this project, CC0-1.0)
 // BGSMovementType, BGSMovementType::Load, TypeData, movementTypeData, typeName, defaultData, directional, movementSpeed, rotationSpeed, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementSpeeds3934a0, MovementSpeeds3934a0::LoadSpeeds, a_mod, words, kSpeedNameLimit: GUESS(low); the merged unit has the member as a free function with views of both classes
-// Every other name comes from an included header and is labelled there.
+// MovementSpeeds3934a0, MovementSpeeds3934a0::LoadSpeeds, a_mod, words, kSpeedNameLimit: GUESS(low); the merged unit has the step outside the class, with views of both objects
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, ReadData, ReadWords17a320, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// TESForm, PrepareLoad, SetFormEditorID, LoadScriptData, LoadObjectBound: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>

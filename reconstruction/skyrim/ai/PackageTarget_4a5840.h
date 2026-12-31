@@ -1,11 +1,12 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; names and bodies adapted from the Fallout 4 decompilation, a sibling source; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the sources of the included skyrim/ai/PackageTarget_4a5bd0.h, CommonLibSSE-NG declarations and CrashLogger PDB names among them, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from a merged unit and the cited sibling; what differs is read from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: PackageTarget::SetTargType, after the merged skyrim/ai/PackageTarget_4a5bd0.cpp (there after momusdigital/f4_decomp@ac7151ed, CC0-1.0), but choosing the default by the argument; both PackageTarget::PackageTarget, from src/f4staging/f4blk_140720000_9_o2.cpp (0x140729220 and 0x140729300) of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_9_o2.cpp:217
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_9_o2.cpp:318
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_9_o2.cpp:695
-// PackageTarget, PackageTarget::PackageTarget, SetTargType, PACK_TARG_TYPE, targType, target, object, handle, objType, aliasID, interruptTarg, formNumber, kReferenceTarget, kObjectTarget, kObjectTypeTarget, kLinkedReferenceTarget, kAliasTarget, kInterruptTarget, kSelfTarget, a_type, a_record: from skyrim/ai/PackageTarget_4a5bd0.h, labelled there
+// PackageTarget::PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PackageTarget, SetTargType, PACK_TARG_TYPE, targType, target, object, handle, objType, aliasID, interruptTarg, formNumber, kReferenceTarget, kObjectTarget, kObjectTypeTarget, kLinkedReferenceTarget, kAliasTarget, kInterruptTarget, kSelfTarget, a_type, a_record: from skyrim/ai/PackageTarget_4a5bd0.h, labelled there
 // PackageTargetRecord, ShortPackageTargetRecord, type, value, amount, unk0C: GUESS(low); as in the merged skyrim/ai/TESPackage_4989d0.h, where the type has a sign
 #pragma once
 
@@ -15,7 +16,7 @@
 #include "PackageTarget_4a5bd0.h"
 
 // A target as the file keeps it.
-// RULE-EXCEPTION: R1, TESPackage_4989d0.h has this record and the next, but it includes a PackageTarget without the union that the setter below fills.
+// RULE-EXCEPTION: R1, the merged header with this record and the next includes a PackageTarget without the union that the setter below fills.
 struct PackageTargetRecord
 {
     std::uint8_t  type;    // 00
