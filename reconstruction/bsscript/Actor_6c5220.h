@@ -73,7 +73,7 @@
 // ActorState::SetAttackState, Character::StopAttack6c8830: GUESS(low)
 // ActorState::GetAttackState, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, Actor::DetachArrow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::ResultsCollector: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESBoundObject::GetObjectFullNameLength: GUESS(low); the merged unit skyrim_shared/forms/TESBoundObject_1e8420.cpp names this address sub_140196DD0 and declares no result, but its last step is the call of slot 4 of TESFullName, which is GetFullNameLength as declared below, and ReportResults in unmapped/support/MagicTarget_5d1ae0.cpp tests the number that comes back
+// TESBoundObject::GetObjectFullNameLength: GUESS(low); the merged unit skyrim_shared/forms/TESBoundObject_1e8420.cpp names this address sub_140196DD0 and declares it without a result; its source ends with Slot04 of TESFullName, the member declared below as GetFullNameLength, so the result declared here is that length
 #pragma once
 
 #include <cmath>
