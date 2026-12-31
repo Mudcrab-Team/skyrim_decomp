@@ -17,6 +17,8 @@
 // BSFixedString, NiCloningProcess, NiObject, array_reserve, IAllocatorFunctor, BSTArrayAllocatorFunctor, NiAVObject, bhkCapsuleShape, Function1088c00, GetFirst, GetSecond, objectCount, bhkSerializable, bhkRigidBody, bhkConstraint, bhkCinfo, NiPointer, hkReferencedObject, removeReference, hkpShape, hkpEntity, hkVector4, referencedObject, IncRefCount, DecRefCount: from the included headers, labelled there
 // hkConstraintCinfo, hkMalleableConstraintCinfo, hkRagdollConstraintCinfo, hkLimitedHingeConstraintCinfo, hkHingeConstraintCinfo, hkBallAndSocketConstraintCinfo, bhkMalleableConstraint, bhkRagdollConstraint, bhkLimitedHingeConstraint, bhkHingeConstraint, bhkBallAndSocketConstraint, SetConstraintData, ApplyScale, createdData, unk18, unk20: from bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 #pragma once
 
 #include <cstddef>

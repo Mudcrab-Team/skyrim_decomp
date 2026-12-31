@@ -11,6 +11,8 @@
 // havokBody, world, copy, context, collision, body, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
 // AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 #include "bhkRagdollTemplateData_109cec0.h"
 
 #include <cmath>
