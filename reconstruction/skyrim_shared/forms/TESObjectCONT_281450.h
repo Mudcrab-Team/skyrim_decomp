@@ -6,7 +6,7 @@
 // a_count: GUESS(low)
 // TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger list calls 0x281450 a constructor, this is the destructor
 // CONT_DATA, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm: STANDIN; COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectCONT, data, openSound, closeSound, TESObjectCONT::Load, a_mod, HandleOpen, HandleClose, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot03: GUESS(low); a virtual slot whose name is unknown
 // unkBA, unkBC: GUESS(low); the community header treats these as padding
