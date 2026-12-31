@@ -16,7 +16,7 @@
 #include <new>
 
 // Copies the text, keeps the value and finishes setting up the object.
-// inline: the compared Functioneaa720 contains it; the separate copy, at 0xeaa350, is compared in its own unit.
+// inline: defined here for Functioneaa720; the body is that of unmapped/support/ScaleformObject1a41320_eaa350.cpp.
 inline ScaleformObject1a41320::ScaleformObject1a41320(const GStringDH& a_arg1, std::uint32_t a_arg2) :
     unk10(a_arg1),
     unk28(a_arg2)

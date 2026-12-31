@@ -39,7 +39,7 @@ struct BSTOptional
 void AssignFixedString13837b0(FixedString_13837b0& a_string, const char* a_text);  // callee at 0x13837b0
 
 // One service of the settings the service client is started with.
-// RULE-EXCEPTION: R1, partial view: the merged class has the number and its flag as two members; with two members the three stores come in another order, they have to be one value that knows whether it has been set.
+// RULE-EXCEPTION: R1, partial view: the merged class has the number and its flag as two members; Fill tests the flag to assign the number or to make the first one, so here they are one optional value.
 class ServiceSetting_12fa000
 {
 public:

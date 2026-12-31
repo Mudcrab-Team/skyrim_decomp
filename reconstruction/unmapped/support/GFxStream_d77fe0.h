@@ -28,11 +28,11 @@ public:
     // Nothing of its own to release.
     virtual ~GFxLogBase() {}                                     // 00
     // Tells whether script errors are written out in full.
-    virtual bool IsVerboseActionErrors() const { return true; }  // 01
+    virtual bool IsVerboseActionErrors() const;  // 01
 };
 
 // The reader of a movie file, with the bytes it has buffered.
-// RULE-EXCEPTION: R1, partial view: the merged views have no base class; the destructor writes the base's own table last, which a class without the base does not do.
+// RULE-EXCEPTION: R1, partial view: CommonLibSSE-NG declares GFxStream with the base GFxLogBase<GFxStream>, which the merged views leave out.
 class GFxStream : public GFxLogBase<GFxStream>
 {
 public:

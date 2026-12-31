@@ -73,6 +73,7 @@
 // ActorState::SetAttackState, Character::StopAttack6c8830: GUESS(low)
 // ActorState::GetAttackState, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, Actor::DetachArrow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::ResultsCollector: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESBoundObject::GetObjectFullNameLength: GUESS(low); the merged unit skyrim_shared/forms/TESBoundObject_1e8420.cpp names this address sub_140196DD0 and gives it no result
 #pragma once
 
 #include <cmath>
@@ -351,6 +352,9 @@ public:
         NiNPShortPoint3 boundMin;  // 0
         NiNPShortPoint3 boundMax;  // 6
     };
+
+    // The length of the full name of this object.
+    std::uint32_t GetObjectFullNameLength();  // callee at 0x1e8420
 
     BOUND_DATA    boundData;  // 20
     std::uint32_t unk2C;      // 2C

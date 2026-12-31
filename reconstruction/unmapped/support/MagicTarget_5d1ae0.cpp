@@ -44,7 +44,7 @@ void MagicTarget::ResultsCollector::ReportResults()
     if (!actor) {
         return;
     }
-    if (GetObjectFullNameLength(actor->GetBaseObject()) == 0) {
+    if (actor->GetBaseObject()->GetObjectFullNameLength() == 0) {
         return;
     }
     char message[kMessageSize];
