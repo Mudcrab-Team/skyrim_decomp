@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESLevItem::Load follows TESLevSpell::Load of the merged skyrim_shared/forms/TESLevSpell_272510.cpp
 // TESLevItem, Load, SaveGame, LoadGame, Revert, InitItemImpl, GetLevDifferenceMax, GetCanContainFormsOfType, a_mod, a_buf, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ContainerItemExtra, LEVELED_OBJECT, LeveledObjectRecord, TESBoundObject, TESLeveledList, count, itemExtra, level: from skyrim_shared/forms/TESLevSpell_272510.h, labelled there
+// ContainerItemExtra, LEVELED_OBJECT, LeveledObjectRecord, TESLeveledList, count, itemExtra, level: from skyrim_shared/forms/TESLevSpell_272510.h, labelled there
 // g_lastLeveledObject31a5488: GUESS(low)
 // Every other name comes from the included header and is labelled there.
 #pragma once

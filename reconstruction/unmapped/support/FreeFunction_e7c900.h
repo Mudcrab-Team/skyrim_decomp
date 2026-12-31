@@ -4,7 +4,7 @@
 // arr, start, end, less, stack, top, base, limit, len, j, pivot, b, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // ArrayPaged_e7c900, KerningPairType_e7c900, PageShift, PageSize, PageMask, Threshold_e7c900, Swap_e7c900, a, i: GUESS(low); names chosen here, body adapted from the file named in the .cpp
 // size, unk08, unk10, Pages: GUESS(low); as in the twin unmapped/support/FreeFunction_e842f0.h, places read from the pinned image
-// SortRange_e7c900: GUESS(low); as the twin sorts are named, for one SortRange_e84300 of unmapped/support/FreeFunction_e842f0.h
+// SortRange_e7c900: GUESS(low); as the twin sorts are named, for one SortRange_e84300 of unmapped/support/FreeFunction_e842f0.h; the accepted caller in unmapped/wrappers/FreeFunction_e7c8f0.h declares it under the stand-in name Calleee7c900, with plain pointers
 #pragma once
 
 #include <cstddef>

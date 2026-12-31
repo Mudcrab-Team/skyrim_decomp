@@ -4,17 +4,19 @@
 // Adapted bodies: Visit_544260 follows VisitGraphs_5dac30 of the merged unmapped/support/FreeFunction_5dac30.cpp
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x544260 Visit_544260
-// CI hash: 0x544260 ?Visit_544260@@YAXPEBVBSAnimationGraphManager@@PEAUVisitor_543cd0@@@Z
-// context, lock, result, i: GUESS(low)
+// CI hash: 0x544260 ?Visit_544260@@YAXPEAXPEAUVisitor_543cd0@@@Z
+// manager, context, lock, result, i: GUESS(low)
 #include "FreeFunction_544260.h"
 
-// Shows the animation graphs of a manager to a visitor, one after another, until the visitor asks to stop.
-void Visit_544260(const BSAnimationGraphManager* a_source, Visitor_543cd0* a_visitor)
+// Shows the animation graphs of a manager to a visitor, one after another, until the visitor asks to stop. a_source is the
+// manager; it has no type here because the accepted caller declares it so.
+void Visit_544260(void* a_source, Visitor_543cd0* a_visitor)
 {
+    const auto* const          manager = static_cast<const BSAnimationGraphManager*>(a_source);
     AutoMemContext             context(BSAnimationGraphManager::kMemoryContext3A);
-    BSSpinLockGuard            lock(a_source->updateLock);
+    BSSpinLockGuard            lock(manager->updateLock);
     BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
-    for (std::uint32_t i = 0; i < a_source->graphs.QSize() && result == BSContainer::ForEachResult::kContinue; ++i) {
-        result = (*a_visitor)(a_source->graphs[i]);
+    for (std::uint32_t i = 0; i < manager->graphs.QSize() && result == BSContainer::ForEachResult::kContinue; ++i) {
+        result = (*a_visitor)(manager->graphs[i]);
     }
 }

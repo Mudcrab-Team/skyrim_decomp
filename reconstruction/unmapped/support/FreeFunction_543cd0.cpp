@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; class names of gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h, labelled there).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -7,9 +7,8 @@
 
 #include "FreeFunction_543cd0.h"
 
-// Shows the animation graphs of a_source to a visitor that is bound to a_self->field08 and a temporary scrap array, then
-// returns the visitor's result flag.
-bool Function543cd0(Self_543cd0* a_self, const BSAnimationGraphManager* a_source, void* a_arg2, void* a_arg3)
+// Runs Visit_544260 on a_source using a temporary scrap array and visitor bound to a_self->field08, then returns the visitor's result flag.
+bool Function543cd0(Self_543cd0* a_self, void* a_source, void* a_arg2, void* a_arg3)
 {
     // NOTE: original function does not check a_self for null.
     Visitor_543cd0 visitor;
