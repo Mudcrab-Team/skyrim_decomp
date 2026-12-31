@@ -24,7 +24,7 @@
         "a reference instead of a pointer",
         "a test of the private queue"
       ],
-      "still_differs": "agrees only with a test of the own object for null",
+      "still_differs": "agrees only when the helper that unregisters the list tests its list pointer for null; the list here is the object itself",
       "suspected_cause": "an inline helper that accepts a missing list",
       "model": "gpt-6.3-astra",
       "harness": "sr",

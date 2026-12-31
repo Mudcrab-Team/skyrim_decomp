@@ -10,7 +10,7 @@
         "other allocation and storage helpers",
         "other release helpers"
       ],
-      "still_differs": "one more cleanup state for a string, and another order around the change of the capacity",
+      "still_differs": "the exception cleanup of a string, and the order around the change of the capacity",
       "suspected_cause": "not known",
       "best_similarity": 95.5,
       "similarity_basis": "matching code bytes",

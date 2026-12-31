@@ -24,7 +24,7 @@
         "other character types",
         "other ways to construct"
       ],
-      "still_differs": "the loop that copies the old characters steps through the other buffer",
+      "still_differs": "the original and the draft step through different buffers in the loop that copies the old characters",
       "suspected_cause": "not known",
       "best_similarity": 75.5,
       "similarity_basis": "matching code bytes",

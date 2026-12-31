@@ -10,7 +10,7 @@
         "several registration helpers",
         "an empty extra argument, which scores a little higher but has no reason"
       ],
-      "still_differs": "the setup call gets the dialog as one more argument",
+      "still_differs": "the original gives the setup call the dialog as one more argument, the draft does not",
       "suspected_cause": "the setup function has a parameter that it does not read",
       "best_similarity": 94.2,
       "similarity_basis": "matching code bytes",
