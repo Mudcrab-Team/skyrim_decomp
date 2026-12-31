@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12fef40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the callable without its test for an empty one",
+        "the two tests in the other order"
+      ],
+      "still_differs": "agrees only when the callable is tested for being empty before the test for its own buffer, which implies the first",
+      "suspected_cause": "the move of the callable in the library behind it",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

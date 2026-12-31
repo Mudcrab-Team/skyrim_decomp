@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd3e10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the lookup without the second local"
+      ],
+      "still_differs": "agrees only with a local that repeats another one",
+      "suspected_cause": "not known",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
