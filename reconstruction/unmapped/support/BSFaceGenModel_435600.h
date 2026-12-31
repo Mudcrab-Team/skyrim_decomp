@@ -4,8 +4,8 @@
 // Adapted bodies: none.
 // BSFaceGenModel, BSFaceGenModel::ApplyRaceMorph: CRASHLOGGER_PDB(59818@2026.10.24)
 // FaceGenMorphData, FaceGenMorphDataPtr, FaceGenEntry, FaceGenEntryPtr, FaceGenLookupKey, FaceGenCache, FaceGenProvider, FaceGenMesh, FaceGenMeshHolder, FaceGenModelData, DeleteThis, ApplyMorph, AcquireEntry, P01, P02, P03, GetCache, refCount, ptr, morphData58, vertexCount, flag4, flag5, vertexCount15A, mesh, morphData20, modelData10: GUESS(low) STANDIN
-// BSFaceGenModel::CloneMesh4352c0, BSFaceGenModel::ApplyMorphIfUsable, a_holder, a_morphName, a_morphModel, a_weight: GUESS(low); what CloneMesh4352c0 does is read from the pinned image listing
-// TESModelTri: from unmapped/support/BSFaceGenModel_4354b0.h, labelled there
+// BSFaceGenModel::CloneMesh4352c0, BSFaceGenModel::ApplyMorphIfUsable, a_holder, a_morphName, a_morphModel, a_weight: GUESS(low); what the comment says of CloneMesh4352c0 is read from the function at 0x4352c0 itself
+// TESModelTri: from skyrim_shared/forms/BGSHeadPart_38ff30.h, labelled there
 #pragma once
 
 #include <cstddef>

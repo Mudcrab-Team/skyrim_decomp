@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the included unmapped/support/BSFaceGenModel_435600.h and skyrim_shared/forms/TESModelPath.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included unmapped/support/BSFaceGenModel_435600.h and skyrim_shared/forms/BGSHeadPart_38ff30.h, community declarations among them, labelled there).
 // Code origin: adapted from the body of BSFaceGenModel::ApplyRaceMorph in the merged BSFaceGenModel_435600.cpp; the two tests are read from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: BSFaceGenModel::ApplyMorphIfUsable, from BSFaceGenModel::ApplyRaceMorph of the merged unmapped/support/BSFaceGenModel_435600.cpp
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4354b0 BSFaceGenModel::ApplyMorphIfUsable
