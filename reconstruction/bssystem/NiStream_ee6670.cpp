@@ -10,7 +10,7 @@
 // CI hash: 0xee6670 ?SaveStream@NiStream@@UEAA_NXZ
 #include "NiStream_ee6670.h"
 
-// Writes one count into the file, as SaveCount of bscore/BSTreeNode_14e8f80.cpp does.
+// Writes one count into the file.
 inline void WriteCount(NiBinaryStream* a_stream, std::uint32_t a_count)
 {
     a_stream->WriteValue(a_count);

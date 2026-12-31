@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x271c30 TESLevItem::Load
 // CI hash: 0x271c30 ?Load@TESLevItem@@UEAA_NPEAVTESFile@@@Z
-// kCOED, kEDID, kLLCT, kLVLD, kLVLF, kLVLG, kLVLO, kOBND, kVMAD, kLevItemForm, buffer, context, editorID, formID, chance, entryCount, record, extra: GUESS(low)
+// kCOED, kEDID, kLLCT, kLVLD, kLVLF, kLVLG, kLVLO, kOBND, kVMAD, kLevItemForm, buffer, context, editorID, formID, chance, entryCount, record, form, extra: GUESS(low)
 #include "TESLevItem_271c30.h"
 
 constexpr std::int32_t kCOED = 0x44454F43;  // four letters, first one lowest

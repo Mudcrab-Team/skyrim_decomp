@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_f_o2.cpp:9
 // 0xe08970 ClosestPointOnRectangle
 // CI hash: 0xe08970 ?ClosestPointOnRectangle@@YA?AUCorner_e08970@@AEBURectF_e08970@@AEBUPoint2D@ItemQueryData@@@Z
-// Labels: FreeFunction_e08970.h.
+// Labels: in the header of this unit.
 // Adapted bodies: ClosestPointOnRectangle, from src/f4staging/f4blk_1422f0000_f_o2.cpp (0x1422ff0a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_e08970.h"
 
