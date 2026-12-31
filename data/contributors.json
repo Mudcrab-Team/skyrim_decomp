@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 415,
-      "matched_bytes": 216060
+      "verified_matches": 421,
+      "matched_bytes": 218513
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -342,6 +342,15 @@
       "label": null,
       "verified_matches": 879,
       "matched_bytes": 25926
+    },
+    "re1010": {
+      "handle": "re1010",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 881
     },
     "realfakenerd": {
       "handle": "realfakenerd",
