@@ -65,9 +65,11 @@ public:
 static_assert(sizeof(OwningArray_10ab140<std::uint32_t>) == 0x10, "OwningArray_10ab140 size");
 
 // A material with a name.
-class hkpNamedMeshMaterial
+// RULE-EXCEPTION: R1, partial view: the merged headers with this class (bshavok/bhkCompressedMeshShapeData_10a7210.h,
+// bshavok/bhkCompressedMeshShapeData_10a6150.h and bshavok/hkpStorageExtendedMeshShape_c2a550.h) bring an hkArray or an
+// hkMemoryRouter of their own beside those of the included header.
+struct hkpNamedMeshMaterial
 {
-public:
     // The class allocator each Havok class declares for itself.
     static void operator delete(void* a_ptr, std::size_t a_size) { hkMemoryRouter::FreeBlock(a_ptr, a_size); }
 

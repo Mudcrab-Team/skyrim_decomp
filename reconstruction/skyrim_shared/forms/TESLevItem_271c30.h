@@ -8,6 +8,8 @@
 // Every other name comes from the included header and is labelled there.
 #pragma once
 
+#include <cstdint>
+
 #include "skyrim_shared/forms/TESLevSpell_272510.h"
 
 // The entry read last; the owner data that follows it in the file belongs to it.

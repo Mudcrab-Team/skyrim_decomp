@@ -24,18 +24,20 @@ struct RectF_e08970 {
     unsigned RegionOf(const ItemQueryData::Point2D& a_point) const
     {
         unsigned region;
-        if (left >= a_point.x)
+        if (left >= a_point.x) {
             region = Left;
-        else if (a_point.x >= right)
+        } else if (a_point.x >= right) {
             region = Right;
-        else
+        } else {
             region = Middle;
-        if (top >= a_point.y)
+        }
+        if (top >= a_point.y) {
             region |= Top;
-        else if (a_point.y >= bottom)
+        } else if (a_point.y >= bottom) {
             region |= Bottom;
-        else
+        } else {
             region |= Center;
+        }
         return region;
     }
 

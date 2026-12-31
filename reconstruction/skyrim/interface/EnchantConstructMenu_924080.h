@@ -11,7 +11,8 @@
 // ItemCard, ItemCard::obj: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged unmapped/support/ItemCard_948740.h keeps its script value private and of another type
 // InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CraftingSubMenu::Function9174d0: GUESS(low); CrashLogger lists it without a name under ConstructibleObjectMenu, but this menu calls it as well, so it is declared on their base
-// text130, Function9262d0: GUESS(low)
+// text130: GUESS(low)
+// Function9262d0: GUESS(low); the merged skyrim/interface/EnchantConstructMenu_921de0.h declares it with a bool: its caller there passes false, which is no item
 // String_610d20: from unmapped/support/FreeFunction_610d20.h, labelled there
 // EnchantConstructMenu::Function926720, a_callback, a_entry: GUESS(low)
 // CraftingSubMenu::unk050, EnchantConstructMenu::unk100, EnchantConstructMenu::unk140, Selections::unk00, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, Inventory3DManager::unk000, EnchantConstructMenu::unk21F, CategoryListEntry::unk12: GUESS(low)

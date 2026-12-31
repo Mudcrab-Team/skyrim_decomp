@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ContainerItemExtra::operator new, from the merged skyrim_shared/forms/TESContainer_1e0450.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4.cpp:175 resembles ContainerItemExtra::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ContainerItemExtra, owner, conditional, global, rank, healthMult, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ContainerItemExtra, Conditional, owner, conditional, global, rank, healthMult, TESForm, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ContainerItemExtra::Load, a_mod: GUESS(low)
 // a_size: GUESS(low); the parameter of operator new
-// MemoryManager, TESFile: from bscore/MemoryManager.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
+// Allocate, Instance, MemoryManager, TESFile: from bscore/MemoryManager.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>

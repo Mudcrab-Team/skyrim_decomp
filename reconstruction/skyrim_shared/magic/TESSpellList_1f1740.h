@@ -5,32 +5,37 @@
 // Adapted bodies: TESSpellList::AddLevSpell follows TESSpellList::AddSpell of the merged skyrim_shared/magic/TESSpellList_1f1530.cpp
 // TESSpellList: CRASHLOGGER_PDB(59818@2026.10.24); declared in unmapped/support/TESSpellList_1f1ab0.h
 // AddLevSpell, a_lev, SpellData, TESLevSpell, actorEffects, levSpells, numlevSpells: from unmapped/support/TESSpellList_1f1ab0.h, labelled there
-// objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter_1f1740, ActorBase_1f1740, ActorBaseHead_1f1740: STANDIN GUESS(low); partial views of the player and of an actor base (skyrim_shared/actors)
+// PlayerCharacter, TESActorBase, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESActorBaseHead_1f1740: GUESS(low) STANDIN; stands for the bases of an actor base in front of its spell list
 // unk00, g_player3230778, added, found, spells, i: GUESS(low)
 #pragma once
+
+#include <cstdint>
 
 #include "../../unmapped/support/TESSpellList_1f1ab0.h"
 
 // The part of an actor base in front of its spell list.
-// RULE-EXCEPTION: R1, partial view: the merged headers with an actor base have a TESForm and spell classes of their own beside those of the included header.
-struct ActorBaseHead_1f1740
+struct TESActorBaseHead_1f1740
 {
     std::uint8_t unk00[0xA0];  // 00
 };
 
 // An actor base as far as its spell list.
-struct ActorBase_1f1740 : ActorBaseHead_1f1740, TESSpellList
+// RULE-EXCEPTION: R1, partial view: the merged headers that have this class with its bases (bsscript/Actor_6ad970.h,
+// bsscript/Script_3323e0.h and others) bring a TESForm of their own beside that of the included header.
+class TESActorBase : public TESActorBaseHead_1f1740, public TESSpellList
 {
 };
-static_assert(sizeof(ActorBase_1f1740) == 0xB0, "the actor base up to the end of its spell list");
+static_assert(sizeof(TESActorBase) == 0xB0, "the actor base up to the end of its spell list");
 
 // The player as far as its actor base.
-// RULE-EXCEPTION: R1, partial view: for the same reason.
-struct PlayerCharacter_1f1740
+// RULE-EXCEPTION: R1, partial view: the merged headers that go with the included one (skyrim/ai/ActorProcess_720ba0.h,
+// skyrim_shared/actors/Actor_689050.h) have the player without this member, or the member without the spell list.
+class PlayerCharacter
 {
-    std::uint8_t      unk00[0x40];      // 00
-    ActorBase_1f1740* objectReference;  // 40
+public:
+    std::uint8_t  unk00[0x40];      // 00
+    TESActorBase* objectReference;  // 40
 };
 
-extern PlayerCharacter_1f1740* g_player3230778;  // data at 0x3230778
+extern PlayerCharacter* g_player3230778;  // data at 0x3230778

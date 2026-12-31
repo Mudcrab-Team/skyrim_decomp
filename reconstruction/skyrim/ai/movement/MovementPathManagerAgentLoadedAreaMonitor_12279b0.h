@@ -5,7 +5,7 @@
 // Shared11d7300, Slot01 through Slot06, unk08, unk20, unk28: GUESS(low) STANDIN
 // movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged MovementAgent.h
 // BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
-// a_request: GUESS(low)
+// a_request, GetRadius, GetHeight: GUESS(low)
 #pragma once
 
 #include <cstdint>

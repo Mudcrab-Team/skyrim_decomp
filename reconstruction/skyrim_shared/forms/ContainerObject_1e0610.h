@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014eba0.cpp:30
 // CONTAINER_OBJECT_FILE, objectID, count, ContainerObject, object, extra: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerSlot1e0610, kContainerMemoryContext, a_size, a_block: GUESS(low) STANDIN
-// MemoryManager: declared in bscore/MemoryManager.h
+// Allocate, Deallocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

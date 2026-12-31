@@ -8,6 +8,8 @@
 // GetCoverPosition, a_search, a_position, kGoalState: GUESS(low)
 #pragma once
 
+#include <cstdint>
+
 #include "../../../gamebryo/nimain/Owner8141b0.h"
 #include "CombatNavmeshSearchT.h"
 #include "CombatPathingGoalPolicyRetreat.h"
