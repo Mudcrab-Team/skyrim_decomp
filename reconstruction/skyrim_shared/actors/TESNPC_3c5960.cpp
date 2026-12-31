@@ -8,7 +8,7 @@
 // CI hash: 0x3c5960 ?CopyHeadPartsFrom@TESNPC@@QEAAXPEBQEAVBGSHeadPart@@IAEAPEAPEAV2@AEAI@Z
 #include "TESNPC_3c5960.h"
 
-// Appends the given head parts to the list, which moves to a larger block when it is not empty.
+// Appends the given head parts to the list; a list that has a block already moves to a larger one.
 void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* a_items, std::uint32_t a_count, BGSHeadPart**& a_out, std::uint32_t& a_outCount)
 {
     if (a_count == 0) {
