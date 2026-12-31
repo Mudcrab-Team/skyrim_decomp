@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // bhkRagdollTemplateData, hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration, which the .cpp calls
-// hkpCapsuleShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as hkpConvexShape::radius in the merged bshavok/bhkShapeCinfo.h, whose class stands between this one and hkpShape
+// hkpCapsuleShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as hkpConvexShape::radius in the merged bshavok/bhkShapeCinfo.h. There hkpConvexShape and hkpSphereRepShape stand between this class and hkpShape; the partial view here leaves both out and has their one member itself
 // hkpCapsuleShape::vertexA, hkpCapsuleShape::vertexB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/bhkCapsuleShape_10885f0.h
 // CloneConstraintData: GUESS(low); as in the merged bshavok/hkConstraintCinfo.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN GUESS(low); they stand for the BSTArrayHeapAllocator, the BSTArrayBase and the BSTArray of the game; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
@@ -178,7 +178,7 @@ public:
     // Starts with room for a number of elements.
     explicit ReferenceArray_109cec0(std::uint32_t a_capacity) { InitialReserve(Functor(*this), a_capacity, sizeof(Element)); }
 
-    // Lets go of all the objects and of the storage; the destructor of the count, 0xce0ca0, gets the array next.
+    // Lets go of all the objects and of the storage. The base has a destructor of its own, which runs after this one.
     ~ReferenceArray_109cec0() { Clear(); }
 
     // Gives the references and the storage back; the array is empty afterwards. An array without storage has nothing to do. Clear of the merged

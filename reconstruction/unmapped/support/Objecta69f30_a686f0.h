@@ -39,7 +39,7 @@ public:
     ContentIds_a686f0() {}
     ContentIds_a686f0(const ContentIds_a686f0& a_other);  // callee at 0x584950
 
-    // Destroys the identifiers and gives the storage back; the destructor of the count, 0xce0ca0, gets the array next.
+    // Destroys the identifiers and gives the storage back. The base has a destructor of its own, which runs after this one.
     ~ContentIds_a686f0() { Reset(); }
 
     // Destroys the identifiers and gives the storage back; the array is empty afterwards. An array without storage has nothing to do. Of the
