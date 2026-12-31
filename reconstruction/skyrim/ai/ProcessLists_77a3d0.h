@@ -4,16 +4,16 @@
 // Adapted bodies: BSTArray::~BSTArray, from the merged skyrim_shared/pathfinding/NavMeshSearchFitSphere_4eaa20.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class of the same name in skyrim/ai/ProcessLists_219e570.h
-// ProcessLists::movementSync, ProcessLists::unk028: GUESS(low); the merged header declares the two words as movementSyncSema
+// ProcessLists::movementSyncSema, ProcessLists::unk028: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged header has both as one array of two words, movementSyncSema
 // ProcessLists::highActorHandles, ProcessLists::lowActorHandles, ProcessLists::middleHighActorHandles, ProcessLists::middleLowActorHandles, ProcessLists::allProcesses, ProcessLists::globalCrimes, ProcessLists::globalTempEffects, ProcessLists::globalEffectsLock, ProcessLists::magicEffects, ProcessLists::magicEffectsLock, ProcessLists::interfaceEffects, ProcessLists::interfaceEffectsLock, ProcessLists::tempShouldMoves, ProcessLists::aliveActorList, ProcessLists::initPackageLocationsQueue, ProcessLists::packageLocationsQueueLock, ProcessLists::initAnimPositionQueue, ProcessLists::syncPositionQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header
 // ProcessLists::muzzleFlashes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header
 // BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: from bscore/BSTSingletonSDM.h, labelled there
 // ProcessLists::unk001: GUESS(low)
 // Crime, Crime::~Crime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class in skyrim/ai/Crime.h
 // Crime::unk00, CrimeList: GUESS(low)
-// BSTempEffect, SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/ProcessLists_219e570.h; only named here
+// BSTempEffect, MuzzleFlash, SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/ProcessLists_219e570.h; only named here
 // Obj78b870, Obj78b870::~Obj78b870: STANDIN GUESS(low); partial view of the class in unmapped/support/Obj78b870.h
-// MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::~CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
+// CountedPointer77a3d0, CountedPointer77a3d0::~CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
 // Entry3245540, Entry3245540::reference, Entry3245540::unk08: GUESS(low); the element that the merged bscore/BSTArray_1748790.h calls Entry179d400; that header brings an array class of its own and cannot stand beside bscore/BSScrapArray.h
 // g_array3245540: GUESS(low); as in the merged bscore/BSTArray_1748790.h
 // BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, BSTArray, BSTArray::~BSTArray, BSTArray::clear, NiPointer, TESObjectREFR, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSScrapArray.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/extradata/ExtraDataList_162e90.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
@@ -31,7 +31,7 @@
 
 class BSTempEffect;
 class SyncQueueObj;
-class MuzzleFlash77a3d0;
+class MuzzleFlash;
 
 // RULE-EXCEPTION: R1, partial view: skyrim/ai/Crime.h declares BSSimpleList and, through Actor.h, BSTArray itself, which excludes bscore/BSSimpleList.h and bscore/BSScrapArray.h.
 class Crime
@@ -97,8 +97,8 @@ public:
     ~ProcessLists();  // compared: 0x77a3d0
 
     std::uint8_t                          unk001[0x1F];                   // 001
-    BSSemaphore                           movementSync;                   // 020
-    void*                                 unk028;                         // 028
+    BSSemaphore                           movementSyncSema;               // 020
+    std::uint32_t                         unk028;                         // 028
     BSTArray<std::uint32_t>               highActorHandles;               // 030
     BSTArray<std::uint32_t>               lowActorHandles;                // 048
     BSTArray<std::uint32_t>               middleHighActorHandles;         // 060
@@ -111,7 +111,7 @@ public:
     std::uint64_t                         magicEffectsLock;               // 120
     BSTArray<CountedPointer77a3d0<BSTempEffect>> interfaceEffects;        // 128
     std::uint64_t                         interfaceEffectsLock;           // 140
-    BSSimpleList<MuzzleFlash77a3d0*>      muzzleFlashes;                  // 148
+    BSSimpleList<MuzzleFlash*>            muzzleFlashes;                  // 148
     BSTArray<std::uint32_t>               tempShouldMoves;                // 158
     BSSimpleList<std::uint32_t>           aliveActorList;                 // 170
     BSTArray<std::uint32_t>               initPackageLocationsQueue;      // 180
