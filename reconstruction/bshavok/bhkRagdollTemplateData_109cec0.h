@@ -1,9 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; 2013 linker map names; CrashLogger PDB names; sibling game-code names and bodies; the pinned image listing; through the included headers bscore/BSFixedString.h, gamebryo/nimain/NiCloningProcess_21ff50.h, unmapped/represented/BSTArrayReserve.h, bshavok/NiAVObject_1054aa0.h, bshavok/bhkCapsuleShape_1088490.h, bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there: community declarations, 2013 map names, CrashLogger PDB names, sibling symbol-file names and sibling decompilations).
-// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the name Unk_2F is CommonLibSSE-NG's (MIT).
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the name Unk_2F and the member names of hkpCapsuleShape are CommonLibSSE-NG's (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // bhkRagdollTemplateData, hkpConstraintData, hkpCapsuleShape: EXE_RTTI
 // Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration, which the .cpp calls
+// hkpCapsuleShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as hkpConvexShape::radius in the merged bshavok/bhkShapeCinfo.h, whose class stands between this one and hkpShape
+// hkpCapsuleShape::vertexA, hkpCapsuleShape::vertexB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/bhkCapsuleShape_10885f0.h
 // CloneConstraintData: GUESS(low); as in the merged bshavok/hkConstraintCinfo.h
 // ArrayStorage_109cec0, ArrayCount_109cec0, ReferenceArray_109cec0: STANDIN GUESS(low); they stand for the BSTArrayHeapAllocator, the BSTArrayBase and the BSTArray of the game; the merged bscore/BSTArray_ce0a20.h has them in full, under names that bscore/BSTArray.h behind bhkRigidBody.h uses for partial classes
 // ObjectReference_109cec0: STANDIN GUESS(low); it is the NiPointer of the game, with the quirk of its copy that the merged NiPointer behind bhkRigidBody.h does not have
@@ -12,7 +14,7 @@
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
 // FreeBlock, Clear, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, item, index, i: GUESS(low)
 // Function109cec0, RemoveConstraint_1059170, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
-// name, infos, kinds, mass, restitution, friction, radius, material, vertexA, vertexB, shape: GUESS(low)
+// name, infos, kinds, mass, restitution, friction, capsuleRadius, material, shape: GUESS(low)
 // a_data, a_scale, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
 // BSFixedString, NiCloningProcess, NiObject, array_reserve, IAllocatorFunctor, BSTArrayAllocatorFunctor, NiAVObject, bhkCapsuleShape, Function1088c00, GetFirst, GetSecond, objectCount, bhkSerializable, bhkRigidBody, bhkConstraint, bhkCinfo, NiPointer, hkReferencedObject, removeReference, hkpShape, hkpEntity, hkVector4, referencedObject, IncRefCount, DecRefCount: from the included headers, labelled there
 // hkConstraintCinfo, hkMalleableConstraintCinfo, hkRagdollConstraintCinfo, hkLimitedHingeConstraintCinfo, hkHingeConstraintCinfo, hkBallAndSocketConstraintCinfo, bhkMalleableConstraint, bhkRagdollConstraint, bhkLimitedHingeConstraint, bhkHingeConstraint, bhkBallAndSocketConstraint, SetConstraintData, ApplyScale, createdData, unk18, unk20: from bshavok/bhkLimitedHingeConstraint_108faa0.h, labelled there
@@ -176,10 +178,11 @@ public:
     // Starts with room for a number of elements.
     explicit ReferenceArray_109cec0(std::uint32_t a_capacity) { InitialReserve(Functor(*this), a_capacity, sizeof(Element)); }
 
-    // Lets go of all the objects, as BSTArray of the merged bscore/BSTArray.h does; the destructor of the count, 0xce0ca0, gets the array next.
+    // Lets go of all the objects and of the storage; the destructor of the count, 0xce0ca0, gets the array next.
     ~ReferenceArray_109cec0() { Clear(); }
 
-    // Gives the references and the storage back; the array is empty afterwards. An array without storage has nothing to do.
+    // Gives the references and the storage back; the array is empty afterwards. An array without storage has nothing to do. Clear of the merged
+    // bscore/BSTArray.h has these steps without the first: it frees the block and leaves the elements as they are.
     void Clear()
     {
         if (QItems()) {
@@ -250,7 +253,7 @@ public:
     float                        mass;         // 48
     float                        restitution;  // 4C
     float                        friction;     // 50
-    float                        radius;       // 54
+    float                        capsuleRadius;  // 54
     std::uint32_t                material;     // 58
 };
 static_assert(offsetof(bhkRagdollTemplateData, mass) == 0x48, "bhkRagdollTemplateData::mass offset");

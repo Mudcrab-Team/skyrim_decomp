@@ -99,7 +99,7 @@ class bhkCapsuleShape : public bhkConvexShape
 {
 public:
     bhkCapsuleShape();  // callee at 0x1089080
-    // Makes a wrapper with a new Havok shape between two points.
+    // Makes a wrapper with a new Havok shape between two points. The body stands in bhkRagdollTemplateData_109cec0.h, the header of its only caller.
     bhkCapsuleShape(const hkVector4& a_first, const hkVector4& a_second, float a_radius);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
@@ -111,7 +111,7 @@ public:
     // Builds the Havok shape between two points.
     void Function1088c00(const hkVector4& a_first, const hkVector4& a_second, float a_radius);  // callee at 0x1088c00
 
-    // The two ends of the line; the origin while there is no Havok shape.
+    // The two ends of the line; the origin while there is no Havok shape. The bodies stand there too.
     const hkVector4& GetFirst() const;
     const hkVector4& GetSecond() const;
 

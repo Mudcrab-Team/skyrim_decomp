@@ -17,8 +17,8 @@
 // g_platform31e0138, g_installedContentSingleton, a_ids, a_callback, a_path, a_owner, a_result, a_request, a_contents, a_id, a_other, id, record: GUESS(low)
 // RemoveKey: GUESS(low); the name in the merged unmapped/support/GroupList_a6d020.h, whose class is a view of this store with the groups only
 // RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after BSTArray::RemoveAt of the merged bscore/BSTArray_ce0a20.h, labelled there; the body stands beside its only caller, 0xa6bf00
-// FreeBlock, Reset, ContentRecords_a686f0, a_index: GUESS(low)
-// Function604cb0, BSTArray, BSTArrayHeapAllocator, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
+// Reset, ContentRecords_a686f0, a_index: GUESS(low)
+// Function604cb0, BSTArray, BSTArrayHeapAllocator, Free, DestructItems, QItems, QSize, iSize, operator new, ContentRecord_a75d30, BSPlatform::BSContentId: from the included headers, labelled there
 #pragma once
 
 #include "std/GameAllocation_10ec50.h"
@@ -39,23 +39,22 @@ public:
     ContentIds_a686f0() {}
     ContentIds_a686f0(const ContentIds_a686f0& a_other);  // callee at 0x584950
 
-    // Destroys the identifiers, as BSTArray of the merged bscore/BSTArray.h does; the destructor of the count, 0xce0ca0, gets the array next.
+    // Destroys the identifiers and gives the storage back; the destructor of the count, 0xce0ca0, gets the array next.
     ~ContentIds_a686f0() { Reset(); }
 
-    // Gives the identifiers and the storage back; the array is empty afterwards. An array without storage has nothing to do. Clear of the included class keeps the storage.
+    // Destroys the identifiers and gives the storage back; the array is empty afterwards. An array without storage has nothing to do. Of the
+    // included class, Clear keeps the storage, and ReleaseStorage gives it back without destroying the elements.
     void Reset()
     {
         if (QItems()) {
             DestructItems(0, QSize());
-            FreeBlock();
+            Free();
             iSize = 0;
         }
     }
 
     // Removes the identifier at an index. The rest keeps its order, and the storage stays.
     void RemoveAt(std::uint32_t a_index);
-
-    void FreeBlock();  // callee at 0xce0ed0
 };
 static_assert(sizeof(ContentIds_a686f0) == 0x18, "ContentIds_a686f0 size");
 

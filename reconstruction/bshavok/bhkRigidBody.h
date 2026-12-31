@@ -929,8 +929,8 @@ public:
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");
 
-// The collision data of a Havok body, or null without a body.
+// The collision data of the Havok body that a wrapper gives, or null while the wrapper has none.
 inline const hkpLinkedCollidable* GetCollidable(const hkpRigidBody* a_body) { return a_body ? &a_body->m_kCollidable : nullptr; }
 
-// The shape in some collision data, or null without the data.
+// The shape in the collision data of a body, or null without the data.
 inline const hkpShape* GetShape(const hkpLinkedCollidable* a_collidable) { return a_collidable ? static_cast<const hkpShape*>(a_collidable->m_shape) : nullptr; }
