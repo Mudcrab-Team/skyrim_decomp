@@ -16,14 +16,14 @@
 #include "TESNPC_3bf7f0.h"
 
 // Allocates an array from the game's memory manager.
-// inline: the compared TESNPC::CopyHeadPartsFrom contains it; the merged bsshader/ImageSpaceShaderParam_150b630.h has the same pair.
+// inline: only the compared TESNPC::CopyHeadPartsFrom uses it, and contains it.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // Gives an array back to the game's memory manager.
-// inline: the compared TESNPC::CopyHeadPartsFrom contains it; the merged bsshader/ImageSpaceShaderParam_150b630.h has the same pair.
+// inline: only the compared TESNPC::CopyHeadPartsFrom uses it, and contains it.
 inline void operator delete[](void* a_block)
 {
     MemoryManager::Instance().Deallocate(a_block, false);
