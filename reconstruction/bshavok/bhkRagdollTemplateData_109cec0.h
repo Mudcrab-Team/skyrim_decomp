@@ -10,7 +10,7 @@
 // AddUninitialized, QBuffer, QAllocSize, Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
 // QSize, DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
-// FreeBlock, Reset, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, item, index, i: GUESS(low)
+// FreeBlock, Clear, QItems, Attach, Element, Functor, Source, T, kNoIndex, data, capacity, size, object, item, index, i: GUESS(low)
 // Function109cec0, RemoveConstraint_1059170, GetInfo, GetKind, ConstraintKind, kBallAndSocket, kHinge, kLimitedHinge, kRagdoll, kMalleable, g_zeroVector: GUESS(low)
 // name, infos, kinds, mass, restitution, friction, radius, material, vertexA, vertexB, shape: GUESS(low)
 // a_data, a_scale, a_first, a_second, a_radius, a_object, a_other, a_functor, a_capacity, a_elementSize, a_index, a_start, a_count, a_cloning, a_body, a_constraint: GUESS(low)
@@ -174,11 +174,11 @@ public:
     // Starts with room for a number of elements.
     explicit ReferenceArray_109cec0(std::uint32_t a_capacity) { InitialReserve(Functor(*this), a_capacity, sizeof(Element)); }
 
-    // Lets go of all the objects.
-    ~ReferenceArray_109cec0() { Reset(); }
+    // Lets go of all the objects, as BSTArray of the merged bscore/BSTArray.h does; the destructor of the count, 0xce0ca0, gets the array next.
+    ~ReferenceArray_109cec0() { Clear(); }
 
-    // Gives the references and the storage back; the array is empty afterwards.
-    void Reset()
+    // Gives the references and the storage back; the array is empty afterwards. An array without storage has nothing to do.
+    void Clear()
     {
         if (QItems()) {
             DestructItems(0, QSize());
