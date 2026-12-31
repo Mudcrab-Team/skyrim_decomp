@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText130c6e0, Append, Clear, HasHeap, TakeFrom, TextCapacity, Reserve, Format, Data, BufferSize, count, a_size, a_format, a_arguments, needed, written, a_text, a_count, a_other, heap, length, inlineText: GUESS(low) STANDIN; the text classes are not identified
 // Capacity, Tag: GUESS(low) STANDIN
+// InlineText130c6e0::operator=: GUESS(low) STANDIN; each of the two assignments is for the type whose report on the fit it calls
 // Adapted bodies: the member layout follows the merged unmapped/buffers/InlineText1270740.h (this project, CC0-1.0).
 #pragma once
 
@@ -30,6 +31,9 @@ public:
         Clear();
         TakeFrom(a_other);
     }
+
+    // Replaces the text with that of a_other.
+    InlineText130c6e0& operator=(const InlineText130c6e0& a_other);  // compared: 0x1293ef0, 0x12940b0
 
     // Takes over the heap block of a_other, or copies its characters when they are held in place; a_other ends up empty.
     // noexcept: the target's exception data has a terminate state of its own around the copy.
@@ -74,6 +78,7 @@ public:
 
     // The characters and the size of the block that holds them.
     char* Data() { return HasHeap() ? heap.data() : inlineText; }
+    const char* Data() const { return HasHeap() ? heap.data() : inlineText; }
     std::size_t BufferSize() const { return HasHeap() ? heap.capacity() : Capacity + 1; }
 
     // Replaces the text with formatted text. Returns its length, or a negative number when formatting
