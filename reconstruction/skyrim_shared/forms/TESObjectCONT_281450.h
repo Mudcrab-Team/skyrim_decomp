@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation; merged units of this project: the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140319620.cpp:38 (the name AllocateNewContainerArray; its body stands in TESObjectCONT_281550.h)
 // AllocateNewContainerArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of TESContainer there
 // a_count: GUESS(low)
 // TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger list calls 0x281450 a constructor, this is the destructor

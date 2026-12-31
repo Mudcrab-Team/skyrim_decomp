@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_3_gs.cpp:7
 // arr, start, end, less, stack, top, base, limit, len, j, pivot, b, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // ArrayPaged_e7c900, KerningPairType_e7c900, PageShift, PageSize, PageMask, Threshold_e7c900, Swap_e7c900, a, i: GUESS(low); names chosen here, body adapted from the file named in the .cpp
 // size, unk08, unk10, Pages: GUESS(low); as in the twin unmapped/support/FreeFunction_e842f0.h, places read from the pinned image
