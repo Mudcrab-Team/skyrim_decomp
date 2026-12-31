@@ -4,19 +4,16 @@
 // CombatPathingGoalPolicyFindCover: EXE_RTTI
 // CombatCoverSearch: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
-// radius, center, SaveGame, LoadGame, GetHeuristic, IsGoal, GetGoalPosition, Finish, coverSearch, unk*: GUESS(low)
+// Owner8141b0, radius, center: from gamebryo/nimain/Owner8141b0.h, labelled there
+// SaveGame, LoadGame, GetHeuristic, IsGoal, GetGoalPosition, Finish, coverSearch: GUESS(low)
 #pragma once
 
 #include "CombatNavmeshSearchT.h"
+#include "gamebryo/nimain/Owner8141b0.h"
 
 // Looks for cover inside a circle.
-class CombatCoverSearch : public CombatObject
+class CombatCoverSearch : public Owner8141b0
 {
-public:
-    std::uint8_t unk10[0x14];  // 10
-    float radius;              // 24
-    std::uint8_t unk28[0x10];  // 28
-    NiPoint3 center;           // 38
 };
 
 // Goes to cover to fight from.

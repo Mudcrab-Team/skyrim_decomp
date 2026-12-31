@@ -18,10 +18,13 @@
 // CombatPathingSearchPolicy: EXE_RTTI STANDIN; the empty base that the type descriptor of the navmesh search lists for the search rules
 // GoalPolicy, SearchPolicy, goalPolicy, searchPolicy, Request, Destination, pathingRequest, unk00, BSPathingRequest::unk08, unk08, unk09, unk0A, unk0B, unk0C, unk10, unk20, unk24, unk100, unk104, unk108, unk110, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
+// BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is written from the pinned image listing
+// CombatPathRequest::Slot12, a_object, old: GUESS(low); CombatPathT_8ea590.h has the virtual slot under this name
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
@@ -54,6 +57,23 @@ public:
     // Starts without an object.
     BSTSmartPointer() : _ptr(nullptr) {}
     ~BSTSmartPointer();  // gives the reference back; declared only
+
+    // Takes a share of a_object and gives the share of the object held before back.
+    void reset(T* a_object)
+    {
+        T* const old = _ptr;
+        if (a_object != old) {
+            if (a_object) {
+                // the count is shared across threads
+                _InterlockedIncrement(reinterpret_cast<long*>(&a_object->unk08));
+            }
+            _ptr = a_object;
+            // the count is shared across threads; the last owner deletes the object
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->unk08)) == 0) {
+                delete old;
+            }
+        }
+    }
 
     T* _ptr;  // 00
 };
@@ -144,6 +164,9 @@ template <class T>
 class CombatPathRequest
 {
 public:
+    // Gives the path a pathing request of its own, copied from the one it holds, and returns it.
+    T* Slot12();
+
     BSTSmartPointer<T> pathingRequest;  // 00
 };
 
@@ -178,6 +201,7 @@ class CombatPathingRequest : public PathingRequest
 {
 public:
     CombatPathingRequest();  // callee at 0x8e4d90
+    CombatPathingRequest(const CombatPathingRequest& a_other);  // callee at 0x887c50
     ~CombatPathingRequest() override;
 
     std::uint32_t         unk100;  // 100

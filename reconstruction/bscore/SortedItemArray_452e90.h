@@ -2,11 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: declared in skyrim_shared/actors/Array76b060_76b060.h
-// SortedItemArray_452e90, ItemArray452e90, Insert, FindPlace, OpenGap, Fill, IsGreater, Compare, a_item, a_left, a_right, a_index, a_count, item, i: GUESS(low) STANDIN
+// SortedItemArray_452e90, ItemArray452e90, Insert, InsertAt, FindPlace, OpenGap, Fill, IsGreater, Compare, a_item, a_left, a_right, a_index, a_count, item, i: GUESS(low) STANDIN
 // ObjectListItem, IAITarget, IPackageData: EXE_RTTI
 // key, value, unk10, unk18, unk20, unk2C, ItemOrder452e90, ItemOrder452fb0: GUESS(low) STANDIN
 // ArrayBase452e90, Function0ce0ab0, a_functor, a_data, a_capacity, a_elementSize, count: GUESS(low) STANDIN
-// data, capacity, unk0C, base, kNoPlace, low, high, middle, place, order, functor: GUESS(low)
+// data, capacity, unk0C, base, kNoPlace, low, high, middle, place, order, functor, opened: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -72,9 +72,9 @@ template <class T>
 class ItemArray452e90
 {
 public:
-    // Builds a copy of a_item in each of a_count places from a_index on. The compiler leaves it out of line for items of
-    // this size; the two compared functions call it.
-    void Fill(std::uint32_t a_index, std::uint32_t a_count, const T& a_item)  // callee at 0x4529c0
+    // Builds a copy of a_item in each of a_count places from a_index on.
+    // noinline: own body at 0x4529c0, compared by the merged unit bscore/ItemArray452e90_4529c0.cpp
+    __declspec(noinline) void Fill(std::uint32_t a_index, std::uint32_t a_count, const T& a_item)  // callee at 0x4529c0
     {
         T* item = data + a_index;
         for (std::uint32_t i = 0; i < a_count; ++i, ++item) {
@@ -100,6 +100,16 @@ public:
         if (place != kNoPlace && OpenGap(place)) {
             this->Fill(place, 1, a_item);
         }
+    }
+
+    // Puts a copy of a_item at a_index, which the caller has chosen; false when there was no room.
+    bool InsertAt(std::uint32_t a_index, const T& a_item)
+    {
+        const bool opened = OpenGap(a_index);
+        if (opened) {
+            this->Fill(a_index, 1, a_item);
+        }
+        return opened;
     }
 
 private:
