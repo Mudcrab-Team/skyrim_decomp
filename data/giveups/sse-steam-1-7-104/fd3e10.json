@@ -6,9 +6,9 @@
     {
       "category": "other",
       "tried": [
-        "the lookup without the second local"
+        "two exits, each with its own result"
       ],
-      "still_differs": "agrees only with a local that repeats another one",
+      "still_differs": "the whole function agrees only when a success flag is set before the path is prepared and returned at one exit; the flag repeats the outcome of the test of the state",
       "suspected_cause": "not known",
       "model": "gpt-6.3-astra",
       "harness": "sr",

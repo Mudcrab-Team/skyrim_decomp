@@ -21,9 +21,9 @@
     {
       "category": "control-flow",
       "tried": [
-        "the clearing of the table without the flag that keeps the storage"
+        "the clearing of the table without the flag that keeps the storage; it has the score below"
       ],
-      "still_differs": "agrees only with a clearing helper whose flag is always set here and whose visitor does nothing",
+      "still_differs": "the whole function agrees only with a clearing helper that tests such a flag, which is always set here, and hands every entry to a visitor that does nothing",
       "suspected_cause": "the clearing helper of the hash table (KillTable in bscore/BSTHashMap_3dad50.h) with its visitor",
       "best_similarity": 98.8,
       "similarity_basis": "matching code bytes",

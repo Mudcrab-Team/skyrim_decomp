@@ -10,8 +10,8 @@
         "the same callee with its real body in the unit; that body agrees with the image",
         "the library vector without a specialization"
       ],
-      "still_differs": "one filler byte after the call that destroys the names",
-      "suspected_cause": "the caller knew that the callee cannot throw; noexcept on the declaration removes the byte, but no cleanup is alive at that call to show it",
+      "still_differs": "the padding around a call",
+      "suspected_cause": "the caller knew that the callee cannot throw; noexcept on the declaration gives the same result, but no cleanup is alive at that call to show it",
       "best_similarity": 99.0,
       "similarity_basis": "matching code bytes",
       "model": "claude-opus-5-6",

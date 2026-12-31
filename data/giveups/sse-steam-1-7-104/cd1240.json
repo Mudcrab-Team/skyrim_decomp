@@ -6,7 +6,7 @@
     {
       "category": "layout-unknown",
       "tried": [
-        "several element layouts",
+        "a copy that reserves room and appends one element after the other, with several element layouts",
         "other loops that build the elements"
       ],
       "still_differs": "the layout of the elements",

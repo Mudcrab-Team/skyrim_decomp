@@ -9,7 +9,7 @@
         "the callable without its test for an empty one",
         "the two tests in the other order"
       ],
-      "still_differs": "agrees only when the callable is tested for being empty before the test for its own buffer, which implies the first",
+      "still_differs": "the whole function agrees only when the callable is tested for being empty and then for lying in its own buffer; one that lies in its own buffer is never empty, so the first test can never matter",
       "suspected_cause": "the move of the callable in the library behind it",
       "model": "gpt-6.3-astra",
       "harness": "sr",

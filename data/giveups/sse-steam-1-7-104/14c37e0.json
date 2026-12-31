@@ -6,10 +6,10 @@
     {
       "category": "control-flow",
       "tried": [
-        "the walk without the test for an empty queue",
-        "the same walk with its test at the end"
+        "the walk without a test for an empty queue",
+        "a walk with its test at the end, behind a test for an empty queue; it has the score below"
       ],
-      "still_differs": "agrees only with a test for an empty queue in front of a walk that would do nothing then",
+      "still_differs": "the whole function agrees only with a test for an empty queue in front of the ordinary walk, which would do nothing then anyway",
       "suspected_cause": "a general walk of the array with that test",
       "best_similarity": 78.7,
       "similarity_basis": "matching code bytes",
