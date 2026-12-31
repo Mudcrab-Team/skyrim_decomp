@@ -12,8 +12,8 @@
 #include "BSLeafAnimNode.h"
 
 bool BSLeafAnimNode::RegisterStreamables(NiStream& stream) { return NiNode::RegisterStreamables(stream) != 0; }
-// by a tail jump, so it must not be inlined here (cookbook rule 27).
-// noinline: its own body at its own RVA (0x14e5e90); the compared destructor reaches it by a tail jump
+
+// noinline: own body at its own RVA; the image calls it from BSLeafAnimNode::~BSLeafAnimNode by a tail jump
 __declspec(noinline) BSFadeNode::~BSFadeNode()
 {
 }
