@@ -9,7 +9,7 @@
 #pragma once
 
 #include "CombatNavmeshSearchT.h"
-#include "gamebryo/nimain/Owner8141b0.h"
+#include "../../../gamebryo/nimain/Owner8141b0.h"
 
 // Looks for cover inside a circle.
 class CombatCoverSearch : public Owner8141b0

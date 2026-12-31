@@ -7,6 +7,14 @@
 // CI hash: 0x11248f0 ?FinishQueryJob@@YAHPEAX000@Z
 #include "FreeFunction_11248f0.h"
 
+// Counts one part of a query as done; when it was the last one, passes the query on to Function1124950.
+inline void FinishPart(CounterOwner1124950* a_entry, std::int32_t* a_openParts)
+{
+    if (--*a_openParts == 0) {
+        Function1124950(a_entry);
+    }
+}
+
 // Accounts for a finished part of a collision query. A query of another kind than the six is left alone.
 // Returns 1 in every case.
 // NOTE: original has a case of its own for each kind of query, although the six do the same; guess: every kind of query is a

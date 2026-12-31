@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (names are guesses; layout read from the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the names here are guesses; skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below Stamped as a twin of matched 0xeeb4f0 (gamebryo/nimain/BSDynamicTriShape_eeb4f0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // RefCounted: GUESS(low)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
+// Source exposure: mixed (the pinned image listing; bscore/BSTArray_ce0a20.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there; through them: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
 // Code origin: original; the element is written from the pinned image listing, the array and the point come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x861a30 BSTArray<Element861a30,BSTArrayHeapAllocator>::SetSize

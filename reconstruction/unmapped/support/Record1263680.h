@@ -39,6 +39,7 @@ private:
     // The list as the merged function that copies it takes it.
     // cast: the two merged headers describe this memory by types that share no base
     Array126f3f0* AsArray() { return reinterpret_cast<Array126f3f0*>(this); }
+    // The same for a list that is only read.
     const Array126f3f0* AsArray() const { return reinterpret_cast<const Array126f3f0*>(this); }
 
     std::vector<Element1477010, GrowthAllocator<Element1477010>> heap;           // 000

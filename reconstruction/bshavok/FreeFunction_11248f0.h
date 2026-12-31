@@ -13,7 +13,7 @@
 #include "../unmapped/support/FreeFunction_1124950.h"
 #include "JobHandlerSetup_110c6a0.h"
 
-// The kinds of collision query whose finished parts are counted: the places of their steps in g_querySteps.
+// The kinds of collision query whose finished parts are counted: guess: the places of their steps in g_querySteps.
 // The seventh step of that table, QueryStep1126170, has no kind here.
 enum QueryKind11248f0 : std::uint8_t
 {
@@ -26,9 +26,4 @@ enum QueryKind11248f0 : std::uint8_t
 };
 
 // Counts one part of a query as done; when it was the last one, passes the query on to Function1124950.
-inline void FinishPart(CounterOwner1124950* a_entry, std::int32_t* a_openParts)
-{
-    if (--*a_openParts == 0) {
-        Function1124950(a_entry);
-    }
-}
+void FinishPart(CounterOwner1124950* a_entry, std::int32_t* a_openParts);

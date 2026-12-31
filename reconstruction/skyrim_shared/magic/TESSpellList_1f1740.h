@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:50 (CC0-1.0), through the merged TESSpellList_1f1530.cpp
 // Adapted bodies: TESSpellList::AddLevSpell follows TESSpellList::AddSpell of the merged skyrim_shared/magic/TESSpellList_1f1530.cpp
-// TESSpellList, AddLevSpell, a_lev, SpellData, TESLevSpell, actorEffects, levSpells, numlevSpells: from unmapped/support/TESSpellList_1f1ab0.h through TESSpellList_1f1530.h, labelled there
+// TESSpellList: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
+// AddLevSpell, a_lev, SpellData, TESLevSpell, actorEffects, levSpells, numlevSpells: from unmapped/support/TESSpellList_1f1ab0.h through TESSpellList_1f1530.h, labelled there
 // objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter_1f1740, ActorBase_1f1740, ActorBaseHead_1f1740: STANDIN GUESS(low); partial views of the player and of an actor base (skyrim_shared/actors)
 // unk00, g_player3230778, added, found, spells, i: GUESS(low)

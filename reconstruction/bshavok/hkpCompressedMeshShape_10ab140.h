@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkReferencedObject_af3a50.h"
 #include "bshavok/hkpShape_c56dc0.h"
 
 class hkpMeshMaterial;
