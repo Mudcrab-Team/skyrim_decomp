@@ -5,7 +5,7 @@
 // SkyrimScript::MoveToPackLocFunctor::actor, SkyrimScript::MoveToPackLocFunctor::vm: GUESS(low); actor is the name the merged unit MoveToPackLocFunctor_a014e0.h uses
 // g_text19956c0: GUESS(low); messages in the image, declared only
 // a_storage, a_arg2, created, form, formID, loaded, ref: GUESS(low)
-// Actor, ActorCharacter, ActorHandle, ActorPointer18ff80, BSScript, BSStorage, BSTSmartPointer, CreateRefHandle, DelayFunctor, FormType, Function6867d0, GameScript: from skyrim/papyrus/DelayFunctor.h, labelled there
+// Actor, ActorCharacter, ActorHandle, ActorPointer18ff80, BSScript, BSStorage, BSTSmartPointer, CreateRefHandle, DelayFunctor, FormType, Function6867d0, GameScript, IVirtualMachine, LookupByID, ReadFormIDFromSaveNoRemap, TESForm, TraceStack, currentProcess, formType, g_skyrimVM21a36e0, impl: from skyrim/papyrus/DelayFunctor.h, labelled there
 #pragma once
 
 #include <cstddef>
