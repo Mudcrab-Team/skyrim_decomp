@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers, skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp and skyrim_shared/forms/BGSApparatus_25c640.cpp; the pinned image listing).
+// Source exposure: mixed (community declarations; the sibling momusdigital/f4_decomp@ac7151ed through the header; the executable's run-time type information; merged units of this project: the included headers, skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp and skyrim_shared/forms/BGSApparatus_25c640.cpp; the pinned image listing).
 // Code origin: the subrecord loop and the container cases adapted from skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp, the name, model, sound and destruction cases adapted from skyrim_shared/forms/BGSApparatus_25c640.cpp; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
