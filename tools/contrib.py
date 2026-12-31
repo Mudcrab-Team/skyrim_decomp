@@ -1317,7 +1317,7 @@ class GitHub:
     # A saved timeline result is reused while the issue's listed update time is unchanged and the result is
     # younger than this. Comments (where takeovers are written) and edits move the listed time.
     TIMELINE_REUSE_SECONDS = 3600
-    TIMELINE_FIELDS = ('updated_at', 'claim_takeovers')
+    TIMELINE_FIELDS = ('updated_at', 'claim_takeovers', 'claim_base_updated_at', 'claim_renewals')
 
     def open_rows(self):
         """Every open issue and pull request, as GitHub lists them."""
@@ -1511,6 +1511,16 @@ class GitHub:
     def new_issue_link(self, title, body):
         q = urllib.parse.urlencode({'template': 'claim.yml', 'title': title, 'body': body})
         return f'https://github.com/{self.repo}/issues/new?{q}'
+
+    def graphql(self, query):
+        gh = self.gh()
+        if not gh:
+            raise Offline('gh is not signed in')
+        proc = self.ctx.run([gh, 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True,
+                            encoding='utf-8')
+        if proc.returncode:
+            raise Offline(proc.stderr.strip()[:200])
+        return json.loads(proc.stdout)['data']
 
     def comment(self, number, body):
         gh = self.gh()
@@ -2906,9 +2916,13 @@ def claim_trim(ctx, args):
                 'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
 
 
-def check_own_claims(ctx, gh, me, public, build, entries, addresses):
-    """Apply your own claims to a new one: what an open claim of yours already lists is left out, what a claim of
-    yours closed within the cooldown lists is refused, and so is going past the account limit."""
+def check_own_claims(ctx, gh, me, public, build, entries, addresses, skip=False):
+    """From `claims.RULES_FROM`, apply your own claims to a new one: what an open claim of yours already lists is
+    left out, what a claim of yours closed within the cooldown listed is refused (left out with `skip`), and so is
+    going past the account limit."""
+    if not batch_claims.rules_on():
+        return entries, addresses
+    import claimable
     since = (datetime.now(timezone.utc) - batch_claims.CLAIM_LAPSE
              - batch_claims.RECLAIM_COOLDOWN).strftime('%Y-%m-%dT%H:%M:%SZ')
 
@@ -2923,25 +2937,40 @@ def check_own_claims(ctx, gh, me, public, build, entries, addresses):
     try:
         opened = [it for it in listed('state=open') if it['title'].startswith('claim:')
                   and it['build_id'] in (None, build)]
-        closed = listed(f'state=closed&since={since}')
+        closed = [it for it in listed(f'state=closed&since={since}') if it['title'].startswith('claim:')]
     except (Offline, RuntimeError, TypeError, ValueError) as exc:
         ctx.say(f'WARNING: your own claims could not be read ({exc}); the hourly sweep still applies the limits')
         return entries, addresses
+    try:
+        batch_claims.add_revisions(gh.graphql, gh.repo, opened + closed)
+    except (Offline, RuntimeError, KeyError, TypeError, ValueError) as exc:
+        ctx.say(f'WARNING: your claims\' edit histories could not be read ({exc}); the hourly sweep still applies '
+                'the cooldown')
     hits = batch_claims.own_claim_conflicts(entries, opened + closed, me)
-    cooling = [hit for hit in hits if hit[1]]
-    if cooling:
-        number, closed_at, _ = cooling[0]
-        raise Stop(CLAIMED, f're-claim cooldown: your claim #{number} closed at {closed_at}; claim the same functions '
-                   'again 24 hours after that', f'{ctx.cli} next')
     if hits:
-        held = batch_claims.ClaimIntervals(e for _number, _closed, overlap in hits for e in overlap)
-        addresses = [a for a in addresses if a not in held]
         numbers = ', '.join(f'#{n}' for n in sorted({hit[0] for hit in hits}))
-        if not addresses:
+        cooling = batch_claims.ClaimIntervals(e for _n, closed_at, overlap in hits if closed_at for e in overlap)
+        held = batch_claims.ClaimIntervals(e for _n, _closed, overlap in hits for e in overlap)
+        waiting = [a for a in addresses if a in cooling]
+        shown = ', '.join(f'0x{a:x}' for a in waiting[:20]) + (f' and {len(waiting) - 20} more'
+                                                               if len(waiting) > 20 else '')
+        left = [a for a in addresses if a not in held]
+        if cooling.entries and (not skip or not left):
+            raise Stop(CLAIMED, f're-claim cooldown ({numbers}): claim these again 24 hours after your claim on them '
+                       f'closed: {shown or "the requested range"}',
+                       f'{ctx.cli} claim ... --skip-conflicts to claim the rest')
+        if not left:
             raise Stop(CLAIMED, f'these functions are already in your claim {numbers}', f'{ctx.cli} next')
+        if waiting:
+            ctx.say(f're-claim cooldown, leaving out: {shown}')
+        addresses = left
         entries = [(a, a + 1) for a in addresses]
-        ctx.say(f'leaving out what your claim {numbers} already lists')
-    count = batch_claims.function_counter(public, build)
+        ctx.say(f'leaving out what your claim {numbers} lists')
+    offered = batch_claims.offered_starts(ctx.repo)
+    if not offered and any(b > a + 1 for it in [*opened, {'entries': entries}] for a, b in it['entries']):
+        raise Stop(FAILED, 'the published target starts cannot be read, so a claim range cannot be counted against the '
+                   'account limit', f'restore {claimable.MANIFEST} and its shards, or claim single RVAs')
+    count = batch_claims.function_counter(public, build, offered)
     mine = [e for it in opened for e in batch_claims.live_entries(it)]
     total = count(mine + entries)
     if total > batch_claims.MAX_ACCOUNT_CLAIM_FUNCTIONS:
@@ -3024,7 +3053,7 @@ def cmd_claim(ctx, args):
     ranges_covered = all(any(a <= start and end <= b for it in mine for a, b in it.get('entries', []))
                          for start, end in entries if end > start + 1)
     if mine and ranges_covered and all(any(it in mine for it in index.get(address, [])) for address in addresses):
-        if len(lapsed_mine) == len(mine):
+        if batch_claims.rules_on() and len(lapsed_mine) == len(mine):
             raise Stop(CLAIMED, f'your claim #{mine[0]["number"]} on this has lapsed; claim it again 24 hours after it '
                        'closes', f'{ctx.cli} next', claims=lapsed_mine)
         save_claim(addresses, {'status': 'published', 'url': mine[0]['url']})
@@ -3037,7 +3066,8 @@ def cmd_claim(ctx, args):
     if not any(counts.values()):
         raise Stop(USAGE, 'the claim resolves to 0 functions; no issue was opened', f'{ctx.cli} next')
     if me:
-        entries, addresses = check_own_claims(ctx, gh, me, public, build, entries, addresses)
+        entries, addresses = check_own_claims(ctx, gh, me, public, build, entries, addresses,
+                                              getattr(args, 'skip_conflicts', False))
         first = addresses[0]
         counts = {(a, b): bisect_left(known, b) - bisect_left(known, a) for a, b in entries}
     giveup_notice(ctx, addresses)
@@ -3076,7 +3106,7 @@ def cmd_claim(ctx, args):
                                 for a, b in entries[offset:offset + 500])
             gh.comment(it['number'], f'Taking over overlapping functions of this lapsed claim. '
                        f'New claim: #{issue_number(urls[0])}.\n' + markers)
-    ctx.say('claims policy: ' + batch_claims.CLAIM_RULES)
+    ctx.say('claims policy: ' + batch_claims.claim_rules())
     return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
@@ -5042,7 +5072,7 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     # An open pull request holds its functions until it is merged or closed (claims.live; the bot closes one left
     # waiting on its author for 24 hours, claims.CLAIM_RULES). The title names only
     # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
-    # reads; the PR bot asks for it (claims.prior_claim_problems), and the claim issue lapses after 24 hours.
+    # reads; from claims.RULES_FROM the PR bot asks for it (claims.prior_claim_problems), since the claim issue lapses.
     # It goes before the provenance section, inside the part submission_body marks as generated, so
     # updating an open PR (updated_body) rewrites the list along with the table.
     rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
@@ -5261,6 +5291,37 @@ def cmd_submit(ctx, args):
         return submit(ctx, args)
 
 
+def open_pr_claims(ctx, branch, preflight, me_key):
+    """{rva: claim numbers} for the functions this branch's open pull request already lists in its claim block,
+    under the claims its `Claim:` line links. The claim may have closed since the PR opened: the PR holds them, and
+    the bot accepts it, so an update needs no new claim."""
+    if not me_key or not preflight.get('authenticated') or not preflight.get('head_repo'):
+        return {}
+    gh = ctx.github()
+    try:
+        pr = open_submission(ctx, branch, preflight['head_repo'])
+        numbers = batch_claims.linked_claims(pr['body']) if pr else []
+        if not numbers or len(numbers) > batch_claims.MAX_LINKED_CLAIMS:
+            return {}
+        held = batch_claims.ClaimIntervals(batch_claims.parse_issue(dict(number=0, body=pr['body']))['entries'])
+        out = {}
+        for number in numbers:
+            raw = gh.api(f'repos/{gh.repo}/issues/{number}')
+            item = batch_claims.history_item(raw)
+            owners = {a.casefold() for a in item['assignees'] + [item['author']] if a}
+            if (item['pull_request'] or not item['title'].startswith('claim:') or me_key not in owners
+                    or item['closed_at'] and batch_claims.stamp(item['closed_at'])
+                    <= batch_claims.stamp(pr.get('created_at'))):
+                continue
+            for start, end in item['entries']:
+                for a, b in held.entries:
+                    for rva in range(max(start, a), min(end, b)):
+                        out.setdefault(rva, set()).add(number)
+        return out
+    except (Stop, Offline, RuntimeError, KeyError, TypeError, ValueError):
+        return {}  # the ordinary claim check below still applies
+
+
 def submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
@@ -5345,6 +5406,7 @@ def submit(ctx, args):
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
+            carried = None  # read once, and only when a function has no open claim
             for fn in unmatched_fns:
                 rva = parse_rva(fn['rva'])
                 prior = []
@@ -5354,7 +5416,11 @@ def submit(ctx, args):
                     who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
                     if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
                         prior.append(i)
-                if not prior:
+                if not prior and carried is None:
+                    carried = open_pr_claims(ctx, branch, preflight, me_key)
+                if not prior and rva in carried:
+                    claim_numbers.update(carried[rva])
+                elif not prior:
                     age_note = f' that is at least {need_min} min old' if need_min else ''
                     blockers.append(
                         f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '

@@ -11,12 +11,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import pr_bot
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 batch_claims = pr_bot.batch_claims
 
-
-# The claim block `submit` writes; the gate asks for one.
-BLOCK = '\n\n```text\nskyrim-claim-v1 toy\n0x2000\n```\n'
 
 def _claim_issue(number, login, build, entries, created_at):
     body = '\n'.join(['```text', f'skyrim-claim-v1 {build}', *entries, '```'])
@@ -87,7 +85,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
 
             def gh(_cmd, path):
                 if path.endswith(f'/pulls/{number}'):
-                    return {'user': {'login': 'contrib'}, 'body': 'Claim: #5' + BLOCK, 'created_at': pr_at}
+                    return {'user': {'login': 'contrib'}, 'body': 'Claim: #5', 'created_at': pr_at}
                 if path.endswith('/issues/5'):
                     return _claim_issue(5, 'contrib', 'toy', ['0x2000', '0x3000'], claim_at)
                 if '/timeline?' in path:
@@ -139,7 +137,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def gh(_cmd, path):
                 if path.endswith(f'/pulls/{number}'):
-                    return {'user': {'login': 'contrib'}, 'body': body + BLOCK, 'created_at': '2026-12-20T00:00:00Z'}
+                    return {'user': {'login': 'contrib'}, 'body': body, 'created_at': '2026-12-20T00:00:00Z'}
                 if path.endswith('/issues/5'):
                     return _claim_issue(5, 'contrib', 'toy', claimed, '2026-12-19T00:00:00Z')
                 if '/timeline?' in path:

@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import claims  # noqa: E402
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 BUILD = 'sse-steam-1-7-104'
 PR_AT = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
@@ -22,8 +23,6 @@ def issue(number, login='alice', age_min=120, rvas=(0x1000,), title=None, pull=F
 
 
 def problems(body, issues, rvas=(0x1000,), author='alice'):
-    if claims.linked_claims(body) and 'skyrim-claim-v1' not in (body or '') and rvas:
-        body = body + '\n\n```text\nskyrim-claim-v1 ' + BUILD + '\n' + '\n'.join(f'0x{r:x}' for r in rvas) + '\n```\n'
     return claims.prior_claim_problems(list(rvas), BUILD, author, body, {i['number']: i for i in issues},
                                        opened_at=PR_AT.isoformat())
 
@@ -48,9 +47,7 @@ class ClaimFirstTests(unittest.TestCase):
         self.assertTrue(found and 'at least 15 min old' in found[0])
 
     def test_unknown_coverage_pr_still_requires_15_minutes(self):
-        body = f'Claim: #5\n\n```text\nskyrim-claim-v1 {BUILD}\n0x1000\n0x2000\n```\n'
-        found = claims.prior_claim_problems((), BUILD, 'alice', body, {5: issue(5, age_min=3)},
-                                            opened_at=PR_AT.isoformat())
+        found = problems('Claim: #5', [issue(5, age_min=3)], rvas=())
         self.assertTrue(found and 'at least 15 min old' in found[0])
 
     def test_claim_opened_after_the_pr_is_refused(self):
@@ -74,9 +71,8 @@ class ClaimFirstTests(unittest.TestCase):
     def test_large_range_entry_is_checked_without_truncation(self):
         raw = issue(5, age_min=120, rvas=(0x1000,))
         raw['body'] = f'```text\nskyrim-claim-v1 {BUILD}\n0x1000-0x2000\n```'
-        body = f'Claim: #5\n\n```text\nskyrim-claim-v1 {BUILD}\n0x1000-0x3000\n```'
         found = claims.prior_claim_problems(
-            None, BUILD, 'alice', body, {5: raw}, opened_at=PR_AT.isoformat(),
+            None, BUILD, 'alice', 'Claim: #5', {5: raw}, opened_at=PR_AT.isoformat(),
             entries=[(0x1000, 0x3000)])
         self.assertTrue(found and '0x1000-0x3000' in found[0])
 
@@ -153,15 +149,9 @@ class BotGateTests(unittest.TestCase):
         self.assertTrue(found and '0x2000' in found[0])
 
     def test_title_rvas_are_not_the_pr_functions(self):
-        body = f'Claim: #5\n\n```text\nskyrim-claim-v1 {self.build()}\n0x1000\n0x2000\n```\n'
-        found = self.gate(claims.CLAIM_FIRST_FROM_PR, body, {5: issue(5, age_min=1, build=self.build())},
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, 'Claim: #5', {5: issue(5, age_min=1, build=self.build())},
                           title='Reconstruct 0x1000')
         self.assertIn('claim must be at least', found[0])
-
-    def test_pr_without_skyrim_claim_block_is_refused(self):
-        found = claims.prior_claim_problems([0x1000], BUILD, 'alice', 'Claim: #5', {5: issue(5)},
-                                            opened_at=PR_AT.isoformat())
-        self.assertIn('skyrim-claim-v1', found[0])
 
     def closed_claim_gate(self, rivals=(), timeline=(), error=None):
         """The gate for a PR whose linked claim has closed, with `rivals` as the open claim issues."""
@@ -181,7 +171,7 @@ class BotGateTests(unittest.TestCase):
 
     def rival(self, age, login='bob'):
         at = (datetime.now(timezone.utc) - age).isoformat()
-        return dict(issue(9, login=login, build=self.build()), created_at=at, updated_at=at)
+        return dict(issue(9, login=login, build=self.build()), updated_at=at)
 
     def test_closed_claim_is_held_only_by_another_authors_live_claim(self):
         self.assertEqual(self.closed_claim_gate(), [])

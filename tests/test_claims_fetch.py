@@ -14,10 +14,11 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import claims  # noqa: E402
 import contrib  # noqa: E402
 
+RENEWAL = '<!-- ' + claims.RENEWAL + ' {payload} -->'
 
 
 def issues_fixture():
-    """Issues covering every timeline path: none, two comments, a takeover, linked PR activity."""
+    """Issues covering every timeline path: none, a comment, a renewal, a takeover, linked PR activity."""
     base = '2026-01-01T00:00:00Z'
     rows = [{'number': n, 'title': f'claim: toy 0x{0x1000 * n:x}', 'body': 'b', 'comments': 1,
              'updated_at': base, 'html_url': f'u/{n}', 'user': {'login': f'a{n}'}} for n in range(1, 9)]
@@ -28,9 +29,11 @@ def issues_fixture():
 
 
 def timelines_fixture():
+    renewal = RENEWAL.format(payload=json.dumps({'entries': [['0x2000', '0x2001']],
+                                                 'previous_activity': '2026-01-01T00:00:00Z'}))
     return {
         2: [{'event': 'commented', 'created_at': '2026-01-02T00:00:00Z', 'actor': {'login': 'a2'}, 'body': 'hello'}],
-        3: [{'event': 'commented', 'created_at': '2026-01-03T00:00:00Z', 'body': 'still on it'}],
+        3: [{'event': 'commented', 'created_at': '2026-01-03T00:00:00Z', 'body': renewal}],
         4: [{'event': 'commented', 'created_at': '2026-01-02T00:00:00Z',
              'body': '<!-- skyrim-claim-takeover-v1 0x4000-0x4001 -->'}],
         5: [{'event': 'cross-referenced', 'created_at': '2026-01-02T00:00:00Z',
