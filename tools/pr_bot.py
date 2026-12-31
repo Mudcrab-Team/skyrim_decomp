@@ -5317,7 +5317,7 @@ class Bot:
                 owners = {login.casefold() for login in claim['assignees'] or [claim['author']] if login}
                 return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
             try:
-                # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
+                # The timeline of each overlapping claim: it carries takeovers.
                 others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
             except Stop:
                 raise

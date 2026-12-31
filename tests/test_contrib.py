@@ -64,6 +64,8 @@ class FakeGitHub:
     def api(self, path):
         if path.startswith(f'repos/{self.repo}/pulls?'):
             return []
+        if path.startswith(f'repos/{self.repo}/issues?state='):
+            return []  # no claims of your own
         assert path == f'repos/{self.repo}'
         return {'permissions': {'push': False}}
 
@@ -514,9 +516,14 @@ class ClaimTests(Base):
         self.assertEqual((mine, fresh, stale), ([], [pr], []))
 
     def test_own_claim_is_reused(self):
-        gh = FakeGitHub({MAPPED: [item('me', 30)]})
+        gh = FakeGitHub({MAPPED: [item('me', 0)]})
         code, out = self.run_claim(gh)
         self.assertEqual(code, 0)
+        self.assertEqual(gh.created, [])
+        # A lapsed claim of your own is not reused: nothing renews it.
+        gh = FakeGitHub({MAPPED: [item('me', 30)]})
+        code, out = self.run_claim(gh)
+        self.assertEqual(code, contrib.CLAIMED)
         self.assertEqual(gh.created, [])
 
     def test_offline(self):

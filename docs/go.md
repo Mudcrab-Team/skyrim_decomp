@@ -146,8 +146,8 @@ claim is what stops someone else spending those hours on the same function. So t
   has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
   write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
-  the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
-  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
+  the PR — there is no waiting period. Multi-function PRs (2+ functions, or an unknown number)
+  require the claim to be **at least 15 minutes old** when the PR is opened.
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
@@ -160,10 +160,18 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
-(`Claim: #<issue>`) is open and not a draft, however long the review takes. Once `submit` has opened the PR, the PR itself also
-holds the functions it lists (its body carries a claim block) until it is merged or closed, unless it is an idle
-draft.
+**A claim lapses 24 hours after it was opened.** A comment, an edit, a push or a linked PR does not renew it.
+What holds functions for longer is the PR itself: its body carries a `skyrim-claim-v1` block (`submit` writes it,
+and the PR bot asks for it), and the functions listed there stay held until the PR is merged or closed, unless it
+is an idle draft. Functions the claim lists and the PR does not become free with the claim. If the work may take
+longer than a day, open a draft PR before the claim lapses.
+
+- **Cooldown.** You cannot claim the same functions again until 24 hours after your claim on them closed, whether
+  it lapsed or you released it. A claim withdrawn within 15 minutes does not count. `claim` leaves out what another
+  open claim of yours already lists.
+- **Limit.** One account holds at most 1,000 unmatched functions in open claims.
+
+The hourly sweep closes claim issues that break either rule, including hand-filed ones.
 
 **Idle drafts.** A draft counts as activity only when something happens on it. A draft PR with no activity for
 24 hours holds no functions, and the bot closes it once every claim it links has closed. Your branch stays; claim

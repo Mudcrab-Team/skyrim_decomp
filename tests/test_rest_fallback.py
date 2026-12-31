@@ -180,14 +180,14 @@ class ClaimActivityTests(unittest.TestCase):
         link = dict(__typename='CrossReferencedEvent', createdAt=LATER)
         self.assertEqual(self.activity([dict(link, source=dict(__typename='Issue'))]), WHEN)
         self.assertEqual(self.activity([dict(__typename='IssueComment', body='on it', createdAt=LATER,
-                                             updatedAt=LATER, author=user())]), LATER)
+                                             updatedAt=LATER, author=user())]), WHEN)
         source = dict(__typename='PullRequest', number=2, state='CLOSED', body='', updatedAt='2026-01-09T00:00:00Z',
                       author=user())
         self.assertEqual(self.activity([dict(link, source=source)]), WHEN)
         merged = dict(source, mergedAt='2026-01-07T00:00:00Z')
-        self.assertEqual(self.activity([dict(link, source=merged)]), '2026-01-07T00:00:00Z')
+        self.assertEqual(self.activity([dict(link, source=merged)]), WHEN)
         held = self.activity([dict(link, source=dict(source, state='OPEN', body='Claim: #1'))])
-        self.assertGreater(held, '2026-01-09T00:00:00Z', 'the claim of an open PR counts as active now')
+        self.assertEqual(held, WHEN, 'cross-referenced PRs never extend the whole claim issue')
 
 
 class ContributorToolTests(unittest.TestCase):
@@ -265,7 +265,7 @@ class ContributorToolTests(unittest.TestCase):
             return subprocess.CompletedProcess(argv, 0, json.dumps(dict(data=repository(**value))), '')
 
         rows = contrib.GitHub(self.ctx(gh)).open_items(refresh=True).records
-        self.assertEqual({row['number']: row['updated_at'] for row in rows}, {1: WHEN, 2: LATER, 3: WHEN})
+        self.assertEqual({row['number']: row['updated_at'] for row in rows}, {1: WHEN, 2: WHEN, 3: WHEN})
         self.assertEqual(len([a for a in reads if a[0] == 'api' and a[1] != 'graphql']), 2)
 
     def test_only_running_out_partway_starts_a_read_over(self):
@@ -332,7 +332,7 @@ class ContributorToolTests(unittest.TestCase):
         github = contrib.GitHub(self.ctx(gh))
         raw = dict(number=1, title='claim: build-1 0x1000 Example', body='x', comments=1, updated_at=WHEN)
         with unittest.mock.patch.object(github, 'open_rows', return_value=[raw]):
-            self.assertEqual(github.open_items(refresh=True).records[0]['updated_at'], LATER)
+            self.assertEqual(github.open_items(refresh=True).records[0]['updated_at'], WHEN)
         reader = contrib_feedback.Reader(contrib.GitHub(self.ctx(gh)))
         self.assertEqual([row['filename'] for row in reader.pages(f'{P}/pulls/2/files')], ['graphql'])
 

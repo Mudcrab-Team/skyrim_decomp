@@ -99,9 +99,10 @@ running sync manually. Issues without the new claim block are left alone.
 Contributor claims are closed separately: the PR bot runs `claims.sweep` at most once an hour, and
 `python3 tools/claims.py sweep [--dry-run]` does the same by hand. Any open `claim:` issue whose
 functions are all `matched` on `origin/main` gets one closing comment; so does any claim with unmatched
-functions that has seen no activity (its own update, comments, linked pull requests) for 24 hours,
-the claims policy's lapse window. Claims with recent activity stay open, and so does a claim that an open
-pull request of its owner links, unless that is a draft. The same pass closes a draft idle for 24 hours once
+functions opened 24 hours ago or more, whatever happened on it since (the claims policy's lapse window). A
+younger claim is closed when its author already held the same functions (an open claim, or one closed within 24
+hours), when it overlaps another author's older claim, or when it takes its author past 1,000 unmatched
+functions. The same pass closes a draft idle for 24 hours once
 every claim it links has closed. `close-done` closes only the fully matched ones.
 
 ## The loop
