@@ -96,7 +96,8 @@ public:
 };
 static_assert(sizeof(SmartPtr_8bc7f0<CombatPathingRequest_8bc7f0>) == 0x8, "SmartPtr_8bc7f0 size");
 
-// Sets how fast an actor follows a path. Only its reference count matters here.
+// Only the element type of a smart pointer member; the compared function calls neither method. The class name without the
+// address is in the run-time type information of the image, as in skyrim/ai/combat/CombatApproachTargetSpeedController_8ee3f0.h.
 class CombatPathSpeedController_8bc7f0
 {
 public:

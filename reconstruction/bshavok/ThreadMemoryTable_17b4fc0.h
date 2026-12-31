@@ -40,7 +40,8 @@ struct ThreadMemoryStorage_17b4fc0
 };
 
 // A hash table that holds its entries itself. It has no constructor of its own, only its two
-// bases have one; the global is value-initialized, which also clears unk00.
+// bases have one; the global is value-initialized, which clears the whole object first.
+// guess: the split into two bases. The merged unmapped/support/FreeFunction_10953d0.h views the same global as g_routers3337af8.
 class ThreadMemoryTable_17b4fc0 : public ThreadMemoryCounts_17b4fc0, public ThreadMemoryStorage_17b4fc0
 {
 public:
