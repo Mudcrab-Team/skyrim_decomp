@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code through VirtualMachine_14b8dd0.h; the pinned image listing; bscore/BSSpinLockGuard_14b8dd0.h, labelled there).
+// Source exposure: mixed (community headers; sibling decompilation code through VirtualMachine_14b8dd0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,7 +10,7 @@
 // Adapted bodies: BSSpinLock::Unlock, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined through bscore/BSSpinLockGuard_14b8dd0.h
 #include "VirtualMachine_14b8dd0.h"
 
-// Shares the running script with this number; false when there is none. The old script of a_stack is let go first.
+// Shares the running script with this number; false when there is none.
 bool BSScript::Internal::VirtualMachine::GetStackByID(std::uint32_t a_stackID, BSTSmartPointer<Stack>& a_stack)
 {
     BSSpinLockGuard guard(runningStacksLock);
@@ -18,7 +18,7 @@ bool BSScript::Internal::VirtualMachine::GetStackByID(std::uint32_t a_stackID, B
     return allRunningStacks.GetAt(a_stackID, a_stack);
 }
 
-// Puts every waiting tasklet on the list of jobs that the threads share out, and empties the queue of tasklets.
+// Hands every waiting tasklet to the threads.
 void BSScript::Internal::VirtualMachine::TasksToJobs(BSJobs::JobList& a_jobList)
 {
     BSSpinLockGuard guard(funcQueueLock);
