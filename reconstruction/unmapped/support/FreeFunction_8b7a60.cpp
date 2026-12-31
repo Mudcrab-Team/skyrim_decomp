@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; CombatActorRef_8b7a60, CombatActorLock_8b7a60 and CombatController_8b7a60::GetAttackerRef follow skyrim/ai/combat/CombatActorRef.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8b7a60 AttackContext_8b7a60::AttackContext_8b7a60
+// CI hash: 0x8b7a60 ??0AttackContext_8b7a60@@QEAA@PEAVEquipItem_8b7a60@@I@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: CombatActorLock_8b7a60::CombatActorLock_8b7a60 and CombatController_8b7a60::GetAttackerRef in the header, from skyrim/ai/combat/CombatActorRef.h (MIT).
 #include "FreeFunction_8b7a60.h"

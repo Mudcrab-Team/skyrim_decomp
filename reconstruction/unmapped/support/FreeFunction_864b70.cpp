@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x864b70 Function864b70
+// CI hash: 0x864b70 ?Function864b70@@YAMPEAVThreatMap_864b70@@PEAVActor_864b70@@PEAXMAEAVThreatList_864b70@@@Z
 // Adapted bodies: none
 // total, guard, i: GUESS(low)
 #include "FreeFunction_864b70.h"
