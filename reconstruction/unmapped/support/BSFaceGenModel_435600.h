@@ -4,8 +4,6 @@
 // Adapted bodies: none.
 // BSFaceGenModel, BSFaceGenModel::ApplyRaceMorph: CRASHLOGGER_PDB(59818@2026.10.24)
 // FaceGenMorphData, FaceGenMorphDataPtr, FaceGenEntry, FaceGenEntryPtr, FaceGenLookupKey, FaceGenCache, FaceGenProvider, FaceGenMesh, FaceGenMeshHolder, FaceGenModelData, DeleteThis, ApplyMorph, AcquireEntry, P01, P02, P03, GetCache, refCount, ptr, morphData58, vertexCount, flag4, flag5, vertexCount15A, mesh, morphData20, modelData10: GUESS(low) STANDIN
-// BSFaceGenModel::CloneMesh4352c0, BSFaceGenModel::ApplyMorphIfUsable, a_holder, a_morphName, a_morphModel, a_weight: GUESS(low); what the comment says of CloneMesh4352c0 is read from the function at 0x4352c0 itself
-// TESModelTri: from skyrim_shared/forms/BGSHeadPart_38ff30.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -119,8 +117,6 @@ struct FaceGenModelData {
 };
 static_assert(offsetof(FaceGenModelData, morphData20) == 0x20, "morphData20 offset mismatch");
 
-class TESModelTri;
-
 class BSFaceGenModel {
 public:
     bool ApplyRaceMorph(
@@ -129,13 +125,6 @@ public:
         FaceGenMeshHolder* a_holder,
         float a_weight,
         bool a_flag);
-
-    // Puts a copy of the model's own mesh into the holder, in place of the one it had. When the model has no mesh, the holder is left
-    // empty and the result is false.
-    bool CloneMesh4352c0(FaceGenMeshHolder* a_holder);  // callee at 0x4352c0
-
-    bool ApplyMorphIfUsable(const char* a_morphName, TESModelTri* a_morphModel, FaceGenMeshHolder* a_holder,
-        float a_weight);  // compared: 0x4354b0
 
     std::uint8_t unk00[0x10];
     FaceGenModelData* modelData10;

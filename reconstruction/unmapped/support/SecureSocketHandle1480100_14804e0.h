@@ -6,7 +6,7 @@
 // SecureSocketHandle1480100, Receive14804e0, Receive147ff10, Receive, IsClosed, job, kSocketClosedError, result, SecureReceive1480100, Delete, SecureSocketJob1480100, socket, session, credentials, context, received, IsReady, ReleaseCheck1480100, DataCallback1480100, bnet::AsyncOperationProxy: from unmapped/support/SecureSocketHandle1480100.h, labelled there
 // Clone, params, requestId: from unmapped/support/Callback.h, labelled there
 // CallbackQueue1435cf0, Add, HeapCallback, BufferSpan_146d810, MakeOperationJob_146d810, bnet::UniquePtr, Get, Slot00: declared and labelled in the headers that come in through SecureSocketHandle1480100.h
-// unk08: GUESS(low); the member of bnet::impl::AsyncOperation in unmapped/support/Object130a390.h
+// unk08: GUESS(low); the member of bnet::impl::AsyncOperation in unmapped/support/Object130a390.h, the base of bnet::AsyncOperationProxy; the merged Receive1480100 copies it into the request id too
 #pragma once
 
 #include <utility>
@@ -15,6 +15,7 @@
 
 // Makes a job that receives bytes into a_bytes and has nothing to call while it runs, adds it to the jobs that a_job runs and returns the
 // proxy for it.
+// inline: the compared Receive147ff10 and Receive14802f0 contain it.
 inline bnet::AsyncOperationProxy ReceiveBytes14804e0(SecureSocketJob1480100& a_job, const BufferSpan_146d810& a_bytes,
                                                      const CallbackQueue1435cf0& a_queue, const DataCallback1480100& a_callback)
 {
