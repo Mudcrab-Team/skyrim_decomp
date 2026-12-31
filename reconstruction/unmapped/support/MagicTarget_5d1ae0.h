@@ -7,7 +7,7 @@
 // MagicItem, GetSpellType, SetCastingType, GetCastingType, SetDelivery, GetDelivery, MagicSystem, SpellType, Delivery, kSpell, kTouch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicTarget, GetOwnerActor, TESBoundObject, TESFullName, GetFullNameLength, GetFullName, GetBaseObject, GetReferenceName, g_actor31df300, GetObjectFullNameLength: from bsscript/Actor_6c5220.h, labelled there
 // Function118990, ShowNotification991a30: GUESS(low); as in the merged bsscript/Actor_9ff9b0.h and bsscript/Actor_6c5220.h
-// g_messageFormat20af908, kMessageSize, a_object, a_buf, a_size, a_fmt, a_arg1, a_arg2, a_text, a_sound, a_cancelIfAlreadyQueued, a_delivery, a_type, CastingType, Unk3B to Unk52: GUESS(low)
+// g_messageFormat20af908, kMessageSize, a_buf, a_size, a_fmt, a_arg1, a_arg2, a_text, a_sound, a_cancelIfAlreadyQueued, a_delivery, a_type, CastingType, Unk3B to Unk52: GUESS(low)
 #pragma once
 
 #include <cstddef>
