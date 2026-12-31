@@ -4,10 +4,7 @@
 // Adapted bodies: MovementSpeeds3934a0::LoadSpeeds, from the merged unmapped/support/FreeFunction_393780.cpp (this project, CC0-1.0)
 // BGSMovementType, BGSMovementType::Load, TypeData, movementTypeData, typeName, defaultData, directional, movementSpeed, rotationSpeed, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementSpeeds3934a0, MovementSpeeds3934a0::LoadSpeeds, a_mod, words, kSpeedNameLimit: GUESS(low); the merged unit has the step outside the class, with views of both objects
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSFixedString, ByteOrder, Swap: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h and bscore/ByteOrder.h, labelled there
 // GetChunkSize, GetCurrentSubRecordType, ReadData, ReadWords17a320, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESForm, PrepareLoad, SetFormEditorID, LoadScriptData, LoadObjectBound: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 #pragma once
