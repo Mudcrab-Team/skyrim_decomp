@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling names; the sources of the included bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTSingletonSDM.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
-// Code origin: the steps over the two global arrays are adapted from the merged bscore/BSTArray_585690.h; the rest is an original reconstruction from the pinned image listing; names as labelled in the header.
+// Source exposure: mixed (the pinned image listing; community declarations; sibling names; the merged unit named under Adapted bodies; the sources of the included bscore/BSScrapArray.h, bscore/BSSimpleList.h, bscore/BSTSingletonSDM.h, skyrim_shared/extradata/ExtraDataList_162e90.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there).
+// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is read from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: ReleaseElements and DestroyElements, from BSTArray::~BSTArray in the merged bscore/BSTArray_585690.h
+// Adapted bodies: BSTArray::~BSTArray, from the merged skyrim_shared/pathfinding/NavMeshSearchFitSphere_4eaa20.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (CC0-1.0); nothing was adapted from it
 // ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class of the same name in skyrim/ai/ProcessLists_219e570.h
 // ProcessLists::movementSync, ProcessLists::unk028: GUESS(low); the merged header declares the two words as movementSyncSema
@@ -14,23 +14,26 @@
 // BSTempEffect, SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/ProcessLists_219e570.h; only named here
 // Obj78b870, Obj78b870::~Obj78b870: STANDIN GUESS(low); partial view of the class in unmapped/support/Obj78b870.h
 // MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::~CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
-// BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTArray_585690.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
-// DestroyElements, ReleaseElements, DropHeadCrime, a_array, a_list, count, item, i, crime, list: GUESS(low)
+// Entry3245540, Entry3245540::reference, Entry3245540::unk08: GUESS(low); the element that the merged bscore/BSTArray_1748790.h calls Entry179d400; that header brings an array class of its own and cannot stand beside bscore/BSScrapArray.h
+// g_array3245540: GUESS(low); as in the merged bscore/BSTArray_1748790.h
+// BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, BSTArray, BSTArray::~BSTArray, BSTArray::clear, NiPointer, TESObjectREFR, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSScrapArray.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/extradata/ExtraDataList_162e90.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
+// DropHeadCrime, a_list, i, crime, list: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSScrapArray.h"
 #include "bscore/BSSimpleList.h"
-#include "bscore/BSTArray_1748790.h"
 #include "bscore/BSTSingletonSDM.h"
+#include "skyrim_shared/extradata/ExtraDataList_162e90.h"
 #include "skyrim_shared/quest/MoviePlayer_11b2490.h"
 
 class BSTempEffect;
 class SyncQueueObj;
 class MuzzleFlash77a3d0;
 
-// RULE-EXCEPTION: R1, partial view: the header of the class clashes with the header that declares the array of 0x3245540.
+// RULE-EXCEPTION: R1, partial view: skyrim/ai/Crime.h declares BSSimpleList and, through Actor.h, BSTArray itself, which excludes bscore/BSSimpleList.h and bscore/BSScrapArray.h.
 class Crime
 {
 public:
@@ -51,8 +54,16 @@ struct CountedPointer77a3d0
     T* pointer;  // 00
 };
 
+// guess: one entry of the first array: a game reference held with a count, and eight more bytes.
+struct Entry3245540
+{
+    NiPointer<TESObjectREFR> reference;  // 00
+    std::uint64_t            unk08;      // 08
+};
+static_assert(sizeof(Entry3245540) == 0x10, "Entry3245540 size");
+
 // One record of the second array, whose storage the destructor of ProcessLists gives back.
-// RULE-EXCEPTION: R1, partial view: the header of the class includes bscore/BSTSmartPointer.h, which clashes with the header of the arrays over BSIntrusiveRefCounted.
+// RULE-EXCEPTION: R1, partial view: unmapped/support/Obj78b870.h includes bscore/BSTSmartPointer.h, and a file includes either that header or bscore/BSScrapArray.h.
 class Obj78b870
 {
 public:
@@ -62,37 +73,14 @@ public:
 };
 static_assert(sizeof(Obj78b870) == 0x18, "Obj78b870 size");
 
-extern BSTArray<Obj78b870> g_array3245568;  // 0x3245568
+extern BSTArray<Entry3245540> g_array3245540;  // 0x3245540
+extern BSTArray<Obj78b870>    g_array3245568;  // 0x3245568
 
-// Destroys the elements of an array and keeps its storage.
+// Gives the elements and the storage back.
 template <class T>
-inline void DestroyElements(BSTArray<T>& a_array)
+inline BSTArray<T>::~BSTArray()
 {
-    if (a_array.data) {  // null while the array has no storage
-        const std::uint32_t count = a_array.size;
-        T* item = static_cast<T*>(a_array.data);
-        for (std::uint32_t i = 0; i < count; ++i) {
-            item->~T();
-            ++item;
-        }
-        a_array.size = 0;
-    }
-}
-
-// Destroys the elements of an array and gives its storage back, as the array's own destructor does.
-template <class T>
-inline void ReleaseElements(BSTArray<T>& a_array)
-{
-    if (a_array.data) {  // null while the array has no storage
-        const std::uint32_t count = a_array.size;
-        T* item = static_cast<T*>(a_array.data);
-        for (std::uint32_t i = 0; i < count; ++i) {
-            item->~T();
-            ++item;
-        }
-        a_array.Free();
-        a_array.size = 0;
-    }
+    clear(true);
 }
 
 // noinline: own body at 0x78b620, compared by the merged unit unmapped/support/Func_78b620.cpp
@@ -102,7 +90,7 @@ BSSimpleList<std::uint32_t>::~BSSimpleList();
 template <>
 BSTArray<CountedPointer77a3d0<SyncQueueObj>>::~BSTArray();
 
-// RULE-EXCEPTION: R1, partial view: only the members that the destructor touches have their types.
+// RULE-EXCEPTION: R1, partial view: the merged header of the class includes skyrim/ai/Crime.h, which is excluded as said above; only the members that the destructor touches have their types.
 class ProcessLists : public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
 {
 public:
