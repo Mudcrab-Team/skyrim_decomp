@@ -1,13 +1,13 @@
-// Source exposure: mixed (community headers through thirdparty/scaleform/GHashSetBase.h; the pinned image listing).
-// Code origin: explicit instantiation of the adapted templates in thirdparty/scaleform/GHashSetBase.h with original stand-in key/hash types from the pinned image listing.
+// Source exposure: mixed (community headers through GHashSetBase.h; the pinned image listing).
+// Code origin: explicit instantiation of the adapted templates in GHashSetBase.h with original stand-in key/hash types from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functiond06040, KeyInterface_d06040, ResourceKey_d06040, Resource_d06040, BindData_d06040, Entry_d06040, EntryHash_d06040, Table_d06040: GUESS(low) STANDIN
-// AddRef, Release, GetKeyType, GetHashCode, GetKey, keyInterface, keyData, kind, resource, bindData, unk00, key, a_table, a_memAddr, a_entry, a_data, a_other: GUESS(low) STANDIN
+// KeyInterface_d06040, ResourceKey_d06040, Resource_d06040, BindData_d06040, Entry_d06040, EntryHash_d06040, Table_d06040: GUESS(low) STANDIN
+// AddRef, Release, GetKeyType, GetHashCode, GetKey, keyInterface, keyData, kind, resource, bindData, unk00, key, a_entry, a_data, a_other: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
-#include "../../thirdparty/scaleform/GHashSetBase.h"
+#include "GHashSetBase.h"
 
 struct KeyInterface_d06040
 {
@@ -84,7 +84,8 @@ struct EntryHash_d06040
 
 using Table_d06040 = GHashSet<Entry_d06040, EntryHash_d06040, GlobalHashAllocator<0x2>>;
 
-// noinline: own body at 0xd08720; 0xd06040 calls it out of line.
+// callee at 0xd08720; 0xd06040 calls it out of line
 extern template void Table_d06040::BaseType::SetRawCapacity(void*, UPInt);
 
-void Functiond06040(Table_d06040::BaseType* a_table, void* a_memAddr, const Entry_d06040& a_entry);  // compared: 0xd06040
+// The compared function is GHashSetBase::Add for this table.
+extern template void Table_d06040::BaseType::Add(void*, const Entry_d06040&);  // compared: 0xd06040
