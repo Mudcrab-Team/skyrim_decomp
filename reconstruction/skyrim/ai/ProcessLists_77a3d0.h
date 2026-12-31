@@ -9,11 +9,11 @@
 // ProcessLists::muzzleFlashes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header
 // BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: from bscore/BSTSingletonSDM.h, labelled there
 // ProcessLists::unk001: GUESS(low)
-// Crime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class in skyrim/ai/Crime.h
+// Crime, Crime::~Crime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the class in skyrim/ai/Crime.h
 // Crime::unk00, CrimeList: GUESS(low)
 // BSTempEffect, SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/ProcessLists_219e570.h; only named here
 // Obj78b870, Obj78b870::~Obj78b870: STANDIN GUESS(low); partial view of the class in unmapped/support/Obj78b870.h
-// MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
+// MuzzleFlash77a3d0, CountedPointer77a3d0, CountedPointer77a3d0::~CountedPointer77a3d0, CountedPointer77a3d0::pointer, Obj78b870::unk00, g_array3245568: GUESS(low)
 // BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::RemoveHead, BSSimpleList::m_item, g_array3245540, BSTArray, BSTArray::data, BSTArray::size, BSTArray::Free, BSSemaphore: from bscore/BSSimpleList.h, bscore/BSTArray_1748790.h, bscore/BSTArray_585690.h and skyrim_shared/quest/MoviePlayer_11b2490.h, labelled there
 // DestroyElements, ReleaseElements, DropHeadCrime, a_array, a_list, count, item, i, crime, list: GUESS(low)
 #pragma once
@@ -68,7 +68,7 @@ extern BSTArray<Obj78b870> g_array3245568;  // 0x3245568
 template <class T>
 inline void DestroyElements(BSTArray<T>& a_array)
 {
-    if (a_array.data) {
+    if (a_array.data) {  // null while the array has no storage
         const std::uint32_t count = a_array.size;
         T* item = static_cast<T*>(a_array.data);
         for (std::uint32_t i = 0; i < count; ++i) {
@@ -83,7 +83,7 @@ inline void DestroyElements(BSTArray<T>& a_array)
 template <class T>
 inline void ReleaseElements(BSTArray<T>& a_array)
 {
-    if (a_array.data) {
+    if (a_array.data) {  // null while the array has no storage
         const std::uint32_t count = a_array.size;
         T* item = static_cast<T*>(a_array.data);
         for (std::uint32_t i = 0; i < count; ++i) {
