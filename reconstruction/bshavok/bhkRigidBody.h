@@ -51,6 +51,7 @@
 // hkpRigidBody::removeReference: SYMBOLS(tesv-2013-map)
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
+// GetShape, a_body, a_collidable: GUESS(low)
 // bhkWorld::Slot32, bhkWorld::Slot33, bhkWorld::Slot34, bhkWorld::AddSceneObject, a_object, a_arg2, a_arg3, a_filter, a_arg5: GUESS(low)
 // bhkRigidBody::setActivated: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetMotion_10586b0, a_type, a_activate: GUESS(low)
@@ -927,3 +928,9 @@ public:
     bool MoveToWorld(bhkWorld* a_world) override;   // 29, compared: 0x10583d0
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");
+
+// The collision data of a Havok body, or null without a body.
+inline const hkpLinkedCollidable* GetCollidable(const hkpRigidBody* a_body) { return a_body ? &a_body->m_kCollidable : nullptr; }
+
+// The shape in some collision data, or null without the data.
+inline const hkpShape* GetShape(const hkpLinkedCollidable* a_collidable) { return a_collidable ? static_cast<const hkpShape*>(a_collidable->m_shape) : nullptr; }

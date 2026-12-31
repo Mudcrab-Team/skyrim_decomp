@@ -6,8 +6,9 @@
 // 0x109cec0 bhkRagdollTemplateData::Function109cec0
 // CI hash: 0x109cec0 ?Function109cec0@bhkRagdollTemplateData@@QEAAXPEAVNiAVObject@@M@Z
 // SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there
-// SetFriction, SetRestitution, SetSurface, GetCollidable, GetShape, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
-// a_body, a_collidable, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object, a_template: GUESS(low)
+// GetCollidable, GetShape: from the included bshavok/bhkRigidBody.h, labelled there
+// SetFriction, SetRestitution, SetSurface, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
+// a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object, a_template: GUESS(low)
 // havokBody, world, copy, context, collision, body, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
 // AutoMemContext, NiAVObject, NiCloningProcess, bhkCollisionObject, collisionObject, CastToCollisionObject, GetRigidBody, bhkRigidBody, bhkWorld, ahkpWorld, hkpRigidBody, hkpMaterial, hkpShape, hkpLinkedCollidable, GetHavokBody, SetShape, GetWorld1, AddActCon, MoveToWorld, constraints, unk20, bhkRagdollTemplateData, ReferenceArray_109cec0, bhkConstraint, ConstraintKind: from the included headers, labelled there
 // Adapted bodies: ReferenceArray_109cec0::DestructItems, after BSTArray::DestructItems, and ReferenceArray_109cec0::Add, after BSTArray::Add, of the merged bscore/BSTArray_ce0a20.h (there from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 and :332, author-permission); ObjectReference_109cec0::Attach and the copying constructor, after AttachedReference of the merged bscore/CountedReference.h; all in the included header
@@ -23,12 +24,6 @@ inline void SetFriction(hkpMaterial& a_material, float a_friction) { a_material.
 
 // Sets how much a surface bounces.
 inline void SetRestitution(hkpMaterial& a_material, float a_restitution) { a_material.restitution = a_restitution; }
-
-// The collision data of a Havok body, or null without a body.
-inline const hkpLinkedCollidable* GetCollidable(const hkpRigidBody* a_body) { return a_body ? &a_body->m_kCollidable : nullptr; }
-
-// The shape in some collision data, or null without the data.
-inline const hkpShape* GetShape(const hkpLinkedCollidable* a_collidable) { return a_collidable ? static_cast<const hkpShape*>(a_collidable->m_shape) : nullptr; }
 
 // The game's side of the shape of a Havok body, or null.
 inline bhkCapsuleShape* GetCapsule(const hkpRigidBody* a_body)
