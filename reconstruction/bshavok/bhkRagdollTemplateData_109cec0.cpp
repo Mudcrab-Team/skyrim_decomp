@@ -5,8 +5,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x109cec0 bhkRagdollTemplateData::Function109cec0
 // CI hash: 0x109cec0 ?Function109cec0@bhkRagdollTemplateData@@QEAAXPEAVNiAVObject@@M@Z
-// SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there
-// GetCollidable, GetShape: from the included bshavok/bhkRigidBody.h, labelled there
+// SetBodyMass: from the included bshavok/NiAVObject_1054670.h, labelled there; GetCollidable, GetShape: from the included bshavok/bhkRigidBody.h, labelled there
 // SetFriction, SetRestitution, SetSurface, GetCapsule, GetGameWorld, BuildScaled, Settings, Wrapper: GUESS(low)
 // a_body, a_material, a_friction, a_restitution, a_built, a_info, a_data, a_scale, a_cloning, a_object, a_template: GUESS(low)
 // havokBody, world, copy, context, collision, body, surface, oldShape, replaced, added, constraint, created, old, info, built, cloning: GUESS(low)
