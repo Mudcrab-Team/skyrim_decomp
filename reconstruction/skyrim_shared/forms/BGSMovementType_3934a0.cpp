@@ -5,7 +5,6 @@
 // 0x3934a0 BGSMovementType::Load
 // CI hash: 0x3934a0 ?Load@BGSMovementType@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from the merged skyrim_shared/forms/BGSMaterialType_3222c0.cpp (BGSMaterialType::Load, MIT)
-// BGSMovementType::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kEDID, kINAM, kMNAM, kOBND, kSPED, kVMAD, chunkID, buffer, context, editorID, loadContext, name: GUESS(low)
 #include "BGSMovementType_3934a0.h"
 

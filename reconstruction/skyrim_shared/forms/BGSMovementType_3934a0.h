@@ -2,7 +2,7 @@
 // Code origin: declarations as labelled below; MovementSpeeds3934a0::LoadSpeeds is adapted from the merged Function393780 in unmapped/support/FreeFunction_393780.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MovementSpeeds3934a0::LoadSpeeds, from the merged unmapped/support/FreeFunction_393780.cpp (this project, CC0-1.0)
-// BGSMovementType, BGSMovementType::Load, TypeData, typeName, defaultData, directional, movementSpeed, rotationSpeed, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSMovementType, BGSMovementType::Load, TypeData, movementTypeData, typeName, defaultData, directional, movementSpeed, rotationSpeed, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementSpeeds3934a0, MovementSpeeds3934a0::LoadSpeeds, a_mod, words, kSpeedNameLimit: GUESS(low); the merged unit has the member as a free function with views of both classes
 // Every other name comes from an included header and is labelled there.
 #pragma once

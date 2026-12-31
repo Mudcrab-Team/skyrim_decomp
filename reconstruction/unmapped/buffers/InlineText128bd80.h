@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged InlineText13e00b0::Append and InlineText13e00b0::AppendText in unmapped/buffers/InlineText13e00b0.cpp; what differs, the functions it calls and a second report, is read from the pinned image listing.
 // Adapted bodies: InlineText128bd80::Append and InlineText128bd80::AppendText, from the merged unmapped/buffers/InlineText13e00b0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
-// InlineText128bd80, Append, AppendText, a_text, a_count, a_message, kInlineCapacity: GUESS(low)
+// INLINETEXT_WARN, InlineText128bd80, Append, AppendText, a_text, a_count, a_message, kInlineCapacity: GUESS(low)
 // heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low)
 // Check128c100: GUESS(low); from unmapped/support/FreeFunction_128c100.h, labelled there
 // gLogLevels_20d4ff0, kWarningLevel, LogFilter_1258690, LogSinkEn_12584b0: GUESS(low); from unmapped/support/FreeFunction_128bf80.h, labelled there

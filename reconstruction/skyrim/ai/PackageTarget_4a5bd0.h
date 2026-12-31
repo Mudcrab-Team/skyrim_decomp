@@ -6,7 +6,8 @@
 // PackageTarget, PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // targType: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageTarget::SetTargType, PACK_TARG_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk14: GUESS(low)
+// unk14, a_type: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // PackageTargetRecord, ShortPackageTargetRecord, a_record: GUESS(low); as in the merged skyrim/ai/TESPackage_680db0.h, which declares both constructors with them
 // formNumber: GUESS(low)
 // kReferenceTarget, kObjectTarget, kObjectTypeTarget, kAliasTarget, kInterruptTarget, kSelfTarget: GUESS(low); named after the member of the target that each kind resets
