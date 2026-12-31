@@ -7,12 +7,12 @@
 // CI hash: 0x4354b0 ?ApplyMorphIfUsable@BSFaceGenModel@@QEAA_NPEBDPEAUFaceGenMorphSource4354b0@@PEAUFaceGenMeshHolder@@M@Z
 #include "BSFaceGenModel_4354b0.h"
 
-// Applies the named morph of the cached entry to the mesh and says whether it took effect. It does nothing when the mesh
-// cannot take a morph or the source has no name.
+// Puts a copy of the model's mesh into the holder. When that is done and the source has a name, looks up morph data for the mesh
+// vertex count, attaches it to the model data and applies the named morph to the copy. Says whether the morph took effect.
 bool BSFaceGenModel::ApplyMorphIfUsable(const char* a_morphName, FaceGenMorphSource4354b0* a_source,
     FaceGenMeshHolder* a_holder, float a_weight)
 {
-    if (!CanMorph4352c0(a_holder) || !a_source->name.length()) {
+    if (!CloneMesh4352c0(a_holder) || !a_source->name.length()) {
         return false;
     }
 
