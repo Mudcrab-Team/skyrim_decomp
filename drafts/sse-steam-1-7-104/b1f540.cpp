@@ -1,10 +1,11 @@
+// Near miss: 89.0% | control-flow
 // Source exposure: mixed (the pinned image listing; through hkbVariableBindingSetUtils_b1f140.h, CommonLibSSE-NG declarations, CrashLogger PDB names and layouts and sibling declarations; through hkMatrix4_ab73d0.h, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing; the shape of the function follows the merged updateBindingInt.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // 0xb1f540 updateBindingReal
 // Adapted bodies: none
-#include "hkbVariableBindingSetUtils_b1f540.h"
+#include "include/b1f540/hkbVariableBindingSetUtils_b1f540.h"
 
 void updateBindingReal(VariableBindingState& a_state, const VariableBinding& a_binding, hkbVariableValue* a_variable,
     std::int32_t a_variableIndex, void* a_member, bool a_noteChange, bool a_clamp, bool a_toVariable)
@@ -14,9 +15,7 @@ void updateBindingReal(VariableBindingState& a_state, const VariableBinding& a_b
     case kBool:
         if (a_toVariable) {
             // A real variable holds 1 for true and 0 for false.
-            const bool  isSet = *static_cast<const hkBool*>(a_member);
-            const float number = isSet;
-            a_variable->SetReal(number != 0.0f);
+            a_variable->SetReal(*static_cast<const hkBool*>(a_member));
         } else {
             hkBool&      member = *static_cast<hkBool*>(a_member);
             const hkBool oldValue = member;

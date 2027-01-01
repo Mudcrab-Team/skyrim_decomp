@@ -4,15 +4,15 @@
 // updateBindingReal: CRASHLOGGER_PDB(59818@2026.10.24); a member of hkbVariableBindingSetUtils there, a free function here
 // RealFromBits, ClampReal: GUESS(low)
 // a_state, a_binding, a_variable, a_variableIndex, a_member, a_noteChange, a_clamp, a_toVariable, a_bits, a_value, a_min, a_max: GUESS(low)
-// isSet, number, member, oldValue, value: GUESS(low)
+// member, oldValue, value: GUESS(low)
 // VariableBinding, VariableBindingState, BindingMemberType, hkbVariableValue, hkBool, IsFinite_ab73d0: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "hkBool.h"
-#include "hkMatrix4_ab73d0.h"
-#include "hkbVariableBindingSetUtils_b1f140.h"
+#include "../../../../reconstruction/bshavok/hkBool.h"
+#include "../../../../reconstruction/bshavok/hkMatrix4_ab73d0.h"
+#include "../../../../reconstruction/bshavok/hkbVariableBindingSetUtils_b1f140.h"
 
 // The number whose bits a variable of type real holds.
 inline float RealFromBits(std::int32_t a_bits)

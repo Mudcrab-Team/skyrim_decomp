@@ -5,7 +5,7 @@
 // hkBool, hkVector4f, TransformData::Frame, VectorTransforms: from bshavok/hkBool.h, bshavok/hkMatrix3f_aab170.h and leaves/VectorTransforms.h, labelled there
 // removeTriangle: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkgpMesh_1147d10.h
 // hkgpMesh_114cc00, ClosestFeature_114cc00, MeshView_114cc00: GUESS(low) STANDIN
-// removePartTriangles, Query, point, unk10, unk20, distance, isInside, unk48, edge, g_zeroVector19ba670, zero: GUESS(low)
+// removePartTriangles, Query, point, unk10, unk20, unk30, distance, isInside, unk48, edge, g_zeroVector19ba670, zero: GUESS(low)
 // a_partId, a_toView, a_view, a_inside, a_triangle, a_point, a_result, a_unk3: GUESS(low)
 #pragma once
 

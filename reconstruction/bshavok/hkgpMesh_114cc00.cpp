@@ -29,7 +29,7 @@ void hkgpMesh_114cc00::removePartTriangles(std::int32_t a_partId, const Transfor
 
             ClosestFeature_114cc00 result;
             a_view.Query(centre, result, true);
-            if ((result.isInside != 0) == a_inside) {
+            if ((result.isInside.value != 0) == a_inside) {
                 removeTriangle(triangle);
             }
         }

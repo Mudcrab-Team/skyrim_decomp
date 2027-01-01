@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing, the FNV sibling decompilation, and community headers and sibling sources through the shared headers).
 // Code origin: declarations written from the pinned image listing around the merged packfile types; the sibling body is cited in the .cpp.
-// LoadPackfile, PackfileHeader_c3c950, magic0, magic1, userTag, fileVersion, layoutRules, numSections, rootSection, rootOffset, rootTypeSection, rootTypeOffset, contentsVersion, flags, unk3c: GUESS(low); own names
+// LoadPackfile, PackfileHeader_c3c950, numSections, rootSection, rootOffset, rootTypeSection, rootTypeOffset, unk3c: GUESS(low); own names
+// magic0, magic1, userTag, fileVersion, layoutRules, contentsVersion, flags: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in bshavok/Freec3cf70_c3cf70.h
 // BorrowedArray_c3c950, a_data, a_size, a_capacity, a_place, LoadedPackfile_c3c950, kMagic, magic, entries, sections, rootInfo, CopySectionAndSize: GUESS(low); own names
 // a_input, a_inputSize, a_output, a_outputSize, a_registry, a_target, a_dataStart, source, sourceSections, sourceSection, target, dataStart, loaded, registry, i: GUESS(low)
 // FinishSection, FinishedEntry_c3d490, PackfileSectionHeader_c3d680, hkArray, hkTypeInfoRegistry, hkBuiltinTypeRegistry, g_builtinTypeRegistry: declared and labelled in the shared headers
