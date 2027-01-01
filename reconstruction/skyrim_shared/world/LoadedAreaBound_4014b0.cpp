@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; symbol names of sibling builds; a sibling source; the merged units named in the header; the pinned image listing).
+// Source exposure: mixed (community declarations, those of the GPL-3.0 CommonLibSSE fork through the header; symbol names of sibling builds; a sibling source; the merged units named in the header; the pinned image listing).
 // Code origin: adapted from the cited sibling and the merged LoadedAreaBound_401b10.cpp; offsets, types and the local arrays from the pinned image listing
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4014b0 LoadedAreaBound::SetBodiesMotionOutsideAABB
-// Adapted bodies: LoadedAreaBound::SetBodiesMotionOutsideAABB (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Adapted bodies: LoadedAreaBound::SetBodiesMotionOutsideAABB (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0; its handling of a character from the merged LoadedAreaBound_401b10.cpp, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00620000_o2_od_oy_noo2_variant.cpp:2279
 // LoadedAreaBound::SetBodiesMotionOutsideAABB: SYMBOLS(tesv-2013-map)
 #include "LoadedAreaBound_4014b0.h"

@@ -20,7 +20,7 @@ void TESObjectCELL::UpdateGrassFade()
     const float fadeSeconds = g_grassFadeSecondsSetting20794d0.data.f;
     LockInstanceGroups();
     for (std::uint32_t i = 0; i < handles->size; ++i) {
-        CellGrassData* grass = handles->data[i];
+        CellGrassData* grass = handles->QItems()[i];
         if (!grass || !grass->triShape) {
             continue;
         }
@@ -30,19 +30,19 @@ void TESObjectCELL::UpdateGrassFade()
             continue;
         }
         for (std::uint32_t slot = 0; slot < grass->instanceIndices.size; ++slot) {
-            const std::uint32_t index = grass->instanceIndices.data[slot];
-            if (shape->instances.size > index && shape->instances.data[index]) {
+            const std::uint32_t index = grass->instanceIndices.QItems()[slot];
+            if (shape->instances.size > index && shape->instances.QItems()[index]) {
                 float fade = 0.0f;
                 if (grass->fades.size <= slot) {
                     grass->fades.AddN(fade, slot - grass->fades.size + 1);
                 } else {
                     const float rate = g_frameSeconds20d68d4 / fadeSeconds;
-                    const float raised = (rate < g_maxFadeStep20d668c ? rate : g_maxFadeStep20d668c) + grass->fades.data[slot];
+                    const float raised = (rate < g_maxFadeStep20d668c ? rate : g_maxFadeStep20d668c) + grass->fades.QItems()[slot];
                     fade = raised < 1.0f ? raised : 1.0f;
-                    grass->fades.data[slot] = fade;
+                    grass->fades.QItems()[slot] = fade;
                 }
                 property->EnsureScaleCount(index + 1);
-                property->scales.data[index] = fade;
+                property->scales.QItems()[index] = fade;
             }
         }
     }

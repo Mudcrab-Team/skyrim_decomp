@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b8ed0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the Fallout 4 sibling's body with the New Vegas warning counters, the cell's reference table and the scrap array: full match, 1174 of 1174 bytes, not offered",
+        "light data of an interior read again at each use: only that read differed; held in one local it matches"
+      ],
+      "still_differs": "nothing in the bytes; the original asks for the cell's name, and asks again when there is one, and nobody uses either answer; the function asked is a plain getter, so the calls have no observable effect",
+      "suspected_cause": "a check for a name that is too long, as in the New Vegas sibling, whose warning is not part of the release build",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
