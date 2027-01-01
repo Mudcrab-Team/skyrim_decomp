@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbfcac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the wordings that came closest for 0xbfccc0",
+        "three vector types and the merged VectorLanes and PackedVector helpers",
+        "nine sets of compiler flags"
+      ],
+      "still_differs": "The order in which equal-valued temporaries are used in the two rotation products, and some ordering around them. The size is right.",
+      "suspected_cause": "The same as for its near twin 0xbfccc0: the wording of the vector library's quaternion product is not known here.",
+      "best_similarity": 58.0,
+      "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/bfcac0.cpp"
+      }
+    }
+  ]
+}
