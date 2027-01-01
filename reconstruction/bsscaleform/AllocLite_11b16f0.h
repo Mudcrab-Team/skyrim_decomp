@@ -129,9 +129,6 @@ public:
     // Adds the bytes that a segment has grown by to the free runs.
     void ExtendSegment(TreeSeg* a_segment, std::size_t a_size);  // compared: 0x11b0af0
 
-    // TrimSegment, a_cut: GUESS(low) STANDIN; removes the tail of a segment from the free runs.
-    bool TrimSegment(TreeSeg* a_segment, std::uint8_t* a_cut);
-
 private:
     // A gap in front of an aligned block stays free only when it is at least this large.
     static constexpr std::size_t kMinHeadSize = 0x80;
