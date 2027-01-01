@@ -1265,6 +1265,7 @@ COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2
                 'records', 'decision', 'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
+HELPER_WAITS = (5, 20, 60)  # seconds before each further try of a helper comparison that gave no verdict
 CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
 OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compiled another text than the record binds
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
@@ -1611,7 +1612,11 @@ def failure_signature(exc):
     if not isinstance(exc, HostFailure):
         return f'{type(exc).__name__}: {exc}'
     error = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', exc.error) if exc.error else ''
-    return f'{type(exc).__name__}: {exc.public}' + (f' | {error}' if error else '')
+    # Which function's own comparison got no verdict can differ per run, and a new label each time never adds up.
+    public = re.sub(r'-\d+-(static|vftable)-[0-9a-f]+', r'-#-\1-#', exc.public)
+    if public != exc.public:
+        error = re.sub(r'-(static|vftable)-[0-9a-f#]+', r'-\1-#', error)
+    return f'{type(exc).__name__}: {public}' + (f' | {error}' if error else '')
 
 
 # `gh` subcommands that only read; every other `gh pr`, `gh issue`, `gh run`, `gh workflow` or `gh label` verb
@@ -7452,10 +7457,10 @@ class Bot:
             if progress:
                 progress.begin('compare-static-helpers', len(helpers))
 
-            def compare_helper(job):
+            def compare_helper(job, waits=(0,)):
                 # The unit already compiled. Only the internal comparator can give a verdict on this helper.
                 _, _, _, rva, _, retry = job
-                for second in (False, True):
+                for wait in (*waits, None):
                     previous = last_attempt(retry)
                     try:
                         done = attempt_once(retry)
@@ -7467,31 +7472,47 @@ class Bot:
                             raise HostFailure(f'static helper compare wrote no new report ({retry.name})')
                         _, report = read_verdict(retry, folder, rva)
                     except HostFailure as exc:
-                        if second:
+                        print(f'{stamp()} {exc.public}{f": {exc.error}" if exc.error else ""}', flush=True)
+                        if wait is None:
                             raise
-                        print(f'{stamp()} {exc.public}, retrying', flush=True)
+                        time.sleep(wait)
                         continue
                     if progress:
                         progress.advance(report['result'] == 'pass')
                     return report
 
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                for (task, info, fn, rva, report_path, retry), report in zip(helpers, pool.map(compare_helper, helpers)):
-                    if report['result'] == 'fail':
-                        # The helper's own reason replaces the external boundary's, which says nothing about it.
-                        why[rva] = host_category(report.get('reason') or 'differs')
-                        print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
-                              f'{report.get("reason") or "differs"}', flush=True)
-                        self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
-                        evidence.pop(rva, None)
-                        shutil.rmtree(retry, ignore_errors=True)
-                        continue
-                    # The isolated task owns this function's evidence for review and record building.
-                    info['functions'].remove(fn)
-                    (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
-                    report_path.replace(report_path.with_name('grouped-report.json'))
-                    out[rva] = 'pass'
-                    del why[rva]
+            def compare_helpers():
+                """Each helper's report. One without a verdict is tried again after the others, with the host to itself.
+
+                A host failure drops the comparison of the whole PR, so one helper must not cause it while a later
+                try can still answer."""
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(compare_helper, job) for job in helpers]
+                reports = []
+                for future in futures:
+                    try:
+                        reports.append(future.result())
+                    except HostFailure:
+                        reports.append(None)
+                return [compare_helper(job, HELPER_WAITS) if report is None else report
+                        for job, report in zip(helpers, reports)]
+
+            for (task, info, fn, rva, report_path, retry), report in zip(helpers, compare_helpers()):
+                if report['result'] == 'fail':
+                    # The helper's own reason replaces the external boundary's, which says nothing about it.
+                    why[rva] = host_category(report.get('reason') or 'differs')
+                    print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
+                          f'{report.get("reason") or "differs"}', flush=True)
+                    self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
+                    evidence.pop(rva, None)
+                    shutil.rmtree(retry, ignore_errors=True)
+                    continue
+                # The isolated task owns this function's evidence for review and record building.
+                info['functions'].remove(fn)
+                (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
+                report_path.replace(report_path.with_name('grouped-report.json'))
+                out[rva] = 'pass'
+                del why[rva]
         self.host2_why[tag] = why
         for rva, folder in evidence.items():
             if why.get(rva) == 'unbound':
