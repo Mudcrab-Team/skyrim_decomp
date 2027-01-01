@@ -11,7 +11,7 @@
 
 ## What differed
 
-The final virtual cleanup uses a call instead of a tail jump and one earlier argument is prepared in a different order.
+The last cleanup step and argument lifetimes differ from the target.
 
 ## Spellings tried that did not help
 

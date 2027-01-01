@@ -11,7 +11,7 @@
 
 ## What differed
 
-At 132/176 the fallback view uses another stack slot and the search result feeds a branch instead of a conditional move.
+The fallback search and handling of a missing separator still differ.
 
 ## Spellings tried that did not help
 
@@ -19,4 +19,4 @@ Tried a view with memberwise copy, direct std::find, a prefix method and a test 
 
 ## Spelling that fixed it
 
-Unsolved. MSVC combined the computed end with the search limit. The original recalculates the end after searching.
+Unsolved. The original view may keep its own length across the search.

@@ -27,8 +27,8 @@
       "tried": [
         "Tried a view with memberwise copy, direct std::find, a prefix method and a test of the returned view length."
       ],
-      "still_differs": "At 132/176 the fallback view uses another stack slot and the search result feeds a branch instead of a conditional move.",
-      "suspected_cause": "MSVC combined the computed end with the search limit. The original recalculates the end after searching.",
+      "still_differs": "The fallback search and handling of a missing separator still differ.",
+      "suspected_cause": "The original view may keep its own length across the search.",
       "best_similarity": 75.0,
       "similarity_basis": "best aligned matching bytes over the task compares",
       "model": "gpt-6",

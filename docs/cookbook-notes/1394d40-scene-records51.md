@@ -11,7 +11,7 @@
 
 ## What differed
 
-At 194/245 the prologue lacks the stores of the result pointer and temporary address in the argument area.
+The temporary and result have different lifetimes during setup.
 
 ## Spellings tried that did not help
 
@@ -19,4 +19,4 @@ Copied the shared and weak handles and cloned the callback through a temporary, 
 
 ## Spelling that fixed it
 
-Unsolved. The lifetime of the partially built capture determines which addresses must survive for exception cleanup.
+Unsolved. The partially built capture may need distinct cleanup during callback cloning.
