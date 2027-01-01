@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x757a70 PlayerCharacter::UpdateCrosshairs
 // Adapted bodies: none
-// PlayerCharacter::UpdateCrosshairs, HandleEntryPoint, BSStringT, BSStringT::Set, BSStringT::~BSStringT, kNullHandle, kEmptyString, CrosshairPickData, CrosshairEntry, CrosshairForm, AutoMemContext, MemoryManager, MemMgrEnsure_cde810, MemMgrFree_cde6a0: GUESS(low)
-// Actor::IsOnMount, CurrentCrosshairTarget, PlayerControls, Controls::Function7ae170, Actor::GetActorBase, TESObjectREFR, TESForm, BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
+// HandleEntryPoint, BSStringT, BSStringT::Set, BSStringT::~BSStringT, kNullHandle, kEmptyString, CrosshairPickData, CrosshairEntry, CrosshairForm, AutoMemContext, MemoryManager, MemMgrEnsure_cde810, MemMgrFree_cde6a0: GUESS(low)
+// PlayerCharacter::UpdateCrosshairs, Actor::IsOnMount, CurrentCrosshairTarget, PlayerControls, Controls::Function7ae170, Actor::GetActorBase, TESObjectREFR, TESForm, BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // g_player3230778: GUESS(low); the player singleton at RVA 0x3230778
 #pragma once
 

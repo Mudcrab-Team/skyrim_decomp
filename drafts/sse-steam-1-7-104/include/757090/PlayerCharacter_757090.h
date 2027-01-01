@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, ImageSpaceModifierInstance, ImageSpaceModifierInstanceDOF, CellFlags, NiPoint3, UpdateDynamicDOF: GUESS(low)
+// PlayerCharacter, ImageSpaceModifierInstance, ImageSpaceModifierInstanceDOF, CellFlags, NiPoint3: GUESS(low)
+// PlayerCharacter::UpdateDynamicDOF: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x757090 PlayerCharacter::UpdateDynamicDOF
 #pragma once
 #include <cstdint>

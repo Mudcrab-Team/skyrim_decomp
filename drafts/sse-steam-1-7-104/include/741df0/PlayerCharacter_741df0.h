@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBound, m_kCenter, m_fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named as in gamebryo/nimain/NiBound_efeca0.h

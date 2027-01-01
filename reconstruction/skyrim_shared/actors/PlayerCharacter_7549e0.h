@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7549e0 PlayerCharacter::Function7549e0
 // Adapted bodies: none
-// ListNode17f760, ListNode17f760::RemoveAll, item, next: GUESS(low); through unmapped/support/ListNode17f760.h
+// ListNode17f760, ListNode17f760::RemoveAll, item, next: GUESS(low); declared locally in this header
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, IncRefCount, DecRefCount, GetRefCount, kRefCountMask, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, value_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandleSmartPointer, ObjectRefPtr, HandleEntry, IsInUse, GetAge, IsCurrent, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, refCount, unk0C, flags, unk04, ptr, handle, a_out, a_entry, a_object, a_index, a_age, index, age, old: STANDIN GUESS(low)
 // PlayerCharacter, Function7549e0, Slot00 to Slot6F, Slot70, TESForm, TESObjectREFR, droppedRefList, Function104cb90, Function104cd50, resolved, previous, node, a_obj, a1, a2, a3, a4: GUESS(low)
@@ -240,7 +240,8 @@ inline void RemoveListNode(ListNode17f760& a_list, const ObjectRefHandle& a_item
 class PlayerCharacter
 {
 public:
-    // Removes the resolved handles of dropped references from the pending list after touching their scene nodes.
+    // Walks the dropped-reference list: a resolved reference with a scene node is touched and its entry removed; every
+    // entry with a nonzero handle is removed, except a resolved reference without a scene node, which stays.
     void Function7549e0();
 
     std::uint8_t unknown00[0x608];  // 000

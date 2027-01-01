@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundObject, TESObjectREFR, TESContainer, TESContainer::HasItem, ExtraDataList, ExtraDataList::GetInventoryChanges, ExtraDataList::Add, InventoryChanges, InventoryEntryData, InventoryEntryData::Function228e80, BSExtraData, BSSimpleList, ContainerObject, TESObjectARMO, TESRace, TESNPC, Character, PlayerCharacter, Actor, g_actor31df300: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

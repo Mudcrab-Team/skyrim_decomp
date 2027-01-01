@@ -15,8 +15,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "PlayerCharacter_7549e0.h"
 
-// Resolves each handle in the dropped-reference list; a handle whose reference has a scene node is
-// touched once, then its list node is removed, while an unresolved or node-less reference is skipped.
+// Walks the dropped-reference list: a resolved reference with a scene node is touched once and its
+// entry removed; every entry with a nonzero handle is removed, except a resolved reference without
+// a scene node, which stays in the list.
 void PlayerCharacter::Function7549e0()
 {
     if (IsListNodeEmpty(droppedRefList)) {
