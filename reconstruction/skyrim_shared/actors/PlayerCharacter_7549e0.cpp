@@ -19,24 +19,25 @@
 // touched once, then its list node is removed, while an unresolved or node-less reference is skipped.
 void PlayerCharacter::Function7549e0()
 {
-    if (!IsListNodeEmpty(droppedRefList)) {
-        ListNode17f760* previous = &droppedRefList;
-        ListNode17f760* node = &droppedRefList;
-        while (node != nullptr && !IsListNodeEmpty(*node)) {
-            const ObjectRefPtr resolved(node->item);
-            if (resolved && resolved->Slot70() == nullptr) {
-                previous = node;
-                node = node->next;
-            } else {
-                if (resolved) {
-                    SetMotionType(resolved->Slot70(), 1, true, true, true);
-                    RunCollisionCommandC(resolved->Slot70(), true, true, false);
-                }
-                if (node->item) {
-                    RemoveListNode(droppedRefList, node->item);
-                }
-                node = previous->next;
+    if (IsListNodeEmpty(droppedRefList)) {
+        return;
+    }
+    ListNode17f760* previous = &droppedRefList;
+    ListNode17f760* node = &droppedRefList;
+    while (node != nullptr && !IsListNodeEmpty(*node)) {
+        const ObjectRefPtr resolved(node->item);
+        if (resolved && resolved->Slot70() == nullptr) {
+            previous = node;
+            node = node->next;
+        } else {
+            if (resolved) {
+                SetMotionType(resolved->Slot70(), 1, true, true, true);
+                RunCollisionCommandC(resolved->Slot70(), true, true, false);
             }
+            if (node->item) {
+                RemoveListNode(droppedRefList, node->item);
+            }
+            node = previous->next;
         }
     }
 }

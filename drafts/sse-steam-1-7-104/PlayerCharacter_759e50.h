@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x759e50 PlayerCharacter::Function759e50
 // Adapted bodies: PlayerCharacter::Function759e50, from the FO4 sibling body named below, corrected to the pinned image listing.
+// PlayerCharacter::Function759e50: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140eb4f80.cpp PlayerCharacter::GoToPrison (CC0-1.0); the function body shape was adapted from it, corrected to the pinned image listing.
 // PlayerFlags fields, currentPrisonFaction, jailSentence, attemptedYieldInCurrentCombat, escaping, showQuestItems, goToJailQueued, fastTraveling: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets measured in the pinned image
 // ObjectRefHandle, g_playerHandle3230774: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); g_playerHandle3230774 offset measured in the pinned image
