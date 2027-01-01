@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Copied the shared and weak handles and cloned the callback through a temporary, a copy helper, a local and an aggregate."
+      ],
+      "still_differs": "At 194/245 the prologue lacks the stores of the result pointer and temporary address in the argument area.",
+      "suspected_cause": "The lifetime of the partially built capture determines which addresses must survive for exception cleanup.",
+      "best_similarity": 79.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
