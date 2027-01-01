@@ -1612,10 +1612,11 @@ def failure_signature(exc):
     if not isinstance(exc, HostFailure):
         return f'{type(exc).__name__}: {exc}'
     error = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', exc.error) if exc.error else ''
-    # Which function's own comparison got no verdict can differ per run, and a new label each time never adds up.
+    # Which function's own comparison got no verdict can differ per run, and its error names that function's
+    # symbols. A new label each time would never add up, so neither is part of it.
     public = re.sub(r'-\d+-(static|vftable)-[0-9a-f]+', r'-#-\1-#', exc.public)
     if public != exc.public:
-        error = re.sub(r'-(static|vftable)-[0-9a-f#]+', r'-\1-#', error)
+        error = ''
     return f'{type(exc).__name__}: {public}' + (f' | {error}' if error else '')
 
 
@@ -6209,6 +6210,18 @@ class Bot:
                                private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
         return text or 'the tool wrote no error text'
 
+    def helper_error(self, done, folder, previous, rva):
+        """Why a helper's comparison gave no verdict: the comparator's own last line, then what `attempt` said.
+
+        `attempt` ends with the folder to look in, which only the operator of this machine can open."""
+        said = self.publishable_error(done.stderr, done.stdout)
+        try:
+            detail = json.loads((folder / f'0x{rva:x}' / 'report.json').read_text())['detail'] if folder != previous else ''
+            line = [text for text in str(detail).splitlines() if text.strip()][-1]
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            return said
+        return f'{self.publishable_error(line.encode())} | {said}'
+
     def note_failed_command(self, argv, how, stderr, stdout):
         """Keep the last commands of this try that did not succeed, for `fault_report`, which may end up in a public
         issue. Only git and gh keep their arguments and output. A reviewer CLI keeps nothing but its name and exit:
@@ -7466,7 +7479,7 @@ class Bot:
                         done = attempt_once(retry)
                         if done.returncode not in (0, 1):
                             problem = f'static helper compare did not complete (exit {done.returncode}, {retry.name})'
-                            raise HostFailure(problem, error=self.publishable_error(done.stderr, done.stdout))
+                            raise HostFailure(problem, error=self.helper_error(done, last_attempt(retry), previous, rva))
                         folder = last_attempt(retry)
                         if folder == previous:
                             raise HostFailure(f'static helper compare wrote no new report ({retry.name})')

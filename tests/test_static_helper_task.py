@@ -474,6 +474,12 @@ class BotHelperCompareTests(replay.Replay):
                 self.assertEqual(results, {0x1000: 'pass', RVA: 'pass'})
                 self.assertEqual(self.waited, [0, *pr_bot.HELPER_WAITS[:lost - 2]])
 
+    def test_a_helper_host_failure_says_what_the_comparator_said(self):
+        said = json.dumps(dict(result='error', detail='Traceback\nValueError: the map names no such helper\n'))
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.compare(outcomes=[(2, said)] * 6)
+        self.assertIn('ValueError: the map names no such helper', caught.exception.error)
+
     def test_incomplete_helper_runs_on_every_try_are_a_host_failure(self):
         for code, text in [(0, None), (1, '{'), (1, '[]'), (1, '{}'), (1, '{"result":"error"}'),
                            (3, None), (4, None), (2, None)]:
