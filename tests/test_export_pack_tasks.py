@@ -207,6 +207,38 @@ class RegressionSymbols(unittest.TestCase):
             self.assertEqual({entry['name'] for entry in origins}, {one})
             self.assertEqual({name for name, found in constants.items() if len(found) > 1}, {two, maps, mixed})
 
+    def test_a_scalar_read_of_a_vector_gives_the_vector_name(self):
+        class Image:
+            def read(self, target, width):
+                data = b'\xff\xff\xff\x7f' * 4
+                if target + width > 0x1020:
+                    raise ValueError('past the end')
+                return data[:width]
+
+        scalar = ep.constant_symbol(Image(), 0x1000, 'MOVSS')
+        self.assertEqual(scalar, '__real@7fffffff')
+        vector = '__xmm@' + '7fffffff' * 4
+        self.assertEqual(ep.shared_vector_symbol(Image(), 0x1000, scalar), vector)
+        self.assertIsNone(ep.shared_vector_symbol(Image(), 0x1004, scalar))  # not aligned as a vector
+        self.assertIsNone(ep.shared_vector_symbol(Image(), 0x1000, vector))  # already the vector
+        self.assertIsNone(ep.shared_vector_symbol(Image(), 0x1020, scalar))  # not readable
+
+    def test_a_vector_read_as_a_scalar_elsewhere_is_left_to_bind(self):
+        vector, scalar = '__xmm@' + '7fffffff' * 4, '__real@7fffffff'
+        named = {'symbol': vector, 'target_rva': 0x2000, 'resolution': 'constant'}
+        lane = {'symbol': scalar, 'target_rva': 0x1000, 'resolution': 'constant', 'vector_symbol': vector}
+        for references, expected in (([named, lane], {scalar: 0x1000}), ([lane, named], {scalar: 0x1000}),
+                                     ([named], {vector: 0x2000}),
+                                     ([named, dict(lane, target_rva=0x2000)], {vector: 0x2000, scalar: 0x2000})):
+            with (tempfile.TemporaryDirectory() as directory, patch.object(ep, 'render_task_readme', return_value=''),
+                  patch.object(ep, 'render_brief', return_value='')):
+                pack = {'identity': {'community_name': None, 'name_origin': None}, 'rva_hex': '0x3000', 'size': 16,
+                        'build_id': 'synthetic', 'verdict': 'ready', 'references': references}
+                task = ep.write_task('example', 'reconstruction/fx/Example.cpp', 'example', [pack],
+                                     {'build_id': 'synthetic', 'image_sha256': '0' * 64}, Path(directory), 3)
+                symbols = json.loads((Path(task) / 'symbols.json').read_text())['symbols']
+                self.assertEqual({name: entry['rva'] for name, entry in symbols.items()}, expected)
+
     def test_empty_regressions_need_no_map(self):
         self.assertEqual(ep.regression_symbols([], 'synthetic'), ({}, [], []))
 

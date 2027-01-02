@@ -755,6 +755,19 @@ def constant_symbol(img, target, mnemonic):
     return '__real@' + data[::-1].hex()
 
 
+def shared_vector_symbol(img, target, symbol):
+    """The `__xmm@` name of the 16 bytes at a scalar read, or None.
+
+    The compiler also reads the first lane of a vector literal with a scalar instruction, and the object then
+    names the vector. The same value can stand at another address as a named global."""
+    if not symbol.startswith('__real@') or target % 16:
+        return None
+    try:
+        return constant_symbol(img, target, 'MOVAPS')
+    except Exception:
+        return None
+
+
 FUNCLET_SCAN_LIMIT = 0x100
 
 
@@ -1031,6 +1044,9 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
             # A literal the compiler emits itself: the object names it by content, whatever id the
             # Address Library also gives the image's copy.
             ref.update(resolution='constant', symbol=constant_symbol(img, t, r['mnemonic']))
+            vector = shared_vector_symbol(img, t, ref['symbol'])
+            if vector:
+                ref['vector_symbol'] = vector
         elif ref['ae_ids']:
             ref['resolution'] = 'addrlib-id'
         elif execsec:
@@ -1940,6 +1956,9 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
         for r in p['references']:
             if r['symbol'] and r['symbol'].startswith(CONSTANT_PREFIXES):
                 constants.setdefault(r['symbol'], set()).add(r['target_rva'])
+            if r.get('vector_symbol'):
+                # Only marks a name with two addresses as ambiguous; a scalar read alone binds nothing.
+                constants.setdefault(r['vector_symbol'], set()).add(r['target_rva'])
             if r['symbol'] and r['symbol'] not in symbols:
                 symbols[r['symbol']] = {'rva': r['target_rva'], 'size': None}
                 provenance.append({'name': r['symbol'], 'rva': hex(r['target_rva']), 'from': r['resolution']})
