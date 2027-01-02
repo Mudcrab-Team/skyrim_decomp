@@ -36,7 +36,7 @@ __declspec(noinline) std::uint32_t BSTArray<T>::AddN(const T& a_value, std::uint
     if (!SetAllocSize_ce0c10(&size, array_reserve::BSTArrayAllocatorFunctor<BSTArray>(*this), capacity, newSize, sizeof(T))) {
         return 0xFFFFFFFF;
     }
-    T* item = data + size;
+    T* item = QItems() + size;
     for (std::uint32_t i = 0; i < a_count; ++i) {
         new (item) T(a_value);
         ++item;

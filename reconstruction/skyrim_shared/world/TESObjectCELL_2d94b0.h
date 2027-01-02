@@ -1,7 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; symbol names of sibling builds; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: original declarations; the inline bodies follow the merged units and the siblings named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiTMapBase::SetAt, NiTMapBase::RemoveAt (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); SetEntry, ReferenceTable::AddElement (fo4-private@1b765c70, author-permission)
+// Adapted bodies: NiTMapBase::SetAt, NiTMapBase::RemoveAt (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); SetEntry, ReferenceTable::AddElement (fo4-private@1b765c70, author-permission); BSTArray::~BSTArray, BSTArray::Clear (the merged bscore/BSTArray.h and the element loop of the merged bscore/HavokPtr2d1050.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_0_o2.cpp:351 resembles BSTArray::Clear (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46 (SetAt), :94 (RemoveAt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTSet.h:8 (SetEntry), :114 (AddElement)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:158 resembles BSTArray::QItems (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -84,6 +86,14 @@
 // TESObjectREFR::IsUsableLight: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f5210.cpp
 // TESObjectREFR::Function17fcd0, TESObjectCELL::Function2cb090: GUESS(low); placeholder names
 // OBJ_LIGH, TESIcon, BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their virtual functions are left out
+// BSTArrayHeapAllocator, BSTArray::~BSTArray, hkRefPtr, hkReferencedObject, TESRegionList, TESObjectCELL::~TESObjectCELL, TESObjectCELL::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear: GUESS(low); the names of the merged bscore/BSTArray.h
+// ClearGrassHandles, TESObjectCELL::ClearReferences: CRASHLOGGER_PDB(59818@2026.10.24)
+// RemoveNonPersistentCellData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); by its place in the sibling's body of ClearData
+// ExtraDataList::GetRegionList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's destructor of the cell
+// TESObjectCELL::IsTemporary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only. The Fallout 4 sibling's destructor of the cell tests the same flag by its number
+// TESObjectCELL::kTemporaryBit: GUESS(low); the place of the flag that CommonLibSSE-NG calls kTemporary
+// ArrayCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -130,8 +140,12 @@ class TESClimate;
 class TESObjectCELL;
 class TESObjectLAND;
 class bhkWorld;
+class hkReferencedObject;
+template <class T>
+class hkRefPtr;
 struct REFR_LIGHT;
 class TESRegionDataList;
+class TESRegionList;
 class TESRegionPointList;
 class TESWeather;
 class TESWorldSpace;
@@ -183,11 +197,53 @@ struct BSSimpleList
 };
 static_assert(sizeof(BSSimpleList<std::uint32_t>) == 0x10, "BSSimpleList size");
 
-// An engine array.
-template <class T>
-class BSTArray
+// The heap block of an engine array.
+class BSTArrayHeapAllocator
 {
 public:
+    ~BSTArrayHeapAllocator();  // callee at 0xce0f30
+    void Free();               // callee at 0xce0ed0
+
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
+
+// The element count of an engine array: BSTArrayBase of bscore/BSTArray.h. It has another name here because cell units also include
+// bscore/BSScrapArray_2c5890.h, whose BSTArrayBase brings the growth step.
+class ArrayCount
+{
+public:
+    ~ArrayCount();  // callee at 0xce0ca0
+
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+static_assert(sizeof(ArrayCount) == 0x8, "ArrayCount size");
+
+// An engine array.
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public ArrayCount
+{
+public:
+    ~BSTArray() { Clear(); }
+
+    // Destroys the items in order, gives the heap block back and leaves the array empty.
+    void Clear()
+    {
+        if (data) {
+            const std::uint32_t count = size;
+            T*                  item = QItems();
+            for (std::uint32_t i = 0; i < count; ++i) {
+                item->~T();
+                ++item;
+            }
+            Free();
+            size = 0;
+        }
+    }
+
     // Puts a value behind the last one and returns its index.
     template <class U>
     std::uint32_t Add(U a_value);  // callee at 0x2db7c0 for a reference
@@ -197,12 +253,6 @@ public:
     // The storage as the engine keeps it, without a type, and as the items that it holds.
     void* QBuffer() const { return data; }
     T*    QItems() const { return static_cast<T*>(QBuffer()); }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -210,6 +260,12 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 class ExtraDataList
 {
 public:
+    ~ExtraDataList();  // callee at 0x157470
+
+    TESRegionList* GetRegionList() const;          // callee at 0x16f540
+    void           ClearGrassHandles();            // callee at 0x173630
+    void           RemoveNonPersistentCellData();  // callee at 0x1576f0
+
     OcclusionPlaneLinkedRefData* GetOcclusionPlaneLinkedRefData();  // callee at 0x16b070
     bhkWorld*                    GetHavokWorld();                   // callee at 0x16f140
     float                        GetNorthRotation();                // callee at 0x16e440
@@ -823,6 +879,10 @@ namespace BSContainer
 // The places of the references of a cell and the walk over them.
 class ReferenceEntries : public BSTScatterTable<ReferenceTableTraits>
 {
+public:
+    ~ReferenceEntries();  // callee at 0x2d1270
+
+private:
     // A used place of the table and the end of the table.
     struct ConstIterator
     {
@@ -1001,12 +1061,13 @@ extern __declspec(thread) bool g_suppressCellCreation_tls_0x5d8;
 // The allocation context for the data of a cell.
 constexpr std::uint32_t kCellMemoryContext = 0x6A;
 
-// A cell of the world. Partial view: its own virtual functions are left out.
+// A cell of the world. Partial view: its own virtual functions are left out, as are the overrides that no cell unit needs.
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
     static constexpr std::uint32_t kPersistentFlag = 0x400;  // of the form's flags
     static constexpr std::uint32_t kSkyCellBit = 13;         // of the form's flags
+    static constexpr std::uint32_t kTemporaryBit = 14;       // of the form's flags
     static constexpr std::uint16_t kInteriorFlag = 1;        // of the cell's flags
     static constexpr std::uint16_t kTempDataLoaded = 0x10;   // of the cell's flags
     static constexpr std::uint16_t kFullySeen = 1;           // of the cell's game flags
@@ -1014,6 +1075,9 @@ public:
     static constexpr std::uint32_t kSeenDataChanged = 1u << 31;  // of the changes that a save keeps
     static constexpr std::uint8_t  kAttaching = 6;           // cellState
     static constexpr std::uint8_t  kAttached = 7;            // cellState
+
+    ~TESObjectCELL() override;  // 00, compared: 0x2b7f10
+    void ClearData() override;  // 05, own body at 0x2b8200
 
     // Keeps account of a reference whose materials glow: a light by its handle, others by what makes them glow.
     void AddEmittanceRef(ObjectRefHandle a_ref);  // compared: 0x2d94b0
@@ -1066,6 +1130,7 @@ public:
     TESObjectLAND* GetLand();        // callee at 0x2bcbf0
     void UpdateGrassFade();          // compared: 0x2cb300
     void FreeLoadedData();           // compared: 0x2cc340
+    void ClearReferences();          // compared: 0x2d6dc0
 
     // Whether a cell that was last seen at a time is due for a reset; one that was cleared waits longer.
     static bool CheckShouldReset(std::uint32_t a_currentTime, std::uint32_t a_lastSeenTime, bool a_cleared);
@@ -1107,6 +1172,7 @@ public:
     void RemoveDecalRef(ObjectRefHandle a_ref);          // callee at 0x2da1f0
 
     bool IsInteriorCell() const { return (cellFlags & kInteriorFlag) != 0; }
+    bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
     bool IsSkyCell() const { return (formFlags >> kSkyCellBit) & 1; }
     void EnterReferenceListLock();                // callee at 0x2cbed0
     void ExitReferenceListLock();                 // callee at 0x2cbef0
@@ -1129,7 +1195,7 @@ public:
     NiPointer<TESObjectREFR>            firstReference;    // 0B8
     BSTArray<NiPointer<TESObjectREFR>>  objectList;        // 0C0
     BSTArray<void*>                     unk0D8;            // 0D8
-    BSTArray<void*>                     waterObjects;      // 0F0
+    BSTArray<hkRefPtr<hkReferencedObject>> waterObjects;   // 0F0
     BSTArray<void*>                     unk108;            // 108
     BSSpinLock                          spinLock;          // 120
     // An interior cell lies in no world and keeps the place of its data in its plugin here.

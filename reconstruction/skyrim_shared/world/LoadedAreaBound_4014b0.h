@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; symbol names of sibling builds; a sibling source; the merged units named below; the pinned image listing).
-// Code origin: original declarations; hkLifoAllocator and hkLocalArray follow the merged bshavok/bhkCharRigidBodyController_109b640.h
+// Source exposure: mixed (community declarations, those of the GPL-3.0 CommonLibSSE fork through a merged unit; CrashLogger PDB names and layouts; symbol names of sibling builds; a sibling source; the merged units named below; the pinned image listing).
+// Code origin: original declarations; hkLifoAllocator and hkLocalArray follow the merged bshavok/bhkCharRigidBodyController_109b640.h, the release of hkHeapArray the merged bshavok/hkHeapArray_b96a60.h
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: hkLifoAllocator::FastAlloc, hkLifoAllocator::FastFree, GetStackAllocator, GetBlockSize, FreeStack, hkLocalArray::hkLocalArray, hkLocalArray::~hkLocalArray (merged bshavok/bhkCharRigidBodyController_109b640.h, MIT)
+// Adapted bodies: hkLifoAllocator::FastAlloc, hkLifoAllocator::FastFree, GetStackAllocator, GetBlockSize, FreeStack, hkLocalArray::hkLocalArray, hkLocalArray::~hkLocalArray (merged bshavok/bhkCharRigidBodyController_109b640.h, GPL-3.0-or-later and MIT); hkHeapArray::ClearAndDeallocate (merged bshavok/hkHeapArray_b96a60.h, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/collide/filter/constrainedsystem/hkpconstrainedsystemfilter.cpp:60 resembles hkpCollidable::getOwner (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_2.cpp:1229 resembles hkpCollidable::getOwner (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -10,16 +11,17 @@
 // hkpCdBody, hkpCollidable, hkpTypedBroadPhaseHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpBroadPhase::GetAabb, a_object, a_aabb, shape, shapeKey, parent, hkpCdBody::motion, hkpCollidable::ownerOffset, broadPhaseHandle, id, type, hkpTypedBroadPhaseHandle::ownerOffset, collisionFilterInfo, collidable, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::memSizeAndFlags, referenceCount, hkpWorldObject::world, hkpEntity::motion, hkpSimulationIsland::world, entities, CHARACTER_FLAGS, kStuckQuad, bhkCharacterController::flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// SlabSize, Cur, End, FirstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkLifoAllocator::BlockFree, SlabSize, Cur, End, FirstNonLifoEnd, a_numBytes: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the merged bshavok/bhkCharRigidBodyController_109b640.h; Cur and End point to bytes here
 // hkArrayUtil, hkContainerHeapAllocator: from the included headers, labelled there
 // TESHavokUtilities::FindCollidableRef, hkpCollidable::getOwner: SYMBOLS(tesv-2013-map)
 // hkLocalArray: SYMBOLS(tesv-2013-map)
-// BlockFree, AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, g_stackAllocatorSlot, localMemory, localCapacity: GUESS(low); the names of the merged bshavok/bhkCharRigidBodyController_109b640.h
+// kCapacityMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of the base array there
+// AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, g_stackAllocatorSlot, localMemory, localCapacity, a_block, a_count, a_capacity: GUESS(low); the names of the merged bshavok/bhkCharRigidBodyController_109b640.h
 // GetLayer, kCharController: GUESS(low); the names of the merged unit LoadedAreaBound_401b10.h
 // BodyMotionType, kMotionKeyframed, kMotionFixed, kMotionCharacter: GUESS(low); the names of the merged bshavok/bhkRigidBody.h
 // TlsGetValue: OBSERVED; imported by name
 // hkHeapArray: STANDIN GUESS(low); the name that the merged bshavok/hkHeapArray_b96a60.h gives the array that owns its storage; the engine's own hkArray has the allocator as a second parameter, which the merged hkArray leaves out
-// kRigidBodyType, kCapacityMask, GetRigidBody, GetBhkRigidBody, GetMotionType, GetSize, GetCapacity, Clear, PushBack, IndexOf, ClearAndDeallocate, FreeElements, Slot*, unk*: GUESS(low)
+// kRigidBodyType, GetRigidBody, GetBhkRigidBody, GetMotionType, GetSize, GetCapacity, Clear, PushBack, IndexOf, ClearAndDeallocate, FreeElements, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <new>
