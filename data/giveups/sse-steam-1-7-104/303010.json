@@ -18,6 +18,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "testing that the key is there and that its value is true: matches, but only true is ever stored, so it was refused",
+        "testing only that the key is there",
+        "reading the value into a flag that starts as false and testing the flag, in a helper and in the open",
+        "a lookup that returns the value or a default",
+        "other forms of the bucket access, the insertion and the lookup loop",
+        "one parent handle for both branches; other orders of the locals"
+      ],
+      "still_differs": "with the flag form the size agrees and only the order of base and index in three bucket accesses of the insertion is exchanged",
+      "suspected_cause": "the original source has the second test, as both sibling games do; it changes how the compiler orders the operands",
+      "best_similarity": 98.74,
+      "similarity_basis": "aligned matching bytes of the last compare of that source",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

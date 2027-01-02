@@ -4,7 +4,6 @@
 // GFxASCharacter, GFxCharacter, GFxCharacter::GetEnvironment, resourceID, createdFrame, parentClip, matrix, movieDef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetMovieRoot, depth, displayFlags, buttonFlags, handle, colorFactors: GUESS(low); the first five as in the merged GFxCharacter.h
 // GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24); declared only
-// GFxASCharacter::CallNativeFunction, GFxASCharacter::CallFunction: GUESS(low); names as in the merged GFxCharacter.h and MovieActionQueue_d45490.h, where these two are the virtual slots 0x56 and 0x55
 // GFxASCharacter::SetPrototypeFrom: GUESS(low)
 // Slot01 to Slot1B, unk names: GUESS(low); virtual slots and fields whose names are unknown
 // All parameters: GUESS(low)
@@ -18,12 +17,9 @@
 #include "GMatrix2D_d034f0.h"
 #include "GRefCountNTSImpl.h"
 
-class FunctionReference;
-class GASValueArray;
 class GFxCharacterHandle;
 class GFxMovieDef;
 class GFxSprite;
-class ScriptCall;
 
 // Anything that a movie clip can hold. Partial view.
 class GFxCharacter : public GRefCountNTSImpl
@@ -81,10 +77,6 @@ static_assert(sizeof(GFxCharacter) == 0x98, "GFxCharacter size");
 class GFxASCharacter : public GFxCharacter, public GASObjectInterface
 {
 public:
-    // Call a function as a method of this character; false when there is no function.
-    bool CallNativeFunction(void (*a_function)(const ScriptCall& a_call), const GASValueArray& a_arguments);  // compared: 0xd32620
-    bool CallFunction(const FunctionReference& a_function, const GASValueArray& a_arguments);                  // compared: 0xd32fd0
-
     // Takes over the prototype that a constructor gives to its objects.
     void SetPrototypeFrom(GASObjectInterface* a_constructor);  // compared: 0xd38650
 
