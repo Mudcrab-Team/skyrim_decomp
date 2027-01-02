@@ -166,7 +166,7 @@ inline const MemberEntry* MemberIterator::operator->() const
 }
 
 // The place of a name that is the same in lower case, or -1. The name of the key must have its lower-case twin.
-// noinline: this function has a body of its own at 0xd10c40, and the compared function calls it.
+// noinline: own body at 0xd10c40, recorded from the merged unmapped/support/FreeFunction_d10c40.cpp, and this one compiles to the same; the compared function calls it.
 __declspec(noinline) inline std::int64_t MemberTable::FindIndex(const MemberKey& a_key) const
 {
     if (!table) {
@@ -177,23 +177,27 @@ __declspec(noinline) inline std::int64_t MemberTable::FindIndex(const MemberKey&
     std::int64_t       index = static_cast<std::int64_t>(home);
     const MemberEntry* entry = &table->entries[home];
     if (entry->nextInChain == MemberEntry::kEmpty || (entry->name.node->hash & mask) != home) {
-        return -1;
-    }
-    for (;;) {
-        if ((entry->name.node->hash & table->sizeMask) == home) {
-            if (!entry->name.node->lowercase) {
-                entry->name.node->ResolveLowercase();
+        index = -1;
+    } else {
+        for (;;) {
+            if ((entry->name.node->hash & table->sizeMask) == home) {
+                const GASString* const name = a_key.name;
+                if (!entry->name.node->lowercase) {
+                    entry->name.node->ResolveLowercase();
+                }
+                if (name->node->lowercase == entry->name.node->lowercase) {
+                    break;
+                }
             }
-            if (a_key.name->node->lowercase == entry->name.node->lowercase) {
-                return index;
+            index = entry->nextInChain;
+            if (index == MemberEntry::kEndOfChain) {
+                index = -1;
+                break;
             }
+            entry = &table->entries[index];
         }
-        index = entry->nextInChain;
-        if (index == MemberEntry::kEndOfChain) {
-            return -1;
-        }
-        entry = &table->entries[index];
     }
+    return index;
 }
 
 // The first base of an object, which the collector watches.

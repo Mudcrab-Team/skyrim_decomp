@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the queue and the focus groups follow the merged thirdparty/scaleform/MovieActionQueue_d45490.h, the array the merged thirdparty/scaleform/GFxIMEManager_dd4060.h, the function reference the merged thirdparty/scaleform/ScriptCall_d364b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view that only places the listener part
-// GFxASCharacter, GFxASCharacter::GetEnvironment, GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// GFxASCharacter, GFxCharacter: from GFxCharacter_d32620.h, labelled there
 // TextViewListener, OnScroll, BroadcastFromScript, g_onScroller1a30188: GUESS(low)
 // StringValue, GASFunctionRef, Init, ReleaseAll, kWeakLocalFrame, kWeakFunction, function, localFrame, flags, GFxEventId, GFxEventId::id, Set, object: GUESS(low)
 // GASValueArray, DestructBackward, ResizeWithEmptyValues, Resize, Reserve, PushBack, data, size, capacity, element, oldSize, newCapacity, desc: GUESS(low)
@@ -13,7 +14,7 @@
 // GFxCharacterWeakProxy, GFxCharacterWeakPtr, Get, proxy, focusGroups, focusGroupCount, kMaxControllers, GetFocusGroup, GetFocusedCharacter: GUESS(low)
 // IntegerValue, GetController, GetKeyCode, GetSpecialKeys, kKeyDown, kKeyUp, kControllerShift, kSpecialKeysShift: GUESS(low)
 // DocView, editorKit, EditorKit, EditTextDef, definition, document, TextCharacterBase, IsReadOnly_d94d30, IsSelectable_d94d60, HandleKeyEvent, Functiond95000: GUESS(low)
-// Slot01 to Slot1B, unk names: GUESS(low); virtual slots and fields whose names are unknown
+// unk names: GUESS(low); fields whose names are unknown
 // All parameters: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0).
 #pragma once
@@ -25,6 +26,7 @@
 #include "../../unmapped/support/FreeFunction_cff340.h"
 #include "../../unmapped/support/FreeFunction_e81170.h"
 #include "GASFnCall_d0c840.h"
+#include "GFxCharacter_d32620.h"
 #include "GRefCountNTSImpl.h"
 
 extern const char g_onScroller1a30188[11];  // 0x1a30188, the name of the event
@@ -93,7 +95,7 @@ class GASValueArray
 public:
     GASValueArray() : data(nullptr), size(0), capacity(0) {}
 
-    // noinline: own body at its own RVA 0xd3f180; the image calls it from this function
+    // noinline: own body at its own RVA 0xd3f180, recorded from the merged unmapped/support/FreeFunction_d3f180.cpp, and this one compiles to the same; the image calls it from this function
     __declspec(noinline) ~GASValueArray()
     {
         DestructBackward(data, size);
@@ -101,7 +103,7 @@ public:
     }
 
     // Takes copies of all values of the other array.
-    // noinline: own body at its own RVA 0xd5afc0; the image calls it from this function
+    // noinline: own body at its own RVA 0xd5afc0, recorded from the merged unmapped/support/FreeFunction_d5afc0.cpp, and this one compiles to the same; the image calls it from this function
     __declspec(noinline) GASValueArray& operator=(const GASValueArray& a_rhs)
     {
         ResizeWithEmptyValues(a_rhs.size);
@@ -183,43 +185,6 @@ private:
     std::int64_t size;      // 08, signed: a guess from the shape of the code that clears it
     std::size_t  capacity;  // 10
 };
-
-// A character that scripts can reach. Partial view.
-class GFxASCharacter : public GRefCountNTSImpl
-{
-public:
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual GFxMovieRoot* GetMovieRoot();  // 15
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
-
-    std::uint64_t unk010[32];  // 010
-};
-static_assert(sizeof(GFxASCharacter) == 0x110, "GFxASCharacter size");
 
 // What happened to a clip, with the key and the mouse button that belong to it.
 struct GFxEventId

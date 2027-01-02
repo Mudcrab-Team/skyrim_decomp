@@ -6,5 +6,6 @@
 #pragma once
 
 #include "GFxASCharacter_d32620.h"
+#include "GFxCharacter_d32620.h"
 
 // compared: 0xd32fd0 GFxASCharacter::CallFunction, declared in GFxASCharacter_d32620.h

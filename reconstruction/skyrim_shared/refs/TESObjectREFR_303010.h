@@ -219,7 +219,8 @@ class BSPointerHandleManagerInterface
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00; the image calls it out of line from this function
+    // The body is that of the merged header, which is not compared with 0x17ed00.
+    // noinline: own body at 0x17ed00, recorded from the merged bscore/BSPointerHandleManagerInterface_17ed00.cpp; the image calls it out of line from this function
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

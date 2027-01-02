@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403fcc20.cpp:170 resembles BSTArray::ForEach (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BGSScene::RestartActiveActionForAlias and RestartActionFunctor from the cited sibling (CC0-1.0); AddorRemoveSceneOnActors from the merged skyrim_shared/quest/BGSScene_3a8320.cpp; BSTArray::ForEach from the merged bscore/BSTArray_3ac6e0.h, which has it from the same sibling
 // AddorRemoveSceneOnActors: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RestartActionFunctor, visitor, actorID, ref, restart, scene, phase, aliasID, a_action, a_add, a_functor, result, it, last: GUESS(low)
+// RestartActionFunctor, visitor, ref, restart, scene, phase, aliasID, a_action, a_add, a_functor, result, it, last: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3a8830 BGSScene::RestartActiveActionForAlias
 #include "BGSScene_3a8830.h"

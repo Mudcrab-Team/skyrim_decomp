@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources through the included list header).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // TESQuest: STANDIN EXE_RTTI; only the stage list is needed, the merged views do not give it the list with both insertions
 // TESQuest::executedStages, TESQuestStage, TESQuestStage::data, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList: from the included bscore/BSSimpleList.h, labelled there

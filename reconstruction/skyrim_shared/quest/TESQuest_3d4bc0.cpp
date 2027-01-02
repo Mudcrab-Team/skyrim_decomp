@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies, with the maps of this game in place of the arrays there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3d4bc0 TESQuest::ClearRefAlias
 // Adapted bodies: TESQuest::ClearRefAlias from TESQuest::ClearRefAlias and TESQuest::ClearAliasFromRef in the sibling files below

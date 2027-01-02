@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources through the included list header).
 // Code origin: original reconstruction from the pinned image listing, except the adapted body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Adapted bodies: QuestStageList::AddTail from fo4-private@1b765c70 (author-permission), as in the merged bscore/BSSimpleList_3df0e0.h
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210
 // node, last: GUESS(low); other names are labelled in the header
@@ -9,7 +10,7 @@
 #include "TESQuest_3cfa80.h"
 
 // Puts an item behind the last one. An empty item is not stored.
-// noinline: own body at 0x3df0e0; the image calls it out of line from here and from TESQuest::Load
+// noinline: own body at 0x3df0e0, recorded from the merged bscore/BSSimpleList_3df0e0.cpp; the image calls it out of line from here and from TESQuest::Load
 __declspec(noinline) inline void QuestStageList::AddTail(TESQuestStage* const& a_item, BSSimpleList* (*a_create)(TESQuestStage*, void*), void* a_data)
 {
     if (a_item) {

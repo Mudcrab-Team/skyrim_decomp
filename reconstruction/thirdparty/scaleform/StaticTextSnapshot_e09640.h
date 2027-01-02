@@ -31,7 +31,7 @@ struct RectF
 };
 
 // How far along the line from start to end a point lies, from 0 at the start to 1 at the end.
-// noinline: the function has a body of its own at 0xe07530 and GetClosestPoint calls it there.
+// noinline: own body at 0xe07530, recorded from the merged leaves/ItemQueries.cpp, and this one compiles to the same; GetClosestPoint calls it there.
 __declspec(noinline) inline float ProjectPoint(const PointF* start, const PointF* end, const PointF* point)
 {
     const float x = end->x - start->x;
@@ -59,7 +59,8 @@ enum PointSide : std::uint32_t
 };
 
 // The point on the border of a rectangle that is nearest to a point outside it.
-// noinline: the function has a body of its own at 0xe08970 and its callers call it there.
+// That body is not reconstructed yet, so this one is compared with nothing.
+// noinline: own body at 0xe08970; the compared function calls it there.
 __declspec(noinline) inline PointF GetClosestPoint(const RectF& rect, const PointF& point)
 {
     const PointF topLeft(rect.left, rect.top);
@@ -144,13 +145,17 @@ struct Glyph
     std::uint16_t flags;          // 06
 };
 
+// The place in the highlighted parts of a text that a walk over its glyphs has come to.
 class HighlightCursor
 {
 public:
     bool IsFinished() const;         // callee at 0xe77690
     void Advance(std::size_t step);  // callee at 0xe76010
 
-    std::uint64_t unk00[11];  // 00
+    void*         unk00;     // 00
+    std::uint64_t position;  // 08
+    std::uint64_t end;       // 10
+    std::uint64_t unk18[8];  // 18
 };
 
 // Walks over the glyphs of a line together with their formats.

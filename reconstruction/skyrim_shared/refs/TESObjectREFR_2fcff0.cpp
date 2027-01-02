@@ -30,6 +30,7 @@ void TESObjectREFR::InitAnimation()
             Function553bc0();
         }
 
+        // The cited sibling also asks for the graphs a second time, after either way of starting.
         if (StartPlainAnimation(model, hasGraphs) || hasGraphs) {
             ForceChange(kAnimation);
         }

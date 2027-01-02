@@ -14,12 +14,14 @@
 // SetFactionRank, IsTalkingToPlayer, AIProcess: GUESS(low); as in the merged units of the same callees
 // g_tes32303b8, g_aliasContainers209a3b0, g_aliasSpells209a3e0, g_aliasFactions209a410, g_aliasPackages209a440, g_aliasDisplayNames209a4a0: GUESS(low)
 // Function678a50, TestBit, AsActor, unk*, a_*: GUESS(low)
+// BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_2ff700.h, which leaves out the questions asked here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/MemoryContextScope.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
@@ -68,13 +70,29 @@ public:
 };
 static_assert(offsetof(ExtraTextDisplayData, ownerInstance) == 0x28, "ExtraTextDisplayData::ownerInstance offset");
 
+class BSExtraData;
+struct PresenceBitfield;
+
+// The extra data of one object and the kinds it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
 class ExtraDataList
 {
 public:
     ExtraTextDisplayData* GetExtraTextDisplayData() const;  // callee at 0x162e90
 
-    std::uint64_t unk00[4];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // A placed object.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

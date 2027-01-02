@@ -20,12 +20,16 @@
 // Event, a_start, a_functor, a_flag, a_which, a_object, a_slot, Slot<number>, unk<offset>: GUESS(low)
 // TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer: from the included headers, labelled there
 // Setting::Data::b, Setting::Data::s, SendEvent, a_event, a_effect, a_spell, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTEventSource_9718d0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "../../bscore/BSSpinLock.h"
+#include "../../bscore/BSTArray_3c39c0.h"
+#include "../../bscore/BSTEventSink.h"
 #include "../forms/TESForm_2e1810.h"
 #include "../refs/BSPointerHandle_17ed00.h"
 
@@ -198,7 +202,11 @@ class BSTEventSource
 public:
     void SendEvent(const Event& a_event);  // callee at 0x6c0230 for TESEquipEvent
 
-    std::uint64_t unk00[11];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
 
 // The events scripts can listen to.

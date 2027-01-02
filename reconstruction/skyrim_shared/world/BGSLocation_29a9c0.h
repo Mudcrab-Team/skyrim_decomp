@@ -1,7 +1,6 @@
 // Source exposure: mixed (symbol files of sibling builds; sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: the class views from the community headers; the visitor is adapted from the sibling cited below and checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Adapted bodies: RefTypeFlagCheckCounter::operator() from momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_8_f4.cpp:396
 // BGSLocation::CheckLocationCleared, ::ForEachSpecialRef, ::IsRefDisabled, ::GetRefMetaData, RefTypeFlagCheckCounter, ::QFoundCount, ::QTotalCount, SpecialRefMetaData, ::FLAG, ::GetFlag, LocationCleared::Event, LocationCleared::Notify: SYMBOLS(tesv-2013-map)

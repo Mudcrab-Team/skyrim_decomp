@@ -21,11 +21,13 @@
 // InventoryChanges::HasQuestItem, Function23c830, Function166140, Function166270, Function16e940, InventoryChanges::Function22d840, Function17fcd0, g_saveLoadGame3223e18: GUESS(low); the names merged units give these addresses
 // AsContainer, unk<offset>, Slot<number>, kContainerForm, kNPCForm, kLoadingBit, ObjectRefHandle, ObjectRefPtr, a_*: GUESS(low)
 // TESForm, FormType, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSHandleRefObject: from the included headers, labelled there
+// BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_2ff700.h, which leaves out the questions asked here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSReadWriteLock.h"
 #include "../forms/TESForm_2e1810.h"
 #include "BSPointerHandle_194880.h"
 
@@ -137,6 +139,20 @@ public:
     void Function22d840();    // callee at 0x22d840, resets everything
 };
 
+class BSExtraData;
+struct PresenceBitfield;
+
+// The extra data of one object and the kinds it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
 // The extra data of one object.
 class ExtraDataList
 {
@@ -146,7 +162,8 @@ public:
     void                           Function166140(TESObjectREFR* a_dropper);  // callee at 0x166140, records who dropped the item
     bool                           IsQuestItem() const;                       // callee at 0x172d30
 
-    std::uint64_t unk00[4];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 

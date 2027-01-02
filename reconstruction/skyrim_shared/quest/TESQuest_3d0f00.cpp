@@ -11,7 +11,8 @@
 // 0x3d0f00 TESQuest::GetQuestLog
 #include "TESQuest_3d0f00.h"
 
-// Empties a list. Unlike BSSimpleList::RemoveAll this takes no callback for the nodes.
+// Empties a list. This is the list function of the cited New Vegas file, which takes no callback; the one of the included header takes one, so it
+// cannot stand for it here.
 template <class T>
 static inline void RemoveAllNodes(BSSimpleList<T>& a_list)
 {

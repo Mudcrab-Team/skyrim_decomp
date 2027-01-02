@@ -1,6 +1,7 @@
 // Source exposure: mixed (symbol files of sibling builds; sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original partial views; the inline functions follow the sibling bodies named in the .cpp file
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_2_o2.cpp:715 resembles TESRegionList::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:14898 resembles TESObjectCELL::IsInterior (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2d300.cpp:140 resembles TESObjectCELL::IsInterior (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -19,12 +20,14 @@
 // GetLastLoadedRegion, ConstructRegionData, AsRegionDataObjects, AsRegionDataWeather, AsRegionDataMap, AsRegionDataLandscape, AsRegionDataGrass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionObjectBase::GetID, GetObjectA, GetParentTexture, TESRegionDataObjects::GetObjectList: SIBLING(fo4-private@1b765c70, author-permission)
 // g_dataHandler219ded8, overrides, unk*, Slot*, kInterior, kObject, kGrassObject, kRegionListContext, Min, Max: GUESS(low)
+// BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_2ff700.h, which leaves out the questions asked here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 #include "../forms/TESForm_6b3a20.h"
 
@@ -197,14 +200,30 @@ static_assert(offsetof(TESDataHandler, regionDataManager) == 0xDB0, "TESDataHand
 
 extern TESDataHandler* g_dataHandler219ded8;  // data at 0x219ded8
 
+class BSExtraData;
+struct PresenceBitfield;
+
+// The extra data of one object and the kinds it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
 class ExtraDataList
 {
 public:
     TESRegionList* GetRegionList();                       // callee at 0x16f540
     void           SetRegionList(TESRegionList* a_list);  // callee at 0x16f3f0
 
-    std::uint64_t unk00[4];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectCELL : public TESForm
 {

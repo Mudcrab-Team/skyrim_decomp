@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/extradatalist.cpp:7551
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140481c80.cpp:424
 // CheckEnableParentLoop: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kMemoryContext, IsChecked, GetReference, noLoop, context, checked, handle, parent, first, current, isChecked, a_checked, a_reference, a_form: GUESS(low)
+// kMemoryContext, IsChecked, GetReference, noLoop, context, checked, handle, parent, firstParent, current, isChecked, a_checked, a_reference, a_form: GUESS(low)
 #include "TESObjectREFR_303010.h"
 
 #include "../../bscore/AutoMemContext.h"
@@ -39,8 +39,8 @@ bool TESObjectREFR::CheckEnableParentLoop()
     BSScrapMap<TESObjectREFR*, bool> checked(GetThreadScrapHeap(&MemoryManager::Instance(), 0));
 
     const ObjectRefHandle    handle = extraList.GetEnableStateParent();
-    const ObjectRefPtr       first(handle);
-    NiPointer<TESObjectREFR> current(first);
+    const ObjectRefPtr       firstParent(handle);
+    NiPointer<TESObjectREFR> current(firstParent);
     while (current && noLoop) {
         if (current == this) {
             noLoop = false;

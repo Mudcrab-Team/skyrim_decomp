@@ -18,6 +18,7 @@
 // fStoryTellerQuestFindTime: OBSERVED; the name of the setting in the image
 // PeriodicUpdateTimer::Start, failed, eventID, processedEvents, questStartStopEvents, kStoryMemoryContext, g_storyTellerLock3204588, g_storyManager, g_tickScale20ccad4, g_isSearchTimed, Function53d230, a_*, unk*: GUESS(low)
 // RE::ScriptEventSourceHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTEventSource_9718d0.h
 #pragma once
 
 #include <cstddef>
@@ -26,6 +27,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSpinLockGuard_14b8dd0.h"
 #include "../../bscore/BSTArray_3c39c0.h"
+#include "../../bscore/BSTEventSink.h"
 
 // The memory context that the story classes work in.
 constexpr std::uint32_t kStoryMemoryContext = 0x6F;
@@ -177,7 +179,11 @@ class BSTEventSource
 public:
     void SendEvent(const Event* a_event);  // callees at 0x3dfc60 for TESQuestStartStopEvent and 0x53d510 for BGSEventProcessedEvent
 
-    std::uint64_t unk00[11];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
 static_assert(sizeof(BSTEventSource<BGSEventProcessedEvent>) == 0x58, "BSTEventSource size");
 

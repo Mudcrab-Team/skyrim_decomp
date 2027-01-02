@@ -18,12 +18,14 @@
 // TESObjectREFR::Query2fe440: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2fd800.h
 // TESObjectREFR::Function2e2a50, TESObjectREFR::NeedsNew3D, TESObjectREFR::GetTeleportData301090, NiTimeController::IsActive, kActiveBit, a_hasGraphs, a_isFurniture, a_animates, Functionfde7a0, IsKindOf, CastTo, kIdleGroup, kSpecialIdleGroup, a_priority, a_startOver, a_weight, a_deferred, a_includeBuffer, a_root, a_type, Slot<number>, unk<offset>: GUESS(low)
 // TESForm, BSHandleRefObject, OBJ_REFR, IAnimationGraphManagerHolder, NiObject, NiRTTI, NiAVObject, NiUpdateData, NiPointer, NiTObjectArray, BSFixedString: from the included headers, labelled there
+// BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_2ff700.h, which leaves out the questions asked here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "../../bscore/BSReadWriteLock.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 #include "../../gamebryo/nimain/NiPointer_194880.h"
@@ -214,12 +216,27 @@ struct LOADED_REF_DATA
 };
 static_assert(offsetof(LOADED_REF_DATA, data3D) == 0x68, "LOADED_REF_DATA::data3D offset");
 
+class BSExtraData;
+struct PresenceBitfield;
+
+// The extra data of one object and the kinds it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
 class ExtraDataList
 {
 public:
     const char* Function164eb0();  // callee at 0x164eb0, the name of the sequence the reference last played, or null
 
-    std::uint64_t unk00[4];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 

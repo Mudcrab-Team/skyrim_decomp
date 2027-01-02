@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407f8e10.cpp:172
 // Adapted bodies: BGSStoryTeller::FindQuestsForEvents from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407f8e10.cpp (CC0-1.0)
-// context, timer, index, info, currentEvent, timedOut, startQuests, sharedEvent, stillLooking, event, eventIndex, quest, started, eventID, holder, processed: GUESS(low)
+// context, timer, info, currentEvent, timedOut, startQuests, sharedEvent, stillLooking, event, eventIndex, quest, eventID, holder, processed: GUESS(low)
 // 0x53a370 BGSStoryTeller::FindQuestsForEvents
 #include "BGSStoryTeller_53a370.h"
 

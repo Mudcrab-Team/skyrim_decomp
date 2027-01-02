@@ -10,7 +10,7 @@
 
 // Returns the place where the set keeps a resource, or null when the set does not have it. The shared set class has
 // only the steps of this lookup, so it is written here beside its user.
-// noinline: own body at 0xd062c0; the image calls it there from this function and from 0xd07e90.
+// noinline: own body at 0xd062c0, recorded from the merged unmapped/support/HashSetD062c0_d062c0.cpp, and this one compiles to the same; the image calls it there from this function and from 0xd07e90.
 __declspec(noinline) inline GFxResource** FindPinned(PinHashSet& a_pins, GFxResource* const& a_res)
 {
     if (!a_pins.table) {

@@ -10,14 +10,15 @@
 #include "TESQuest_3d5960.h"
 
 // Forgets the count of a form; tells whether there was one.
-// noinline: own body at 0x3e05c0; the image calls it out of line from both functions that use this map
+// The recorded body does the same with other registers; the removal loop here is that of the shared table.
+// noinline: own body at 0x3e05c0, recorded from the merged bscore/BSTMapBase_3154f0_3e05c0.cpp; the image calls it out of line from both functions that use this map
 __declspec(noinline) inline bool ReservedFormCounts::RemoveAt(const FormID& a_formID)
 {
     return table.ConditionalRemoveAt(Table::HashOf(a_formID), a_formID, AlwaysMatchFunctor());
 }
 
 // Keeps the count of a form, in place of an older one.
-// noinline: own body at 0x293160; the image calls it out of line from both functions that use this map
+// noinline: own body at 0x293160, recorded from the merged unmapped/support/Function_293160.cpp; the image calls it out of line from both functions that use this map
 __declspec(noinline) inline bool ReservedFormCounts::Store(Table& a_table, const FormID& a_formID, const std::uint32_t& a_count, NoOpPreviousValueFunctor& a_functor)
 {
     return a_table.SetAtImpl(a_formID, a_count, a_functor);

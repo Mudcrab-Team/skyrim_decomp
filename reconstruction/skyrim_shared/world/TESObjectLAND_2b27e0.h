@@ -6,8 +6,8 @@
 // TESObjectLAND, TESObjectLAND::data, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, TESForm, TESChildCell, TESObjectCELL, QueuedFile, NiAVObject, NiAVObject::worldBound, NiNode, NiNode::children, NiBound, NiBound::center, NiBound::radius, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiTObjectArray, NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize, OBJ_LAND: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound::m_iRadiusAsInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the union is the one of the merged gamebryo/nimain/NiPoint3_7fe600.h, which does not declare TestIntersect
 // NiBound::TestIntersect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, as the merged gamebryo/nimain/NiBound_efeca0.h declares it; its body is not used
-// TESObjectLAND::Function2b27e0, TESObjectLAND::kDataLoaded, TESObjectLAND::IsDataLoaded, GeometryVisitor, g_zeroPoint331c458, TESForm::unk08, TESChildCell::vtable, NiAVObject::unk008, NiAVObject::unk0F4, NiNode::unk128, NiTObjectArray::vtable, bound, visitor, context, quad, geometry, other, time, firstBound, firstVelocity, secondBound, secondVelocity: GUESS(low); g_zeroPoint331c458 is the name most merged units give this global
-// OBJ_LAND::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND::Function2b27e0, TESObjectLAND::kDataLoaded, TESObjectLAND::IsDataLoaded, GeometryVisitor, g_zeroPoint331c458, TESForm::unk18, NiAVObject::unk008, NiAVObject::unk0F4, NiNode::unk128, bound, visitor, context, quad, geometry, other, time, firstBound, firstVelocity, secondBound, secondVelocity: GUESS(low); g_zeroPoint331c458 is the name most merged units give this global
+// OBJ_LAND::flags, sourceFiles, formFlags, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // mesh: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -46,7 +46,8 @@ extern const NiPoint3 g_zeroPoint331c458;
 class NiAVObject
 {
 public:
-    void*        vtable;
+    virtual ~NiAVObject();
+
     std::uint8_t unk008[0xDC];
     // E4
     NiBound      worldBound;
@@ -58,7 +59,8 @@ static_assert(0x110 == sizeof(NiAVObject), "the scene object base");
 // The node's child list.
 struct NiTObjectArray
 {
-    void*         vtable;
+    virtual ~NiTObjectArray();
+
     NiAVObject**  _data;
     std::uint16_t _capacity;
     std::uint16_t _freeIdx;
@@ -82,15 +84,19 @@ class QueuedFile;
 class TESForm
 {
 public:
-    void*        vtable;
-    std::uint8_t unk08[0x18];
+    virtual ~TESForm();
+
+    void*         sourceFiles;  // 08
+    std::uint32_t formFlags;    // 10
+    std::uint32_t formID;       // 14
+    std::uint64_t unk18;        // 18
 };
 static_assert(0x20 == sizeof(TESForm), "the form base");
 
 class TESChildCell
 {
 public:
-    void* vtable;
+    virtual ~TESChildCell();
 };
 
 // The land record's data word.

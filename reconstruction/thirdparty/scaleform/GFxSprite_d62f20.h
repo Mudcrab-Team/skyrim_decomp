@@ -1,33 +1,17 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the layout and the holder follow the merged thirdparty/scaleform/GFxSprite_d62fb0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxSprite, GFxASCharacter, GFxCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxSprite::InvokeInSprite, InvokeInObjectd268e0, SpriteHold, SpriteHold::held, environment, unk10, unkB0, unk110: GUESS(low)
+// GFxSprite: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxASCharacter, GFxCharacter: from GFxCharacter_d32620.h, labelled there
+// GFxSprite::InvokeInSprite, InvokeInObjectd268e0, SpriteHold, SpriteHold::held, environment, unk110: GUESS(low)
 // a_sprite, a_target, a_method, a_result, a_object, a_environment, a_argCount, a_firstArg: GUESS(low)
-// Adapted bodies: none
+// Adapted bodies: SpriteHold's constructor and destructor from the merged thirdparty/scaleform/GFxSprite_d62fb0.h (original there, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GASFnCall_d0c840.h"
-#include "GRefCountNTSImpl.h"
-
-// Anything that a movie clip can hold. Partial view.
-class GFxCharacter : public GRefCountNTSImpl
-{
-public:
-    std::uint64_t unk10[17];  // 10
-};
-static_assert(sizeof(GFxCharacter) == 0x98, "GFxCharacter size");
-
-// A character that scripts can reach. Partial view.
-class GFxASCharacter : public GFxCharacter, public GASObjectInterface
-{
-public:
-    std::uint64_t unkB0[12];  // B0
-};
-static_assert(sizeof(GFxASCharacter) == 0x110, "GFxASCharacter size");
+#include "GFxCharacter_d32620.h"
 
 // Keeps a character alive for the length of a call.
 class SpriteHold

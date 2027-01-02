@@ -33,22 +33,16 @@ int StaticTextSnapshot::GetCharIndexAtPoint_e09640(float x, float y, float maxDi
             foundY = localY;
             break;
         }
-        float closestX;
-        float closestY;
-        {
-            const PointF closest = GetClosestPoint(bounds, local);
-            closestX = closest.x;
-            closestY = closest.y;
-        }
-        const float dx = closestX - localX;
-        const float dy = closestY - localY;
+        const PointF closest = GetClosestPoint(bounds, local);
+        const float dx = closest.x - localX;
+        const float dy = closest.y - localY;
         const float distance = static_cast<float>(sqrt(static_cast<double>(dx * dx + dy * dy)));
         if (distance < maxDistance && distance < bestDistance) {
             found = character;
             bestDistance = distance;
             foundFirstChar = firstChar;
-            foundX = closestX;
-            foundY = closestY;
+            foundX = closest.x;
+            foundY = closest.y;
         }
         firstChar += entries[i].charCount;
     }

@@ -1,7 +1,6 @@
 // Source exposure: mixed (symbol files of sibling builds; sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the sibling cited below; the offsets and types from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x29a9c0 BGSLocation::CheckLocationCleared
 // Adapted bodies: BGSLocation::CheckLocationCleared from momusdigital/f4_decomp@ac7151ed, CC0-1.0

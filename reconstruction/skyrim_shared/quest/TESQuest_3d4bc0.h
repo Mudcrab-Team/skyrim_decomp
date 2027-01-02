@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; the image's run-time type information; sibling symbol map and CrashLogger PDB names through the included headers; the pinned image listing).
 // Code origin: declarations; the bodies follow the units and files named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Adapted bodies: TESQuest::ForEachAliasedRef from BSTHashMap::ForEachImpl of the merged bscore/BSTHashMap_3d5c70.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_8_o2.cpp:1370 (IsRefInOtherAliasFunctor, names only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:1439

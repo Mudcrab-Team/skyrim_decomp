@@ -1,6 +1,7 @@
 // Source exposure: mixed (symbol files of sibling builds; sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the siblings cited below; the offsets and types from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x2c4690 TESObjectCELL::GetScaleBasedOnLocation
 // Adapted bodies: TESObjectCELL::GetScaleBasedOnLocation from momusdigital/f4_decomp@ac7151ed, CC0-1.0; TESObjectCELL::GetRegionList in the header from fo4-private@1b765c70, author-permission
@@ -93,7 +94,9 @@ float TESObjectCELL::GetScaleBasedOnLocation(TESRegionPoint* a_point, std::int32
         regions = regions->GetNext();
     }
 
-    if (scale < 0.0f) { scale = 0.0f; }
+    if (scale < 0.0f) {
+        scale = 0.0f;
+    }
     if (scale > 1.0f) {
         scale = 0.0f;
     }
