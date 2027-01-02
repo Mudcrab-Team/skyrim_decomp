@@ -2646,9 +2646,12 @@ def cmd_next(ctx, args):
             raise Stop(USAGE, f'--class is not a regular expression: {exc}') from None
     symbols = readiness_symbol_map(ctx, data['target_build_id'])
     max_size = 64 if args.max_size is None and class_filter is None else args.max_size
+    queue_doc = ready_queue.read_queue(ctx.repo, data['target_build_id'])
     ready = [c for c in candidates(ctx.repo, data, claimed, max_size, facts, published=True,
-                                   class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols,
-                                   hubs=ready_queue.load_hubs(ctx.repo))
+                                   class_filter=class_filter,
+                                   ready=ready_queue.load_queue(ctx.repo, data['target_build_id'], queue=queue_doc),
+                                   symbol_map=symbols,
+                                   hubs=ready_queue.load_hubs(ctx.repo, data['target_build_id'], queue=queue_doc))
              if c['startable']]
     ready = exclude_source_claims(ctx.repo, ready)
     counts = {'claimable': len(ready), 'without_inventory_entry': sum(not c['in_inventory'] for c in ready),

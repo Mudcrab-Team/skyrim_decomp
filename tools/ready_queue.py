@@ -174,21 +174,27 @@ def read_queue(repo, build_id):
     return {}
 
 
-def load_queue(repo):
+def load_queue(repo, build_id=None, *, queue=None):
     """The published queue's ready entries as {rva int: entry}, or {} when unavailable."""
-    return _keyed(repo, 'entries')
+    return _keyed(repo, 'entries', build_id=build_id, queue=queue)
 
 
-def load_hubs(repo):
+def load_hubs(repo, build_id=None, *, queue=None):
     """The published queue's hubs (not ready) as {rva int: entry}, or {} when unavailable."""
-    return _keyed(repo, 'hubs')
+    return _keyed(repo, 'hubs', build_id=build_id, queue=queue)
 
 
-def _keyed(repo, key):
+def _copy_entry(entry):
+    return {k: list(v) if isinstance(v, list) else v for k, v in entry.items()}
+
+
+def _keyed(repo, key, *, build_id=None, queue=None):
     try:
-        progress = progress_io.load(Path(repo) / 'data/progress.json')
-        queue = read_queue(repo, progress.get('target_build_id'))
-        return {int(e['rva'], 16): e for e in queue.get(key, [])}
+        if queue is None:
+            if build_id is None:
+                build_id = progress_io.load(Path(repo) / 'data/progress.json').get('target_build_id')
+            queue = read_queue(repo, build_id)
+        return {int(e['rva'], 16): _copy_entry(e) for e in queue.get(key, [])}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
 

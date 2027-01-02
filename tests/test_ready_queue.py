@@ -198,6 +198,32 @@ class Feeding(unittest.TestCase):
         rows = contrib.candidates(self.root, self.data, ready=ready)
         self.assertEqual([c['rva'] for c in rows], ['0x3000', '0x2000', '0x1000'])
 
+    def test_standalone_load_rejects_unsupported_progress_row_format(self):
+        self.queue()
+        (self.root / 'data/progress.json').write_text(json.dumps(
+            {'target_build_id': 'b', 'row_format': 4, 'functions': []}))
+        self.assertEqual(ready_queue.load_queue(self.root), {})
+        self.assertEqual(ready_queue.load_hubs(self.root), {})
+
+    def test_queue_replacement_and_entry_mutation_are_isolated(self):
+        self.queue()
+        first = ready_queue.load_queue(self.root)
+        self.assertEqual(set(first), {0x2000})
+        first[0x2000]['blocks'] = 999
+        # Replacing the published queue immediately after a read must be observed on the next load.
+        (self.root / ready_queue.QUEUE_PATH).write_text(json.dumps(
+            {'build_id': 'b', 'entries': [{'rva': '0x1000', 'size': 12, 'blocks': 2, 'unlocks': 1}],
+             'hubs': [{'rva': '0x2000', 'size': 12, 'blocks': 5, 'unlock': 5.0, 'hub_rank': 1, 'missing': ['0x9']}]}))
+        second = ready_queue.load_queue(self.root)
+        self.assertEqual(set(second), {0x1000})
+        self.assertEqual(second[0x1000]['blocks'], 2)
+        # Reusing one snapshot isolates caller mutations from the snapshot and subsequent views.
+        snap = ready_queue.read_queue(self.root, 'b')
+        hubs_a = ready_queue.load_hubs(self.root, 'b', queue=snap)
+        hubs_a[0x2000]['missing'].append('0xdead')
+        hubs_b = ready_queue.load_hubs(self.root, 'b', queue=snap)
+        self.assertEqual(hubs_b[0x2000]['missing'], ['0x9'])
+
 
 if __name__ == '__main__':
     unittest.main()
