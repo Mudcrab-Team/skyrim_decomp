@@ -188,8 +188,7 @@ public:
 class TESFullName : public BaseFormComponent
 {
 public:
-    // Empty but written, as in the merged TESFullName_1908c0.cpp, which has it as a function of its own. A destructor that the compiler
-    // makes would leave out the step back to the plain name part, and the destructor of a cell (0x2b7f10) has that step.
+    // Empty but written: the community class declares it, and the merged TESFullName_1908c0.cpp has it as a function of its own.
     ~TESFullName() override {}  // 00
 
     BSFixedString fullName;  // 08

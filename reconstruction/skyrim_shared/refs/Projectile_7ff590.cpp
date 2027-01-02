@@ -6,7 +6,7 @@
 // 0x7ff590 Projectile::GetCollisionGroup
 // Adapted bodies: Projectile::GetCollisionGroup from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_2_f4.cpp:351
-// Projectile::GetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted body
+// Projectile::GetCollisionGroup: labelled in the included Projectile_7fcab0.h; the name has two sources
 #include "Projectile_7ff590.h"
 
 // The collision group of whoever fired the projectile, so that it passes through them, or a new group.
@@ -19,6 +19,7 @@ std::uint32_t Projectile::GetCollisionGroup() const
         NiAVObject*  root = shooterRef->Get3D2();
         Actor*       actor = shooterRef->AsActor();
         if (actor && !actor->IsOnMount()) {
+            // NOTE: original: takes the shooter as an actor once more instead of using the local, as in the Fallout 4 sibling.
             group = GetSystemGroup(static_cast<Actor*>(shooterRef.get())->GetCollisionFilterInfo());
         } else if (root) {
             const bhkNiCollisionObject* collision = NiAVObject::FindCollisionObjectRecursive(root);

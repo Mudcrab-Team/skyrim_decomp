@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; sibling sources; the pinned image listing).
 // Code origin: adapted from the cited sibling; the members, offsets and types from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2b7f10 TESObjectCELL::~TESObjectCELL
 // Adapted bodies: TESObjectCELL::~TESObjectCELL (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -41,7 +41,9 @@ TESObjectCELL::~TESObjectCELL()
         worldSpace->ReleaseCell(this);
     }
     FreeLoadedData();
-    g_cell31def38 = this == g_cell31def38 ? nullptr : g_cell31def38;
+    if (this == g_cell31def38) {
+        g_cell31def38 = nullptr;
+    }
     if (g_waterSystem21a05e8->lastWaterCell == this) {
         g_waterSystem21a05e8->lastWaterCell = nullptr;
     }

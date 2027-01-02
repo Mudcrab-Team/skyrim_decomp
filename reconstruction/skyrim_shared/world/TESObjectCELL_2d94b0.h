@@ -91,7 +91,9 @@
 // ClearGrassHandles, TESObjectCELL::ClearReferences: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveNonPersistentCellData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); by its place in the sibling's body of ClearData
 // ExtraDataList::GetRegionList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's destructor of the cell
-// ArrayCount, TESObjectCELL::IsTemporary: GUESS(low)
+// TESObjectCELL::IsTemporary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only. The Fallout 4 sibling's destructor of the cell tests the same flag by its number
+// TESObjectCELL::kTemporaryBit: GUESS(low); the place of the flag that CommonLibSSE-NG calls kTemporary
+// ArrayCount: GUESS(low)
 #pragma once
 
 #include <cstddef>

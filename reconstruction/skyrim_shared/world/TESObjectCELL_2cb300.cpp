@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; symbol names of sibling builds; a sibling source; merged units named in the header; the pinned image listing; the sources of the included headers).
+// Source exposure: mixed (community declarations, those of the GPL-3.0 CommonLibSSE fork through the header; symbol names of sibling builds; a sibling source; merged units named in the header; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2cb300 TESObjectCELL::UpdateGrassFade
 // Adapted bodies: none of its own; BSTArray::AddN in the header

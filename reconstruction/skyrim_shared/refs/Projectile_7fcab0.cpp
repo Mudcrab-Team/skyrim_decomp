@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/projectile_o2_variant_od_oy_noo2_variant.cpp:952
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fcf230.cpp:185
 // found: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Projectile::TestProjectileInTriggerZone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted body
+// Projectile::TestProjectileInTriggerZone: labelled in the header; the name has two sources
 #include "Projectile_7fcab0.h"
 
 // Whether a projectile with a muzzle flash starts inside a trigger, a projectile zone or a gas trap.
@@ -24,6 +24,7 @@ bool Projectile::TestProjectileInTriggerZone()
 
         ObjectWorldLock      lock(*world, WorldLockMode::kRead);
         const hkpWorld*      havokWorld = world->GetWorld1();
+        // NOTE: original: without a Havok world this stays null and is asked below all the same, as in the New Vegas sibling.
         const hkpBroadPhase* broadPhase = havokWorld ? havokWorld->GetBroadPhase() : nullptr;
 
         const NiPoint3 halfExtent = g_unitPoint20ced78;

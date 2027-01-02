@@ -2,7 +2,7 @@
 // Code origin: declarations as labelled below; the inline bodies follow the merged units and the sibling files named below, the rest comes from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GetCollidable, GetCollisionFilter and ObjectWorldLock, from bhkRigidBody and WorldLock in the merged bshavok/bhkRigidBody.h (MIT); BSPointerHandleManagerInterface::GetSmartPointer and BSPointerHandleSmartPointer, from the merged skyrim_shared/refs/BSPointerHandleLookup.h (MIT); bhkCollisionFilter::GetNewSystemGroup, from the merged skyrim_shared/refs/ConeProjectile_7e2920.h (GPL-3.0-or-later and MIT); BGSProjectile::HasMuzzleFlash and ToHavok, from hasTriggerFlag and physicsPoint in the first sibling file below (CC0-1.0); TESObjectREFR::AsActor, from the test in GetCollisionGroup in the second (CC0-1.0)
+// Adapted bodies: GetCollidable, GetCollisionFilter and ObjectWorldLock, from bhkRigidBody and WorldLock in the merged bshavok/bhkRigidBody.h (MIT); hkInplaceArray::~hkInplaceArray, from hkHeapArray::ClearAndDeallocate in the merged bshavok/hkArrayOps.h (MIT); BSPointerHandleManagerInterface::GetSmartPointer and BSPointerHandleSmartPointer, from the merged skyrim_shared/refs/BSPointerHandleLookup.h (MIT); bhkCollisionFilter::GetNewSystemGroup, from the merged skyrim_shared/refs/ConeProjectile_7e2920.h (GPL-3.0-or-later and MIT); BGSProjectile::HasMuzzleFlash and ToHavok, from hasTriggerFlag and physicsPoint in the first sibling file below (CC0-1.0); TESObjectREFR::AsActor, from the test in GetCollisionGroup in the second (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fcf230.cpp:156
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_2_f4.cpp:351
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/bhkCollisionFilter.h:23 resembles bhkCollisionFilter::GetNewSystemGroup (found by the origin check; nothing was adapted from it; MIT)
@@ -12,7 +12,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_2_f4.cpp:271 resembles bhkCollisionFilter::GetNewSystemGroup (the file was open for Projectile::GetCollisionGroup; the body here comes from the merged header; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; nothing was adapted from it; CC0-1.0)
-// bhkRigidBody, bhkWorldObject, bhkWorld, ahkpWorld, CFilter, hkArray, hkAabb, hkContainerHeapAllocator, hkpTypedBroadPhaseHandlePair_b7b5d0, hkpPhantom_b7b5d0, kPhantomOwner, OBJ_REFR, NiPoint3, TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: from the included headers, labelled there
+// bhkRigidBody, bhkWorldObject, bhkWorld, ahkpWorld, CFilter, hkArray, kDontDeallocate, hkArrayUtil, kCapacityMask, hkAabb, hkContainerHeapAllocator, hkpTypedBroadPhaseHandlePair_b7b5d0, hkpPhantom_b7b5d0, kPhantomOwner, OBJ_REFR, NiPoint3, TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: from the included headers, labelled there
 // TESObjectREFR, parentCell, loadedData, Get3D2, ObjectRefHandle, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a view beside skyrim_shared/refs/TESObjectREFR_194880.h, whose counted objects cannot stand beside those of bshavok/bhkRigidBody.h
 // hkpBroadPhase, hkpWorld, broadPhase, QuerySingleAabb, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSPointerHandleManagerInterface, GetSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,7 +23,7 @@
 // TESObjectCELL, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BGSProjectile, BGSProjectileData, data, muzzleFlashModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a view beside skyrim_shared/refs/Projectile_7e1e60.h, which does not declare these members
-// Projectile::TestProjectileInTriggerZone, Projectile::GetCollisionGroup: SYMBOLS(fo4-pdb); the 2013 map has both names too
+// Projectile::TestProjectileInTriggerZone, Projectile::GetCollisionGroup: SYMBOLS(fo4-pdb) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); both sources have both names, and so has the 2013 map
 // bhkWorldObject::GetCollidable, bhkWorldObject::GetCollisionFilter, GetShooter, hkInplaceArray: SYMBOLS(tesv-2013-map); the first two are free functions here
 // GetSystemGroup: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); a member of CFilter there; the name only, as in skyrim_shared/refs/ConeProjectile_7e2920.h
 // AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -31,7 +31,7 @@
 // ToHavok, kHavokScale, kFirstFreeGroup, g_collisionFilter21a3e00: GUESS(low); as in skyrim_shared/refs/ConeProjectile_7e2920.h
 // HandleEntry, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); as in skyrim_shared/refs/BSPointerHandleLookup.h
 // kMuzzleFlashBit: GUESS(low); the place of the flag that CommonLibSSE-NG calls kMuzzleFlash
-// IsTriggerLayer, HasMuzzleFlash, flagsAndType, ObjectWorldLock, GetHavokObject, GetBaseProjectile, ObjectRefPointer, GetPhantomOwner, GetBroadPhase, g_unitPoint20ced78, kNotOwned, Slot*, unk*: GUESS(low)
+// IsTriggerLayer, HasMuzzleFlash, flagsAndType, ObjectWorldLock, GetHavokObject, GetBaseProjectile, ObjectRefPointer, GetPhantomOwner, GetBroadPhase, g_unitPoint20ced78, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,6 +39,7 @@
 
 #include "bscore/BSTEventSink.h"
 #include "bshavok/bhkRigidBody.h"
+#include "bshavok/hkArrayUtil.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 #include "skyrim_shared/forms/TESBoundObject_262530.h"
 #include "skyrim_shared/refs/BSHandleRefObject.h"
@@ -88,27 +89,22 @@ inline void ToHavok(__m128& a_out, const NiPoint3& a_point)
     a_out.m128_f32[3] = 0.0f;
 }
 
-// A Havok array that starts in its own storage and only frees what it allocated later.
+// A Havok array that starts in its own storage and only frees what it allocated later. It is released like hkHeapArray in
+// bshavok/hkArrayOps.h, which starts without any storage.
 template <class T, std::int32_t N>
 struct hkInplaceArray : hkArray<T>
 {
-    static constexpr std::int32_t kNotOwned = static_cast<std::int32_t>(0x80000000);
-
-    hkInplaceArray()
-    {
-        this->_data = storage;
-        this->_size = 0;
-        this->_capacityAndFlags = N | kNotOwned;
-    }
+    hkInplaceArray() : hkArray<T>(storage, 0, N | hkArray<T>::kDontDeallocate) {}
 
     ~hkInplaceArray()
     {
         this->_size = 0;
         if (this->_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::getAllocator().BufFree(this->_data, (this->_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            hkContainerHeapAllocator::getAllocator().BufFree(
+                this->_data, (this->_capacityAndFlags & hkArrayUtil::kCapacityMask) * static_cast<std::int32_t>(sizeof(T)));
         }
         this->_data = nullptr;
-        this->_capacityAndFlags = kNotOwned;
+        this->_capacityAndFlags = hkArray<T>::kDontDeallocate;
     }
 
     T storage[N];  // 10
@@ -148,7 +144,8 @@ public:
 static_assert(offsetof(hkpWorld, broadPhase) == 0x88, "hkpWorld::broadPhase offset");
 
 // Holds the lock of the world an object is in for the length of a scope; without a world nothing is locked.
-// It gives the lock back like WorldLock in bshavok/bhkRigidBody.h, which can only be built from the world itself.
+// It is built from the object and asks for the world itself: 0x7fcab0 has the mode in the lock before it asks the object for its world.
+// WorldLock in bshavok/bhkRigidBody.h is given the world, which would have to be asked for first. Both give the lock back alike.
 class ObjectWorldLock
 {
 public:
