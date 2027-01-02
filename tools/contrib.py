@@ -499,13 +499,26 @@ def area_for(cls, repo=None):
     return unit_paths.unit_dir(cls, repo or Path(__file__).resolve().parent.parent)
 
 
-def unit_index(repo):
+def _unit_rel_path(rel_dir, name, path_cls):
+    return path_cls(name) if rel_dir == '.' else path_cls(rel_dir, name)
+
+
+def unit_index(repo, *, _path_cls=Path):
     """{class: area} for every existing reconstruction/<area>/<class>.cpp, one directory walk.
     The first path in sorted order wins, as a per-class search would pick it."""
     base = Path(repo) / 'reconstruction'
+    if not base.is_dir():
+        return {}
     found = {}
-    for path in sorted(base.rglob('*.cpp')):
-        found.setdefault(path.stem, path.parent.relative_to(base).as_posix())
+    for dirpath, _dirs, files in os.walk(base):
+        rel_dir = Path(dirpath).relative_to(base).as_posix()
+        for name in files:
+            if not name.endswith('.cpp'):
+                continue
+            stem = name[:-4]
+            prev = found.get(stem)
+            if prev is None or _unit_rel_path(rel_dir, name, _path_cls) < _unit_rel_path(prev, name, _path_cls):
+                found[stem] = rel_dir
     return found
 
 
