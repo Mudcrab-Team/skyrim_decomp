@@ -27,6 +27,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* a_ref,
         return false;
     }
 
+    // Held until the end, so that the reference stays alive while the calls below ask it and its base object.
     ObjectRefHandle    handle = a_ref->CreateRefHandle();
     const ObjectRefPtr ref(handle);
     if (a_ref->IsDeleted() || a_ref->IsTemporary() || a_ref->IsDisabled() || (actor->IsChild() && !actor->CanChildUseObject(a_ref))) {

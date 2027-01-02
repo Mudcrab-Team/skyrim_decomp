@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2.cpp:97
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// GetSegmentCount, GetPoints, GetGraphName, SetEndPoints, FindSetting, GetINISetting, a_controls, a_graph, a_points, a_segmentCount, a_node, a_name: GUESS(low)
+// GetSegmentCount, GetPoints, GetGraphName, SetEndPoints, IsEmpty, FindSetting, GetINISetting, a_controls, a_graph, a_points, a_segmentCount, a_node, a_list, a_name: GUESS(low)
 // ResetControlGraph: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // 0x7afd10 PlayerControls::LoadControlGraph
-// Adapted bodies: LoadControlGraph from the sibling function of that name at the line cited above (CC0-1.0); ResetControlGraph from ControlCurve::Reset in the merged PlayerControls_7ae190.h (CC0-1.0)
+// Adapted bodies: LoadControlGraph from the sibling function of that name at the line cited above (CC0-1.0); ResetControlGraph from ControlCurve::Reset in the merged PlayerControls_7ae190.h (CC0-1.0); the loop of FindSetting from the merged bsmain/INISettingCollection_36d8e0.cpp (MIT)
 #include "PlayerControls_7afd10.h"
 
 #include <cfloat>
@@ -55,22 +55,21 @@ namespace
         SetEndPoints(points, segmentCount);
     }
 
-    // Looks a setting up from one place of a list to its end; null when it is not there.
-    inline Setting* FindSetting(SettingNode* a_node, const char* a_name)
+    // A list without settings is one node with nothing in it.
+    inline bool IsEmpty(const SettingNode& a_node)
     {
-        if (!a_node) {
-            return nullptr;
-        }
-        do {
-            if (!a_node->next && !a_node->item) {
-                return nullptr;
-            }
-            Setting* const setting = a_node->item;
+        return !a_node.next && !a_node.item;
+    }
+
+    // Looks a setting up by its name without regard to case; null when it is not in the list.
+    inline Setting* FindSetting(SettingNode* a_list, const char* a_name)
+    {
+        for (SettingNode* node = a_list; node && !IsEmpty(*node); node = node->next) {
+            Setting* const setting = node->item;
             if (_stricmp(setting->name, a_name) == 0) {
                 return setting;
             }
-            a_node = a_node->next;
-        } while (a_node);
+        }
         return nullptr;
     }
 

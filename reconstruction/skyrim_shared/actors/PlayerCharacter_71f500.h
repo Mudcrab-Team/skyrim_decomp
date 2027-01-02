@@ -2,36 +2,29 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, Actor: EXE_RTTI
-// FixedStrings, FixedStrings::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the two names it declares have no name there
+// FixedStrings, FixedStrings::GetSingleton, iLeftHandType, iRightHandType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // RequestAnimation7d9dc0: GUESS(low); as in the merged unmapped/support/FreeFunction_7d9dc0.h, whose list of a graph's entries is the array of variables here
 // g_actor31df300: GUESS(low); as merged units name it
-// PlayerCharacter::Function71f500, GraphVariableName, GraphVariable, AnimationRequester, name, value, leftHand, rightHand, callback, unk000, a_name, a_value, a_action, a_variables, a_flags, a_context, a_callback, a_queued, a_alternate, a_left, a_right, a_requester, kActionAlternate, kActionNormal: GUESS(low)
-// BSFixedString, ScrapArray553620: from the included headers, labelled there
+// PlayerCharacter::Function71f500, GraphVariable, AnimationRequester, name, value, callback, unk000, a_name, a_value, a_action, a_variables, a_flags, a_context, a_callback, a_queued, a_alternate, a_left, a_right, a_requester, kActionAlternate, kActionNormal: GUESS(low)
+// BSFixedString, BSFixedStringCS, ScrapArray553620: from the included headers, labelled there
 // a_actor, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
+#include "bscore/BSFixedStringCS_14dd760.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h"
 
 class Actor;
-
-// The name of a variable of an animation graph.
-class GraphVariableName : public BSFixedString
-{
-public:
-    GraphVariableName(const BSFixedString& a_name) : BSFixedString(a_name) {}
-};
 
 // A whole number that a graph variable is to have.
 struct GraphVariable
 {
     GraphVariable(const BSFixedString& a_name, std::int32_t a_value) : name(a_name), value(a_value) {}
 
-    GraphVariableName name;   // 00
-    std::int32_t      value;  // 08
+    BSFixedStringCS name;   // 00
+    std::int32_t    value;  // 08
 };
 static_assert(sizeof(GraphVariable) == 0x10, "GraphVariable size");
 
@@ -42,10 +35,10 @@ public:
     static FixedStrings* GetSingleton();  // callee at 0x1544f0
 
     std::uint8_t  unk000[0x388];  // 000
-    BSFixedString leftHand;       // 388
-    BSFixedString rightHand;      // 390
+    BSFixedString iLeftHandType;   // 388
+    BSFixedString iRightHandType;  // 390
 };
-static_assert(offsetof(FixedStrings, leftHand) == 0x388, "FixedStrings::leftHand offset");
+static_assert(offsetof(FixedStrings, iLeftHandType) == 0x388, "FixedStrings::iLeftHandType offset");
 
 // What the request is made for; the address of one member goes along as the callback. Partial view.
 class AnimationRequester

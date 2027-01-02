@@ -70,13 +70,11 @@ bool BSScaleformManager::IsValidName(const char* a_name) const
         // No UTF-8, so the name is taken byte by byte.
         bool              valid = length != 0;
         const char* const allowed = validNameChars.c_str();
-        if (length != 0) {
-            for (; valid && *a_name; ++a_name) {
-                valid = false;
-                for (std::uint32_t i = 0; !valid && i < validNameChars.size(); i++) {
-                    if (*a_name == allowed[i]) {
-                        valid = true;
-                    }
+        for (; valid && *a_name; ++a_name) {
+            valid = false;
+            for (std::uint32_t i = 0; !valid && i < validNameChars.size(); i++) {
+                if (*a_name == allowed[i]) {
+                    valid = true;
                 }
             }
         }
@@ -88,22 +86,20 @@ bool BSScaleformManager::IsValidName(const char* a_name) const
     std::uint32_t character = DecodeUtf8_1171ed0(&cursor);
     const bool    isLanguageA = _stricmp(g_lang_1171ed0, g_langA_1171ed0) == 0;
     const bool    isLanguageB = _stricmp(g_lang_1171ed0, g_langB_1171ed0) == 0;
-    if (length != 0) {
-        while (valid && character != 0) {
-            valid = HasValidChar(character);
-            if (!valid) {
-                if (isLanguageA) {
-                    if (IsInRanges(character, g_rangesA_1171ed0, 4)) {
-                        valid = true;
-                    }
-                } else if (isLanguageB) {
-                    if (IsInRanges(character, g_rangesB_1171ed0, 9)) {
-                        valid = true;
-                    }
+    while (valid && character != 0) {
+        valid = HasValidChar(character);
+        if (!valid) {
+            if (isLanguageA) {
+                if (IsInRanges(character, g_rangesA_1171ed0, 4)) {
+                    valid = true;
+                }
+            } else if (isLanguageB) {
+                if (IsInRanges(character, g_rangesB_1171ed0, 9)) {
+                    valid = true;
                 }
             }
-            character = DecodeUtf8_1171ed0(&cursor);
         }
+        character = DecodeUtf8_1171ed0(&cursor);
     }
     return valid;
 }

@@ -15,6 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:474
 // kExploreTravel: CRASHLOGGER_PDB(59818@2026.10.24)
 // kTravel, kPackageFlag1, CreatePackage, SetPackType, GetFavorActor, ShowNotification991a30: GUESS(low); the names merged units give these callees
+// BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_2ff700.h, which leaves out the questions asked here
 // BSSimpleList, BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::Function749750, Function760600, Function69fa40, Function2ff6d0, Function6f6470, Function7206c0, SetOwner, a_flag: GUESS(low)
 // g_player3230778, g_equipMgr31a42f8: GUESS(low); as in the merged units that read them
@@ -27,6 +28,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/BSTEventSink.h"
 #include "bsmain/Setting_116fda0.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
@@ -38,12 +40,14 @@
 #include "skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class BGSEquipSlot;
+class BSExtraData;
 class BSTransformDeltaEvent;
 class TESObjectCELL;
 class TESPackage;
 class bhkCharacterMoveFinishEvent;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
+struct PresenceBitfield;
 
 template <class T>
 class BSSimpleList
@@ -53,7 +57,18 @@ public:
     BSSimpleList<T>* next;  // 08
 };
 
-// What an object has beyond its fixed members.
+// The extra data of one object and the kinds it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
+// What an object has beyond its fixed members, with its lock.
 class ExtraDataList
 {
 public:
@@ -61,7 +76,8 @@ public:
     bool            GetCanNotWear() const;            // callee at 0x1647c0
     ObjectRefHandle GetOpenCloseActivateRef() const;  // callee at 0x169130
 
-    std::uint64_t unk00[4];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 

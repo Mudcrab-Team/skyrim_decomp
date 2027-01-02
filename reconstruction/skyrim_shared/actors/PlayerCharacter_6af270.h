@@ -15,7 +15,7 @@
 // duration, tweenStart, tweenEnd: GUESS(low); as in the merged unmapped/support/FreeFunction_799110.h
 // Function3b98d0, a_clips, a_graph: GUESS(low); the merged Character_3b98d0.h names the callee, and hands a_graph on to 0x547910
 // Function1218c40, parameters, times, a_location, a_orientation, a_start, a_end, a_duration: GUESS(low); as in the merged unmapped/support/FreeFunction_1218c40.h
-// IdleIdentity, idle: GUESS(low); the sibling has idleName and idleFormID as direct members, here they start out through a constructor of their own
+// IdleName: GUESS(low); as in the merged skyrim/ai/movement/MovementMessagePlayIdle_121a590.h and MovementControllerNPC_795350.h, the second of which has it at this place of the same structure
 // MovementInterfaceKey, QueryInterface, Slot01, Slot02: GUESS(low); as in the merged skyrim/ai/movement/MovementControllerNPC_8d9000.h
 // QEmptyString: SYMBOLS(tesv-2013-map); the shared empty string of BSFixedString
 // g_movementInterfaceKey3350a38, g_actor31df300, controller, a_actor, a_name, a_movement, a_correction, a_key, unk00, unk54, eCorrectionType: GUESS(low); globals named as merged units name theirs
@@ -88,19 +88,18 @@ struct IdleMovementData
 };
 static_assert(sizeof(IdleMovementData) == 0x58, "IdleMovementData size");
 
-// The idle that was picked, by name and by form; without a name until one is set.
-struct IdleIdentity
+// A name that starts as the empty name.
+class IdleName : public BSFixedString
 {
-    IdleIdentity() : idleName(QEmptyString()) {}
-
-    BSFixedString idleName;    // 00
-    std::uint32_t idleFormID;  // 08
+public:
+    IdleName() : BSFixedString(QEmptyString()) {}
 };
 
-// That movement together with the idle it belongs to.
+// The movement that an idle brings, and which idle it is.
 struct IdleResultMovementData : public IdleMovementData
 {
-    IdleIdentity idle;  // 58
+    IdleName      idleName;    // 58
+    std::uint32_t idleFormID;  // 60
 };
 static_assert(sizeof(IdleResultMovementData) == 0x68, "IdleResultMovementData size");
 

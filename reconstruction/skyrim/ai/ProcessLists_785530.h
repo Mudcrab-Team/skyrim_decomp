@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the executable's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: declarations follow the community classes and the cited sibling; offsets come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: fo4-private@1b765c70 src/Game/AI/ProcessLists.cpp:1015
 // Adapted bodies: FindTempEffectFunctor and the two walks it is used for follow the cited sibling.
 // ProcessLists, BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the merged skyrim/ai/ProcessLists_219e570.h has the whole classes

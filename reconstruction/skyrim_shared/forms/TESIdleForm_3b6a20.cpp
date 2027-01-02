@@ -34,6 +34,7 @@ TESIdleForm::~TESIdleForm()
     if (childIdles) {
         const std::uint32_t childCount = childIdles->used;
         if (childCount) {
+            // There is a first child, so the count is not looked at again before it.
             std::uint32_t i = 0;
             do {
                 TESIdleForm* child = GetChild(i);

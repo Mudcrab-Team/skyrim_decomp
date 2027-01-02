@@ -39,7 +39,7 @@ public:
     void StopBatchingRemovals(bool a_flag);       // callee at 0x104e030
 };
 
-// The physics world of the exterior cells.
+// Where the physics world of the exterior cells is kept; data at 0x21a0598, as in the merged skyrim_shared/world/TESObjectCELL.h.
 extern bhkWorld** gExteriorbhkWorld;
 
 class TESWorldSpace

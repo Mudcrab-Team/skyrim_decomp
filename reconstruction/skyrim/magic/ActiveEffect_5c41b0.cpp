@@ -1,6 +1,6 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; names of another Fallout 4 sibling; the pinned image listing).
 // Code origin: adapted from the cited sibling body to the members and calls of the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_7_f4.cpp:383
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5c41b0 CloakEffect::FindTargets

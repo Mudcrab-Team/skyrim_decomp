@@ -31,7 +31,7 @@ public:
     void Update() override;  // 08, compared: 0x80b950
 
     void UpdateAimSolution(Actor* a_target);  // callee at 0x80c980
-    // A member of the base, which the included view of it leaves out.
+    // By its name a member of the base; declared here because the included view of the base leaves it out.
     bool IsAimReady();                        // callee at 0x80a310
 
     bool TestFlag(FLAGS a_flag) const { return ((flags >> a_flag) & 1) != 0; }

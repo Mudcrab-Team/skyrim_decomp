@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x80c820 CombatProjectileAimController::FinishLoadGame
 // Adapted bodies: none
-// CombatProjectileAimController::FinishLoadGame: GUESS(low)
 #include "CombatProjectileAimController_80c820.h"
 
 // Finds the node the projectile leaves from again, by the name that was saved. Everything needed was read before, so the buffer is not used.

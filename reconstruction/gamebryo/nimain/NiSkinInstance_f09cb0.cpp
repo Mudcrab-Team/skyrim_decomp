@@ -32,6 +32,7 @@ void NiSkinInstance::UpdateModelBound(NiBound& a_bound) const
     NiTransform worldToRootParent;
     rootParent->world.Invert(worldToRootParent);
 
+    // Made first and filled afterwards, as in the cited sibling body.
     NiTransform worldToSkin;
     worldToSkin = skinData->rootParentToSkin * worldToRootParent;
     a_bound.Update(a_bound, worldToSkin);

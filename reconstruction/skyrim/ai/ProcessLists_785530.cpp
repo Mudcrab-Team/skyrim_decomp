@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the executable's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the sibling body cited below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: fo4-private@1b765c70 src/Game/AI/ProcessLists.cpp:1015
 // effect, functor, guard: GUESS(low)

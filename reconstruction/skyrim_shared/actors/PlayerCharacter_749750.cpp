@@ -14,6 +14,7 @@ bool PlayerCharacter::Function749750(TESObjectREFR* a_marker)
     bool result = false;
     if (!aiControlledToPos) {
         if (a_marker && a_marker->Function2ff6d0(true)) {
+            // NOTE: original does not use the result of this call.
             g_player3230778->IsPathingComplete();
             boolBits &= ~kEvpBuffered;
             aiControlledToPos = true;

@@ -6,7 +6,7 @@
 // Adapted bodies: PlayerCharacter::GetActiveGraphEventSource, from the cited sibling (CC0-1.0); the image calls the second half of it out of line.
 // PlayerCharacter, hkbCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // BSAnimationGraphManager, BShkbAnimationGraph: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSTEventSource, AddEventSink, RemoveEventSink, a_sink, a_event, a_eventSource, ProcessEvent, graphs, updateLock, dependentManagerLock, activeGraph, characterInstance, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource, AddEventSink, RemoveEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying, behaviorGraph, a_sink, a_event, a_eventSource, ProcessEvent, graphs, updateLock, dependentManagerLock, activeGraph, characterInstance, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::SwitchBehaviorGraph, GetActiveGraphEventSource, VisithkbGraphFunctor, SetActiveGraph: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorMediator: STANDIN EXE_RTTI
 // GetGraph, a_index, kMemoryContext3A: GUESS(low); as in the merged headers havok/BSAnimationGraphManager_bc0d60.h and gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
@@ -21,6 +21,8 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
 
+class hkbBehaviorGraph;
+
 // Tells its sinks about events.
 template <class Event>
 class BSTEventSource
@@ -29,16 +31,40 @@ public:
     void AddEventSink(BSTEventSink<Event>* a_sink);     // callee at 0x6c1c70 for movement deltas and 0x2fe580 for animation events
     void RemoveEventSink(BSTEventSink<Event>* a_sink);  // callee at 0x6c3a50 for movement deltas and 0x6c2dd0 for animation events
 
-    std::uint64_t unk00[11];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
 static_assert(sizeof(BSTEventSource<BSAnimationGraphEvent>) == 0x58, "BSTEventSource size");
 
+// The Havok side of one animated character; the members are those of gamebryo/nianimation/BShkbAnimationGraph_bc9aa0.h.
 class hkbCharacter
 {
 public:
     void CopyPoseTo(hkbCharacter& a_to) const;  // callee at 0xbdf5f0; guess: gives the other character the place this one stands at
 
-    std::uint64_t unk00[20];  // 00
+    std::uint64_t     unk00;          // 00
+    std::uint64_t     unk08;          // 08
+    std::uint64_t     unk10;          // 10
+    std::uint64_t     unk18;          // 18
+    std::uint64_t     unk20;          // 20
+    std::uint64_t     unk28;          // 28
+    std::uint64_t     unk30;          // 30
+    std::uint64_t     unk38;          // 38
+    std::uint64_t     unk40;          // 40
+    std::uint64_t     unk48;          // 48
+    std::uint64_t     unk50;          // 50
+    hkbBehaviorGraph* behaviorGraph;  // 58
+    std::uint64_t     unk60;          // 60
+    std::uint64_t     unk68;          // 68
+    std::uint64_t     unk70;          // 70
+    std::uint64_t     unk78;          // 78
+    std::uint64_t     unk80;          // 80
+    std::uint64_t     unk88;          // 88
+    std::uint64_t     unk90;          // 90
+    std::uint64_t     unk98;          // 98
 };
 static_assert(sizeof(hkbCharacter) == 0xA0, "hkbCharacter size");
 
@@ -74,7 +100,8 @@ public:
     BSTSmartPointer<BShkbAnimationGraph>& GetGraph(std::uint32_t a_index) { return graphs.data()[a_index]; }
 
     // Remembers the active graph when nothing is remembered yet; otherwise hands the pose of the remembered graph to the active one.
-    // noinline: own body at 0x766cf0; the image calls it out of line twice
+    // The body has the calls, the tests and the size of that function, but is not recorded as equal to it.
+    // noinline: own body at 0x766cf0; the image calls it out of line twice from 0x75e770, compiled with the body in view
     __declspec(noinline) void CarryOverActiveGraph(BSTSmartPointer<BShkbAnimationGraph>& a_previous)
     {
         AutoMemContext  context(kMemoryContext3A);

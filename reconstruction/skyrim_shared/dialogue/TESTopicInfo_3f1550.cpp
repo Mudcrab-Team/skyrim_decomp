@@ -75,7 +75,8 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             LoadObjectBound(a_mod);
             break;
         case kQSTI:
-            // NOTE: original: the ID of the quest is read and not used; guess: the topic has named the quest since a later form of the file.
+            // NOTE: original reads the ID of the quest, which moves the file on, and adapts it like the other IDs, but never uses it. Guess: the
+            // quest comes from the topic since a later form of the file.
             a_mod->ReadData(&questID, sizeof(questID));
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(questID);

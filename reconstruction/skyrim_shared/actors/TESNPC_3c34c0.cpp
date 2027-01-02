@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3c34c0 TESNPC::Function3c34c0
-// Adapted bodies: none
+// Adapted bodies: none here; in the header TESNPC::Function3bfd30, from the merged skyrim_shared/actors/TESNPC_3bfd30.cpp (MIT)
 #include "TESNPC_3c34c0.h"
 
 // Sets up the object that stands for a head part in the character's head, a face with the character's own tint texture.

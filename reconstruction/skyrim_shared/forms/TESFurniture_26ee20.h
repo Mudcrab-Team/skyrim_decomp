@@ -1,7 +1,6 @@
-// Source exposure: mixed (community declarations; sibling sources and permitted sibling game code; the pinned image listing).
+// Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; the pinned image listing).
 // Code origin: the record layout is that of the merged skyrim_shared/forms/TESFurniture_26ea40.h; the two function bodies are adapted from the Fallout 4 sibling cited below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_5_o2.cpp:606
 // TESFurniture, EntryPointData, EntryPointData::entryPoint, EntryPointData::keyword, entryPointDataArray, BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the furniture
 // EntryPointData::disabledEntryPoints: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one word here, two halves there

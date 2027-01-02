@@ -8,22 +8,23 @@
 #include "Character_6a88b0.h"
 
 // Stops at the first actor in the same place that should be attacked, or that is not known well enough yet.
-// noinline: own body at 0x477590; the image calls it out of line from the loop in Actor::OnNewPath
+// The body has the calls, the tests and the size of that function, but is not recorded as equal to it.
+// noinline: own body at 0x477590; the image calls it out of line from the loop in Actor::OnNewPath, compiled with the body in view, and from 0x476fd0
 __declspec(noinline) inline BSContainer::ForEachResult LockUtils::FindActorToWarn::operator()(std::uint32_t, const NiPointer<ActorKnowledge>& a_knowledge)
 {
     BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
 
-    NiPointer<Actor> target;
-    ActorHandles::GetSmartPointer(ActorHandle(a_knowledge->target), target);
+    const ActorHandle handle(a_knowledge->target);
+    const ActorRefPtr target(handle);
     if (target && target != pActor) {
         TESObjectCELL* const cell = pActor->parentCell;
         if (cell && !target->IsDead(false) && target->GetLifeState() != ACTOR_LIFE_STATE::kDying && !target->IsKnockedDown() &&
-            (target->boolBits & Actor::kParalyzed) == 0 && target->GetLifeState() != ACTOR_LIFE_STATE::kUnconscious &&
+            !target->IsParalyzed() && target->GetLifeState() != ACTOR_LIFE_STATE::kUnconscious &&
             target->parentCell == cell && !cell->IsOwner(target)) {
             const DetectionState* const detection = a_knowledge->Function7c3eb0(3);
             if (detection) {
                 if (detection->level > 0 || detection->unk15 || (target == g_actor31df300 && g_player3230778->IsSleepingorResting()) ||
-                    g_clock324430c - detection->lastSeenTime < g_doorsSeenRecently20a02a8.GetFloat()) {
+                    !(g_clock324430c - detection->lastSeenTime >= g_doorsSeenRecently20a02a8.GetFloat())) {
                     if (pActor->GetShouldAttackActor(target, 1)) {
                         pActorToWarn = target;
                         result = BSContainer::ForEachResult::kStop;

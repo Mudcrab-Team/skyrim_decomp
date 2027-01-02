@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:43 (BSScrapArray::Find)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:63 (BSScrapArray::AddUnique)
 // TES::FinishLoadGame, TES::GetCurrentCell, TESObjectCELL::UpdateSounds, TESObjectREFR_Events, TESObjectREFR_Events::TESObjectREFR_Events, ::~TESObjectREFR_Events, ::QInstance, ::SendObjectLoaded, ::SendCellFullyLoaded: SYMBOLS(tesv-2013-map)
-// TESForm, TESForm::formID, TESForm::formType, BSTEventSink, IAnimationGraphManagerHolder, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, Actor, TESObjectCELL, TESObjectCELL::cellState, BSTEventSource, BSTEventSource::SendEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with the functions and members used here; the merged full view of the reference brings a handle class without the lookup body that this function needs
+// TESForm, TESForm::formID, TESForm::formType, BSTEventSink, IAnimationGraphManagerHolder, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, Actor, TESObjectCELL, TESObjectCELL::cellState, BSTEventSource, BSTEventSource::SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with the functions and members used here; the merged full view of the reference brings a handle class without the lookup body that this function needs
 // TES, TES::gridCells, TES::interiorCell, TES::interiorBuffer, TES::exteriorBuffer, GridCellArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no merged view has both the cell buffers and the loaded area
 // TES::currentGridX, TES::currentGridY, Actor::currentProcess, TES::GetLoadedCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::spLoadedAreaBound, LoadedAreaBound, LoadedAreaBound::Clear, AIProcess: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -22,6 +22,7 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
+#include "bscore/BSSpinLock.h"
 #include "bsmain/Setting_116fda0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
@@ -279,15 +280,21 @@ struct TESCellFullyLoadedEvent
     TESObjectCELL* cell;  // 0
 };
 
-// Hands an event to those who listen for it. Partial view: its lists and its lock are left out.
+// Hands an event to those who listen for it. The members are those of bscore/BSTEventSource_9718d0.h, whose array header
+// cannot stand beside the one used here.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x1b50a0 for TESObjectLoadedEvent, at 0x1b4e50 for TESCellFullyLoadedEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
+static_assert(sizeof(BSTEventSource<TESObjectLoadedEvent>) == 0x58, "BSTEventSource size");
 
 // The events that scripts can listen for. Partial view: the sources are base classes in the game.
 class TESObjectREFR_Events

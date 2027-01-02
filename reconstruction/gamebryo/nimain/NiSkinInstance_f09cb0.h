@@ -130,7 +130,8 @@ class NiTransform
 {
 public:
     // Puts the other transform into the space of this one.
-    // noinline: a function of its own at 0x3059a0; its body is not compared here
+    // The body is the plain product; it has not been matched with the one at that address.
+    // noinline: own body at 0x3059a0; the image calls it out of line from 0xf09cb0, compiled with the body in view, and from others such as 0x405380
     __declspec(noinline) NiTransform operator*(const NiTransform& a_rhs) const
     {
         NiTransform result;

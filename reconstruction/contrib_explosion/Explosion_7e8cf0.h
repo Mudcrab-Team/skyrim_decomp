@@ -11,6 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:110 resembles operator+ (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:31728 resembles IsKindOf (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_f4.cpp:449 resembles IsKindOf (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Explosion::TestExplosionUnderWater, GetRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetAVObjectFromCollidable: GUESS(low); after GetAVObjectForCollidable in that file
 // FindReferenceFor3D, GetExteriorWaterHeight, overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24); the last two as in the merged bshavok/hkpAabbPhantom_b4e380.h
@@ -22,7 +23,9 @@
 // explodedRef: GUESS(low); after hExplodedRef in the Fallout 4 file
 // CriticalStage, kGooStart, kPushExplosionSourceRefOnlyBit: GUESS(low); after the community enumeration ACTOR_CRITICAL_STAGE and the community flag of the explosion data
 // IsKindOf: GUESS(low); the name in the merged unmapped/support/FreeFunction_3fca90.h
-// NiRTTIRecord, NiRTTIRecord::base, g_collisionObjectRTTI3337690, kCollisionObjectKey, GetCollisionObject, ToHavok, kHavokScale, g_unitPoint20ced78, kNotOwned, ObjectWorldLock, GetBroadPhase, kRigidBodyOwner, GetRigidBodyOwner, GetWrapper, GetMotionType, IsMovingMotion105a590, GetHavokPhantom, GetOverlappingCollidables, phantom, IsActor, PushesSourceRefOnly, GetExplodedRef, SetInWater, kFoundTargets, g_waterRadiusRatio20a9d38, Slot*, unk*, a_*: GUESS(low); the ratio after the local variable fExplosionRadiusRatio that the New Vegas file lists
+// TESObjectREFR::IsActor: SYMBOLS(tesv-2013-map)
+// TESObjectREFR::AsActor: GUESS(low); the question is asked through the cast, as in the merged skyrim/ai/Actor.h
+// NiRTTIRecord, NiRTTIRecord::base, g_collisionObjectRTTI3337690, kCollisionObjectKey, GetCollisionObject, ToHavok, kHavokScale, g_unitPoint20ced78, kNotOwned, ObjectWorldLock, GetBroadPhase, kRigidBodyOwner, GetRigidBodyOwner, GetWrapper, GetMotionType, IsMovingMotion105a590, GetHavokPhantom, GetOverlappingCollidables, phantom, PushesSourceRefOnly, GetExplodedRef, SetInWater, kFoundTargets, g_waterRadiusRatio20a9d38, Slot*, unk*, a_*: GUESS(low); the ratio after the local variable fExplosionRadiusRatio that the New Vegas file lists
 // bhkRigidBody, bhkWorldObject, bhkWorld, ahkpWorld, hkArray, hkAabb, hkContainerHeapAllocator, hkpTypedBroadPhaseHandlePair_b7b5d0, hkpPhantom_b7b5d0, OBJ_REFR, NiPoint3, TESForm, TESBoundObject, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, Setting: from the included headers, labelled there
 // RULE-EXCEPTION: R1, partial views of TESObjectREFR, TESObjectCELL, Actor, Explosion and BGSExplosion; the merged ones bring counted objects that cannot stand beside those of bshavok/bhkRigidBody.h
 // hkpPhantom::EnsureDeterministicOrder, IsInWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -274,6 +277,7 @@ public:
     float     GetExteriorWaterHeight() const;  // callee at 0x2bee00
 };
 
+class Actor;
 class NiAVObject;
 
 // The number that stands for a reference; it stays valid to ask about when the reference is gone.
@@ -355,8 +359,9 @@ public:
 
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
 
-    // The reference itself when it is an actor, else null.
-    const TESObjectREFR* IsActor() const { return formType == FormType::ActorCharacter ? this : nullptr; }
+    // This reference as an actor, or null.
+    Actor* AsActor();
+    bool   IsActor() { return AsActor() != nullptr; }
 
     OBJ_REFR         data;        // 40
     TESObjectCELL*   parentCell;  // 60
@@ -380,6 +385,11 @@ public:
     CriticalStage criticalStage;  // 0F0
 };
 static_assert(offsetof(Actor, criticalStage) == 0xF0, "Actor::criticalStage offset");
+
+inline Actor* TESObjectREFR::AsActor()
+{
+    return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
+}
 
 struct BGSExplosionData
 {

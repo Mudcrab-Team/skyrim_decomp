@@ -138,7 +138,8 @@ __declspec(noinline) inline void NiPathController::GetLocByDistance(
 }
 
 // Takes the curve's own frame, or one that stays upright, then applies the flip, the followed axis and the bank.
-// noinline: own body at 0xf832e0; 0xf82aa0 calls it
+// The body is a reconstruction that has not been matched with the one at that address.
+// noinline: own body at 0xf832e0; 0xf82aa0 calls it out of line, compiled with the body in view
 __declspec(noinline) inline void NiPathController::CalcRefFrame(
     std::uint32_t a_index0, std::uint32_t a_index1, float a_fraction, NiMatrix3& a_frame)
 {

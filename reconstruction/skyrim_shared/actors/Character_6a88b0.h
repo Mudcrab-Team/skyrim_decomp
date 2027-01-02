@@ -14,11 +14,14 @@
 // Adapted bodies: Actor::InitiateWarnToLeavePackage, TESPackage::TestFlag and TESPackage::AssignFlag follow the merged skyrim_shared/actors/Actor_681420.cpp and its header (CC0-1.0); the constructors of the package data follow the merged skyrim/ai/BGSPackageDataLocation_44f8c0.h and their destructors skyrim/ai/BGSNamedPackageData_44ede0.h (MIT); ActorProcess::ForEachActorKnowledge follows the cited sibling lines (CC0-1.0)
 // Actor, TESObjectREFR, TESObjectCELL, TESPackage, TESCustomPackageData, PlayerCharacter, Pathing, DetectionState, FixedStrings, MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of what the compared code uses
 // IsDead, GetGraphVariableBool, parentCell, boolBits, currentProcess, movementController, cellFlags, kIsInteriorCell, bForceIdleStop, level, ownerQuest, BSTTuple, first, second, ActorKnowledge::owner, ActorKnowledge::target, AIProcess::high, AIProcess::processLevel, AIProcess::currentPackage, PACKAGE_DATA::packFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ACTOR_LIFE_STATE, kDying, GetLifeState, StopMoving, a_delta, unk15, kParalyzed, PutCreatedPackage, a_package, a_tempPackage, a_createdPackage, FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ACTOR_LIFE_STATE, kDying, GetLifeState, StopMoving, a_delta, unk15, PutCreatedPackage, a_package, a_tempPackage, a_createdPackage, FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::OnNewPath, AIProcess::ForceFadeToNormal, AIProcess::StopCurrentIdle, AIProcess::GetDoorActivated, GetActorInLockList, IsLastLockListActorLeaving, SetWarnToLeave, GetPathingCell, IsSleepingorResting, ClearPath, InitiateWarnToLeavePackage, IMovementPathListener::OnPathRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from src/f4staging/f4blk_140db0000_1_f4.cpp:383 and the merged units that use them
 // LockUtils, FindActorToWarn, pActor, pActorToWarn, bNeedToRepeat, AIProcess::ForEachActorKnowledge, GetShouldAttackActor, IsKnockedDown, BSContainer, ForEachResult, kStop, kContinue, MovementMessageNewPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kParalyzedBit: GUESS(low)
+// IsParalyzed: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_693c70.h
 // ActorProcess, FADE_STATE, kOut, GetFadeState, GetCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24); as in merged units
 // GetKnowledgeArray: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim/ai/ActorProcess_785fe0.h
+// PackageLocation::Data, locType, rad, data, object, refHandle, unk09, unk0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/PackageLocation_496dd0.h, whose base class has no bodies in view
 // MovementMessage, IMovementSetWarp, BSPathingCell, BSPathingRequest, IAIWorldLocationHandle, IPackageData, IPackageDataAIWorldLocationHandle, PackageLocation, BGSNamedPackageData, BGSPackageDataPointerTemplate, BGSPackageDataLocation: EXE_RTTI STANDIN; partial views
 // spRequest: SYMBOLS(fo4-pdb); through the merged skyrim_shared/actors/Actor_6a8d40.h
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, goal, location: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -248,6 +251,12 @@ public:
 class PackageLocation
 {
 public:
+    union Data
+    {
+        TESForm*      object;
+        std::uint32_t refHandle;  // the number of an ObjectRefHandle
+    };
+
     // The engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
@@ -255,7 +264,11 @@ public:
     virtual ~PackageLocation();                 // 00
     void Function4a3710(TESObjectCELL* a_cell);  // callee at 0x4a3710; makes the place the inside of the cell
 
-    std::uint64_t unk08[2];  // 08
+    std::int8_t   locType;  // 08
+    std::uint8_t  unk09;    // 09
+    std::uint16_t unk0A;    // 0A
+    std::uint32_t rad;      // 0C
+    Data          data;     // 10
 };
 static_assert(sizeof(PackageLocation) == 0x18, "PackageLocation size");
 
@@ -471,7 +484,10 @@ public:
     virtual void SlotDE();
     virtual void PutCreatedPackage(TESPackage* a_package, bool a_tempPackage, bool a_createdPackage);  // DF
 
-    static constexpr std::uint32_t kParalyzed = 1u << 31;  // of boolBits
+    bool IsParalyzed() const { return ((boolBits >> kParalyzedBit) & 1) != 0; }
+
+    static constexpr std::uint32_t kParalyzedBit = 31;  // of boolBits
+
 
     MovementMessageResult OnNewPath(const MovementMessageNewPath& a_message);  // compared: 0x6a88b0
 
