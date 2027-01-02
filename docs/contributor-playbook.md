@@ -6,6 +6,19 @@ where the cost goes, where the volume is, what review rejects and which mistakes
 judge a case it does not cover. Numbers are measured on real batches in December 2026; treat them
 as orders of magnitude.
 
+## Local help enabled by default
+
+- `./sr start` keeps its working-tree hints and also shows up to six location hints for
+  the class and direct call or jump targets at the displayed Git commit (`HEAD`). Check the
+  source and attribution before reusing a declaration. The local index stores names, RVAs
+  and locations from committed source and refreshes changed paths on later runs. Keep
+  the results private. `start --compare-only` skips these lookups for a written unit.
+- `./sr compare` can reuse the previous passing local object when its inputs still match.
+  Every run binds and compares again. Use `./sr compare --rebuild` to force compilation.
+- Compare also points out possible review issues such as an opaque array, a redundant
+  test or a missing evidence note for an `extern template`. These prompts are advisory.
+  Self-review, comparison and acceptance requirements stay the same.
+
 ## Where the cost goes
 
 | Step | Cost | What keeps it low |

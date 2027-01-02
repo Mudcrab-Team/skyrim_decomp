@@ -876,7 +876,7 @@ def classify_windows(opened, repo, tool_roots):
     return sorted(files), tools, outside
 
 
-def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
+def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool, *, local_inputs=None):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
@@ -934,19 +934,67 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
             (includes[0].parents[2] if includes else Path(tool['root']) / 'Windows Kits/10') / 'Lib' / sdk_version / 'um/x64'))
         cmd, roots, flavour = [str(Path(tool['bin']) / 'cl.exe')], [tool['root'], sdk_root], 'native'
     cmd = cmd + recipe['flags'] + [unit_build.SHOW_INCLUDES, f'/Fo{obj}', compiled]
-    try:
-        proc = ctx.run(cmd, cwd=root, env=env, capture_output=True, text=True, errors='replace',
-                       timeout=COMPILE_TIMEOUT)
-    except subprocess.TimeoutExpired:
-        raise Stop(COMPILE, f'compile took longer than {COMPILE_TIMEOUT} s and was stopped')
-    except OSError as exc:
-        raise Stop(MISSING, f'cannot run the compiler: {exc}', f'{ctx.cli} doctor')
-    opened, rest = unit_build.parse_show_includes(proc.stdout)
-    (out_dir / 'compile.log').write_text(ctx.scrub('\n'.join(rest) + '\n' + (proc.stderr or '')))
-    if proc.returncode != 0 or not obj.is_file():
-        errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
-        raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
-                   errors=errors, log=str(out_dir / 'compile.log'))
+
+    def check_opened(opened):
+        if flavour == 'native' or (flavour == 'override' and ctx.windows):
+            repo_files, tool_count, outside = classify_windows(opened, root, roots)
+        else:
+            tool_root = Path(roots[0]) if roots else Path('/nonexistent-toolchain')
+            repo_files, tool_count, outside = unit_build.classify_includes(opened, root, tool_root)
+        if outside and ctx.platform in ('darwin', 'linux'):
+            outside = fold_case_includes(outside, root, closure, repo_files, ctx.platform)
+            if roots:
+                folded, outside = unit_build.fold_case_toolchain(outside, root, Path(roots[0]))
+                tool_count += folded
+        if outside:
+            raise Stop(UNIT, f'{len(outside)} included file(s) outside the repository and the toolchain: '
+                       + ', '.join(outside[:3]), 'include only reconstruction/ headers and the toolchain\'s own',
+                       outside=outside[:20])
+        diff = unit_build.closure_difference(repo_files, compiled, closure)
+        if diff:
+            raise Stop(UNIT, diff, 'move or remove the include named above')
+        return tool_count
+
+    # Local compare can reuse the compiler output only. Always run the normal closure,
+    # object, binding and comparison checks. Other compile_unit callers always invoke cl.
+    recipe_sha = hashlib.sha256(recipe_bytes).hexdigest()
+    hit = snapshot = None
+    if local_inputs is not None and status == 'ok' and tool.get('pinned'):
+        import contrib_reuse
+        prior, bound = local_inputs
+        snapshot = contrib_reuse.source_key(root, compiled, closure)
+
+        def calculate(paths, tool_count=None):
+            try:
+                if tool_count is None:
+                    tool_count = check_opened(paths)
+                includes = wrapper['INCLUDE'] if flavour == 'wine' else env['INCLUDE']
+                config = [recipe_rel, recipe_sha, pinned_hashes(root, recipe_rel)]
+                return contrib_reuse.inputs(root, compiled, closure, config, tool, paths, roots, includes,
+                                            snapshot=snapshot, tool_count=tool_count)
+            except (Stop, OSError, TypeError, ValueError, RuntimeError):
+                return None
+
+        if prior is not None and snapshot:
+            hit = contrib_reuse.previous(prior, bound, calculate)
+    if hit:
+        blob, opened, key, origin = hit
+        obj.write_bytes(blob)
+        (out_dir / 'compile.log').write_text(f'Reused the object compiled in run {origin} from run {int(prior.name)}.\n')
+    else:
+        try:
+            proc = ctx.run(cmd, cwd=root, env=env, capture_output=True, text=True, errors='replace',
+                           timeout=COMPILE_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            raise Stop(COMPILE, f'compile took longer than {COMPILE_TIMEOUT} s and was stopped')
+        except OSError as exc:
+            raise Stop(MISSING, f'cannot run the compiler: {exc}', f'{ctx.cli} doctor')
+        opened, rest = unit_build.parse_show_includes(proc.stdout)
+        (out_dir / 'compile.log').write_text(ctx.scrub('\n'.join(rest) + '\n' + (proc.stderr or '')))
+        if proc.returncode != 0 or not obj.is_file():
+            errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
+            raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
+                       errors=errors, log=str(out_dir / 'compile.log'))
     problem = object_problem(obj.read_bytes(), vs2005=recipe_toolset(root, recipe_rel) == '14.00.50727')
     if problem:
         obj.unlink()
@@ -954,32 +1002,20 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
                    'write the code without section attributes, pragmas or linker settings, and without headers that '
                    'add libraries; if it has none, open an issue',
                    object_problem=problem)
-    if flavour == 'native' or (flavour == 'override' and ctx.windows):
-        repo_files, tool_count, outside = classify_windows(opened, root, roots)
-    else:
-        repo_files, tool_count, outside = unit_build.classify_includes(opened, root, Path(roots[0]) if roots
-                                                                       else Path('/nonexistent-toolchain'))
-    if outside and ctx.platform in ('darwin', 'linux'):
-        outside = fold_case_includes(outside, root, closure, repo_files, ctx.platform)
-        if roots:
-            folded, outside = unit_build.fold_case_toolchain(outside, root, Path(roots[0]))
-            tool_count += folded
-    if outside:
-        raise Stop(UNIT, f'{len(outside)} included file(s) outside the repository and the toolchain: '
-                   + ', '.join(outside[:3]), 'include only reconstruction/ headers and the toolchain\'s own',
-                   outside=outside[:20])
-    diff = unit_build.closure_difference(repo_files, compiled, closure)
-    if diff:
-        raise Stop(UNIT, diff, 'move or remove the include named above')
+    tool_count = check_opened(opened)
     digest = tu_digest(root, closure)
-    recipe_sha = hashlib.sha256(recipe_bytes).hexdigest()
     record = {'build_record_schema': 1, 'source_revision': digest, 'source_path': compiled,
               'recipe_sha256': recipe_sha, 'object_sha256': sha256_file(obj),
               'environment': {'cleared': list(unit_build.CLEARED_ENV), 'added_flags': [unit_build.SHOW_INCLUDES],
                               'compiler': flavour, 'toolchain_files': tool_count}}
     (out_dir / 'build-record.json').write_text(json.dumps(record, indent=2) + '\n')
-    return {'object': obj, 'closure': closure, 'digest': digest, 'recipe_sha256': recipe_sha,
-            'build_record': out_dir / 'build-record.json', 'compiler': flavour}
+    built = {'object': obj, 'closure': closure, 'digest': digest, 'recipe_sha256': recipe_sha,
+             'build_record': out_dir / 'build-record.json', 'compiler': flavour}
+    if snapshot:
+        built.update(local_key=key if hit else calculate(opened, tool_count), opened=opened)
+        if hit:
+            built.update(reused_object_from=int(prior.name), compiled_in=origin)
+    return built
 
 
 def fold_case_includes(outside, root, closure, repo_files, platform=None):
@@ -3698,8 +3734,13 @@ def start(ctx, args, quiet=False):
     smap = json.loads(symbol_map_path(ctx.repo, target['build_id']).read_text())['symbols']
     by_rva = {e['rva']: n for n, e in smap.items() if isinstance(e, dict) and isinstance(e.get('rva'), int)}
     functions = {parse_rva(f['rva']): f for f in old.get('functions', [])}
+    callees = set()
     for fn in fns:
-        dest, _pack = write_pack(ctx, exe, fn, names, decompile=hints)
+        dest, pack = write_pack(ctx, exe, fn, names, decompile=hints)
+        if hints and pack:
+            callees.update(ref['target_rva'] for ref in pack.get('references') or ()
+                           if isinstance(ref, dict) and ref.get('kind') == 'call-or-jump'
+                           and isinstance(ref.get('target_rva'), int))
         entry = functions.setdefault(fn['rva'], {
             'rva': f'0x{fn["rva"]:x}', 'size': fn['size'],
             'symbol': by_rva.get(fn['rva']) or f'unbound:{fn["name"]}',
@@ -3801,8 +3842,14 @@ def start(ctx, args, quiet=False):
         found = pdb.suggest(fn['rva']) if pdb else None
         if found:
             suggestions[f'0x{fn["rva"]:x}'] = {'name': found.name, 'label': found.label, 'source': found.source}
-    x64_lines, fact_lines = [], []
+    x64_lines, fact_lines, leads = [], [], []
     if hints:
+        try:
+            import declaration_lookup
+        except ImportError:  # Some Python builds omit sqlite3.
+            pass
+        else:
+            leads = declaration_lookup.advice(ctx.repo, cls, callees, ctx.local)
         import x64_lookup
         x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
                                                  ctx.local / 'sources', find_objdump(ctx), exe, fns)
@@ -3819,6 +3866,8 @@ def start(ctx, args, quiet=False):
             ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
                     'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
+        for line in leads:
+            ctx.say(line)
         for line in x64_lines:
             ctx.say(line)
         for rva, found in suggestions.items():
@@ -3842,7 +3891,7 @@ def start(ctx, args, quiet=False):
                 + attempt_progress.guidance(prof['stuck_after'])
                 + f' Hard cap: {prof["contrib_max_tries"]} compare runs. {prof["cost"]}')
     return OK, {'task': tdir.name, 'unit': [header, cpp], 'created': created, 'packs': packs, 'branch': branch,
-                'practice': bool(args.practice), 'declarations': declaration_advice,
+                'practice': bool(args.practice), 'declarations': declaration_advice, 'source_locations': leads,
                 'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json') if hints else None,
                  'pdb': pdb_hints(ctx.repo, fns) if hints else [],
                 'pdb_facts': fact_lines,
@@ -4306,7 +4355,7 @@ def compare_log(ctx):
     return ctx.shared / 'timings' / 'compare.jsonl'
 
 
-def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=None):
+def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=None, rebuild=False):
     """Compile the task's unit and compare each function; returns (code, data, next).
 
     Wall time per phase (setup, compile, bind, diff, alignment, retry, finish) goes to a private log,
@@ -4316,7 +4365,7 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
     timer = phase_timer.PhaseTimer('compare')
     outcome = 'stopped'
     try:
-        code, summary, nxt = _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer)
+        code, summary, nxt = _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer, rebuild)
         outcome = 'pass' if code == OK else 'fail'
         return code, summary, nxt
     finally:
@@ -4393,7 +4442,7 @@ def stale_ci_hashes(root, task, candidate):
     return out
 
 
-def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
+def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer, rebuild):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
     root = Path(root or ctx.repo)
@@ -4420,6 +4469,11 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     runs = tdir / 'runs'
     number = len([p for p in runs.glob('[0-9][0-9][0-9]')]) + 1 if runs.is_dir() else 1
     out = runs / f'{number:03d}'
+    local_inputs = None
+    if root == ctx.repo and draft_rva is None and not task.get('contrib', {}).get('practice'):
+        import contrib_reuse
+        prior = runs / f'{number-1:03d}' if number > 1 and not rebuild else None
+        local_inputs = (prior, contrib_reuse.bindings(tdir, root, task['build_id']))
     refresh_symbols(ctx, tdir, task['build_id'])
     upgrade_pack_lifetimes(exe, task)
     warnings = pdb_warnings(ctx, task, root)
@@ -4440,7 +4494,10 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     elif tool['status'] in ('missing', 'mismatch') and (stop := second_toolchain_missing(ctx, root, recipe)):
         raise stop
     timer.lap('setup')
-    built = compile_unit(ctx, root, task['compiled'], recipe, out, tool)
+    built = compile_unit(ctx, root, task['compiled'], recipe, out, tool, local_inputs=local_inputs)
+    if 'reused_object_from' in built:
+        say(f'unchanged local object from run {built["reused_object_from"]}, binding and comparing again '
+            '(--rebuild forces compilation)')
     timer.lap('compile')
     objdump = find_objdump(ctx)
     bind_report, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
@@ -4511,6 +4568,14 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'binding_advisories': binding_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
+    if 'reused_object_from' in built:
+        summary['reused_object_from'] = built['reused_object_from']
+        summary['compiled_in'] = built['compiled_in']
+    if own_unit:
+        import contrib_hints
+        summary['review_hints'] = contrib_hints.review(root, own_files)
+        for line in summary['review_hints']:
+            say('review hint (advisory): ' + line)
     passed = sum(r['result'] == 'pass' for r in results)
     timer.lap('finish')
     summary['timing'] = {'seconds': round(timer.total(), 2), 'phases': timer.summary()}
@@ -4576,6 +4641,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         nxt = f'{ctx.cli} next'
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (tdir / 'last-compare.json').write_text(json.dumps(summary, indent=2) + '\n')
+    if ok and local_inputs is not None and built.get('local_key') and not refused and not refused_code:
+        contrib_reuse.remember(out, summary, built['local_key'], built['opened'], root, task['build_id'])
     return (OK if ok else FAILED), summary, nxt
 
 
@@ -4709,7 +4776,8 @@ def cmd_lesson(ctx, args):
 
 def cmd_compare(ctx, args):
     draft_rva = parse_rva(args.draft) if args.draft is not None else None
-    code, result, next_action = run_compare(ctx, args.task, retry=not args.no_retry, draft_rva=draft_rva)
+    code, result, next_action = run_compare(ctx, args.task, retry=not args.no_retry, draft_rva=draft_rva,
+                                            rebuild=args.rebuild)
     if args.dependents:
         from scoped_memo import memo_scope
 
@@ -6333,6 +6401,7 @@ def parser():
     s = sub.add_parser('compare')
     s.add_argument('task', nargs='?')
     s.add_argument('--draft', metavar='RVA', help='score the public draft for this RVA')
+    s.add_argument('--rebuild', action='store_true', help='compile even if the last passing local object is current')
     s.add_argument('--dependents', action='store_true', help='also recheck accepted units that include edited source')
     s.add_argument('--no-retry', action='store_true',
                    help='skip the advisory retry of failed functions under the recipe\'s alternative flag sets')

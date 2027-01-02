@@ -848,6 +848,165 @@ class CompareTests(Base):
         self.ctx_ = self.ctx(repo=self.repo, env={'SR_CONTRIB_COMPILER': STUB, 'SR_SKYRIM_EXE': str(self.image),
                                                   'PATH': '/usr/bin:/bin', 'SR_OBJDUMP': '/nonexistent'})
 
+    def pinned_stub(self):
+        """Keep real pin checks, binding and comparison. Only simulate cl and Wine."""
+        import unit_build
+        root = self.tmp.resolve() / 'msvc'
+        bindir = root / 'VC/Tools/MSVC/toy/bin/Hostx64/x64'
+        bindir.mkdir(parents=True)
+        self.compiler = bindir / 'cl.exe'
+        self.compiler.write_bytes(b'synthetic compiler placeholder')
+        pins = self.repo / 'tools/verifier/pinned.sha256'
+        pins.parent.mkdir(parents=True)
+        pins.write_text(f'{contrib.sha256_file(self.compiler)}  cl.exe\n')
+        self.sdk = root / 'Windows Kits/10/Include/10.0/ucrt/sdk.h'
+        self.sdk.parent.mkdir(parents=True)
+        self.sdk.touch()
+        self.ctx_.env.pop('SR_CONTRIB_COMPILER')
+        self.ctx_.env['SR_MSVC'] = str(root)
+        self.enterContext(unittest.mock.patch.object(contrib, 'find_objdump', return_value=None))
+        if self.ctx_.windows:
+            self.enterContext(unittest.mock.patch.object(contrib, 'recipe_constants', return_value={'SDK_VERSION': '10'}))
+        else:
+            self.wrapper = root / 'bin/x64/cl'
+            self.wrapper.parent.mkdir(parents=True)
+            self.wrapper.touch()
+            self.wrapper.with_name('msvcenv.sh').touch()
+            base = 'Z:' + str(root).replace('/', '\\')
+            settings = {'BASE': base, 'BINDIR': str(bindir), 'INCLUDE': 'Z:' + str(self.sdk.parent).replace('/', '\\')}
+            self.enterContext(unittest.mock.patch.object(unit_build, 'wrapper_settings', return_value=settings))
+            self.enterContext(unittest.mock.patch.object(contrib, 'ensure_wine_prefix'))
+        self.source = self.repo / 'reconstruction/forms/Synthetic.cpp'
+        self.header = self.source.with_suffix('.h')
+        self.tdir = self.private / 'tasks/contrib-synthetic'
+        self.opened = [str(self.header.resolve()), str(self.sdk)]
+        self.candidate = sp.coff_object()
+
+        def compile_stub(cmd, **kw):
+            Path(next(arg[3:] for arg in cmd if arg.startswith('/Fo'))).write_bytes(self.candidate)
+            stdout = ''.join(f'Note: including file: {p}\n' for p in self.opened)
+            return subprocess.CompletedProcess(cmd, 0, stdout, '')
+
+        self.ctx_.runner = unittest.mock.Mock(side_effect=compile_stub)
+
+    def compare_stub(self, *flags, reused=False, expected=contrib.OK):
+        args = contrib.parser().parse_args(['compare', *flags])
+        before = self.ctx_.runner.call_count
+        code, data, _ = contrib.cmd_compare(self.ctx_, args)
+        self.assertEqual(code, expected, data)
+        self.assertEqual(self.ctx_.runner.call_count - before, 0 if reused else 1)
+        self.assertEqual(data.get('reused_object_from'), data['run'] - 1 if reused else None)
+        return Path(data['private_dir'])
+
+    def test_compare_reuses_only_the_object_and_rebuild_forces_cl(self):
+        self.pinned_stub()
+        self.header.write_text('struct Unit { unsigned char pad[4]; };\n')
+        first = self.compare_stub()
+        with unittest.mock.patch.object(contrib, 'bind_attempt', wraps=contrib.bind_attempt) as bind, \
+                unittest.mock.patch.object(contrib, 'compare_function', wraps=contrib.compare_function) as compare:
+            second = self.compare_stub(reused=True)
+            third = self.compare_stub(reused=True)
+            self.assertEqual(bind.call_count, 2)
+            self.assertEqual(compare.call_count, 2)
+        self.assertNotEqual(first, second)
+        self.assertEqual((second / 'candidate.obj').read_bytes(), self.candidate)
+        self.assertTrue((second / hex(sp.LAYOUT[sp.FUNCTION]) / 'report.json').is_file())
+        for reused in (second, third):
+            summary = json.loads((reused / 'summary.json').read_text())
+            self.assertEqual(summary['compiled_in'], 1)
+            self.assertTrue(any('opaque array' in line for line in summary['review_hints']))
+        self.assertIn('compiled in run 1', (third / 'compile.log').read_text())
+        self.compare_stub('--rebuild')
+        self.compare_stub(reused=True)
+        self.ctx_.env['SR_CONTRIB_COMPILER'] = STUB
+        self.opened = self.opened[:1]  # no SDK roots for a compiler override
+        self.compare_stub()
+        self.compare_stub()
+
+    @unittest.skipIf(os.name == 'nt', 'Wine paths')
+    def test_compare_reuses_wine_object_with_folded_repository_path(self):
+        self.ctx_.repo = self.repo = self.repo.rename(self.tmp / 'MixedCase')
+        self.ctx_.platform = 'linux'
+        self.pinned_stub()
+        self.opened[0] = 'z:' + self.opened[0].lower().replace('/', '\\')
+        self.compare_stub()
+        self.compare_stub(reused=True)
+
+    def test_compare_cannot_reuse_a_moving_or_volatile_source(self):
+        self.pinned_stub()
+        compile_stub = self.ctx_.runner.side_effect
+
+        def change_during_compile(*args, **kwargs):
+            result = compile_stub(*args, **kwargs)
+            self.header.write_text('int changed;\n')
+            return result
+
+        with unittest.mock.patch.object(self.ctx_.runner, 'side_effect', change_during_compile):
+            self.compare_stub()
+        self.compare_stub()
+        self.compare_stub(reused=True)
+        self.header.write_text('int line = __LINE__;\n')
+        self.compare_stub()
+        self.compare_stub()
+
+    def test_compare_rebuilds_on_changed_inputs(self):
+        self.pinned_stub()
+        self.compare_stub()
+        self.source.write_text(f'// CI hash: {sp.LAYOUT[sp.FUNCTION]:#x} {sp.FUNCTION}\n' + self.source.read_text())
+        self.compare_stub(reused=True)
+        valid = self.source.read_text()
+        self.source.write_text(valid.replace(sp.FUNCTION, 'MissingSymbol'))
+        self.compare_stub(reused=True, expected=contrib.FAILED)
+        self.source.write_text(valid)
+        self.compare_stub()
+        self.source.write_text(self.source.read_text() + 'int changed;\n')
+        self.compare_stub()
+        nested = self.header.with_name('Nested.h')
+        nested.touch()
+        self.header.write_text('#include "Nested.h"\n')
+        self.opened.append(str(nested.resolve()))
+        self.compare_stub()
+        nested.write_text('int header_changed;\n')
+        self.compare_stub()
+        self.sdk.write_text('int sdk_changed;\n')
+        self.compare_stub()
+        (self.repo / 'reconstruction/recipes/synthetic.json').write_bytes(sp.recipe(('/O1', '/Gy')))
+        self.compare_stub()
+        (self.tdir / 'bind-hints.json').write_text(json.dumps({sp.CALLEE: hex(sp.LAYOUT[sp.CALLEE])}))
+        self.compare_stub()
+        public = self.repo / 'reports/synthetic-fixture/symbol-map.json'
+        symbols = json.loads(public.read_text())
+        symbols['symbols'][sp.OTHER_CALLEE]['size'] += 1
+        public.write_text(json.dumps(symbols))
+        self.compare_stub()
+        if not self.ctx_.windows:
+            self.wrapper.write_text('# changed wrapper\n')
+            self.compare_stub()
+        self.compare_stub(reused=True)
+        self.compiler.write_bytes(b'unpinned')
+        with self.assertRaises(contrib.Stop) as stopped:
+            self.compare_stub()
+        self.assertEqual(stopped.exception.code, contrib.MISSING)
+
+    def test_compare_rebuilds_after_missing_or_damaged_evidence_and_failure(self):
+        self.pinned_stub()
+        run = self.compare_stub()
+        report = hex(sp.LAYOUT[sp.FUNCTION]) + '/report.json'
+        for name in ('candidate.obj', report, 'build-record.json', 'local-object.json'):
+            with self.subTest(name=name):
+                (run / name).unlink()
+                run = self.compare_stub()
+                (run / name).write_bytes(b'corrupt')
+                run = self.compare_stub()
+        sidecar = run / 'local-object.json'
+        sidecar.write_text(json.dumps(dict(json.loads(sidecar.read_text()), opened=[None])))
+        self.compare_stub()
+        self.candidate = sp.coff_object(code=sp.CODE[:-1] + b'\x00')
+        self.compare_stub('--rebuild', expected=contrib.FAILED)
+        self.candidate = sp.coff_object()
+        self.compare_stub()
+        self.compare_stub(reused=True)
+
     def test_pass_and_sanitized_summary(self):
         code, data, nxt = contrib.run_compare(self.ctx_, 'contrib-synthetic')
         self.assertEqual(code, contrib.OK, data)
@@ -1405,6 +1564,35 @@ class TaskRoutingTests(Base):
         self.assertEqual(json.loads(selected.read_text())['compiled'], self.large)
         self.assertEqual(json.loads((task / 'task.json').read_text())['compiled'], self.small)
 
+    def test_start_adds_committed_locations_alongside_working_tree_advice(self):
+        path = 'reconstruction/forms/Other.h'
+        (self.repo / path).write_text('class Owner {};\nvoid Helper(); // 0x4567\nvoid Data(); // 0x6789\n')
+        subprocess.run(['git', 'add', path], cwd=self.repo, check=True)
+        subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'headers'],
+                       cwd=self.repo, check=True)
+        (self.repo / path).unlink()
+        (self.repo / 'reconstruction/forms/Owner.h').write_text('class Owner {\nvoid Large();\n};\n')
+        fn = {'id': 'toy-fn', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        pack = {'references': [{'kind': 'call-or-jump', 'target_rva': 0x4567},
+                               {'kind': 'data-or-code', 'target_rva': 0x6789},
+                               {}, {'kind': 'call-or-jump'}]}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        args = contrib.parser().parse_args(['start', '0x22', '--no-branch'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', pack)), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])):
+            code, result, _ = contrib.start(self.ctx_, args)
+        self.assertEqual(code, contrib.OK)
+        self.assertIn('Owner.h, Large declared', ' '.join(result['declarations']))
+        self.assertEqual([line.split()[0] for line in result['source_locations']], ['Owner', '0x4567'])
+        for i, line in enumerate(result['source_locations'], 1):
+            self.assertIn(f'{path}:{i}', line)
+            self.assertIn(line, self.ctx_.log)
+
     def test_start_compare_only_makes_the_task_without_the_drafting_hints(self):
         fn = {'id': 'toy-fn', 'build_id': 'toy', 'rva': 0x33, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
         args = contrib.parser().parse_args(['start', '0x33', '--unit', self.large, '--compare-only'])
@@ -1424,6 +1612,7 @@ class TaskRoutingTests(Base):
                 unittest.mock.patch.object(contrib, 'prefetch_overlap_inputs', side_effect=unused), \
                 unittest.mock.patch.object(contrib, 'pdb_fact_lines', side_effect=unused), \
                 unittest.mock.patch.object(contrib, 'pdb_names', side_effect=unused), \
+                unittest.mock.patch('declaration_lookup.advice', side_effect=unused), \
                 unittest.mock.patch('x64_lookup.hints', side_effect=unused):
             code, result, _ = contrib.start(self.ctx_, args)
         self.assertEqual(code, contrib.OK)
