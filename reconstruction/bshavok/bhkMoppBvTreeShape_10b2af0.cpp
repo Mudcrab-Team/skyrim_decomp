@@ -7,6 +7,8 @@
 // Adapted bodies: none.
 #include "bhkMoppBvTreeShape_10b2af0.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 // Scales the tree's settings and keeps the packed tree for the clone too, then copies the members of the base.
 void bhkMoppBvTreeShape_10b2af0::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning)
 {

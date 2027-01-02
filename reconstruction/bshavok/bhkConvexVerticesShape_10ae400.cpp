@@ -7,6 +7,8 @@
 // Adapted bodies: none.
 #include "bhkConvexVerticesShape_10ae400.h"
 
+#include "bhkRigidBody_10568d0.h"
+
 // Applies the scale of the cloning to the corners, then copies the members of the base.
 void bhkConvexVerticesShape_10ae400::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning)
 {

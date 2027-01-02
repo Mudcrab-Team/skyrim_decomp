@@ -10,6 +10,7 @@
 #include "bhkCompressedMeshShape_10a9d30.h"
 
 #include "bscore/AutoMemContext.h"
+#include "bshavok/bhkRigidBody_10568d0.h"
 
 // The allocation context the shape wrappers switch to.
 const std::uint32_t kShapeMemoryContext = 0x35;

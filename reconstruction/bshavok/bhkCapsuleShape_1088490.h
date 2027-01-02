@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkShape, bhkSphereRepShape, bhkConvexShape, bhkShapeCollection, bhkBvTreeShape, bhkHeightFieldShape, bhkCapsuleShape, bhkBoxShape, bhkSphereShape, bhkConvexTransformShape, bhkConvexTranslateShape, bhkConvexVerticesShape, bhkCylinderShape, bhkTriangleShape, bhkNiTriStripsShape, bhkPackedNiTriStripsShape, bhkTriSampledHeightFieldBvTreeShape, bhkPlaneShape, bhkMoppBvTreeShape: EXE_RTTI
 // CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB gives five of the clones the same name
-// bhkShape::CopyMembers, bhkShape::unk20, objectCount: GUESS(low)
+// bhkShape::CopyMembers, bhkShape::unk20, objectCount, bhkCapsuleShape::Function1088c00, bhkCapsuleShape::GetFirst, bhkCapsuleShape::GetSecond: GUESS(low)
 // CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
 // Unk_2B, Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
 // bhkShapeCinfo, bhkConvexShapeCinfo, bhkCapsuleShapeCinfo, bhkBoxShapeCinfo, bhkConvexTransformShapeCinfo, bhkConvexTranslateShapeCinfo, bhkConvexVerticesShapeCinfo, bhkCylinderShapeCinfo, bhkTriangleShapeCinfo, bhkPlaneShapeCinfo, bhkBvTreeShapeCinfo, bhkMoppBvTreeShapeCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
@@ -13,7 +13,7 @@
 // a_stream: GUESS(low)
 #pragma once
 
-#include "bhkRigidBody_10568d0.h"
+#include "bhkRigidBody.h"
 
 // The settings records, one per wrapper class.
 struct bhkShapeCinfo;
@@ -99,12 +99,23 @@ class bhkCapsuleShape : public bhkConvexShape
 {
 public:
     bhkCapsuleShape();  // callee at 0x1089080
+    // Makes a wrapper with a new Havok shape between two points. The body stands in bhkRagdollTemplateData_109cec0.h, the header of its only caller.
+    bhkCapsuleShape(const hkVector4& a_first, const hkVector4& a_second, float a_radius);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 
     void CopyCinfo(bhkCapsuleShapeCinfo* a_info);
+
+    // Builds the Havok shape between two points.
+    void Function1088c00(const hkVector4& a_first, const hkVector4& a_second, float a_radius);  // callee at 0x1088c00
+
+    // The two ends of the line; the origin while there is no Havok shape. The bodies stand there too.
+    const hkVector4& GetFirst() const;
+    const hkVector4& GetSecond() const;
+
+    static std::uint32_t objectCount;
 };
 
 class bhkBoxShape : public bhkConvexShape

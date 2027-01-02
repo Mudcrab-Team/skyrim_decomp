@@ -28,7 +28,7 @@
 // hkpMaterial::hkpMaterial, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, a_shape: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
-// bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkConstraint::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkRigidBodyCinfo::operator delete(void*), a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and body from TES_HEAP_REDEFINE_NEW in include/RE/M/MemoryManager.h, which gives a class this form and the two placement forms together
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
@@ -51,6 +51,7 @@
 // hkpRigidBody::removeReference: SYMBOLS(tesv-2013-map)
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
+// GetShape, a_body, a_collidable: GUESS(low)
 // bhkWorld::Slot32, bhkWorld::Slot33, bhkWorld::Slot34, bhkWorld::AddSceneObject, a_object, a_arg2, a_arg3, a_filter, a_arg5: GUESS(low)
 // bhkRigidBody::setActivated: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetMotion_10586b0, a_type, a_activate: GUESS(low)
@@ -808,6 +809,14 @@ class bhkConstraint : public bhkSerializable
 {
 public:
     bhkConstraint() { ++objectCount; }
+    // Builds the Havok object from its settings, then counts the new wrapper.
+    explicit bhkConstraint(bhkCinfo& a_cinfo)
+    {
+        Unk_2E(&a_cinfo);
+        ++objectCount;
+    }
+
+    void Unk_2E(bhkCinfo* a_cinfo) override;  // 2E, callee at 0x1092200
 
     void CopyMembers(bhkConstraint* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1091ca0
     void CopyConstraintCinfo(hkConstraintCinfo* a_info);                    // callee at 0x1092320
@@ -919,3 +928,9 @@ public:
     bool MoveToWorld(bhkWorld* a_world) override;   // 29, compared: 0x10583d0
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");
+
+// The collision data of the Havok body that a wrapper gives, or null while the wrapper has none.
+inline const hkpLinkedCollidable* GetCollidable(const hkpRigidBody* a_body) { return a_body ? &a_body->m_kCollidable : nullptr; }
+
+// The shape in the collision data of a body, or null without the data.
+inline const hkpShape* GetShape(const hkpLinkedCollidable* a_collidable) { return a_collidable ? static_cast<const hkpShape*>(a_collidable->m_shape) : nullptr; }

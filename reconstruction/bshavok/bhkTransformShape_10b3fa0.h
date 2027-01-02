@@ -7,6 +7,7 @@
 #pragma once
 
 #include "bhkCapsuleShape_1088490.h"
+#include "bhkRigidBody_10568d0.h"
 #include <intrin.h>
 
 // The merged bhkShape lacks the slots after CopyMembers.
