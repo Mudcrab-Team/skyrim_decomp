@@ -12,8 +12,10 @@ straight from disk.
 The cache holds RVAs only. It is private, never published, and always rebuilt when it is missing,
 unreadable or written for another version of the claim parser.
 """
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import hashlib
 import json
+import multiprocessing
 import os
 import subprocess
 import tempfile
@@ -114,35 +116,84 @@ def save(path, stamp, blobs):
         pass  # a cache that cannot be written only costs the next lookup a rebuild
 
 
-def claims_by_path(root, cache_dir=None):
-    """{path: set of RVAs} for every source file under reconstruction/ in the working tree.
+_PARALLEL_MIN = 2000
+_CHUNK_SIZE = 4000
 
-    Raises OSError when git cannot list the files (the caller falls back to reading everything).
-    """
+
+def _read_claimed_safe(full_path):
+    try:
+        return claimed(full_path)
+    except OSError:
+        return None
+
+
+def _claim_chunk(args):
+    root_str, items = args
+    out = []
+    for oid, paths in items:
+        for path in paths:
+            try:
+                rvas = claimed(os.path.join(root_str, path))
+            except OSError:
+                continue
+            out.append((oid, rvas))
+            break
+    return out
+
+
+def _claims_lists_by_path(root, cache_dir=None):
+    """Internal: {path: list of RVAs} for every source file under reconstruction/ in the working tree."""
     root = Path(root)
     stamp = parser_stamp()
     cache_file = (Path(cache_dir) if cache_dir else store_dir(root)) / STORE_NAME
-    blobs = load(cache_file, stamp)
-    tracked = tracked_blobs(root)
-    dirty = changed_paths(root)
-    result, grew = {}, False
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_blobs = pool.submit(load, cache_file, stamp)
+        f_tracked = pool.submit(tracked_blobs, root)
+        f_dirty = pool.submit(changed_paths, root)
+        blobs = f_blobs.result()
+        tracked = f_tracked.result()
+        dirty = f_dirty.result()
+
+    missing_by_oid = {}
+    for path, oid in tracked.items():
+        if path in dirty or oid in blobs:
+            continue
+        missing_by_oid.setdefault(oid, []).append(path)
+    missing = list(missing_by_oid.items())
+
+    grew = False
+    if missing:
+        workers = min(8, os.cpu_count() or 1)
+        if workers >= 2 and len(missing) >= _PARALLEL_MIN:
+            root_str = str(root)
+            chunks = [(root_str, missing[i:i + _CHUNK_SIZE]) for i in range(0, len(missing), _CHUNK_SIZE)]
+            method = 'fork' if 'fork' in multiprocessing.get_all_start_methods() else 'spawn'
+            ctx = multiprocessing.get_context(method)
+            with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+                for batch in pool.map(_claim_chunk, chunks):
+                    for oid, rvas in batch:
+                        blobs[oid] = rvas
+                        grew = True
+        else:
+            for oid, paths in missing:
+                for path in paths:
+                    rvas = _read_claimed_safe(root / path)
+                    if rvas is not None:
+                        blobs[oid] = rvas
+                        grew = True
+                        break
+
+    result = {}
     for path, oid in tracked.items():
         if path in dirty:
             continue
         rvas = blobs.get(oid)
-        if rvas is None:
-            try:
-                rvas = claimed(root / path)
-            except OSError:
-                continue
-            blobs[oid] = rvas
-            grew = True
         if rvas:
-            result[path] = set(rvas)
+            result[path] = rvas
     for path in dirty:
         file = root / path
         if file.is_file():
-            rvas = set(claimed(file))
+            rvas = claimed(file)
             if rvas:
                 result[path] = rvas
     if grew:
@@ -154,10 +205,31 @@ def claims_by_path(root, cache_dir=None):
     return result
 
 
+def claims_by_path(root, cache_dir=None):
+    """{path: set of RVAs} for every source file under reconstruction/ in the working tree.
+
+    Raises OSError when git cannot list the files (the caller falls back to reading everything).
+    """
+    return {path: set(rvas) for path, rvas in _claims_lists_by_path(root, cache_dir).items()}
+
+
 def search(root, rvas, cache_dir=None):
     """{path: claimed subset of `rvas`} for the source files that claim any of them."""
     wanted = set(rvas)
-    return {path: hit for path, found in claims_by_path(root, cache_dir).items() if (hit := found & wanted)}
+    if not wanted:
+        return {}
+    out = {}
+    for path, found in _claims_lists_by_path(root, cache_dir).items():
+        hit = None
+        for rva in found:
+            if rva in wanted:
+                if hit is None:
+                    hit = {rva}
+                else:
+                    hit.add(rva)
+        if hit:
+            out[path] = hit
+    return out
 
 
 if __name__ == '__main__':

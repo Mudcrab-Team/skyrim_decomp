@@ -101,6 +101,30 @@ class ClaimIndexTests(unittest.TestCase):
         self.assertEqual(claim_index.store_dir(self.repo, {'SR_SHARED_DIR': str(self.cache)}),
                          self.cache / 'contrib/claim-index')
 
+    def test_duplicate_blob_retries_alternate_path_on_oserror(self):
+        dup = 'reconstruction/forms/Owner_Dup.cpp'
+        (self.repo / dup).write_text((self.repo / SMALL).read_text())
+        sh(self.repo, 'add', dup)
+        sh(self.repo, 'commit', '-qm', 'duplicate blob')
+        real = claim_index.read_source
+        first_seen = []
+
+        def flaky_read(path):
+            p = Path(path)
+            if p.name in ('Owner.cpp', 'Owner_Dup.cpp') and not first_seen:
+                first_seen.append(p.name)
+                raise OSError('transient read failure on first path')
+            return real(path)
+
+        with unittest.mock.patch.object(claim_index, 'read_source', side_effect=flaky_read):
+            self.assertEqual(self.search(0x11), {SMALL: {0x11}, dup: {0x11}})
+        self.assertEqual(len(first_seen), 1)
+
+    def test_parallel_path_matches_serial(self):
+        with unittest.mock.patch.object(claim_index, '_PARALLEL_MIN', 1), \
+                unittest.mock.patch.object(claim_index, '_CHUNK_SIZE', 1):
+            self.assertEqual(self.search(0x11, 0x22, 0x99), {SMALL: {0x11}, LARGE: {0x22}})
+
 
 if __name__ == '__main__':
     unittest.main()

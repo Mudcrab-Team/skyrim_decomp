@@ -38,6 +38,18 @@ class ClaimTests(unittest.TestCase):
     def test_a_bare_address_without_a_name_is_not_a_claim(self):
         self.assertEqual(rva_headers.claimed_rvas(['// 0x1000\n#pragma once\n']), set())
 
+    def test_line_endings_lf_crlf_and_cr(self):
+        for sep in ('\n', '\r\n', '\r'):
+            with self.subTest(sep=repr(sep)):
+                text = sep.join([
+                    '// header',
+                    '// 0x11 Example::One',
+                    '// 0x22 Example::Two',
+                    '#include "Example.h"',
+                    '// 0x33 Not::Claimed',
+                ])
+                self.assertEqual(rva_headers.claimed_rvas([text]), {0x11, 0x22})
+
 
 if __name__ == '__main__':
     unittest.main()

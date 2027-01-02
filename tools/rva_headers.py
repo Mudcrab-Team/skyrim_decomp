@@ -22,6 +22,7 @@ XAPOBASE_RANGE = range(0x1000, 0x7870)
 # the lint, which knows start addresses only, then agrees with the gate, which checks the whole span.
 PAD_RANGES = (range(0xe7b0d0, 0xe7bf50), range(0xea2910, 0xea7fd0))
 ADDR = r'0x[0-9a-fA-F]+'
+ADDR_RE = re.compile(ADDR)
 SIZE_RECORD = re.compile(rf'\bRVA\s+({ADDR})\s*[,;]?\s*\d+\s+bytes?\b')
 COMPARED_AT = re.compile(rf'\b[Cc]ompared(?:\s+at)?\s+RVAs?\s+({ADDR}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){ADDR})*)')
 COMPARED = re.compile(r'//[ \t]*(0x[0-9a-fA-F]+)[ \t]+(\S.*)')
@@ -30,8 +31,26 @@ COMPARED = re.compile(r'//[ \t]*(0x[0-9a-fA-F]+)[ \t]+(\S.*)')
 def leading_lines(text):
     """The `//` lines at the top of a file, allowing blank lines before and between them."""
     out = []
-    for line in text.splitlines():
-        line = line.lstrip()
+    if '\r' in text:
+        for raw in text.splitlines():
+            line = raw.lstrip()
+            if not line:
+                continue
+            if not line.startswith('//'):
+                break
+            out.append(line)
+        return out
+    pos = 0
+    n = len(text)
+    while pos < n:
+        nl = text.find('\n', pos)
+        if nl < 0:
+            raw = text[pos:]
+            pos = n
+        else:
+            raw = text[pos:nl]
+            pos = nl + 1
+        line = raw.lstrip()
         if not line:
             continue
         if not line.startswith('//'):
@@ -43,15 +62,18 @@ def leading_lines(text):
 def compact_claims(text):
     """Yield the RVA and declaration of each explicit claim in the leading comments."""
     for line in leading_lines(text.lstrip('\ufeff')):
-        if match := COMPARED.match(line):
+        if '0x' in line and (match := COMPARED.match(line)):
             yield int(match[1], 16), match[2].strip()
 
 
 def claimed_rvas(texts):
     rvas = set()
     for text in texts:
-        rvas.update(int(m[1], 16) for m in SIZE_RECORD.finditer(text))
-        for match in COMPARED_AT.finditer(text):
-            rvas.update(int(v, 16) for v in re.findall(ADDR, match[1]))
+        if '0x' not in text:
+            continue
+        if 'RVA' in text:
+            rvas.update(int(m[1], 16) for m in SIZE_RECORD.finditer(text))
+            for match in COMPARED_AT.finditer(text):
+                rvas.update(int(v, 16) for v in ADDR_RE.findall(match[1]))
         rvas.update(rva for rva, _ in compact_claims(text))
     return rvas
