@@ -4,19 +4,31 @@
   "rva": "0x6776e0",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "layout-unknown",
       "tried": [
-        "value forms of the vector, locals for the flags"
+        "base; local_order_location_first; local_order_direction_early",
+        "limit_live_across_transform_call",
+        "local_type_direction_vector_hkvector; local_type_local_hkvector",
+        "transpose_existing_helper; transpose_local_helper; lead1_transpose_direct_existing",
+        "alias_self_pointer; alias_flags_reference; alias_flags_pointer",
+        "alias_transform_reference; alias_rotation_pointer; alias_angle_z_scalar",
+        "alias_max_tilt_scalar; location_const; direction_lane_operator",
+        "point_value_init_braces; lead1_hkvector_copy_ctor_form",
+        "lead1_broadcast_direct_quad; lead1_broadcast_roll_temp_result; lead1_broadcast_pitch_temp_result",
+        "lead1_broadcast_by_value; lead1_broadcast_by_pointer",
+        "lead1_support_assign_by_value; lead1_support_assign_temp_copy; lead1_support_assign_temp_local",
+        "lead1_rotate_temp_in_broadcast; earlier diagnostics: volatile local, inline-empty destructor object, GS cookie, homeparams"
       ],
-      "still_differs": "the order of a rotation and one more saved vector register; same length but for 3 bytes",
-      "suspected_cause": "the rotation helper",
-      "best_similarity": 27.14,
-      "similarity_basis": "aligned matching bytes of the last compare",
-      "model": "claude-sonnet-5-6",
+      "still_differs": "548/560 aligned at 560 B; official last compare 503/560. Only two instructions differ: target leaves home slot 0 at caller rsp+0xe0 unused and saves RBX at rsp+0xe8; ours saves RBX at rsp+0xe0 and leaves rsp+0xe8 unused. Other 120 instructions, frame size 0xd0 and local slots match. Local scorer: .local/score_6776e0.py; variant table: .local/6776e0_variants.txt.",
+      "suspected_cause": "An unreferenced 8-byte home slot in the target source, likely a pointer/reference or small local/temporary optimized out of code but retained in frame layout; no natural source variant created it without adding code.",
+      "best_similarity": 97.86,
+      "similarity_basis": "local aligned matching bytes, 548/560 at 560 bytes (unverified)",
+      "model": "deepseek-v4.1-flash",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "none"
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6776e0.cpp"
       }
     }
   ]
