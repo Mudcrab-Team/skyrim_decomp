@@ -64,8 +64,8 @@ public:
         }
     }
 
-    // Puts the item in front of the first one that it does not compare greater than, else behind the last one; an empty item is
-    // not stored. The callback, when given, makes the node.
+    // Puts the item in front of the first one that it does not compare greater than, else behind the last one; a node without an item
+    // takes it. An empty item is not stored. The callback, when given, makes the node.
     void Insert(T a_item, int (*a_compare)(T, T), BSSimpleList* (*a_create)(T, void*) = nullptr, void* a_data = nullptr)
     {
         if (a_item) {
@@ -95,9 +95,8 @@ public:
         }
     }
 
-    // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored. The callback,
-    // when given, makes the node; the function on its own in bscore/BSSimpleList_4a30c0.cpp has it too.
-    void AddTail(const T& a_item, BSSimpleList* (*a_create)(T, void*) = nullptr, void* a_data = nullptr)
+    // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored.
+    void AddTail(const T& a_item)
     {
         if (a_item) {
             BSSimpleList* last = this;
@@ -105,7 +104,7 @@ public:
                 last = last->m_pkNext;
             }
             if (last->m_item) {
-                last->m_pkNext = a_create ? a_create(a_item, a_data) : new BSSimpleList(a_item);
+                last->m_pkNext = new BSSimpleList(a_item);
             } else {
                 last->m_item = a_item;
             }

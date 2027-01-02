@@ -25,6 +25,7 @@ void ReadChunkText(BSFixedString& a_text, TESFile& a_file)
     const MemoryContextScope scope(kTextContext20da20);
     if (a_file.Function1ce650()) {
         std::uint32_t id;
+        // The number is swapped with ByteOrder, as in the merged Function20d450, and not with the helper of ReadValue.
         a_file.ReadData(&id, sizeof(id));
         if (a_file.IsBigEndian()) {
             ByteOrder::Swap(id);

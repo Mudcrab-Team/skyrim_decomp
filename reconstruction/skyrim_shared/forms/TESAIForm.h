@@ -1,7 +1,7 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the Fallout 4 sibling for the name of PackageList::MovePackage; the sibling parts of the included bscore/BSSimpleList.h).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // 0x1dee90 compared function
 // 0x1dee20 compared function
-// Code origin: original; the listing, community declarations and one name of the Fallout 4 sibling
+// Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
@@ -9,10 +9,6 @@
 
 #include <cstddef>
 #include <cstdint>
-
-#include "../../bscore/BSSimpleList.h"
-
-class TESPackage;
 
 // BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
@@ -73,8 +69,7 @@ struct AIDATA_GAME
 };
 static_assert(sizeof(AIDATA_GAME) == 0xC, "layout");
 
-// PackageList, PackageList::packages, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList: from bscore/BSSimpleList.h, labelled there
+// PackageList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the BSSimpleList of packages is modelled as two pointers
 struct PackageList
 {
 	// PackageList::~PackageList: GUESS(low); the deleting destructor of TESAIForm calls this complete destructor out of line, target 0x4a2620
@@ -89,12 +84,8 @@ struct PackageList
 	// CopyPackages: GUESS(low); CopyComponent passes the other list here, target 0x4a2f10
 	void CopyPackages(const PackageList& a_rhs);
 
-	// MovePackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-	// a_package, a_later: GUESS(low)
-	// Moves a package one place towards the end or the front of the list; false when it is not there or cannot move.
-	bool MovePackage(TESPackage* a_package, bool a_later);  // compared: 0x4a2720
-
-	BSSimpleList<TESPackage*> packages;  // 00
+	// unk00: GUESS(low); BSSimpleList<TESPackage*> in the community header, not modelled
+	void* unk00[2];  // 00
 };
 static_assert(sizeof(PackageList) == 0x10, "layout");
 
