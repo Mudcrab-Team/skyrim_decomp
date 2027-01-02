@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; one name from the Fallout 4 sibling; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community headers; the pinned image listing).
 // Code origin: original; the lookup in the cache follows REntryCache::Find in bssystem/EntryDBBase_20bd20.h (this project)
 // SPDX-License-Identifier: CC0-1.0
 // Cache_fd3e10, EnterAsReader_fd3e10, LeaveAsReader_fd3e10, HasFile_ec8eb0, GetState_fd3e10, kMissing_fd3e10: GUESS(low) STANDIN
-// GetDBID_fd3e10: GUESS(low); the name that the Fallout 4 sibling gives the same call, with an address added
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c90000_6_o2.cpp:311 (BSTextureDB::GetDBID, the same function there; read after this one was drafted)
+// BSTextureDB, BSTextureDB::GetDBID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_cache, a_name, a_cursor, a_path, a_id, path, name, current, expected, state, slot, entry, locations, found: GUESS(low)
 #pragma once
 
@@ -58,4 +59,8 @@ inline std::uint32_t GetState_fd3e10(Cache_fd3e10& a_cache, const BSResource::ID
 // Tells whether one of the resource locations has the file.
 bool HasFile_ec8eb0(BSResource::LocationCursor* a_cursor, const BSResource::ID* a_name);  // external: 0xec8eb0
 
-bool GetDBID_fd3e10(const char* a_path, BSResource::ID& a_id);  // compared: 0xfd3e10
+namespace BSTextureDB
+{
+    // Gives the identifier of the texture with this path; false when neither the cache nor a resource location knows it.
+    bool GetDBID(const char* a_path, BSResource::ID& a_id);  // compared: 0xfd3e10
+}

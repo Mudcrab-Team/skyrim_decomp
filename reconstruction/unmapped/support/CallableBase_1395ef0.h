@@ -9,6 +9,7 @@
 // ReplyParams1395ef0, ReplyFunction1395ef0, ReplyCallback1395ef0: GUESS(low); what these replies carry is not known
 // Function1393710, a_params, a_other, owner, capture, request, callback, unk00, unk18, unk20, unk3B8: GUESS(low)
 // CallableBase, ICopyableCallable, FunctionImpl, Copyable, CallbackParams, void_t, bnet::impl::FixedString, bnet::impl::StdAllocator: EXE_RTTI; declared and labelled in Callback.h and FixedString_1349f30.h
+// Callback, Clone, bnet::UniquePtr: from Callback.h and the headers it includes, labelled there
 // PrimaryBase130a390, Slot05: GUESS(low) STANDIN; declared and labelled in Object130a390.h
 // guess: the tables of these wrappers are of that class. The image has no type information for them; they have the same four slots, and the parameters the same order
 #pragma once

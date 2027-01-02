@@ -52,7 +52,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x,
     if (!queuedCellMap.table.ContainsEntry(key)) {
         AutoMemContext context(kCellContext);
         NiPointer<CellLoaderTask> task(new CellLoaderTask(this, a_x, a_y, a_world, a_full3D));
-        ExteriorCellNoOpFunctor previous;
+        ExteriorCellNoOpFunctor previous;  // would receive a replaced task; the insert does not read it
         queuedCellMap.table.SetAtImpl(key, task, previous);
         g_ioManager->ResubmitTask(task.get());
     }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of the included merged headers).
+// Source exposure: mixed (the pinned image listing; declarations of the included merged headers; sibling decompilation code through BSTSmallSharedArray_148bf20.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BindPolicy14897b0, BindInterface14897b0, BoundTable14897b0, BoundEntry14897b0, UnbindEntry14897b0, Function14897b0, Slot01, Slot02, Slot03, Slot04, RemoveAllBoundObjects, Clear, BoundScripts14897b0, DiscardEntry14897b0, kBindContext14897b0: GUESS(low) STANDIN

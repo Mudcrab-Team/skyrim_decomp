@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj4a2100, Obj4a2100::Obj4a2100, g_unk4a2100_0, Obj4a2100::unk08, Obj4a2100::~Obj4a2100: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obj4a2100, Obj4a2100::Obj4a2100, g_unk4a2100_0, Obj4a2100::unk08, Obj4a2100::~Obj4a2100: GUESS(low) STANDIN; the class is UseWeaponActorPackageData, as the .cpp names it; the fields are not identified
 // ActorPackageData: from skyrim_shared/actors/ActorPackageData_6e1000.h, labelled there
 #pragma once
 

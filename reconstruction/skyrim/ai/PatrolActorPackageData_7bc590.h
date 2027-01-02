@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PatrolActorPackageData: EXE_RTTI STANDIN; the two functions are slots 5 and 6 of the table of PatrolActorPackageData
 // ActorPackageData: from skyrim_shared/actors/ActorPackageData_6e1000.h, labelled there
-// PatrolActorPackageData::SaveGame, PatrolActorPackageData::LoadGame, GetReferences, a_buffer, count, handle, refr, i: GUESS(low); invented names
+// PatrolActorPackageData::SaveGame, PatrolActorPackageData::LoadGame, GetReferences, a_buffer, count, handle, refr, i: GUESS(low); the first two override the functions that the base class has under the names of the New Vegas sibling
 // unk08, unk0C, unk30, unk34, flag35, unk38, targetHandle, references: GUESS(low); unk30, unk34, flag35 and unk38 as in the merged header unmapped/support/PatrolActorPackageData_7bc200.h, targetHandle as in unmapped/leaves/PatrolActorPackageData_7bc0f0.h
 // PatrolHandleArray, PatrolHandleArray::operator[], a_index: GUESS(low) STANDIN; the merged array with its elements typed
 // kLastMode: GUESS(low); the highest value of unk08 that loading keeps

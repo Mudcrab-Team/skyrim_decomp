@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // PooledState45d070, PooledState45d070::GetKind, PooledState45d070::Slot00, PooledState45d070::Slot01, PooledState45d070::Slot02, PooledState45d070::Slot03, PooledState45d070::Slot04, StatePool45d070, StatePool45d070::Slot00, StatePool45d070::Slot01, StatePool45d070::Give, StatePools45d070, StatePools45d070::Get45adc0, StatePools45d070::Find45d070, Part44b580, Part44b580::unk00: GUESS(low) STANDIN

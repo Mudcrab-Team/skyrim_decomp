@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // GuardActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)

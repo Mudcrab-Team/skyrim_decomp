@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, REntryCache, FindSlot, EntryT, table, tableSize, name, file, a_name, a_tombstone: from EntryDBBase_20bd20.h, labelled there
 // found, mask, index, remaining, slot, entry, removed: GUESS(low)
+// Adapted bodies: the walk of REntryCache::FindSlot, after REntryCache::Insert in EntryDBBase_20bd20.h (this project)
 #pragma once
 
 #include "EntryDBBase_20bd20.h"
@@ -18,10 +19,12 @@ namespace BSResource
         std::uint32_t       index = a_name.file & mask;
         std::uint32_t       remaining = tableSize;
         do {
-            EntryT** const removed = found;  // the slot of a removed entry passed on the way
+            // NOTE: original: the slot of a removed entry that was passed is kept aside here; an empty slot is taken first and given up for it below.
+            EntryT** const removed = found;
             EntryT** const slot = &table[index];
             EntryT* const  entry = *slot;
             if (entry) {
+                // NOTE: original: the name is compared before the test for the marker of a removed entry.
                 if (entry->name == a_name) {
                     found = slot;
                     remaining = 1;

@@ -33,6 +33,7 @@ inline ActorPackageData* ActorPackageData::CreateDataOfType(std::int32_t a_type)
     switch (a_type) {
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kNone):
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kUnk44):
+        // NOTE: original: these two types have a case of their own, although types that are not listed get nothing either.
         return nullptr;
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kEscort):
         data = new Obj7b9460;
