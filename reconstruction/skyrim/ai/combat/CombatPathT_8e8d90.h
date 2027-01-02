@@ -2,6 +2,7 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fd010.cpp:20 resembles BSTSmartPointer::reset (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // NiRefObject: from gamebryo/nimain/NiObject.h, labelled there
@@ -18,10 +19,13 @@
 // CombatPathingSearchPolicy: EXE_RTTI STANDIN; the empty base that the type descriptor of the navmesh search lists for the search rules
 // GoalPolicy, SearchPolicy, goalPolicy, searchPolicy, Request, Destination, pathingRequest, unk00, BSPathingRequest::unk08, unk08, unk09, unk0A, unk0B, unk0C, unk10, unk20, unk24, unk100, unk104, unk108, unk110, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
+// BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is written from the pinned image listing
+// CombatPathRequest::Slot12, a_object, old: GUESS(low); CombatPathT_8ea590.h has the virtual slot under this name
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
@@ -54,6 +58,23 @@ public:
     // Starts without an object.
     BSTSmartPointer() : _ptr(nullptr) {}
     ~BSTSmartPointer();  // gives the reference back; declared only
+
+    // Takes a share of a_object and gives the share of the object held before back.
+    void reset(T* a_object)
+    {
+        T* const old = _ptr;
+        if (a_object != old) {
+            if (a_object) {
+                // the count is shared across threads
+                _InterlockedIncrement(reinterpret_cast<long*>(&a_object->unk08));
+            }
+            _ptr = a_object;
+            // the count is shared across threads; the last owner deletes the object
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->unk08)) == 0) {
+                delete old;
+            }
+        }
+    }
 
     T* _ptr;  // 00
 };
@@ -144,6 +165,9 @@ template <class T>
 class CombatPathRequest
 {
 public:
+    // Gives the path a pathing request of its own, copied from the one it holds, and returns it.
+    T* Slot12();
+
     BSTSmartPointer<T> pathingRequest;  // 00
 };
 
@@ -178,6 +202,7 @@ class CombatPathingRequest : public PathingRequest
 {
 public:
     CombatPathingRequest();  // callee at 0x8e4d90
+    CombatPathingRequest(const CombatPathingRequest& a_other);  // callee at 0x887c50
     ~CombatPathingRequest() override;
 
     std::uint32_t         unk100;  // 100

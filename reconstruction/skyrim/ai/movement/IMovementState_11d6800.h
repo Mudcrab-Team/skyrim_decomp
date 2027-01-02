@@ -7,14 +7,18 @@
 // DoGetCurrentMaxSpeeds, arSpeeds: from skyrim/ai/movement/IMovementState_122cb80.h, labelled there
 // DoGetEulerAngles, arAngles, apState, arWalkPercent, arRunPercent: GUESS(low); after GetEulerAngles, self, walkPercent and runPercent of the sibling
 // GetMovementSpeedPercents, direction, speed, kTwoPi, kQuarterPi, kThreeQuarterPi, kFiveQuarterPi, kSevenQuarterPi: GUESS(low); names chosen here
-// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// NiPoint3: declared only; defined in gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// Unk_0B: from skyrim/ai/movement/IMovementState_122cb80.h, labelled there
+// GetScale: GUESS(low); as in skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.h
+// DoGetMovementWidth: GUESS(low); as in unmapped/support/MovementPlannerAgentNavmeshBounds_122de40.h
+// DoGetMovementHeight: GUESS(low); its result is the height of a path request in MovementPathManagerAgentLoadedAreaMonitor_1227770.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_f4.cpp:25 resembles MaxSpeeds::MaxSpeeds (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cmath>
 #include <cstdint>
 
-#include "gamebryo/nimain/NiPoint3_f23b90.h"
+struct NiPoint3;
 
 namespace Movement
 {
@@ -67,7 +71,7 @@ public:
     virtual ~IMovementInterface();  // 00
 };
 
-// How an actor moves right now; the virtual functions after slot 08 are left out.
+// How an actor moves right now; the virtual functions after slot 0C are left out.
 struct IMovementState : public IMovementInterface
 {
 public:
@@ -79,6 +83,10 @@ public:
     virtual float DoGetRotationSpeed() = 0;                                     // 06
     virtual void DoGetEulerAngles(NiPoint3& arAngles) = 0;                      // 07
     virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const = 0;  // 08
+    virtual float GetScale() const = 0;                                         // 09
+    virtual float DoGetMovementWidth() const = 0;                               // 0A
+    virtual float Unk_0B() = 0;                                                 // 0B
+    virtual float DoGetMovementHeight() const = 0;                              // 0C
 };
 
 // The angles that the movement directions are told apart by.
