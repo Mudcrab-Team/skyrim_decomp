@@ -198,6 +198,8 @@ public:
 static_assert(sizeof(ExteriorCellScatterTable) == 0x28, "ExteriorCellScatterTable size");
 
 // Stores a task under its key, in place of the one that is there already. An entry of another chain that sits in the key's slot moves away.
+// The steps are those of BSTScatterTable<Traits>::SetAtImpl in bscore/BSTScatterTable.h; this class was merged with members of its own and is not
+// built on that template.
 template <class F>
 bool ExteriorCellScatterTable::SetAtImpl(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_val, F&)
 {

@@ -52,9 +52,9 @@ struct BoundEntry14897b0
 static_assert(sizeof(BoundEntry14897b0) == 0x20, "BoundEntry14897b0 size");
 
 // Runs before an entry goes away with its table; it does nothing.
-// noexcept: in 0x1488250 the table is alive at this call, in the middle of its own destructor, and the exception data has a state open for
-// that destructor. The next call, the release of the entry's value, has a cleanup state of its own. This function cannot throw: its body is
-// empty, as the merged unmapped/leaves/Leaf9f1920.cpp shows.
+// noexcept: the exception data of 0x1488250 has two terminate states, one of the destructor of the table and, inside it, one of the destructor
+// of an entry's value. The first one is open at this call, but its entry in the image begins only at the next call, the release of the value,
+// which has to have it. This function cannot throw: its body is empty, as the merged unmapped/leaves/Leaf9f1920.cpp shows.
 void DiscardEntry14897b0(void** a_key, BoundScripts14897b0* a_value) noexcept;  // external: 0x9f1920
 
 // The table of the bound objects.

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community headers; one name from the Fallout 4 sibling; the pinned image listing).
+// Code origin: original; the lookup in the cache follows REntryCache::Find in bssystem/EntryDBBase_20bd20.h (this project)
 // SPDX-License-Identifier: CC0-1.0
 // Cache_fd3e10, EnterAsReader_fd3e10, LeaveAsReader_fd3e10, HasFile_ec8eb0, GetState_fd3e10, kMissing_fd3e10: GUESS(low) STANDIN
-// GetDBID_fd3e10: from unmapped/support/FreeFunction_43c2b0.h, labelled there
+// GetDBID_fd3e10: GUESS(low); the name that the Fallout 4 sibling gives the same call, with an address added
 // a_cache, a_name, a_cursor, a_path, a_id, path, name, current, expected, state, slot, entry, locations, found: GUESS(low)
 #pragma once
 
@@ -32,7 +32,7 @@ inline void EnterAsReader_fd3e10(Cache_fd3e10& a_cache)
     } while (current != expected);
 }
 
-// Leaves the cache after reading it.
+// Leaves the cache after reading it. UnlockForRead of the cache has the fence before the count; here it comes after it.
 inline void LeaveAsReader_fd3e10(Cache_fd3e10& a_cache)
 {
     _InterlockedDecrement(&a_cache.ctrl);  // the lock word is shared between threads

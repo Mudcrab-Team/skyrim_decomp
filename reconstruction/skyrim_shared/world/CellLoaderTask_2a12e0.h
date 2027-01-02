@@ -231,7 +231,7 @@ extern long g_totalTasks;
 class BSTask
 {
 public:
-    // Initializes the task before other threads can see it.
+    // The state is stored relaxed, since no other thread has the task yet.
     BSTask() : refCount(0)
     {
         taskState.store(0, std::memory_order_relaxed);

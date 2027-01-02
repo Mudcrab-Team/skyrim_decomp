@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: original; the walk over the table is the one of REntryCache::Insert in EntryDBBase_20bd20.h (this project)
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, REntryCache, FindSlot, EntryT, table, tableSize, name, file, a_name, a_tombstone: from EntryDBBase_20bd20.h, labelled there
 // found, mask, index, remaining, slot, entry, removed: GUESS(low)

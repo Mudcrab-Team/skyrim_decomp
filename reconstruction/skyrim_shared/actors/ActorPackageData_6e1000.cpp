@@ -7,7 +7,6 @@
 #include "ActorPackageData_6e1000.h"
 
 #include "bscore/AutoMemContext.h"
-#include "bscore/MemoryManager.h"
 #include "skyrim/ai/TESPackage_49e750.h"
 #include "unmapped/support/Obj7b9460.h"
 #include "unmapped/support/Obj4a2100.h"
@@ -27,21 +26,14 @@ static_assert(sizeof(Obj4a2100) == 0x10, "weapon data size");
 
 constexpr std::uint32_t kPackageDataContext = 0x68;
 
-// Allocate the actor's package data on the game heap.
-inline void* ActorPackageData::operator new(std::size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
-
-// Create state from the type alone, leaving a custom package without an initial source.
+// Create state from the type alone, leaving a custom package without an initial source. The image has this function on its own at 0x6e1210.
 inline ActorPackageData* ActorPackageData::CreateDataOfType(std::int32_t a_type)
 {
     ActorPackageData* data = nullptr;
     switch (a_type) {
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kNone):
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kUnk44):
-        data = nullptr;
-        break;
+        return nullptr;
     case static_cast<std::int32_t>(PACKAGE_PROCEDURE_TYPE::kEscort):
         data = new Obj7b9460;
         break;
@@ -65,7 +57,6 @@ inline ActorPackageData* ActorPackageData::CreateDataOfType(std::int32_t a_type)
 }
 
 // Create state for an actor's package, seeding a custom package with its own data.
-// NOTE: the size 0x202 includes the table of the switch after the code; the CrashLogger size 0x1b1 ends before it.
 ActorPackageData* ActorPackageData::CreateData(TESPackage* a_package)
 {
     AutoMemContext context(kPackageDataContext);

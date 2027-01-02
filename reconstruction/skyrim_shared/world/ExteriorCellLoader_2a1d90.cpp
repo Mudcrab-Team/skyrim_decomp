@@ -24,7 +24,7 @@ inline TESObjectCELL* FindWorldCell(const WorldCellMap& a_table, std::int32_t a_
     return cell;
 }
 
-// Checks the appropriate buffer for an interior or exterior cell.
+// guess: tells whether a cell is in the buffer, which has one list for interiors and one for exteriors.
 inline bool IsBuffered(TES* a_tes, TESObjectCELL* a_cell)
 {
     if (a_cell->cellFlags.rawFlags & kInterior) {
@@ -33,7 +33,7 @@ inline bool IsBuffered(TES* a_tes, TESObjectCELL* a_cell)
     return a_tes->Function1ab720(a_cell);
 }
 
-// Reuses a buffered cell or queues a load if no request for those coordinates is pending.
+// Queues a load of a cell unless one for the same coordinates is pending. guess: a cell that is still in a buffer is used again.
 void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x, std::int16_t a_y, bool a_full3D)
 {
     if (!a_world) {

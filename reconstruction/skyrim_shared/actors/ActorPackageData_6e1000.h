@@ -21,6 +21,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
+
 class TESPackage;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
@@ -29,8 +31,8 @@ class BGSLoadGameBuffer;
 class ActorPackageData
 {
 public:
-    // The allocator at 0x10b9f0 also serves BSTArray and other engine classes.
-    static void* operator new(std::size_t a_size);
+    // Comes from the game's heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     virtual ~ActorPackageData();                         // 00, external: 0x6e0fe0
     virtual std::int32_t GetType();                      // 01

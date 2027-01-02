@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: original; the lookup in the cache follows REntryCache::Find in bssystem/EntryDBBase_20bd20.h (this project)
 // SPDX-License-Identifier: CC0-1.0
 // 0xfd3e10 GetDBID_fd3e10
 // Adapted bodies: none
