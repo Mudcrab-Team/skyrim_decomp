@@ -4,12 +4,13 @@
 // Adapted bodies: QueuedReference::QPriority (f4g_1400e1ac0.cpp:394)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_2_f4.cpp:722
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_7_f4.cpp:158 (QueuedReference::SetPriority, IO_TASK_PRIORITY_CRITICAL; names only)
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedReference::QueueModels, QueuedReference::QPriority, AddRequest, QueuedReference::iKey, QueuedReference::hRef, QueuedReference::ProjectToLoadA, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QueuedReference::QueueModels, QueuedReference::QPriority, AddRequest, QueuedReference::iKey, QueuedReference::hRef, QueuedReference::ProjectToLoadA, QueuedReference::SetPriority, IO_TASK_PRIORITY, IO_TASK_PRIORITY_CRITICAL: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSStaticStringT, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // cBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // BSModelDB, DBTraits, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, a_model, a_args, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
+// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, a_model, a_args, a_priority, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
 // ObjectRefHandle, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -20,6 +21,7 @@
 
 enum IO_TASK_PRIORITY : std::uint32_t
 {
+    IO_TASK_PRIORITY_CRITICAL = 0,
 };
 
 namespace BSModelDB
@@ -61,7 +63,9 @@ public:
 
     virtual ~QueuedReference();  // 00
     virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
+    virtual void Slot07();
+    virtual void SetPriority(IO_TASK_PRIORITY a_priority);  // 08
+    virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
     virtual void QueueModels();  // 13; compared: 0x1939e0; asks for the model of the reference and the files of its destruction stages
 

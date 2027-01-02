@@ -1,10 +1,10 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; the merged units bsscript/VirtualMachine_14b0e40.h, bsscript/CodeTasklet_14d16e0.h, bsscript/BSTHashMap_14ca280.cpp, bscore/BSTScatterTable.h, bscore/BSTScatterTableKernel_12b7770.h and unmapped/support/Table14c9f60.cpp, labelled there; the CrashLogger PDB names; the pinned image listing).
-// Code origin: SetWaitingForLatent adapted from the cited sibling body, corrected to the pinned image listing; the table bodies follow the merged units named above
+// Code origin: SetWaitingForLatent adapted from the cited sibling body, corrected to the pinned image listing; the body of Lookup follows the merged units named above
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14273e140.cpp:724
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14b9ee0 BSScript::Internal::VirtualMachine_14b9ee0::SetWaitingForLatent
-// Adapted bodies: SetWaitingForLatent, from that file (CC0-1.0); in the header Lookup, from the merged bsscript/BSTHashMap_14ca280.cpp, and SetAtImpl, ConstructEntry, HashOf and GetNewEntry, from the merged bscore/BSTScatterTable.h and bscore/BSTScatterTableKernel_12b7770.h
+// Adapted bodies: SetWaitingForLatent, from that file (CC0-1.0); in the header Lookup, from the merged bsscript/BSTHashMap_14ca280.cpp
 #include "VirtualMachine_14b9ee0.h"
 
 namespace BSScript

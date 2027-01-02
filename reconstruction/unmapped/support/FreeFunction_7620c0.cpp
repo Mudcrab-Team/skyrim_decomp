@@ -15,7 +15,7 @@ void SaveTimedEntries(const TimedEntryArray7620c0* a_entries, SaveBuffer7620c0* 
     for (std::uint32_t i = 0; i < count; ++i) {
         const TimedEntry7620c0& entry = (*a_entries)[i];
         a_buffer->SaveValue(entry.value);
-        const std::uint32_t now = timeGetTime();
+        const std::uint32_t now = GetTickCount();
         const std::uint64_t elapsed = now - entry.time;
         a_buffer->SaveValue(elapsed);
     }

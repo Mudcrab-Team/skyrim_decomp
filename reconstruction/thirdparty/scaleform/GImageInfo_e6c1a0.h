@@ -5,12 +5,16 @@
 // InitDynamicTexture, Update, Map, Unmap, GetRenderer, IsDataValid, GetUserData, SetUserData, AddChangeHandler, RemoveChangeHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, GImageInfoBase, GetWidth, GetHeight, GetTexture, CreateSubImage, GetRect, GetImageInfoType, GImageInfoBaseImpl, texture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // textureUsage, GRect, GImage, GImageInfo, image, targetWidth, targetHeight, releaseImage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ImageTexUsage, kWrap, format, width, height, pitch, data, dataSize, mipMapCount, colorMap, GColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GAtomicInt: from GFxSpriteDef_d5a700.h, labelled there
 // GTextureMapRect, GTextureUpdateRect, AddRef, Release: GUESS(low)
 #pragma once
 
+#include "GFxSpriteDef_d5a700.h"
 #include "GRefCountImplCore.h"
 #include "GRectF.h"
 
+class GColor;
 class GImageBase;
 class GRenderer;
 struct GTextureMapRect;
@@ -36,6 +40,12 @@ public:
         virtual bool Recreate(GRenderer* a_renderer);                          // 02
     };
 
+    // What a texture is for; the parts can be combined, and only one is known here.
+    enum ImageTexUsage : std::int32_t
+    {
+        kWrap = 1
+    };
+
     virtual ~GTexture();                                                                                                                                        // 00
     virtual bool         InitTexture(GImageBase* a_im, std::int32_t a_usage);                                                                                   // 01
     virtual bool         InitDynamicTexture(std::int32_t a_width, std::int32_t a_height, std::int32_t a_format, std::int32_t a_mipmaps, std::int32_t a_usage);  // 02
@@ -52,18 +62,17 @@ public:
     void AddRef()
     {
         // Textures are shared between threads, so the count changes with a locked instruction.
-        _InterlockedExchangeAdd(&refCount, 1);
+        refCount.Increment();
     }
     void Release()
     {
         // The other half of AddRef: the last owner deletes the texture.
-        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
+        if (refCount.Decrement() == 0) {
             delete this;
         }
     }
 
-    // volatile: the count is changed by locked instructions, whose intrinsics take a volatile long
-    volatile long refCount;  // 08
+    GAtomicInt<std::int32_t> refCount;  // 08
 };
 
 // A rectangle with corners of one number type; only named here.
@@ -100,10 +109,26 @@ public:
 };
 static_assert(sizeof(GImageInfoBaseImpl) == 0x28, "GImageInfoBaseImpl size");
 
-// Pixels in the memory of the program. A partial view: their format and size follow.
-class GImage : public GRefCountNTSImpl
+// The size and the pixels of a picture in the memory of the program.
+class GImageBase
+{
+public:
+    std::uint32_t      format;       // 00
+    std::uint32_t      width;        // 04
+    std::uint32_t      height;       // 08
+    std::uint32_t      pitch;        // 0C
+    std::uint8_t*      data;         // 10
+    std::uint32_t      dataSize;     // 18
+    std::uint32_t      mipMapCount;  // 1C
+    GArrayData<GColor> colorMap;     // 20
+};
+static_assert(sizeof(GImageBase) == 0x38, "GImageBase size");
+
+// A picture in the memory of the program that counts its owners.
+class GImage : public GRefCountNTSImpl, public GImageBase
 {
 };
+static_assert(sizeof(GImage) == 0x48, "GImage size");
 
 // An image that can be drawn, from a texture or from pixels that become a texture later.
 class GImageInfo : public GImageInfoBaseImpl

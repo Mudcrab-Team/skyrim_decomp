@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources; sibling sources cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources; sibling game-code name and body of GetNewEntry through the merged bscore/BSTScatterTable.h; sibling sources cited for a resemblance only).
 // Code origin: declarations after CommonLibSSE-NG, reduced to what the including units use; other names as labelled; inline bodies are original unless credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTSmartPointer (:8, :13, :42, :59, :66, :107, :113, :166 and :178 of include/RE/B/BSTSmartPointer.h; an assignment and a reset share the new object before the old one is let go); BSIntrusiveRefCounted::IncRef and DecRef (include/RE/B/BSIntrusiveRefCounted.h:13 and :19); BSSpinLock::Unlock, BSSpinLockGuard (src/RE/B/BSAtomic.cpp:54, :103 and :109); BSTScatterTable iterator, begin, end, size and do_find (include/RE/B/BSTHashMap.h:168, :181, :268 to :277 and :432); BSTArray front, back, data, begin, end, empty, clear, push_back and pop_back (include/RE/B/BSTArray.h:480 to :557); BSTSmallSharedArray operator[], data, empty and size (include/RE/B/BSTArray.h:719 to :751; empty is the other way round there) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT). NonNullString is shaped like NonNullString27b620 of the merged skyrim_shared/forms/TESObjectANIO_27b620.h.
+// Adapted bodies: BSTSmartPointer (:8, :13, :42, :59, :66, :107, :113, :166 and :178 of include/RE/B/BSTSmartPointer.h; an assignment and a reset share the new object before the old one is let go); BSIntrusiveRefCounted::IncRef and DecRef (include/RE/B/BSIntrusiveRefCounted.h:13 and :19); BSSpinLock::Unlock, BSSpinLockGuard (src/RE/B/BSAtomic.cpp:54, :103 and :109); BSTScatterTable iterator, begin, end, size and do_find (include/RE/B/BSTHashMap.h:168, :181, :268 to :277 and :432); BSTArray front, back, data, begin, end, empty, clear, push_back and pop_back (include/RE/B/BSTArray.h:480 to :557); BSTSmallSharedArray operator[], data, empty and size (include/RE/B/BSTArray.h:719 to :751; empty is the other way round there) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT). NonNullString is shaped like NonNullString27b620 of the merged skyrim_shared/forms/TESObjectANIO_27b620.h. BSTScatterTable::SetAtImpl, HashOf and GetNewEntry follow the merged bscore/BSTScatterTable.h and the bscore/BSTScatterTableKernel_12b7770.h it includes; BSTScatterTable::ConstructEntry comes from the merged bsscript/PropertyTypeInfo_14d6740.cpp; the copy constructor of BSTSmallSharedArray follows ObjectList14c9a20 of the merged bsscript/ObjectListEntry14c9a20.cpp.
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (BSTScatterTable::GetNewEntry, through bscore/BSTScatterTable.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:43 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_3_f4.cpp:654 resembles const_iterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -24,18 +25,22 @@
 // BSTMessageQueue::TryPop, BSTCommonMessageQueue, BSTCommonMessageQueue::Push, BSTCommonMessageQueue::TryPush, BSTCommonMessageQueue::Pop, BSTCommonMessageQueue::TryPop, BSTCommonMessageQueue::PushInternal, BSTCommonMessageQueue::PopInternal, BSTCommonMessageQueue::lock, BSTCommonMessageQueue::pad0C, BSTCommonLLMessageQueue, BSTCommonLLMessageQueue::freeList, BSTCommonLLMessageQueue::head, BSTCommonLLMessageQueue::tail: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTCommonStaticMessageQueue, BSTCommonStaticMessageQueue::queueBuffer, BSTCommonStaticMessageQueue::numEntries, BSTCommonStaticMessageQueue::pushIdx, BSTCommonStaticMessageQueue::popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmallSharedArray::clear, BSTSmallSharedArray::push_back, BSTSmallSharedArray::erase, BSTSmallSharedArray::_capacity, BSTSmallSharedArray::_local, NonNullString, NonNullString::NonNullString, FormatString, ScriptMemoryContext, ScriptMemoryContext::kScriptGeneralContext, ScriptMemoryContext::kScriptTaskletContext, ScriptMemoryContext::kScriptValueContext, ScriptMemoryContext::kScriptBindingContext: GUESS(low)
-// BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::~BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::_lock, BSTSmartPointer::TryAcquire, BSTSmartPointer::TryRelease, GetCRC32, BSTScatterTable::Entry, Entry::key, Entry::value, const_iterator::GetKey, const_iterator::_entry, const_iterator::_end, BSTScatterTable::ConstructEntry, BSTScatterTable::_alloc, BSTHashMapHeader: GUESS(low)
+// BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::~BSSpinLockGuard_199fa0, BSSpinLockGuard_199fa0::_lock, BSTSmartPointer::TryAcquire, BSTSmartPointer::TryRelease, GetCRC32, BSTScatterTable::Entry, Entry::key, Entry::value, const_iterator::GetKey, const_iterator::_entry, const_iterator::_end, BSTScatterTable::ConstructEntry, BSTScatterTable::HashOf, BSTScatterTable::_alloc, BSTHashMapHeader: GUESS(low)
 // BSTHashMapHeader::_unk00, BSTHashMap::Lookup, BSTHashMap::Remove, BSTArrayHeapAllocator::Deallocate, BSTArrayHeapAllocator::_pad0C, BSTArrayBase::_pad04, BSTArrayAllocatorFunctor::_allocator, BSTArray::Reserve, BSTArray::SetSize, BSTArray::CopyTo, BSTArray::RemoveItems, BSTArray::ConstructElement, BSTSmallSharedArray::DeallocateElements, BSTSmallSharedArray::ForEach, BSTSmallSharedArray::_heap: GUESS(low)
 // BSScrapArrayAllocator::Deallocate, BSScrapArrayAllocator::_pad14: GUESS(low)
-// NoOpPreviousValueFunctor, BSTScatterTable::SetAtImpl, BSTArrayBase::AddUninitialized, BSTArrayBase::SetAllocSize: SYMBOLS(tesv-2013-map)
+// NoOpPreviousValueFunctor, BSTScatterTable::SetAtImpl, BSTScatterTable::Rehash, BSTArrayBase::AddUninitialized, BSTArrayBase::SetAllocSize: SYMBOLS(tesv-2013-map)
+// BSTScatterTable::GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTHashMap, BSTArrayAllocatorFunctor, BSTArrayAllocatorFunctor::BSTArrayAllocatorFunctor: EXE_RTTI
 // a_rhs, a_size, a_pauseAttempts, a_lock, a_key, a_entry, a_next, a_value, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_capacity, a_count, a_event, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
-// a_text, a_buffer, a_format, a_object, a_hash, a_end, a_previous, a_functor, a_newCapacity, a_allocator, a_to, a_index, a_element, a_elements: GUESS(low); parameters
+// a_text, a_buffer, a_format, a_object, a_hash, a_end, a_previous, a_functor, a_newCapacity, a_allocator, a_to, a_index, a_element, a_elements, a_entries: GUESS(low); parameters
+// hash, found, count, mask, entry, entries, place, stored, unused, home: GUESS(low); locals of the table bodies
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <intrin.h>
+#include <new>
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
@@ -343,9 +348,46 @@ public:
     std::uint32_t size() const { return _capacity - _free; }
 
     // Fills an unused entry.
-    static void ConstructEntry(Entry* a_entry, Entry* a_next, const Key& a_key, const T& a_value);
+    // Properties by name: compared: 0x14e3f20. Attached scripts: callee at 0x14c9a20.
+    static void ConstructEntry(Entry* a_entry, Entry* a_next, const Key& a_key, const T& a_value)
+    {
+        new (a_entry) Entry{ a_key, a_value, a_next };
+    }
+
+    // The checksum of a key.
+    static std::uint32_t HashOf(const Key& a_key)
+    {
+        std::uint32_t hash;
+        GetCRC32(hash, a_key);
+        return hash;
+    }
+
+    // Takes an unused entry, searching downwards from the last one taken; null when there is none.
+    Entry* GetNewEntry(Entry* a_entries)
+    {
+        Entry* found = nullptr;
+        const std::uint32_t count = _free;
+        if (count) {
+            const std::uint32_t mask = _capacity - 1;
+            do {
+                _good = (_good - 1) & mask;
+                Entry* const entry = &a_entries[_good];
+                if (!entry->next) {
+                    found = entry;
+                }
+            } while (!found);
+            _free = count - 1;
+        }
+        return found;
+    }
+
+    // Doubles the block of entries, or gives the table its first one.
+    // Names to numbers: callee at 0x14cbad0. Numbers to names: callee at 0x14cb850. Stacks by number: callee at 0x14cb380.
+    // Attached scripts: callee at 0x14cc250.
+    void Rehash();
 
     // Stores a value under a key. The functor is shown the value it replaces.
+    // Names to numbers: callee at 0x14c56a0. Numbers to names: callee at 0x14c5500. Stacks by number: callee at 0x14c5120.
     // Attached scripts: callee at 0x14c5c50.
     bool SetAtImpl(const Key& a_key, const T& a_value, NoOpPreviousValueFunctor<T>& a_previous);
 
@@ -376,6 +418,49 @@ public:
     ScrapHeap*     _alloc;     // 18, unused by tables of the process heap
     Entry*         _entries;   // 20
 };
+
+// A stored key gets the new value, a new key gets an entry of its own, and the table grows until there is one. Always returns
+// true. The functor takes nothing, so it is not called.
+template <class Key, class T>
+bool BSTScatterTable<Key, T>::SetAtImpl(const Key& a_key, const T& a_value, NoOpPreviousValueFunctor<T>&)
+{
+    const std::uint32_t hash = HashOf(a_key);
+    for (;;) {
+        if (Entry* const entries = _entries) {
+            Entry* const place = &entries[hash & (_capacity - 1)];
+            if (!place->next) {
+                ConstructEntry(place, const_cast<Entry*>(_sentinel), a_key, a_value);
+                --_free;
+                return true;
+            }
+            Entry* stored = place;
+            do {
+                if (stored->key == a_key) {
+                    stored->value = a_value;
+                    return true;
+                }
+                stored = stored->next;
+            } while (stored != _sentinel);
+            if (Entry* const unused = GetNewEntry(entries)) {
+                Entry* home = &entries[HashOf(place->key) & (_capacity - 1)];
+                if (place == home) {
+                    ConstructEntry(unused, place->next, a_key, a_value);
+                    place->next = unused;
+                } else {
+                    // The entry here belongs to another chain: move it to the unused one and point its chain there.
+                    while (home->next != place) {
+                        home = home->next;
+                    }
+                    std::memcpy(unused, place, sizeof(Entry));
+                    home->next = unused;
+                    ConstructEntry(place, const_cast<Entry*>(_sentinel), a_key, a_value);
+                }
+                return true;
+            }
+        }
+        Rehash();
+    }
+}
 
 // The word in front of a map's table.
 class BSTHashMapHeader
@@ -551,6 +636,17 @@ public:
         _size(0),
         _capacity(0)
     {
+    }
+
+    // Shares the one element of the other array, or takes over its block. The capacity stays unset, as in the assignment.
+    BSTSmallSharedArray(const BSTSmallSharedArray& a_rhs) :
+        _size(a_rhs._size)
+    {
+        if (_size == 1) {
+            new (&_local) T(a_rhs._local);
+        } else {
+            _heap = a_rhs._heap;
+        }
     }
 
     ~BSTSmallSharedArray()
