@@ -40,6 +40,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "45 constructor, owner and caller forms of the lock and of the owner pointer",
+        "a bool local for the null test fixes this function but breaks the matched 0x4014b0, which uses the same lock class"
+      ],
+      "still_differs": "The owner copy comes after the null test instead of before it.",
+      "suspected_cause": "the shared lock class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

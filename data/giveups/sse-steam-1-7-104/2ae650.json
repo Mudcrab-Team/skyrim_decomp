@@ -24,6 +24,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "about 400 forms of the bound, corner, height range and geometry helpers"
+      ],
+      "still_differs": "Same instructions and control flow. The target frame is 16 bytes larger with one unused eight-byte slot, and base and index are exchanged in three element reads.",
+      "suspected_cause": "an inlined helper with one more local that is later removed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -24,6 +24,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "one exit against several returns; the eight unwind states prove one exit",
+        "about 130 spellings of how the current frame is chosen",
+        "visible bodies of the callees"
+      ],
+      "still_differs": "The target joins both arms of the frame choice and then tests the result, the draft threads the null arm. The saved registers are rotated and two argument moves are in the other order.",
+      "suspected_cause": "an inline accessor for the current frame",
+      "best_similarity": 83.2,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

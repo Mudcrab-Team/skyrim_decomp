@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 40 spellings of the accessor of the small array, also on an allocator base as in the merged BSTSmallArray",
+        "a conditional and an incremented first page",
+        "right: the null test around the profiler call, the profiled frame as a local, the signed capacity, the page size read first"
+      ],
+      "still_differs": "The target computes the address of the storage once per arm and keeps it for the loop; the draft computes it once before the test.",
+      "suspected_cause": "the two arms of the accessor reach the storage through different helpers",
+      "best_similarity": 78.77,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

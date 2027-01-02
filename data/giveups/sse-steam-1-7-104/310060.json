@@ -40,6 +40,23 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/310060-mobile-list-removal.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 290 spellings: free and member Find and Remove, visible callees, reference parameters, branch order",
+        "the RemoveFast and Remove forms that closed 0x310930 do not help"
+      ],
+      "still_differs": "The registers of the world space and the reference are exchanged throughout.",
+      "suspected_cause": "one more or one fewer use of either pointer inside an inlined helper",
+      "best_similarity": 83.87,
+      "similarity_basis": "104 of 124 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

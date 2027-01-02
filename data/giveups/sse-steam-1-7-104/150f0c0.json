@@ -24,6 +24,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/150f0c0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 550 spellings of the two loops and their indices, with nine recipes"
+      ],
+      "still_differs": "In the target the inner light index shares one register with the zero constant through the outer loop; in the draft it gets a fresh zero.",
+      "suspected_cause": "the inner loop comes from an inlined helper whose shape is not known; retry only with that helper",
+      "best_similarity": 76.97,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

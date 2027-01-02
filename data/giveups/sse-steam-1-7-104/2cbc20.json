@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "49 forms: accessor kinds, copy constructor of the counted pointer, the append step, branch order, visible callees"
+      ],
+      "still_differs": "The registers of two addresses kept over the loop (reference count and object reference) are exchanged.",
+      "suspected_cause": "the order in which the two addresses are moved out of the loop",
+      "best_similarity": 95.81,
+      "similarity_basis": "183 of 191 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

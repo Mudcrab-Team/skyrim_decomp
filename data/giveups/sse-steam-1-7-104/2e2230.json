@@ -41,6 +41,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 650 sampled spellings over independent choices",
+        "one component as a plain float, a vector load and store, a union, a struct, a one-float class, a copied vector, a scalar extract",
+        "the scale by value, by reference and as a vector multiply; the scaled point by output parameter, by value, in a loop",
+        "order of the first three locals; the class test as a cast or as a test",
+        "driven flag, activity flag, motion flags, velocity reads and transform reads in several forms each"
+      ],
+      "still_differs": "With a plain float read only two registers (body and driven flag) are exchanged and three unread stack stores are missing. With a vector store those are there, but the save state and the buffer exchange registers.",
+      "suspected_cause": "the getter of one position component keeps an unread copy on the stack but hands a plain float on; its spelling is unknown",
+      "best_similarity": 86.75,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

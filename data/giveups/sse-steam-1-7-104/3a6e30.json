@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a6e30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 110 forms: ways to delete, accessors by value and by reference, helpers, scopes, ways to clear the arrays"
+      ],
+      "still_differs": "Equal size. Both loops that delete the phases and the actions load the index before the base of the array; the target loads the base first.",
+      "suspected_cause": "an array accessor that the two loops share",
+      "best_similarity": 96.35,
+      "similarity_basis": "818 of 849 aligned matching bytes, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

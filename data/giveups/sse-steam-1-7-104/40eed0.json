@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 900 combinations of fade tests, percentage locals, clamp forms and helper order, with fast floats"
+      ],
+      "still_differs": "One percentage load comes after the start-fade test instead of before it.",
+      "suspected_cause": "the percentage is read through an inlined helper of unknown shape",
+      "best_similarity": 99.34,
+      "similarity_basis": "299 of 301 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
