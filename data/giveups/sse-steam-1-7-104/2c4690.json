@@ -21,6 +21,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "testing for an interior cell after the region list was asked for: matches, but the getter already gives no list for an interior, so it was refused",
+        "testing the region list only",
+        "testing the cell before the region list is asked for",
+        "testing only the cell and leaving the list to the loop",
+        "no early return"
+      ],
+      "still_differs": "the original tests the cell again after the inlined getter; without that test the registers of the whole function move",
+      "suspected_cause": "the original source repeats the test of the getter, as both sibling games do",
+      "best_similarity": 67.64,
+      "similarity_basis": "aligned matching bytes of the last compare of that source",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

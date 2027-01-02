@@ -34,6 +34,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the form that passes, with forced inlining of the list's fast removal",
+        "about 55 forms without it: linkage of the helper, its shape, accessors, separate locals, the smart pointer and lock variants"
+      ],
+      "still_differs": "Without forced inlining the fast removal stays a call",
+      "suspected_cause": "The caller or the helper is smaller in the original than here; the Fallout 4 sibling forces the inlining by hand as well, so nothing supports it as the original's form",
+      "best_similarity": 73.45,
+      "similarity_basis": "aligned matching bytes, local variant checker",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

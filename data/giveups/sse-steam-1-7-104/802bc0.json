@@ -37,6 +37,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "testing both the trigger flag and the target before the timer is set: matches, but the target is never null there, so it was refused",
+        "testing the trigger flag only: just the test of the target is missing",
+        "testing the target only",
+        "the player is not stored as the target"
+      ],
+      "still_differs": "the original also tests the target for null although both ways of triggering leave one",
+      "suspected_cause": "a sibling game sets the wanted target in this block and tests it there; here only the test is left",
+      "best_similarity": 95.59,
+      "similarity_basis": "aligned matching bytes of the last compare of that source",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
