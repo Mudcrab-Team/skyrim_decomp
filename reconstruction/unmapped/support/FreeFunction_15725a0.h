@@ -1,8 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information via bsshader/BSCapsuleConstructor_1572530.h; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling; the executable's run-time type information via bsshader/BSCapsuleConstructor_1572530.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; BSCapsuleConstructor and AddIndexedShape from bsshader/BSCapsuleConstructor_1572530.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_5_f2.cpp:164
 // SPDX-License-Identifier: CC0-1.0
 // Vec3_15725a0, Matrix3_15725a0, Function15725a0, g_unitAxis20ced68, a_owner, a_radius, a_start, a_end, a_color, a_x, a_y, a_z: GUESS(low) STANDIN
 // Vec3_15725a0::x, Vec3_15725a0::y, Vec3_15725a0::z, Vec3_15725a0::Unitize, Matrix3_15725a0::entry: GUESS(low)
+// MakeRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); via gamebryo/niparticle/NiPSysMeshUpdateModifier_fa1be0.h
 #pragma once
 
 #include <cmath>

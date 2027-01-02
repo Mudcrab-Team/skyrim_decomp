@@ -1,9 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information via bsshader/BSCapsuleConstructor_1572530.h; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling; the executable's run-time type information via bsshader/BSCapsuleConstructor_1572530.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; MakeRotation follows gamebryo/niparticle/NiPSysMeshUpdateModifier_fa1be0.h and NiASin follows skyrim/camera/World_997f50.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x15725a0 Function15725a0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_5_f2.cpp:164
 // Adapted bodies: MakeRotation follows gamebryo/niparticle/NiPSysMeshUpdateModifier_fa1be0.h; NiASin follows skyrim/camera/World_997f50.h
+// MakeRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "FreeFunction_15725a0.h"
 
 namespace
