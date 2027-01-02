@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the record of queued paths of the merged CombatPathManager_8dcf80.h, which gives 389 of 417 bytes",
+        "a record that starts as all zero, whose three counted pointers have no constructor"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the merged header would have to give its three pointers up to such a record; then 0x8dcf80 has to be compared again",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
