@@ -1,6 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the sources of the included header).
 // Code origin: written from the pinned image listing; the class of the quest is in the included header
-// AlwaysMatchFunctor, IsRefAlias, IsLocAlias, IsTemporary, kTemporaryBit, a_form, a_alias: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: AsRefAlias from the merged skyrim_shared/quest/TESQuest_3d44b0.h; AsLocAlias is the same test for the other kind of alias
+// BGSLocAlias: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// AlwaysMatchFunctor, AsRefAlias, AsLocAlias, IsTemporary, kTemporaryBit, a_form, a_alias: GUESS(low)
 // g_refAliasTypeName31e0290, g_locAliasTypeName31e0190: GUESS(low); as in other merged units
 #pragma once
 
@@ -25,14 +28,27 @@ inline bool IsTemporary(const TESForm& a_form)
     return ((a_form.formFlags >> kTemporaryBit) & 1) != 0;
 }
 
-// Tells whether an alias is there and is one for a reference.
-inline bool IsRefAlias(const BGSBaseAlias* a_alias)
+// The alias as a reference alias, or null when there is none or it is of another type.
+inline BGSRefAlias* AsRefAlias(BGSBaseAlias* a_alias)
 {
-    return a_alias && a_alias->QType().value == g_refAliasTypeName31e0290.value;
+    BGSRefAlias* result = nullptr;
+    if (a_alias && a_alias->QType().value == g_refAliasTypeName31e0290.value) {
+        result = static_cast<BGSRefAlias*>(a_alias);
+    }
+    return result;
 }
 
-// Tells whether an alias is there and is one for a location.
-inline bool IsLocAlias(const BGSBaseAlias* a_alias)
+// A role that a location fills. Partial view: none of its own members are used.
+class BGSLocAlias : public BGSBaseAlias
 {
-    return a_alias && a_alias->QType().value == g_locAliasTypeName31e0190.value;
+};
+
+// The alias as a location alias, or null when there is none or it is of another type.
+inline BGSLocAlias* AsLocAlias(BGSBaseAlias* a_alias)
+{
+    BGSLocAlias* result = nullptr;
+    if (a_alias && a_alias->QType().value == g_locAliasTypeName31e0190.value) {
+        result = static_cast<BGSLocAlias*>(a_alias);
+    }
+    return result;
 }

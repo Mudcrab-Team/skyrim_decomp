@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (found by the origin check; nothing was adapted from it; CC0-1.0)
 // TESForm, TESObjectREFR, TESTopic, TESTopicInfo, DialogueItem, DialogueResponse, BGSSoundOutput, BSISoundOutputModel, SubtitleManager, ExtraDataList, BaseExtraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::AsReference2, TESObjectREFR::Get3D2, TESObjectREFR::data, TESObjectREFR::extraList, ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList::data, BaseExtraList::presence, OBJ_REFR, TOPIC_INFO_DATA::kCustomSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::AsReference2, TESObjectREFR::Get3D2, TESObjectREFR::data, TESObjectREFR::extraList, ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList::data, BaseExtraList::presence, OBJ_REFR, TOPIC_INFO_FLAGS, kCustomSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueResponse::text, DialogueResponse::voice, TESTopicInfo::data, BGSSoundOutput::data, BGSSoundOutput::Data, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromFile, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, BSResource, BSResource::ID, BGSDefaultObjectManager, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle::Play, BSSoundHandle::SetPosition, BSSoundHandle::SetObjectToFollow, BSSoundHandle::SetOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in Character_68ddc0.h
@@ -220,6 +220,12 @@ static_assert(offsetof(DialogueResponse, voice) == 0x18, "DialogueResponse::voic
 class TESTopicInfo : public TESForm
 {
 public:
+    // Bits of the line's data flags.
+    enum TOPIC_INFO_FLAGS : std::uint16_t
+    {
+        kCustomSoundOutput = 1 << 13
+    };
+
     struct TopicInfoData
     {
         std::uint16_t flags;       // 0
@@ -230,7 +236,7 @@ public:
     BGSSoundOutput* Function3f2930() const;  // callee at 0x3f2930, the line's own output model
 
     // Whether the line names an output model of its own.
-    bool HasCustomSoundOutput() const { return (data.flags >> 13) & 1; }
+    bool HasCustomSoundOutput() const { return (data.flags & kCustomSoundOutput) != 0; }
 
     std::uint32_t unk20[7];  // 20
     TopicInfoData data;      // 3C

@@ -30,7 +30,7 @@ void TESObjectREFR::InitAnimation()
             Function553bc0();
         }
 
-        // The cited sibling also asks for the graphs a second time, after either way of starting.
+        // Either kind of animation changes what the save has to keep.
         if (StartPlainAnimation(model, hasGraphs) || hasGraphs) {
             ForceChange(kAnimation);
         }

@@ -4,7 +4,7 @@
 // TESWorldSpace::SetLocationForCellKey, BSTMapBase::SetElement, BSTMapBase::RemoveElement: SYMBOLS(tesv-2013-map)
 // TESWorldSpace, TESWorldSpace::locationMap, BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTMapBase, AlwaysMatchFunctor: STANDIN SYMBOLS(tesv-2013-map)
-// LocationMapTraits, kFormContext, unk00, a_key, a_value, a_location, previous: GUESS(low)
+// LocationMapTraits, kPersistentDataContext, unk00, a_key, a_value, a_location, previous: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -76,4 +76,4 @@ public:
 static_assert(offsetof(TESWorldSpace, locationMap) == 0x100, "TESWorldSpace::locationMap offset");
 
 // The memory context of the persistent data of a worldspace.
-constexpr std::uint32_t kFormContext = 0x6B;
+constexpr std::uint32_t kPersistentDataContext = 0x6B;

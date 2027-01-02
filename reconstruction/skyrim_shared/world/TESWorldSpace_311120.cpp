@@ -10,7 +10,7 @@
 // Stores the location of a grid cell, or forgets it when there is none.
 void TESWorldSpace::SetLocationForCellKey(std::uint32_t a_key, BGSLocation* a_location)
 {
-    AutoMemContext context(kFormContext);
+    AutoMemContext context(kPersistentDataContext);
     if (a_location) {
         locationMap.SetElement(a_key, a_location);
     } else {

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the queue and the focus groups follow the merged thirdparty/scaleform/MovieActionQueue_d45490.h, the array the merged thirdparty/scaleform/GFxIMEManager_dd4060.h, the function reference the merged thirdparty/scaleform/ScriptCall_d364b0.h.
+// Code origin: original reconstruction from the pinned image listing; the queue follows the merged thirdparty/scaleform/MovieActionQueue_d45490.h, the array the merged thirdparty/scaleform/GFxIMEManager_dd4060.h, the function reference the merged thirdparty/scaleform/ScriptCall_d364b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view that only places the listener part
 // GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -9,11 +9,8 @@
 // GASValueArray, DestructBackward, ResizeWithEmptyValues, Resize, Reserve, PushBack, data, size, capacity, element, oldSize, newCapacity, desc: GUESS(low)
 // ActionTarget, QueuedAction, SetNativeCall, NativeFunction, kNone, kNativeCall, next, type, character, script, event, nativeFunction, arguments, queueId: GUESS(low)
 // MovieActionQueue, AddAction, Find_d47cb0, queuedActions: GUESS(low)
-// GFxMovieRoot::controllerGroups, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxFocusGroupDescr, lastFocused: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxCharacterWeakProxy, GFxCharacterWeakPtr, Get, proxy, focusGroups, focusGroupCount, kMaxControllers, GetFocusGroup, GetFocusedCharacter: GUESS(low)
-// IntegerValue, GetController, GetKeyCode, GetSpecialKeys, kKeyDown, kKeyUp, kControllerShift, kSpecialKeysShift: GUESS(low)
-// DocView, editorKit, EditorKit, EditTextDef, definition, document, TextCharacterBase, IsReadOnly_d94d30, IsSelectable_d94d60, HandleKeyEvent, Functiond95000: GUESS(low)
+// GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TextCharacterBase: GUESS(low)
 // unk names: GUESS(low); fields whose names are unknown
 // All parameters: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0).
@@ -68,13 +65,6 @@ public:
     T* get() const { return object; }
 
     T* object;  // 00
-};
-
-// A script value that holds a whole number.
-class IntegerValue : public GASValue
-{
-public:
-    explicit IntegerValue(std::int32_t a_number) : GASValue(kInteger) { integer = a_number; }
 };
 
 // A script value that holds a string.
@@ -189,20 +179,7 @@ private:
 // What happened to a clip, with the key and the mouse button that belong to it.
 struct GFxEventId
 {
-    static constexpr std::uint32_t kKeyDown = 0x40;
-    static constexpr std::uint32_t kKeyUp = 0x80;
-    static constexpr std::int32_t kControllerShift = 24;
-    static constexpr std::uint32_t kSpecialKeysShift = 8;
-
     explicit GFxEventId(std::uint32_t a_id) : id(a_id), unk04(0), unk08(0xFF000000), unk0C(0) {}
-
-    // The controller that the event comes from; -1 for none.
-    std::int32_t GetController() const { return static_cast<std::int32_t>(unk08) >> kControllerShift; }
-
-    std::int16_t GetKeyCode() const { return static_cast<std::int16_t>(unk08); }
-
-    // The state of the modifier keys.
-    std::uint8_t GetSpecialKeys() const { return static_cast<std::uint8_t>(unk0C >> kSpecialKeysShift); }
 
     std::uint32_t id;     // 00
     std::uint32_t unk04;  // 04
@@ -312,99 +289,21 @@ public:
     QueuedAction* Find_d47cb0(int a_priority, const QueuedAction& a_action);  // callee at 0xd47cb0; an equal action that waits, or null
 };
 
-// Remembers whether a character still exists after its last owner let it go.
-struct GFxCharacterWeakProxy
-{
-    void Release()
-    {
-        if (--refCount == 0) {
-            g_globalHeapcff340->Free(this);
-        }
-    }
-
-    std::int32_t    refCount;   // 00
-    GFxASCharacter* character;  // 08
-};
-static_assert(sizeof(GFxCharacterWeakProxy) == 0x10, "GFxCharacterWeakProxy size");
-
-// Finds a character without keeping it alive.
-struct GFxCharacterWeakPtr
-{
-    // Null when the character is gone; the proxy is of no more use then.
-    GFxASCharacter* Get()
-    {
-        GFxASCharacter* result = nullptr;
-        if (proxy) {
-            if (proxy->character) {
-                result = proxy->character;
-            } else {
-                proxy->Release();
-                proxy = nullptr;
-            }
-        }
-        return result;
-    }
-
-    GFxCharacterWeakProxy* proxy;  // 00
-};
-
-// What has the focus for one group of controllers. Partial view.
-struct GFxFocusGroupDescr
-{
-    std::uint64_t       unk00[5];     // 00
-    GFxCharacterWeakPtr lastFocused;  // 28
-    std::uint64_t       unk30[4];     // 30
-};
-static_assert(sizeof(GFxFocusGroupDescr) == 0x50, "GFxFocusGroupDescr size");
-
 // The top of a movie. Partial view.
 class GFxMovieRoot
 {
 public:
-    static constexpr std::size_t kMaxControllers = 16;
-
-    // The group that a controller belongs to.
-    std::uint32_t GetFocusGroup(std::uint32_t a_controller) const { return controllerGroups[a_controller]; }
-
-    // The character that has the focus of a group.
-    GPtr<GFxASCharacter> GetFocusedCharacter(std::uint32_t a_focusGroup)
-    {
-        GPtr<GFxASCharacter> character(focusGroups[a_focusGroup].lastFocused.Get());
-        return GPtr<GFxASCharacter>(character.get());
-    }
-
-    std::uint64_t      unk0000[0x4A2];                     // 0000
-    MovieActionQueue   queuedActions;                      // 2510
-    std::uint64_t      unk2518[0x26];                      // 2518
-    GFxFocusGroupDescr focusGroups[kMaxControllers];       // 2648
-    std::uint32_t      focusGroupCount;                    // 2B48
-    std::uint8_t       controllerGroups[kMaxControllers];  // 2B4C
+    std::uint64_t    unk0000[0x4A2];  // 0000
+    MovieActionQueue queuedActions;   // 2510
 };
 static_assert(offsetof(GFxMovieRoot, queuedActions) == 0x2510, "GFxMovieRoot::queuedActions offset");
-static_assert(offsetof(GFxMovieRoot, focusGroups) == 0x2648, "GFxMovieRoot::focusGroups offset");
-static_assert(offsetof(GFxMovieRoot, controllerGroups) == 0x2B4C, "GFxMovieRoot::controllerGroups offset");
-
-class EditorKit;
-class EditTextDef;
-
-// The document of a text field. Partial view.
-class DocView
-{
-public:
-    std::uint64_t unk000[0x30];  // 000
-    EditorKit*    editorKit;     // 180, null unless the text can be edited or selected
-};
-static_assert(offsetof(DocView, editorKit) == 0x180, "DocView::editorKit offset");
 
 // guess: the members of a text field that lie before its listener part.
 class TextCharacterBase : public GFxASCharacter
 {
 public:
-    EditTextDef*  definition;  // 110
-    DocView*      document;    // 118
-    std::uint64_t unk120[12];  // 120
+    std::uint64_t unk110[14];  // 110
 };
-static_assert(offsetof(TextCharacterBase, document) == 0x118, "TextCharacterBase::document offset");
 static_assert(sizeof(TextCharacterBase) == 0x180, "the listener part of a text field starts here");
 
 // Is told when the visible part of a text changes.
@@ -414,21 +313,11 @@ public:
     virtual void OnScroll() = 0;
 };
 
-// Plays one queued key event on a text field; the merged thirdparty/scaleform/GFxEditTextCharacter_d95000.cpp holds it.
-void Functiond95000(const GASFnCall& a_call);  // callee at 0xd95000
-
 // A text field that the user can edit.
 class GFxEditTextCharacter : public TextCharacterBase, public TextViewListener
 {
 public:
     void OnScroll() override;  // compared: 0xd96340
 
-    // Queues a key event; true when the event belongs to this field. a_handledGroups has a bit for every focus group whose
-    // key event has been dealt with.
-    bool HandleKeyEvent(const GFxEventId& a_event, std::uint32_t* a_handledGroups);  // compared: 0xd95fd0
-
     static void BroadcastFromScript(const GASFnCall& a_call);  // callee at 0xd8f260, compared in GFxEditTextCharacter_d8f260.cpp
-
-    bool IsReadOnly_d94d30() const;    // callee at 0xd94d30
-    bool IsSelectable_d94d60() const;  // callee at 0xd94d60
 };

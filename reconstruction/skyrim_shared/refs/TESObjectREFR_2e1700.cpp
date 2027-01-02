@@ -40,6 +40,7 @@ void TESObjectREFR::GatherHavokSaveData(BGSHavokSaveData* a_saveData)
         }
 
         Actor* const actor = AsActor();
+        // Function675310 gives the character controller; only an actor that has one keeps its angles.
         if (actor && actor->Function675310()) {
             a_saveData->cFlags |= BGSHavokSaveData::kCharacterAngles;
         }

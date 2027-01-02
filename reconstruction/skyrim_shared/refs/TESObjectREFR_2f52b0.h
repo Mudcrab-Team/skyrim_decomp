@@ -30,7 +30,7 @@
 class BSSoundHandle
 {
 public:
-    void Stop();                                        // callee at 0xcc96a0
+    bool Stop();                                        // callee at 0xcc96a0
     bool Functioncc9dd0();                              // callee at 0xcc9dd0, gives the sound back and empties the handle
     void SetObjectToFollow(NiAVObject* a_node);         // callee at 0xcc9bb0
     bool SetPosition(float a_x, float a_y, float a_z);  // callee at 0xcc99c0

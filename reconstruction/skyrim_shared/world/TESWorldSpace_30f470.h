@@ -23,8 +23,8 @@
 class TESObjectREFR;
 
 // A singly linked list. Every node is a list itself, and the first item sits in the list object.
-// The merged bscore/BSSimpleList.h is not used: it releases nodes through an operator delete of its own, and then a
-// list that was emptied before it is deleted keeps a second, empty walk that the target does not have.
+// The merged bscore/BSSimpleList.h is not used: its nodes are released through an operator delete of their own, and the
+// lists of this map go back through the global one.
 template <class T>
 class BSSimpleList
 {

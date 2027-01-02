@@ -6,7 +6,7 @@
 // Adapted bodies: TESQuest::ReserveAliasedForms from the sibling file below; the count is written from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_b_f4.cpp:1105
 // TESQuest::ReserveAliasedForms: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AlwaysMatchFunctor, IsRefAlias, IsLocAlias, IsTemporary: from the included headers, labelled there
+// AlwaysMatchFunctor, AsRefAlias, AsLocAlias, IsTemporary: from the included headers, labelled there
 #include "TESQuest_3d5960.h"
 
 // Forgets the count of a form; tells whether there was one.
@@ -33,14 +33,14 @@ void TESQuest::ReserveAliasedForms(bool a_reserve) const
     for (std::uint32_t i = 0; i < count; ++i) {
         if (AliasAt(i)->IsReserved()) {
             FormID formID = 0;
-            if (IsRefAlias(AliasAt(i))) {
+            if (AsRefAlias(AliasAt(i))) {
                 ObjectRefHandle handle(g_invalidHandle219e55c);
                 GetAt(refAliasMap.table, AliasAt(i)->aliasID, handle);
                 const ObjectRefPtr ref(handle);
                 if (ref) {
                     formID = AliasAt(i)->fillType == FILL_TYPE::kCreated && IsTemporary(*ref) ? 0 : ref->GetFormID();
                 }
-            } else if (IsLocAlias(AliasAt(i))) {
+            } else if (AsLocAlias(AliasAt(i))) {
                 BGSLocation* location = nullptr;
                 GetAt(locAliasMap.table, AliasAt(i)->aliasID, location);
                 if (location) {
@@ -57,6 +57,7 @@ void TESQuest::ReserveAliasedForms(bool a_reserve) const
                 } else {
                     std::uint32_t reservations = 0;
                     GetAt(g_reservedFormCounts209cc28.table, formID, reservations);
+                    // NOTE: original quirk: a form without a count wraps below zero here, and the wrapped count is kept.
                     --reservations;
                     if (reservations) {
                         g_reservedFormCounts209cc28.SetAt(formID, reservations);

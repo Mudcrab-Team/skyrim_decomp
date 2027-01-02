@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_0_o2.cpp:546 (InitAnimation)
 // TESObjectREFR::ForceChange: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationGraphHolder2fcff0::Function553bc0, TESObjectREFR::Function2eeaa0, TESObjectREFR::Function2ef4e0: GUESS(low); the names merged units give these addresses
-// TESObjectREFR::AsActorReference, TESObjectREFR::LoadAnimationGraphs, TESObjectREFR::StartPlainAnimation, kDeletedBit, Slot<number>, a_*: GUESS(low)
+// TESObjectREFR::AsActorReference, TESObjectREFR::StartPlainAnimation, kDeletedBit, Slot<number>, a_*: GUESS(low)
 // AnimationGraphHolder2fcff0: GUESS(low) STANDIN; two more functions of the holder, which the included header leaves out
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_f4.cpp:343 (HasAnimationGraphManager; names only)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00740000_o2.cpp:94989 resembles TESObjectREFR::IsDeleted (found by the origin check; nothing was adapted from it; CC0-1.0)

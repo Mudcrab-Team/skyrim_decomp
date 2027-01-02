@@ -126,7 +126,7 @@ public:
     TESContainer* AsContainer() { return &container; }
 
     std::uint64_t unk30[11];  // 30
-    TESContainer  container;  // 88, a base in the community headers
+    TESContainer  container;  // 88; the community headers make it a base, but the bases that come before it are not declared here
 };
 static_assert(offsetof(TESNPC, container) == 0x88, "TESNPC::container offset");
 
