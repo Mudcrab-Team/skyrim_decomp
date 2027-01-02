@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other orders of declarations",
+        "several loops over the list"
+      ],
+      "still_differs": "the code agrees but for the place where the previous pointer is cleared; the exception table differs there too",
+      "suspected_cause": "not known",
+      "best_similarity": 94.6,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

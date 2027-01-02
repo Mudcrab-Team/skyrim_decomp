@@ -16,6 +16,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the steps of the public library source",
+        "the same steps without the test"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "a test of the rounded size that can never decide anything; only the public source of the library has it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "copies of the position and of the counter in other places"
+      ],
+      "still_differs": "the copies of the position and of the counter in the loop",
+      "suspected_cause": "not known",
+      "best_similarity": 58.1,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
