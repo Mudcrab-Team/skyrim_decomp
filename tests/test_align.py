@@ -129,6 +129,23 @@ class Parsing(unittest.TestCase):
         ins = align.build(rows)[0]
         self.assertEqual(ins.mnem, 'lock inc')
 
+    def test_sib_without_index(self):
+        for encoded, operand, base in (
+                ('8b 44 a3 10', 'rbx + 4*riz', 'rbx'),
+                ('67 8b 44 63 10', 'ebx + eiz*2', 'ebx')):
+            with self.subTest(operand=operand):
+                text = f'  0: {encoded}\tmov\teax, dword ptr [{operand} + 0x10]\n'
+                ins = align.build(align.parse_listing(text))[0]
+                plain = align.build(align.parse_listing(text.replace(operand, base)))[0]
+                self.assertEqual(ins.shape, plain.shape)
+                self.assertEqual(ins.regs, ('rax', 'rbx'))
+
+    def test_real_scaled_index_is_preserved(self):
+        text = '  0: 8b 44 8b 10\tmov\teax, dword ptr [rbx + 4*rcx + 0x10]\n'
+        ins = align.build(align.parse_listing(text))[0]
+        self.assertEqual(ins.regs, ('rax', 'rbx', 'rcx'))
+        self.assertEqual(ins.shape[1][1][-2:], (4, 16))
+
     def test_relocation_rows_attach_to_the_instruction(self):
         rows = align.parse_listing(listing(BASE_ROWS, candidate=True))
         calls = [r for r in rows if r[2].startswith('call')]

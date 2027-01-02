@@ -235,6 +235,9 @@ def _memory(op):
         if '*' in term:
             a, b = term.split('*')
             reg, factor = (b, a) if _is_num(a) else (a, b)
+            # LLVM prints the unused SIB index as riz or eiz when the scale bits are set.
+            if reg in ('riz', 'eiz'):
+                continue
             index, scale = reg, _num(factor)
         elif term in _GPR:
             if base is None:
