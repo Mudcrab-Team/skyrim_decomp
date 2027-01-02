@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf59050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "int64 sentinel, while loop, re-test of cloned, self local"
+      ],
+      "still_differs": "10 bytes, prologue register homes",
+      "suspected_cause": "home-save register choice",
+      "best_similarity": 28.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

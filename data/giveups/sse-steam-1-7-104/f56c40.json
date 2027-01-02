@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf56c40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "uint32 then float return, 5-arg then 2-arg Copy, ctor/dtor class, manual field init with counter inc between vptr sets, found-flag removal"
+      ],
+      "still_differs": "2 bytes, frame and prologue home layout",
+      "suspected_cause": "stack-object destructor spill layout",
+      "best_similarity": 48.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
