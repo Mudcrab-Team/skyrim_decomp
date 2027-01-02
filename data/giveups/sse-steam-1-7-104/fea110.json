@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfea110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "buf hoisted to top, out local, separate cloned assignment, IncRef/DecRef inline helpers"
+      ],
+      "still_differs": "prologue home-save style and frame size",
+      "suspected_cause": "MSVC frame allocation / register spill heuristic",
+      "best_similarity": 31.07,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
