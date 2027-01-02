@@ -4,6 +4,10 @@
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // QShape, QTranslation, QSegment, QStart, QEnd, QVector, QRadius, QRadius1, QRadius2: SYMBOLS(fo4-pdb)
 // usID, ucType, Flags, Start, Vector, fSquaredLength, Segment, fRadius, fRadius1, fRadius2, mShape, Translation: SYMBOLS(fo4-pdb)
+// QTag, QType, QSquaredLength, a_type, a_start, a_vector, a_radius, a_radius1, a_radius2, a_shape, a_translation: GUESS(low)
+// Tagged565570: GUESS(low) STANDIN; from unmapped/support/FreeFunction_565570.h, labelled there
+// ShapeType: GUESS(low); the type number of a swept shape, g_kind32049a8 for a Sphere and g_kind32049b4 for a Capsule
+// g_kind32049a4, g_kind32049a8, g_kind32049ac, g_kind32049b4: from unmapped/support/FreeFunction_56e880.h, labelled there
 // UNIT_X, Dot, Length, Unitize, Add, AddUninitialized, Clear, GetLast, QBuffer, QAllocSize, BSTArrayAllocatorFunctor, pAllocator: SYMBOLS(fo4-pdb)
 // UpdateSimplex, BSScrapArray: SYMBOLS(tesv-2013-map)
 // NiPoint3, x, y, z, BSTArray, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -47,6 +51,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <new>
+
+#include "../../unmapped/support/FreeFunction_56e880.h"
 
 class NiPoint3
 {
@@ -203,19 +209,39 @@ namespace CombatMathUtilities
 {
 class Shape
 {
+public:
+    // A shape of the given type number.
+    explicit Shape(std::uint32_t a_type) : Tag{a_type} {}
+    // The shape as the tagged object that the handlers of the general test take.
+    const Tagged565570* QTag() const { return &Tag; }
+    // The type number, which picks the handler.
+    std::uint32_t QType() const { return Tag.unk00; }
+
 private:
-    std::uint16_t usID;    // 0
-    std::uint8_t  ucType;  // 2
-    char          Flags;   // 3
+    // The symbols name three members here; the functions compared so far use the four bytes as one type number.
+    union
+    {
+        struct
+        {
+            std::uint16_t usID;    // 0
+            std::uint8_t  ucType;  // 2
+            char          Flags;   // 3
+        };
+        Tagged565570 Tag;  // 0
+    };
 };
 static_assert(sizeof(Shape) == 0x4, "Shape size");
 
 class LineSegment
 {
 public:
+    // The segment from a_start to a_start + a_vector; its squared length is kept.
+    LineSegment(const NiPoint3& a_start, const NiPoint3& a_vector) : Start(a_start), Vector(a_vector), fSquaredLength(a_vector.Dot(a_vector)) {}
     const NiPoint3& QStart() const { return Start; }
     const NiPoint3& QVector() const { return Vector; }
     NiPoint3 QEnd() const { return Start + Vector; }
+    // The kept squared length.
+    float QSquaredLength() const { return fSquaredLength; }
 
 private:
     NiPoint3 Start;           // 00
@@ -227,6 +253,9 @@ static_assert(sizeof(LineSegment) == 0x1C, "LineSegment size");
 class Capsule : public Shape
 {
 public:
+    // All points within a_radius of the segment.
+    Capsule(const NiPoint3& a_start, const NiPoint3& a_vector, float a_radius) : Shape(g_kind32049a4), Segment(a_start, a_vector), fRadius(a_radius) {}
+
     const LineSegment& QSegment() const { return Segment; }
     float QRadius() const { return fRadius; }
 
@@ -240,6 +269,9 @@ static_assert(sizeof(Capsule) == 0x24, "Capsule size");
 class Cone : public Shape
 {
 public:
+    // a_radius1 at the start of the segment, a_radius2 at its end.
+    Cone(const NiPoint3& a_start, const NiPoint3& a_vector, float a_radius1, float a_radius2) : Shape(g_kind32049ac), Segment(a_start, a_vector), fRadius1(a_radius1), fRadius2(a_radius2) {}
+
     const LineSegment& QSegment() const { return Segment; }
     float QRadius1() const { return fRadius1; }
     float QRadius2() const { return fRadius2; }
@@ -255,6 +287,13 @@ template <class T>
 class SweptShape : public Shape
 {
 public:
+    // The shape moved along a_translation.
+    SweptShape(const T& a_shape, const NiPoint3& a_translation) : Shape(ShapeType), mShape(a_shape), Translation(a_translation) {}
+    // The type number of the shape with its path, declared only. Its value is not a constant of this code: it is the
+    // number of that kind, g_kind32049a8 for a Sphere and g_kind32049b4 for a Capsule in FreeFunction_56e880.h, which
+    // start-up code presumably hands out.
+    static const std::uint32_t ShapeType;  // 0x32049a8 when T is Sphere, 0x32049b4 when T is Capsule
+
     const T& QShape() const { return mShape; }
     const NiPoint3& QTranslation() const { return Translation; }
 

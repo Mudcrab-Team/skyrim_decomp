@@ -6,6 +6,8 @@
 // Adapted bodies: CalculateSupport of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // CombatMathUtilities, Sphere, CalculateIntersection, CalculateSupport, Center, fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QCenter, QRadius: GUESS(low) STANDIN; read-only accessors in the style of the shapes of the included header
+// a_center, a_radius: GUESS(low)
+// g_kind32049a0: from unmapped/support/FreeFunction_56e880.h, labelled there
 #pragma once
 
 #include "SweptShape_56b580.h"
@@ -15,6 +17,9 @@ namespace CombatMathUtilities
 class Sphere : public Shape
 {
 public:
+    // All points within a_radius of a_center.
+    Sphere(const NiPoint3& a_center, float a_radius) : Shape(g_kind32049a0), Center(a_center), fRadius(a_radius) {}
+
     const NiPoint3& QCenter() const { return Center; }
     float QRadius() const { return fRadius; }
 
