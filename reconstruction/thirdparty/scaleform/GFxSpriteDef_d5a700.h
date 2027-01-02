@@ -8,7 +8,7 @@
 // GFxSpriteDef, GFxSpriteDef::GFxSpriteDef: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResource::GFxResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GAtomicInt, GStringHash, GFxResourceKey, GFxResourceReport, GASExecuteTag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GAtomicInt::GAtomicInt, GAtomicInt::Increment, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
+// GAtomicInt::GAtomicInt, GAtomicInt::Increment, GAtomicInt::ExchangeAdd, GAtomicInt::Decrement, a_amount, before, raw, number, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
 // Adapted bodies: GFxResource::GFxResource follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResource.cpp (MIT)
 #pragma once
 
@@ -30,6 +30,22 @@ public:
 
     // Adds one as a single atomic step.
     void Increment() { _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&value), 1); }
+
+    // Adds to the number as a single atomic step and returns what it was before.
+    T ExchangeAdd(T a_amount)
+    {
+        // The locked add works on a long; its result keeps the bits and gets the type of the number.
+        union
+        {
+            long raw;
+            T    number;
+        } before;
+        before.raw = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&value), a_amount);
+        return before.number;
+    }
+
+    // Takes one away as a single atomic step and returns what is left.
+    T Decrement() { return ExchangeAdd(-1) - 1; }
 
     // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GAtomicValueBase::value volatile; the count is shared across loading threads
     volatile T value;  // 00

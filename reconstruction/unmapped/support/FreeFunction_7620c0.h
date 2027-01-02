@@ -6,13 +6,13 @@
 // SaveBuffer7620c0::SaveVariable, SaveBuffer7620c0::SaveValue: GUESS(low); named as in BGSSaveGameBuffer.h
 // SaveTimedEntries, TimedEntry7620c0::value, TimedEntry7620c0::unk04, TimedEntry7620c0::time, TimedEntryArray7620c0::operator[], a_index, TimedEntryArray7620c0::capacity, TimedEntryArray7620c0::unk04, TimedEntryArray7620c0::heap, TimedEntryArray7620c0::local, TimedEntryArray7620c0::size: GUESS(low)
 // a_entries, a_buffer, a_value, a_data, a_size, a_swapSize, a_flags: GUESS(low)
-// timeGetTime: GUESS(low); named as in FreeFunction_ea43d0.h
+// GetTickCount: OBSERVED; the import table of the image names this slot
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-extern "C" __declspec(dllimport) std::uint32_t __stdcall timeGetTime(void);  // import slot at 0x17c8438
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();  // import slot at 0x17c8438
 
 class SaveBuffer7620c0
 {
@@ -30,6 +30,9 @@ public:
 
 struct TimedEntry7620c0
 {
+    // A new entry is empty.
+    TimedEntry7620c0() : value(0), time(0) {}
+
     std::uint32_t value;  // 00
     std::uint32_t unk04;  // 04
     std::uint64_t time;   // 08; the clock when the value was stored

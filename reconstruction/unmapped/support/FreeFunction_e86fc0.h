@@ -4,10 +4,15 @@
 // Functione86fc0, Entry_e86fc0, g_entry20ce8e0, g_entry20ce8f0, g_entry20ce900, g_entry20ce910, g_entry20ce920: GUESS(low)
 #pragma once
 
+#include "FreeFunction_e87340.h"
+
 #include <cstdint>
 
-// guess: one entry of a table of five; its layout is not used here.
-struct Entry_e86fc0;
+// guess: one entry of a table of five. It begins with the record that a vertex buffer keeps as its format; what
+// follows up to the next entry is not known.
+struct Entry_e86fc0 : public Format_e87340
+{
+};
 
 extern Entry_e86fc0 g_entry20ce8e0;
 extern Entry_e86fc0 g_entry20ce8f0;

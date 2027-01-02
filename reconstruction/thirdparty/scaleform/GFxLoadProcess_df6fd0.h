@@ -11,6 +11,10 @@
 // currentByte, unusedBits, fileName, fileNameHeap, tagEndPositions, tagCount, bufferPosition, bufferedSize, filePosition, buffer, bufferSize, ownBuffer: GUESS(low); names chosen here
 // unk<offset>, importInfoLast, GetFontCacheManager, GetRenderConfig, GetJpegSupport, GetPNGSupport, a_other, a_states, a_bindStates, a_impl, a_movieData, a_loadStates, a_loadFlags, a_heap, a_file, a_log, a_parseControl, a_id, a_size, a_block, a_type, a_state, a_started, a_object, T, Derived: GUESS(low)
 // Adopt, Reset: GUESS(low); names chosen here
+// GFxLoadUpdateSync, updateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxStream::ShutDown: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxExporterInfo, GFxExporterInfo::version, prefix, name, format, flags, exporter: GUESS(low); as in the merged GFxMovieDataDef_d7dbe0.h
+// GetUpdateSync, a_task: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,6 +38,15 @@ public:
         GPtr result;
         result.pObject = a_object;
         return result;
+    }
+
+    // Shares an object and counts a reference of its own; the pointer may be null.
+    explicit GPtr(T* a_object)
+    {
+        if (a_object) {
+            a_object->AddRef();
+        }
+        pObject = a_object;
     }
 
     // Shares the object of another holder.
@@ -180,6 +193,9 @@ public:
     // Starts without elements.
     GArray() : data(nullptr), size(0), capacity(0) {}
 
+    // Gives the memory back.
+    ~GArray() { g_scaleformHeap3275ae0->Free(data); }
+
     T*            data;      // 00
     std::uint64_t size;      // 08
     std::uint64_t capacity;  // 10
@@ -223,6 +239,10 @@ public:
 
     // Nothing of its own to release.
     ~GFxTask() override {}                    // 00
+
+    // Tasks go back to the heap of the library.
+    static void operator delete(void* a_task) { g_scaleformHeap3275ae0->Free(a_task); }
+
     virtual void Execute() = 0;               // 01
     virtual void OnAbandon(bool a_started);  // 02
 
@@ -261,7 +281,10 @@ class GFxStream
 public:
     GFxStream(GFile* a_file, ScaleformHeape43af0* a_heap, GFxState* a_log, GFxParseControl* a_parseControl);  // external: 0xd77e00
 
-    virtual ~GFxStream();  // 000
+    virtual ~GFxStream();  // 000, callee at 0xd77f50
+
+    // Closes the file and forgets what was read of it.
+    std::uint32_t ShutDown();  // callee at 0xd79d40
 
     GFxState*            log;                 // 008
     GFxParseControl*     parseControl;        // 010
@@ -295,45 +318,57 @@ struct GRectF
     float bottom;  // 0C
 };
 
+// Which program wrote a movie file, and with which settings. What the members named by their offset hold is not known.
+struct GFxExporterInfo
+{
+    // Starts without any data.
+    GFxExporterInfo() :
+        unk30(nullptr),
+        unk38(0),
+        unk40(0)
+    {
+        version = 0;
+        prefix = name = nullptr;
+        flags = 0;
+        format = 0;
+    }
+
+    ~GFxExporterInfo();  // callee at 0xd7c140
+
+    std::uint32_t version;  // 00
+    const char*   prefix;   // 08
+    const char*   name;     // 10
+    std::uint16_t format;   // 18
+    std::uint32_t flags;    // 1C
+    GString       unk20;    // 20
+    GString       unk28;    // 28
+    void*         unk30;    // 30
+    std::uint64_t unk38;    // 38
+    std::uint64_t unk40;    // 40
+};
+static_assert(sizeof(GFxExporterInfo) == 0x48, "GFxExporterInfo size");
+
 // What the header of a movie file says about the movie.
 struct GFxMovieLoadInfo
 {
-    // Starts as an empty movie of one frame at one frame each second. What the members named by their offset hold is not known.
+    // Starts as an empty movie of one frame at one frame each second.
     GFxMovieLoadInfo() :
         totalBytes(0),
         version(-1),
         frameRate(1.0f),
-        swfFlags(0),
-        unk58(0),
-        unk60(0),
-        unk68(0)
+        swfFlags(0)
     {
-        unk28 = 0;
-        unk30 = unk38 = 0;
-        unk44 = 0;
-        unk40 = 0;
         frameCount = 1;
     }
 
-    std::uint32_t totalBytes;  // 00
-    std::int32_t  version;     // 04
-    GRectF        frameRect;   // 08
-    float         frameRate;   // 18
-    std::uint32_t frameCount;  // 1C
-    std::uint32_t swfFlags;    // 20
-    std::uint32_t unk24;       // 24
-    std::uint32_t unk28;       // 28
-    std::uint32_t unk2C;       // 2C
-    std::uint64_t unk30;       // 30
-    std::uint64_t unk38;       // 38
-    std::uint16_t unk40;       // 40
-    std::uint16_t unk42;       // 42
-    std::uint32_t unk44;       // 44
-    GString       unk48;       // 48
-    GString       unk50;       // 50
-    std::uint64_t unk58;       // 58
-    std::uint64_t unk60;       // 60
-    std::uint64_t unk68;       // 68
+    std::uint32_t   totalBytes;  // 00
+    std::int32_t    version;     // 04
+    GRectF          frameRect;   // 08
+    float           frameRate;   // 18
+    std::uint32_t   frameCount;  // 1C
+    std::uint32_t   swfFlags;    // 20
+    std::uint32_t   unk24;       // 24
+    GFxExporterInfo exporter;    // 28
 };
 static_assert(sizeof(GFxMovieLoadInfo) == 0x70, "GFxMovieLoadInfo size");
 
@@ -351,6 +386,8 @@ struct GFxSWFProcessInfo
 };
 static_assert(sizeof(GFxSWFProcessInfo) == 0x2F0, "GFxSWFProcessInfo size");
 
+class GFxLoadUpdateSync;
+
 // The definition of a loaded movie; a partial view.
 class GFxMovieDataDef
 {
@@ -358,8 +395,13 @@ public:
     class LoadTaskData : public GRefCountImpl
     {
     public:
-        std::uint64_t        unk10[5];      // 10
-        ScaleformHeape43af0* loadDataHeap;  // 38
+        // What the threads that wait for the movie wait on.
+        GFxLoadUpdateSync* GetUpdateSync() const { return updateSync; }
+
+        std::uint64_t           unk10[5];      // 10
+        ScaleformHeape43af0*    loadDataHeap;  // 38
+        std::uint8_t            unk40[0xA8];   // 40
+        GPtr<GFxLoadUpdateSync> updateSync;    // E8
     };
 
     std::uint64_t      unk00[8];      // 00
@@ -370,10 +412,16 @@ static_assert(offsetof(GFxMovieDataDef, loadTaskData) == 0x40, "GFxMovieDataDef:
 class GFxSpriteDef;
 class GASExecuteTag;
 class GFxImportNode;
-class GFxJpegTables;
 class GFxTempBindData;
 class GFxResourceDataNode;
 class GFxFontDataUseNode;
+
+// The tables that the pictures of a movie share.
+class GFxJpegTables
+{
+public:
+    virtual ~GFxJpegTables();  // 00
+};
 
 // The task that binds the loaded movie to what it imports.
 class GFxMovieBindProcess : public GRefCountImpl
@@ -385,7 +433,7 @@ class GFxLoadProcess : public GFxLoaderTask, public GFxLogBase<GFxLoadProcess>
 {
 public:
     GFxLoadProcess(GFxMovieDataDef* a_movieData, GFxLoadStates* a_loadStates, std::uint32_t a_loadFlags);   // compared: 0xdf6fd0
-    ~GFxLoadProcess() override;                                                                             // 00
+    ~GFxLoadProcess() override;                                                                             // 00, compared: 0xdf7e40
     void Execute() override;                                                                                // 01
     void OnAbandon(bool a_started) override;                                                                // 02
 

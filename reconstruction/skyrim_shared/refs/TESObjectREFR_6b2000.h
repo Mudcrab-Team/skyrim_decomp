@@ -59,7 +59,7 @@
 // TESForm::IsPersistent, TESObjectREFR::GetReferenceName, TESObjectREFR::GetInventoryChanges, Actor::GetClass: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorState::Function11d6ac0: GUESS(low); the name in the merged skyrim_shared/actors/ActorState_11d6ac0.h
 // AIProcess::GetTarget, AIProcess::SetMovementSpeed, AIProcess::Function721780, AIProcess::Function723430, AIProcess::Function7235e0, FilterInfo690be0, FilterInfo690be0::value, FilterInfo690be0::GetGroup, FilterInfo690be0::kGroupShift, Actor::Function6a5bc0, Actor::Function6af250, Actor::Function6b5f30, Actor::Function6cba10, Actor::Function6d3720, Character::Function6754b0, Character::Function6c7e50, PlayerCharacter::Function7517d0, PlayerCharacter::Function755640: GUESS(low); the callees as other merged units name them
-// ExtraDataList::Function165790, ExtraDataList::Function165910, ExtraDataList::Function167c20, ExtraDataList::Function1680a0, ExtraDataList::Function1692e0, TESBoundObject::Function19ce40, TESObjectREFR::Function2e4920, TESObjectREFR::Function2e4d50, TESObjectREFR::Function345aa0, TESObjectREFR::Function345c50, TESObjectREFR::GetEnableStateChildren, TESObjectREFR::AsActor, TESForm::kPersistentBit, TESForm::kDisabledBit, TESObjectREFR::kRadiusOverrideBit, ActorState::IsSittingDownOrUp: GUESS(low)
+// ExtraDataList::Function165790, ExtraDataList::Function165910, ExtraDataList::Function167c20, ExtraDataList::Function1680a0, ExtraDataList::Function1692e0, TESBoundObject::Function19ce40, TESObjectREFR::Function2e4920, TESObjectREFR::Function2e4d50, TESObjectREFR::Function2e6600, TESObjectREFR::Function345aa0, TESObjectREFR::Function345c50, TESObjectREFR::GetEnableStateChildren, TESObjectREFR::AsActor, TESForm::kPersistentBit, TESForm::kDisabledBit, TESObjectREFR::kRadiusOverrideBit, ActorState::IsSittingDownOrUp: GUESS(low)
 // SetMarker74cc30, a_position, a_location: GUESS(low); as in the merged skyrim_shared/actors/PlayerCharacter_74cc30.h
 // SlotNN, HolderSlotNN, unkNN, ObjectRefHandlePtr, ActorRefPtr, ObjectRefHandlePtr17ebe0, g_actor31df300, g_player3230778, a_flagOn, a_reference, a_parent, a_functor, a_follower, a_level, a_extra, a_delete, a_bit, a_unattended, a_ignoreOwnership, a_horse, a_queueValue, a_part, a_wanted, a_entry, a_fromLeftHand, a_victim, a_hitSpell, a_perkUser, a_weaponForm, a_speedIdx, a_flag, a_done, a_newPackage, a_value, a_response: GUESS(low)
 // TESObjectREFR::RemoveAddonNodes::a_node: GUESS(low)
@@ -67,6 +67,7 @@
 // Actor::GetCurrentProcessType: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/Actor.h
 // AIProcess::~AIProcess: GUESS(low); the destructor of the class, as in the merged skyrim_shared/refs/TESObjectREFR_2f60c0.h
 // TESObjectREFR::GetWorldLocation: the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h guesses GetReferencePositionInSpace for this function.
+// TESObjectREFR::GetParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsFlying, ActorState::IsWeaponDrawn, a_ref, a_angle, a_dispatcher, a_target, a_size, a_object3D, a_actor, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraMissingRefIDs, TESClass, TESPackage: STANDIN EXE_RTTI; used through pointers only
 #pragma once
@@ -425,6 +426,7 @@ public:
 
     bool                           GetVisibleDistant() const;                                          // callee at 0x2e49c0
     void                           Function2e4920(bool a_flagOn);
+    bool                           Function2e6600() const;                                             // callee at 0x2e6600; tells whether the reference is anything but an actor
     float                          GetScale2e6f30() const;                                             // callee at 0x2e6f30; the merged GetScale of TESObjectREFR.h, which also counts the scale of a person's base form
     void                           SetScale(float a_value);                                            // callee at 0x2e6f80
     TESModel*                      GetTESModel() const;                                                // callee at 0x2eebe0
@@ -436,6 +438,9 @@ public:
     TESObjectREFR*                 GetLinkedRef(BGSKeyword* a_keyword);                                // callee at 0x302050
     BSSimpleList<ObjectRefHandle>* GetEnableStateChildren();                                           // callee at 0x3033d0
     InventoryChanges*              GetInventoryChanges() const;
+
+    // The cell the reference is in.
+    TESObjectCELL* GetParentCell() const { return parentCell; }
 
     // guess: the flag that marks a reference with a radius of its own.
     bool HasRadiusOverride() const { return HasFormFlag(kRadiusOverrideBit); }

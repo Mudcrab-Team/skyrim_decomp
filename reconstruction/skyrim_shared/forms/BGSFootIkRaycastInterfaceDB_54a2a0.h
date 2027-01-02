@@ -8,9 +8,9 @@
 // IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// Function54a2a0, Function54a420, Function54a560, Function54a860, BSAnimationGraphManager::Function54baf0, BSAnimationGraphManager::Function54bcd0, BSAnimationGraphManager::Function54b7b0, BSAnimationGraphManager::Function54b580, UpdateGraphsRef54a860, ReferenceBase54a2a0, GraphMap54a2a0, GraphArray54a420, AddGraphs54a2a0, AddGraphsRef54a2a0, RemoveGraphs54a420, RemoveGraphsRef54a420, g_lock32047d8: STANDIN GUESS(low)
+// Function54a2a0, Function54a420, Function54a560, Function54a860, BSAnimationGraphManager::Function54baf0, BSAnimationGraphManager::Function54bcd0, BSAnimationGraphManager::Function54b7b0, BSAnimationGraphManager::Function54b580, UpdateGraphsRef54a860, ReferenceBase54a2a0, GraphArray54a420, AddGraphs54a2a0, AddGraphsRef54a2a0, RemoveGraphs54a420, RemoveGraphsRef54a420, g_lock32047d8: STANDIN GUESS(low)
 // graphMap, graphArray, refr, visitor, visitorRef, a_visitor, a_refr, a_manager, manager, held, lock, unk00, unk08: GUESS(low)
-// BSSpinLock: from bscore/ZeroOverheadHeap.h, labelled there; BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
+// BSSpinLock: from bscore/ZeroOverheadHeap.h, labelled there; BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there; GraphMap54a2a0: from GraphMap54a2a0.h, labelled there
 #pragma once
 
 #include "../../bscore/BSSpinLockGuard_54a2a0.h"
@@ -19,6 +19,7 @@
 #include <cstdint>
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
+#include "GraphMap54a2a0.h"
 
 class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
@@ -61,12 +62,6 @@ public:
     T* operator->() const { return _ptr; }
 
     T* _ptr;  // 00
-};
-
-// The hash map at 0x10 of the raycast store, here only passed on by address.
-struct GraphMap54a2a0
-{
-    std::uint64_t unk00[6];  // 00
 };
 
 // The array at 0x40 of the raycast store, here only passed on by address.

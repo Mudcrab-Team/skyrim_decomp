@@ -54,11 +54,5 @@ namespace BSScript
     }
 }
 
-// Fills an unused entry. The exception clean-up treats the key of this table as a NonNullString.
-template <class Key, class T>
-void BSTScatterTable<Key, T>::ConstructEntry(Entry* a_entry, Entry* a_next, const Key& a_key, const T& a_value)
-{
-    new (a_entry) Entry{ a_key, a_value, a_next };
-}
-
+// Fills an unused entry of the properties by name. The exception clean-up treats the key of this table as a NonNullString.
 template void BSTScatterTable<NonNullString, BSScript::PropertyTypeInfo>::ConstructEntry(Entry*, Entry*, const NonNullString&, const BSScript::PropertyTypeInfo&);

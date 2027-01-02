@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
 // CollectionInfo_5902a0: from MarketplaceContentCollection_5902a0.h, labelled there
-// CreationInfo, HasId, GetUnkD5, a_id, unk20, contentId, unk90, unkB0, unkB8, price, unkCC, salePrice, unkD4, Price, onSale, unkE9, unkD5, unkD6, liked, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, unk128, unk140, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names, name: GUESS(low)
+// CreationInfo, HasId, GetUnkD5, a_id, unk20, contentId, unk90, unkB0, unkB8, price, unkCC, salePrice, unkD4, Price, onSale, unkE9, unkD5, unkD6, liked, unkD9, unkDA, unkDB, unkDC, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, unk128, unk140, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names, name, kEvent_25, kEvent_27, kEvent_2C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,6 +13,8 @@
 
 #include "CreationsString.h"
 
+struct OwnedText;  // a string; in unmapped/support/TextOwner15bc910.h
+
 // What is known about one piece of content the Creations menu shows. The image names no such class; the size comes from
 // the array the menu keeps them in. The merged MarketplaceFile_589440.h declares it as ContentInfo, with other members
 // and without a copy constructor.
@@ -21,6 +23,7 @@ class CreationInfo
 public:
     static constexpr std::uint64_t kNotSet = static_cast<std::uint64_t>(-1);
 
+    explicit CreationInfo(OwnedText a_id);                 // callee at 0x15bde20
     CreationInfo(const CreationInfo& a_other);             // callee at 0x11e4b0
     CreationInfo& operator=(const CreationInfo& a_other);  // callee at 0x15bd0a0
     ~CreationInfo();                                       // callee at 0x15bdb80
@@ -48,7 +51,9 @@ public:
     std::uint8_t    unkD6[0x02];  // D6
     bool            liked;        // D8; guess: the load order page offers to take a like back while it is set
     bool            unkD9;        // D9
-    std::uint8_t    unkDA[0x04];  // DA
+    std::uint8_t    unkDA;        // DA
+    bool            unkDB;        // DB
+    std::uint8_t    unkDC[0x02];  // DC
     bool            unkDE;        // DE
     std::uint8_t    unkDF[0x02];  // DF
     bool            unkE1;        // E1
@@ -81,6 +86,9 @@ namespace MarketplaceEvent
     {
         kEvent_2 = 0x02,
         kEvent_5 = 0x05,
+        kEvent_25 = 0x25,
+        kEvent_27 = 0x27,
+        kEvent_2C = 0x2C,
         kEvent_36 = 0x36,
         kEvent_37 = 0x37,
         kEvent_3A = 0x3A,

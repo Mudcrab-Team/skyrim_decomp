@@ -52,6 +52,9 @@ public:
     const T* data() const { return (this->capacity & this->kLocal) ? reinterpret_cast<const T*>(this->local) : static_cast<const T*>(this->heap); }
     // The element at a position.
     const T& operator[](std::uint32_t auiIndex) const { return data()[auiIndex]; }
+    // The same two for a caller that may change the elements.
+    T* data() { return (this->capacity & this->kLocal) ? reinterpret_cast<T*>(this->local) : static_cast<T*>(this->heap); }
+    T& operator[](std::uint32_t auiIndex) { return data()[auiIndex]; }
 
     // Gives the storage back. The elements are not destroyed one by one, so this is for plain values.
     void Clear()

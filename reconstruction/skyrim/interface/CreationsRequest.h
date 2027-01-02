@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kId_8, kMadeIds, Restart, AskAgain6, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, OnCollections15cec70, TakeCollections, a_collections, it, request, a_size: GUESS(low)
+// Iterator, Index, a_array, array, index, FindIf, a_test, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_1, kId_2, kId_6, kId_7, kId_8, kMadeIds, Restart, AskAgain6, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf150, OnContents15cf220, OnContents15cf290, OnCollections15cec70, TakeCollections, a_collections, it, request, a_size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, MemoryManager, Instance, Allocate: from BSTArray_3aa130.h and MemoryManager.h, labelled there
 // CreationsRequest, kDefaultCount, kMostCount, At, a_index, all, FindByName, Create, a_unk, OnNamesFound, a_details, a_result, AskForAll, AskForMore, count, isComplete, limit, present, contents, missing, AskForContent, id, name, event, unk38: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400a15f0.cpp:140 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -25,10 +25,13 @@ public:
     static constexpr std::uint32_t kDefaultCount = 10;
     static constexpr std::uint32_t kMostCount = 150;
 
-    // Numbers of the requests that three of the callbacks look for. MakeId starts at a random number below kMadeIds
+    // Numbers of the requests that the callbacks look for. MakeId starts at a random number below kMadeIds
     // and counts up from there while the number is taken, so what it gives can be higher.
     static constexpr std::int32_t kId_0 = 0;
+    static constexpr std::int32_t kId_1 = 1;
+    static constexpr std::int32_t kId_2 = 2;
     static constexpr std::int32_t kId_6 = 6;
+    static constexpr std::int32_t kId_7 = 7;
     static constexpr std::int32_t kId_8 = 8;
     static constexpr std::int32_t kMadeIds = 0x1000;
 
@@ -56,16 +59,23 @@ public:
         std::uint32_t                                       index;  // 08
     };
 
-    // Gives the first request with the number, or null.
-    static CreationsRequest* FindById(std::int32_t a_id)
+    // Gives the first request that the test accepts, or null.
+    template <class Test>
+    static CreationsRequest* FindIf(const Test& a_test)
     {
         for (Iterator it(all); it.Index() < all.iSize; ++it) {
             CreationsRequest* request = *it;
-            if (request->id == a_id) {
+            if (a_test(request)) {
                 return request;
             }
         }
         return nullptr;
+    }
+
+    // Gives the first request with the number, or null.
+    static CreationsRequest* FindById(std::int32_t a_id)
+    {
+        return FindIf([&](const CreationsRequest* a_request) { return a_request->id == a_id; });
     }
 
     static CreationsRequest* FindByName(const char* a_name);          // compared: 0x15cfa00
@@ -102,6 +112,11 @@ public:
     static void OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
         std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
         MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cf290
+
+    // Gives the content that came back to the request with the number 1, 2 or 7; the kind of event tells which.
+    static void OnContents15cf150(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
+        std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
+        MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cf150
 
     // Gives the collections that came back to the request with the number 8, and empties its second list when a collection was deleted.
     static void OnCollections15cec70(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,

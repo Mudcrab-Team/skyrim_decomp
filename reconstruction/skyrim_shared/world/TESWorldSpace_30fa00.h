@@ -8,6 +8,7 @@
 // ShadowSceneNode, ShadowSceneNode::portalGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view
 // ShadowSceneNode::ResetScene, a_portalGraph: GUESS(low); as in the merged bsshader/ShadowSceneNode_1511980.h
 // g_shadowSceneNode: GUESS(low); the name of several merged units, data at 0x20d68b0
+// Function30fd00: GUESS(low); as in the merged bsmain/TES_1ab080.h
 // KeyToHashIndex, IsKeysEqual: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); in the map class there
 // next, a_key, a_value, index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -120,6 +121,9 @@ class TESWorldSpace : public TESForm
 public:
     // Lets go of the portal graph and its nodes once nothing else holds the graph.
     void ClearPortalGraph();  // compared: 0x30fa00
+
+    // Hangs the nodes of references that have no parent yet under the node for multi-bounds.
+    void Function30fd00();  // compared: 0x30fd00
 
     std::uint8_t                                                 unk020[0x110];     // 020
     NiPointer<BSPortalGraph>                                     portalGraph;       // 130

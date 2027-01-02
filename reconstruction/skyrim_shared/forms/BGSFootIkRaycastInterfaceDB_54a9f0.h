@@ -8,7 +8,8 @@
 // IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// BGSFootIkRaycastInterfaceDB::Function54a9f0, BSAnimationGraphManager::Function54b940, ReadRaycast54a9f0, ReadRaycastRef54a9f0, GraphMap54a2a0, GraphArray54a420, ReferenceBase54a2a0, g_lock32047d8: STANDIN GUESS(low)
+// BGSFootIkRaycastInterfaceDB::Function54a9f0, BSAnimationGraphManager::Function54b940, ReferenceBase54a2a0, g_lock32047d8: STANDIN GUESS(low)
+// ReadRaycast54a9f0, ReadRaycastRef54a9f0, GraphMap54a2a0, RaycastDataArray_54c3c0: from GraphMap54a2a0.h and its includes, labelled there
 // graphMap, graphArray, unk2F, unk30, unk31, visitor, visitorRef, a_visitor, a_refr, a_unk2F, a_unk30, a_unk31, manager, held, lock, unk00, unk08: GUESS(low); unk2F, unk30 and unk31 are the names of skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54aba0.h for the bytes that 0x54b940 copies out
 // BSSpinLock: from bscore/ZeroOverheadHeap.h, labelled there; BSSpinLockGuard: from bscore/BSSpinLockGuard_441af0.h, labelled there
 // Adapted bodies: BSIntrusiveRefCounted::DecRef and the BSTSmartPointer members, from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a2a0.h of the same pull request, commit, contributor and licence.
@@ -20,6 +21,7 @@
 #include <cstdint>
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
+#include "GraphMap54a2a0.h"
 
 class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
@@ -62,18 +64,6 @@ public:
     T* _ptr;  // 00
 };
 
-// The hash map at 0x10 of the raycast store, here only passed on by address.
-struct GraphMap54a2a0
-{
-    std::uint64_t unk00[6];  // 00
-};
-
-// The array at 0x40 of the raycast store, here only passed on by address.
-struct GraphArray54a420
-{
-    std::uint64_t unk00[3];  // 00
-};
-
 // The primary base of a reference, declared for its size only.
 class ReferenceBase54a2a0
 {
@@ -87,22 +77,6 @@ class TESObjectREFR : public ReferenceBase54a2a0, public IAnimationGraphManagerH
 {
 };
 static_assert(sizeof(ReferenceBase54a2a0) == 0x38, "the graph manager holder base is at 0x38");
-
-// What 0x54b940 needs for each graph: the map and the array to look in, and where three bytes of the raycast found go.
-struct ReadRaycast54a9f0
-{
-    GraphMap54a2a0&   graphMap;    // 00
-    GraphArray54a420& graphArray;  // 08
-    std::uint8_t&     unk2F;       // 10
-    std::uint8_t&     unk31;       // 18
-    std::uint8_t&     unk30;       // 20
-};
-static_assert(sizeof(ReadRaycast54a9f0) == 0x28, "ReadRaycast54a9f0 size");
-
-struct ReadRaycastRef54a9f0
-{
-    ReadRaycast54a9f0& visitor;  // 00
-};
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
 {
@@ -121,9 +95,9 @@ class BGSFootIkRaycastInterfaceDB
 public:
     void Function54a9f0(TESObjectREFR* a_refr, std::uint8_t& a_unk2F, std::uint8_t& a_unk31, std::uint8_t& a_unk30);  // compared: 0x54a9f0
 
-    std::uint64_t    unk00[2];    // 00
-    GraphMap54a2a0   graphMap;    // 10
-    GraphArray54a420 graphArray;  // 40
+    std::uint64_t           unk00[2];    // 00
+    GraphMap54a2a0          graphMap;    // 10
+    RaycastDataArray_54c3c0 graphArray;  // 40
 };
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, graphMap) == 0x10, "graphMap offset");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, graphArray) == 0x40, "graphArray offset");

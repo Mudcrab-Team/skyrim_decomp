@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources).
-// Code origin: adapted; the insertion follows BSTScatterTable::SetAtImpl and BSTScatterTableKernel::GetNewEntry of the merged bscore/BSTScatterTable.h and the header it includes, the copy of the old value follows BSTSmallSharedArray::operator= of the merged bsscript/BSTHashMap_14b0e40.h; the rest is original reconstruction from the pinned image listing.
+// Code origin: adapted; the insertion follows BSTScatterTable::SetAtImpl of the merged bscore/BSTScatterTable.h, the copy of the old value follows BSTSmallSharedArray::operator= of the merged bsscript/BSTHashMap_14b0e40.h; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14c6220 BSScript::Internal::AttachedScriptTable::SetAt
 // CI hash: 0x14c6220 ?SetAt@AttachedScriptTable@Internal@BSScript@@QEAA_NAEB_KAEBV?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@AEAV4@@Z
-// Adapted bodies: BSTScatterTable::SetAtImpl and HashOf (bscore/BSTScatterTable.h, matched as 0x14c5ff0), BSTScatterTableKernel::GetNewEntry (bscore/BSTScatterTableKernel_12b7770.h) and BSTSmallSharedArray::operator= (bsscript/BSTHashMap_14b0e40.h, matched as 0x14c7d60).
+// Adapted bodies: BSTScatterTable::SetAtImpl (bscore/BSTScatterTable.h, matched as 0x14c5ff0) and BSTSmallSharedArray::operator= (bsscript/BSTHashMap_14b0e40.h, matched as 0x14c7d60).
 #include "AttachedScriptTable_14c6220.h"
 
 #include <cstring>
