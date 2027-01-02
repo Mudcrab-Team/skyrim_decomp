@@ -137,6 +137,7 @@ extern BSTArray<JobList*>     g_jobLists33018b0;      // data at 0x33018b0
 extern BSNonReentrantSpinLock g_jobListsLock33018ac;  // data at 0x33018ac
 
 // Finishes a list that has not finished (guess: waits for its jobs) and takes it off the list of all job lists; does nothing without a list.
+// The function of the sibling has the test for a list and keeps the position that the removal gives back, too.
 inline void JobListLocal::Free(JobList* a_list)
 {
     if (a_list) {

@@ -16,15 +16,16 @@ extern template void PackageNode::RemoveAll(void (*)(PackageNode*, void*), void*
 // Moves a package one place towards the end or the front of the list; false when it is not there or cannot move.
 bool PackageList::MovePackage(TESPackage* a_package, bool a_later)
 {
-    // The package that is looked for and put in again; the calls below take the parameter itself by reference.
+    // AddHead of the sibling takes the package by value. The shared one takes a reference, so it gets a copy of its own.
     TESPackage* const package = a_package;
     PackageNode* node = &packages;
     PackageNode* previous = nullptr;
+    // NOTE: original: an empty node ends the walk as if the package were there; only the list object itself can be empty, and then nothing moves.
     while (true) {
         if (!node) {
             return false;
         }
-        if (node->IsEmpty() || node->m_item == package) {
+        if (node->IsEmpty() || node->m_item == a_package) {
             break;
         }
         previous = node;

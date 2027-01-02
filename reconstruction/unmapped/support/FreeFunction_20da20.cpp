@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and sibling symbol-file names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names, sibling sources and sibling symbol-file names through the included headers; the pinned image listing).
 // Code origin: original; the reading of a text by its number follows the merged unmapped/support/TextSource_20dc20.cpp
 // SPDX-License-Identifier: CC0-1.0
 // 0x20da20 ReadChunkText
@@ -9,7 +9,7 @@
 // function on its own; its TextSource is a view of the file that has only the name.
 inline void GetText_20da20(BSFixedString& a_text, const TESFile& a_file, std::uint32_t a_index)
 {
-    const MemoryContextScope scope(0x64);
+    const MemoryContextScope scope(kTextContext20da20);
     if (a_index == 0) {
         a_text.Copy(ClassTypeLeaf17eed0::QClassType());
     } else {
@@ -22,7 +22,7 @@ inline void GetText_20da20(BSFixedString& a_text, const TESFile& a_file, std::ui
 // Reads the current chunk of a file as a text, from the string tables of the file where it has them.
 void ReadChunkText(BSFixedString& a_text, TESFile& a_file)
 {
-    const MemoryContextScope scope(0x64);
+    const MemoryContextScope scope(kTextContext20da20);
     if (a_file.Function1ce650()) {
         std::uint32_t id;
         a_file.ReadData(&id, sizeof(id));

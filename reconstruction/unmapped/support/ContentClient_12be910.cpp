@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information and CrashLogger PDB names, through the included header; the pinned image listing).
+// Source exposure: mixed (the image's run-time type information and CrashLogger PDB names, community headers, sibling sources and 2013 map names through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x12be910 BSPlatform::ContentClient::Function12be910

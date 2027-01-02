@@ -96,7 +96,7 @@ public:
     }
 
     // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored. The callback,
-    // when given, makes the node.
+    // when given, makes the node; the function on its own in bscore/BSSimpleList_4a30c0.cpp has it too.
     void AddTail(const T& a_item, BSSimpleList* (*a_create)(T, void*) = nullptr, void* a_data = nullptr)
     {
         if (a_item) {

@@ -1,7 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers; the Fallout 4 sibling for the name of PackageList::MovePackage; the sibling parts of the included bscore/BSSimpleList.h).
 // 0x1dee90 compared function
 // 0x1dee20 compared function
-// Code origin: original; the listing and community declarations only
+// Code origin: original; the listing, community declarations and one name of the Fallout 4 sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
