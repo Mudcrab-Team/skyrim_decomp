@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb1f540",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "13 other wordings of that one step: only those with the extra test come close",
+        "the merged Clamp template for the range: other code"
+      ],
+      "still_differs": "Only how a true or false member is put into the real variable. The rest of the function matches in the version with the extra test.",
+      "suspected_cause": "The full match turns the member into a number, tests that number against zero and stores the answer as a number again. That test can never matter (#5164), so the draft stores the member directly.",
+      "best_similarity": 89.0,
+      "similarity_basis": "equal instructions in a local search aid, not compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/b1f540.cpp"
+      }
+    }
+  ]
+}
