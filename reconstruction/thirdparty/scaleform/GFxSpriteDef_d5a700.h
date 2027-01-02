@@ -34,12 +34,12 @@ public:
     // Adds to the number as a single atomic step and returns what it was before.
     T ExchangeAdd(T a_amount)
     {
-        // The locked add works on a long; its result keeps the bits and gets the type of the number.
         union
         {
             long raw;
             T    number;
         } before;
+        // The locked add works on a long; its result keeps the bits and gets the type of the number.
         before.raw = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&value), a_amount);
         return before.number;
     }

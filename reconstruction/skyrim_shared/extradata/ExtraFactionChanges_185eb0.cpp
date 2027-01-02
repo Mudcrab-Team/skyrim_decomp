@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x185eb0 ExtraFactionChanges::CopyFrom
 // Adapted bodies: none here; the header names the one of BSTArray::Add.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "ExtraFactionChanges_185eb0.h"
 
 // Gives the entries of this list the ranks of a_changes and appends the changes that are missing here.
