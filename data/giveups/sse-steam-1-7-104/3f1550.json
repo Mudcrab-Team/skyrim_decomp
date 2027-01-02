@@ -37,6 +37,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/3f1550-legacy-info-and-link-list.md"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full form with the quest ID read and adapted, never used: matches, not acceptable",
+        "looked for a use: Fallout 3 hands the ID to the topic, this build does not",
+        "looked for an effect of the load order step: only the ID changes"
+      ],
+      "still_differs": "Nothing in the code. The source prepares a quest ID that is never used.",
+      "suspected_cause": "left over from an older file form, or its use is compiled out of the release build",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
