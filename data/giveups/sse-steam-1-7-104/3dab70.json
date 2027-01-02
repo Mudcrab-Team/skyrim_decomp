@@ -51,6 +51,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "a copy of the recorded 0x3dad50 body in the same unit as a second place that deletes such a list"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The deleting destructor of the list stays a call only when a second delete of such a list stands in the unit.",
+      "suspected_cause": "the original file holds both functions; draft them as one unit",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

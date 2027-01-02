@@ -50,6 +50,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 250 spellings of the count and the two loops, with 20 recipes",
+        "right: the element type and the order of the append",
+        "a volatile count gives the loads but stops locals from sharing stack slots, so the frame grows",
+        "a null test that no caller can reach scores 93.77 and was not kept"
+      ],
+      "still_differs": "The target loads the count from the stack before its test and again at the end of the loop; every spelling here compares against memory instead.",
+      "suspected_cause": "possibly a reading helper with its own copy of the count; retry only with a new idea",
+      "best_similarity": 90.08,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

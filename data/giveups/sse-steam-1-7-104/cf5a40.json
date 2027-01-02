@@ -38,6 +38,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 1,000 combinations of four ways to choose the object, value and object holders and failure helpers",
+        "the name as a local; visible bodies for eleven callees",
+        "the this-object of the property getter in a small holder whose constructor looks for it"
+      ],
+      "still_differs": "With the holder the object has the right register and only the value and the name are exchanged; without it the object and the name are exchanged.",
+      "suspected_cause": "priority of the name, which shares its register with the failure flag and the this-object; the original lies between the two forms",
+      "best_similarity": 83.47,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

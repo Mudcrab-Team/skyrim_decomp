@@ -35,6 +35,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an own view of the small array with a signed capacity",
+        "the size as four and as eight bytes, as a bit field, a structure, a union, by value and by reference",
+        "ten forms of the search"
+      ],
+      "still_differs": "One instruction: the size is read as eight bytes before the loop counter is set, and only four of them are used.",
+      "suspected_cause": "the small array class of the original",
+      "best_similarity": 98.57,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

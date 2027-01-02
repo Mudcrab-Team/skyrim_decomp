@@ -40,6 +40,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 scale-and-assign forms; 12 product forms; products written out; loops over the components",
+        "14 ways to take sine and cosine apart and 8 ways to build the matrix",
+        "a point class with and without its own copy constructor and assignment",
+        "a scale in place: 98 of 106 instructions, two float registers exchanged"
+      ],
+      "still_differs": "The target multiplies and stores component by component, as an in-place scale does, but has the registers of the form that scales into a new vector.",
+      "suspected_cause": "the original scale operator or the sine and cosine helper has a form not tried",
+      "best_similarity": 98.11,
+      "similarity_basis": "104 of 106 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

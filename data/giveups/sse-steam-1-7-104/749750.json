@@ -68,6 +68,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full form with one call whose answer is unused: matches, not acceptable",
+        "looked for an effect of IsPathingComplete: recorded queries only read",
+        "looked for a use in both Fallout 4 siblings: the same bare call"
+      ],
+      "still_differs": "Nothing in the code. The source drops the answer of a question, and no reason for asking it was found.",
+      "suspected_cause": "a check around the question that the release build leaves out, or an effect of it that is not known yet",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

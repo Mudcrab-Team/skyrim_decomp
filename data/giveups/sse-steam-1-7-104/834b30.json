@@ -19,6 +19,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the sibling form",
+        "a size helper, an iterator, a function object and a predicate that carry the null test"
+      ],
+      "still_differs": "All bytes agree only when the address of an array embedded in an object is tested for null, a test that can never fail. Every general helper tried gives other code.",
+      "suspected_cause": "a general helper of the original that takes the array by pointer",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

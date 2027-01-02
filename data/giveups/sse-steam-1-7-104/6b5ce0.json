@@ -54,6 +54,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "right: the speeds as an object of their own with one scale method used twice",
+        "the limit as a loop, apart for the first pair, and by a maximum helper by value and by reference",
+        "all counter types"
+      ],
+      "still_differs": "The counter register of the first scale loop. The limit also needs the first direction apart from the loop, which has no reason in the source.",
+      "suspected_cause": "the limit helper has another shape, whose extra value takes the register",
+      "best_similarity": 97.94,
+      "similarity_basis": "95 of 97 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

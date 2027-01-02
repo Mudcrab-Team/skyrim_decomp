@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 360 forms: the early returns of the siblings, single and repeated exits",
+        "forms of the copy loop and of the append",
+        "the walk to the shared info as a loop and as tail recursion",
+        "right: the copy of the kept list is the merged CopyResponseList taken in",
+        "right: a helper for the kept list, or the conditional operator, gives the list argument its register"
+      ],
+      "still_differs": "Equal size. One register copy too many at the early return of the kept list; with plain returns two registers are exchanged instead.",
+      "suspected_cause": "one more use of the list argument that leaves no instruction",
+      "best_similarity": 98.6,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

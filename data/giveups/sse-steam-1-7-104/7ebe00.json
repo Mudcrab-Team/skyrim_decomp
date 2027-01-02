@@ -21,6 +21,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "60 declaration orders, nine lane accessors and a sweep of 220 combinations",
+        "20 forms of the vector conversion and eight orders of the two conversions",
+        "16 forms of the distance test",
+        "right: an unsigned shape key; a signed one shares its start value with the reference counts and takes a saved register",
+        "right: the squared distance as a dot product"
+      ],
+      "still_differs": "The y and z parts of the contact position use each other's scratch register in one conversion. The normal, converted by the same helper, agrees.",
+      "suspected_cause": "one more short-lived value between x and y of the position",
+      "best_similarity": 97.33,
+      "similarity_basis": "share of equal instructions in an offline listing alignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -59,6 +59,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the Fallout 4 sibling body",
+        "10 forms of the removal, 12 of the insertion and 8 of the look-up",
+        "the key by value and by reference; insertion and removal through lambdas that take the parameter by reference",
+        "an unused fourth parameter; the hash helper at different inline depths"
+      ],
+      "still_differs": "The hash of the removal lies in the home place of the first argument in the target and shares the fourth home place in the draft; the other differences follow from it.",
+      "suspected_cause": "the order in which the locals of the inlined map members are packed; the original map class probably has another split into members",
+      "best_similarity": 96.24,
+      "similarity_basis": "179 of 186 equal instructions, offline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
