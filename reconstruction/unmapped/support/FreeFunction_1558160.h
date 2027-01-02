@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, NiColorA, NiBound, NiAVObject, worldBound, BSShaderProperty, fadeNode, effectData, BSEffectShader, BSShaderAccumulator, GetCurrentAccumulator, eyePosition, BSEffectShaderData and its members, AlphaFunction, D3DXMATRIX, D3DXMatrixTranspose, D3DXVec3TransformCoord: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3, NiBound: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// NiColorA, NiAVObject, worldBound, BSShaderProperty, fadeNode, effectData, BSEffectShader, BSShaderAccumulator, GetCurrentAccumulator, eyePosition, BSEffectShaderData and its members, AlphaFunction, D3DXMATRIX, D3DXMatrixTranspose, D3DXVec3TransformCoord: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function1558160, VertexShader, PixelShader, constantTable, NiAlphaProperty, alphaThreshold, RendererTexture, NiSourceTexture, rendererTexture, Technique value names, AlphaFunction value names, technique, g_* globals, unk*: GUESS(low)
 #pragma once
 
@@ -10,13 +11,7 @@
 
 #include "bsshader/BSShader_1578980.h"
 #include "bsshader/ConstantGroup.h"
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "gamebryo/nimain/NiPoint3_331c458.h"
 
 struct NiColorA
 {
@@ -44,12 +39,6 @@ struct NiColorA
 struct alignas(16) D3DXMATRIX
 {
     float m[4][4];
-};
-
-struct NiBound
-{
-    NiPoint3 center;  // 0
-    float    radius;  // C
 };
 
 class NiAVObject

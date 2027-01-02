@@ -3,40 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9894d0 UI3DSceneManager_9894d0::Init
-// Adapted bodies: UI3DSceneManager_9894d0::SetCameraFOV follows UI3DSceneManager::SetCameraFOV in unmapped/support/UI3DSceneManager_98b1d0.cpp (this project, CC0-1.0).
+// Adapted bodies: none in this file; FreeFunction_9894d0.h names its adapted helper.
 #include "FreeFunction_9894d0.h"
 
 namespace
 {
     constexpr std::uint32_t kSceneMemContext_9894d0 = 0x46;
-    constexpr float         kFovScale_9894d0 = 0.00261799386f;
-    constexpr float         kHalfAspectScale_9894d0 = 0.75f;
-}
-
-// Recomputes and applies the UI 3D camera perspective view frustum from the given FOV.
-void UI3DSceneManager_9894d0::SetCameraFOV(float a_fov)
-{
-    if (camera.get() != nullptr) {
-        NiFrustum_9894d0 frustum(false);
-        frustum.fFar = g_farClip20bbe30;
-        frustum.fNear = g_nearClip20bbe18;
-
-        NiCamera_9894d0* const cam = camera.get();
-        cam->maxFarNearRatio = frustum.fFar / frustum.fNear;
-
-        const float aspect = static_cast<float>(g_screenHeight33363c8) / static_cast<float>(g_screenWidth33363c4);
-        const float tanHalf = std::tanf(a_fov * kFovScale_9894d0);
-        const float halfW = tanHalf * kHalfAspectScale_9894d0;
-        frustum.fLeft = -halfW;
-        frustum.fRight = halfW;
-
-        const float halfH = tanHalf * aspect * kHalfAspectScale_9894d0;
-        frustum.fBottom = -halfH;
-        frustum.fTop = halfH;
-        frustum.bOrtho = false;
-
-        cam->SetViewFrustum(frustum);
-    }
 }
 
 // Initializes the UI 3D scene manager's camera, culling process, shader accumulators, and scene root nodes.

@@ -114,10 +114,8 @@ void Function1558160(BSEffectShader* a_shader, BSShaderProperty* a_property, con
     D3DXVec3TransformCoord(eyePosition, &BSShaderAccumulator::GetCurrentAccumulator()->eyePosition, &a_inverseWorld);
 
     float* const position = a_vertexGroup.GetConstant(vertexShader->constantTable, 12);
-    position[0] = g_posAdjust.x;
-    position[1] = g_posAdjust.y;
-    position[2] = g_posAdjust.z;
-    // NOTE: the original writes the height range over the first two coordinates of the same constant.
+    *reinterpret_cast<NiPoint3*>(position) = g_posAdjust;
+    // The effect needs only the height of the position; the height range of the bound takes the place of the other two.
     float boundHeight;
     float boundRadius;
     if (g_renderMode == kBoundRenderMode) {

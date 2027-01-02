@@ -7,7 +7,8 @@
 
 namespace
 {
-    bool ProcessActorHandle(ActorHandle a_handle, const Event71afe0* a_event)
+    // Applies the event to one actor; returns false once the actor holding the event's quest was handled.
+    inline bool ProcessActorHandle(ActorHandle a_handle, const Event71afe0* a_event)
     {
         bool keepSearching = true;
         ActorRefPtr actor(a_handle);

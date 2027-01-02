@@ -5,7 +5,7 @@
 // FixedText1258a30: from unmapped/buffers/FixedText1258a30.h, labelled there
 // FixedText1259dd0: from unmapped/buffers/FixedText1259dd0.h, labelled there
 // CheckedCopy125ab80, GuardedLogEmitters1, InlineTextShared, WarningLog12586a0, CheckedOptional, TextViewShared, g_text1acd2d8, g_text1acd2e8, g_text1acd260: from included project headers, labelled there
-// Get, Append, AppendText, kCapacity, value, hasData, count, elements, unk00, unk20, unk24, unk28, unk138, unk140, unk148, unk150, unk1318, length, text, optA, optB, array, textA, longTextA, longTextB, textB, textC, tail, words, a_other, a_text, a_count, a_length: GUESS(low)
+// Get, Append, AppendText, kCapacity, value, hasData, count, elements, unk00, unk08, unk10, unk18, unk20, unk24, unk28, unk138, unk140, unk148, unk150, unk1318, length, text, optA, optB, array, textA, longTextA, longTextB, textB, textC, tail, a_other, a_text, a_count, a_length: GUESS(low)
 // Adapted bodies: OptionalBase_1258ce0::Get follows CheckedOptional in unmapped/support/CheckedOptional.h (from momusdigital/f4_decomp@ac7151ed, CC0-1.0) and unmapped/support/ServiceRecord126d8d0.h (this project, CC0-1.0); FixedText255_1258ce0::Append and AppendText follow unmapped/buffers/FixedText1258a30.h (this project, CC0-1.0); FixedText127_1258ce0::Append and AppendText follow unmapped/buffers/FixedText12fb270.cpp (this project, CC0-1.0).
 #pragma once
 
@@ -200,10 +200,18 @@ struct FixedText255Copy_1258ce0 : FixedText1259dd0
 };
 static_assert(sizeof(FixedText255Copy_1258ce0) == 0x110, "FixedText255Copy_1258ce0 size");
 
+// The last settings of the record. The function at 0x12f8ee0 makes an empty record with both flags false and sets the four
+// numbers as doubles.
 struct TailData_1258ce0
 {
-    std::uint64_t words[6];  // 00
+    bool   unk00;  // 00
+    double unk08;  // 08
+    double unk10;  // 10
+    double unk18;  // 18
+    double unk20;  // 20
+    bool   unk28;  // 28
 };
+static_assert(offsetof(TailData_1258ce0, unk28) == 0x28, "TailData_1258ce0::unk28 offset");
 static_assert(sizeof(TailData_1258ce0) == 0x30, "TailData_1258ce0 size");
 
 // Copy-constructs a record containing optionals, a fixed array, fixed-capacity strings, and trailing scalar fields.

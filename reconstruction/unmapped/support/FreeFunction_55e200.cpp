@@ -17,7 +17,8 @@ namespace
     constexpr std::uint32_t kDialogueType_55e200 = 3;
     constexpr std::uint32_t kDialogueSubtype_55e200 = 0x1A;
 
-    CombatController* GetCombatController_55e200()
+    // The combat controller of the running behavior thread.
+    inline CombatController* GetCombatController_55e200()
     {
         return g_currentThread_tls_0x6a0->controller->combatController;
     }
@@ -37,7 +38,7 @@ void Function55e200(RangedAttackState_55e200* a_self)
         } else if (a_self->waitTimer.IsElapsed()) {
             CombatBehaviorContextRanged_55e200* const context = a_self->GetContext();
             if (!GetCombatController_55e200()->GetState()->hasLineOfSight ||
-                (context->aimController && (!context->aimController->IsWithinAimRadius() || !context->CheckAim()))) {
+                !context->IsWithinAimRadius() || !context->CheckAim()) {
                 a_self->waitTimer.Start(kRetryDelay_55e200);
             } else if (context->ReleaseShot()) {
                 g_combatManager_55e200->StartDialogue(

@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the merged repository header named on the next line).
+// Code origin: original reconstruction from the pinned image listing; the volatile counter follows thirdparty/scaleform/GRefCountNTSImpl.h.
 // SPDX-License-Identifier: CC0-1.0
 // Functiondaaaf0, StringNode_daaaf0, ScriptString_daaaf0, RectF_daaaf0, RectD_daaaf0, Cxform_daaaf0, Matrix2D_daaaf0, MemoryHeap_daaaf0, GlobalContext_daaaf0, StringContext_daaaf0, Environment_daaaf0, RefObject_daaaf0, ScriptValue_daaaf0, RefCountBase_daaaf0, Character_daaaf0, CharacterPtr_daaaf0, ObjectPtr_daaaf0, RectObject_daaaf0, MatrixObject_daaaf0, ColorTransformObject_daaaf0, TransformObject_daaaf0, ResolveCharacter_daaaf0, SetMatrixTwips_daaaf0: GUESS(low)
 #pragma once
@@ -156,13 +156,14 @@ class RefCountBase_daaaf0
 public:
     virtual ~RefCountBase_daaaf0() = default;
 
-    // volatile: matches Scaleform's non-synchronized atomic increment on a volatile reference count pointer
+    // Adds one reference without synchronizing with other threads.
+    // volatile: the parameter points to the volatile counter below
     static void IncrementNoSync(volatile std::int32_t* a_count) { *a_count = *a_count + 1; }
 
     void AddRef() { IncrementNoSync(&refCount); }
     void Release();  // callee at 0xcf3270
 
-    // volatile: the target loads, increments and stores the count separately instead of using a memory increment
+    // volatile: the merged thirdparty/scaleform/GRefCountNTSImpl.h keeps the counter of this family volatile, after CommonLibSSE-NG
     volatile std::int32_t refCount;
     std::int32_t unk0C;
 };

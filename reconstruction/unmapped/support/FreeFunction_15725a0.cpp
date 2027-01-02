@@ -8,7 +8,8 @@
 
 namespace
 {
-    float NiASin(float a_value)
+    // Returns the arc sine, clamped to a quarter turn outside the open interval (-1, 1).
+    inline float NiASin(float a_value)
     {
         constexpr float kHalfPi = 1.57079637f;
         if (a_value > -1.0f) {
@@ -20,7 +21,8 @@ namespace
         return -kHalfPi;
     }
 
-    void MakeRotation(Matrix3_15725a0& a_matrix, float a_angle, float a_x, float a_y, float a_z)
+    // Fills a 3x3 rotation matrix from an angle and a unit axis.
+    inline void MakeRotation(Matrix3_15725a0& a_matrix, float a_angle, float a_x, float a_y, float a_z)
     {
         const float sine = std::sinf(a_angle);
         const float cosine = std::cosf(a_angle);

@@ -27,8 +27,8 @@ void BarterMenu_902810::UpdateInventory()
             changes->Function2394c0(object, entries);
             for (EntryArray_902810::iterator entryIt = entries.begin(); entryIt != entries.end(); ++entryIt) {
                 if (owner.FilterEntry(*entryIt)) {
-                    ItemData_902810* const item = list->Function904df0(*entryIt, ownerHandle);
-                    Function940e50(*entryIt, item->obj18);
+                    ItemList::Item* const item = list->Function904df0(*entryIt, ownerHandle);
+                    Function940e50(*entryIt, &item->obj);
                 } else {
                     delete *entryIt;
                     *entryIt = nullptr;

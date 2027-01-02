@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// BSString5aafa0, ModItem5aafa0, IAllocatorFunctor5aafa0, ArrayBase5aafa0, ScrapArrayAllocator5aafa0, AllocatorFunctor5aafa0, HeapArray5aafa0, ScrapArray5aafa0, ModRecord5aafa0, ModManager5aafa0, ModUI5aafa0, g_modManager21a36f8, g_modUI3211180, LookupMod_5869a0, CollectModItems_5ad990, UpdateModState_589070, Function5aafa0, Set, c_str, Allocate, Reallocate, Deallocate, AddUninitialized, QItems, empty, begin, end, Add, IsBundle, IsEnabled, SetEnabled, Refresh, VSlot00, VSlot01, VSlot02, VSlot03: GUESS(low) STANDIN
+// BSString5aafa0, ModItem5aafa0, IAllocatorFunctor5aafa0, ArrayBase5aafa0, ScrapArrayAllocator5aafa0, AllocatorFunctor5aafa0, HeapArray5aafa0, ScrapArray5aafa0, ModRecord5aafa0, ModManager5aafa0, ModUI5aafa0, g_modManager21a36f8, g_modUI3211180, LookupMod_5869a0, CollectModItems_5ad990, UpdateModState_589070, Function5aafa0, Set, c_str, Allocate, Reallocate, Deallocate, AddUninitialized, QItems, begin, end, Add, IsBundle, IsEnabled, SetEnabled, Refresh, VSlot00, VSlot01, VSlot02, VSlot03: GUESS(low) STANDIN
 // VSlot04, data, size, capacity, unk0C, unk00, unk04, str08, str18, iSize, pHeap, pBuffer, iAllocSize, pAllocator, unk08, items, a_text, a_length, a_other, a_count, a_itemSize, a_newCount, a_frontCount, a_shift, a_backCount, a_allocator, a_allocSize, a_item, a_mod, a_enable, a_out, kNoIndex: GUESS(low) STANDIN
 #pragma once
 
@@ -133,9 +133,21 @@ public:
 
     ModItem5aafa0*       QItems() { return static_cast<ModItem5aafa0*>(pBuffer); }
     const ModItem5aafa0* QItems() const { return static_cast<const ModItem5aafa0*>(pBuffer); }
-    bool                 empty() const { return iSize == 0u; }
-    const ModItem5aafa0* begin() const { return QItems(); }
-    const ModItem5aafa0* end() const { return QItems() + iSize; }
+    // The first item and the place after the last one; both are null for an empty array.
+    const ModItem5aafa0* begin() const
+    {
+        if (iSize == 0u) {
+            return nullptr;
+        }
+        return QItems();
+    }
+    const ModItem5aafa0* end() const
+    {
+        if (iSize == 0u) {
+            return nullptr;
+        }
+        return QItems() + iSize;
+    }
 
     std::uint32_t Add(const ModItem5aafa0& a_item)
     {

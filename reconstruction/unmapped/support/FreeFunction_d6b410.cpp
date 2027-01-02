@@ -23,8 +23,8 @@ std::int32_t Functiond6b410(const SortOrder_d6b410* a_order, const Value_d6b410*
         FunctionCall_d6b410 call(&returned, a_order->thisObject, a_order->environment, 2, a_order->environment->stack.TopIndex());
         a_order->compare.Invoke(call, nullptr);
         a_order->environment->stack.PopItems(2);
-        if (call.result) {
-            return a_order->Directed(static_cast<std::int32_t>(call.result->ToNumber(a_order->environment)));
+        if (call.ReadResult(a_order->environment, result)) {
+            return a_order->Directed(result);
         }
     } else {
         double firstNumber = 0.0;

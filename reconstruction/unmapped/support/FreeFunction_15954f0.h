@@ -4,7 +4,7 @@
 // AutoScrapBuffer, kScratchAlignment, BSSpinLock, BSSpinLockGuard: from the included headers, labelled there
 // WaitForSingleObjectEx, SetEvent: OBSERVED; Windows API imports
 // SendResult_15954f0, Sender_15954f0, Entry_15954f0, EntryRing_15954f0, PacketHeader_15954f0, Packet_15954f0, Monitor_15954f0, Function15954f0: GUESS(low) STANDIN
-// Send, Pop, Push, kType, kMaxEntries, code, uiEndianFlag, uiMsgSize, eType, uiNumEntries, entries, slots, readClaim, readComplete, writeComplete, writeClaim, wakeEvent, freeEvent, sender, sendLock, running, pendingRing, freeRing, useShortWait, unk00, unk000, unk004, unk018, unk078, unk090, unk0E1, unk208, unk210, unk218, unk21C, a_handle, a_milliseconds, a_alertable, a_data, a_size, a_entry, a_type, a_self: GUESS(low)
+// Send, Pop, Push, kType, kMaxEntries, code, uiEndianFlag, uiMsgSize, eType, uiNumEntries, entries, slots, readClaim, readComplete, writeComplete, writeClaim, wakeEvent, freeEvent, sender, sendLock, running, pendingRing, freeRing, useShortWait, unk00, kMaxFrames, frameCount, frames, unk018, unk078, unk090, unk0E1, unk208, unk210, unk218, unk21C, a_handle, a_milliseconds, a_alertable, a_data, a_size, a_entry, a_type, a_self: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,23 +32,29 @@ public:
 };
 static_assert(sizeof(Sender_15954f0) == 0x8, "Sender_15954f0 size");
 
+// One event for the monitor. The producer at 0x1594640 has RtlCaptureStackBackTrace write the return addresses of its
+// callers into frames and keeps the number that it returns.
 struct Entry_15954f0
 {
+    static constexpr std::size_t kMaxFrames = 64;
+
     Entry_15954f0() :
-        unk000(0),
+        frameCount(0),
         unk208(0),
         unk210(0),
         unk218(0),
         unk21C(2)
     {}
 
-    std::uint32_t unk000;        // 000
-    std::uint8_t  unk004[0x204]; // 004
-    std::uint64_t unk208;        // 208
-    std::uint64_t unk210;        // 210
-    std::uint32_t unk218;        // 218
-    std::uint32_t unk21C;        // 21C
+    std::uint32_t frameCount;          // 000
+    void*         frames[kMaxFrames];  // 008
+    std::uint64_t unk208;              // 208
+    std::uint64_t unk210;              // 210
+    std::uint32_t unk218;              // 218
+    std::uint32_t unk21C;              // 21C
 };
+static_assert(offsetof(Entry_15954f0, frames) == 0x008, "Entry_15954f0::frames offset");
+static_assert(offsetof(Entry_15954f0, unk208) == 0x208, "Entry_15954f0::unk208 offset");
 static_assert(sizeof(Entry_15954f0) == 0x220, "Entry_15954f0 size");
 
 class EntryRing_15954f0

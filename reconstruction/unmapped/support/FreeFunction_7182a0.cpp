@@ -21,13 +21,13 @@ constexpr std::int32_t kGreetReason = 0x37;
 constexpr std::uint8_t kDialogueDone = 4;
 
 // Hands out a copy of the handle that always names the player.
-CharacterHandle_7182a0 GetPlayerHandle()
+inline CharacterHandle_7182a0 GetPlayerHandle()
 {
     return g_playerHandle_7182a0;
 }
 
 // A character that nothing refers to has no handle.
-CharacterHandle_7182a0 GetHandleOf(Character_7182a0* a_character)
+inline CharacterHandle_7182a0 GetHandleOf(Character_7182a0* a_character)
 {
     if (a_character && (a_character->refCount & BSHandleRefObject::kRefCountMask) == 0) {
         return g_emptyHandle_7182a0;

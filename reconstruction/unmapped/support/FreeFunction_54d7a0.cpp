@@ -37,8 +37,8 @@ void SyncAnimInstance_54d7a0::PrintDebugInfo_54d7a0(DebugLog_54d7a0* a_log)
         if (ref && record.generator) {
             char detailBuf[0x104];
             if (!record.generator->flag12A) {
-                const void* const    src = record.generator->unkB0;
-                SyncTransform_54d7a0 transform;
+                const hkQsTransform* const src = &record.generator->unkB0;
+                SyncTransform_54d7a0       transform;
                 Function551c60(&transform, src);
 
                 const float dz = transform.translate.z - ref->pos.z;

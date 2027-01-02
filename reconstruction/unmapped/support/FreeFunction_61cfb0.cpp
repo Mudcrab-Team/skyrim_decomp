@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; merged units of this project; through them, CrashLogger PDB names and sibling sources).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x61cfb0 Function61cfb0
-// Adapted bodies: none in this file; see the header for the one inline body that it uses
+// Adapted bodies: none in this file; see the header for the two inline bodies that it uses
 #include "FreeFunction_61cfb0.h"
 
 // Puts one kind of the data that a saved game holds outside of its forms back to its state before loading. Returns false for a kind
@@ -24,7 +24,7 @@ bool Function61cfb0(std::uint32_t a_type, BGSLoadGameBuffer* a_buffer, bool a_re
         }
         {
             const AutoMemContext context(kRevertContext_61cfb0);
-            AddGlobals_61cfb0(&g_saveLoadGame3223e18->constructedForms);
+            AddGlobals(&g_saveLoadGame3223e18->constructedForms);
             g_calendar21a05d0->SetRawDaysPassed();
         }
         break;

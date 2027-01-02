@@ -21,20 +21,18 @@ void Function5aafa0(const ModItem5aafa0* a_mod, bool a_enable)
     }
 
     bool allEnabled = true;
-    if (!items.empty()) {
-        for (const ModItem5aafa0 item : items) {
-            bool enabled = g_modManager21a36f8->IsEnabled(item);
-            if (enabled != a_enable) {
-                if (g_modManager21a36f8->SetEnabled(item, a_enable) == 0) {
-                    UpdateModState_589070(&item, a_enable);
-                    if (g_modUI3211180) {
-                        g_modUI3211180->Refresh();
-                    }
-                    enabled = a_enable;
+    for (const ModItem5aafa0 item : items) {
+        bool enabled = g_modManager21a36f8->IsEnabled(item);
+        if (enabled != a_enable) {
+            if (g_modManager21a36f8->SetEnabled(item, a_enable) == 0) {
+                UpdateModState_589070(&item, a_enable);
+                if (g_modUI3211180) {
+                    g_modUI3211180->Refresh();
                 }
+                enabled = a_enable;
             }
-            allEnabled &= enabled;
         }
+        allEnabled &= enabled;
     }
 
     if (record && record->IsBundle()) {

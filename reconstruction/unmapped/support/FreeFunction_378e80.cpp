@@ -4,10 +4,16 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x378e80 ConsoleFunctions::Function378e80
 // Adapted bodies: none
-// path, len, stream, tryData, dataPath, msg: GUESS(low)
+// OpenForReading, a_path, path, len, stream, tryData, dataPath, msg: GUESS(low)
 #include "FreeFunction_378e80.h"
 
 #include <cstring>
+
+// Opens a file of the game for reading.
+static inline BSResourceNiBinaryStream* OpenForReading(const char* a_path)
+{
+    return new BSResourceNiBinaryStream(a_path, false, false);
+}
 
 // Parses a batch file name, opens it directly or with .txt / Data prefix, and queues it to the console menu.
 bool ConsoleFunctions::Function378e80(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
@@ -25,14 +31,14 @@ bool ConsoleFunctions::Function378e80(const SCRIPT_PARAMETER* a_paramInfo, Scrip
         return true;
     }
 
-    BSResourceNiBinaryStream* stream = new BSResourceNiBinaryStream(path, false, false);
+    BSResourceNiBinaryStream* stream = OpenForReading(path);
     if (!stream || !stream->good()) {
         delete stream;
         bool tryData = true;
         if (len <= 4 || _strnicmp(path + len - 4, g_extension17f709c, 4) != 0) {
             // NOTE: original passes remaining capacity minus 1 as the total buffer size to strcat_s.
             strcat_s(path, sizeof(path) - 1 - len, g_extension17f709c);
-            stream = new BSResourceNiBinaryStream(path, false, false);
+            stream = OpenForReading(path);
             if (!stream || !stream->good()) {
                 delete stream;
             } else {
@@ -42,7 +48,7 @@ bool ConsoleFunctions::Function378e80(const SCRIPT_PARAMETER* a_paramInfo, Scrip
         if (tryData) {
             char dataPath[260];
             BSsprintf(dataPath, sizeof(dataPath), g_dataFormat1841d08, path);
-            stream = new BSResourceNiBinaryStream(dataPath, false, false);
+            stream = OpenForReading(dataPath);
         }
     }
 

@@ -11,7 +11,7 @@
 namespace
 {
 // Rounds to the nearest whole number, halves up.
-float Round_e325f0(float a_value)
+inline float Round_e325f0(float a_value)
 {
     return floorf(a_value + 0.5f);
 }

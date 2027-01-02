@@ -250,3 +250,33 @@ extern float               g_farClip20bbe30;       // data at 0x20bbe30
 extern float               g_nearClip20bbe18;      // data at 0x20bbe18
 extern std::uint32_t       g_screenWidth33363c4;   // data at 0x33363c4
 extern std::uint32_t       g_screenHeight33363c8;  // data at 0x33363c8
+
+constexpr float kFovScale_9894d0 = 0.00261799386f;
+constexpr float kHalfAspectScale_9894d0 = 0.75f;
+
+// Recomputes the camera's perspective view frustum from a field of view in degrees. The same steps as the merged
+// UI3DSceneManager::SetCameraFOV (0x98b1d0); Init contains them expanded instead of calling that function.
+inline void UI3DSceneManager_9894d0::SetCameraFOV(float a_fov)
+{
+    if (camera.get() != nullptr) {
+        NiFrustum_9894d0 frustum(false);
+        frustum.fFar = g_farClip20bbe30;
+        frustum.fNear = g_nearClip20bbe18;
+
+        NiCamera_9894d0* const cam = camera.get();
+        cam->maxFarNearRatio = frustum.fFar / frustum.fNear;
+
+        const float aspect = static_cast<float>(g_screenHeight33363c8) / static_cast<float>(g_screenWidth33363c4);
+        const float tanHalf = std::tanf(a_fov * kFovScale_9894d0);
+        const float halfW = tanHalf * kHalfAspectScale_9894d0;
+        frustum.fLeft = -halfW;
+        frustum.fRight = halfW;
+
+        const float halfH = tanHalf * aspect * kHalfAspectScale_9894d0;
+        frustum.fBottom = -halfH;
+        frustum.fTop = halfH;
+        frustum.bOrtho = false;
+
+        cam->SetViewFrustum(frustum);
+    }
+}

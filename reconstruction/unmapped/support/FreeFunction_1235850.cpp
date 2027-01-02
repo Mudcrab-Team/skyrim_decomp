@@ -13,7 +13,7 @@ static constexpr float kNegPi = -3.1415927410125732421875f;
 static constexpr float kTwoPi = 6.283185482025146484375f;
 
 // Populates query info from the actor and target interfaces and wraps the relative Z angle to [-pi, pi].
-static bool PrepareInfo_1235850(Owner_1235850* a_self, Info_1235850* a_info)
+static inline bool PrepareInfo_1235850(Owner_1235850* a_self, Info_1235850* a_info)
 {
     a_info->kind = 1;
 
@@ -49,7 +49,7 @@ static bool PrepareInfo_1235850(Owner_1235850* a_self, Info_1235850* a_info)
 }
 
 // Multiplies a 3x3 matrix by a 3D vector.
-static Vec3_1235850 MultiplyMatVec_1235850(const Mat3_1235850& a_mat, const Vec3_1235850& a_vec)
+static inline Vec3_1235850 MultiplyMatVec_1235850(const Mat3_1235850& a_mat, const Vec3_1235850& a_vec)
 {
     return Vec3_1235850(
         a_mat.entry[0][0] * a_vec.x + a_mat.entry[0][1] * a_vec.y + a_mat.entry[0][2] * a_vec.z,
@@ -58,7 +58,7 @@ static Vec3_1235850 MultiplyMatVec_1235850(const Mat3_1235850& a_mat, const Vec3
 }
 
 // Transforms the candidate offset into world space, checks target radius, and commits the selection.
-static bool TryCommitSelection_1235850(Owner_1235850* a_self, Source_1235850* a_source, void* a_out)
+static inline bool TryCommitSelection_1235850(Owner_1235850* a_self, Source_1235850* a_source, void* a_out)
 {
     Mat3_1235850 mat;
     GetRotationMatrix_1235850(a_self->actor, &mat);

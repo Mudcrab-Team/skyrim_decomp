@@ -2,15 +2,19 @@
 // Source exposure: mixed (the pinned image listing; community headers, CrashLogger PDB names and sibling declarations through bsscript/CodeTasklet_14d58f0.h).
 // Code origin: reconstruction from the pinned image listing; the script types come from bsscript/CodeTasklet_14d58f0.h, labelled there; MakeString_14d54c0 and MakeBool_14d54c0 follow bsscript/CodeTasklet_14d3140.cpp and bsscript/CodeTasklet_14cfd70.h, adapted there: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function14d54c0, GetNoneValue_14d54c0, GetStringLiteral_14d54c0, GetFloatLiteral_14d54c0, GetBoolLiteral_14d54c0, SetString_14d54c0, MakeStateValue_14d54c0, IsObject_14d54c0, MakeString_14d54c0, MakeBool_14d54c0: GUESS(low)
-// text, result, g_staticStateReadError_1b2c570, a_tasklet, a_argument, a_value, a_out, a_text, a_vm: GUESS(low); the text is not repeated here
+// text, result, noneValue, g_staticStateReadError_1b2c570, a_tasklet, a_argument, a_value, a_out, a_text, a_vm: GUESS(low); the text is not repeated here
 #pragma once
 
 #include "bsscript/CodeTasklet_14d58f0.h"
 
 // The shared value that stands for "no value".
-// noexcept: the function has live cleanups for its text copies, and the later call that fetches the empty text needs an
-// exception state entry while this call has none, so the getter cannot throw.
-const BSScript::Variable& GetNoneValue_14d54c0() noexcept;  // callee at 0x9f1e30
+// guess: an inline function of a shared header, as in the merged unit of that address (unmapped/support/FreeFunction_9f1e30).
+// noinline: own body at its own RVA, 0x9f1e30; the image calls it from Function14d54c0
+__declspec(noinline) inline const BSScript::Variable& GetNoneValue_14d54c0()
+{
+    static const BSScript::Variable noneValue;
+    return noneValue;
+}
 
 // The literal readers of an operand that the included class does not declare.
 void GetStringLiteral_14d54c0(const BSScript::ByteCode::Argument& a_argument, BSFixedString* a_out);  // callee at 0x14a2180

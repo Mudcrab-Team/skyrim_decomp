@@ -16,7 +16,7 @@ namespace
     constexpr float         kInvByteMax_9644d0 = 1.0f / 255.0f;
 
     // Unpacks a 24-bit RGB integer into normalized float color channels.
-    void SetFromRGB_9644d0(NiColor_9644d0& a_out, std::uint32_t a_rgb)
+    inline void SetFromRGB_9644d0(NiColor_9644d0& a_out, std::uint32_t a_rgb)
     {
         a_out.red = static_cast<float>(a_rgb & 0xFFu) * kInvByteMax_9644d0;
         a_out.green = static_cast<float>((a_rgb >> 8) & 0xFFu) * kInvByteMax_9644d0;

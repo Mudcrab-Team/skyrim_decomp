@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CreateConsoleData_378e80 follows CreateMessageData_606ec0 in skyrim/interface/IMessageBoxCallback_606ec0.h and Function90a680 in unmapped/support/FreeFunction_90a680.cpp of this project
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, Script::ParseParameters, TESObjectREFR, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, kUpdate, IUIMessageData, BSResourceNiBinaryStream, ConsoleLog: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm_378e80, SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, Script::ParseParameters, TESObjectREFR, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, kUpdate, IUIMessageData, BSResourceNiBinaryStream, ConsoleLog: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, TESForm_378e80 stands for TESForm
 // ConsoleFunctions, ConsoleFunctions::Function378e80, ConsoleData, CreateConsoleData_378e80, BSsprintf, Function90a8c0, ConsoleLog::Function90f1b0, g_consoleLog31dfb70, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_emptyFileMsg1841ce8, g_extension17f709c, g_dataFormat1841d08, g_openFailedMsg1841d18, absoluteCurrentPos, readFn, writeFn, stream, buffer, streamPos, flags, file, pickRef, type, good, factory, entry, data, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_result, a_opcodeOffsetPtr, a_path, a_write, a_unk3, a_size, a_ptr, a_fmt, a_buffer, a_format, a_name, a_menuName, a_type, a_msg, unk00, unk08, unk0A, unk0C, unk10, unk1C, unk30: GUESS(low)
 // MemoryManager, BSHandleRefObject, BSPointerHandle, GetHandle, FactoryManager_90a680, Creator_90a680, InterfaceStrings_90a680, g_interfaceStrings_90a680: from the included headers, labelled there
 #pragma once
@@ -18,8 +18,8 @@ struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
 
-// forced inline: hot path: global allocator inlined at all three new sites in the target; plain inline stops after two expansions
-__forceinline void* operator new(std::size_t a_size)
+// Memory comes from the game's own heap and goes back to it.
+inline void* operator new(std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
@@ -29,16 +29,16 @@ inline void operator delete(void* a_ptr)
     MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 
-class TESForm
+class TESForm_378e80
 {
 public:
-    virtual ~TESForm();        // 00
+    virtual ~TESForm_378e80();        // 00
 
     std::uint8_t unk08[0x18];  // 08
 };
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+static_assert(sizeof(TESForm_378e80) == 0x20, "TESForm_378e80 size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+class TESObjectREFR : public TESForm_378e80, public BSHandleRefObject
 {
 };
 static_assert(sizeof(TESObjectREFR) == 0x30, "TESObjectREFR size");

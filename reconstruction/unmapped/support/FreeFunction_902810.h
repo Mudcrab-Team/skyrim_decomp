@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ItemOwner_902810::FilterEntry follows Filter904840::Function904840 in skyrim/interface/Filter904840_904840.cpp; ItemOwner_902810 constructor follows ItemOwner9026a0 in skyrim/interface/BarterMenu_9026a0.h; InventoryChanges::GetOwnerHandle follows skyrim_shared/inventory/InventoryEntryData_2284d0.h.
 // BarterMenu, IMenu: EXE_RTTI STANDIN
-// ItemList, InventoryChanges, InventoryEntryData, TESDataHandler, object, extraLists, countDelta, IsQuestObject, entryList, owner, itemList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// HandleManager18ff80, MerchantPointer_902810, ItemOwner_902810, FilterEntry, isMerchant, acceptsStolen, ignoreKeywords, kValue5D, kValue5E, EntryHeapAllocator_902810, EntryArray_902810, DirtyItemArray_902810, PtrIter_902810, ptr, BeginPtr, EndPtr, ItemData_902810, EmptyFilter_902810, BarterMenu_902810, UpdateInventory, dirtyItems, merchantItems, g_dataHandler219ded8, g_handle3255bc4, CreateRefHandle2f60c0, Function903920, Function903a60, Function904df0, Function940e50, Function902cf0, Function940d00, Function229900, Function2394c0, Function1c22f0, GetCountDelta, SetCountDelta, GetOwnerHandle, GetMerchantItems, HasValue, begin, end, obj18, a_*, unk*: GUESS(low) STANDIN
+// GFxValue: from bsscaleform/GFxValue_922000.h, labelled there
+// ItemList, ItemList::Item, ItemList::Item::data, ItemList::Item::obj, StandardItemData, StandardItemData::objDesc, StandardItemData::owner, InventoryChanges, InventoryEntryData, TESDataHandler, object, extraLists, countDelta, IsQuestObject, entryList, owner, itemList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// HandleManager18ff80, MerchantPointer_902810, ItemOwner_902810, FilterEntry, isMerchant, acceptsStolen, ignoreKeywords, kValue5D, kValue5E, EntryHeapAllocator_902810, EntryArray_902810, DirtyItemArray_902810, PtrIter_902810, ptr, BeginPtr, EndPtr, EmptyFilter_902810, BarterMenu_902810, UpdateInventory, dirtyItems, merchantItems, g_dataHandler219ded8, g_handle3255bc4, CreateRefHandle2f60c0, Function903920, Function903a60, Function904df0, Function940e50, Function902cf0, Function940d00, Function229900, Function2394c0, Function1c22f0, GetCountDelta, SetCountDelta, GetOwnerHandle, GetMerchantItems, HasValue, begin, end, a_*, unk*: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSimpleList_3f31b0.h"
+#include "bsscaleform/GFxValue_922000.h"
 #include "skyrim_shared/actors/Actor_67eba0.h"
 
 template <class T>
@@ -188,26 +190,38 @@ struct ItemOwner_902810
 };
 static_assert(sizeof(ItemOwner_902810) == 0x10, "ItemOwner_902810 size");
 
-struct ItemData_902810
+// What the list shows of one entry of an inventory.
+class StandardItemData
 {
-    std::uint64_t unk00[3];  // 00
-    std::uint64_t obj18[3];  // 18
+public:
+    virtual ~StandardItemData();  // 00
+
+    InventoryEntryData* objDesc;  // 08
+    std::uint32_t       owner;    // 10
+    std::uint32_t       unk14;    // 14
 };
-static_assert(offsetof(ItemData_902810, obj18) == 0x18, "ItemData_902810::obj18 offset");
+static_assert(sizeof(StandardItemData) == 0x18, "StandardItemData size");
 
 struct EmptyFilter_902810
 {
 };
 
-void Function940e50(InventoryEntryData* a_entry, void* a_obj);  // callee at 0x940e50
+void Function940e50(InventoryEntryData* a_entry, GFxValue* a_obj);  // callee at 0x940e50
 
 class ItemList
 {
 public:
-    void             Function903920(TESBoundObject* const* a_object);                        // callee at 0x903920
-    void             Function903a60(const EmptyFilter_902810& a_filter);                     // callee at 0x903a60
-    ItemData_902810* Function904df0(InventoryEntryData* a_entry, const std::uint32_t& a_id);  // callee at 0x904df0
-    void             Function902cf0(InventoryChanges* a_items, const ItemOwner_902810& a_owner);  // callee at 0x902cf0
+    struct Item
+    {
+        StandardItemData data;  // 00
+        GFxValue         obj;   // 18
+    };
+    static_assert(offsetof(Item, obj) == 0x18, "ItemList::Item::obj offset");
+
+    void  Function903920(TESBoundObject* const* a_object);                             // callee at 0x903920
+    void  Function903a60(const EmptyFilter_902810& a_filter);                          // callee at 0x903a60
+    Item* Function904df0(InventoryEntryData* a_entry, const std::uint32_t& a_id);      // callee at 0x904df0
+    void  Function902cf0(InventoryChanges* a_items, const ItemOwner_902810& a_owner);  // callee at 0x902cf0
 };
 
 class IMenu

@@ -73,11 +73,16 @@ public:
     void PrepareRelease();  // callee at 0x55d960
     void CancelRelease();   // callee at 0x55dc90
 
+    // Without an aim controller there is no radius to keep to.
     bool IsWithinAimRadius() const
     {
-        return !aimController || aimController->IsWithinAimRadius();
+        if (!aimController) {
+            return true;
+        }
+        return aimController->IsWithinAimRadius();
     }
 
+    // Without an aim controller every aim is good enough.
     bool CheckAim() const
     {
         if (!aimController) {

@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; this project's merged units named below).
 // Code origin: original reconstruction from the pinned image listing; the stack layout follows this project's thirdparty/scaleform/PagedStackcf69d0.h, the call and function reference layouts its FreeFunction_d26750.h (CC0-1.0).
 // Functiond6b410, StringNode_d6b410, StringRef_d6b410, RefObject_d6b410, FunctionRef_d6b410, Value_d6b410, ValueStack_d6b410, Environment_d6b410, CallBase_d6b410, FunctionCall_d6b410, SortOrder_d6b410: GUESS(low)
-// EnterPage, LeavePage, TopIndex, Push, PopItems, ReleaseNode, ReleaseInternal, Release, GetLength, LocaleCompare, CompareNoCase, ParseNumber, ReadNumber, ToNumber, ToString, ToCStr, IsNumber, Invoke, Directed, kCaseInsensitive, kDescending, kNumeric, kLocale: GUESS(low)
+// EnterPage, LeavePage, TopIndex, Push, PopItems, ReleaseNode, ReleaseInternal, Release, GetLength, LocaleCompare, CompareNoCase, ParseNumber, ReadNumber, ReadResult, ToNumber, ToString, ToCStr, IsNumber, Invoke, Directed, kCaseInsensitive, kDescending, kNumeric, kLocale: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -189,6 +189,16 @@ struct FunctionCall_d6b410 : CallBase_d6b410
             callee.localFrame->Release();
         }
         callee.localFrame = nullptr;
+    }
+
+    // Reads the result as a whole number; false for a call that was made without a place for one, as the merged 0xd26750 allows.
+    bool ReadResult(Environment_d6b410* a_environment, std::int32_t& a_number) const
+    {
+        if (!result) {
+            return false;
+        }
+        a_number = static_cast<std::int32_t>(result->ToNumber(a_environment));
+        return true;
     }
 
     Value_d6b410*       result;         // 08

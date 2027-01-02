@@ -3,15 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SyncRecordArray_54d7a0 follows SyncRecordArray54d400 in unmapped/support/BGSSynchronizedAnimationInstance54d400.h (this project, MIT).
 // Vec3_54d7a0, FormBase_54d7a0, TESObjectREFR_54d7a0, StringPtr_54d7a0, ClipTimer_54d7a0, ClipNode_54d7a0, SyncTransform_54d7a0, SyncClipGenerator_54d7a0, SyncRecord_54d7a0, SyncRecordArray_54d7a0, DebugLog_54d7a0, SyncAnimInstance_54d7a0: GUESS(low) STANDIN
-// PrintDebugInfo_54d7a0, Function118990, Function551c60, GetReferenceName, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, LogLine, c_str, data, begin, end, operator[], rotate, translate, scale, x, y, z, time, name, timer, clip, unkB0, flag12A, handle, generator, capacity, heap, local, size, participantCount, records, loadedRecords, pos, raw, unk00, unk04, unk08, unk10, unk18, unk28, unk30, unk50, unk58, unk78: GUESS(low)
+// PrintDebugInfo_54d7a0, Function118990, Function551c60, GetReferenceName, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, LogLine, c_str, data, begin, end, operator[], rotate, translate, scale, x, y, z, time, name, timer, clip, unkB0, flag12A, handle, generator, capacity, heap, local, size, participantCount, records, loadedRecords, pos, raw, unk00, unk04, unk08, unk10, unk18, unk28, unk30, unk50, unk58, unk78, unkE0: GUESS(low)
 // kText18ea890, kFmt18ea8a0, kFmt18ea8a8, kFmt18ea8d8, kText18ea910, kText18ea928, kFmt18ea950, kText18ea990, kText18ea9a0, kFormat1817260, kText18ea9b8, kText18ea9d8, kFmt18ea9f0, kEmptyString_1b58020: GUESS(low)
 // a_buf, a_size, a_fmt, a_out, a_src, a_index, a_flag0, a_flag1, a_log, a_other: GUESS(low)
-// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiMatrix3, ToEulerAnglesZXY, BSTArrayIterator: from the included headers, labelled there
+// hkQsTransform, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiMatrix3, ToEulerAnglesZXY, BSTArrayIterator: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkQsTransform.h"
 #include "gamebryo/nimain/NiMatrix3_edf800.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "unmapped/support/BGSSynchronizedAnimationInstance_54e8c0.h"
@@ -99,14 +100,17 @@ struct SyncTransform_54d7a0
 static_assert(offsetof(SyncTransform_54d7a0, translate) == 0x24, "SyncTransform_54d7a0::translate offset");
 static_assert(sizeof(SyncTransform_54d7a0) == 0x34, "SyncTransform_54d7a0 size");
 
-void Function551c60(SyncTransform_54d7a0* a_out, const void* a_src);  // callee at 0x551c60
+void Function551c60(SyncTransform_54d7a0* a_out, const hkQsTransform* a_src);  // callee at 0x551c60
 
+// A view of BSSynchronizedClipGenerator. The transform at 0xB0 has the type that the merged
+// bshavok/BSSynchronizedClipGenerator_bb04f0.h gives it.
 struct SyncClipGenerator_54d7a0
 {
     std::uint8_t     unk00[0x50];  // 000
     ClipNode_54d7a0* clip;         // 050
     std::uint8_t     unk58[0x58];  // 058
-    std::uint8_t     unkB0[0x7A];  // 0B0
+    hkQsTransform    unkB0;        // 0B0
+    std::uint8_t     unkE0[0x4A];  // 0E0
     bool             flag12A;      // 12A
 };
 static_assert(offsetof(SyncClipGenerator_54d7a0, clip) == 0x50, "clip offset");

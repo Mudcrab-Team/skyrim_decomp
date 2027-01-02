@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; community declarations; merged units of this project; through them, CrashLogger PDB names and sibling sources).
-// Code origin: original reconstruction from the pinned image listing. Adapted bodies: ClearImageSpaceModifiers_61cfb0 has the walk of the merged skyrim_shared/world/FreeFunction_61e5d0.cpp, whose list and counted pointer it uses (names from momusdigital/fnv_decomp@2b07cb3e, CC0-1.0, as that header says).
+// Code origin: original reconstruction from the pinned image listing. Adapted bodies: ClearImageSpaceModifiers_61cfb0 has the walk of the merged skyrim_shared/world/FreeFunction_61e5d0.cpp, whose list and counted pointer it uses (names from momusdigital/fnv_decomp@2b07cb3e, CC0-1.0, as that header says); AddGlobals follows the helper of the merged unmapped/support/FreeFunction_61e230.cpp.
+// FileTable, FileTable::Add: from FileTable_1fb790.h, labelled there
 // BGSLoadGameBuffer, BGSSaveLoadGame, TESDataHandler, Calendar, Sky, ProcessLists, PlayerControls, MenuControls, MenuTopicManager, MagicFavorites, BGSStoryTeller, BGSStoryEventManager, VATS, SkyrimVM, Main, TESForm, GetSingleton, constructedForms: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with the methods named as in the merged units of the callees
-// Function61cfb0, GlobalData_61cfb0 and its values, FormArray_61cfb0, FormIterator_61cfb0, FormTable_61cfb0, Combat_61cfb0, Interface_61cfb0, Holder_61cfb0, Object_61cfb0, SharedAnimations_61cfb0, ClearImageSpaceModifiers_61cfb0, AddGlobals_61cfb0, RevertTES1a7dc0, LogLoadGameError614100, kRevertContext_61cfb0, Function*, Revert, ResetAll, SetRawDaysPassed, SetMagicTimeSlowdown, Add, begin, end, item, globals, g_*, unk*, a_*: GUESS(low)
+// Function61cfb0, GlobalData_61cfb0 and its values, FormArray_61cfb0, FormIterator_61cfb0, Combat_61cfb0, Interface_61cfb0, Holder_61cfb0, Object_61cfb0, SharedAnimations_61cfb0, ClearImageSpaceModifiers_61cfb0, AddGlobals, RevertTES1a7dc0, LogLoadGameError614100, kRevertContext_61cfb0, Function*, Revert, ResetAll, SetRawDaysPassed, SetMagicTimeSlowdown, begin, end, item, globals, g_*, unk*, a_*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,8 +11,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../skyrim_shared/world/FreeFunction_61e5d0.h"
-
-class TESForm;
+#include "FileTable_1fb790.h"
 
 // The kinds of data that a saved game holds outside of its forms. The names are guesses from what is reset for each.
 enum GlobalData_61cfb0 : std::uint32_t
@@ -57,20 +57,11 @@ public:
     void Function9919b0();  // callee at 0x9919b0
 };
 
-// Forms by their files.
-class FormTable_61cfb0
-{
-public:
-    void Add(TESForm* a_form, std::uint32_t a_arg2);  // callee at 0x1fb790
-
-    std::uint64_t unk00;  // 00
-};
-
 class BGSSaveLoadGame
 {
 public:
-    std::uint64_t    unk000[0x31];      // 000
-    FormTable_61cfb0 constructedForms;  // 188
+    std::uint64_t unk000[0x31];      // 000
+    FileTable     constructedForms;  // 188
 };
 static_assert(offsetof(BGSSaveLoadGame, constructedForms) == 0x188, "BGSSaveLoadGame::constructedForms offset");
 
@@ -256,9 +247,10 @@ void Function3d2d10(BGSLoadGameBuffer* a_buffer);               // callee at 0x3
 void Function14f320(BGSLoadGameBuffer* a_buffer);               // callee at 0x14f320
 void LogLoadGameError614100(const char* a_format, ...);         // callee at 0x614100
 
-// Enters all global variables of the game in a table, if there is one.
-inline void AddGlobals_61cfb0(FormTable_61cfb0* a_table)
+// Adds every global variable to the table. The merged 0x61e230 has the same helper.
+inline void AddGlobals(FileTable* a_table)
 {
+    // The helper takes any table, so it asks for one first.
     if (a_table) {
         const FormArray_61cfb0& globals = g_dataHandler219ded8->globals;
         for (FormIterator_61cfb0 form = globals.begin(); form != globals.end(); ++form) {
