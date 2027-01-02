@@ -365,6 +365,56 @@ class CheckFanOut(unittest.TestCase):
             self.assertEqual(hold.call_args_list, [mock.call('staged check', foreground=False)] * 3)
             self.assertEqual(local_load.busy(2, slot_dir), 0)
 
+    def test_staged_load_on_capped_host_releases_slot_between_chunks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            state = Path(tmp) / 'state'
+            root.mkdir()
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 'a@example.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'a'], cwd=root, check=True)
+            (root / 'data').mkdir()
+            (root / 'builds').mkdir()
+            (root / 'reconstruction' / 'misc').mkdir(parents=True)
+            (root / 'data' / 'progress.json').write_text('{"functions": []}\n', encoding='utf-8')
+            (root / 'builds' / 'target.json').write_text('{"build_id": "toy"}\n', encoding='utf-8')
+            (root / 'reconstruction' / 'misc' / 'Unit.cpp').write_text('// stub\n', encoding='utf-8')
+            subprocess.run(['git', 'add', '--all'], cwd=root, check=True)
+
+            slot_dir = state / 'local-heavy'
+            entries = list(range(5))
+            for cap in ('1', '2'):
+                cap_int = int(cap)
+                with self.subTest(cap=cap):
+                    def fake_validate(data, target, r, staged=False):
+                        # Outer background() must not hold a slot while staged validation runs chunks.
+                        self.assertEqual(local_load.busy(cap_int, slot_dir), 0)
+                        out = list(check._check_functions(entries, target, r, staged=staged))
+                        self.assertEqual(out, entries)
+                        self.assertEqual(local_load.busy(cap_int, slot_dir), 0)
+                        return data
+
+                    def validate_one(fn, target, r):
+                        self.assertEqual(local_load.busy(cap_int, slot_dir), 1)
+                        return fn
+
+                    env = {'SR_LOCAL_MAX_HEAVY': cap, 'SR_VERIFIER_STATE': str(state), 'SR_CHECK_JOBS': '4'}
+                    with mock.patch.dict(os.environ, env), \
+                            mock.patch.object(check, 'ROOT', root), \
+                            mock.patch.object(check, '_CHUNK', 2), \
+                            mock.patch.object(check, 'inventory_document', lambda text: {'functions': []}), \
+                            mock.patch.object(check, 'validate', fake_validate), \
+                            mock.patch.object(check, '_check_function', validate_one), \
+                            mock.patch.object(check, 'lint', lambda *a: None), \
+                            mock.patch.object(check, 'check_index', lambda r, d: None), \
+                            mock.patch.object(check, 'check_costs', lambda r, d: None), \
+                            mock.patch.object(check, 'check_contributor_ledger', lambda r: None), \
+                            mock.patch.object(check, 'check_progress_svg', lambda r: None), \
+                            mock.patch.object(local_load, 'heavy', wraps=local_load.heavy) as hold:
+                        check._load_uncached(staged=True)
+                    self.assertEqual(hold.call_args_list, [mock.call('staged check', foreground=False)] * 3)
+                    self.assertEqual(local_load.busy(cap_int, slot_dir), 0)
+
 
 if __name__ == '__main__':
     unittest.main()

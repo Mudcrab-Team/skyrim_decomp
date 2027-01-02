@@ -1149,47 +1149,82 @@ def background(calls, spawn=False):
             call(*args)
         return
     # The body and each side check are processes: all of them must fit the machine's heavy-job slots,
-    # otherwise the checks run in order after the body, in this one process.
+    # otherwise release any outer reservation and run the checks in order after the body so the body
+    # (such as staged validation) can still release its own slot between chunks.
+    cap = local_load.limit()
+    if cap is not None and max(1, cap - 1) < 1 + len(calls):
+        yield
+        for call, args in calls:
+            call(*args)
+        return
+    run_serial = False
     with local_load.heavy('check', want=1 + len(calls), foreground=False) as granted:
         if granted < 1 + len(calls):
-            yield
-            for call, args in calls:
-                call(*args)
-            return
-        ctx = multiprocessing.get_context(method)
-        started = []
-        try:
-            # Started before the validation pool starts any thread, so no child inherits a held lock.
-            for call, args in calls:
-                receive, send = ctx.Pipe(duplex=False)
-                process = ctx.Process(target=_spawned_child if method == 'spawn' else _child, args=(send, call, args))
-                process.start()
-                send.close()
-                started.append((process, receive))
-            with local_load.reserved(len(started)):
-                yield
-            failure = None
-            for process, receive in started:
-                kind, value = 'err', ValueError('a parallel check ended without a result')
-                # Without fork this process holds a copy of the write end until the child has started, so a child
-                # that dies before that leaves no end of file to read. Its exit is waited for as well.
-                multiprocessing.connection.wait([receive, process.sentinel])
-                try:
-                    if receive.poll():
-                        kind, value = receive.recv()
-                except (EOFError, OSError):
-                    pass
-                process.join()
-                if kind == 'err' and failure is None:
-                    failure = value
-            if failure is not None:
-                raise failure
-        finally:
-            for process, receive in started:
-                if process.is_alive():
-                    process.terminate()
-                process.join()
-                receive.close()
+            run_serial = True
+        else:
+            ctx = multiprocessing.get_context(method)
+            started = []
+            try:
+                # Started before the validation pool starts any thread, so no child inherits a held lock.
+                for call, args in calls:
+                    receive, send = ctx.Pipe(duplex=False)
+                    process = ctx.Process(target=_spawned_child if method == 'spawn' else _child, args=(send, call, args))
+                    process.start()
+                    send.close()
+                    started.append((process, receive))
+                with local_load.reserved(len(started)):
+                    yield
+                failure = None
+                for process, receive in started:
+                    kind, value = 'err', ValueError('a parallel check ended without a result')
+                    # Without fork this process holds a copy of the write end until the child has started, so a child
+                    # that dies before that leaves no end of file to read. Its exit is waited for as well.
+                    multiprocessing.connection.wait([receive, process.sentinel])
+                    try:
+                        if receive.poll():
+                            kind, value = receive.recv()
+                    except (EOFError, OSError):
+                        pass
+                    process.join()
+                    if kind == 'err' and failure is None:
+                        failure = value
+                if failure is not None:
+                    raise failure
+            finally:
+                for process, receive in started:
+                    if process.is_alive():
+                        process.terminate()
+                    process.join()
+                    receive.close()
+    if run_serial:
+        yield
+        for call, args in calls:
+            call(*args)
+
+
+def _lint_jobs(names):
+    """Worker budget for the background reconstruction lint on uncapped machines.
+
+    At 200k+ files a single-process lint outlasts the validation pool on both fork and spawn, so a
+    third of the processors (capped at 8) go to it; small or heavy-capped machines stay serial.
+    """
+    if local_load.limit() is not None or len(names) < _SPAWN_MIN:
+        return 1
+    return max(1, min(8, int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1) // 3))
+
+
+def _exported_reconstruction_files(root):
+    base = root / 'reconstruction'
+    if not base.is_dir():
+        return []
+    names = []
+    for dirpath, _dirs, files in os.walk(base):
+        rel_dir = Path(dirpath).relative_to(root).as_posix()
+        for fname in files:
+            if os.path.isfile(os.path.join(dirpath, fname)):
+                names.append(f'{rel_dir}/{fname}')
+    names.sort()
+    return names
 
 
 @read_once()
@@ -1203,11 +1238,7 @@ def _load_uncached(staged=False):
         # does not track the file, so --staged, a CI checkout and acceptance still refuse it.
         untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z',
                                              '--', 'reconstruction'], cwd=ROOT).decode('utf-8').split('\0')
-        # Without fork the lint of the whole tree outlasts the validation pool, so a third of the processors go to
-        # it; a small or capped machine keeps it in one process.
-        lint_jobs = 1
-        if _start_method() == 'spawn' and local_load.limit() is None and len(names) >= _SPAWN_MIN:
-            lint_jobs = max(1, min(8, int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1) // 3))
+        lint_jobs = _lint_jobs(names)
         lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''}, lint_jobs)
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))], spawn=len(names) >= _SPAWN_MIN):
@@ -1222,13 +1253,16 @@ def _load_uncached(staged=False):
     with staged_exports.directory(ROOT) as tmp:
         subprocess.check_call(['git', 'checkout-index', '--all', f'--prefix={tmp}/'], cwd=ROOT)
         root = Path(tmp)
-        data = validate(inventory_document(read_text(root / 'data/progress.json')),
-                        json.loads(read_text(root / 'builds/target.json')), root, staged=True)
-        lint(root)
-        check_index(root, data)
-        check_costs(root, data)
-        check_contributor_ledger(root)
-        check_progress_svg(root)
+        staged_names = _exported_reconstruction_files(root)
+        lint_jobs = _lint_jobs(staged_names)
+        lint_args = (root, staged_names, (), lint_jobs)
+        # Lint and the picture check read only the exported staged tree, not the inventory result.
+        with background([(lint, lint_args), (check_progress_svg, (root,))], spawn=len(staged_names) >= _SPAWN_MIN):
+            data = validate(inventory_document(read_text(root / 'data/progress.json')),
+                            json.loads(read_text(root / 'builds/target.json')), root, staged=True)
+            check_index(root, data)
+            check_costs(root, data)
+            check_contributor_ledger(root)
         return data
 
 
