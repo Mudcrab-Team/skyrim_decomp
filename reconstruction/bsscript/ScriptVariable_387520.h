@@ -4,9 +4,11 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
 // ScriptVariable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptVariable::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at another offset here
+// ScriptVariable::ScriptVariable, ScriptVariable::operator new, a_size: GUESS(low)
 // ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger: GUESS(low); spelled as the members of NG's SCRIPT_LOCAL, whose value is a float
 // BSStringT, DynamicMemoryManagementPol, QString: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
-// ScriptVariable::DiffersFrom, ScriptName, _stricmp, a_lhs, a_rhs, a_other, theirs, ours: GUESS(low)
+// ScriptVariable::DiffersFrom, ScriptName, a_lhs, a_rhs, a_other, theirs, ours: GUESS(low)
+// _stricmp: LIBRARY(C runtime)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +23,12 @@ using ScriptName = BSStringT<char, -1, DynamicMemoryManagementPol>;
 // One variable a script declares.
 struct ScriptVariable
 {
+    // Starts without a name, with the number and the value zero.
+    ScriptVariable();  // callee at 0x387490
+
+    // Takes the memory from the engine heap.
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
+
     // True when a_other is null or declares something else: another kind, id, value or name.
     bool DiffersFrom(const ScriptVariable* a_other) const;
 
