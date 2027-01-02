@@ -43,7 +43,7 @@ struct JobListLocal
 
     ~JobListLocal();
 
-    // Waits for the jobs of a list that has not finished and takes the list off the list of all job lists; does nothing without a list.
+    // Finishes a list that has not finished (guess: waits for its jobs) and takes it off the list of all job lists; does nothing without a list.
     static void Free(JobList* a_list);
 
     // Whether the list still has to be finished.
@@ -93,7 +93,7 @@ static_assert(sizeof(JobList) == 0x8, "JobList size");
 
 void Finish_impl(JobListLocal* a_list);  // external: 0xebc070
 
-// Finishes the private part of the list, if it has one.
+// Finishes the private part of the list, if it has one. The function on its own, bscore/Unlockebb1d0.cpp, has the same test.
 inline void JobList::Reset()
 {
     if (jobList) {
@@ -136,7 +136,7 @@ T* FindIf_ebac00(const BSTArray<T>& a_array, F a_matches)
 extern BSTArray<JobList*>     g_jobLists33018b0;      // data at 0x33018b0
 extern BSNonReentrantSpinLock g_jobListsLock33018ac;  // data at 0x33018ac
 
-// Waits for the jobs of a list that has not finished and takes the list off the list of all job lists; does nothing without a list.
+// Finishes a list that has not finished (guess: waits for its jobs) and takes it off the list of all job lists; does nothing without a list.
 inline void JobListLocal::Free(JobList* a_list)
 {
     if (a_list) {

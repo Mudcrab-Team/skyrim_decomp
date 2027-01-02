@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // CombatMagicCasterArmor: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
-// CombatMagicCasterArmor::CheckShouldEquip, CombatMagicCasterArmor::CheckStopCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatMagicCasterArmor::CheckShouldEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include "CombatInventory.h"
@@ -14,5 +14,4 @@ class CombatMagicCasterArmor : public CombatMagicCaster
 {
 public:
     static bool CheckShouldEquip(CombatController* a_controller, CombatInventoryItemMagic* a_item);
-    bool CheckStopCast(CombatController* a_controller) override;  // 07, compared: 0x8371b0
 };

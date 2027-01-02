@@ -6,7 +6,7 @@
 // Adapted bodies: none in this file; JobListLocal::Free, which the destructor calls, is in bssystem/JobList_ebac00.h.
 #include "JobList_ebae20.h"
 
-// Waits for the jobs that are left, then closes the event of the worker threads.
+// Finishes the list if that has not happened (guess: waits for its jobs), then closes the event of the worker threads.
 inline JobListLocal::~JobListLocal()
 {
     if (NeedsFinish()) {

@@ -5,7 +5,8 @@
 // Adapted bodies: GetText_20da20 from TextSource::GetText of unmapped/support/TextSource_20dc20.cpp (CC0-1.0)
 #include "FreeFunction_20da20.h"
 
-// Index zero gives the empty text. The other ones come from the table entry with the name of the file.
+// Index zero gives the empty text. The other ones come from the table entry with the name of the file. The merged TextSource::GetText is this
+// function on its own; its TextSource is a view of the file that has only the name.
 inline void GetText_20da20(BSFixedString& a_text, const TESFile& a_file, std::uint32_t a_index)
 {
     const MemoryContextScope scope(0x64);
@@ -25,14 +26,14 @@ void ReadChunkText(BSFixedString& a_text, TESFile& a_file)
     if (a_file.Function1ce650()) {
         std::uint32_t id;
         a_file.ReadData(&id, sizeof(id));
-        if (a_file.SwapsBytes()) {
+        if (a_file.IsBigEndian()) {
             ByteOrder::Swap(id);
         }
         GetText_20da20(a_text, a_file, id);
     } else if (a_file.GetChunkSize() != 0) {
         const AutoScrapBuffer buffer(a_file.GetChunkSize(), kScratchAlignment);
         char* const text = static_cast<char*>(buffer.QPtr());
-        ReadChunk1cdf30(&a_file, text);
+        a_file.ReadChunk(text);
         SetFixedString(&a_text, text, 0);
     }
 }

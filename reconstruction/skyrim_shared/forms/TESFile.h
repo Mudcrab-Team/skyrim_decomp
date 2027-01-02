@@ -85,10 +85,6 @@ public:
     std::uint32_t GetCurrentSubRecordType();
     TESFile* Duplicate(std::uint32_t a_cacheSize = 0x4000);
     void Function1cdf30(std::uint32_t a_arg);
-    // Tells whether the texts of the file are kept in its string tables.
-    bool Function1ce650() const;  // callee at 0x1ce650
-    // The name of the file.
-    const char* GetFileName() const { return fileName; }
     // The part of the file that has been read, from zero to one. The size of an open file is not tested for zero.
     float GetReadPart();  // compared: 0x1ce670
     bool     ReadData(void* a_buf, std::uint32_t a_size);  // callee at 0x1cdd10

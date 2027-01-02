@@ -1,7 +1,8 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names).
-// Code origin: written after unmapped/support/BSBethesdaPlatform_1253b60 (0x1253b60), itself after unmapped/support/Obj1253fc0; the types are this function's own.
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; community headers, sibling sources and 2013 map names through the included array header).
+// Code origin: written after unmapped/support/BSBethesdaPlatform_1253b60 (0x1253b60), itself after unmapped/support/Obj1253fc0; the array comes from bscore/BSTArray_ce0a20.h.
 // SPDX-License-Identifier: CC0-1.0
-// BSPlatform, BNetResult, BSUserContent, BSTArray, BSTArrayHeapAllocator: EXE_RTTI
+// BSPlatform, BNetResult, BSUserContent: EXE_RTTI
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSBethesdaPlatform: EXE_RTTI STANDIN; a partial view up to the last member used
 // OnlineClient::AcceptLegalDocument: CRASHLOGGER_PDB(59818@2026.10.24); there it is a member of bnet::Legal
 // BSBethesdaPlatform::AcceptLegalDocument: GUESS(low); named after the function it calls
@@ -18,11 +19,6 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "Account_12a3ca0.h"
-
-class BSTArrayHeapAllocator;
-
-template <class T, class Allocator>
-class BSTArray;
 
 namespace BSPlatform
 {
@@ -77,7 +73,7 @@ namespace BSPlatform
             return a_index < sources.QSize() ? sources[a_index] : nullptr;
         }
 
-        AccountState12a3ca0* state;                                // 00
+        AccountState12a3ca0* state;                                // 00, guess: the state of the account; only the flag at 0A is read
         BSTArray<ContentSource*, BSTArrayHeapAllocator> sources;  // 08
     };
     static_assert(offsetof(ContentClient, sources) == 0x08, "ContentClient::sources offset");

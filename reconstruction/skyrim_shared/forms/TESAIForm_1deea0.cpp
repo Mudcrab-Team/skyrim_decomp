@@ -9,5 +9,5 @@
 // Moves a_package one place in the AI package list and returns the result of the list operation.
 bool TESAIForm_1deea0::MovePackage(TESPackage* a_package, bool a_later)
 {
-    return MovePackageInList_4a2720(&aiPackages, a_package, a_later);
+    return aiPackages.MovePackage(a_package, a_later);
 }

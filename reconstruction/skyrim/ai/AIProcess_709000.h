@@ -422,7 +422,7 @@ public:
 
     void SetChaseBip(bool abChase);                                   // external: 0x68f290
 
-    // Whether the actor carries aiCount of an object or of a kind of object; areFoundType gets the kind that was found.
+    // guess, after the name in the sibling: whether the actor carries aiCount of an object or of a kind of object; areFoundType gets the kind that was found.
     bool Function68be80(TESForm* apObject, PACKAGE_OBJECT_TYPE aeObjectType, std::int32_t aiCount, std::uint32_t auiRefID,
         PACKAGE_OBJECT_TYPE& areFoundType) const;                     // external: 0x68be80
 
