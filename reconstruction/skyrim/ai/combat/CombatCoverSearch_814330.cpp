@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing; the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h and skyrim/ai/combat/CombatAreaReference_80ef80.h, labelled there).
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit BGSProcedureTreeRandomExecState_48c8c0 (unmapped/support).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x814330 CombatCoverSearch::SaveGame
 // CI hash: 0x814330 ?SaveGame@CombatCoverSearch@@UEAAXPEAVBGSSaveGameBuffer@@@Z
-// Adapted bodies: the array loops, from BGSProcedureTreeRandomExecState::sub_14042A950 in the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
+// Adapted bodies: the array loops, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
 #include "CombatCoverSearch_814330.h"
 
 // Writes the three components of a point. CombatState_857130.cpp has the same helper; the two units share no header of their own,
@@ -32,9 +32,8 @@ void CombatCoverSearch::SaveGame(BGSSaveGameBuffer* a_buffer)
     SavePoint(a_buffer, SearchData.unk1C);
     SavePoint(a_buffer, SearchData.unk28);
     {
-        // NOTE: original tests the pointer to the array, although the array is a member
-        const std::uint32_t count = SearchData.GetPoints() ? SearchData.unk38._size : 0;
-        SaveVariable639cd0(a_buffer, count);
+        const std::uint32_t count = CountEntries(&SearchData.unk38, SearchData.unk38._size);
+        a_buffer->SaveVariable(count);
         for (std::uint32_t i = 0; i < count; ++i) {
             SavePoint(a_buffer, static_cast<const NiPoint3*>(SearchData.unk38._data)[i]);
         }

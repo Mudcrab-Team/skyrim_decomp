@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information through the included header; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information through the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, header; CrashLogger PDB names; the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit BGSProcedureTreeRandomExecState_48c8c0 (unmapped/support).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatState: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
@@ -8,10 +8,8 @@
 // formid: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk1C, CombatThreat::unk00: GUESS(low)
 // SaveTimeOne_736f90, a_value, a_buf: GUESS(low); the name the matched unit leaves/BGSSaveGameBufferSave_02.cpp gives the function at this address, which saves a time stamp
-// SaveVariable639cd0: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
-// SaveFormID639a80, a_formID, a_flags: GUESS(low); BGSSaveGameBuffer::SaveFormID in the merged header BGSSaveGameBuffer_639a80.h
-// SavePoint, a_point, GetUnreachableLocations, GetCombatThreats, count, entry, i: GUESS(low); invented helpers and locals
-// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray: from the included headers, labelled there
+// SavePoint, a_point, count, entry, i: GUESS(low); invented helpers and locals
+// AITimer, AreaLocation, NiPoint3, BGSSaveGameBuffer, BSTArray, CountEntries, SaveDataEndian, SaveValue, _size, SaveVariable, _data, SaveFormID: from the included headers, labelled there
 // CombatState is declared again: the merged views (CombatState_856970.h and others) declare one function each and few members. Also declared again: UnreachableLocation, whose place in CombatState_856970.h has no save function; CombatThreat, whose merged headers (CombatThreat_8633b0.h and others) bring their own bases and point type; AITimeStamp, whose merged headers (AITimeStamp_736ff0.h, DetectionState_7c6760.h and others) bring classes that this unit has from elsewhere.
 #pragma once
 
@@ -19,17 +17,12 @@
 #include <cstdint>
 
 #include "../../../bscore/BSTArray_73c7e0.h"
+#include "../../../bscore/BSTArray_79b410.h"
 #include "CombatAreaReference_80ef80.h"
 
 class CombatController;
 
 void SaveTimeOne_736f90(float* a_value, BGSSaveGameBuffer* a_buf);  // callee at 0x736f90
-
-// The next two are free functions, because the included buffer header does not declare them.
-// guess: writes a number in as few bytes as it needs
-void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // compared callee: 0x639cd0
-// guess: writes the number of a form
-void SaveFormID639a80(BGSSaveGameBuffer* a_buffer, std::uint32_t a_formID, std::uint32_t a_flags);  // compared callee: 0x639a80
 
 // A moment in game time.
 struct AITimeStamp
@@ -59,12 +52,6 @@ class CombatState
 {
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x857130
-
-    // The places the actor could not reach.
-    const BSTArray<UnreachableLocation>* GetUnreachableLocations() const { return &unreachableLocations; }
-
-    // The threats the actor knows of.
-    const BSTArray<CombatThreat*>* GetCombatThreats() const { return &combatThreats; }
 
     float                         unk00;                        // 00
     bool                          isFleeing;                    // 04

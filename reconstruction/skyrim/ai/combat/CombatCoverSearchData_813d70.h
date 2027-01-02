@@ -1,27 +1,31 @@
-// Source exposure: mixed (community declarations; the image's run-time type information, through the included header; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
-// Code origin: written from the pinned image listing; the class, SavePoint and the buffer functions are taken from skyrim/ai/combat/CombatCoverSearch_814330 of open pull request 4577 (commit 5a0fb00bf7, same contributor, MIT), whose function has the body of 0x813d70 inlined.
+// Source exposure: mixed (community declarations; the image's run-time type information, through the included bscore/BSTArray_73c7e0.h, bscore/BSTArray_79b410.h, skyrim/ai/combat/CombatAreaReference_80ef80.h, header; CrashLogger PDB names; sibling-build symbol names (fo4-pdb); the pinned image listing).
+// Code origin: written from the pinned image listing; the class, SavePoint and the buffer functions are taken from skyrim/ai/combat/CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT), whose function has the body of 0x813d70 inlined.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverSearchData: SYMBOLS(fo4-pdb) STANDIN; the name the merged unit CombatCoverSearch_816350.h uses
 // CombatCoverSearchData::SaveGame, a_buffer: GUESS(low)
 // searchedActor, unk04, unk08, unk0C, unk10, unk11, unk14, unk18, unk1C, unk28, unk34, unk38, unk50: GUESS(low); the offsets are those of the merged unit CombatCoverSearch_816350.h, the types follow what is written here
 // SaveObject854fa0, a_object: GUESS(low); the name the merged unit CombatBehaviorSearchInvestigateDoor_8c8990.h gives the callee
 // SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
-// SavePoint, a_point, GetPoints, handle, count, i: GUESS(low); invented helpers and locals
-// CombatObject, NiPoint3, BGSSaveGameBuffer, ActorHandle, BSTArray: from skyrim/ai/combat/CombatAreaReference_80ef80.h and bscore/BSTArray_73c7e0.h, labelled there
-// Adapted bodies: SavePoint, GetPoints and SaveGame, from CombatCoverSearch_814330 of open pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the array loop there follows the merged unit unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp
+// SavePoint, a_point, handle, count, i: GUESS(low); invented helpers and locals
+// CombatObject, NiPoint3: from skyrim/ai/combat/CombatAreaReference_80ef80.h, labelled there
+// BSTArray, _size, _data, CountEntries: from bscore/BSTArray_73c7e0.h and bscore/BSTArray_79b410.h, labelled there
+// BGSSaveGameBuffer, ActorHandle, SaveActorReference, SaveValue: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
+// Adapted bodies: SavePoint and SaveGame, from CombatCoverSearch_814330 of merged pull request 4577 (commit 5a0fb00bf7, same contributor, MIT); the array loop there follows the merged unit unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../bscore/BSTArray_73c7e0.h"
+#include "../../../bscore/BSTArray_79b410.h"
 #include "CombatAreaReference_80ef80.h"
 
 // guess: writes a combat object, or that there is none
 void SaveObject854fa0(BGSSaveGameBuffer* a_buffer, CombatObject* a_object);  // compared callee: 0x854fa0
 
-// guess: writes a number in as few bytes as it needs. A free function, because the included buffer header does not declare it.
-void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // compared callee: 0x639cd0
+// BGSSaveGameBuffer::SaveVariable under another name. It stays for the merged CombatInventory_825510.cpp, which takes it from this header;
+// the function below calls the member.
+void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // callee at 0x639cd0
 
 // Writes the three components of a point.
 inline void SavePoint(BGSSaveGameBuffer* a_buffer, const NiPoint3& a_point)
@@ -35,9 +39,6 @@ class CombatCoverSearchData
 {
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x813d70
-
-    // The points that the search has collected (a guess).
-    const BSTArray<NiPoint3>* GetPoints() const { return &unk38; }
 
     ActorHandle        searchedActor;  // 00
     std::uint32_t      unk04;          // 04

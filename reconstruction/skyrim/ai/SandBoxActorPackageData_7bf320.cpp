@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, and the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0; the member layout is that of the merged header skyrim/ai/SandBoxActorPackageData_7bd510.h; the base class follows skyrim/ai/GuardActorPackageData_7bbbf0.h of the open pull request 4210 (commit ba18474b9a, same contributor, MIT); the count helper and the array getter follow skyrim/ai/combat/CombatState_857130 of the open pull request 4577 (commit 5a0fb00bf7, same contributor, MIT).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the included bscore/BSTArray_79b410.h and skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
+// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, and the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0; the member layout is that of the merged header skyrim/ai/SandBoxActorPackageData_7bd510.h; the base class follows skyrim/ai/GuardActorPackageData_7bbbf0.h of the merged pull request 4210 (commit ba18474b9a, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7bf320 SandBoxActorPackageData::SaveGame
 // CI hash: 0x7bf320 ?SaveGame@SandBoxActorPackageData@@UEAAXPEAVBGSSaveGameBuffer@@@Z
 // RefrPointer17ebe0: from the included headers, labelled there
-// Adapted bodies: the base class, from GuardActorPackageData_7bbbf0.h (open pull request 4210 at commit ba18474b9a, same contributor, MIT); the save calls, from DialoguePackage::WriteToSaveGame (skyrim/ai/DialoguePackage_7b8f70.cpp); the array loop, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp); the count helper and the array getter, from CombatState_857130 (open pull request 4577 at commit 5a0fb00bf7, same contributor, MIT)
+// Adapted bodies: the base class, from GuardActorPackageData_7bbbf0.h (merged pull request 4210 at commit ba18474b9a, same contributor, MIT); the save calls, from DialoguePackage::WriteToSaveGame (skyrim/ai/DialoguePackage_7b8f70.cpp); the array loop, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp)
 #include "SandBoxActorPackageData_7bf320.h"
 
 // Writes the values, the three references and the entries.
@@ -35,9 +35,8 @@ void SandBoxActorPackageData::SaveGame(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveReference(ObjectRefHandle(handle4C), 0);
     a_buffer->SaveReference(ObjectRefHandle(handle54), 0);
 
-    // NOTE: original tests the pointer to the array, although the array is a member
-    const std::uint32_t count = GetEntries() ? unk28.size : 0;
-    SaveVariable639cd0(a_buffer, count);
+    const std::uint32_t count = CountEntries(&unk28, unk28.size);
+    a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         SandBoxEntry& entry = unk28.Data()[i];
         a_buffer->SaveValue(entry.unk04);

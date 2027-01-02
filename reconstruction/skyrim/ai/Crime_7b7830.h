@@ -1,15 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0; the count helper and the array getter follow skyrim/ai/SpectatorPackage_7c1f40 of the open pull request 4603 (commit b1d25081d4, same contributor, MIT).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included bscore/BSReadWriteLock.h, bscore/BSTArray_79b410.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
+// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Crime, TESBoundObject, TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Crime is declared again because the one in skyrim/ai/ProcessLists_782700.h has only the number and the faction
 // Crime::actorsKnowOfCrime, Crime::crimeFaction, Crime::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Crime::unk00, Crime::unk08, Crime::unk10, Crime::unk20, Crime::unk40, Crime::unk50, Crime::unk58, Crime::unk68, Crime::unk74: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); most are 64-bit words there, the sizes here are the ones the image saves
 // Crime::object: CRASHLOGGER_PDB(59818@2026.10.24); the only reader here saves it as a form
 // Crime::crimeID: GUESS(low); the name of the merged header skyrim/ai/ProcessLists_782700.h
-// Crime::Function7b7830, Crime::GetActors, unk04, unk0C, unk4C, unk54, unk6A, a_buffer, listGuard, count, i, handle, refr, actor: GUESS(low)
-// SaveVariable639cd0, a_value: GUESS(low); BGSSaveGameBuffer::SaveVariable in the merged header BGSSaveGameBuffer.h
-// SaveTimeOne_736f90: GUESS(low); the name of the merged unit leaves/BGSSaveGameBufferSave_02.cpp, which saves a time stamp
-// ActorHandle, ObjectRefHandle, TESForm, BGSSaveGameBuffer, ActorPointer18ff80, BSReadWriteLock, BSReadLockGuard, BSTArray_79b410, HeapStorage_79b410: from the included headers, labelled there
+// Crime::Function7b7830, unk04, unk0C, unk4C, unk54, unk6A, a_buffer, listGuard, count, i, handle, refr, actor: GUESS(low)
+// SaveTimeOne_736f90, a_value: GUESS(low); the name of the merged unit leaves/BGSSaveGameBufferSave_02.cpp, which saves a time stamp
+// ActorHandle, ObjectRefHandle, TESForm, BGSSaveGameBuffer, ActorPointer18ff80, BSReadWriteLock, BSReadLockGuard, BSTArray_79b410, HeapStorage_79b410, CountEntries, SaveValue, SaveForm, get, SaveActorReference, size, SaveVariable, Data: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,9 +17,6 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTArray_79b410.h"
 #include "../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
-
-// guess: writes a number in as few bytes as it needs. A free function, because the included buffer header does not declare it.
-void SaveVariable639cd0(BGSSaveGameBuffer* a_buffer, std::uint32_t a_value);  // compared callee: 0x639cd0
 
 void SaveTimeOne_736f90(float* a_value, BGSSaveGameBuffer* a_buffer);  // compared callee: 0x736f90
 
@@ -36,9 +32,6 @@ class TESFaction : public TESForm
 struct Crime
 {
     void Function7b7830(BGSSaveGameBuffer* a_buffer);  // compared: 0x7b7830
-
-    // The actors who know of the crime.
-    const BSTArray_79b410<ActorHandle, HeapStorage_79b410>* GetActors() const { return &actorsKnowOfCrime; }
 
     std::uint32_t   unk00;    // 00
     std::uint32_t   unk04;    // 04

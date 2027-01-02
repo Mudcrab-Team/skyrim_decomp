@@ -1,12 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; permitted sibling game code through an included header; the pinned image listing).
-// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0, and the resize unmapped/support/FreeFunction_1b5890; the count helper and the array getter follow skyrim/ai/combat/CombatState_857130 of the open pull request 4577 (commit 5a0fb00bf7, same contributor, MIT).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; permitted sibling game code through an included header; the pinned image listing; the included bscore/BSTArray_79b410.h, skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h and skyrim/ai/DialoguePackage_7b8f70.h, labelled there).
+// Code origin: written from the pinned image listing; the save calls follow the merged unit skyrim/ai/DialoguePackage_7b8f70, the array loop unmapped/support/BGSProcedureTreeRandomExecState_48c8c0, and the resize unmapped/support/FreeFunction_1b5890.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7bb4b0 FleePackage::WriteToSaveGame
 // CI hash: 0x7bb4b0 ?WriteToSaveGame@FleePackage@@QEAAXPEAVBGSSaveGameBuffer@@@Z
 // 0x7bb690 FleePackage::ReadFromSaveGame
 // CI hash: 0x7bb690 ?ReadFromSaveGame@FleePackage@@QEAAXPEAVBGSLoadGameBuffer@@@Z
 // RefrPointer17ebe0: from the included headers, labelled there
-// Adapted bodies: the save calls, from DialoguePackage::WriteToSaveGame (skyrim/ai/DialoguePackage_7b8f70.cpp); the array loop, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp); ResizeHandles, from ResizeZeroed1b5890 (unmapped/support/FreeFunction_1b5890.cpp); the count helper and the array getter, from CombatState_857130 (open pull request 4577 at commit 5a0fb00bf7, same contributor, MIT)
+// Adapted bodies: the save calls, from DialoguePackage::WriteToSaveGame (skyrim/ai/DialoguePackage_7b8f70.cpp); the array loop, from the merged unit 0x48c8c0 (unmapped/support/BGSProcedureTreeRandomExecState_48c8c0.cpp); ResizeHandles, from ResizeZeroed1b5890 (unmapped/support/FreeFunction_1b5890.cpp)
 #include "FleePackage_7bb4b0.h"
 
 // Empties a_count handles from number a_first on.
@@ -56,9 +56,8 @@ void FleePackage::WriteToSaveGame(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveReference(ObjectRefHandle(unk108), 0);
     a_buffer->SaveReference(ObjectRefHandle(unk10C), 0);
 
-    // NOTE: original tests the pointer to the array, although the array is a member
-    const std::uint32_t count = GetReferences() ? unkE0.size : 0;
-    SaveVariable639cd0(a_buffer, count);
+    const std::uint32_t count = CountEntries(&unkE0, unkE0.size);
+    a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         const ObjectRefHandle handle(unkE0.Data()[i]);
         RefrPointer17ebe0     refr(handle);
