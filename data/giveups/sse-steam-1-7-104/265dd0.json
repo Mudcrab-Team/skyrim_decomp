@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x265dd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5th-arg sentinel on Cde250, buf hoisted to top, sentinel first, volatile sentinel"
+      ],
+      "still_differs": "prologue home-save style",
+      "suspected_cause": "MSVC home-save heuristic",
+      "best_similarity": 51.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x265790",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "none"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "deferred",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
