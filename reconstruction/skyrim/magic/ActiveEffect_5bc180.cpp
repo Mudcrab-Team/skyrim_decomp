@@ -50,7 +50,7 @@ void LoadActiveEffects5bc3e0(BGSLoadFormBuffer* a_buffer, BSSimpleList<ActiveEff
     for (std::uint32_t i = 0; i < count; ++i) {
         ActiveEffect* const effect = ActiveEffect::LoadActiveEffect(a_buffer);
         if (effect) {
-            InsertSorted(a_effects, effect);
+            a_effects->Insert(effect, ActiveEffect::Function5d3e00);
         }
     }
 }
