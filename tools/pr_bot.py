@@ -11979,6 +11979,37 @@ def told_status(bot, pr):
     return sticky_text(body), body, meta, current.get('updated_at')
 
 
+def peer_overdue_status(bot, pr, now):
+    """(text, body, meta, since) when a peer bot's latest sticky for this head is already past FIX_DEADLINE.
+
+    Fallback for PRs whose owning bot stopped polling or lost local state (e.g. #4071). Only accepts a maintainer
+    sticky for the exact current head that carries FIX_DEADLINE_NOTICE, author-wait metadata, and a valid past
+    timestamp at least FIX_DEADLINE old."""
+    comments = bot.bot_comments(pr['number'])
+    if not comments:
+        return None
+    current = comments[-1]
+    if (current.get('login') or '').casefold() == bot.login:
+        return None
+    body = current.get('body') or ''
+    head = pr['headRefOid']
+    meta = parse_bot_state(body)
+    if (f'Bot status for head {head[:8]} ' not in body or meta.get('head') != head
+            or FIX_DEADLINE_NOTICE not in body or not waits_on_author_meta(meta)):
+        return None
+    updated_at = current.get('updated_at')
+    try:
+        stamp = datetime.datetime.fromisoformat(updated_at.replace('Z', '+00:00'))
+        if stamp.tzinfo is None or not 0 <= stamp.timestamp() <= now:
+            return None
+        since = stamp.timestamp()
+    except (AttributeError, OSError, OverflowError, ValueError):
+        return None
+    if now - since < FIX_DEADLINE:
+        return None
+    return sticky_text(body), body, meta, since
+
+
 def deadline_write(bot, pr, body):
     """Write the sticky under this bot's claim on the PR, then give the claim back: the head only waits on its
     author, so the claim would only hold the operator's cap (`release_idle_claims` does the same). A failed write
@@ -12076,30 +12107,41 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 if not reopened_overdue(bot, pr, state, record):
                     continue
                 record = None
+            peer_due = None
             if not waits_on_author(bot, pr, state, leak_policy, now):
-                if record and not record.get('paused'):
+                peer_due = peer_overdue_status(bot, pr, now)
+                if peer_due is None:
+                    if record and not record.get('paused'):
+                        state.set('waiting', dict(record, paused=True))
+                    continue
+            if peer_due is None:
+                if not record or record.get('paused') or not record.get('notice_clock'):
+                    start_deadline_clock(bot, pr, state, record, now)
+                    continue
+                if now - record.get('seen', now) >= 600:  # keep the gap check without a state write on every tick
+                    state.set('waiting', dict(record, seen=now))
+                if now - record['since'] < FIX_DEADLINE:
+                    continue
+                summary = state.get('summary') or {}
+                if summary.get('blocked') == 'self-review' and \
+                        (state.get('recheck_seen') or {}).get('updated') != pr.get('updatedAt'):
+                    continue  # answered since the last recheck, perhaps: the recheck lane looks first
+                told = told_status(bot, pr)
+                if told is None:
+                    peer_due = peer_overdue_status(bot, pr, now)
+                    if peer_due is None:
+                        # A peer's status (perhaps a bot fault) replaced this bot's, or the sticky is gone: not told.
+                        state.set('waiting', dict(record, seen=now, paused=True))
+                        continue
+                elif FIX_DEADLINE_NOTICE not in told[1] or told[0] != record['text']:
                     state.set('waiting', dict(record, paused=True))
-                continue
-            if not record or record.get('paused') or not record.get('notice_clock'):
-                start_deadline_clock(bot, pr, state, record, now)
-                continue
-            if now - record.get('seen', now) >= 600:  # keep the gap check without a state write on every tick
-                state.set('waiting', dict(record, seen=now))
-            if now - record['since'] < FIX_DEADLINE:
-                continue
-            summary = state.get('summary') or {}
-            if summary.get('blocked') == 'self-review' and \
-                    (state.get('recheck_seen') or {}).get('updated') != pr.get('updatedAt'):
-                continue  # answered since the last recheck, perhaps: the recheck lane looks first
-            told = told_status(bot, pr)
-            if told is None:
-                # A peer's status (perhaps a bot fault) replaced this bot's, or the sticky is gone: not told.
-                state.set('waiting', dict(record, seen=now, paused=True))
-                continue
-            if FIX_DEADLINE_NOTICE not in told[1] or told[0] != record['text']:
-                state.set('waiting', dict(record, paused=True))
-                start_deadline_clock(bot, pr, state, record, now)  # a new status gets 24 hours
-                continue
+                    start_deadline_clock(bot, pr, state, record, now)  # a new status gets 24 hours
+                    continue
+            if peer_due is not None:
+                record = dict(since=peer_due[3], text=peer_due[0], meta=peer_due[2], seen=now, notice_clock=True)
+                summary = {}
+            else:
+                summary = state.get('summary') or {}
             live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
                                'state,headRefOid,isDraft,baseRefName,updatedAt')
             if (live.get('state') != 'OPEN' or live.get('headRefOid') != head

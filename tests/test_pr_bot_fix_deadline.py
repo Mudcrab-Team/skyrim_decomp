@@ -419,6 +419,17 @@ class SecondReview(Base):
         self.assertEqual(self.sweep([pr], now=3 * DAY), [])
         self.assertEqual(self.bot.ran, [])
 
+    def test_an_overdue_peer_author_wait_sticky_is_closed_as_fallback(self):
+        pr = listing(94)
+        updated_at = '2026-12-20T19:00:00Z'
+        since = 1797793200
+        self.tell(pr, 'lint failure', meta=dict(head=pr['headRefOid'], kind='rejected', reason='lint'),
+                  login='peer', updated_at=updated_at)
+        self.assertEqual(self.sweep([pr], now=since + DAY - 1), [])
+        self.assertEqual(self.sweep([pr], now=since + DAY + 1), [94])
+        self.assertIn(pr_bot.OVERDUE_CLOSE_COMMENT, self.bot.comments[94][0]['body'])
+        self.assertIn('lint failure', self.bot.comments[94][0]['body'])
+
     def test_a_changed_status_starts_the_24_hours_again(self):
         pr = listing(93)
         self.finish(pr, FINDING)
