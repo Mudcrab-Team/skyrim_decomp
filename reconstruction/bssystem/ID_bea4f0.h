@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ID::ID(const ID&) and ID::FileKey from the merged bssystem/EntryDBBase_20bd20.h
 // BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FileKey, IsEmpty, a_other: GUESS(low)
+// FileKey, SetFileKey, IsEmpty, a_other, a_key: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,6 +19,12 @@ namespace BSResource
 
         // The two hashes of the file itself in one number.
         std::uint64_t FileKey() const { return (static_cast<std::uint64_t>(ext) << 32) | file; }
+        // Takes the two hashes of the file from such a number.
+        void SetFileKey(std::uint64_t a_key)
+        {
+            file = static_cast<std::uint32_t>(a_key);
+            ext = static_cast<std::uint32_t>(a_key >> 32);
+        }
         // Tells whether this names no file.
         bool IsEmpty() const { return FileKey() == 0 && dir == 0; }
 

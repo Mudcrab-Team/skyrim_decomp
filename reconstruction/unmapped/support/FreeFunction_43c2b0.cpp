@@ -18,7 +18,7 @@
 // ten. Returns the buffer when a file was found, else null.
 const char* GetAsNearestDetailDDSFile_43c2b0(char* a_buffer, SEX_43c2b0 a_sex, std::uint32_t a_age, const char* a_path)
 {
-    ID_43c2b0 id = {0, 0, 0};  // filled by GetDBID_fd3e10; only its answer is used here
+    BSResource::ID id;  // filled by GetDBID_fd3e10; only its answer is used here
     const char* result = nullptr;
     if (a_path && a_age <= kMaxAge_43c2b0 && a_sex < SEX_TOTAL_43c2b0 && a_sex != SEX_NONE_43c2b0) {
         char baseName[kPathSize_43c2b0];
