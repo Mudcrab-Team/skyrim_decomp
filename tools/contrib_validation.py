@@ -2,12 +2,17 @@
 
 Only trusted tooling runs. A submitted revision is materialized as data for closure/lint checks.
 """
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+import hashlib
 import json
+import lzma
+import multiprocessing
 import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import tempfile
+import zlib
 
 import check_code_rules
 import cookbook_notes
@@ -332,6 +337,70 @@ def accepted_records(root):
     return memoized(('accepted_records', Path(root)), lambda: list(_accepted_records(Path(root))))
 
 
+def _cache_path(root, pack):
+    return root / '.local' / 'accepted-slim-v1' / f'{pack.parent.parent.name}-{pack.name}'
+
+
+def _read_cached_slim_json(root, pack):
+    """Return cached slim-shard JSON bytes if the `.xz` pack's SHA-256 matches, else None."""
+    try:
+        raw = pack.read_bytes()
+    except FileNotFoundError:
+        return b'{}'
+    key = hashlib.sha256(raw).digest()
+    try:
+        cached = _cache_path(root, pack).read_bytes()
+        body = cached[32:]
+        if hashlib.sha256(key + body).digest() == cached[:32]:
+            return zlib.decompress(body)
+    except (OSError, ValueError, zlib.error):
+        pass
+    return None
+
+
+def _build_slim_shard_json(root, pack):
+    """Decompress one packed match shard, slim its entries, populate cache, and return JSON bytes.
+
+    Returning UTF-8 JSON bytes instead of nested dicts avoids pickling ~120k dicts across IPC.
+    """
+    try:
+        raw = pack.read_bytes()
+    except FileNotFoundError:
+        return b'{}'
+    key = hashlib.sha256(raw).digest()
+    entries = json.loads(lzma.decompress(raw).decode())
+    if not isinstance(entries, dict):
+        return b'{}'
+    slimmed = {}
+    for entry_name, text in entries.items():
+        try:
+            slimmed[entry_name] = _slim(json.loads(text))
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            # Keep raw text so an unrequested bad record never aborts valid lookups, while
+            # requesting that entry itself still raises the same error as record_store.
+            slimmed[entry_name] = text
+    payload = json.dumps(slimmed, separators=(',', ':')).encode()
+    try:
+        body = zlib.compress(payload, level=1)
+        cache_path = _cache_path(root, pack)
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=cache_path.parent)
+        try:
+            with os.fdopen(fd, 'wb') as fh:
+                fh.write(hashlib.sha256(key + body).digest() + body)
+            os.replace(tmp, cache_path)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+    except OSError:
+        pass
+    return payload
+
+
+def _build_slim_shard_batch(args):
+    root, packs = args
+    return [(pack, _build_slim_shard_json(root, pack)) for pack in packs]
+
+
 def _accepted_records(root):
     root = Path(root)
     path = root / 'data/progress.json'
@@ -339,11 +408,89 @@ def _accepted_records(root):
         return
     functions = sorted((fn for fn in progress_io.load(path)['functions']
                         if fn.get('status') == 'matched' and fn.get('report')), key=lambda fn: fn['rva'])
-    from sparse_checkouts import reports
-    for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):
-        if record is None:
-            raise ValueError('accepted companion report is missing')
-        yield fn, _slim(record)
+    if not functions:
+        return
+    import record_store
+    from sparse_checkouts import active, report_name, reports
+    if active(root):
+        for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):
+            if record is None:
+                raise ValueError('accepted companion report is missing')
+            yield fn, _slim(record)
+        return
+
+    loose_by_build = {}
+    packed_groups = {}
+    plan = []  # ('loose', path) or ('packed', pack, entry_name)
+    for fn in functions:
+        name = report_name(fn['report'])
+        parts = name.split('/')
+        found = record_store.shard_of(parts[2]) if len(parts) == 3 and parts[0] == 'reports' else None
+        if found is not None:
+            build = parts[1]
+            folder = root / 'reports' / build
+            loose = loose_by_build.get(build)
+            if loose is None:
+                loose = {e.name.lower() for e in os.scandir(folder) if e.is_file()} if folder.is_dir() else set()
+                loose_by_build[build] = loose
+            if not (parts[2].lower() in loose and (folder / parts[2]).is_file()):
+                pack = record_store.pack_path(folder, parts[2])
+                packed_groups.setdefault(pack, []).append(parts[2])
+                plan.append(('packed', pack, parts[2]))
+                continue
+        plan.append(('loose', name, None))
+
+    shard_data = {}
+    if packed_groups:
+        packs = list(packed_groups)
+        workers = min(record_store.WORKERS, len(packs))
+        # Fast path: SHA-256 + zlib decompression release the GIL, so warm hits avoid process IPC.
+        misses = []
+        if workers > 1 and len(packs) >= 4:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                cached_blobs = list(pool.map(lambda p: _read_cached_slim_json(root, p), packs))
+        else:
+            cached_blobs = [_read_cached_slim_json(root, p) for p in packs]
+        for pack, payload in zip(packs, cached_blobs):
+            if payload is not None:
+                shard_data[pack] = json.loads(payload)
+            else:
+                misses.append(pack)
+        if misses:
+            miss_workers = min(record_store.WORKERS, len(misses))
+            if miss_workers > 1 and len(misses) >= 8 and 'fork' in multiprocessing.get_all_start_methods():
+                chunk = max(1, (len(misses) + miss_workers * 2 - 1) // (miss_workers * 2))
+                batches = [(root, misses[i:i + chunk]) for i in range(0, len(misses), chunk)]
+                with ProcessPoolExecutor(max_workers=miss_workers,
+                                         mp_context=multiprocessing.get_context('fork')) as pool:
+                    for batch in pool.map(_build_slim_shard_batch, batches):
+                        for pack, payload in batch:
+                            shard_data[pack] = json.loads(payload)
+            elif miss_workers > 1:
+                with ThreadPoolExecutor(max_workers=miss_workers) as pool:
+                    for pack, payload in zip(misses, pool.map(lambda p: _build_slim_shard_json(root, p), misses)):
+                        shard_data[pack] = json.loads(payload)
+            else:
+                for pack in misses:
+                    shard_data[pack] = json.loads(_build_slim_shard_json(root, pack))
+
+    for fn, (kind, ref, entry_name) in zip(functions, plan):
+        if kind == 'packed':
+            shard = shard_data.get(ref, {})
+            if entry_name not in shard:
+                raise ValueError('accepted companion report is missing')
+            slim = shard[entry_name]
+            if isinstance(slim, str):
+                yield fn, _slim(json.loads(slim))
+            elif slim is None:
+                raise ValueError('accepted companion report is missing')
+            else:
+                yield fn, slim
+        else:
+            full = root / ref
+            if not record_store.is_file(full):
+                raise ValueError('accepted companion report is missing')
+            yield fn, _slim(json.loads(record_store.read_text(full)))
 
 
 def _slim(record):
