@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ParentSpaceNode, TeleportLink: EXE_RTTI STANDIN; the image names them as arguments of the search. The merged Pathing_4d98d0.h declares a search of its own, so it cannot stand beside AStarSearch_4eb4a0.h
 // isWorldspace, worldspace, interiorCell, ref, teleportLocation: CRASHLOGGER_PDB(59818@2026.10.24); as in Pathing_4d98d0.h
+// TeleportLink::TeleportLink: GUESS(low); a new search node has such a link
 // TESWorldSpace, TESObjectCELL, TESObjectREFR: EXE_RTTI; declared by name only
 // swap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and form of the one in AStarSearch_4eb4a0.h, where the sources are cited
 // a_left, a_right, temporary: GUESS(low)
@@ -27,6 +28,10 @@ static_assert(sizeof(ParentSpaceNode) == 0x18, "ParentSpaceNode size");
 // A door that leads from one of them to the next.
 struct TeleportLink
 {
+    // A link without a door yet; its place is the origin.
+    // NOTE: original leaves ref unset.
+    TeleportLink() : teleportLocation(0.0f, 0.0f, 0.0f) {}
+
     TESObjectREFR* ref;               // 00
     NiPoint3       teleportLocation;  // 08
 };

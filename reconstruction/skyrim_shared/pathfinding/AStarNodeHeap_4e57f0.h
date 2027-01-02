@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // AStarNodeHeap, ParentSpaceNode, TeleportLink: SYMBOLS(tesv-2013-map)
 // AStarNodePage, nodes, next, firstPage, lastLink, lastPage, freePages, writePos, readPos, count: GUESS(low); offsets from the image, purposes guessed
+// Allocate: GUESS(low); its bodies are those of unmapped/support/FreeFunction_4e69c0.cpp, FreeFunction_4ea810.cpp and FreeFunction_4ecd40.cpp
 // Read for comparison, nothing taken: BSTObjectArena in powerof3/CommonLibSSE and the search class in momusdigital/fnv_decomp
 #pragma once
 
@@ -29,6 +30,9 @@ public:
     using Page = AStarNodePage<NodeCount>;
 
     AStarNodeHeap();
+
+    // Gives the room for one more node.
+    void* Allocate();  // callees at 0x4e69c0, 0x4ea810 and 0x4ecd40, declared only
 
     Page*         firstPage;  // 00
     Page**        lastLink;   // 08
