@@ -27,7 +27,7 @@ BGSProjectile* MagicCaster::FireProjectileFromSource()
         Actor*         casterActor = nullptr;
         TESObjectREFR* caster = GetCasterObjectReference(&casterActor);
         if (casterActor || caster) {
-            if (casterActor && casterActor == g_actor31df300 && desiredTarget.handle != g_invalidHandle219e55c.handle) {
+            if (casterActor && casterActor == g_actor31df300 && desiredTarget.handle != g_invalidHandle219e55c) {
                 desiredTarget = g_player3230778->unk9CC;
             }
             ObjectRefHandlePtr target(desiredTarget);

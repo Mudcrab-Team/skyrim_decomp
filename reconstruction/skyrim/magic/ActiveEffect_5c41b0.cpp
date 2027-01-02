@@ -16,6 +16,7 @@ namespace
 constexpr float         kUnitsPerFoot = 64.0f / 3.0f;
 constexpr float         kMillisecondsPerSecond = 1000.0f;
 constexpr std::uint32_t kExpectedActors = 32;
+}
 
 // Passes on which effect of the spell an actor nearby is about to get.
 struct CloakEffectCallbackFunctor : public MagicTarget::IPostCreationModification
@@ -26,7 +27,6 @@ struct CloakEffectCallbackFunctor : public MagicTarget::IPostCreationModificatio
     Effect* pCurr;       // 08
     Effect* pCostliest;  // 10
 };
-}
 
 // Casts the spell of the cloak at every actor in reach, and lets the wearer learn from it.
 void CloakEffect::FindTargets(float a_secondsElapsed)

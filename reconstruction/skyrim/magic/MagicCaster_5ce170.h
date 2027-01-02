@@ -111,7 +111,7 @@ static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
-extern const ObjectRefHandle g_invalidHandle219e55c;  // data at 0x219e55c
+extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
 // The object a handle names, held for as long as this lives.
 class ObjectRefHandlePtr : public NiPointer<TESObjectREFR>

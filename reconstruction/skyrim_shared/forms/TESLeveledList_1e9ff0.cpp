@@ -4,14 +4,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_d_f4.cpp:50
 // 0x1e9ff0 TESLeveledList::RemoveAllScriptAddedLeveledObjects
 // Adapted bodies: TESLeveledList::RemoveAllScriptAddedLeveledObjects from the cited sibling body (CC0-1.0)
+// kFormContext: GUESS(low); the name merged units give this context
 #include "TESLeveledList_1e9ff0.h"
 
 #include "../../bscore/AutoMemContext.h"
 
+// What the forms allocate is filed under this context.
+constexpr std::uint32_t kFormContext = 0x65;
+
 // Takes the entries that scripts have added out of the list, and forgets which ones they were.
 void TESLeveledList::RemoveAllScriptAddedLeveledObjects()
 {
-    AutoMemContext context(0x65);
+    AutoMemContext context(kFormContext);
 
     const std::uint8_t remaining = numEntries - numScriptAdded;
     LEVELED_OBJECT*    newEntries = nullptr;

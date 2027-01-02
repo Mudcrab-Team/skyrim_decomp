@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// view, target, camera: GUESS(low)
+// view, target, camera, delta: GUESS(low)
 // 0x74a1a0 PlayerCharacter::Function74a1a0
 // Adapted bodies: none
 #include "PlayerCharacter_74a1a0.h"
@@ -27,7 +27,9 @@ void PlayerCharacter::Function74a1a0()
         camera->SetSittingRotation(target.x - GetHeading(false));
         SetRotationX(target.y);
     } else if (camera->IsThirdPersonOrLater()) {
-        const NiPoint2 delta = { target.x - view.x, 0.0f };
+        // Only the heading moves the free camera; its pitch stays with the player.
+        NiPoint2 delta = target - view;
+        delta.y = 0.0f;
         camera->ModFreeRotation(delta);
     }
 }

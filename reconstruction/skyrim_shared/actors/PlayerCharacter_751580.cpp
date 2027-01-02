@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // handle, isTravelCommand, reference, activated, wasLeaving, mount: GUESS(low)
 // 0x751580 PlayerCharacter::ActivatePickRef
-// Adapted bodies: none; the sibling named in PlayerCharacter_749750.h was read for the names
+// Adapted bodies: none; the sibling named in the header was read for the names
 #include "PlayerCharacter_751580.h"
 
 // Activates what the player looks at; when that is nothing, the place an ally is sent to, or the mount.

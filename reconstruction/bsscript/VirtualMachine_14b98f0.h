@@ -5,8 +5,9 @@
 // VirtualMachine, profilePolicy, funcQueueLock, funcMsgQueue, overflowFuncMsgs, uiWaitingFunctionMessages: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a view of the members that this unit uses
 // Stack, BSTSmartPointer, BSTArray, BSTCommonLLMessageQueue, BSSpinLock, BSSpinLockGuard, AutoMemContext: declared and labelled in the included merged headers
 // VirtualMachine::QueueFunctionCall: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only
-// VirtualMachine::AppendMessage: GUESS(low)
-// a_query, a_overflow, a_stackID, a_depth, unk0000, unk00B8, unk0208, unk8260: GUESS(low)
+// FunctionMessageList::Add: SYMBOLS(tesv-2013-map); as in the merged unmapped/support/List6b7650.h, whose array cannot stand beside the one of the script headers
+// FunctionMessageList, a_value: GUESS(low)
+// a_query, a_stackID, a_depth, unk0000, unk00B8, unk0208, unk8260: GUESS(low)
 #pragma once
 
 #include "bsscript/ObjectTypeInfo_1492e00.h"
@@ -49,14 +50,19 @@ namespace BSScript
         };
         static_assert(sizeof(FunctionMessage) == 0x18, "FunctionMessage size");
 
+        // The list of the messages that the queue had no room for.
+        class FunctionMessageList : public BSTArray<FunctionMessage>
+        {
+        public:
+            // Appends a copy of a temporary and gives its index.
+            std::uint32_t Add(FunctionMessage&& a_value);  // callee at 0x14c8c10
+        };
+
         class VirtualMachine
         {
         public:
             // Queues a function call for a stack. The profiler hears of it first. True once the message is stored.
             bool QueueFunctionCall(Stack* a_stack, const BSTSmartPointer<IFuncCallQuery>& a_query);  // compared: 0x14b98f0
-
-            // Puts a copy of the message at the end of the list and gives its index.
-            static std::uint32_t AppendMessage(BSTArray<FunctionMessage>& a_overflow, const FunctionMessage& a_message);  // callee at 0x14c8c10
 
             std::uint8_t unk0000[0xB0];                             // 0000
             IProfilePolicy* profilePolicy;                          // 00B0
@@ -64,7 +70,7 @@ namespace BSScript
             BSSpinLock funcQueueLock;                               // 0200
             std::uint8_t unk0208[0x8018];                           // 0208
             BSTCommonLLMessageQueue<FunctionMessage> funcMsgQueue;  // 8220
-            BSTArray<FunctionMessage> overflowFuncMsgs;             // 8248
+            FunctionMessageList overflowFuncMsgs;                   // 8248
             std::uint8_t unk8260[0x18];                             // 8260
             std::uint32_t uiWaitingFunctionMessages;                // 8278
         };

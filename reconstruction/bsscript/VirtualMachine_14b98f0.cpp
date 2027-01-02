@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations from the included headers).
-// Code origin: original, from the pinned image listing; the order of the two pushes follows the merged unmapped/support/VMSuspend14bc7c0.cpp.
+// Code origin: original, from the pinned image listing, except the body named below; the order of the two pushes follows the merged unmapped/support/VMSuspend14bc7c0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14b98f0 VirtualMachine::QueueFunctionCall
-// Adapted bodies: none
+// Adapted bodies: FunctionMessageList::Add after List6b7650::Add of the merged unmapped/support/List6b7650.h (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "VirtualMachine_14b98f0.h"
 
@@ -12,11 +12,12 @@ namespace BSScript
 {
     namespace Internal
     {
-        // noinline: the original has this body of its own at 0x14c8c10, and 0x14b98f0 calls it
-        __declspec(noinline) inline std::uint32_t VirtualMachine::AppendMessage(BSTArray<FunctionMessage>& a_overflow, const FunctionMessage& a_message)
+        // NOTE: original does not check that there was room.
+        // noinline: own body at 0x14c8c10, which the merged unmapped/support/Owner14c8c10_14c8c10 holds as an instance of List6b7650::Add; the call here stays a call
+        __declspec(noinline) inline std::uint32_t FunctionMessageList::Add(FunctionMessage&& a_value)
         {
-            const std::uint32_t index = a_overflow.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_overflow), a_overflow._capacity, sizeof(a_message));
-            new (a_overflow.data() + index) FunctionMessage(a_message);
+            const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), _capacity, sizeof(a_value));
+            new (data() + index) FunctionMessage(static_cast<const FunctionMessage&>(a_value));
             return index;
         }
 
@@ -38,7 +39,7 @@ namespace BSScript
             }
             if (!queued) {
                 // The queue is full, so the message goes to the list behind it.
-                AppendMessage(overflowFuncMsgs, FunctionMessage{ FunctionMessage::Type::kCall, BSTSmartPointer<Stack>(a_stack), a_query });
+                overflowFuncMsgs.Add(FunctionMessage{ FunctionMessage::Type::kCall, BSTSmartPointer<Stack>(a_stack), a_query });
                 queued = true;
             }
             ++uiWaitingFunctionMessages;

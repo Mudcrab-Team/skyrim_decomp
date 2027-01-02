@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScaleformManager, BSScaleformManager::IsValidName, validNameChars: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a view of the members that this unit uses
 // DecodeUtf8_1171ed0, CharRange_1171ed0, g_lang_1171ed0, g_langA_1171ed0, g_langB_1171ed0, g_rangesA_1171ed0, g_rangesB_1171ed0: declared and labelled in unmapped/support/FreeFunction_1171ed0.h
-// HasValidChar, IsInRanges, IsMalformed, PeekByte, kLengthUnknown, kMalformedChar, unk00, a_char, a_text, a_cursor, a_ranges, a_count, BSStringView1170450, _data, _size, c_str, size: GUESS(low)
+// HasValidChar, IsInRanges, IsMalformed, kLengthUnknown, unk00, a_char, a_text, a_cursor, a_ranges, a_count, BSStringView1170450, _data, _size, c_str, size: GUESS(low)
 // a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

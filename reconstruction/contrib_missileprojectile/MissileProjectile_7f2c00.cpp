@@ -24,7 +24,7 @@ bool MissileProjectile::ProcessBounce()
         flags |= kIgnoreVATSTime;
         bhkCollisionObject* collision = GetCollisionObject405a50(root);
         if (collision) {
-            collision->flags |= 0xC;
+            collision->flags |= bhkCollisionObject::kNotify | bhkCollisionObject::kSetLocal;
             if (!unk150) {
                 root->local.translate = impact->location;
                 NiUpdateData updateData = { 0.0f, 0 };

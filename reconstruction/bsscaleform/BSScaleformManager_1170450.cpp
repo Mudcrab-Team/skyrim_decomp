@@ -1,22 +1,16 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // Code origin: adapted
-// Adapted bodies: IsMalformed and PeekByte follow IsValidText and PeekByte of the merged unmapped/support/FreeFunction_116f100.h (MIT); HasValidChar, IsInRanges and the second half of IsValidName follow the merged unmapped/support/FreeFunction_1171ed0 (CC0-1.0)
+// Adapted bodies: IsMalformed follows IsValidText of the merged unmapped/support/FreeFunction_116f100.h (MIT); HasValidChar, IsInRanges and the second half of IsValidName follow the merged unmapped/support/FreeFunction_1171ed0 (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1170450 BSScaleformManager::IsValidName
+// PeekByte, kMalformedd048a0: from the included merged headers, labelled there
 #include "BSScaleformManager_1170450.h"
+
+#include "unmapped/support/FreeFunction_116f100.h"
 
 namespace
 {
-// What the decoder gives for bytes that are no character.
-constexpr std::uint32_t kMalformedChar = 0xFFFD;
-
-// The next byte of a text, or 0 without one.
-int PeekByte(const char* a_text)
-{
-    return a_text ? *a_text : 0;
-}
-
 // Reads a text to its end or to the first bytes that are not UTF-8; the cursor stays there. True for such bytes.
 bool IsMalformed(const char* a_text, const char*& a_cursor)
 {
@@ -32,7 +26,7 @@ bool IsMalformed(const char* a_text, const char*& a_cursor)
             if (character == 0) {
                 break;
             }
-            if (character == kMalformedChar) {
+            if (character == kMalformedd048a0) {
                 malformed = true;
             }
             byte = PeekByte(a_cursor);

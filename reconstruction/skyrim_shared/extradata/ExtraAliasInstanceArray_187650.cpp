@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
-// Code origin: adapted from the cited sibling body; the entry on the heap follows the pinned image listing
+// Code origin: adapted from the cited sibling body, with its search and insertion taken by the merged SortedInsert; the entry on the heap follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x187650 ExtraAliasInstanceArray::AddAlias
@@ -26,8 +26,5 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* a_quest, const BGSRefAlias* a_a
     data->instancedPackages = a_packages;
 
     const BSWriteLockGuard guard(lock);
-    const std::uint32_t    index = FindSortedIndex(aliases, data, &PrioritySortFunc);
-    if (index != BSTArrayBase::kNoIndex) {
-        aliases.InsertAt(index, data);
-    }
+    SortedInsert(aliases, data, PrioritySortFunc);
 }

@@ -13,6 +13,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/particleshaderproperty.cpp:527 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:120 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_5_f2.cpp:101 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesimagespacemodifier.cpp:712 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ac0000_o2.cpp:2407 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_5_o2.cpp:455 resembles operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:2068 resembles Dot (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespacemanager.cpp:2398 resembles Dot (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_b_f2_mnipoint3.cpp:21 resembles Dot (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -23,6 +26,7 @@
 // ProcessBounce, ImpactData, ImpactData::location, ImpactData::normal, SetLastProjectile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Get3D2, impacts, velocity, Projectile::flags, data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, LOADED_REF_DATA, TESObjectCELL, impactResult, BGSProjectileData::speed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCollisionFilter, GetNewSystemGroup, nextSystemGroup, VATS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkCollisionObject::kNotify, bhkCollisionObject::kSetLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); flags of bhkNiCollisionObject there
 // Kill, GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
 // lastProjectile, g_vats31a5720: GUESS(low); as in the merged contrib_missileprojectile/MissileProjectile_7f2ab0.h
 // Function7f4c80: GUESS(low); as in the merged ArrowProjectile_7f4c80.h
@@ -72,9 +76,7 @@ inline NiPoint3 operator*(const NiPoint3& a_point, float a_scale)
 
 inline NiPoint3 operator*(float a_scale, const NiPoint3& a_point)
 {
-    NiPoint3 scaled(a_point);
-    scaled *= a_scale;
-    return scaled;
+    return a_point * a_scale;
 }
 
 inline float Dot(const NiPoint3& a_lhs, const NiPoint3& a_rhs)
@@ -112,6 +114,9 @@ static_assert(offsetof(NiCollisionObject, flags) == 0x18, "NiCollisionObject::fl
 class bhkCollisionObject : public NiCollisionObject
 {
 public:
+    static constexpr std::uint16_t kNotify = 1 << 2;  // bits of flags
+    static constexpr std::uint16_t kSetLocal = 1 << 3;
+
     bhkRigidBody* GetRigidBody();  // callee at 0x2fa190
 };
 

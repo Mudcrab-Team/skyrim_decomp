@@ -21,7 +21,8 @@
 // IsParalyzed: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_693c70.h
 // ActorProcess, FADE_STATE, kOut, GetFadeState, GetCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24); as in merged units
 // GetKnowledgeArray: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim/ai/ActorProcess_785fe0.h
-// PackageLocation::Data, locType, rad, data, object, refHandle, unk09, unk0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/PackageLocation_496dd0.h, whose base class has no bodies in view
+// PackageLocation::Data, locType, rad, data, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/PackageLocation_496dd0.h, whose base class has no bodies in view
+// PackageLocation::unk09, PackageLocation::unk0A: GUESS(low)
 // MovementMessage, IMovementSetWarp, BSPathingCell, BSPathingRequest, IAIWorldLocationHandle, IPackageData, IPackageDataAIWorldLocationHandle, PackageLocation, BGSNamedPackageData, BGSPackageDataPointerTemplate, BGSPackageDataLocation: EXE_RTTI STANDIN; partial views
 // spRequest: SYMBOLS(fo4-pdb); through the merged skyrim_shared/actors/Actor_6a8d40.h
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, goal, location: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)

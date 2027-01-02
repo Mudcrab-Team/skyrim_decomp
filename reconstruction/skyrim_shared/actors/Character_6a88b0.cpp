@@ -24,7 +24,7 @@ __declspec(noinline) inline BSContainer::ForEachResult LockUtils::FindActorToWar
             const DetectionState* const detection = a_knowledge->Function7c3eb0(3);
             if (detection) {
                 if (detection->level > 0 || detection->unk15 || (target == g_actor31df300 && g_player3230778->IsSleepingorResting()) ||
-                    !(g_clock324430c - detection->lastSeenTime >= g_doorsSeenRecently20a02a8.GetFloat())) {
+                    g_clock324430c - detection->lastSeenTime < g_doorsSeenRecently20a02a8.GetFloat()) {
                     if (pActor->GetShouldAttackActor(target, 1)) {
                         pActorToWarn = target;
                         result = BSContainer::ForEachResult::kStop;
